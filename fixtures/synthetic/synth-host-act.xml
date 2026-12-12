@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture. Not an official version. Not PCO output.
+     Element names follow the PCO LENZ guide (September 2015).
+     Hand-checked faults are marked below and in tests/golden/expected.json. -->
+<act id="DLM-SYN-HOST" year="2020" act.no="9001" act.type="public" stage="in-force" date.as.at="2024-01-01" xml:lang="en-NZ">
+  <cover>
+    <title>Synthetic Host Act 2020</title>
+  </cover>
+  <body>
+    <part id="DLM-H-PART1">
+      <label>1</label>
+      <heading>General</heading>
+      <prov id="DLM-H-1">
+        <label>1</label>
+        <heading>Title</heading>
+        <prov.body>
+          <para>
+            <text>This Act is the Synthetic Host Act 2020. See <intref href="DLM-H-9">section 9</intref>, which is not in force.</text>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-4">
+        <label>4</label>
+        <heading>Interpretation</heading>
+        <prov.body>
+          <para>
+            <text>The term <text xml:lang="mi-NZ">taonga</text> is used here.</text>
+            <def-para id="DLM-H-DEF-ACT">
+              <para>
+                <text><def-term>Act</def-term> means this Act.</text>
+              </para>
+            </def-para>
+            <example>
+              <para>
+                <text>For example, see <intref href="DLM-NOPE-EXAMPLE">section 100</intref>.</text>
+              </para>
+            </example>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-5A">
+        <label>5A</label>
+        <heading>Special rule</heading>
+        <prov.body>
+          <subprov id="DLM-H-5A-1">
+            <label>1</label>
+            <para>
+              <text>See <intref href="DLM-H-6">section 6</intref>.</text>
+              <label-para id="DLM-H-5A-1-a">
+                <label>a</label>
+                <para>
+                  <label-para id="DLM-H-5A-1-a-ii">
+                    <label>ii</label>
+                    <para>
+                      <text>A nested limb.</text>
+                    </para>
+                  </label-para>
+                </para>
+              </label-para>
+            </para>
+          </subprov>
+        </prov.body>
+        <notes>
+          <history>
+            <history-note id="HN-5A">
+              Section 5A was inserted, as from <amendment-date>1 March 2021</amendment-date>, by <amending-provision href="DLM-AMEND-4">section 4</amending-provision> of the <amending-leg>Synthetic Amendment Act 2021 (2021 No 12)</amending-leg> <amending-operation>inserted</amending-operation>. See <intref href="DLM-NOPE-HIST">section 99</intref>.
+            </history-note>
+          </history>
+        </notes>
+      </prov>
+      <prov id="DLM-H-6">
+        <label>6</label>
+        <heading>Nested labels</heading>
+        <prov.body>
+          <subprov id="DLM-H-6-1">
+            <label>1</label>
+            <para>
+              <text>Opening words.</text>
+              <label-para id="DLM-H-6-1-a">
+                <label>a</label>
+                <para>
+                  <text>Paragraph (a), and</text>
+                  <label-para id="DLM-H-6-1-a-i">
+                    <label>i</label>
+                    <para>
+                      <text>subparagraph (i); and</text>
+                    </para>
+                  </label-para>
+                  <label-para id="DLM-H-6-1-a-ii">
+                    <label>ii</label>
+                    <para>
+                      <!-- hand-checked faults: DLM-NOPE is dangling; the second target is live -->
+                      <text>See <intref href="DLM-NOPE">section 99</intref> and <intref href="DLM-H-5A-1-a-ii">section 5A(1)(a)(ii)</intref>.</text>
+                    </para>
+                  </label-para>
+                </para>
+              </label-para>
+            </para>
+          </subprov>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-7" deletion-status="repealed">
+        <label>7</label>
+        <heading>Repealed</heading>
+        <prov.body>
+          <para>
+            <text>Repealed.</text>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-8">
+        <label>8</label>
+        <heading>Points at a repealed provision</heading>
+        <prov.body>
+          <para>
+            <!-- hand-checked fault: reference to a repealed provision -->
+            <text>See <intref href="DLM-H-7">section 7</intref>.</text>
+          </para>
+        </prov.body>
+      </prov>
+      <!-- hand-checked fault: duplicate label 8 in the body -->
+      <prov id="DLM-H-8-DUP">
+        <label>8</label>
+        <heading>Duplicate label</heading>
+        <prov.body>
+          <para>
+            <text>This label is repeated.</text>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-9" deletion-status="not-in-force">
+        <label>9</label>
+        <heading>Not in force</heading>
+        <prov.body>
+          <para>
+            <text>Not in force.</text>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-10">
+        <label>10</label>
+        <heading>External</heading>
+        <prov.body>
+          <para>
+            <text>
+              See <extref href="DLM-C-9" document="DLM-SYN-OTHER">section 9 of the Synthetic Other Act 2010</extref>,
+              <extref href="DLM-C-4" document="DLM-SYN-OTHER">section 4 of that Act</extref>,
+              <extref href="DLM-C-MISSING" document="DLM-SYN-OTHER">section 99 of that Act</extref>,
+              <extref href="DLM-P-3" document="DLM-SYN-REPEALED">section 3 of the Synthetic Principal Act 1999</extref>,
+              and <extref href="DLM-GHOST" document="DLM-NOT-IN-CORPUS">section 1 of an unknown Act</extref>.
+            </text>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-11">
+        <label>11</label>
+        <heading>Amendments and quotations</heading>
+        <prov.body>
+          <para>
+            <text>A judgment said:</text>
+            <quote>
+              <para>
+                <text>see <intref href="DLM-NOPE-QUOTE">section 4</intref>.</text>
+              </para>
+            </quote>
+            <text>After section 3, insert:</text>
+            <amend>
+              <prov id="DLM-INS-3A">
+                <label>3A</label>
+                <heading>Inserted elsewhere</heading>
+                <prov.body>
+                  <para>
+                    <text>See <intref href="DLM-NOPE-AMEND">section 50</intref>.</text>
+                  </para>
+                </prov.body>
+              </prov>
+            </amend>
+          </para>
+        </prov.body>
+      </prov>
+      <prov id="DLM-H-12" xml:lang="mi-NZ">
+        <label>12</label>
+        <heading>Whakamārama</heading>
+        <prov.body>
+          <para>
+            <text>He ture tauira tēnei.</text>
+            <text xml:lang="en-NZ">This is a sample provision.</text>
+          </para>
+        </prov.body>
+      </prov>
+    </part>
+  </body>
+  <end>
+    <schedule id="DLM-H-SCH1">
+      <label>1</label>
+      <heading>Further rules</heading>
+      <schedule.provisions>
+        <prov id="DLM-H-SCH1-1">
+          <label>1</label>
+          <heading>Application</heading>
+          <prov.body>
+            <para>
+              <text>See <intref href="DLM-H-1">section 1</intref>.</text>
+            </para>
+          </prov.body>
+        </prov>
+        <prov id="DLM-H-SCH1-2">
+          <label>2</label>
+          <heading>Broken</heading>
+          <prov.body>
+            <para>
+              <!-- hand-checked fault: dangling internal reference -->
+              <text>See <intref href="DLM-H-SCH1-9">clause 9</intref>.</text>
+            </para>
+          </prov.body>
+        </prov>
+      </schedule.provisions>
+    </schedule>
+    <schedule id="DLM-H-SCH2">
+      <label>2</label>
+      <heading>Enactments amended</heading>
+      <schedule.amendments>
+        <schedule.amendments.group2>
+          <para>
+            <text>Synthetic Other Act 2010</text>
+            <prov id="DLM-AMSCH-1">
+              <label>1</label>
+              <heading>Inserted into another Act</heading>
+              <prov.body>
+                <para>
+                  <text>See <intref href="DLM-NOPE-SCHAM">section 2</intref>.</text>
+                </para>
+              </prov.body>
+            </prov>
+          </para>
+        </schedule.amendments.group2>
+      </schedule.amendments>
+    </schedule>
+  </end>
+</act>

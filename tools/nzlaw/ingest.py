@@ -1,0 +1,97 @@
+"""Ingest PCO XML into normalized JSON.
+
+``--source files`` reads local XML. ``--source api`` uses
+``LegislationClient``, which requires ``NZ_LEGISLATION_API_KEY`` and does
+not call the network until then. The API's XML format URL may answer
+HTTP 202 to this client; that is reported and not retried.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from nzlaw.fetch import (
+    LegislationClient,
+    choose_latest_version,
+    xml_format_url,
+)
+from nzlaw.parse_xml import parse_instrument
+
+
+def dump_instrument(document: dict, out_dir: Path) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", document["id"]).strip("._") or "instrument"
+    path = out_dir / f"{name}.json"
+    path.write_text(
+        json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return path
+
+
+def iter_xml_files(inputs: list[Path]) -> list[Path]:
+    files: list[Path] = []
+    for item in inputs:
+        if item.is_dir():
+            files.extend(sorted(path for path in item.glob("*.xml") if path.is_file()))
+        else:
+            files.append(item)
+    return files
+
+
+def _portable_path(path: Path) -> str:
+    resolved = path.resolve()
+    roots = [Path.cwd().resolve(), Path(__file__).resolve().parents[2]]
+    for root in roots:
+        try:
+            return resolved.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return path.name
+
+
+def ingest_files(
+    inputs: list[Path],
+    out_dir: Path,
+    classification: str | None = None,
+) -> list[Path]:
+    written = []
+    for path in iter_xml_files(inputs):
+        text = path.read_text(encoding="utf-8")
+        document = parse_instrument(text, _portable_path(path), classification)
+        written.append(dump_instrument(document, out_dir))
+    return written
+
+
+def ingest_api_work(
+    work_id: str,
+    out_dir: Path,
+    cache_dir: Path,
+    client: LegislationClient | None = None,
+    classification: str | None = None,
+) -> Path:
+    """Fetch the latest version of one work and parse its XML.
+
+    ``client`` is injected by tests. The default client reads the key from
+    the environment and uses the real transport.
+    """
+
+    if client is None:
+        client = LegislationClient.from_env(cache_dir)
+    listing = client.list_versions(work_id)
+    chosen = choose_latest_version(listing.get("results") or [])
+    version, xml = client.fetch_version_xml(chosen["version_id"])
+    document = parse_instrument(
+        xml,
+        xml_format_url(version),
+        classification,
+        api={
+            "work_id": version.get("work_id") or work_id,
+            "version_id": version.get("version_id"),
+            "legislation_status": version.get("legislation_status"),
+            "xml_url": xml_format_url(version),
+        },
+    )
+    return dump_instrument(document, out_dir)

@@ -1,0 +1,94 @@
+{
+  "api": {
+    "legislation_status": null,
+    "version_id": null,
+    "work_id": null,
+    "xml_url": null
+  },
+  "classification": "synthetic",
+  "date_as_at": null,
+  "defs": [],
+  "id": "DLM-SYN-OTHER",
+  "kind": "act",
+  "lang": "en-NZ",
+  "non_host_provisions": [],
+  "number": "9002",
+  "provisions": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "repealed",
+      "heading": "Repealed",
+      "history": [],
+      "host": true,
+      "id": "DLM-C-4",
+      "label": "4",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "path": [
+        "4"
+      ],
+      "status": "repealed"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Still in force",
+      "history": [],
+      "host": true,
+      "id": "DLM-C-9",
+      "label": "9",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "path": [
+        "9"
+      ],
+      "status": "live"
+    }
+  ],
+  "refs": [],
+  "schema_version": 1,
+  "source_path": "fixtures/synthetic/synth-other-act.xml",
+  "stage": "in-force",
+  "status": "in-force",
+  "terminated": null,
+  "title": "Synthetic Other Act 2010",
+  "tree": [
+    {
+      "children": [
+        {
+          "children": [],
+          "heading": null,
+          "host": true,
+          "id": null,
+          "kind": "para",
+          "label": null
+        }
+      ],
+      "heading": "Repealed",
+      "host": true,
+      "id": "DLM-C-4",
+      "kind": "prov",
+      "label": "4"
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "heading": null,
+          "host": true,
+          "id": null,
+          "kind": "para",
+          "label": null
+        }
+      ],
+      "heading": "Still in force",
+      "host": true,
+      "id": "DLM-C-9",
+      "kind": "prov",
+      "label": "9"
+    }
+  ],
+  "year": "2010"
+}

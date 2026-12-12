@@ -1,0 +1,131 @@
+"""Parser checks that do not need the whole fixture corpus."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument  # noqa: E402
+from nzlaw.parse_xml import parse_instrument  # noqa: E402
+
+
+def parse(xml: str) -> dict:
+    return parse_instrument(xml, "inline.xml", classification="synthetic")
+
+
+class ParseTests(unittest.TestCase):
+    def test_revoked_target_is_repealed_and_not_in_force_is_not(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1"><label>1</label>
+                  <prov.body><para><text>
+                    See <intref href="P2">section 2</intref>
+                    and <intref href="P3">section 3</intref>.
+                  </text></para></prov.body>
+                </prov>
+                <prov id="P2" deletion-status="revoked"><label>2</label>
+                  <prov.body><para><text>Revoked.</text></para></prov.body>
+                </prov>
+                <prov id="P3" deletion-status="not-in-force"><label>3</label>
+                  <prov.body><para><text>Later.</text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual([prov["status"] for prov in document["provisions"]], ["live", "repealed", "not-in-force"])
+        rows_i, rows_p = corpus_indexes([document])
+        resolved = resolve_instrument(document, rows_i, rows_p)
+        by_target = {ref["target"]: ref["status"] for ref in resolved["int_refs"]}
+        self.assertEqual(by_target, {"P2": "repealed", "P3": "not-in-force"})
+        faults = defect_lists([document])
+        self.assertEqual([row["target_id"] for row in faults["repealed_provision_refs"]], ["P2"])
+        self.assertEqual(faults["dangling_refs"], [])
+
+    def test_quote_attribute_and_in_amend_are_not_host_refs(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1" quote="1"><label>1</label>
+                  <prov.body><para><text>
+                    <intref href="MISSING-QUOTE">x</intref>
+                  </text></para></prov.body>
+                </prov>
+                <prov id="P2" in.amend="yes"><label>2</label>
+                  <prov.body><para><text>
+                    <intref href="MISSING-AMEND">y</intref>
+                  </text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual(document["provisions"], [])
+        self.assertEqual({ref["href"] for ref in document["refs"]}, {"MISSING-QUOTE", "MISSING-AMEND"})
+        self.assertTrue(all(ref["host"] is False for ref in document["refs"]))
+        self.assertEqual(defect_lists([document])["dangling_refs"], [])
+
+    def test_empty_subprov_label_does_not_add_a_path_step(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1"><label>6AA</label>
+                  <prov.body>
+                    <subprov>
+                      <para><text>See <intref href="P1">this section</intref>.</text></para>
+                    </subprov>
+                  </prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual([prov["path"] for prov in document["provisions"]], [["6AA"]])
+        self.assertEqual(document["refs"][0]["site"], "body:6AA")
+
+    def test_unknown_deletion_status_counts_as_repealed(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1" deletion-status="withdrawn"><label>1</label>
+                  <prov.body><para><text>Gone.</text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual(document["provisions"][0]["status"], "repealed")
+        self.assertEqual(document["provisions"][0]["deletion_status"], "withdrawn")
+
+    def test_terminated_instrument_is_repealed(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="reprint" terminated="spent">
+              <cover><title>Old</title></cover>
+              <body>
+                <prov id="P1"><label>1</label>
+                  <prov.body><para><text>Text.</text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual(document["status"], "repealed")
+        self.assertEqual(document["terminated"], "spent")
+        self.assertEqual(document["provisions"][0]["status"], "live")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,104 @@
+# Design notes
+
+This skeleton follows the Canadian project's kernel check: a reference carries
+the index of its target, and Lean recomputes the result with one list lookup
+and one comparison, proved by `decide`. New Zealand labels are not integers, and
+a reference can land on a live provision, a repealed one, or nothing. Those are
+different faults, so the reference also carries a status and the kernel checks
+the claim.
+
+The inputs in this repository are synthetic. Nothing here is a count of faults
+in New Zealand legislation.
+
+## What is proved
+
+For each instrument the shard proves:
+
+- the generator's status claims match the lookup
+- the dangling internal references are exactly the stated list
+- the internal references to repealed provisions are exactly the stated list
+- the same four lists for external references: missing instrument, missing
+  provision, repealed provision, repealed instrument
+
+`not-in-force` is a status of its own. It is not a dangling reference and it is
+not a reference to a repealed provision.
+
+Duplicate labels are an executable check in the defect report. The same label
+path in one context (`body` or `sch1`) is a duplicate. A repeated subsection
+number under different sections is not, because the path includes the parents.
+
+## What is left out of the host's own references
+
+References inside these blocks are stored on the JSON and marked `host: false`.
+They are not emitted as the instrument's references:
+
+- `amend` and `amend.in`, and an `in.amend` attribute of `yes`, `true`, or `1`
+- `quote` and `quote.in`, and a non-empty `quote` attribute
+- `schedule.amendments` and its group elements
+- `notes`, `history`, `history-note`, `editorial-note`, `amends-note`
+- `example` and `footnote`
+
+`schedule.provisions` stays part of the host. A schedule that sets out the
+host's own clauses (the usual case, and the Cook Islands / High Court Rules
+shape in the PCO guide) is the host's text. A schedule that reprints another
+Act in that same element would be charged to the host. Real files have to show
+how reprints are marked before that rule should change.
+
+## Open questions
+
+1. **Implicit subsection (1).** The PCO guide says a provision with a single
+   subprovision omits the printed `(1)`, and a citation of "section 3(a)" may
+   mean `3(1)(a)`. This parser does not invent that `(1)`. An empty label adds
+   no path step. Real files will show whether that misses targets.
+
+2. **`deletion-status`.** The guide says the attribute's presence means the
+   structure was deleted, and the value table also includes `not-in-force`.
+   This code treats `repealed`, `revoked`, `expired`, `spent`, and any other
+   value as repealed, and treats `not-in-force` as its own status. Whether
+   `expired` and `spent` should be a separate fault from repealed is undecided.
+   A not-in-force target is not currently a fault.
+
+3. **Legitimate references to repealed provisions.** Transitional text and
+   "as it read before" citations will show up as repealed-target faults. The
+   plan was to classify those, not only count them. That classification is not
+   built.
+
+4. **`extref` `document`.** Resolution treats `document` as the target
+   instrument's root `id`. Real files may use a work id or some other
+   identifier. Until an API extract is available, that mapping is a guess.
+   The external provision key is `instrumentId#provisionId`.
+
+5. **Corpus index in every shard.** The fixture index is small. A full statute
+   book cannot copy every provision into every shard and still stay near the
+   memory bound that made the position trick necessary. A later design should
+   keep the kernel check as one lookup, against a list that contains only what
+   that shard needs, or against a shared index built once.
+
+6. **Latest version.** The version list in the published API schema has no
+   `is_latest` flag (search results do, on `latest_matching_version`). The
+   client picks the greatest `YYYY-MM-DD` in `version_id`. That should be
+   checked against a real payload.
+
+7. **Reprints inside `schedule.provisions`.** See above. The Canadian project's
+   largest false-positive class was reprinted text charged to the host. The
+   blocks listed above are excluded from day one. A reprinted Act that is not
+   in one of those blocks will still be counted.
+
+8. **Definitions.** `def-term` text inside a host `def-para` is collected.
+   References to definitions are not a kernel check yet.
+
+9. **Single-subprovision and schedule clause numbering.** Schedule context is
+   `sch` plus the schedule's label (`1` becomes `sch1`). Two schedules with
+   the same label would share a context.
+
+10. **Amendment chains and te reo parity.** The report has stubs. History notes
+    are parsed (structured elements, plus `(YYYY No N)` when the prose has it).
+    Māori spans are the text whose effective `xml:lang` is `mi-NZ`. Neither
+    check compares anything yet. Parity, when it exists, should compare
+    structure only.
+
+11. **XML bytes from the website.** The API returns a format URL. In the
+    documentation that URL is on `www.legislation.govt.nz`, which answers
+    HTTP 202 to automated clients. The client reports that and stops. It does
+    not change its user agent or retry. An API key may or may not make that
+    URL succeed. That is untested, because this environment has no key.

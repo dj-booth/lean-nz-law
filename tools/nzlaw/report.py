@@ -1,0 +1,153 @@
+"""Defect report for a normalized corpus.
+
+The report lists dangling references, references to repealed provisions,
+references to repealed instruments, and duplicate provision labels.
+Amendment-chain and te reo parity checks are stubs.
+
+Every report starts with the disclaimer. A synthetic corpus says so in
+the same header, and its counts are counts of the fixtures.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, SCHEMA_VERSION, SYNTHETIC_NOTE
+from nzlaw.faults import defect_lists
+from nzlaw.generate import load_instruments
+
+AMENDMENT_TODO = (
+    "TODO: match each history note's amending legislation to a corpus "
+    "instrument by '(YYYY No N)' when present, otherwise by title; check "
+    "the amending provision exists; check the note date is on or after "
+    "that instrument's assent and that a commencement date exists; check "
+    "a repealed provision has a history note recording the repeal, and "
+    "the converse; check version dates are monotonic."
+)
+
+TE_REO_TODO = (
+    "TODO: for instruments that carry mi-NZ spans, compare structure "
+    "only (provision counts, order, and headings present in both languages). "
+    "Māori and English texts may differ in meaning. Nearly all New Zealand "
+    "legislation is English-only, so this check covers a small set."
+)
+
+
+def classification_of(instruments: list[dict]) -> str:
+    kinds = {item["classification"] for item in instruments}
+    if kinds == {"synthetic"}:
+        return "synthetic"
+    if "synthetic" in kinds:
+        return "mixed"
+    return "pco"
+
+
+def build_report(instruments: list[dict]) -> dict:
+    classification = classification_of(instruments)
+    faults = defect_lists(instruments)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "kind": "defect-report",
+        "classification": classification,
+        "disclaimer": DISCLAIMER,
+        "notice": SYNTHETIC_NOTE if classification == "synthetic" else COPYRIGHT_NOTE,
+        **faults,
+        "amendment_chains": {"status": "stub", "todo": AMENDMENT_TODO},
+        "te_reo_parity": {"status": "stub", "todo": TE_REO_TODO},
+    }
+
+
+def render_markdown(report: dict) -> str:
+    lines = [
+        "# Defect report",
+        "",
+        f"**{report['disclaimer']}**",
+        "",
+        report["notice"],
+        "",
+        "These lists are produced by the same position-and-status lookup the Lean",
+        "modules ask the kernel to check. An empty list is a pass for that check.",
+        "",
+    ]
+    lines.extend(_section("Dangling references", report["dangling_refs"], _ref_line))
+    lines.extend(
+        _section(
+            "References to repealed provisions",
+            report["repealed_provision_refs"],
+            _ref_line,
+        )
+    )
+    lines.extend(
+        _section(
+            "References to repealed instruments",
+            report["repealed_instrument_refs"],
+            _ref_line,
+        )
+    )
+    lines.extend(_section("Duplicate provision labels", report["duplicate_labels"], _dup_line))
+    if report["duplicate_ids"]:
+        lines.extend(_section("Duplicate provision ids", report["duplicate_ids"], _id_line))
+    lines.extend(
+        [
+            "## Amendment chains",
+            "",
+            report["amendment_chains"]["todo"],
+            "",
+            "## Te reo parity",
+            "",
+            report["te_reo_parity"]["todo"],
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def _section(title: str, rows: list[dict], render) -> list[str]:
+    lines = [f"## {title}", ""]
+    if not rows:
+        lines.append("None.")
+        lines.append("")
+        return lines
+    for row in rows:
+        lines.append(f"- {render(row)}")
+    lines.append("")
+    return lines
+
+
+def _ref_line(row: dict) -> str:
+    document = f" in `{row['document']}`" if row.get("document") else ""
+    return (
+        f"`{row['instrument_id']}` `{row['site']}` → `{row['target_id']}`"
+        f"{document} ({row['scope']}, {row['reason']})"
+    )
+
+
+def _dup_line(row: dict) -> str:
+    ids = ", ".join(f"`{ident}`" for ident in row["ids"])
+    return (
+        f"`{row['instrument_id']}` context `{row['ctx']}` path `{row['path']}`: {ids}"
+    )
+
+
+def _id_line(row: dict) -> str:
+    sites = ", ".join(f"`{site}`" for site in row["sites"])
+    return f"`{row['instrument_id']}` id `{row['id']}` at {sites}"
+
+
+def write_report(instruments: list[dict], out_dir: Path) -> tuple[Path, Path]:
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report = build_report(instruments)
+    json_path = out_dir / "report.json"
+    md_path = out_dir / "report.md"
+    json_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    md_path.write_text(render_markdown(report), encoding="utf-8")
+    return json_path, md_path
+
+
+def write_report_dir(source: Path, out_dir: Path) -> tuple[Path, Path]:
+    return write_report(load_instruments(source), out_dir)

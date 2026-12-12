@@ -1,0 +1,97 @@
+{
+  "amendment_chains": {
+    "status": "stub",
+    "todo": "TODO: match each history note's amending legislation to a corpus instrument by '(YYYY No N)' when present, otherwise by title; check the amending provision exists; check the note date is on or after that instrument's assent and that a commencement date exists; check a repealed provision has a history note recording the repeal, and the converse; check version dates are monotonic."
+  },
+  "classification": "synthetic",
+  "dangling_refs": [
+    {
+      "document": null,
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "absent",
+      "scope": "internal",
+      "site": "body:6/1/a/ii",
+      "target_id": "DLM-NOPE"
+    },
+    {
+      "document": null,
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "absent",
+      "scope": "internal",
+      "site": "sch1:2",
+      "target_id": "DLM-H-SCH1-9"
+    },
+    {
+      "document": "DLM-SYN-OTHER",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "provision-absent",
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-C-MISSING"
+    },
+    {
+      "document": "DLM-NOT-IN-CORPUS",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "instrument-absent",
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-GHOST"
+    }
+  ],
+  "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+  "duplicate_ids": [],
+  "duplicate_labels": [
+    {
+      "ctx": "body",
+      "ids": [
+        "DLM-H-8",
+        "DLM-H-8-DUP"
+      ],
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "path": "8"
+    }
+  ],
+  "kind": "defect-report",
+  "notice": "Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.",
+  "repealed_instrument_refs": [
+    {
+      "document": "DLM-SYN-REPEALED",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "repealed-instrument",
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-P-3"
+    }
+  ],
+  "repealed_provision_refs": [
+    {
+      "document": null,
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "repealed-provision",
+      "scope": "internal",
+      "site": "body:8",
+      "target_id": "DLM-H-7"
+    },
+    {
+      "document": "DLM-SYN-OTHER",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "repealed-provision",
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-C-4"
+    }
+  ],
+  "schema_version": 1,
+  "te_reo_parity": {
+    "status": "stub",
+    "todo": "TODO: for instruments that carry mi-NZ spans, compare structure only (provision counts, order, and headings present in both languages). Māori and English texts may differ in meaning. Nearly all New Zealand legislation is English-only, so this check covers a small set."
+  }
+}

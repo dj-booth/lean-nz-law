@@ -1,0 +1,207 @@
+"""Hand-checked synthetic corpus: ingest, faults, Lean text, committed files."""
+
+from __future__ import annotations
+
+import filecmp
+import json
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from nzlaw.faults import (  # noqa: E402
+    corpus_indexes,
+    defect_lists,
+    lean_faults,
+    resolve_instrument,
+    statuses_agree,
+)
+from nzlaw.generate import generate, load_instruments, shard_instruments  # noqa: E402
+from nzlaw.ingest import ingest_files  # noqa: E402
+from nzlaw.report import build_report  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "fixtures" / "synthetic"
+GOLDEN = json.loads((ROOT / "tests" / "golden" / "expected.json").read_text(encoding="utf-8"))
+
+
+def _ingest(out: Path) -> list[dict]:
+    ingest_files([FIXTURES], out)
+    return load_instruments(out)
+
+
+class PipelineTests(unittest.TestCase):
+    def test_ingest_is_deterministic_and_marks_the_fixtures_synthetic(self):
+        with TemporaryDirectory() as tmp:
+            first = Path(tmp) / "a"
+            second = Path(tmp) / "b"
+            ingest_files([FIXTURES], first)
+            ingest_files([FIXTURES], second)
+            names = sorted(path.name for path in first.glob("*.json"))
+            self.assertEqual(names, ["DLM-SYN-HOST.json", "DLM-SYN-OTHER.json", "DLM-SYN-REPEALED.json"])
+            for name in names:
+                self.assertEqual((first / name).read_bytes(), (second / name).read_bytes())
+            documents = load_instruments(first)
+            self.assertTrue(all(item["classification"] == "synthetic" for item in documents))
+
+    def test_hand_counted_shape(self):
+        with TemporaryDirectory() as tmp:
+            documents = {item["id"]: item for item in _ingest(Path(tmp))}
+        host = documents["DLM-SYN-HOST"]
+        paths = [(prov["ctx"], "/".join(prov["path"]), prov["id"], prov["status"]) for prov in host["provisions"]]
+        self.assertEqual(
+            paths,
+            [
+                ("body", "1", "DLM-H-1", "live"),
+                ("body", "4", "DLM-H-4", "live"),
+                ("body", "5A", "DLM-H-5A", "live"),
+                ("body", "5A/1", "DLM-H-5A-1", "live"),
+                ("body", "5A/1/a", "DLM-H-5A-1-a", "live"),
+                ("body", "5A/1/a/ii", "DLM-H-5A-1-a-ii", "live"),
+                ("body", "6", "DLM-H-6", "live"),
+                ("body", "6/1", "DLM-H-6-1", "live"),
+                ("body", "6/1/a", "DLM-H-6-1-a", "live"),
+                ("body", "6/1/a/i", "DLM-H-6-1-a-i", "live"),
+                ("body", "6/1/a/ii", "DLM-H-6-1-a-ii", "live"),
+                ("body", "7", "DLM-H-7", "repealed"),
+                ("body", "8", "DLM-H-8", "live"),
+                ("body", "8", "DLM-H-8-DUP", "live"),
+                ("body", "9", "DLM-H-9", "not-in-force"),
+                ("body", "10", "DLM-H-10", "live"),
+                ("body", "11", "DLM-H-11", "live"),
+                ("body", "12", "DLM-H-12", "live"),
+                ("sch1", "1", "DLM-H-SCH1-1", "live"),
+                ("sch1", "2", "DLM-H-SCH1-2", "live"),
+            ],
+            paths,
+        )
+        self.assertEqual(host["defs"], ["Act"])
+        section_12 = host["provisions"][-3]
+        self.assertEqual(section_12["id"], "DLM-H-12")
+        self.assertEqual(section_12["lang"], "mi-NZ")
+        self.assertEqual(section_12["maori_spans"], ["Whakamārama", "He ture tauira tēnei."])
+        section_4 = next(prov for prov in host["provisions"] if prov["id"] == "DLM-H-4")
+        self.assertEqual(section_4["maori_spans"], ["taonga"])
+        section_5a = next(prov for prov in host["provisions"] if prov["id"] == "DLM-H-5A")
+        self.assertEqual(len(section_5a["history"]), 1)
+        note = section_5a["history"][0]
+        self.assertEqual(note["year"], "2021")
+        self.assertEqual(note["number"], "12")
+        self.assertEqual(note["amendment_date"], "1 March 2021")
+        self.assertEqual(note["amending_provision"], "section 4")
+        self.assertEqual(note["amending_provision_href"], "DLM-AMEND-4")
+        self.assertIn("Synthetic Amendment Act 2021", note["amending_leg"])
+        self.assertEqual(note["amending_operation"], "inserted")
+        non_host_ids = {prov["id"] for prov in host["non_host_provisions"]}
+        self.assertEqual(non_host_ids, {"DLM-INS-3A", "DLM-AMSCH-1"})
+        kinds = {node["kind"] for node in host["tree"]}
+        self.assertIn("part", kinds)
+        self.assertIn("schedule", kinds)
+        self.assertEqual(documents["DLM-SYN-REPEALED"]["status"], "repealed")
+        self.assertEqual(documents["DLM-SYN-OTHER"]["status"], "in-force")
+
+    def test_golden_faults_and_excluded_blocks(self):
+        with TemporaryDirectory() as tmp:
+            documents = _ingest(Path(tmp))
+        faults = defect_lists(documents)
+        for key in (
+            "dangling_refs",
+            "repealed_provision_refs",
+            "repealed_instrument_refs",
+            "duplicate_labels",
+        ):
+            self.assertEqual(faults[key], GOLDEN[key], key)
+        self.assertEqual(faults["duplicate_ids"], [])
+        host = next(item for item in documents if item["id"] == "DLM-SYN-HOST")
+        host_hrefs = {ref["href"] for ref in host["refs"] if ref["host"]}
+        for href in GOLDEN["excluded_hrefs"]:
+            self.assertNotIn(href, host_hrefs)
+            self.assertTrue(any(ref["href"] == href and ref["host"] is False for ref in host["refs"]))
+        instr_rows, prov_rows = corpus_indexes(documents)
+        resolved = resolve_instrument(host, instr_rows, prov_rows)
+        self.assertTrue(statuses_agree(resolved, host, instr_rows, prov_rows))
+        self.assertEqual(lean_faults(resolved), GOLDEN["lean"])
+        by_internal = {(ref["site"], ref["target"]): ref["status"] for ref in resolved["int_refs"]}
+        by_external = {(ref["site"], ref["href"], ref["document"]): ref for ref in resolved["ext_refs"]}
+        for expected in GOLDEN["resolved_not_faults"]:
+            if expected["document"] is None:
+                self.assertEqual(by_internal[(expected["site"], expected["href"])], expected["status"])
+            else:
+                ref = by_external[(expected["site"], expected["href"], expected["document"])]
+                self.assertEqual(ref["prov_status"], expected["status"])
+                self.assertEqual(ref["instr_status"], "live")
+        report = build_report(documents)
+        self.assertIn("Not legal advice", report["disclaimer"])
+        self.assertIn("Not an official version", report["disclaimer"])
+        self.assertIn("not findings about New Zealand law", report["notice"])
+        self.assertEqual(report["amendment_chains"]["status"], "stub")
+        self.assertIn("TODO", report["amendment_chains"]["todo"])
+        self.assertEqual(report["te_reo_parity"]["status"], "stub")
+        self.assertIn("TODO", report["te_reo_parity"]["todo"])
+        for other in documents:
+            if other["id"] == "DLM-SYN-HOST":
+                continue
+            other_resolved = resolve_instrument(other, instr_rows, prov_rows)
+            self.assertEqual(lean_faults(other_resolved), {
+                "int_dangling": [],
+                "int_repealed": [],
+                "ext_dangling_instr": [],
+                "ext_dangling_prov": [],
+                "ext_repealed_prov": [],
+                "ext_repealed_instr": [],
+            })
+
+    def test_shard_budget_splits_whole_instruments(self):
+        weights = [("host", 12), ("other", 0), ("repealed", 0)]
+        self.assertEqual(shard_instruments(weights, max_refs=10_000), [["host", "other", "repealed"]])
+        self.assertEqual(shard_instruments(weights, max_refs=1), [["host"], ["other", "repealed"]])
+
+    def test_generator_matches_committed_files_and_has_no_forbidden_tactics(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            documents = _ingest(out / "json")
+            generate(documents, out, max_refs=10_000)
+            for relative in ("Gen", "NzLaw/Corpus.lean", "NzLaw/Checked.lean"):
+                self._assert_same(out / relative, ROOT / relative)
+            report_dir = out / "report"
+            from nzlaw.report import write_report
+
+            write_report(documents, report_dir)
+            self._assert_same(report_dir, ROOT / "results" / "fixtures")
+            self._assert_same(out / "json", ROOT / "fixtures" / "synthetic" / "normalized")
+            lean_text = "\n".join(path.read_text(encoding="utf-8") for path in (out / "Gen").glob("*.lean"))
+            for suffix, pairs in GOLDEN["lean"].items():
+                rendered = _render_pairs(pairs)
+                self.assertIn(f"_{suffix} :", lean_text)
+                self.assertIn(rendered, lean_text)
+        forbidden = []
+        for path in list(ROOT.glob("*.lean")) + list((ROOT / "NzLaw").glob("*.lean")) + list((ROOT / "Gen").glob("*.lean")):
+            text = path.read_text(encoding="utf-8")
+            if "sorry" in text or "native_decide" in text:
+                forbidden.append(path)
+        self.assertEqual(forbidden, [])
+
+    def _assert_same(self, generated: Path, committed: Path):
+        if generated.is_dir():
+            names = sorted(path.name for path in generated.iterdir() if path.is_file())
+            committed_names = sorted(path.name for path in committed.iterdir() if path.is_file())
+            self.assertEqual(names, committed_names, committed)
+            for name in names:
+                self.assertTrue(
+                    filecmp.cmp(generated / name, committed / name, shallow=False),
+                    name,
+                )
+            return
+        self.assertTrue(filecmp.cmp(generated, committed, shallow=False), committed)
+
+
+def _render_pairs(pairs: list[list[str]]) -> str:
+    if not pairs:
+        return "[]"
+    return "[" + ", ".join(f'("{site}", "{target}")' for site, target in pairs) + "]"
+
+
+if __name__ == "__main__":
+    unittest.main()
