@@ -1,10 +1,11 @@
 """Resolve references the same way ``NzLaw.Basic`` does.
 
 Each reference is given the index of its target. The status is read back
-from that index with one lookup and one id comparison. Out of range, or a
-different id at that index, is ``absent``. This module is the Python twin
-of the Lean functions. The kernel checks the emitted claims; these
-functions build the claims and the defect report.
+from that index with one lookup and one id comparison. The index is a
+hint: if the row there does not carry the target, the whole list is
+searched, and only a target that no row carries is ``absent``. This
+module is the Python twin of the Lean functions. The kernel checks the
+emitted claims; these functions build the claims and the defect report.
 """
 
 from __future__ import annotations
@@ -49,12 +50,21 @@ def corpus_indexes(instruments: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def _lookup(rows: list[dict], position: int, target: str, field: str, status_of) -> str:
-    if position < 0 or position >= len(rows):
+    """Twin of the Lean ``resolve*`` functions: the position is a hint.
+
+    If the row at the hint does not carry the target, every row is
+    searched, so a wrong position cannot make an existing target look
+    absent. An empty target is always absent.
+    """
+
+    if not target:
         return "absent"
-    row = rows[position]
-    if row[field] != target:
-        return "absent"
-    return status_of[row["status"]]
+    if 0 <= position < len(rows) and rows[position][field] == target:
+        return status_of[rows[position]["status"]]
+    for row in rows:
+        if row[field] == target:
+            return status_of[row["status"]]
+    return "absent"
 
 
 def host_refs(instrument: dict) -> list[dict]:

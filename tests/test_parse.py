@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument  # noqa: E402
+from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument, statuses_agree  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
 from nzlaw.generate import _header  # noqa: E402
 from nzlaw.report import build_report, render_markdown  # noqa: E402
@@ -179,6 +179,32 @@ class ParseTests(unittest.TestCase):
         faults = defect_lists([document])
         self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent"])
         self.assertEqual([row["reason"] for row in faults["external_unverified_refs"]], ["no-target-document"])
+
+    def test_a_false_absent_claim_is_rejected_whatever_the_position(self):
+        # AUDIT-1 A7: target S1 exists at index 0 but is claimed absent at an
+        # out-of-range index. The check must search, not trust the position.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="P" stage="in-force">
+              <cover><title>Probe</title></cover>
+              <body>
+                <prov id="S1"><label>1</label>
+                  <prov.body><para><text>Text.</text></para></prov.body>
+                </prov>
+                <prov id="S2"><label>2</label>
+                  <prov.body><para><text>See <intref href="S1">section 1</intref>.</text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        rows_i, rows_p = corpus_indexes([document])
+        resolved = resolve_instrument(document, rows_i, rows_p)
+        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+        forged = {**resolved, "int_refs": [{**resolved["int_refs"][0], "position": 99, "status": "absent"}]}
+        self.assertFalse(statuses_agree(forged, document, rows_i, rows_p))
+        wrong_hint = {**resolved, "int_refs": [{**resolved["int_refs"][0], "position": 1, "status": "live"}]}
+        self.assertTrue(statuses_agree(wrong_hint, document, rows_i, rows_p))
 
     def test_reference_outside_the_corpus_is_unverified_not_dangling(self):
         host = parse(

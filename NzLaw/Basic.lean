@@ -8,7 +8,9 @@ each reference carries the index of its target in the list it must
 resolve in, and the kernel checks that index with one list lookup
 and one comparison. A scan of the whole list per reference ran out
 of memory on the largest Canadian instruments, so the position is
-the scaling device. This skeleton keeps it.
+the scaling device. This skeleton keeps it, as a hint only: when the
+row at the hint does not carry the target, the lookup searches the
+whole list, so `absent` is proved, not assumed (`resolveProv_absent`).
 
 New Zealand provision labels are alphanumeric (`5A`, `12(1)(a)(ii)`),
 so a provision's identity is its context (`body` or `sch1`), its
@@ -131,24 +133,135 @@ def instrStatusOf : InstrStatus → TargetStatus
   | .repealed => .repealed
   | .notInForce => .notInForce
 
-/-- Look a provision id up at `position`. Out of range, or a different
-    id at that index, is `absent`. -/
+/-! ### Lookups
+
+The generator gives every reference the index of its target. That index
+is only a hint. If the row at the hint does not carry the target id, the
+whole list is searched. So a wrong or out-of-range index can never make a
+target that exists look `absent`: `absent` is returned only when no row
+carries the id, and the theorems `resolveProv_absent` and friends below
+prove that for every list. An empty target names nothing and is always
+`absent`. The search costs a full pass, but only for references whose
+hint misses, which for a correct generator are the truly absent ones. -/
+
+/-- Search `provs` for a provision with id `target`. -/
+def searchProv (provs : List Prov) (target : String) : TargetStatus :=
+  if target == "" then .absent else
+  match provs.find? (fun p => p.id == target) with
+  | some p => provStatusOf p.status
+  | none => .absent
+
+/-- Search the instrument rows for `target`. -/
+def searchInstr (rows : List InstrRow) (target : String) : TargetStatus :=
+  if target == "" then .absent else
+  match rows.find? (fun r => r.id == target) with
+  | some r => instrStatusOf r.status
+  | none => .absent
+
+/-- Search the corpus provision rows for the key `target`. -/
+def searchProvRow (rows : List ProvRow) (target : String) : TargetStatus :=
+  if target == "" then .absent else
+  match rows.find? (fun r => r.key == target) with
+  | some r => provStatusOf r.status
+  | none => .absent
+
+/-- Look a provision id up, using `position` as a hint. A miss at the
+    hint falls back to `searchProv`. -/
 def resolveProv (provs : List Prov) (position : Nat) (target : String) : TargetStatus :=
+  if target == "" then .absent else
   match provs[position]? with
-  | none => .absent
-  | some p => if p.id == target then provStatusOf p.status else .absent
+  | some p => if p.id == target then provStatusOf p.status else searchProv provs target
+  | none => searchProv provs target
 
-/-- Look an instrument id up at `position`. -/
+/-- Look an instrument id up, using `position` as a hint. -/
 def resolveInstr (rows : List InstrRow) (position : Nat) (target : String) : TargetStatus :=
+  if target == "" then .absent else
   match rows[position]? with
-  | none => .absent
-  | some r => if r.id == target then instrStatusOf r.status else .absent
+  | some r => if r.id == target then instrStatusOf r.status else searchInstr rows target
+  | none => searchInstr rows target
 
-/-- Look a corpus provision key up at `position`. -/
+/-- Look a corpus provision key up, using `position` as a hint. -/
 def resolveProvRow (rows : List ProvRow) (position : Nat) (target : String) : TargetStatus :=
+  if target == "" then .absent else
   match rows[position]? with
-  | none => .absent
-  | some r => if r.key == target then provStatusOf r.status else .absent
+  | some r => if r.key == target then provStatusOf r.status else searchProvRow rows target
+  | none => searchProvRow rows target
+
+theorem provStatusOf_ne_absent (s : ProvStatus) : provStatusOf s ≠ .absent := by
+  cases s <;> decide
+
+theorem instrStatusOf_ne_absent (s : InstrStatus) : instrStatusOf s ≠ .absent := by
+  cases s <;> decide
+
+/-- Soundness of `absent`: whatever the hint, if the lookup says `absent`
+    then no provision in the list carries the target id. -/
+theorem resolveProv_absent {provs : List Prov} {position : Nat} {target : String}
+    (h : resolveProv provs position target = .absent) : ∀ p ∈ provs, p.id ≠ target ∨ target = "" := by
+  intro p hp
+  by_cases he : target = ""
+  · exact Or.inr he
+  · refine Or.inl ?_
+    have hs : searchProv provs target = .absent := by
+      unfold resolveProv at h
+      simp only [he, beq_iff_eq, if_false] at h
+      split at h
+      · split at h
+        · exact absurd h (provStatusOf_ne_absent _)
+        · exact h
+      · exact h
+    unfold searchProv at hs
+    simp only [he, beq_iff_eq, if_false] at hs
+    split at hs
+    · exact absurd hs (provStatusOf_ne_absent _)
+    · rename_i hn
+      have := List.find?_eq_none.mp hn p hp
+      simpa using this
+
+/-- Soundness of `absent` for instrument rows. -/
+theorem resolveInstr_absent {rows : List InstrRow} {position : Nat} {target : String}
+    (h : resolveInstr rows position target = .absent) : ∀ r ∈ rows, r.id ≠ target ∨ target = "" := by
+  intro r hr
+  by_cases he : target = ""
+  · exact Or.inr he
+  · refine Or.inl ?_
+    have hs : searchInstr rows target = .absent := by
+      unfold resolveInstr at h
+      simp only [he, beq_iff_eq, if_false] at h
+      split at h
+      · split at h
+        · exact absurd h (instrStatusOf_ne_absent _)
+        · exact h
+      · exact h
+    unfold searchInstr at hs
+    simp only [he, beq_iff_eq, if_false] at hs
+    split at hs
+    · exact absurd hs (instrStatusOf_ne_absent _)
+    · rename_i hn
+      have := List.find?_eq_none.mp hn r hr
+      simpa using this
+
+/-- Soundness of `absent` for corpus provision rows. -/
+theorem resolveProvRow_absent {rows : List ProvRow} {position : Nat} {target : String}
+    (h : resolveProvRow rows position target = .absent) : ∀ r ∈ rows, r.key ≠ target ∨ target = "" := by
+  intro r hr
+  by_cases he : target = ""
+  · exact Or.inr he
+  · refine Or.inl ?_
+    have hs : searchProvRow rows target = .absent := by
+      unfold resolveProvRow at h
+      simp only [he, beq_iff_eq, if_false] at h
+      split at h
+      · split at h
+        · exact absurd h (provStatusOf_ne_absent _)
+        · exact h
+      · exact h
+    unfold searchProvRow at hs
+    simp only [he, beq_iff_eq, if_false] at hs
+    split at hs
+    · exact absurd hs (provStatusOf_ne_absent _)
+    · rename_i hn
+      have := List.find?_eq_none.mp hn r hr
+      simpa using this
 
 def intResolved (i : Instr) (r : IntRef) : TargetStatus :=
   resolveProv i.provs r.position r.target
@@ -269,6 +382,38 @@ theorem kernelSample_ext_repealed_prov :
 
 theorem kernelSample_ext_repealed_instr :
     extRepealedInstr kernelSampleInstrRows kernelSample = [("body:1", "OLD")] := by
+  decide
+
+/-! Regression for the audit probe (AUDIT-1, A7). Provision `S1` exists at
+    index 0, but the claim says it is absent, at an out-of-range index.
+    Before the hint-and-search lookup the kernel accepted
+    `intDangling auditProbe = [("body:2", "S1")]`. Now the claim is
+    rejected and the reference resolves as live. -/
+
+def auditProbe : Instr where
+  id := "P"
+  title := "Audit probe"
+  kind := "act"
+  status := .inForce
+  provs := [Prov.mk "body" ["1"] "1" "S1" .live "en-NZ"]
+  defs := []
+  intRefs := [IntRef.mk "body:2" "S1" 99 .absent]
+  extRefs := [ExtRef.mk "body:2" "OTHER" 7 "OTHER#P" 9 .absent .absent]
+
+theorem auditProbe_false_absent_claim_rejected :
+    intStatusAgrees auditProbe = false := by
+  decide
+
+theorem auditProbe_not_dangling : intDangling auditProbe = [] := by
+  decide
+
+theorem auditProbe_ext_false_absent_claims_rejected :
+    extStatusAgrees kernelSampleInstrRows kernelSampleProvRows auditProbe = false := by
+  decide
+
+theorem auditProbe_ext_not_dangling :
+    extDanglingInstr kernelSampleInstrRows auditProbe = [] ∧
+      extDanglingProv kernelSampleProvRows auditProbe = [] := by
   decide
 
 end NzLaw
