@@ -16,6 +16,7 @@ from nzlaw.fetch import (  # noqa: E402
     DAILY_LIMIT,
     WINDOW_LIMIT,
     WINDOW_SECONDS,
+    ApiError,
     BotChallenge,
     Cache,
     DailyLimitError,
@@ -179,6 +180,30 @@ class FetchTests(unittest.TestCase):
             self.assertFalse(sends("https://api.legislation.govt.nz:8443/v0/works/"))
             self.assertFalse(sends("https://api.legislation.govt.nz:bad/v0/works/"))
             self.assertFalse(sends("ftp://api.legislation.govt.nz/v0/works/"))
+
+    def test_error_messages_never_contain_the_key(self):
+        key = "secret-key-0123456789"
+
+        def echo(url, headers):
+            # The key straddles the 200-character cut of the error detail.
+            return HttpResponse(502, ("x" * 190 + headers.get("X-Api-Key", "")).encode(), {})
+
+        def bounce(url, headers):
+            if url.endswith("/jump"):
+                return HttpResponse(302, b"", {"Location": f"/gone?echo={headers['X-Api-Key']}"})
+            return HttpResponse(404, b"not found", {})
+
+        for transport in (echo, bounce):
+            with TemporaryDirectory() as tmp:
+                client = LegislationClient(
+                    key, Cache(Path(tmp)), RateLimiter(Path(tmp) / "rate.json"), transport=transport
+                )
+                with self.assertRaises(ApiError) as caught:
+                    client.get_json("/v0/jump")
+                message = str(caught.exception)
+                self.assertNotIn("secret-key", message)
+                self.assertIn("[redacted]", message)
+                self.assertNotIn("secret-key", caught.exception.url)
 
     def test_choose_latest_uses_the_greatest_iso_date(self):
         chosen = choose_latest_version(

@@ -262,23 +262,29 @@ class LegislationClient:
             headers["X-Api-Key"] = self.api_key
         return headers
 
+    def _redact(self, text: str) -> str:
+        """Remove the key from text that may reach an error message."""
+        return text.replace(self.api_key, "[redacted]")
+
     def _once(self, url: str, accept: str) -> HttpResponse:
         cached = self.cache.get(url)
         if cached is not None:
             return HttpResponse(200, cached, {"X-Cache": "hit"})
         self.limiter.acquire()
         response = self.transport(url, self._headers(url, accept))
+        shown = self._redact(url)
         if response.status == 202:
-            raise BotChallenge(url)
+            raise BotChallenge(shown)
         if response.status == 401:
-            raise ApiError(401, url, "missing or invalid API key")
+            raise ApiError(401, shown, "missing or invalid API key")
         if response.status == 429:
-            raise ApiError(429, url, "server rate limit")
+            raise ApiError(429, shown, "server rate limit")
         if response.status in {301, 302, 303, 307, 308}:
             return response
         if response.status != 200:
-            detail = response.body[:200].decode("utf-8", "replace")
-            raise ApiError(response.status, url, detail)
+            # Redact before truncating, so a cut cannot leave part of the key.
+            detail = self._redact(response.body.decode("utf-8", "replace"))[:200]
+            raise ApiError(response.status, shown, detail)
         self.cache.put(url, response.body)
         return response
 
@@ -292,9 +298,9 @@ class LegislationClient:
                 return response
             location = response.headers.get("Location") or response.headers.get("location")
             if not location:
-                raise ApiError(response.status, current, "redirect without Location")
+                raise ApiError(response.status, self._redact(current), "redirect without Location")
             current = urllib.parse.urljoin(current, location)
-        raise ApiError(0, url, "too many redirects")
+        raise ApiError(0, self._redact(url), "too many redirects")
 
     def get_json(self, path: str, query: dict | None = None) -> dict:
         query = {k: v for k, v in (query or {}).items() if v is not None}
