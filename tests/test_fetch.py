@@ -149,6 +149,37 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(seen[0][1]["X-Api-Key"], "secret-key")
             self.assertNotIn("X-Api-Key", seen[1][1])
 
+    def test_key_is_sent_only_over_https_to_the_api_host_and_port(self):
+        with TemporaryDirectory() as tmp:
+            seen = []
+
+            def transport(url, headers):
+                seen.append((url, dict(headers)))
+                if url.startswith("https://"):
+                    return HttpResponse(302, b"", {"Location": "http://api.legislation.govt.nz/plain"})
+                return HttpResponse(200, b"<act/>", {})
+
+            client = LegislationClient(
+                "secret-key",
+                Cache(Path(tmp)),
+                RateLimiter(Path(tmp) / "rate.json"),
+                transport=transport,
+            )
+            client._get("https://api.legislation.govt.nz/jump", "application/xml")
+            self.assertEqual(seen[0][1]["X-Api-Key"], "secret-key")
+            self.assertEqual(seen[1][0], "http://api.legislation.govt.nz/plain")
+            self.assertNotIn("X-Api-Key", seen[1][1])
+
+            def sends(url: str) -> bool:
+                return "X-Api-Key" in client._headers(url, "application/json")
+
+            self.assertTrue(sends("https://api.legislation.govt.nz/v0/works/"))
+            self.assertTrue(sends("https://api.legislation.govt.nz:443/v0/works/"))
+            self.assertFalse(sends("http://api.legislation.govt.nz/v0/works/"))
+            self.assertFalse(sends("https://api.legislation.govt.nz:8443/v0/works/"))
+            self.assertFalse(sends("https://api.legislation.govt.nz:bad/v0/works/"))
+            self.assertFalse(sends("ftp://api.legislation.govt.nz/v0/works/"))
+
     def test_choose_latest_uses_the_greatest_iso_date(self):
         chosen = choose_latest_version(
             [

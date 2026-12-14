@@ -2,8 +2,9 @@
 
 The official API is https://api.legislation.govt.nz/v0. A key is required
 (``NZ_LEGISLATION_API_KEY``). The key is sent only as the ``X-Api-Key``
-header, and only to the API host. It is never put in a query string, a
-cache key, or a request to any other host.
+header, and only over https to the API's host and port. It is never put
+in a query string, a cache key, a plain-http request (a redirect to http
+included), or a request to any other host or port.
 
 Documented limits, enforced locally before a request is sent:
 
@@ -205,8 +206,21 @@ def urllib_transport(url: str, headers: dict, timeout: float = 60) -> HttpRespon
         return HttpResponse(error.code, error.read(), dict(error.headers))
 
 
-def _host(url: str) -> str | None:
-    return urllib.parse.urlparse(url).hostname
+def _origin(url: str) -> tuple[str, str | None, int | None] | None:
+    """``(scheme, host, port)`` with the default port filled in.
+
+    Returns None when the port is not a number, so no key is sent there.
+    """
+
+    parts = urllib.parse.urlparse(url)
+    try:
+        port = parts.port
+    except ValueError:
+        return None
+    scheme = parts.scheme.lower()
+    if port is None:
+        port = {"https": 443, "http": 80}.get(scheme)
+    return scheme, parts.hostname, port
 
 
 class LegislationClient:
@@ -237,9 +251,14 @@ class LegislationClient:
         limiter = RateLimiter(Path(cache_dir) / "rate-limit.json")
         return cls(api_key=key, cache=cache, limiter=limiter, **kwargs)
 
+    def _sends_key(self, url: str) -> bool:
+        """True only for https on the API's own host and port."""
+        origin = _origin(url)
+        return origin is not None and origin[0] == "https" and origin == _origin(self.base_url)
+
     def _headers(self, url: str, accept: str) -> dict:
         headers = {"User-Agent": USER_AGENT, "Accept": accept}
-        if _host(url) == _host(self.base_url):
+        if self._sends_key(url):
             headers["X-Api-Key"] = self.api_key
         return headers
 
