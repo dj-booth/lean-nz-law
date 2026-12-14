@@ -145,6 +145,22 @@ STRUCTURAL_TARGETS = LABELLED | AMEND_GROUPS | frozenset(
     }
 )
 
+# Unlabelled elements that give a reference its site when no labelled
+# provision encloses it. 1,023 host intrefs, 881 host extrefs and 267 host
+# Act citations in the 25 pilot Acts sit only in these: table cells
+# (entry), schedules' empowering provisions, schedule.misc, headings,
+# Part-level text, forms and preambles (review N02, AUDIT-1 A6). They are
+# host references unless a non-host block encloses them. ``body`` and
+# ``schedule`` reset the container: the context then names the site.
+SITE_CONTAINERS = frozenset(
+    {
+        "part", "subpart", "crosshead", "head1", "head2", "head3", "head4", "head5",
+        "form", "preamble", "long-title", "entry", "empowering-prov", "schedule.misc",
+    }
+)
+# Parts of an instrument outside its body and schedules; their name is the site.
+OUTER_PARTS = frozenset({"cover", "front", "end"})
+
 HEAD_LEVELS = {"head1": 1, "head2": 2, "head3": 3, "head4": 4, "head5": 5}
 # Scope steps are "<kind>:<id>"; labels never contain a colon.
 HEAD_STEP = re.compile(r"head([1-5]):")
@@ -226,6 +242,11 @@ class State:
     # schedule container (``schedule.amendments`` and its groups). A group
     # element is then a host target although its contents are not.
     group_host: bool = True
+    # The innermost unlabelled element that names a reference's site when
+    # no labelled provision encloses it (a table cell, a schedule's
+    # empowering provision, a Part heading, a form: review N02, AUDIT-1 A6).
+    container: str = ""
+    container_id: str | None = None
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -437,6 +458,32 @@ def site_of(state: State) -> str:
     return state.ctx + ":" + "/".join(state.path)
 
 
+def container_site(state: State) -> str:
+    """The site of a reference that no labelled provision encloses:
+    ``sch1#empowering-prov``, ``sch52#entry``, ``body#part:3``, ``front``."""
+
+    if state.container in OUTER_PARTS:
+        return state.container
+    if not state.container:
+        return state.ctx
+    return state.ctx + "#" + state.container
+
+
+def with_container(el: ET.Element, tag: str, state: State) -> State:
+    if tag in {"body", "schedule"}:
+        return replace(state, container="", container_id=el.get("id"))
+    if tag in OUTER_PARTS:
+        return replace(state, container=tag, container_id=el.get("id"))
+    if tag not in SITE_CONTAINERS:
+        return state
+    name = tag
+    if tag in {"part", "subpart", "form"}:
+        label = direct_text(el, "label")
+        if label:
+            name = f"{tag}:{label}"
+    return replace(state, container=name, container_id=el.get("id"))
+
+
 def _check_href_bearing(el: ET.Element) -> None:
     tag = local(el.tag)
     if tag in REFERENCE_KINDS:
@@ -491,7 +538,9 @@ def parse_instrument(
             return
         operative = st.host and st.block == "operative"
         if el is not root and tag not in STRUCTURAL_TARGETS:
-            non_targets.append({"id": ident, "kind": tag, "host": operative, "block": st.block})
+            # The status matters for a defined term (a def-term is the target
+            # of a defined-term link) and is recorded for every element.
+            non_targets.append({"id": ident, "kind": tag, "host": operative, "block": st.block, "status": st.status})
             return
         targets.append(
             {
@@ -531,7 +580,18 @@ def parse_instrument(
 
     def add_ref(el: ET.Element, state: State, stack: list[dict]) -> None:
         node = stack[-1] if stack else None
-        host = state.host and (node["host"] if node else False)
+        if node is not None:
+            host = state.host and node["host"]
+            site = node["site"]
+            site_id = node["record"]["id"] if node["record"] else None
+        else:
+            # No labelled provision encloses the reference: its site is the
+            # innermost container (a table cell, an empowering provision, a
+            # heading), and it is host text unless a non-host block encloses
+            # it (review N02; before, all of these were dropped as non-host).
+            host = state.host and state.block == "operative"
+            site = container_site(state)
+            site_id = state.container_id
         tag = local(el.tag)
         refs.append(
             {
@@ -544,8 +604,8 @@ def parse_instrument(
                 # Real extref elements carry only an id; the Act they point
                 # into is named, if at all, by the words after the citation.
                 "cited_act": cited_act(el, parent_map()) if tag in {"intref", "extref"} else None,
-                "site": node["site"] if node else "frontmatter",
-                "site_id": node["record"]["id"] if node and node["record"] else None,
+                "site": site,
+                "site_id": site_id,
                 "host": host,
                 "block": state.block,
                 "site_status": state.status,
@@ -556,6 +616,7 @@ def parse_instrument(
         tag = local(el.tag)
         _check_href_bearing(el)
         state = apply_block(el, state)
+        state = with_container(el, tag, state)
         own_deletion = deletion_status_of(el)
         status, _ = combine_status(state.status, own_deletion)
         if status != state.status:
