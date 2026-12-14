@@ -90,6 +90,11 @@ def resolve_instrument(
 
 
 def _find_prov(provs: list[dict], target: str) -> tuple[int, str]:
+    # An empty target names nothing. It must not match a provision that
+    # has no id, so it is absent (and the Lean lookup agrees: the claimed
+    # position is out of range).
+    if not target:
+        return len(provs), "absent"
     for index, prov in enumerate(provs):
         if prov["id"] == target:
             return index, PROV_STATUS[prov["status"]]
@@ -101,7 +106,7 @@ def _resolve_ext(ref: dict, instr_rows: list[dict], prov_rows: list[dict]) -> di
     href = ref["href"] or ""
     instr_pos = len(instr_rows)
     instr_status = "absent"
-    for index, row in enumerate(instr_rows):
+    for index, row in enumerate(instr_rows if document else []):
         if row["id"] == document:
             instr_pos = index
             instr_status = INSTR_STATUS[row["status"]]
@@ -109,7 +114,7 @@ def _resolve_ext(ref: dict, instr_rows: list[dict], prov_rows: list[dict]) -> di
     key = prov_key(document, href) if document else href
     prov_pos = len(prov_rows)
     prov_status = "absent"
-    if instr_status != "absent":
+    if instr_status != "absent" and href:
         for index, row in enumerate(prov_rows):
             if row["instr_id"] == document and row["id"] == href:
                 prov_pos = index

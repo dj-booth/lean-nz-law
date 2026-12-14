@@ -148,6 +148,36 @@ class ParseTests(unittest.TestCase):
         self.assertEqual([row["ids"] for row in duplicates], [["D-BAD-a1", "D-BAD-a2"]])
         self.assertEqual(duplicates[0]["scope"], "4/1/def:D-BAD/a")
 
+    def test_empty_target_never_resolves_to_an_id_less_element(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act stage="in-force">
+              <cover><title>No root id</title></cover>
+              <body>
+                <prov><label>1</label>
+                  <prov.body><para><text>A provision with no id.</text></para></prov.body>
+                </prov>
+                <prov id="P2"><label>2</label>
+                  <prov.body><para><text>
+                    See <intref>section 9</intref> and <extref href="">an Act</extref>.
+                  </text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual(document["id"], "")
+        rows_i, rows_p = corpus_indexes([document])
+        resolved = resolve_instrument(document, rows_i, rows_p)
+        self.assertEqual([(ref["target"], ref["status"]) for ref in resolved["int_refs"]], [("", "absent")])
+        self.assertEqual(
+            [(ref["instr_status"], ref["prov_status"]) for ref in resolved["ext_refs"]],
+            [("absent", "absent")],
+        )
+        faults = defect_lists([document])
+        self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent"])
+        self.assertEqual([row["reason"] for row in faults["external_unverified_refs"]], ["no-target-document"])
+
     def test_reference_outside_the_corpus_is_unverified_not_dangling(self):
         host = parse(
             """<?xml version="1.0"?>
