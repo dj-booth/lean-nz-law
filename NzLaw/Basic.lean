@@ -26,11 +26,12 @@ this library is not an official version of any legislation.
 
 namespace NzLaw
 
-/-- Whether a provision is in force, repealed/revoked/expired/spent,
-    or not yet in force. -/
+/-- Whether a provision is in force, repealed or revoked, expired or
+    spent, or not yet in force. Expired is kept apart from repealed. -/
 inductive ProvStatus where
   | live
   | repealed
+  | expired
   | notInForce
   deriving DecidableEq, Repr
 
@@ -44,19 +45,21 @@ inductive InstrStatus where
 
 /-- What a lookup actually found.
     `absent` is a dangling reference.
-    `repealed` is a reference whose target exists and is repealed,
-    revoked, expired, or spent.
+    `repealed` is a reference whose target exists and is repealed or
+    revoked; `expired` one whose target exists and is expired or spent.
     `notInForce` is carried so a not-in-force target is not reported
-    as dangling or repealed. -/
+    as dangling, repealed or expired. -/
 inductive TargetStatus where
   | live
   | repealed
+  | expired
   | absent
   | notInForce
   deriving DecidableEq, Repr
 
-/-- One labelled provision node: a section/clause (`prov`), a
-    subsection (`subprov`), or a paragraph (`label-para`).
+/-- One reference target: any element of the instrument that carries a
+    PCO id (a section, subsection or paragraph, and also a Part, subpart,
+    schedule, heading, form, preamble or definition).
     `path` is the label path inside `ctx`, for example
     `["12", "1", "a", "ii"]`. `id` is the PCO id. -/
 structure Prov where
@@ -126,6 +129,7 @@ structure ProvRow where
 def provStatusOf : ProvStatus → TargetStatus
   | .live => .live
   | .repealed => .repealed
+  | .expired => .expired
   | .notInForce => .notInForce
 
 def instrStatusOf : InstrStatus → TargetStatus
@@ -287,11 +291,15 @@ def intDangling (i : Instr) : List (String × String) :=
   i.intRefs.filterMap fun r =>
     if intResolved i r == .absent then some (r.site, r.target) else none
 
-/-- Internal references whose target provision is repealed, revoked,
-    expired, or spent. -/
+/-- Internal references whose target is repealed or revoked. -/
 def intRepealed (i : Instr) : List (String × String) :=
   i.intRefs.filterMap fun r =>
     if intResolved i r == .repealed then some (r.site, r.target) else none
+
+/-- Internal references whose target is expired or spent. -/
+def intExpired (i : Instr) : List (String × String) :=
+  i.intRefs.filterMap fun r =>
+    if intResolved i r == .expired then some (r.site, r.target) else none
 
 /-- External references whose target instrument is not in the corpus. -/
 def extDanglingInstr (rows : List InstrRow) (i : Instr) : List (String × String) :=
@@ -303,11 +311,15 @@ def extDanglingProv (rows : List ProvRow) (i : Instr) : List (String × String) 
   i.extRefs.filterMap fun r =>
     if extProvResolved rows r == .absent then some (r.site, r.provTarget) else none
 
-/-- External references whose target provision is repealed, revoked,
-    expired, or spent. -/
+/-- External references whose target is repealed or revoked. -/
 def extRepealedProv (rows : List ProvRow) (i : Instr) : List (String × String) :=
   i.extRefs.filterMap fun r =>
     if extProvResolved rows r == .repealed then some (r.site, r.provTarget) else none
+
+/-- External references whose target is expired or spent. -/
+def extExpiredProv (rows : List ProvRow) (i : Instr) : List (String × String) :=
+  i.extRefs.filterMap fun r =>
+    if extProvResolved rows r == .expired then some (r.site, r.provTarget) else none
 
 /-- External references whose target instrument is repealed, expired,
     or spent. A live provision inside a repealed instrument is still

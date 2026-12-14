@@ -13,11 +13,12 @@ import re
 from pathlib import Path
 
 from nzlaw import DISCLAIMER, MIXED_NOTE, SYNTHETIC_NOTE
-from nzlaw.faults import corpus_indexes, lean_faults, resolve_instrument
+from nzlaw.faults import CorpusIndex, corpus_indexes, lean_faults, resolve_instrument, targets_of
 
 PROV_LEAN = {
     "live": "ProvStatus.live",
     "repealed": "ProvStatus.repealed",
+    "expired": "ProvStatus.expired",
     "not-in-force": "ProvStatus.notInForce",
 }
 INSTR_LEAN = {
@@ -28,6 +29,7 @@ INSTR_LEAN = {
 TARGET_LEAN = {
     "live": "TargetStatus.live",
     "repealed": "TargetStatus.repealed",
+    "expired": "TargetStatus.expired",
     "absent": "TargetStatus.absent",
     "not-in-force": "TargetStatus.notInForce",
 }
@@ -96,7 +98,7 @@ def emit_instrument(instrument: dict, resolved: dict) -> str:
     module = module_name(instrument["id"])
     name = def_name(module)
     prov_lines = []
-    for prov in instrument["provisions"]:
+    for prov in targets_of(instrument):
         prov_lines.append(
             "    Prov.mk {ctx} {path} {label} {pid} {status} {lang}".format(
                 ctx=lean_string(prov["ctx"]),
@@ -181,6 +183,7 @@ def emit_shard(shard_index: int, items: list[tuple[dict, dict, str, str]]) -> st
             ("int_status", f"intStatusAgrees {name} = true"),
             ("int_dangling", f"intDangling {name} = {_pairs(faults['int_dangling'])}"),
             ("int_repealed", f"intRepealed {name} = {_pairs(faults['int_repealed'])}"),
+            ("int_expired", f"intExpired {name} = {_pairs(faults['int_expired'])}"),
             (
                 "ext_status",
                 f"extStatusAgrees corpusInstrIndex corpusProvIndex {name} = true",
@@ -196,6 +199,10 @@ def emit_shard(shard_index: int, items: list[tuple[dict, dict, str, str]]) -> st
             (
                 "ext_repealed_prov",
                 f"extRepealedProv corpusProvIndex {name} = {_pairs(faults['ext_repealed_prov'])}",
+            ),
+            (
+                "ext_expired_prov",
+                f"extExpiredProv corpusProvIndex {name} = {_pairs(faults['ext_expired_prov'])}",
             ),
             (
                 "ext_repealed_instr",
@@ -279,9 +286,10 @@ def generate(instruments: list[dict], out_root: Path, max_refs: int = 10_000) ->
         stale.unlink()
 
     instr_rows, prov_rows = corpus_indexes(instruments)
+    index = CorpusIndex(instr_rows, prov_rows)
     prepared = []
     for instrument in instruments:
-        resolved = resolve_instrument(instrument, instr_rows, prov_rows)
+        resolved = resolve_instrument(instrument, instr_rows, prov_rows, index)
         module = module_name(instrument["id"])
         name = def_name(module)
         weight = len(resolved["int_refs"]) + len(resolved["ext_refs"])

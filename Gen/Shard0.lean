@@ -22,6 +22,10 @@ theorem dlmSynHost_int_repealed :
     intRepealed dlmSynHost = [("body:8", "DLM-H-7")] := by
   decide
 
+theorem dlmSynHost_int_expired :
+    intExpired dlmSynHost = [] := by
+  decide
+
 theorem dlmSynHost_ext_status :
     extStatusAgrees corpusInstrIndex corpusProvIndex dlmSynHost = true := by
   decide
@@ -36,6 +40,10 @@ theorem dlmSynHost_ext_dangling_prov :
 
 theorem dlmSynHost_ext_repealed_prov :
     extRepealedProv corpusProvIndex dlmSynHost = [("body:10", "DLM-SYN-OTHER#DLM-C-4")] := by
+  decide
+
+theorem dlmSynHost_ext_expired_prov :
+    extExpiredProv corpusProvIndex dlmSynHost = [] := by
   decide
 
 theorem dlmSynHost_ext_repealed_instr :
@@ -54,6 +62,10 @@ theorem dlmSynOther_int_repealed :
     intRepealed dlmSynOther = [] := by
   decide
 
+theorem dlmSynOther_int_expired :
+    intExpired dlmSynOther = [] := by
+  decide
+
 theorem dlmSynOther_ext_status :
     extStatusAgrees corpusInstrIndex corpusProvIndex dlmSynOther = true := by
   decide
@@ -68,6 +80,10 @@ theorem dlmSynOther_ext_dangling_prov :
 
 theorem dlmSynOther_ext_repealed_prov :
     extRepealedProv corpusProvIndex dlmSynOther = [] := by
+  decide
+
+theorem dlmSynOther_ext_expired_prov :
+    extExpiredProv corpusProvIndex dlmSynOther = [] := by
   decide
 
 theorem dlmSynOther_ext_repealed_instr :
@@ -86,6 +102,10 @@ theorem dlmSynRepealed_int_repealed :
     intRepealed dlmSynRepealed = [] := by
   decide
 
+theorem dlmSynRepealed_int_expired :
+    intExpired dlmSynRepealed = [] := by
+  decide
+
 theorem dlmSynRepealed_ext_status :
     extStatusAgrees corpusInstrIndex corpusProvIndex dlmSynRepealed = true := by
   decide
@@ -100,6 +120,10 @@ theorem dlmSynRepealed_ext_dangling_prov :
 
 theorem dlmSynRepealed_ext_repealed_prov :
     extRepealedProv corpusProvIndex dlmSynRepealed = [] := by
+  decide
+
+theorem dlmSynRepealed_ext_expired_prov :
+    extExpiredProv corpusProvIndex dlmSynRepealed = [] := by
   decide
 
 theorem dlmSynRepealed_ext_repealed_instr :

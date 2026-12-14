@@ -56,6 +56,7 @@
     "DLM-NOPE-AMEND",
     "DLM-NOPE-SCHAM"
   ],
+  "expired_provision_refs": [],
   "lean": {
     "ext_dangling_instr": [["body:10", "DLM-NOT-IN-CORPUS"]],
     "ext_dangling_prov": [
@@ -63,11 +64,13 @@
       ["body:10", "DLM-NOT-IN-CORPUS#DLM-GHOST"]
     ],
     "ext_repealed_instr": [["body:10", "DLM-SYN-REPEALED"]],
+    "ext_expired_prov": [],
     "ext_repealed_prov": [["body:10", "DLM-SYN-OTHER#DLM-C-4"]],
     "int_dangling": [
       ["body:6/1/a/ii", "DLM-NOPE"],
       ["sch1:2", "DLM-H-SCH1-9"]
     ],
+    "int_expired": [],
     "int_repealed": [["body:8", "DLM-H-7"]]
   },
   "repealed_instrument_refs": [

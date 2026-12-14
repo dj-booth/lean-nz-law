@@ -12,6 +12,7 @@ def dlmSynRepealed : Instr where
   kind := "act"
   status := InstrStatus.repealed
   provs := [
+    Prov.mk "body" [] "" "DLM-SYN-REPEALED" ProvStatus.live "en-NZ",
     Prov.mk "body" ["3"] "3" "DLM-P-3" ProvStatus.live "en-NZ"
   ]
   defs := []

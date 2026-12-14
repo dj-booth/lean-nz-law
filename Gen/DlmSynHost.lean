@@ -12,12 +12,16 @@ def dlmSynHost : Instr where
   kind := "act"
   status := InstrStatus.inForce
   provs := [
+    Prov.mk "body" [] "" "DLM-SYN-HOST" ProvStatus.live "en-NZ",
+    Prov.mk "body" [] "1" "DLM-H-PART1" ProvStatus.live "en-NZ",
     Prov.mk "body" ["1"] "1" "DLM-H-1" ProvStatus.live "en-NZ",
     Prov.mk "body" ["4"] "4" "DLM-H-4" ProvStatus.live "en-NZ",
+    Prov.mk "body" ["4"] "" "DLM-H-DEF-ACT" ProvStatus.live "en-NZ",
     Prov.mk "body" ["5A"] "5A" "DLM-H-5A" ProvStatus.live "en-NZ",
     Prov.mk "body" ["5A", "1"] "1" "DLM-H-5A-1" ProvStatus.live "en-NZ",
     Prov.mk "body" ["5A", "1", "a"] "a" "DLM-H-5A-1-a" ProvStatus.live "en-NZ",
     Prov.mk "body" ["5A", "1", "a", "ii"] "ii" "DLM-H-5A-1-a-ii" ProvStatus.live "en-NZ",
+    Prov.mk "body" ["5A"] "" "HN-5A" ProvStatus.live "en-NZ",
     Prov.mk "body" ["6"] "6" "DLM-H-6" ProvStatus.live "en-NZ",
     Prov.mk "body" ["6", "1"] "1" "DLM-H-6-1" ProvStatus.live "en-NZ",
     Prov.mk "body" ["6", "1", "a"] "a" "DLM-H-6-1-a" ProvStatus.live "en-NZ",
@@ -29,24 +33,28 @@ def dlmSynHost : Instr where
     Prov.mk "body" ["9"] "9" "DLM-H-9" ProvStatus.notInForce "en-NZ",
     Prov.mk "body" ["10"] "10" "DLM-H-10" ProvStatus.live "en-NZ",
     Prov.mk "body" ["11"] "11" "DLM-H-11" ProvStatus.live "en-NZ",
+    Prov.mk "body" ["11", "3A"] "3A" "DLM-INS-3A" ProvStatus.live "en-NZ",
     Prov.mk "body" ["12"] "12" "DLM-H-12" ProvStatus.live "mi-NZ",
+    Prov.mk "sch1" [] "1" "DLM-H-SCH1" ProvStatus.live "en-NZ",
     Prov.mk "sch1" ["1"] "1" "DLM-H-SCH1-1" ProvStatus.live "en-NZ",
-    Prov.mk "sch1" ["2"] "2" "DLM-H-SCH1-2" ProvStatus.live "en-NZ"
+    Prov.mk "sch1" ["2"] "2" "DLM-H-SCH1-2" ProvStatus.live "en-NZ",
+    Prov.mk "sch2" [] "2" "DLM-H-SCH2" ProvStatus.live "en-NZ",
+    Prov.mk "sch2" ["1"] "1" "DLM-AMSCH-1" ProvStatus.live "en-NZ"
   ]
   defs := ["Act"]
   intRefs := [
-    IntRef.mk "body:1" "DLM-H-9" 14 TargetStatus.notInForce,
-    IntRef.mk "body:5A/1" "DLM-H-6" 6 TargetStatus.live,
-    IntRef.mk "body:6/1/a/ii" "DLM-NOPE" 20 TargetStatus.absent,
-    IntRef.mk "body:6/1/a/ii" "DLM-H-5A-1-a-ii" 5 TargetStatus.live,
-    IntRef.mk "body:8" "DLM-H-7" 11 TargetStatus.repealed,
-    IntRef.mk "sch1:1" "DLM-H-1" 0 TargetStatus.live,
-    IntRef.mk "sch1:2" "DLM-H-SCH1-9" 20 TargetStatus.absent
+    IntRef.mk "body:1" "DLM-H-9" 18 TargetStatus.notInForce,
+    IntRef.mk "body:5A/1" "DLM-H-6" 10 TargetStatus.live,
+    IntRef.mk "body:6/1/a/ii" "DLM-NOPE" 28 TargetStatus.absent,
+    IntRef.mk "body:6/1/a/ii" "DLM-H-5A-1-a-ii" 8 TargetStatus.live,
+    IntRef.mk "body:8" "DLM-H-7" 15 TargetStatus.repealed,
+    IntRef.mk "sch1:1" "DLM-H-1" 2 TargetStatus.live,
+    IntRef.mk "sch1:2" "DLM-H-SCH1-9" 28 TargetStatus.absent
   ]
   extRefs := [
-    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-9" 21 TargetStatus.live TargetStatus.live,
-    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-4" 20 TargetStatus.live TargetStatus.repealed,
-    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-MISSING" 23 TargetStatus.live TargetStatus.absent,
-    ExtRef.mk "body:10" "DLM-SYN-REPEALED" 2 "DLM-SYN-REPEALED#DLM-P-3" 22 TargetStatus.repealed TargetStatus.live,
-    ExtRef.mk "body:10" "DLM-NOT-IN-CORPUS" 3 "DLM-NOT-IN-CORPUS#DLM-GHOST" 23 TargetStatus.absent TargetStatus.absent
+    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-9" 30 TargetStatus.live TargetStatus.live,
+    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-4" 29 TargetStatus.live TargetStatus.repealed,
+    ExtRef.mk "body:10" "DLM-SYN-OTHER" 1 "DLM-SYN-OTHER#DLM-C-MISSING" 33 TargetStatus.live TargetStatus.absent,
+    ExtRef.mk "body:10" "DLM-SYN-REPEALED" 2 "DLM-SYN-REPEALED#DLM-P-3" 32 TargetStatus.repealed TargetStatus.live,
+    ExtRef.mk "body:10" "DLM-NOT-IN-CORPUS" 3 "DLM-NOT-IN-CORPUS#DLM-GHOST" 33 TargetStatus.absent TargetStatus.absent
   ]

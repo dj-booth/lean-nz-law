@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument, statuses_agree  # noqa: E402
-from nzlaw.parse_xml import parse_instrument  # noqa: E402
+from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
 from nzlaw.generate import _header  # noqa: E402
 from nzlaw.report import build_report, render_markdown  # noqa: E402
 
@@ -95,9 +95,11 @@ class ParseTests(unittest.TestCase):
         self.assertEqual([prov["path"] for prov in document["provisions"]], [["6AA"]])
         self.assertEqual(document["refs"][0]["site"], "body:6AA")
 
-    def test_unknown_deletion_status_counts_as_repealed(self):
-        document = parse(
-            """<?xml version="1.0"?>
+    def test_unknown_deletion_status_fails_loudly(self):
+        # Review N16: unseen values are refused, not guessed. (PR #2 pinned
+        # "any unknown value means repealed"; the real data has only
+        # repealed, expired and not-in-force.)
+        xml = """<?xml version="1.0"?>
             <act id="A" stage="in-force">
               <cover><title>Tiny</title></cover>
               <body>
@@ -107,9 +109,42 @@ class ParseTests(unittest.TestCase):
               </body>
             </act>
             """
+        with self.assertRaises(UnknownMarkup):
+            parse(xml)
+
+    def test_expired_is_its_own_status_and_unseen_quote_values_fail(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1"><label>1</label>
+                  <prov.body><para><text>See <intref href="P2">section 2</intref>
+                    and <intref href="P3">section 3</intref>.</text></para></prov.body>
+                </prov>
+                <prov id="P2" deletion-status="expired"><label>2</label>
+                  <prov.body><para><text>Expired.</text></para></prov.body>
+                </prov>
+                <prov id="P3" deletion-status="spent"><label>3</label>
+                  <prov.body><para><text>Spent.</text></para></prov.body>
+                </prov>
+                <prov id="P4" quote="2"><label>4</label>
+                  <prov.body><para><text><intref href="NOPE">x</intref></text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
         )
-        self.assertEqual(document["provisions"][0]["status"], "repealed")
-        self.assertEqual(document["provisions"][0]["deletion_status"], "withdrawn")
+        self.assertEqual([p["status"] for p in document["provisions"]], ["live", "expired", "expired"])
+        faults = defect_lists([document])
+        self.assertEqual(faults["repealed_provision_refs"], [])
+        self.assertEqual([row["target_id"] for row in faults["expired_provision_refs"]], ["P2", "P3"])
+        # quote="2" (seen 20 times in the Income Tax Act) is quoted text, not host text.
+        self.assertEqual(faults["dangling_refs"], [])
+        with self.assertRaises(UnknownMarkup):
+            parse('<act id="A"><body><prov id="P" quote="maybe"><label>1</label></prov></body></act>')
+        with self.assertRaises(UnknownMarkup):
+            parse('<act id="A"><body><prov id="P"><label>1</label><link href="X">s 2</link></prov></body></act>')
 
     def test_paragraphs_of_different_definitions_are_not_duplicates(self):
         document = parse(
@@ -179,6 +214,79 @@ class ParseTests(unittest.TestCase):
         faults = defect_lists([document])
         self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent"])
         self.assertEqual([row["reason"] for row in faults["external_unverified_refs"]], ["no-target-document"])
+
+    def test_every_id_bearing_element_is_a_reference_target(self):
+        # Review N09 / AUDIT-1 A2: real intrefs point at Parts (694), subparts
+        # (1,006), schedules (785), schedule head1 groups (86), amendment
+        # groups (19), forms (8) and preambles (2). All must resolve.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Targets</title></cover>
+              <front><preamble id="PRE"><heading>Preamble</heading></preamble></front>
+              <body>
+                <part id="PT1"><label>1</label><heading>One</heading>
+                  <subpart id="SP1"><label>1</label><heading>Sub</heading>
+                    <prov id="S1"><label>1</label><prov.body><para><text>
+                      See <intref href="PT1">Part 1</intref>, <intref href="SP1">subpart 1</intref>,
+                      <intref href="SCH1">Schedule 1</intref>, <intref href="H1">Part 1 of Schedule 1</intref>,
+                      <intref href="G1">the amendments</intref>, <intref href="F1">form 1</intref>,
+                      <intref href="PRE">the preamble</intref>, <intref href="PT2">Part 2</intref>
+                      and <intref href="NOPE">nothing</intref>.
+                    </text></para></prov.body></prov>
+                  </subpart>
+                </part>
+                <part id="PT2" deletion-status="repealed"><label>2</label><heading>Two</heading></part>
+              </body>
+              <schedule.group>
+                <schedule id="SCH1"><label>1</label><heading>Sch</heading>
+                  <schedule.misc><head1 id="H1"><label>Part 1</label><heading>H</heading></head1></schedule.misc>
+                </schedule>
+                <schedule id="SCH2"><label>2</label><heading>Amendments</heading>
+                  <schedule.amendments><schedule.amendments.group1 id="G1"><heading>G</heading>
+                  </schedule.amendments.group1></schedule.amendments>
+                </schedule>
+                <schedule id="SCH3"><label>3</label><heading>Forms</heading>
+                  <schedule.forms><form id="F1"><label>1</label><heading>Form</heading></form></schedule.forms>
+                </schedule>
+              </schedule.group>
+            </act>
+            """
+        )
+        rows_i, rows_p = corpus_indexes([document])
+        resolved = resolve_instrument(document, rows_i, rows_p)
+        self.assertEqual(
+            [(ref["target"], ref["status"]) for ref in resolved["int_refs"]],
+            [("PT1", "live"), ("SP1", "live"), ("SCH1", "live"), ("H1", "live"), ("G1", "live"),
+             ("F1", "live"), ("PRE", "live"), ("PT2", "repealed"), ("NOPE", "absent")],
+        )
+        kinds = {target["id"]: target["kind"] for target in document["targets"]}
+        self.assertEqual(kinds["H1"], "head1")
+        self.assertEqual(kinds["G1"], "schedule.amendments.group1")
+        self.assertFalse(next(t for t in document["targets"] if t["id"] == "G1")["host"])
+        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+
+    def test_references_nested_inside_a_reference_are_read(self):
+        # Income Tax Act 2007 s CD 41(5) (real markup, ids kept): an intref
+        # wraps inserted words that hold two more intrefs. Every version of
+        # the parser before this one stopped at the outer element and lost
+        # the reference to section RM 4.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force"><cover><title>Nested</title></cover><body>
+            <prov id="DLM1512670"><label>CD 41</label><prov.body><subprov><label>5</label><para>
+            <text>The refund is made despite <citation jurisdiction="nz"><intref href="DLM1520416"
+            id="DLM1527141">sections <insertwords><citation jurisdiction="nz"><intref href="DLM1520416"
+            id="LMS1591874">RM 2</intref> and <intref href="DLM1520420" id="LMS1591875">RM 4</intref>
+            </citation></insertwords></intref></citation> (which relate to refunds of excess tax).</text>
+            </para></subprov></prov.body></prov></body></act>
+            """
+        )
+        self.assertEqual(
+            [(ref["ref_id"], ref["href"]) for ref in document["refs"]],
+            [("DLM1527141", "DLM1520416"), ("LMS1591874", "DLM1520416"), ("LMS1591875", "DLM1520420")],
+        )
+        self.assertEqual({t["id"] for t in document["targets"]} >= {"LMS1591874", "LMS1591875"}, True)
 
     def test_a_false_absent_claim_is_rejected_whatever_the_position(self):
         # AUDIT-1 A7: target S1 exists at index 0 but is claimed absent at an

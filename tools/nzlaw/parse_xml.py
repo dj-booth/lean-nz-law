@@ -1,26 +1,38 @@
 """Parse one PCO LENZ legislation document into normalized JSON.
 
 The walk follows the element names in the PCO guide (LENZ 16, September
-2015). It does not validate against the DTD. Fixtures in this repository
-are synthetic documents that use those element names; they are not PCO
-output.
+2015) and the markup measured on 25 real PCO Acts (docs/PILOT-claude.md).
+It does not validate against the DTD.
 
 Host operative provisions are ``prov``, ``subprov``, and ``label-para``
 nodes that are not inside amending text, quotations, amendment schedules,
-history or editorial notes, examples, or footnotes. References inside
-those blocks are kept on the document with ``host: false`` so they are
-not charged to the host instrument. That split is the Canadian project's
-main false-positive lesson (reprinted and quoted text).
+history, compare or reprint notes, editorial notes, examples, footnotes,
+or old-Act skeletons. References inside those blocks are kept on the
+document with ``host: false`` so they are not charged to the host
+instrument. That split is the Canadian project's main false-positive
+lesson (reprinted and quoted text).
+
+Every element that carries an ``id`` is a reference target, whatever its
+tag (``targets``). Real ``intref`` elements point at Parts, subparts,
+schedules, headings, forms and preambles as well as sections, so a
+target index of labelled provisions only reports all of those as
+dangling (review finding N09).
 
 A provision's identity is ``(ctx, label path, PCO id)``. ``ctx`` is
 ``body`` or ``sch`` plus the schedule label. The path is the chain of
 labels (``5A``, then ``1``, then ``a``, then ``ii``). An empty label
 does not add a path step: this parser does not invent the implicit
-subsection ``(1)`` the DTD guide mentions for single-subprovision sections.
+subsection ``(1)`` the DTD guide mentions for single-subprovision sections
+(PCO marks that case with ``<label denominator="no"/>``).
 
 Each record also carries a numbering ``scope``: the label path plus one
-``def:<id>`` step per enclosing ``def-para``. Paragraph labels restart in
-every definition, so the duplicate-label check compares scopes, not paths.
+step per enclosing element that restarts numbering (a definition, a
+schedule Part, a schedule heading group, a form, a table cell, a formula
+variable). The duplicate-label check compares scopes, not paths.
+
+Unknown values of ``deletion-status``, ``quote`` and ``in.amend``, and an
+``href`` on an element this parser does not know, raise ``UnknownMarkup``
+instead of being guessed (review findings N01, N16, N24).
 """
 
 from __future__ import annotations
@@ -33,10 +45,25 @@ from nzlaw import SCHEMA_VERSION
 
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 
-# Presence of deletion-status means the structure was deleted (DTD 8.7.1),
-# except the value not-in-force, which the Act/Reg value table lists
-# separately and which is not a repeal.
-REPEALED_DELETION = {"repealed", "revoked", "expired", "spent"}
+
+class UnknownMarkup(ValueError):
+    """The document uses an attribute value or element this parser has not seen."""
+
+
+# deletion-status values. repealed, expired and not-in-force occur in the 25
+# pilot Acts; revoked and spent are documented for secondary legislation.
+DELETION_STATUS = {
+    "repealed": "repealed",
+    "revoked": "repealed",
+    "expired": "expired",
+    "spent": "expired",
+    "not-in-force": "not-in-force",
+}
+
+# quote="1" and quote="2" occur (8,237 and 20 times). Any value except "0"
+# marks quoted text. Other values are refused until someone has looked.
+QUOTE_VALUES = {"0": False, "1": True, "2": True}
+IN_AMEND_VALUES = {"0": False, "no": False, "false": False, "1": True, "yes": True, "true": True}
 
 NON_HOST_TAGS = {
     "amend": "amend",
@@ -54,9 +81,34 @@ NON_HOST_TAGS = {
     "notes": "history",
     "example": "example",
     "footnote": "footnote",
+    # Real PCO markup (pilot): compare notes to earlier law, reprint notes,
+    # and outlines of earlier Acts kept in <end> (Income Tax Act).
+    "cf": "compare-note",
+    "reprint.note": "reprint-note",
+    "reprint.notes": "reprint-note",
+    "cover.reprint-note": "reprint-note",
+    "end.reprint-note": "reprint-note",
+    "skeletons": "skeleton",
+    "skeleton.act": "skeleton",
+    # The cover repeats the title and reprint information.
+    "cover": "cover",
+}
+
+# Elements that carry an href, and what kind of reference each is.
+REFERENCE_KINDS = {
+    "intref": "internal",
+    "extref": "external",
+    "leg-title": "act-citation",
+    "term": "defined-term",
+    "amending-provision": "amending-provision",
+    "pageref": "page-reference",
 }
 
 LABELLED = {"prov", "subprov", "label-para"}
+
+HEAD_LEVELS = {"head1": 1, "head2": 2, "head3": 3, "head4": 4, "head5": 5}
+# Scope steps are "<kind>:<id>"; labels never contain a colon.
+HEAD_STEP = re.compile(r"head([1-5]):")
 
 TREE_TAGS = LABELLED | {
     "part",
@@ -77,7 +129,6 @@ TREE_TAGS = LABELLED | {
     "example",
 }
 
-SKIP_WALK = {"cover"}
 YEAR_NUMBER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\)")
 
 
@@ -92,7 +143,8 @@ def xml_lang(el: ET.Element) -> str | None:
 
 
 def collapse(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    # U+FEFF sits between labels in real citation text ("14(2)﻿(b)").
+    return re.sub(r"\s+", " ", text.replace("﻿", "")).strip()
 
 
 def direct_text(el: ET.Element, tag: str) -> str:
@@ -124,9 +176,7 @@ class State:
     ctx: str = "body"
     path: tuple[str, ...] = ()
     # The numbering scope: the label path plus one step per enclosing
-    # def-para. Paragraph labels restart inside every definition, so
-    # paragraph (a) of two definitions in one section shares a path but
-    # not a scope. Only the duplicate-label check uses it.
+    # element that restarts numbering. Only the duplicate-label check uses it.
     scope: tuple[str, ...] = ()
     host: bool = True
     block: str = "operative"
@@ -134,17 +184,36 @@ class State:
     lang: str = "en-NZ"
 
 
+def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
+    raw = el.get(attr)
+    if raw is None:
+        return False
+    value = raw.strip().lower()
+    if value == "":
+        return False
+    if value not in values:
+        raise UnknownMarkup(
+            f"<{local(el.tag)} {attr}={raw!r}> (id {el.get('id')!r}): unseen value; "
+            "add it to the parser's table after checking what it means"
+        )
+    return values[value]
+
+
 def apply_block(el: ET.Element, state: State) -> State:
     tag = local(el.tag)
     host = state.host
     block = state.block
+    quoted = _flag(el, "quote", QUOTE_VALUES)
+    amended = _flag(el, "in.amend", IN_AMEND_VALUES)
+    if not host:
+        return state
     if tag in NON_HOST_TAGS:
         host = False
         block = NON_HOST_TAGS[tag]
-    elif host and (el.get("quote") or "").strip():
+    elif quoted:
         host = False
         block = "quote"
-    elif host and (el.get("in.amend") or "").strip().lower() in {"1", "true", "yes"}:
+    elif amended:
         host = False
         block = "amend"
     if host == state.host and block == state.block:
@@ -152,25 +221,39 @@ def apply_block(el: ET.Element, state: State) -> State:
     return replace(state, host=host, block=block)
 
 
+def deletion_status_of(el: ET.Element) -> str | None:
+    raw = el.get("deletion-status")
+    if raw is None:
+        return None
+    if raw not in DELETION_STATUS:
+        raise UnknownMarkup(
+            f"<{local(el.tag)} deletion-status={raw!r}> (id {el.get('id')!r}): unseen value"
+        )
+    return raw
+
+
 def combine_status(inherited: str, raw: str | None) -> tuple[str, str | None]:
     """Return ``(status, raw deletion-status)``.
 
-    A repealed ancestor stays repealed. ``not-in-force`` is its own status.
-    Any other present value is treated as deleted, because the DTD says the
-    attribute's presence means the structure was deleted.
+    A repealed or expired ancestor stays in force for the whole subtree.
+    Otherwise the element's own value decides. ``expired`` is kept apart
+    from ``repealed`` (review finding N16).
     """
 
-    if inherited == "repealed":
-        return "repealed", raw
+    if inherited in {"repealed", "expired"}:
+        return inherited, raw
     if raw is None:
         return inherited, None
-    if raw == "not-in-force":
-        return "not-in-force", raw
-    return "repealed", raw
+    return DELETION_STATUS[raw], raw
 
 
 def instrument_status(root: ET.Element) -> tuple[str, str | None, str | None]:
-    terminated = root.get("terminated")
+    """Real PCO roots carry ``date.terminated`` ("nulldate" while the Act is
+    live). The synthetic fixtures use ``terminated`` and ``stage``."""
+
+    terminated = root.get("terminated") or root.get("date.terminated")
+    if terminated in {"nulldate", ""}:
+        terminated = None
     stage = root.get("stage")
     if terminated:
         return "repealed", stage, terminated
@@ -259,6 +342,18 @@ def site_of(state: State) -> str:
     return state.ctx + ":" + "/".join(state.path)
 
 
+def _check_href_bearing(el: ET.Element) -> None:
+    tag = local(el.tag)
+    if tag in REFERENCE_KINDS:
+        return
+    for name in el.attrib:
+        if "href" in local(name).lower():
+            raise UnknownMarkup(
+                f"<{tag} {local(name)}=...> (id {el.get('id')!r}): an element this parser does not "
+                "read carries a link; it would be dropped silently"
+            )
+
+
 def parse_instrument(
     raw: str | bytes,
     source_path: str,
@@ -281,13 +376,35 @@ def parse_instrument(
         title = direct_text(root, "title")
 
     number = root.get("act.no") or root.get("sr.no") or root.get("bill.no")
-    state = State(lang=xml_lang(root) or "en-NZ")
+    root_lang = xml_lang(root) or "en-NZ"
+    state = State(lang=root_lang)
     provisions: list[dict] = []
     non_host_provisions: list[dict] = []
+    targets: list[dict] = []
     refs: list[dict] = []
     defs: list[str] = []
     tree: list[dict] = []
     def_para_seq = [0]
+    scope_seq = [0]
+
+    def add_target(el: ET.Element, tag: str, st: State, label: str) -> None:
+        targets.append(
+            {
+                "id": el.get("id"),
+                "kind": tag,
+                "ctx": st.ctx,
+                "path": list(st.path),
+                "label": label,
+                "status": st.status,
+                "deletion_status": el.get("deletion-status"),
+                "host": st.host and st.block == "operative",
+                "block": st.block,
+                "lang": st.lang,
+            }
+        )
+
+    if root.get("id"):
+        add_target(root, local(root.tag), state, "")
 
     def nearest_host(stack: list[dict]) -> dict | None:
         for entry in reversed(stack):
@@ -298,28 +415,47 @@ def parse_instrument(
     def add_ref(el: ET.Element, state: State, stack: list[dict]) -> None:
         node = stack[-1] if stack else None
         host = state.host and (node["host"] if node else False)
+        tag = local(el.tag)
         refs.append(
             {
-                "kind": local(el.tag),
+                "kind": tag,
+                "ref_kind": REFERENCE_KINDS[tag],
                 "href": el.get("href") or "",
+                "ref_id": el.get("id"),
                 "document": el.get("document"),
                 "text": collapse("".join(el.itertext())),
                 "site": node["site"] if node else "frontmatter",
                 "site_id": node["record"]["id"] if node and node["record"] else None,
                 "host": host,
                 "block": state.block,
+                "site_status": state.status,
             }
         )
 
     def walk(el: ET.Element, state: State, tree_parent: list[dict], stack: list[dict]) -> None:
         tag = local(el.tag)
-        if tag in SKIP_WALK:
-            return
-        if tag in {"intref", "extref"}:
-            add_ref(el, state, stack)
-            return
+        _check_href_bearing(el)
         state = apply_block(el, state)
+        own_deletion = deletion_status_of(el)
+        status, _ = combine_status(state.status, own_deletion)
+        if status != state.status:
+            state = replace(state, status=status)
+        lang = xml_lang(el)
+        if lang and lang != state.lang:
+            state = replace(state, lang=lang)
+        if tag in REFERENCE_KINDS:
+            if el.get("id"):
+                add_target(el, tag, state, "")
+            add_ref(el, state, stack)
+            # A reference can contain inserted words that hold further
+            # references (Income Tax Act s CD 41(5): an intref wraps two
+            # more). Those are references too, so the walk goes on.
+            for child in list(el):
+                walk(child, state, tree_parent, stack)
+            return
         if tag == "history-note":
+            if el.get("id"):
+                add_target(el, tag, state, "")
             note = parse_history_note(el)
             host_rec = nearest_host(stack)
             if host_rec is not None:
@@ -329,7 +465,11 @@ def parse_instrument(
             return
         if tag == "schedule":
             label = direct_text(el, "label")
-            ctx = "sch" + re.sub(r"\s+", "", label) if label else "sch"
+            if label:
+                ctx = "sch" + re.sub(r"\s+", "", label)
+            else:
+                # An unlabelled schedule gets its own context (review N20).
+                ctx = "sch#" + (el.get("id") or str(len(tree_parent)))
             node = {
                 "kind": "schedule",
                 "id": el.get("id"),
@@ -340,8 +480,9 @@ def parse_instrument(
             }
             tree_parent.append(node)
             child_state = replace(state, ctx=ctx, path=(), scope=())
-            for child in list(el):
-                walk(child, child_state, node["children"], stack)
+            if el.get("id"):
+                add_target(el, tag, child_state, label)
+            walk_children(el, child_state, node["children"], stack)
             return
         if tag == "def-para":
             if state.host and state.block == "operative":
@@ -367,27 +508,34 @@ def parse_instrument(
             children_target = tree_parent
         stack2 = stack
         child_state = state
+        if tag in {"part", "subpart"} and state.ctx != "body":
+            # Clause numbering restarts in each Part of a schedule. In the
+            # body, section numbers run on across Parts.
+            child_state = replace(child_state, scope=child_state.scope + ("part:" + (el.get("id") or tag),))
+        if tag in {"variable-def", "entry", "form"}:
+            # Formula variables, table cells and forms hold their own (a)/(i) lists.
+            scope_seq[0] += 1
+            child_state = replace(child_state, scope=child_state.scope + (f"{tag}:{el.get('id') or scope_seq[0]}",))
         if tag in LABELLED:
             label = direct_text(el, "label")
             path = state.path + (label,) if label else state.path
-            scope = state.scope + (label,) if label else state.scope
-            status, deletion = combine_status(state.status, el.get("deletion-status"))
-            lang = xml_lang(el) or state.lang
-            child_state = replace(state, path=path, scope=scope, status=status, lang=lang)
-            if label:
+            scope = child_state.scope + (label,) if label else child_state.scope
+            child_state = replace(child_state, path=path, scope=scope)
+            if label or (tag == "prov" and el.get("id")):
                 record = {
                     "id": el.get("id") or "",
+                    "kind": tag,
                     "ctx": child_state.ctx,
                     "path": list(path),
                     "scope": list(scope),
                     "label": label,
                     "heading": direct_text(el, "heading") or None,
-                    "status": status,
-                    "deletion_status": deletion,
-                    "lang": lang,
+                    "status": child_state.status,
+                    "deletion_status": el.get("deletion-status"),
+                    "lang": child_state.lang,
                     "host": child_state.host and child_state.block == "operative",
                     "block": child_state.block,
-                    "maori_spans": maori_spans(el, lang),
+                    "maori_spans": maori_spans(el, child_state.lang),
                     "history": [],
                 }
                 if record["host"]:
@@ -401,11 +549,28 @@ def parse_instrument(
                         "record": record,
                     }
                 ]
-        for child in list(el):
-            walk(child, child_state, children_target, stack2)
+            if el.get("id"):
+                add_target(el, tag, child_state, label)
+        elif el.get("id"):
+            add_target(el, tag, child_state, direct_text(el, "label"))
+        walk_children(el, child_state, children_target, stack2)
 
-    for child in list(root):
-        walk(child, state, tree, [])
+    def walk_children(el: ET.Element, child_state: State, children_target: list[dict], stack: list[dict]) -> None:
+        for child in list(el):
+            ctag = local(child.tag)
+            if ctag in HEAD_LEVELS:
+                # head1..head5 restart numbering for what follows them, up to
+                # the next heading of the same or a higher level (pilot rule).
+                # head1 and head2 also contain provisions; head3-5 do not.
+                level = HEAD_LEVELS[ctag]
+                kept = tuple(
+                    step for step in child_state.scope
+                    if not ((m := HEAD_STEP.match(step)) and int(m.group(1)) >= level)
+                )
+                child_state = replace(child_state, scope=kept + (f"head{level}:{child.get('id') or scope_seq[0]}",))
+            walk(child, child_state, children_target, stack)
+
+    walk_children(root, state, tree, [])
 
     api_block = {
         "work_id": None,
@@ -428,12 +593,13 @@ def parse_instrument(
         "stage": stage,
         "terminated": terminated,
         "status": status,
-        "lang": xml_lang(root) or "en-NZ",
+        "lang": root_lang,
         "date_as_at": root.get("date.as.at"),
         "api": api_block,
         "defs": defs,
         "provisions": provisions,
         "non_host_provisions": non_host_provisions,
+        "targets": targets,
         "refs": refs,
         "tree": tree,
     }

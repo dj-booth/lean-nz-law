@@ -48,6 +48,7 @@
       "scope": "8"
     }
   ],
+  "expired_provision_refs": [],
   "external_unverified_refs": [
     {
       "document": "DLM-NOT-IN-CORPUS",

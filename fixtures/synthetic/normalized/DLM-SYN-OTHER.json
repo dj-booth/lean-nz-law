@@ -22,6 +22,7 @@
       "history": [],
       "host": true,
       "id": "DLM-C-4",
+      "kind": "prov",
       "label": "4",
       "lang": "en-NZ",
       "maori_spans": [],
@@ -41,6 +42,7 @@
       "history": [],
       "host": true,
       "id": "DLM-C-9",
+      "kind": "prov",
       "label": "9",
       "lang": "en-NZ",
       "maori_spans": [],
@@ -58,6 +60,48 @@
   "source_path": "fixtures/synthetic/synth-other-act.xml",
   "stage": "in-force",
   "status": "in-force",
+  "targets": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-SYN-OTHER",
+      "kind": "act",
+      "label": "",
+      "lang": "en-NZ",
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "repealed",
+      "host": true,
+      "id": "DLM-C-4",
+      "kind": "prov",
+      "label": "4",
+      "lang": "en-NZ",
+      "path": [
+        "4"
+      ],
+      "status": "repealed"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-C-9",
+      "kind": "prov",
+      "label": "9",
+      "lang": "en-NZ",
+      "path": [
+        "9"
+      ],
+      "status": "live"
+    }
+  ],
   "terminated": null,
   "title": "Synthetic Other Act 2010",
   "tree": [

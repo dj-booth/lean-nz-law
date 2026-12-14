@@ -12,6 +12,7 @@ def dlmSynOther : Instr where
   kind := "act"
   status := InstrStatus.inForce
   provs := [
+    Prov.mk "body" [] "" "DLM-SYN-OTHER" ProvStatus.live "en-NZ",
     Prov.mk "body" ["4"] "4" "DLM-C-4" ProvStatus.repealed "en-NZ",
     Prov.mk "body" ["9"] "9" "DLM-C-9" ProvStatus.live "en-NZ"
   ]

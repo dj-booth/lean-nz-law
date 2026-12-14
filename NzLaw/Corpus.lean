@@ -13,12 +13,16 @@ def corpusInstrIndex : List InstrRow := [
 ]
 
 def corpusProvIndex : List ProvRow := [
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-SYN-HOST" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-PART1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-4" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-DEF-ACT" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-5A" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-5A-1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-5A-1-a" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-5A-1-a-ii" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#HN-5A" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-6" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-6-1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-6-1-a" ProvStatus.live,
@@ -30,11 +34,17 @@ def corpusProvIndex : List ProvRow := [
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-9" ProvStatus.notInForce,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-10" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-11" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-INS-3A" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-12" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-SCH1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-SCH1-1" ProvStatus.live,
   ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-SCH1-2" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-H-SCH2" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-HOST" "DLM-SYN-HOST#DLM-AMSCH-1" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-OTHER" "DLM-SYN-OTHER#DLM-SYN-OTHER" ProvStatus.live,
   ProvRow.mk "DLM-SYN-OTHER" "DLM-SYN-OTHER#DLM-C-4" ProvStatus.repealed,
   ProvRow.mk "DLM-SYN-OTHER" "DLM-SYN-OTHER#DLM-C-9" ProvStatus.live,
+  ProvRow.mk "DLM-SYN-REPEALED" "DLM-SYN-REPEALED#DLM-SYN-REPEALED" ProvStatus.live,
   ProvRow.mk "DLM-SYN-REPEALED" "DLM-SYN-REPEALED#DLM-P-3" ProvStatus.live
 ]
 

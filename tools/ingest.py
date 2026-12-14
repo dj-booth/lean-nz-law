@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nzlaw.fetch import BotChallenge, FetchError  # noqa: E402
 from nzlaw.ingest import IngestError, ingest_api_work, ingest_files  # noqa: E402
+from nzlaw.parse_xml import UnknownMarkup  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -40,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         for path in ingest_files(args.inputs, args.out, args.classification):
             print(path)
         return 0
-    except (BotChallenge, FetchError, IngestError) as error:
+    except (BotChallenge, FetchError, IngestError, UnknownMarkup) as error:
         print(error, file=sys.stderr)
         return 2
 

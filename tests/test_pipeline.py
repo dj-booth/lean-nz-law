@@ -112,6 +112,7 @@ class PipelineTests(unittest.TestCase):
             "dangling_refs",
             "external_unverified_refs",
             "repealed_provision_refs",
+            "expired_provision_refs",
             "repealed_instrument_refs",
             "duplicate_labels",
         ):
@@ -150,9 +151,11 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(lean_faults(other_resolved), {
                 "int_dangling": [],
                 "int_repealed": [],
+                "int_expired": [],
                 "ext_dangling_instr": [],
                 "ext_dangling_prov": [],
                 "ext_repealed_prov": [],
+                "ext_expired_prov": [],
                 "ext_repealed_instr": [],
             })
 

@@ -22,6 +22,7 @@
       "history": [],
       "host": true,
       "id": "DLM-P-3",
+      "kind": "prov",
       "label": "3",
       "lang": "en-NZ",
       "maori_spans": [],
@@ -39,6 +40,34 @@
   "source_path": "fixtures/synthetic/synth-repealed-act.xml",
   "stage": "reprint",
   "status": "repealed",
+  "targets": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-SYN-REPEALED",
+      "kind": "act",
+      "label": "",
+      "lang": "en-NZ",
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-P-3",
+      "kind": "prov",
+      "label": "3",
+      "lang": "en-NZ",
+      "path": [
+        "3"
+      ],
+      "status": "live"
+    }
+  ],
   "terminated": "repealed",
   "title": "Synthetic Principal Act 1999",
   "tree": [
