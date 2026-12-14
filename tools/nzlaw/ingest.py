@@ -20,10 +20,18 @@ from nzlaw.fetch import (
 from nzlaw.parse_xml import parse_instrument
 
 
+class IngestError(Exception):
+    """Ingest refused to continue (for example, two inputs collide)."""
+
+
+def instrument_path(document: dict, out_dir: Path) -> Path:
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", document["id"]).strip("._") or "instrument"
+    return out_dir / f"{name}.json"
+
+
 def dump_instrument(document: dict, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
-    name = re.sub(r"[^A-Za-z0-9._-]+", "_", document["id"]).strip("._") or "instrument"
-    path = out_dir / f"{name}.json"
+    path = instrument_path(document, out_dir)
     path.write_text(
         json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
@@ -58,9 +66,20 @@ def ingest_files(
     classification: str | None = None,
 ) -> list[Path]:
     written = []
+    sources: dict[Path, Path] = {}
     for path in iter_xml_files(inputs):
         text = path.read_text(encoding="utf-8")
         document = parse_instrument(text, _portable_path(path), classification)
+        target = instrument_path(document, out_dir)
+        if target in sources:
+            # Two inputs would write the same JSON file (the same root id,
+            # an empty id, or ids that differ only in punctuation). The
+            # second would silently replace the first.
+            raise IngestError(
+                f"{path} and {sources[target]} both normalize to {target.name} "
+                f"(root id {document['id']!r}); refusing to overwrite one instrument with another"
+            )
+        sources[target] = path
         written.append(dump_instrument(document, out_dir))
     return written
 

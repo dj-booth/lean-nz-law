@@ -18,8 +18,9 @@ from nzlaw.faults import (  # noqa: E402
     resolve_instrument,
     statuses_agree,
 )
-from nzlaw.generate import generate, load_instruments, shard_instruments  # noqa: E402
-from nzlaw.ingest import ingest_files  # noqa: E402
+from nzlaw.generate import GenerateError, generate, load_instruments, shard_instruments  # noqa: E402
+from nzlaw.ingest import IngestError, ingest_files  # noqa: E402
+from nzlaw.parse_xml import parse_instrument  # noqa: E402
 from nzlaw.report import build_report  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +154,30 @@ class PipelineTests(unittest.TestCase):
                 "ext_repealed_prov": [],
                 "ext_repealed_instr": [],
             })
+
+    def test_colliding_ids_are_refused_not_overwritten(self):
+        def xml(ident: str) -> str:
+            return (
+                f'<?xml version="1.0"?><act id="{ident}" stage="in-force"><cover><title>T {ident}</title></cover>'
+                '<body><prov id="S1"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov></body></act>'
+            )
+
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "src"
+            src.mkdir()
+            (src / "a.xml").write_text(xml("act:1"), encoding="utf-8")
+            (src / "b.xml").write_text(xml("act/1"), encoding="utf-8")
+            with self.assertRaises(IngestError):
+                ingest_files([src], Path(tmp) / "out")
+
+        documents = [
+            parse_instrument(xml(ident), f"{ident}.xml", classification="synthetic")
+            for ident in ("DLM-1", "DLM1")
+        ]
+        with TemporaryDirectory() as tmp:
+            with self.assertRaises(GenerateError):
+                generate(documents, Path(tmp))
+            self.assertFalse((Path(tmp) / "Gen").exists())
 
     def test_shard_budget_splits_whole_instruments(self):
         weights = [("host", 12), ("other", 0), ("repealed", 0)]

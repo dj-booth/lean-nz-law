@@ -208,6 +208,35 @@ def emit_shard(shard_index: int, items: list[tuple[dict, dict, str, str]]) -> st
     return text if text.endswith("\n") else text + "\n"
 
 
+class GenerateError(Exception):
+    """The corpus cannot be emitted without losing an instrument."""
+
+
+def check_unique_names(instruments: list[dict]) -> None:
+    """Refuse a corpus where two instruments share an id or a Lean module.
+
+    ``module_name`` keeps only letters and digits and folds case, so
+    ``DLM-1``, ``DLM1`` and ``dlm_1`` are all ``Dlm1``. Two instruments
+    with one module name would overwrite one file, and the shard would
+    check one instrument's claims against the other's data.
+    """
+
+    seen_ids: set[str] = set()
+    seen_modules: dict[str, str] = {}
+    for instrument in instruments:
+        ident = instrument["id"]
+        if ident in seen_ids:
+            raise GenerateError(f"two instruments have the id {ident!r}")
+        seen_ids.add(ident)
+        module = module_name(ident)
+        if module in seen_modules or re.fullmatch(r"Shard\d+", module):
+            other = seen_modules.get(module, "the shard files")
+            raise GenerateError(
+                f"instrument ids {ident!r} and {other!r} both map to the Lean module Gen.{module}"
+            )
+        seen_modules[module] = ident
+
+
 def shard_instruments(weights: list[tuple[object, int]], max_refs: int) -> list[list]:
     """Pack whole instruments into shards of at most ``max_refs`` references.
 
@@ -237,6 +266,7 @@ def generate(instruments: list[dict], out_root: Path, max_refs: int = 10_000) ->
     and ``Gen``). Existing ``Gen/*.lean`` files are replaced.
     """
 
+    check_unique_names(instruments)
     out_root = Path(out_root)
     gen = out_root / "Gen"
     nz = out_root / "NzLaw"

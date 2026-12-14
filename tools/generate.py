@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.generate import generate, load_instruments  # noqa: E402
+from nzlaw.generate import GenerateError, generate, load_instruments  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,7 +22,12 @@ def main(argv: list[str] | None = None) -> int:
     if not instruments:
         print(f"no instrument JSON in {args.source}", file=sys.stderr)
         return 2
-    for path in generate(instruments, args.out, max_refs=args.max_refs):
+    try:
+        written = generate(instruments, args.out, max_refs=args.max_refs)
+    except GenerateError as error:
+        print(error, file=sys.stderr)
+        return 2
+    for path in written:
         print(path)
     return 0
 
