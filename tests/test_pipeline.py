@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import filecmp
 import json
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -19,7 +20,7 @@ from nzlaw.faults import (  # noqa: E402
     statuses_agree,
 )
 from nzlaw.generate import GenerateError, generate, load_instruments, shard_instruments  # noqa: E402
-from nzlaw.ingest import IngestError, ingest_files  # noqa: E402
+from nzlaw.ingest import IngestError, _portable_path, ingest_files  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
 from nzlaw.report import build_report  # noqa: E402
 
@@ -154,6 +155,17 @@ class PipelineTests(unittest.TestCase):
                 "ext_repealed_prov": [],
                 "ext_repealed_instr": [],
             })
+
+    def test_source_path_does_not_depend_on_the_working_directory(self):
+        source = FIXTURES / "synth-host-act.xml"
+        previous = os.getcwd()
+        try:
+            os.chdir(ROOT.parent)
+            from_parent = _portable_path(source)
+        finally:
+            os.chdir(previous)
+        self.assertEqual(from_parent, "fixtures/synthetic/synth-host-act.xml")
+        self.assertEqual(_portable_path(source), "fixtures/synthetic/synth-host-act.xml")
 
     def test_colliding_ids_are_refused_not_overwritten(self):
         def xml(ident: str) -> str:

@@ -50,8 +50,10 @@ def iter_xml_files(inputs: list[Path]) -> list[Path]:
 
 
 def _portable_path(path: Path) -> str:
+    # The repository root comes first, so a file inside the repository gets
+    # the same source_path whatever directory ingest is run from.
     resolved = path.resolve()
-    roots = [Path.cwd().resolve(), Path(__file__).resolve().parents[2]]
+    roots = [Path(__file__).resolve().parents[2], Path.cwd().resolve()]
     for root in roots:
         try:
             return resolved.relative_to(root).as_posix()
