@@ -212,8 +212,9 @@ class ParseTests(unittest.TestCase):
             [("absent", "absent")],
         )
         faults = defect_lists([document])
-        self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent"])
-        self.assertEqual([row["reason"] for row in faults["external_unverified_refs"]], ["no-target-document"])
+        # A link with an empty href points nowhere: dangling, not unverified.
+        self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent", "empty-href"])
+        self.assertEqual(faults["external_unverified_refs"], [])
 
     def test_every_id_bearing_element_is_a_reference_target(self):
         # Review N09 / AUDIT-1 A2: real intrefs point at Parts (694), subparts
@@ -324,6 +325,7 @@ class ParseTests(unittest.TestCase):
                   <prov.body><para><text>
                     See <extref href="RMA-5" document="RMA">section 5 of an Act not in the corpus</extref>,
                     <extref href="B-1">a reference with no target document</extref>,
+                    <extref href="X-7">a reference to an id no loaded Act holds</extref>,
                     and <extref href="B-9" document="B">a missing section of an Act in the corpus</extref>.
                   </text></para></prov.body>
                 </prov>
@@ -344,13 +346,18 @@ class ParseTests(unittest.TestCase):
             """
         )
         faults = defect_lists([host, other])
+        # B-1 carries no document attribute (no real extref does): it is
+        # found by its id in B and is not a fault (AUDIT-1 A3).
         self.assertEqual(
-            [(row["target_id"], row["reason"]) for row in faults["dangling_refs"]],
-            [("B-9", "provision-absent")],
+            [(row["target_id"], row["reason"], row["basis"]) for row in faults["dangling_refs"]],
+            [("B-9", "absent-from-named-instrument", "document-attribute")],
         )
         self.assertEqual(
             [(row["target_id"], row["document"], row["reason"]) for row in faults["external_unverified_refs"]],
-            [("RMA-5", "RMA", "instrument-not-in-corpus"), ("B-1", None, "no-target-document")],
+            [
+                ("RMA-5", "RMA", "target instrument not in loaded corpus"),
+                ("X-7", None, "target id not in loaded corpus"),
+            ],
         )
 
     def test_a_title_word_does_not_make_real_legislation_synthetic(self):

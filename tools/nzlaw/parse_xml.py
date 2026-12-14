@@ -42,8 +42,18 @@ from dataclasses import dataclass, replace
 from xml.etree import ElementTree as ET
 
 from nzlaw import SCHEMA_VERSION
+from nzlaw.cite import first_act_phrase
 
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+
+# Inline elements a citation's sentence runs on through. Text after a
+# reference is read up to the end of the first enclosing element that is
+# not one of these (a text block, a table cell, a heading).
+INLINE_TAGS = {
+    "citation", "emphasis", "insertwords", "deletewords",
+    "intref", "extref", "leg-title", "term", "def-term",
+}
+FOLLOW_LIMIT = 240
 
 
 class UnknownMarkup(ValueError):
@@ -143,8 +153,9 @@ def xml_lang(el: ET.Element) -> str | None:
 
 
 def collapse(text: str) -> str:
-    # U+FEFF sits between labels in real citation text ("14(2)﻿(b)").
-    return re.sub(r"\s+", " ", text.replace("﻿", "")).strip()
+    # U+FEFF (zero-width no-break space) sits between labels in real
+    # citation text: "14(2)", U+FEFF, "(b)". NBSP is whitespace to \s.
+    return re.sub(r"\s+", " ", text.replace("\ufeff", "")).strip()
 
 
 def direct_text(el: ET.Element, tag: str) -> str:
@@ -336,6 +347,54 @@ def parse_history_note(el: ET.Element) -> dict:
     }
 
 
+def following_text(el: ET.Element, parents: dict) -> str:
+    """Up to ``FOLLOW_LIMIT`` characters of text after a reference.
+
+    The text runs on through enclosing inline elements and stops at the end
+    of the first block-level ancestor, so it never reaches the next
+    paragraph.
+    """
+
+    parts: list[str] = []
+    size = 0
+    node = el
+    while size <= FOLLOW_LIMIT:
+        if node.tail:
+            parts.append(node.tail)
+            size += len(node.tail)
+        parent = parents.get(node)
+        if parent is None:
+            break
+        siblings = list(parent)
+        for sibling in siblings[siblings.index(node) + 1:]:
+            if size > FOLLOW_LIMIT:
+                break
+            text = "".join(sibling.itertext()) + (sibling.tail or "")
+            parts.append(text)
+            size += len(text)
+        if local(parent.tag) not in INLINE_TAGS:
+            break
+        node = parent
+    return collapse("".join(parts))[:FOLLOW_LIMIT]
+
+
+def cited_act(el: ET.Element, parents: dict) -> dict | None:
+    """The "of (the) <Act>" phrase that continues a citation, if any.
+
+    The reference's own words come first ("section 9 of the X Act" inside
+    one element), then the words after it ("section 9" then "of the X
+    Act"). Recorded as text only: ``nzlaw.faults`` matches it against the
+    titles of the loaded instruments, which the parser cannot know.
+    """
+
+    own = collapse("".join(el.itertext()))
+    phrase = first_act_phrase(own + " " + following_text(el, parents))
+    if phrase is None:
+        return None
+    kind, name, rest = phrase
+    return {"kind": kind, "name": name, "rest": rest[:160]}
+
+
 def site_of(state: State) -> str:
     if not state.path:
         return state.ctx
@@ -412,6 +471,16 @@ def parse_instrument(
                 return entry["record"]
         return None
 
+    parents: dict = {}
+
+    def parent_map() -> dict:
+        # Built on first use: ElementTree elements do not know their parent.
+        if not parents:
+            for node in root.iter():
+                for child in node:
+                    parents[child] = node
+        return parents
+
     def add_ref(el: ET.Element, state: State, stack: list[dict]) -> None:
         node = stack[-1] if stack else None
         host = state.host and (node["host"] if node else False)
@@ -424,6 +493,9 @@ def parse_instrument(
                 "ref_id": el.get("id"),
                 "document": el.get("document"),
                 "text": collapse("".join(el.itertext())),
+                # Real extref elements carry only an id; the Act they point
+                # into is named, if at all, by the words after the citation.
+                "cited_act": cited_act(el, parent_map()) if tag in {"intref", "extref"} else None,
                 "site": node["site"] if node else "frontmatter",
                 "site_id": node["record"]["id"] if node and node["record"] else None,
                 "host": host,

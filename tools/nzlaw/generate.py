@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from nzlaw import DISCLAIMER, MIXED_NOTE, SYNTHETIC_NOTE
-from nzlaw.faults import CorpusIndex, corpus_indexes, lean_faults, resolve_instrument, targets_of
+from nzlaw.faults import CorpusIndex, lean_faults, resolve_instrument, targets_of
 
 PROV_LEAN = {
     "live": "ProvStatus.live",
@@ -285,8 +285,10 @@ def generate(instruments: list[dict], out_root: Path, max_refs: int = 10_000) ->
     for stale in gen.glob("*.lean"):
         stale.unlink()
 
-    instr_rows, prov_rows = corpus_indexes(instruments)
-    index = CorpusIndex(instr_rows, prov_rows)
+    # The same index the report uses (titles included), so the claims the
+    # kernel checks are the claims the report lists.
+    index = CorpusIndex.build(instruments)
+    instr_rows, prov_rows = index.instr_rows, index.prov_rows
     prepared = []
     for instrument in instruments:
         resolved = resolve_instrument(instrument, instr_rows, prov_rows, index)
