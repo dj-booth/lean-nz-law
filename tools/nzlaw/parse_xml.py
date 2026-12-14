@@ -12,11 +12,18 @@ document with ``host: false`` so they are not charged to the host
 instrument. That split is the Canadian project's main false-positive
 lesson (reprinted and quoted text).
 
-Every element that carries an ``id`` is a reference target, whatever its
-tag (``targets``). Real ``intref`` elements point at Parts, subparts,
-schedules, headings, forms and preambles as well as sections, so a
-target index of labelled provisions only reports all of those as
-dangling (review finding N09).
+Reference targets (``targets``) are the structural elements that carry
+an ``id``: provisions, subprovisions and paragraphs, Parts, subparts,
+schedules, headings ``head1``-``head5``, crossheads, forms, the preamble,
+amendment-schedule groups, definitions (``def-para``) and the root. Real
+``intref`` elements point at Parts, subparts, schedules, headings, forms
+and preambles as well as sections, so a target index of labelled
+provisions only reports all of those as dangling (review finding N09).
+Every other id-bearing element (a reference, a history note, a defined
+term, a table) goes to ``non_targets``: a link to one of those ids is a
+finding, not a live reference (AUDIT-2 item 1). A target keeps a ``host``
+flag: a provision inside quoted or amending text is a target of nothing
+in the host instrument.
 
 A provision's identity is ``(ctx, label path, PCO id)``. ``ctx`` is
 ``body`` or ``sch`` plus the schedule label. The path is the chain of
@@ -116,6 +123,28 @@ REFERENCE_KINDS = {
 
 LABELLED = {"prov", "subprov", "label-para"}
 
+# The amendment-schedule containers. The groups themselves are the host
+# instrument's structure ("Part 2 of Schedule 12" is a group1 element, and
+# 19 host intrefs in the pilot point at one); what they hold is amending
+# text.
+AMEND_GROUPS = frozenset(
+    {"schedule.amendments.group1", "schedule.amendments.group2", "schedule.amendments.group3"}
+)
+AMEND_SCHEDULE_TAGS = frozenset({"schedule.amendments"}) | AMEND_GROUPS
+
+# Element kinds a reference may point at (AUDIT-2 item 1). Measured on the
+# 25 pilot Acts, host intrefs hit only prov, part, subpart, schedule, head1,
+# form, preamble and group1. The other id-bearing elements (history notes,
+# references, defined terms, tables, equations: about 156,000 ids) are not
+# targets; indexing them made links to them resolve as live.
+STRUCTURAL_TARGETS = LABELLED | AMEND_GROUPS | frozenset(
+    {
+        "part", "subpart", "schedule",
+        "head1", "head2", "head3", "head4", "head5",
+        "crosshead", "form", "preamble", "def-para",
+    }
+)
+
 HEAD_LEVELS = {"head1": 1, "head2": 2, "head3": 3, "head4": 4, "head5": 5}
 # Scope steps are "<kind>:<id>"; labels never contain a colon.
 HEAD_STEP = re.compile(r"head([1-5]):")
@@ -193,6 +222,10 @@ class State:
     block: str = "operative"
     status: str = "live"
     lang: str = "en-NZ"
+    # True while every non-host block around this point is an amendment
+    # schedule container (``schedule.amendments`` and its groups). A group
+    # element is then a host target although its contents are not.
+    group_host: bool = True
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -216,20 +249,22 @@ def apply_block(el: ET.Element, state: State) -> State:
     block = state.block
     quoted = _flag(el, "quote", QUOTE_VALUES)
     amended = _flag(el, "in.amend", IN_AMEND_VALUES)
-    if not host:
+    group_host = state.group_host and not (
+        quoted or amended or (tag in NON_HOST_TAGS and tag not in AMEND_SCHEDULE_TAGS)
+    )
+    if host:
+        if tag in NON_HOST_TAGS:
+            host = False
+            block = NON_HOST_TAGS[tag]
+        elif quoted:
+            host = False
+            block = "quote"
+        elif amended:
+            host = False
+            block = "amend"
+    if host == state.host and block == state.block and group_host == state.group_host:
         return state
-    if tag in NON_HOST_TAGS:
-        host = False
-        block = NON_HOST_TAGS[tag]
-    elif quoted:
-        host = False
-        block = "quote"
-    elif amended:
-        host = False
-        block = "amend"
-    if host == state.host and block == state.block:
-        return state
-    return replace(state, host=host, block=block)
+    return replace(state, host=host, block=block, group_host=group_host)
 
 
 def deletion_status_of(el: ET.Element) -> str | None:
@@ -246,9 +281,10 @@ def deletion_status_of(el: ET.Element) -> str | None:
 def combine_status(inherited: str, raw: str | None) -> tuple[str, str | None]:
     """Return ``(status, raw deletion-status)``.
 
-    A repealed or expired ancestor stays in force for the whole subtree.
-    Otherwise the element's own value decides. ``expired`` is kept apart
-    from ``repealed`` (review finding N16).
+    A repealed or expired ancestor's status is inherited by its whole
+    subtree: everything inside a repealed Part is repealed, whatever its
+    own markup says. Otherwise the element's own value decides.
+    ``expired`` is kept apart from ``repealed`` (review finding N16).
     """
 
     if inherited in {"repealed", "expired"}:
@@ -440,6 +476,7 @@ def parse_instrument(
     provisions: list[dict] = []
     non_host_provisions: list[dict] = []
     targets: list[dict] = []
+    non_targets: list[dict] = []
     refs: list[dict] = []
     defs: list[str] = []
     tree: list[dict] = []
@@ -447,16 +484,27 @@ def parse_instrument(
     scope_seq = [0]
 
     def add_target(el: ET.Element, tag: str, st: State, label: str) -> None:
+        """Record an id: a reference target if the element is structural."""
+
+        ident = el.get("id")
+        if not ident:
+            return
+        operative = st.host and st.block == "operative"
+        if el is not root and tag not in STRUCTURAL_TARGETS:
+            non_targets.append({"id": ident, "kind": tag, "host": operative, "block": st.block})
+            return
         targets.append(
             {
-                "id": el.get("id"),
+                "id": ident,
                 "kind": tag,
                 "ctx": st.ctx,
                 "path": list(st.path),
                 "label": label,
                 "status": st.status,
                 "deletion_status": el.get("deletion-status"),
-                "host": st.host and st.block == "operative",
+                # An amendment-schedule group is the host's own structure
+                # unless it sits inside quoted or other non-host text.
+                "host": st.group_host if tag in AMEND_GROUPS else operative,
                 "block": st.block,
                 "lang": st.lang,
             }
@@ -672,6 +720,7 @@ def parse_instrument(
         "provisions": provisions,
         "non_host_provisions": non_host_provisions,
         "targets": targets,
+        "non_targets": non_targets,
         "refs": refs,
         "tree": tree,
     }

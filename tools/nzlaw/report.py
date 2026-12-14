@@ -15,7 +15,7 @@ import json
 from pathlib import Path
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
-from nzlaw.faults import defect_lists
+from nzlaw.faults import attribution_diagnostics, defect_lists
 from nzlaw.generate import load_instruments
 
 AMENDMENT_TODO = (
@@ -82,7 +82,20 @@ def render_markdown(report: dict) -> str:
         "modules ask the kernel to check. An empty list is a pass for that check.",
         "",
     ]
-    lines.extend(_section("Dangling references", report["dangling_refs"], _ref_line))
+    lines.extend(_summary(report["summary"]))
+    lines.extend(
+        _section(
+            "Dangling references",
+            report["dangling_refs"],
+            _ref_line,
+            note=(
+                "The reference resolves to no provision, Part, schedule, heading or other "
+                "structural element in host text. The reason says what the id is: absent "
+                "(nothing loaded carries it), quoted or amending text, a non-target element "
+                "such as a history note, or a target in another loaded instrument."
+            ),
+        )
+    )
     lines.extend(
         _section(
             "References to instruments outside the corpus (not checked)",
@@ -104,9 +117,29 @@ def render_markdown(report: dict) -> str:
     )
     lines.extend(
         _section(
+            "References to expired provisions",
+            report["expired_provision_refs"],
+            _ref_line,
+        )
+    )
+    lines.extend(
+        _section(
             "References to repealed instruments",
             report["repealed_instrument_refs"],
             _ref_line,
+        )
+    )
+    lines.extend(
+        _section(
+            "Reference element type mismatches",
+            report["type_mismatch_refs"],
+            _ref_line,
+            note=(
+                "An external reference element whose target is in its own instrument. It "
+                "resolves; the markup uses the wrong element type. An internal reference "
+                "whose target is in another instrument is listed under dangling references "
+                "with that reason."
+            ),
         )
     )
     lines.extend(_section("Duplicate provision labels", report["duplicate_labels"], _dup_line))
@@ -127,6 +160,27 @@ def render_markdown(report: dict) -> str:
     return "\n".join(lines)
 
 
+SUMMARY_ROWS = (
+    ("dangling_refs", "Dangling references"),
+    ("repealed_provision_refs", "References to repealed provisions"),
+    ("expired_provision_refs", "References to expired provisions"),
+    ("repealed_instrument_refs", "References to repealed instruments"),
+    ("type_mismatch_refs", "Reference element type mismatches"),
+    ("references_with_findings", "References on any list above, each counted once"),
+    ("external_unverified_refs", "References the loaded corpus cannot check (not findings)"),
+    ("duplicate_labels", "Duplicate provision labels"),
+    ("duplicate_ids", "Duplicate ids"),
+)
+
+
+def _summary(counts: dict) -> list[str]:
+    lines = ["## Summary", "", "| List | Count |", "|---|---|"]
+    for key, label in SUMMARY_ROWS:
+        lines.append(f"| {label} | {counts[key]} |")
+    lines.append("")
+    return lines
+
+
 def _section(title: str, rows: list[dict], render, note: str | None = None) -> list[str]:
     lines = [f"## {title}", ""]
     if note:
@@ -143,9 +197,10 @@ def _section(title: str, rows: list[dict], render, note: str | None = None) -> l
 
 def _ref_line(row: dict) -> str:
     document = f" in `{row['document']}`" if row.get("document") else ""
+    holder = f", held by `{row['holder']}`" if row.get("holder") and row["holder"] != row.get("document") else ""
     return (
         f"`{row['instrument_id']}` `{row['site']}` → `{row['target_id']}`"
-        f"{document} ({row['scope']}, {row['reason']})"
+        f"{document} ({row['scope']}, {row['reason']}{holder})"
     )
 
 
@@ -179,3 +234,27 @@ def write_report(instruments: list[dict], out_dir: Path) -> tuple[Path, Path]:
 
 def write_report_dir(source: Path, out_dir: Path) -> tuple[Path, Path]:
     return write_report(load_instruments(source), out_dir)
+
+
+def write_diagnostics(instruments: list[dict], out_dir: Path) -> Path:
+    """Write internal diagnostics. These are not part of the report.
+
+    ``attribution-diagnostic.json`` lists links whose words seem to name a
+    different Act from the one that holds the target. A hand check found
+    10 of 10 sampled sites to be artefacts (AUDIT-2 item 3a), so the list
+    is for developers checking the citation reader, not a finding.
+    """
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / "attribution-diagnostic.json"
+    payload = {
+        "kind": "internal-diagnostic",
+        "note": (
+            "Not a defect list. Heuristic reading of citation words; 10 of 10 "
+            "hand-checked sites were artefacts. Never feeds the report or the Lean claims."
+        ),
+        "rows": attribution_diagnostics(instruments),
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path

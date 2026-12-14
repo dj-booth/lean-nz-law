@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from nzlaw import DISCLAIMER, MIXED_NOTE, SYNTHETIC_NOTE
-from nzlaw.faults import CorpusIndex, lean_faults, resolve_instrument, targets_of
+from nzlaw.faults import CorpusIndex, host_targets, lean_faults, resolve_instrument
 
 PROV_LEAN = {
     "live": "ProvStatus.live",
@@ -98,7 +98,7 @@ def emit_instrument(instrument: dict, resolved: dict) -> str:
     module = module_name(instrument["id"])
     name = def_name(module)
     prov_lines = []
-    for prov in targets_of(instrument):
+    for prov in host_targets(instrument):
         prov_lines.append(
             "    Prov.mk {ctx} {path} {label} {pid} {status} {lang}".format(
                 ctx=lean_string(prov["ctx"]),

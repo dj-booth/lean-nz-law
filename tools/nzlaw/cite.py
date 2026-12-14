@@ -110,24 +110,31 @@ def first_act_phrase(follow: str) -> tuple[str, str, str] | None:
     return None
 
 
+RUNS_ON = re.compile(r"\s*(amendment\b|\(no\b)")
+
+
 def match_title(phrase: str, titles: dict[str, str]) -> str | None:
     """Return the instrument id whose title the phrase starts with exactly.
 
     ``titles`` maps a folded title to an instrument id. The match must end
     at a word boundary and must not run on into a longer title ("Local
     Government Act 2002 Amendment Act 2014" is not "Local Government Act
-    2002").
+    2002"). The longest such title wins.
+
+    Each prefix of the phrase that ends at a word boundary is looked up in
+    the dict, longest first, so the cost grows with the length of the
+    phrase (at most a few hundred characters), not with the number of
+    titles (about 17,000 in the full corpus; AUDIT-2 item 3e).
     """
 
     low = fold(phrase)
-    best = None
-    for title, ident in titles.items():
-        if low.startswith(title):
-            after = low[len(title):]
-            if after[:1].isalnum():
-                continue
-            if re.match(r"\s*(amendment\b|\(no\b)", after):
-                continue
-            if best is None or len(title) > len(best[0]):
-                best = (title, ident)
-    return None if best is None else best[1]
+    for end in range(len(low), 0, -1):
+        if end < len(low) and low[end].isalnum():
+            continue
+        ident = titles.get(low[:end])
+        if ident is None:
+            continue
+        if RUNS_ON.match(low[end:]):
+            continue
+        return ident
+    return None

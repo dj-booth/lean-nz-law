@@ -238,6 +238,146 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(filecmp.cmp(generated, committed, shallow=False), committed)
 
 
+EXCERPT = ROOT / "tests" / "golden" / "pco" / "crimes-act-1961-excerpt.xml"
+# The non-host blocks of the orchestrator's probe (audit/mutate2.py).
+PROBE_NON_HOST = {
+    "amend", "amend.in", "quote", "quote.in", "schedule.amendments", "history", "history-note",
+    "editorial-note", "amends-note", "notes", "example", "footnote", "cf", "skeletons", "skeleton.act",
+    "reprint.note", "reprint.notes", "cover.reprint-note", "end.reprint-note", "cover", "front",
+}
+
+
+class RealExcerptMutationTests(unittest.TestCase):
+    """The audit's mutations M1, M3 and M5 (mutate.py) and M7-M10 (mutate2.py),
+    applied the same way to a pruned excerpt of the real Crimes Act 1961 XML.
+    Each injected defect must be caught, as a finding and in the kernel's list."""
+
+    def setUp(self):
+        import xml.etree.ElementTree as ET
+
+        self.ET = ET
+        self.text = EXCERPT.read_text(encoding="utf-8")
+        self.base = self._faults(self.text)
+
+    def _faults(self, text: str) -> dict:
+        document = parse_instrument(text, "excerpt.xml", classification="pco")
+        instr_rows, prov_rows = corpus_indexes([document])
+        resolved = resolve_instrument(document, instr_rows, prov_rows)
+        self.assertTrue(statuses_agree(resolved, document, instr_rows, prov_rows))
+        return {"lists": defect_lists([document]), "lean": lean_faults(resolved)}
+
+    def _tree(self):
+        root = self.ET.fromstring(self.text.encode("utf-8"))
+        parent = {child: node for node in root.iter() for child in node}
+        return root, parent
+
+    @staticmethod
+    def _ancestors(el, parent):
+        out = []
+        while el in parent:
+            el = parent[el]
+            out.append(el)
+        return out
+
+    def _host(self, el, parent) -> bool:
+        return not any(
+            node.tag in PROBE_NON_HOST or (node.get("quote") or "").strip() for node in self._ancestors(el, parent)
+        )
+
+    def _section_intrefs(self, root, parent, count):
+        found = []
+        for el in root.iter("intref"):
+            above = self._ancestors(el, parent)
+            if self._host(el, parent) and any(node.tag == "prov" for node in above) and not any(
+                node.tag in ("entry", "empowering-prov") for node in above
+            ):
+                found.append(el)
+                if len(found) == count:
+                    break
+        return found
+
+    def _mutate(self, root) -> dict:
+        return self._faults(self.ET.tostring(root, encoding="unicode"))
+
+    def _new_dangling(self, after: dict) -> list[tuple[str, str]]:
+        before = {(row["site"], row["target_id"], row["reason"]) for row in self.base["lists"]["dangling_refs"]}
+        return [
+            (row["target_id"], row["reason"])
+            for row in after["lists"]["dangling_refs"]
+            if (row["site"], row["target_id"], row["reason"]) not in before
+        ]
+
+    def _assert_caught(self, after: dict, targets: list[str], reason_prefix: str):
+        new = self._new_dangling(after)
+        self.assertEqual([target for target, _ in new], targets)
+        for _, reason in new:
+            self.assertTrue(reason.startswith(reason_prefix), reason)
+        kernel = [target for _, target in after["lean"]["int_dangling"]]
+        for target in targets:
+            self.assertIn(target, kernel)
+
+    def test_base_excerpt_has_no_dangling_reference(self):
+        self.assertEqual(self.base["lists"]["dangling_refs"], [])
+        self.assertEqual(len(self.base["lists"]["repealed_provision_refs"]), 6)
+
+    def test_m1_fake_id_in_section_text(self):
+        # A well-formed id nothing carries is absent; the probe's own
+        # "AUDITFAKE" ids are not PCO-shaped, so they are malformed.
+        root, parent = self._tree()
+        for number, el in enumerate(self._section_intrefs(root, parent, 5)):
+            el.set("href", f"DLM9999999{number}")
+        self._assert_caught(self._mutate(root), [f"DLM9999999{n}" for n in range(5)], "absent")
+        root, parent = self._tree()
+        for number, el in enumerate(self._section_intrefs(root, parent, 5)):
+            el.set("href", f"AUDITFAKE{number}")
+        self._assert_caught(self._mutate(root), [f"AUDITFAKE{n}" for n in range(5)], "malformed-href")
+
+    def test_m3_repealing_a_cited_section_is_caught_for_every_citation(self):
+        root, parent = self._tree()
+        ids = {el.get("id"): el for el in root.iter() if el.get("id")}
+        cited = [el.get("href") for el in self._section_intrefs(root, parent, 100)]
+        target = next(h for h in cited if ids.get(h) is not None and ids[h].tag == "prov"
+                      and not ids[h].get("deletion-status"))
+        ids[target].set("deletion-status", "repealed")
+        after = self._mutate(root)
+        before = len(self.base["lists"]["repealed_provision_refs"])
+        self.assertEqual(len(after["lists"]["repealed_provision_refs"]) - before, cited.count(target))
+        self.assertIn(target, [t for _, t in after["lean"]["int_repealed"]])
+
+    def test_m7_link_to_another_reference_element(self):
+        root, parent = self._tree()
+        refs = [el for el in root.iter() if el.tag in ("intref", "extref") and el.get("id")]
+        targets = [refs[-1 - k].get("id") for k in range(3)]
+        for el, target in zip(self._section_intrefs(root, parent, 3), targets):
+            el.set("href", target)
+        self._assert_caught(self._mutate(root), targets, "href points at a non-target element (kind ")
+
+    def test_m8_link_to_a_history_note(self):
+        root, parent = self._tree()
+        notes = [el.get("id") for el in root.iter("history-note") if el.get("id")][:3]
+        for el, target in zip(self._section_intrefs(root, parent, 3), notes):
+            el.set("href", target)
+        self._assert_caught(self._mutate(root), notes, "href points at a non-target element (kind history-note)")
+
+    def test_m9_link_to_a_provision_in_non_host_text(self):
+        root, parent = self._tree()
+        non_host = [
+            el.get("id") for el in root.iter()
+            if el.get("id") and el.tag in ("prov", "subprov", "label-para", "para") and not self._host(el, parent)
+        ][:3]
+        self.assertEqual(len(non_host), 3)
+        for el, target in zip(self._section_intrefs(root, parent, 3), non_host):
+            el.set("href", target)
+        self._assert_caught(self._mutate(root), non_host, "target is in non-host text (skeleton)")
+
+    def test_m10_link_to_a_defined_term_element(self):
+        root, parent = self._tree()
+        terms = [el.get("id") for el in root.iter("def-term") if el.get("id")][:2]
+        for el, target in zip(self._section_intrefs(root, parent, 2), terms):
+            el.set("href", target)
+        self._assert_caught(self._mutate(root), terms, "href points at a non-target element (kind def-term)")
+
+
 def _render_pairs(pairs: list[list[str]]) -> str:
     if not pairs:
         return "[]"

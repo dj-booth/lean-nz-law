@@ -9,17 +9,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.report import write_report_dir  # noqa: E402
+from nzlaw.generate import load_instruments  # noqa: E402
+from nzlaw.report import write_diagnostics, write_report  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory of instrument JSON")
     parser.add_argument("-o", "--out", type=Path, required=True, help="directory for the report")
+    parser.add_argument(
+        "--diagnostics",
+        type=Path,
+        help="also write internal diagnostics (not findings) to this directory",
+    )
     args = parser.parse_args(argv)
-    json_path, md_path = write_report_dir(args.source, args.out)
+    instruments = load_instruments(args.source)
+    json_path, md_path = write_report(instruments, args.out)
     print(json_path)
     print(md_path)
+    if args.diagnostics:
+        print(write_diagnostics(instruments, args.diagnostics))
     return 0
 
 

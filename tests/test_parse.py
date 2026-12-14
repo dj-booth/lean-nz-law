@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument, statuses_agree  # noqa: E402
+from nzlaw.faults import corpus_indexes, defect_lists, lean_faults, resolve_instrument, statuses_agree  # noqa: E402
 from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
 from nzlaw.generate import _header  # noqa: E402
 from nzlaw.report import build_report, render_markdown  # noqa: E402
@@ -212,14 +212,17 @@ class ParseTests(unittest.TestCase):
             [("absent", "absent")],
         )
         faults = defect_lists([document])
-        # A link with an empty href points nowhere: dangling, not unverified.
-        self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["absent", "empty-href"])
+        # A link with an empty href points nowhere: dangling, not unverified,
+        # and the reason is the same for both element types.
+        self.assertEqual([row["reason"] for row in faults["dangling_refs"]], ["empty-href", "empty-href"])
         self.assertEqual(faults["external_unverified_refs"], [])
 
-    def test_every_id_bearing_element_is_a_reference_target(self):
+    def test_structural_elements_are_reference_targets(self):
         # Review N09 / AUDIT-1 A2: real intrefs point at Parts (694), subparts
         # (1,006), schedules (785), schedule head1 groups (86), amendment
-        # groups (19), forms (8) and preambles (2). All must resolve.
+        # groups (19), forms (8) and preambles (2). All must resolve. An
+        # amendment group ("Part 2 of Schedule 12") is the host Act's own
+        # structure, so it is a host target (AUDIT-2 item 1).
         document = parse(
             """<?xml version="1.0"?>
             <act id="A" stage="in-force">
@@ -264,8 +267,93 @@ class ParseTests(unittest.TestCase):
         kinds = {target["id"]: target["kind"] for target in document["targets"]}
         self.assertEqual(kinds["H1"], "head1")
         self.assertEqual(kinds["G1"], "schedule.amendments.group1")
-        self.assertFalse(next(t for t in document["targets"] if t["id"] == "G1")["host"])
+        self.assertTrue(next(t for t in document["targets"] if t["id"] == "G1")["host"])
         self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+
+    def test_links_to_non_targets_and_quoted_text_are_findings_not_live(self):
+        # AUDIT-2 item 1 (mutations M7-M10, and M9 for quoted and amending
+        # text): indexing every id made these links resolve as live.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Targets</title></cover>
+              <body>
+                <prov id="S1"><label>1</label><prov.body><subprov><label>1</label><para><text>
+                  See <intref href="R9" id="R1">a reference element</intref>,
+                  <intref href="HN1" id="R2">a history note</intref>,
+                  <intref href="DT1" id="R3">a defined term</intref>,
+                  <intref href="Q5" id="R4">a quoted section</intref>,
+                  <intref href="AM5" id="R5">an amending section</intref>,
+                  <intref href="AG1" id="R6">an amendment group</intref>
+                  and <intref href="S2" id="R9">section 2</intref>.
+                </text></para></subprov>
+                <subprov><label>2</label><para><text>
+                  <def-para id="D1"><para><text><def-term id="DT1">thing</def-term> means a thing.</text></para></def-para>
+                </text></para></subprov></prov.body>
+                <history><history-note id="HN1"><amending-operation>inserted</amending-operation></history-note></history>
+                </prov>
+                <prov id="S2"><label>2</label><prov.body><para><text>Replace section 5 of the Other Act with:
+                  <amend id="AMD"><prov id="AM5"><label>5</label><prov.body><para><text>New.</text></para></prov.body></prov></amend>
+                </text></para></prov.body></prov>
+                <prov id="S3"><label>3</label><prov.body><para><text>It read:</text>
+                  <prov id="Q5" quote="1"><label>5</label><prov.body><para><text>Old.</text></para></prov.body></prov>
+                </para></prov.body></prov>
+              </body>
+              <schedule.group><schedule id="SCH1"><label>1</label><heading>Amendments</heading>
+                <schedule.amendments><schedule.amendments.group1 id="AG1"><heading>Part 1</heading>
+                  <schedule.amendments.group2 id="AG2"><heading>Other Act</heading></schedule.amendments.group2>
+                </schedule.amendments.group1></schedule.amendments>
+              </schedule></schedule.group>
+            </act>
+            """
+        )
+        target_ids = {target["id"] for target in document["targets"]}
+        self.assertTrue({"S1", "S2", "S3", "D1", "AM5", "Q5", "AG1", "AG2", "SCH1", "A"} <= target_ids)
+        self.assertFalse({"R1", "R9", "HN1", "DT1", "AMD"} & target_ids)
+        self.assertTrue({"R1", "R9", "HN1", "DT1", "AMD"} <= {item["id"] for item in document["non_targets"]})
+        hosts = {target["id"]: target["host"] for target in document["targets"]}
+        self.assertEqual((hosts["AM5"], hosts["Q5"], hosts["AG1"], hosts["AG2"]), (False, False, True, True))
+        faults = defect_lists([document])
+        self.assertEqual(
+            [(row["target_id"], row["reason"]) for row in faults["dangling_refs"]],
+            [
+                ("R9", "href points at a non-target element (kind intref)"),
+                ("HN1", "href points at a non-target element (kind history-note)"),
+                ("DT1", "href points at a non-target element (kind def-term)"),
+                ("Q5", "target is quoted/amending text"),
+                ("AM5", "target is quoted/amending text"),
+            ],
+        )
+        rows_i, rows_p = corpus_indexes([document])
+        resolved = resolve_instrument(document, rows_i, rows_p)
+        statuses = {ref["target"]: ref["status"] for ref in resolved["int_refs"]}
+        self.assertEqual(statuses["AG1"], "live")
+        self.assertEqual(statuses["S2"], "live")
+        # The kernel's lists say the same: these ids are not host targets.
+        self.assertEqual(
+            [target for _, target in lean_faults(resolved)["int_dangling"]], ["R9", "HN1", "DT1", "Q5", "AM5"]
+        )
+        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+        # The same ids reached from another instrument by extref are findings too.
+        other = parse(
+            """<?xml version="1.0"?>
+            <act id="B" stage="in-force"><cover><title>Other</title></cover><body>
+              <prov id="B1"><label>1</label><prov.body><para><text>
+                <extref href="HN1">a history note</extref>, <extref href="Q5">quoted text</extref>,
+                <extref href="S2">section 2 of the Targets Act</extref>.
+              </text></para></prov.body></prov></body></act>
+            """
+        )
+        faults = defect_lists([document, other])
+        external = [(row["target_id"], row["reason"], row["holder"])
+                    for row in faults["dangling_refs"] if row["instrument_id"] == "B"]
+        self.assertEqual(
+            external,
+            [
+                ("HN1", "href points at a non-target element (kind history-note)", "A"),
+                ("Q5", "target is quoted/amending text", "A"),
+            ],
+        )
 
     def test_references_nested_inside_a_reference_are_read(self):
         # Income Tax Act 2007 s CD 41(5) (real markup, ids kept): an intref
@@ -287,7 +375,10 @@ class ParseTests(unittest.TestCase):
             [(ref["ref_id"], ref["href"]) for ref in document["refs"]],
             [("DLM1527141", "DLM1520416"), ("LMS1591874", "DLM1520416"), ("LMS1591875", "DLM1520420")],
         )
-        self.assertEqual({t["id"] for t in document["targets"]} >= {"LMS1591874", "LMS1591875"}, True)
+        # The reference elements' own ids are recorded, but they are not
+        # reference targets (AUDIT-2 item 1).
+        self.assertFalse({t["id"] for t in document["targets"]} & {"LMS1591874", "LMS1591875"})
+        self.assertTrue({t["id"] for t in document["non_targets"]} >= {"LMS1591874", "LMS1591875"})
 
     def test_a_false_absent_claim_is_rejected_whatever_the_position(self):
         # AUDIT-1 A7: target S1 exists at index 0 but is claimed absent at an
