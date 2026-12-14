@@ -2,13 +2,13 @@
 
 Structural checks of New Zealand legislation, in Lean 4.
 
-**Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.**
+**Structural checks of published text, not legal advice.**
 
-New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. It may be reproduced without permission. The source of legislation for this project is [legislation.govt.nz](https://www.legislation.govt.nz/) (Parliamentary Counsel Office). This repository is not an official version, and it does not claim to be one.
+New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version of any legislation.
 
-The pipeline follows [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (MIT). Each instrument is a list of provisions plus reference lists. Each reference carries the index of its target in the list it must resolve in. Fault lists are proved with `decide`. The kernel uses core Lean only. There is no Mathlib.
+The pipeline follows [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (MIT). Each instrument is a list of provisions plus reference lists. Each reference carries a position hint for looking up its target. Fault lists are proved with `decide`. The kernel uses core Lean only. There is no Mathlib.
 
-The checked text in this repository is **synthetic**. It is not an extract of the statute book. The fault lists in `results/fixtures/` are the hand-checked faults of those fixtures. They are not findings about New Zealand law.
+The Lean examples in this repository use **synthetic** text. Separate offline Python tests can use excerpts and locally supplied Acts. The fault lists in `results/fixtures/` are the hand-checked faults of those fixtures. They are not findings about New Zealand law.
 
 ## Layout
 
@@ -24,7 +24,7 @@ The checked text in this repository is **synthetic**. It is not an extract of th
 | `fixtures/synthetic/` | Synthetic XML in the shape of the PCO LENZ DTD |
 | `docs/DESIGN.md` | Rules and open questions |
 
-A provision's identity is its context (`body` or `sch1`), its label path (`5A`, `12/1/a/ii`), and its PCO id. Labels are alphanumeric. A reference's resolved status is `live`, `repealed`, `absent`, or `not-in-force`, so a dangling reference and a reference to a repealed provision are separate kernel-proved lists.
+A provision's identity is its context (`body` or `sch1`), its label path (`5A`, `12/1/a/ii`), and its PCO id. Labels are alphanumeric. A reference's resolved status is `live`, `repealed`, `absent`, `expired`, or `not-in-force`, so a dangling reference and a reference to a repealed provision are separate kernel-proved lists.
 
 Text inside amending blocks, quotations, amendment schedules, history notes, examples, and footnotes is not counted as the host instrument's own references.
 
@@ -42,33 +42,14 @@ lake build
 
 `lake build` builds the library and the fixture shard, including the `decide` proofs. `sh tools/check-shard.sh Gen/Shard0.lean` checks one shard on its own. That is the path a later, larger shard would use if importing it from the root used too much memory.
 
-The official API needs a key this repository does not have:
+The optional API client reads only `NZ_LEGISLATION_API_KEY` for authentication. It sends the `X-Api-Key` header over HTTPS on port 443 to `api.legislation.govt.nz` and `www.legislation.govt.nz` and refuses changes of host during redirects. It refreshes version listings, caches dated downloads, records XML provenance in the cache's `manifest.jsonl` and stops on HTTP 202, 403 or 429. The local budgets assume one process per cache. [Offline fetch tests](docs/astra/FETCH.md) describe the limits of this verification.
 
-```sh
-export NZ_LEGISLATION_API_KEY=...   # not committed; obtained from PCO
-python3 tools/ingest.py --source api --work-id act_public_1990_109 -o build/normalized
-```
+## What the kernel proves and what it does not
 
-The client sends the key only as the `X-Api-Key` header, and only to `api.legislation.govt.nz`. It caches responses, and it stops at the documented limits: 10,000 requests per key per day (midnight New Zealand time) and 2,000 per IP per 5 minutes. If a format URL answers HTTP 202, the client stops. It does not try to get past that response.
+For each checked shard, Lean proves that the reference statuses and fault lists are internally consistent with the facts extracted by Python. If a position hint misses, Lean searches the supplied index. A claim that a nonempty target ID is absent therefore establishes that no matching row exists in that index. An empty ID is treated as missing. An external instrument missing from a partial corpus remains unverified in the human report.
 
-## What is real, and what is a stub
+The kernel does not prove that Python chose the right instrument, extracted every reference or interpreted the XML correctly. It cannot establish that the corpus is complete or that a citation is legally wrong. Duplicate labels, text classification and the independent XML checks are Python results. None of these checks gives legal advice.
 
-Real, and kernel-checked on the synthetic fixtures:
+## Report coverage
 
-- ingest of PCO-shaped XML, including alphanumeric label paths, `intref` / `extref`, `deletion-status`, `xml:lang="mi-NZ"`, and history notes
-- non-host blocks, so references inside them are not the host's
-- dangling references, references to repealed provisions, and references to repealed instruments
-- duplicate label paths, in the report
-
-A reference to an instrument that is not in the corpus is not a dangling reference. The report lists it separately as unverified. The Lean list `extDanglingInstr` still states those references exactly, under its own theorem.
-
-Stubbed, with an explicit TODO in the report:
-
-- amendment-chain checks (the history note is parsed; it is not matched to another instrument)
-- te reo parity (Māori spans are captured; structure is not compared)
-
-There is no plain-text citation finder, and definitions are collected but not kernel-checked. `docs/DESIGN.md` lists the open questions, including the implicit subsection `(1)`, the `extref` document id, and how a full statute book should shard the corpus index.
-
-## Licence of the legislation
-
-Section 27 of the Copyright Act 1994: no copyright in Bills, Acts, regulations, bylaws, or other official instruments. Crown copyright is not asserted in the compilation of legislation data. Other material on the legislation website is Crown copyright. Do not present this repository as an official version.
+The fixture report lists dangling references, references to repealed or expired provisions, references to repealed instruments and duplicate labels. The integrated amendment-chain and te reo parity sections are placeholders. See [the design notes](docs/DESIGN.md) for assumptions and open questions.
