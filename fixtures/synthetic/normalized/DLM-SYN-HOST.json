@@ -57,6 +57,14 @@
       "status": "live"
     }
   ],
+  "non_targets": [
+    {
+      "block": "history",
+      "host": false,
+      "id": "HN-5A",
+      "kind": "history-note"
+    }
+  ],
   "number": "9001",
   "provisions": [
     {
@@ -512,6 +520,7 @@
   "refs": [
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-9",
@@ -525,6 +534,7 @@
     },
     {
       "block": "example",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-NOPE-EXAMPLE",
@@ -538,6 +548,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-6",
@@ -551,6 +562,7 @@
     },
     {
       "block": "history",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-AMEND-4",
@@ -564,6 +576,7 @@
     },
     {
       "block": "history",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-NOPE-HIST",
@@ -577,6 +590,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-NOPE",
@@ -590,6 +604,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-5A-1-a-ii",
@@ -603,6 +618,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-7",
@@ -616,6 +632,11 @@
     },
     {
       "block": "operative",
+      "cited_act": {
+        "kind": "name",
+        "name": "Synthetic Other Act 2010",
+        "rest": "Synthetic Other Act 2010 , section 4 of that Act, section 99 of that Act, section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
       "document": "DLM-SYN-OTHER",
       "host": true,
       "href": "DLM-C-9",
@@ -629,6 +650,11 @@
     },
     {
       "block": "operative",
+      "cited_act": {
+        "kind": "anaphor",
+        "name": "that Act",
+        "rest": "that Act , section 99 of that Act, section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
       "document": "DLM-SYN-OTHER",
       "host": true,
       "href": "DLM-C-4",
@@ -642,6 +668,11 @@
     },
     {
       "block": "operative",
+      "cited_act": {
+        "kind": "anaphor",
+        "name": "that Act",
+        "rest": "that Act , section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
       "document": "DLM-SYN-OTHER",
       "host": true,
       "href": "DLM-C-MISSING",
@@ -655,6 +686,11 @@
     },
     {
       "block": "operative",
+      "cited_act": {
+        "kind": "name",
+        "name": "Synthetic Principal Act 1999",
+        "rest": "Synthetic Principal Act 1999 , and section 1 of an unknown Act"
+      },
       "document": "DLM-SYN-REPEALED",
       "host": true,
       "href": "DLM-P-3",
@@ -668,6 +704,11 @@
     },
     {
       "block": "operative",
+      "cited_act": {
+        "kind": "other",
+        "name": "",
+        "rest": "an unknown Act "
+      },
       "document": "DLM-NOT-IN-CORPUS",
       "host": true,
       "href": "DLM-GHOST",
@@ -681,6 +722,7 @@
     },
     {
       "block": "quote",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-NOPE-QUOTE",
@@ -694,6 +736,7 @@
     },
     {
       "block": "amend",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-NOPE-AMEND",
@@ -707,6 +750,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-1",
@@ -720,6 +764,7 @@
     },
     {
       "block": "operative",
+      "cited_act": null,
       "document": null,
       "host": true,
       "href": "DLM-H-SCH1-9",
@@ -733,6 +778,7 @@
     },
     {
       "block": "schedule-amendments",
+      "cited_act": null,
       "document": null,
       "host": false,
       "href": "DLM-NOPE-SCHAM",
@@ -875,20 +921,6 @@
         "1",
         "a",
         "ii"
-      ],
-      "status": "live"
-    },
-    {
-      "block": "history",
-      "ctx": "body",
-      "deletion_status": null,
-      "host": false,
-      "id": "HN-5A",
-      "kind": "history-note",
-      "label": "",
-      "lang": "en-NZ",
-      "path": [
-        "5A"
       ],
       "status": "live"
     },

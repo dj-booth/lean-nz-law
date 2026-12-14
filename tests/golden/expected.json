@@ -5,44 +5,44 @@
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "reason": "absent",
+      "ref_index": 5,
       "scope": "internal",
       "site": "body:6/1/a/ii",
-      "target_id": "DLM-NOPE"
+      "target_id": "DLM-NOPE",
+      "text": "section 99"
     },
     {
       "document": null,
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "reason": "absent",
+      "ref_index": 16,
       "scope": "internal",
       "site": "sch1:2",
-      "target_id": "DLM-H-SCH1-9"
+      "target_id": "DLM-H-SCH1-9",
+      "text": "clause 9"
     },
     {
+      "basis": "document-attribute",
       "document": "DLM-SYN-OTHER",
+      "holder": "DLM-SYN-OTHER",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "reason": "provision-absent",
+      "reason": "absent-from-named-instrument",
+      "ref_index": 10,
       "scope": "external",
       "site": "body:10",
-      "target_id": "DLM-C-MISSING"
-    }
-  ],
-  "external_unverified_refs": [
-    {
-      "document": "DLM-NOT-IN-CORPUS",
-      "instrument_id": "DLM-SYN-HOST",
-      "instrument_title": "Synthetic Host Act 2020",
-      "reason": "instrument-not-in-corpus",
-      "scope": "external",
-      "site": "body:10",
-      "target_id": "DLM-GHOST"
+      "target_id": "DLM-C-MISSING",
+      "text": "section 99 of that Act"
     }
   ],
   "duplicate_labels": [
     {
       "ctx": "body",
-      "ids": ["DLM-H-8", "DLM-H-8-DUP"],
+      "ids": [
+        "DLM-H-8",
+        "DLM-H-8-DUP"
+      ],
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "path": "8",
@@ -57,31 +57,80 @@
     "DLM-NOPE-SCHAM"
   ],
   "expired_provision_refs": [],
+  "external_unverified_refs": [
+    {
+      "basis": "document-attribute",
+      "document": "DLM-NOT-IN-CORPUS",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "target instrument not in loaded corpus",
+      "ref_index": 12,
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-GHOST",
+      "text": "section 1 of an unknown Act"
+    }
+  ],
   "lean": {
-    "ext_dangling_instr": [["body:10", "DLM-NOT-IN-CORPUS"]],
-    "ext_dangling_prov": [
-      ["body:10", "DLM-SYN-OTHER#DLM-C-MISSING"],
-      ["body:10", "DLM-NOT-IN-CORPUS#DLM-GHOST"]
+    "ext_dangling_instr": [
+      [
+        "body:10",
+        "DLM-NOT-IN-CORPUS"
+      ]
     ],
-    "ext_repealed_instr": [["body:10", "DLM-SYN-REPEALED"]],
+    "ext_dangling_prov": [
+      [
+        "body:10",
+        "DLM-SYN-OTHER#DLM-C-MISSING"
+      ],
+      [
+        "body:10",
+        "DLM-NOT-IN-CORPUS#DLM-GHOST"
+      ]
+    ],
     "ext_expired_prov": [],
-    "ext_repealed_prov": [["body:10", "DLM-SYN-OTHER#DLM-C-4"]],
+    "ext_repealed_instr": [
+      [
+        "body:10",
+        "DLM-SYN-REPEALED"
+      ]
+    ],
+    "ext_repealed_prov": [
+      [
+        "body:10",
+        "DLM-SYN-OTHER#DLM-C-4"
+      ]
+    ],
     "int_dangling": [
-      ["body:6/1/a/ii", "DLM-NOPE"],
-      ["sch1:2", "DLM-H-SCH1-9"]
+      [
+        "body:6/1/a/ii",
+        "DLM-NOPE"
+      ],
+      [
+        "sch1:2",
+        "DLM-H-SCH1-9"
+      ]
     ],
     "int_expired": [],
-    "int_repealed": [["body:8", "DLM-H-7"]]
+    "int_repealed": [
+      [
+        "body:8",
+        "DLM-H-7"
+      ]
+    ]
   },
   "repealed_instrument_refs": [
     {
+      "basis": "id",
       "document": "DLM-SYN-REPEALED",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "reason": "repealed-instrument",
+      "ref_index": 11,
       "scope": "external",
       "site": "body:10",
-      "target_id": "DLM-P-3"
+      "target_id": "DLM-P-3",
+      "text": "section 3 of the Synthetic Principal Act 1999"
     }
   ],
   "repealed_provision_refs": [
@@ -90,25 +139,55 @@
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "reason": "repealed-provision",
+      "ref_index": 7,
       "scope": "internal",
       "site": "body:8",
-      "target_id": "DLM-H-7"
+      "target_id": "DLM-H-7",
+      "text": "section 7"
     },
     {
+      "basis": "id",
       "document": "DLM-SYN-OTHER",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "reason": "repealed-provision",
+      "ref_index": 9,
       "scope": "external",
       "site": "body:10",
-      "target_id": "DLM-C-4"
+      "target_id": "DLM-C-4",
+      "text": "section 4 of that Act"
     }
   ],
   "resolved_not_faults": [
-    {"document": null, "href": "DLM-H-9", "site": "body:1", "status": "not-in-force"},
-    {"document": null, "href": "DLM-H-6", "site": "body:5A/1", "status": "live"},
-    {"document": null, "href": "DLM-H-5A-1-a-ii", "site": "body:6/1/a/ii", "status": "live"},
-    {"document": null, "href": "DLM-H-1", "site": "sch1:1", "status": "live"},
-    {"document": "DLM-SYN-OTHER", "href": "DLM-C-9", "site": "body:10", "status": "live"}
+    {
+      "document": null,
+      "href": "DLM-H-9",
+      "site": "body:1",
+      "status": "not-in-force"
+    },
+    {
+      "document": null,
+      "href": "DLM-H-6",
+      "site": "body:5A/1",
+      "status": "live"
+    },
+    {
+      "document": null,
+      "href": "DLM-H-5A-1-a-ii",
+      "site": "body:6/1/a/ii",
+      "status": "live"
+    },
+    {
+      "document": null,
+      "href": "DLM-H-1",
+      "site": "sch1:1",
+      "status": "live"
+    },
+    {
+      "document": "DLM-SYN-OTHER",
+      "href": "DLM-C-9",
+      "site": "body:10",
+      "status": "live"
+    }
   ]
 }
