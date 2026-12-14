@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import os
+from unittest.mock import patch
 import sys
 import unittest
 from datetime import datetime
@@ -20,6 +20,7 @@ from nzlaw.fetch import (  # noqa: E402
     BotChallenge,
     Cache,
     DailyLimitError,
+    FetchError,
     HttpResponse,
     LegislationClient,
     MissingApiKey,
@@ -45,14 +46,9 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(WINDOW_SECONDS, 300)
 
     def test_missing_key_does_not_build_a_client(self):
-        previous = os.environ.pop("NZ_LEGISLATION_API_KEY", None)
-        try:
-            with TemporaryDirectory() as tmp:
-                with self.assertRaises(MissingApiKey):
-                    LegislationClient.from_env(Path(tmp))
-        finally:
-            if previous is not None:
-                os.environ["NZ_LEGISLATION_API_KEY"] = previous
+        with patch("nzlaw.fetch.os.environ", {}), TemporaryDirectory() as tmp:
+            with self.assertRaises(MissingApiKey):
+                LegislationClient.from_env(Path(tmp), transport=self.fail)
 
     def test_daily_budget_resets_at_nz_midnight_and_window_can_refuse(self):
         with TemporaryDirectory() as tmp:
@@ -93,15 +89,15 @@ class FetchTests(unittest.TestCase):
             blob = "".join(path.read_text(encoding="utf-8") for path in (Path(tmp) / "http").glob("*"))
             self.assertNotIn("test-key", blob)
 
-    def test_key_is_not_sent_to_another_host_and_202_is_not_retried(self):
+    def test_key_is_sent_to_www_and_202_is_not_retried(self):
         with TemporaryDirectory() as tmp:
             calls = []
 
             def transport(url, headers):
                 calls.append((url, dict(headers)))
-                if url.endswith("/versions/"):
+                if "/versions/?" in url:
                     body = (
-                        b'{"results":[{"version_id":"act_public_2020_1_en_2024-01-01",'
+                        b'{"total":1,"results":[{"version_id":"act_public_2020_1_en_2024-01-01",'
                         b'"work_id":"act_public_2020_1"}]}'
                     )
                     return HttpResponse(200, body, {})
@@ -121,7 +117,7 @@ class FetchTests(unittest.TestCase):
                 client.fetch_version_xml("act_public_2020_1_en_2024-01-01")
             xml_calls = [item for item in calls if item[0].startswith("https://www.legislation.govt.nz")]
             self.assertEqual(len(xml_calls), 1)
-            self.assertNotIn("X-Api-Key", xml_calls[0][1])
+            self.assertEqual(xml_calls[0][1]["X-Api-Key"], "secret-key")
             self.assertNotIn("secret-key", xml_calls[0][0])
             metas = [
                 json.loads(path.read_text(encoding="utf-8"))
@@ -129,7 +125,7 @@ class FetchTests(unittest.TestCase):
             ]
             self.assertTrue(all("www.legislation.govt.nz" not in meta["url"] for meta in metas))
 
-    def test_redirect_drops_the_key_when_the_host_changes(self):
+    def test_redirect_is_refused_when_the_host_changes(self):
         with TemporaryDirectory() as tmp:
             seen = []
 
@@ -145,10 +141,10 @@ class FetchTests(unittest.TestCase):
                 RateLimiter(Path(tmp) / "rate.json"),
                 transport=transport,
             )
-            response = client._get("https://api.legislation.govt.nz/jump", "application/xml")
-            self.assertEqual(response.body, b"<act/>")
+            with self.assertRaises(FetchError):
+                client._get("https://api.legislation.govt.nz/jump", "application/xml")
             self.assertEqual(seen[0][1]["X-Api-Key"], "secret-key")
-            self.assertNotIn("X-Api-Key", seen[1][1])
+            self.assertEqual(len(seen), 1)
 
     def test_key_is_sent_only_over_https_to_the_api_host_and_port(self):
         with TemporaryDirectory() as tmp:
@@ -166,10 +162,10 @@ class FetchTests(unittest.TestCase):
                 RateLimiter(Path(tmp) / "rate.json"),
                 transport=transport,
             )
-            client._get("https://api.legislation.govt.nz/jump", "application/xml")
+            with self.assertRaises(FetchError):
+                client._get("https://api.legislation.govt.nz/jump", "application/xml")
             self.assertEqual(seen[0][1]["X-Api-Key"], "secret-key")
-            self.assertEqual(seen[1][0], "http://api.legislation.govt.nz/plain")
-            self.assertNotIn("X-Api-Key", seen[1][1])
+            self.assertEqual(len(seen), 1)
 
             def sends(url: str) -> bool:
                 return "X-Api-Key" in client._headers(url, "application/json")
@@ -182,7 +178,7 @@ class FetchTests(unittest.TestCase):
             self.assertFalse(sends("ftp://api.legislation.govt.nz/v0/works/"))
 
     def test_error_messages_never_contain_the_key(self):
-        key = "secret-key-0123456789"
+        key = "secret-key-dummy-for-tests"
 
         def echo(url, headers):
             # The key straddles the 200-character cut of the error detail.
@@ -230,9 +226,9 @@ class FetchTests(unittest.TestCase):
             root = Path(tmp)
 
             def transport(url, headers):
-                if url.endswith("/versions/"):
+                if "/versions/?" in url:
                     body = (
-                        b'{"results":[{"version_id":"act_public_2020_1_en_2024-06-01",'
+                        b'{"total":1,"results":[{"version_id":"act_public_2020_1_en_2024-06-01",'
                         b'"work_id":"act_public_2020_1"}]}'
                     )
                     return HttpResponse(200, body, {})
@@ -262,16 +258,16 @@ class FetchTests(unittest.TestCase):
     def test_api_document_is_pco_even_if_its_title_says_synthetic(self):
         xml = (
             b'<?xml version="1.0"?><act id="DLM-SYN-TITLE" stage="in-force">'
-            b"<cover><title>Synthetic Biology Act 2031</title></cover>"
+            b"<cover><title>Synthetic Biology Act 2021</title></cover>"
             b'<body><prov id="S1"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov></body></act>'
         )
 
         def transport(url, headers):
-            if url.endswith("/versions/"):
-                return HttpResponse(200, b'{"results":[{"version_id":"act_public_2031_5_en_2031-01-01"}],"total":1,"page":1}', {})
+            if "/versions/?" in url:
+                return HttpResponse(200, b'{"results":[{"version_id":"act_public_2021_5_en_2021-01-01"}],"total":1,"page":1}', {})
             if "/v0/versions/" in url:
                 body = (
-                    b'{"version_id":"act_public_2031_5_en_2031-01-01","work_id":"act_public_2031_5",'
+                    b'{"version_id":"act_public_2021_5_en_2021-01-01","work_id":"act_public_2021_5",'
                     b'"formats":[{"type":"xml","url":"https://api.legislation.govt.nz/files/s.xml"}]}'
                 )
                 return HttpResponse(200, body, {})
@@ -279,8 +275,8 @@ class FetchTests(unittest.TestCase):
 
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            client = LegislationClient("k", Cache(root / "c"), RateLimiter(root / "c" / "r.json"), transport=transport)
-            path = ingest_api_work("act_public_2031_5", root / "out", root / "c", client=client)
+            client = LegislationClient("dummy-key-for-tests", Cache(root / "c"), RateLimiter(root / "c" / "r.json"), transport=transport)
+            path = ingest_api_work("act_public_2021_5", root / "out", root / "c", client=client)
             self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["classification"], "pco")
 
 

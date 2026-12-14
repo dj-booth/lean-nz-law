@@ -2,7 +2,7 @@
 
 The official API is https://api.legislation.govt.nz/v0. A key is required
 (``NZ_LEGISLATION_API_KEY``). The key is sent only as the ``X-Api-Key``
-header, and only over https to the API's host and port. It is never put
+header, and only over HTTPS to the API and www hosts on port 443. It is never put
 in a query string, a cache key, a plain-http request (a redirect to http
 included), or a request to any other host or port.
 
@@ -20,15 +20,19 @@ past it.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
+import math
 import os
 import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Callable, Iterable
 from zoneinfo import ZoneInfo
@@ -197,7 +201,7 @@ def urllib_transport(url: str, headers: dict, timeout: float = 60) -> HttpRespon
         def redirect_request(self, req, fp, code, msg, hdrs, newurl):
             return None
 
-    opener = urllib.request.build_opener(_NoRedirect)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
     request = urllib.request.Request(url, headers=headers, method="GET")
     try:
         with opener.open(request, timeout=timeout) as response:
@@ -206,21 +210,43 @@ def urllib_transport(url: str, headers: dict, timeout: float = 60) -> HttpRespon
         return HttpResponse(error.code, error.read(), dict(error.headers))
 
 
-def _origin(url: str) -> tuple[str, str | None, int | None] | None:
-    """``(scheme, host, port)`` with the default port filled in.
+ALLOWED = {"api.legislation.govt.nz", "www.legislation.govt.nz"}
+REDIRECTS = {301, 302, 303, 307, 308}
 
-    Returns None when the port is not a number, so no key is sent there.
-    """
 
-    parts = urllib.parse.urlparse(url)
+def _host(url: str) -> str:
+    """Require a literal authority. Reject userinfo, empty ports and controls."""
     try:
-        port = parts.port
+        parts = urllib.parse.urlsplit(url)
     except ValueError:
-        return None
-    scheme = parts.scheme.lower()
-    if port is None:
-        port = {"https": 443, "http": 80}.get(scheme)
-    return scheme, parts.hostname, port
+        return ""
+    if parts.scheme != "https" or re.search(r"[\x00-\x20\x7f\\]", url):
+        return ""
+    for host in ALLOWED:
+        if parts.netloc.lower() in (host, host + ":443"):
+            return host
+    return ""
+
+
+class ServerLimit(ApiError):
+    """Stop immediately. retry_after is a delay in seconds, if known."""
+
+    def __init__(self, status, headers, now):
+        retry = headers.get("retry-after", "")
+        try:
+            delay = int(retry) if re.fullmatch(r"[0-9]{1,9}", retry) else (
+                parsedate_to_datetime(retry).timestamp() - now
+            )
+        except (ValueError, TypeError, OverflowError, OSError):
+            reset = headers.get("x-ratelimit-reset", "")
+            delay = int(reset) - now if re.fullmatch(r"[0-9]{1,11}", reset) else None
+        if status == 403:
+            delay = max(WINDOW_SECONDS, delay or 0)
+        self.retry_after = max(0, math.ceil(delay)) if delay is not None else None
+        detail = "possible IP burst limit" if status == 403 else "daily rate limit"
+        if self.retry_after is not None:
+            detail += f", retry after {self.retry_after} seconds"
+        super().__init__(status, "request", detail)
 
 
 class LegislationClient:
@@ -231,7 +257,7 @@ class LegislationClient:
         api_key: str,
         cache: Cache,
         limiter: RateLimiter,
-        transport: Transport | None = None,
+        transport: Transport,
         base_url: str = API_BASE,
     ):
         if not api_key or not api_key.strip():
@@ -241,7 +267,8 @@ class LegislationClient:
         self.api_key = api_key.strip()
         self.cache = cache
         self.limiter = limiter
-        self.transport = transport or urllib_transport
+        self.transport = transport
+        self.listed = {}
         self.base_url = base_url.rstrip("/")
 
     @classmethod
@@ -249,67 +276,117 @@ class LegislationClient:
         key = os.environ.get("NZ_LEGISLATION_API_KEY", "")
         cache = Cache(cache_dir)
         limiter = RateLimiter(Path(cache_dir) / "rate-limit.json")
+        kwargs.setdefault("transport", urllib_transport)
         return cls(api_key=key, cache=cache, limiter=limiter, **kwargs)
-
-    def _sends_key(self, url: str) -> bool:
-        """True only for https on the API's own host and port."""
-        origin = _origin(url)
-        return origin is not None and origin[0] == "https" and origin == _origin(self.base_url)
 
     def _headers(self, url: str, accept: str) -> dict:
         headers = {"User-Agent": USER_AGENT, "Accept": accept}
-        if self._sends_key(url):
+        if _host(url):
             headers["X-Api-Key"] = self.api_key
         return headers
 
-    def _redact(self, text: str) -> str:
-        """Remove the key from text that may reach an error message."""
-        return text.replace(self.api_key, "[redacted]")
+    def _check_text(self, text: str) -> None:
+        # Check raw and percent-escaped echoes, including nested URLs.
+        for _ in range(4):
+            if self.api_key in text:
+                raise ApiError(0, "[redacted]", "refusing credential echo")
+            decoded = urllib.parse.unquote(text)
+            if decoded == text:
+                break
+            text = decoded
 
-    def _once(self, url: str, accept: str) -> HttpResponse:
-        cached = self.cache.get(url)
-        if cached is not None:
-            return HttpResponse(200, cached, {"X-Cache": "hit"})
-        self.limiter.acquire()
-        response = self.transport(url, self._headers(url, accept))
-        shown = self._redact(url)
-        if response.status == 202:
-            raise BotChallenge(shown)
-        if response.status == 401:
-            raise ApiError(401, shown, "missing or invalid API key")
-        if response.status == 429:
-            raise ApiError(429, shown, "server rate limit")
-        if response.status in {301, 302, 303, 307, 308}:
-            return response
-        if response.status != 200:
-            # Redact before truncating, so a cut cannot leave part of the key.
-            detail = self._redact(response.body.decode("utf-8", "replace"))[:200]
-            raise ApiError(response.status, shown, detail)
-        self.cache.put(url, response.body)
-        return response
+    def _check_url(self, url: str) -> None:
+        self._check_text(url)
+        if not _host(url):
+            raise FetchError("refusing URL outside permitted HTTPS origins")
+        query = urllib.parse.urlsplit(url).query
+        for name, _ in urllib.parse.parse_qsl(query, keep_blank_values=True):
+            if name.lower().replace("-", "_") in {"api_key", "x_api_key", "apikey"}:
+                raise FetchError("refusing credentials in URL")
 
-    def _get(self, url: str, accept: str) -> HttpResponse:
-        current = url
-        seen = 0
-        while seen < 4:
-            seen += 1
-            response = self._once(current, accept)
-            if response.status not in {301, 302, 303, 307, 308}:
-                return response
-            location = response.headers.get("Location") or response.headers.get("location")
-            if not location:
-                raise ApiError(response.status, self._redact(current), "redirect without Location")
-            current = urllib.parse.urljoin(current, location)
-        raise ApiError(0, self._redact(url), "too many redirects")
+    def _manifest(self, version: dict, url: str, body: bytes) -> None:
+        root = ET.fromstring(body)
+        terminated = root.get("date.terminated")
+        xml_status = None
+        if terminated:
+            xml_status = "in_force" if terminated == "nulldate" else "repealed"
+        status = version.get("act_status")
+        entry = {
+            "version_id": version["version_id"], "work_id": version.get("work_id"),
+            "source_url": url.split("#")[0].split("?")[0],
+            "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
+            "fetched_at": _aware(self.limiter.clock()).isoformat(),
+            "act_status": status, "legislation_status": version.get("legislation_status"),
+            "date.terminated": terminated,
+            "status_disagreement": status != xml_status if xml_status and status in
+                ("in_force", "repealed") else None,
+        }
+        line = json.dumps(entry, ensure_ascii=False, sort_keys=True)
+        self._check_text(line)
+        self.cache.root.mkdir(parents=True, exist_ok=True)
+        with (self.cache.root / "manifest.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(line + "\n")
 
-    def get_json(self, path: str, query: dict | None = None) -> dict:
+    def _get(self, url: str, accept: str, *, refresh=False, version=None) -> HttpResponse:
+        self._check_url(url)
+        original = _host(url)
+        for _ in range(4):
+            try:
+                cached = None if refresh else self.cache.get(url)
+                if cached is None:
+                    self.limiter.acquire()
+                    response = self.transport(url, self._headers(url, accept))
+                else:
+                    response = HttpResponse(200, cached, {})
+            except (OSError, http.client.HTTPException, ValueError, UnicodeError):
+                raise FetchError("network or cache read failed") from None
+            status = response.status
+            headers = {k.lower(): v for k, v in response.headers.items()}
+            if status in REDIRECTS:
+                location = headers.get("location")
+                if not location:
+                    raise ApiError(status, "request", "redirect without Location")
+                self._check_text(location)
+                try:
+                    url = urllib.parse.urljoin(url, location)
+                except ValueError:
+                    raise FetchError("malformed redirect") from None
+                self._check_url(url)
+                if _host(url) != original:
+                    raise FetchError("refusing cross-host redirect")
+                continue
+            if status == 202:
+                raise BotChallenge("request")
+            if status in (403, 429):
+                raise ServerLimit(status, headers, self.limiter.clock().timestamp())
+            if status != 200:
+                detail = "missing or invalid API key" if status == 401 else "[redacted]"
+                raise ApiError(status, "request", detail)
+            try:
+                self._check_text(response.body.decode("utf-8"))
+                if accept == "application/json":
+                    payload = json.loads(response.body)
+                    if not isinstance(payload, dict):
+                        raise FetchError("expected a JSON object")
+                    self._check_text(json.dumps(payload, ensure_ascii=False))
+                if cached is None:
+                    if version is not None:
+                        self._manifest(version, url, response.body)
+                    if not refresh:
+                        self.cache.put(url, response.body)
+            except (ValueError, OSError, ET.ParseError, LookupError):
+                raise FetchError("invalid response or cache write failed") from None
+            return HttpResponse(200, response.body, {})
+        raise ApiError(0, "request", "too many redirects")
+
+    def get_json(self, path: str, query: dict | None = None, *, refresh=False) -> dict:
         query = {k: v for k, v in (query or {}).items() if v is not None}
         if any(str(k).lower() == "api_key" for k in query):
             raise FetchError("refusing to put the API key in the query string")
         url = self.base_url + "/" + path.lstrip("/")
         if query:
             url += "?" + urllib.parse.urlencode(query)
-        response = self._get(url, "application/json")
+        response = self._get(url, "application/json", refresh=refresh)
         return json.loads(response.body.decode("utf-8"))
 
     def list_works(self, page: int = 1, per_page: int = 100, **filters) -> dict:
@@ -333,7 +410,30 @@ class LegislationClient:
 
     def list_versions(self, work_id: str) -> dict:
         quoted = urllib.parse.quote(work_id, safe="")
-        return self.get_json(f"/v0/works/{quoted}/versions/")
+        path = f"/v0/works/{quoted}/versions/"
+        results, seen = [], set()
+        page, total = 1, None
+        while True:
+            payload = self.get_json(path, {"sort": "desc", "page": page}, refresh=True)
+            rows = payload.get("results")
+            count = payload.get("total")
+            if (type(count) is not int or count < 0 or not isinstance(rows, list)
+                    or payload.get("page", page) != page or total not in (None, count)):
+                raise FetchError("inconsistent versions page or total")
+            total = count
+            for row in rows:
+                vid = row.get("version_id") if isinstance(row, dict) else None
+                if (not isinstance(vid, str) or not vid.startswith(work_id + "_")
+                        or vid in seen or row.get("work_id", work_id) != work_id):
+                    raise FetchError("wrong or repeated version in listing")
+                seen.add(vid)
+                results.append(row)
+            if len(results) == total:
+                self.listed = {row["version_id"]: row for row in results}
+                return {"results": results, "total": total}
+            if not rows or len(results) > total:
+                raise FetchError("versions listing does not match total")
+            page += 1
 
     def get_version(self, version_id: str) -> dict:
         quoted = urllib.parse.quote(version_id, safe="")
@@ -347,34 +447,40 @@ class LegislationClient:
         for it.
         """
 
-        version = self.get_version(version_id)
+        version = self.listed.get(version_id)
+        if not version or not version.get("formats"):
+            version = self.get_version(version_id)
+        if version.get("version_id") != version_id:
+            raise FetchError("version response does not match request")
         xml_url = xml_format_url(version)
-        response = self._get(xml_url, "application/xml")
+        response = self._get(xml_url, "application/xml", version=version)
         return version, response.body
 
 
 def xml_format_url(version: dict) -> str:
-    for item in version.get("formats") or []:
+    formats = version.get("formats")
+    for item in formats if isinstance(formats, list) else []:
+        if not isinstance(item, dict):
+            continue
         if str(item.get("type", "")).lower() == "xml" and item.get("url"):
             return str(item["url"])
-    raise ApiError(200, version.get("version_id", ""), "version payload has no xml format")
+    raise ApiError(200, "version", "version payload has no xml format")
 
 
-def choose_latest_version(results: list[dict]) -> dict:
-    """Pick the version whose id contains the greatest ISO date.
-
-    The version-list schema exposed by the docs does not include an
-    ``is_latest`` flag (search results do, on ``latest_matching_version``).
-    Until a real payload says otherwise, the greatest ``YYYY-MM-DD`` in
-    ``version_id`` is the latest. Ties break on the id string.
-    """
-
-    if not results:
-        raise ApiError(200, "versions", "work has no versions")
-
-    def key(item: dict) -> tuple[str, str]:
-        version_id = str(item.get("version_id") or "")
-        found = re.findall(r"\d{4}-\d{2}-\d{2}", version_id)
-        return (found[-1] if found else "", version_id)
-
-    return max(results, key=key)
+def choose_latest_version(results: list[dict], *, today: date | None = None) -> dict:
+    """Latest through NZ today. Suffix rank is bare, A, ... Z, AA, ... ."""
+    today = today or datetime.now(NZ).date()
+    eligible = []
+    for item in results:
+        match = re.search(r"(\d{4}-\d{2}-\d{2})([A-Z]*)$", str(item.get("version_id")))
+        if not match:
+            raise FetchError("invalid version date or suffix")
+        try:
+            day = date.fromisoformat(match[1])
+        except ValueError:
+            raise FetchError("invalid version date") from None
+        if day <= today:
+            eligible.append(((day, len(match[2]), match[2]), item))
+    if not eligible:
+        raise ApiError(200, "versions", "no version through NZ today")
+    return max(eligible, key=lambda pair: pair[0])[1]
