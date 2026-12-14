@@ -18,3 +18,8 @@ SYNTHETIC_NOTE = (
     "They are not an extract of the New Zealand statute book, and "
     "they are not findings about New Zealand law."
 )
+
+MIXED_NOTE = (
+    "This corpus mixes synthetic fixtures with PCO data. Rows for "
+    "synthetic instruments are not findings about New Zealand law."
+)

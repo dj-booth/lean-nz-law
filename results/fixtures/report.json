@@ -93,6 +93,11 @@
     }
   ],
   "schema_version": 1,
+  "synthetic_instruments": [
+    "DLM-SYN-HOST",
+    "DLM-SYN-OTHER",
+    "DLM-SYN-REPEALED"
+  ],
   "te_reo_parity": {
     "status": "stub",
     "todo": "TODO: for instruments that carry mi-NZ spans, compare structure only (provision counts, order, and headings present in both languages). Māori and English texts may differ in meaning. Nearly all New Zealand legislation is English-only, so this check covers a small set."

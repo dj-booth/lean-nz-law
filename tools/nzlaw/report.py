@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, SCHEMA_VERSION, SYNTHETIC_NOTE
+from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
 from nzlaw.faults import defect_lists
 from nzlaw.generate import load_instruments
 
@@ -44,15 +44,26 @@ def classification_of(instruments: list[dict]) -> str:
     return "pco"
 
 
+def notice_for(classification: str, synthetic_ids: list[str]) -> str:
+    if classification == "synthetic":
+        return SYNTHETIC_NOTE
+    if classification == "mixed":
+        listed = ", ".join(synthetic_ids)
+        return f"{MIXED_NOTE} Synthetic instruments: {listed}. {COPYRIGHT_NOTE}"
+    return COPYRIGHT_NOTE
+
+
 def build_report(instruments: list[dict]) -> dict:
     classification = classification_of(instruments)
     faults = defect_lists(instruments)
+    synthetic_ids = sorted(item["id"] for item in instruments if item["classification"] == "synthetic")
     return {
         "schema_version": SCHEMA_VERSION,
         "kind": "defect-report",
         "classification": classification,
         "disclaimer": DISCLAIMER,
-        "notice": SYNTHETIC_NOTE if classification == "synthetic" else COPYRIGHT_NOTE,
+        "notice": notice_for(classification, synthetic_ids),
+        "synthetic_instruments": synthetic_ids,
         **faults,
         "amendment_chains": {"status": "stub", "todo": AMENDMENT_TODO},
         "te_reo_parity": {"status": "stub", "todo": TE_REO_TODO},

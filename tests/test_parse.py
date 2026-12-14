@@ -10,6 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
+from nzlaw.generate import _header  # noqa: E402
+from nzlaw.report import build_report, render_markdown  # noqa: E402
 
 
 def parse(xml: str) -> dict:
@@ -229,6 +231,27 @@ class ParseTests(unittest.TestCase):
         )
         self.assertEqual(parse_instrument(real, "r.xml")["classification"], "pco")
         self.assertEqual(parse_instrument(fixture, "f.xml")["classification"], "synthetic")
+
+    def test_mixed_corpus_report_names_its_synthetic_instruments(self):
+        def act(ident: str) -> str:
+            return (
+                f'<?xml version="1.0"?><act id="{ident}" stage="in-force"><cover><title>{ident}</title></cover>'
+                '<body><prov id="S1"><label>1</label><prov.body><para><text>'
+                '<intref href="NOPE">s 9</intref></text></para></prov.body></prov></body></act>'
+            )
+
+        real = parse_instrument(act("REAL"), "r.xml", classification="pco")
+        fixture = parse_instrument(act("FIXTURE"), "f.xml", classification="synthetic")
+        report = build_report([real, fixture])
+        self.assertEqual(report["classification"], "mixed")
+        self.assertEqual(report["synthetic_instruments"], ["FIXTURE"])
+        self.assertIn("mixes synthetic fixtures with PCO data", report["notice"])
+        self.assertIn("FIXTURE", report["notice"])
+        self.assertIn("mixes synthetic fixtures with PCO data", render_markdown(report))
+        self.assertEqual(build_report([real])["synthetic_instruments"], [])
+        self.assertNotIn("synthetic", build_report([real])["notice"])
+        self.assertIn("mixes synthetic fixtures with PCO data", _header([real, fixture]))
+        self.assertNotIn("synthetic", _header([real]))
 
     def test_terminated_instrument_is_repealed(self):
         document = parse(
