@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.faults import corpus_indexes, defect_lists, lean_faults, resolve_instrument, statuses_agree  # noqa: E402
+from nzlaw.faults import CorpusIndex, defect_lists, lean_faults, resolve_instrument, statuses_agree  # noqa: E402
 from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
 from nzlaw.generate import _header  # noqa: E402
 from nzlaw.report import build_report, render_markdown  # noqa: E402
@@ -42,8 +42,8 @@ class ParseTests(unittest.TestCase):
             """
         )
         self.assertEqual([prov["status"] for prov in document["provisions"]], ["live", "repealed", "not-in-force"])
-        rows_i, rows_p = corpus_indexes([document])
-        resolved = resolve_instrument(document, rows_i, rows_p)
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
         by_target = {ref["target"]: ref["status"] for ref in resolved["int_refs"]}
         self.assertEqual(by_target, {"P2": "repealed", "P3": "not-in-force"})
         faults = defect_lists([document])
@@ -204,8 +204,8 @@ class ParseTests(unittest.TestCase):
             """
         )
         self.assertEqual(document["id"], "")
-        rows_i, rows_p = corpus_indexes([document])
-        resolved = resolve_instrument(document, rows_i, rows_p)
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
         self.assertEqual([(ref["target"], ref["status"]) for ref in resolved["int_refs"]], [("", "absent")])
         self.assertEqual(
             [(ref["instr_status"], ref["prov_status"]) for ref in resolved["ext_refs"]],
@@ -257,8 +257,8 @@ class ParseTests(unittest.TestCase):
             </act>
             """
         )
-        rows_i, rows_p = corpus_indexes([document])
-        resolved = resolve_instrument(document, rows_i, rows_p)
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
         self.assertEqual(
             [(ref["target"], ref["status"]) for ref in resolved["int_refs"]],
             [("PT1", "live"), ("SP1", "live"), ("SCH1", "live"), ("H1", "live"), ("G1", "live"),
@@ -268,7 +268,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(kinds["H1"], "head1")
         self.assertEqual(kinds["G1"], "schedule.amendments.group1")
         self.assertTrue(next(t for t in document["targets"] if t["id"] == "G1")["host"])
-        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+        self.assertTrue(statuses_agree(resolved, document, index))
 
     def test_links_to_non_targets_and_quoted_text_are_findings_not_live(self):
         # AUDIT-2 item 1 (mutations M7-M10, and M9 for quoted and amending
@@ -324,8 +324,8 @@ class ParseTests(unittest.TestCase):
                 ("AM5", "target is quoted/amending text"),
             ],
         )
-        rows_i, rows_p = corpus_indexes([document])
-        resolved = resolve_instrument(document, rows_i, rows_p)
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
         statuses = {ref["target"]: ref["status"] for ref in resolved["int_refs"]}
         self.assertEqual(statuses["AG1"], "live")
         self.assertEqual(statuses["S2"], "live")
@@ -333,7 +333,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(
             [target for _, target in lean_faults(resolved)["int_dangling"]], ["R9", "HN1", "DT1", "Q5", "AM5"]
         )
-        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+        self.assertTrue(statuses_agree(resolved, document, index))
         # The same ids reached from another instrument by extref are findings too.
         other = parse(
             """<?xml version="1.0"?>
@@ -398,13 +398,13 @@ class ParseTests(unittest.TestCase):
             </act>
             """
         )
-        rows_i, rows_p = corpus_indexes([document])
-        resolved = resolve_instrument(document, rows_i, rows_p)
-        self.assertTrue(statuses_agree(resolved, document, rows_i, rows_p))
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
+        self.assertTrue(statuses_agree(resolved, document, index))
         forged = {**resolved, "int_refs": [{**resolved["int_refs"][0], "position": 99, "status": "absent"}]}
-        self.assertFalse(statuses_agree(forged, document, rows_i, rows_p))
+        self.assertFalse(statuses_agree(forged, document, index))
         wrong_hint = {**resolved, "int_refs": [{**resolved["int_refs"][0], "position": 1, "status": "live"}]}
-        self.assertTrue(statuses_agree(wrong_hint, document, rows_i, rows_p))
+        self.assertTrue(statuses_agree(wrong_hint, document, index))
 
     def test_reference_outside_the_corpus_is_unverified_not_dangling(self):
         host = parse(

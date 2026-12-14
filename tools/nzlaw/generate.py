@@ -1,9 +1,32 @@
 """Emit Lean modules from normalized instrument JSON.
 
-One module per instrument, plus shard files of ``decide`` theorems and a
-corpus index. A shard holds whole instruments. The default budget is high
-enough for the fixtures to land in one shard; a smaller budget splits
-them, which is how a large statute book stays under the kernel's memory.
+Two modules per instrument:
+
+* ``Gen/Data/<M>.lean`` holds what the instrument is: its host reference
+  targets (``provs``) in chunks of ``prov_chunk`` rows, its status and its
+  defined terms. It imports nothing but ``NzLaw.Basic``.
+* ``Gen/Check/<M>.lean`` holds what the instrument cites: its internal
+  references and its external references into loaded instruments, both in
+  chunks of ``ref_chunk``, and the theorems. It imports its own data module
+  and the data module of every instrument its external references point
+  into, so an external claim is checked against the target instrument's
+  own rows. Check modules import data modules only, so citations in both
+  directions never make an import cycle.
+
+Each reference carries a two-level hint ``(chunk, offset)`` to the first
+row with its target id; an absent target gets an out-of-range hint, so the
+kernel's full search runs for exactly the absent references (AUDIT-2
+item 2). Each reference chunk gets its own ``decide +kernel`` agreement
+theorem; the whole-instrument fault lists then follow from
+``intWith_eq_claimed`` and its external twins without a second lookup.
+
+External references whose target id no loaded instrument carries are not
+emitted: the report lists them as unverified, and the kernel claims
+nothing about them.
+
+``NzLaw/Checked.lean`` imports every check module, so ``lake build`` checks
+the corpus. For a large corpus, check modules can be built one at a time
+(``tools/check-shard.sh``).
 """
 
 from __future__ import annotations
@@ -13,7 +36,7 @@ import re
 from pathlib import Path
 
 from nzlaw import DISCLAIMER, MIXED_NOTE, SYNTHETIC_NOTE
-from nzlaw.faults import CorpusIndex, host_targets, lean_faults, resolve_instrument
+from nzlaw.faults import CorpusIndex, host_targets, lean_ext_refs, lean_faults, resolve_instrument
 
 PROV_LEAN = {
     "live": "ProvStatus.live",
@@ -33,6 +56,29 @@ TARGET_LEAN = {
     "absent": "TargetStatus.absent",
     "not-in-force": "TargetStatus.notInForce",
 }
+
+# Rows per target chunk and references per reference chunk. A lookup walks
+# at most (number of chunks + PROV_CHUNK) rows; one kernel check covers at
+# most REF_CHUNK references.
+PROV_CHUNK = 250
+REF_CHUNK = 250
+# List literals of a few hundred elements need more than Lean's default
+# recursion depth to elaborate (review N27; pilot.patch).
+OPTIONS = ["set_option maxRecDepth 1000000"]
+CHECK_OPTIONS = OPTIONS + ["set_option maxHeartbeats 0"]
+
+# (Lean name of the fault list, lean_faults key, statement template).
+INT_LISTS = (
+    ("int_dangling", "intWith {provs} .absent {chunks}"),
+    ("int_repealed", "intWith {provs} .repealed {chunks}"),
+    ("int_expired", "intWith {provs} .expired {chunks}"),
+)
+EXT_LISTS = (
+    ("ext_dangling", "extProvWith .absent {chunks}", "extProvWith_eq_claimed"),
+    ("ext_repealed", "extProvWith .repealed {chunks}", "extProvWith_eq_claimed"),
+    ("ext_expired", "extProvWith .expired {chunks}", "extProvWith_eq_claimed"),
+    ("ext_repealed_instr", "extInstrWith .repealed {chunks}", "extInstrWith_eq_claimed"),
+)
 
 
 def load_instruments(directory: Path) -> list[dict]:
@@ -94,13 +140,38 @@ def _path(labels: list[str]) -> str:
     return "[" + ", ".join(lean_string(label) for label in labels) + "]"
 
 
-def emit_instrument(instrument: dict, resolved: dict) -> str:
-    module = module_name(instrument["id"])
-    name = def_name(module)
-    prov_lines = []
-    for prov in host_targets(instrument):
-        prov_lines.append(
-            "    Prov.mk {ctx} {path} {label} {pid} {status} {lang}".format(
+def chunks(items: list, size: int) -> list[list]:
+    return [items[start:start + size] for start in range(0, len(items), size)]
+
+
+def hint(position: int, size: int) -> tuple[int, int]:
+    """The two-level hint for a flat position. A position at or past the end
+    of the rows maps to a row that does not exist, so the lookup searches."""
+
+    return position // size, position % size
+
+
+def _list_def(name: str, typ: str, lines: list[str]) -> str:
+    if not lines:
+        return f"def {name} : List {typ} := []\n"
+    return f"def {name} : List {typ} := [\n  " + ",\n  ".join(lines) + "\n]\n"
+
+
+def data_module(instr_id: str) -> str:
+    return f"Gen.Data.{module_name(instr_id)}"
+
+
+def check_module(instr_id: str) -> str:
+    return f"Gen.Check.{module_name(instr_id)}"
+
+
+def emit_data(instrument: dict, prov_chunk: int = PROV_CHUNK) -> str:
+    name = def_name(module_name(instrument["id"]))
+    parts: list[str] = []
+    names: list[str] = []
+    for number, rows in enumerate(chunks(host_targets(instrument), prov_chunk)):
+        lines = [
+            "Prov.mk {ctx} {path} {label} {pid} {status} {lang}".format(
                 ctx=lean_string(prov["ctx"]),
                 path=_path(prov["path"]),
                 label=lean_string(prov["label"]),
@@ -108,112 +179,123 @@ def emit_instrument(instrument: dict, resolved: dict) -> str:
                 status=PROV_LEAN[prov["status"]],
                 lang=lean_string(prov["lang"]),
             )
-        )
-    int_lines = []
-    for ref in resolved["int_refs"]:
-        int_lines.append(
-            "    IntRef.mk {site} {target} {pos} {status}".format(
-                site=lean_string(ref["site"]),
-                target=lean_string(ref["target"]),
-                pos=ref["position"],
-                status=TARGET_LEAN[ref["status"]],
-            )
-        )
-    ext_lines = []
-    for ref in resolved["ext_refs"]:
-        ext_lines.append(
-            "    ExtRef.mk {site} {it} {ip} {pt} {pp} {ist} {pst}".format(
-                site=lean_string(ref["site"]),
-                it=lean_string(ref["instr_target"]),
-                ip=ref["instr_pos"],
-                pt=lean_string(ref["prov_target"]),
-                pp=ref["prov_pos"],
-                ist=TARGET_LEAN[ref["instr_status"]],
-                pst=TARGET_LEAN[ref["prov_status"]],
-            )
-        )
-    defs = ", ".join(lean_string(term) for term in instrument["defs"])
+            for prov in rows
+        ]
+        names.append(f"{name}_p{number}")
+        parts.append(_list_def(names[-1], "Prov", lines))
+    def_names: list[str] = []
+    for number, terms in enumerate(chunks(instrument["defs"], prov_chunk)):
+        def_names.append(f"{name}_d{number}")
+        parts.append(_list_def(def_names[-1], "String", [lean_string(term) for term in terms]))
     return (
         "import NzLaw.Basic\n\n"
         "open NzLaw\n\n"
-        f"def {name} : Instr where\n"
+        + "\n".join(OPTIONS) + "\n\n"
+        + "\n".join(parts) + ("\n" if parts else "")
+        + f"def {name} : Instr where\n"
         f"  id := {lean_string(instrument['id'])}\n"
         f"  title := {lean_string(instrument['title'])}\n"
         f"  kind := {lean_string(instrument['kind'])}\n"
         f"  status := {INSTR_LEAN[instrument['status']]}\n"
-        f"  provs := [\n" + ",\n".join(prov_lines) + ("\n  ]\n" if prov_lines else "]\n")
-        + f"  defs := [{defs}]\n"
-        + "  intRefs := [\n" + (",\n".join(int_lines) + "\n  ]\n" if int_lines else "]\n")
-        + "  extRefs := [\n" + (",\n".join(ext_lines) + "\n  ]\n" if ext_lines else "]\n")
+        f"  provs := [{', '.join(names)}]\n"
+        f"  defs := {' ++ '.join(def_names) if def_names else '[]'}\n"
     )
 
 
-def emit_corpus(instruments: list[dict], instr_rows: list[dict], prov_rows: list[dict]) -> str:
-    instr_lines = [
-        f"  InstrRow.mk {lean_string(row['id'])} {INSTR_LEAN[row['status']]}"
-        for row in instr_rows
-    ]
-    prov_lines = [
-        "  ProvRow.mk {iid} {key} {status}".format(
-            iid=lean_string(row["instr_id"]),
-            key=lean_string(row["key"]),
-            status=PROV_LEAN[row["status"]],
-        )
-        for row in prov_rows
-    ]
-    return (
-        _header(instruments)
-        + "import NzLaw.Basic\n\n"
-        + "namespace NzLaw\n\n"
-        + "def corpusInstrIndex : List InstrRow := [\n"
-        + (",\n".join(instr_lines) + "\n]\n" if instr_lines else "]\n")
-        + "\ndef corpusProvIndex : List ProvRow := [\n"
-        + (",\n".join(prov_lines) + "\n]\n" if prov_lines else "]\n")
-        + "\nend NzLaw\n"
-    )
+def _all_true(statement: str, whole: str, unfold: str, lemmas: list[str]) -> list[str]:
+    """A whole-list ``all`` theorem from its per-chunk theorems, by rewriting
+    only: the lookups are not evaluated again."""
+
+    steps = [whole, unfold, "List.all_nil"]
+    if lemmas:
+        steps = [whole, unfold, "List.all_cons", "List.all_nil", "Bool.true_and"] + lemmas
+    return [f"theorem {statement} := by", f"  simp only [{', '.join(steps)}]", ""]
 
 
-def emit_shard(shard_index: int, items: list[tuple[dict, dict, str, str]]) -> str:
-    imports = ["import NzLaw.Basic", "import NzLaw.Corpus"]
-    body = ["open NzLaw", ""]
-    for instrument, resolved, module, name in items:
-        imports.append(f"import Gen.{module}")
-        faults = lean_faults(resolved)
-        theorems = [
-            ("int_status", f"intStatusAgrees {name} = true"),
-            ("int_dangling", f"intDangling {name} = {_pairs(faults['int_dangling'])}"),
-            ("int_repealed", f"intRepealed {name} = {_pairs(faults['int_repealed'])}"),
-            ("int_expired", f"intExpired {name} = {_pairs(faults['int_expired'])}"),
-            (
-                "ext_status",
-                f"extStatusAgrees corpusInstrIndex corpusProvIndex {name} = true",
-            ),
-            (
-                "ext_dangling_instr",
-                f"extDanglingInstr corpusInstrIndex {name} = {_pairs(faults['ext_dangling_instr'])}",
-            ),
-            (
-                "ext_dangling_prov",
-                f"extDanglingProv corpusProvIndex {name} = {_pairs(faults['ext_dangling_prov'])}",
-            ),
-            (
-                "ext_repealed_prov",
-                f"extRepealedProv corpusProvIndex {name} = {_pairs(faults['ext_repealed_prov'])}",
-            ),
-            (
-                "ext_expired_prov",
-                f"extExpiredProv corpusProvIndex {name} = {_pairs(faults['ext_expired_prov'])}",
-            ),
-            (
-                "ext_repealed_instr",
-                f"extRepealedInstr corpusInstrIndex {name} = {_pairs(faults['ext_repealed_instr'])}",
-            ),
-        ]
-        for suffix, statement in theorems:
-            body.append(f"theorem {name}_{suffix} :")
-            body.append(f"    {statement} := by")
-            body.append("  decide")
-            body.append("")
+def emit_check(
+    instrument: dict,
+    resolved: dict,
+    prov_chunk: int = PROV_CHUNK,
+    ref_chunk: int = REF_CHUNK,
+) -> str:
+    """The check module: references, per-chunk theorems, fault lists."""
+
+    name = def_name(module_name(instrument["id"]))
+    exts = lean_ext_refs(resolved)
+    targets = sorted({ref["instr_target"] for ref in exts} - {instrument["id"]})
+    imports = ["import NzLaw.Basic", f"import {data_module(instrument['id'])}"] + [
+        f"import {data_module(target)}" for target in targets
+    ]
+    body: list[str] = ["open NzLaw", "", *CHECK_OPTIONS, ""]
+
+    int_names = []
+    for number, refs in enumerate(chunks(resolved["int_refs"], ref_chunk)):
+        lines = []
+        for ref in refs:
+            chunk, offset = hint(ref["position"], prov_chunk)
+            lines.append(
+                f"IntRef.mk {lean_string(ref['site'])} {lean_string(ref['target'])} {chunk} {offset} "
+                f"{TARGET_LEAN[ref['status']]}"
+            )
+        int_names.append(f"{name}_i{number}")
+        body.append(_list_def(int_names[-1], "IntRef", lines))
+    ext_names = []
+    for number, refs in enumerate(chunks(exts, ref_chunk)):
+        lines = []
+        for ref in refs:
+            chunk, offset = hint(ref["position"], prov_chunk)
+            target = def_name(module_name(ref["instr_target"]))
+            lines.append(
+                f"ExtRef.mk {lean_string(ref['site'])} {target} {lean_string(ref['href'])} {chunk} {offset} "
+                f"{TARGET_LEAN[ref['instr_status']]} {TARGET_LEAN[ref['prov_status']]}"
+            )
+        ext_names.append(f"{name}_e{number}")
+        body.append(_list_def(ext_names[-1], "ExtRef", lines))
+    body.append(f"def {name}_ints : List (List IntRef) := [{', '.join(int_names)}]")
+    body.append(f"def {name}_exts : List (List ExtRef) := [{', '.join(ext_names)}]")
+    body.append("")
+
+    provs = f"{name}.provs"
+    for chunk_name in int_names:
+        body.extend([
+            f"theorem {chunk_name}_agrees : intChunkAgrees {provs} {chunk_name} = true := by",
+            "  decide +kernel",
+            "",
+        ])
+    for chunk_name in ext_names:
+        body.extend([
+            f"theorem {chunk_name}_agrees : extChunkAgrees {chunk_name} = true := by",
+            "  decide +kernel",
+            "",
+        ])
+    body.extend(_all_true(
+        f"{name}_int_agrees : intAgrees {provs} {name}_ints = true",
+        "intAgrees", f"{name}_ints", [f"{chunk_name}_agrees" for chunk_name in int_names],
+    ))
+    body.extend(_all_true(
+        f"{name}_ext_agrees : extAgrees {name}_exts = true",
+        "extAgrees", f"{name}_exts", [f"{chunk_name}_agrees" for chunk_name in ext_names],
+    ))
+
+    faults = lean_faults(resolved)
+    for key, template in INT_LISTS:
+        statement = template.format(provs=provs, chunks=f"{name}_ints")
+        body.extend([
+            f"theorem {name}_{key} :",
+            f"    {statement} = {_pairs(faults[key])} := by",
+            f"  rw [intWith_eq_claimed {name}_int_agrees]",
+            "  decide +kernel",
+            "",
+        ])
+    for key, template, lemma in EXT_LISTS:
+        statement = template.format(chunks=f"{name}_exts")
+        body.extend([
+            f"theorem {name}_{key} :",
+            f"    {statement} = {_pairs(faults[key])} := by",
+            f"  rw [{lemma} {name}_ext_agrees]",
+            "  decide +kernel",
+            "",
+        ])
     text = "\n".join(imports) + "\n\n" + "\n".join(body)
     return text if text.endswith("\n") else text + "\n"
 
@@ -227,7 +309,7 @@ def check_unique_names(instruments: list[dict]) -> None:
 
     ``module_name`` keeps only letters and digits and folds case, so
     ``DLM-1``, ``DLM1`` and ``dlm_1`` are all ``Dlm1``. Two instruments
-    with one module name would overwrite one file, and the shard would
+    with one module name would overwrite one file, and a check module would
     check one instrument's claims against the other's data.
     """
 
@@ -239,90 +321,59 @@ def check_unique_names(instruments: list[dict]) -> None:
             raise GenerateError(f"two instruments have the id {ident!r}")
         seen_ids.add(ident)
         module = module_name(ident)
-        if module in seen_modules or re.fullmatch(r"Shard\d+", module):
-            other = seen_modules.get(module, "the shard files")
+        if module in seen_modules:
+            other = seen_modules[module]
             raise GenerateError(
-                f"instrument ids {ident!r} and {other!r} both map to the Lean module Gen.{module}"
+                f"instrument ids {ident!r} and {other!r} both map to the Lean module {module}"
             )
         seen_modules[module] = ident
 
 
-def shard_instruments(weights: list[tuple[object, int]], max_refs: int) -> list[list]:
-    """Pack whole instruments into shards of at most ``max_refs`` references.
+def prepare(instruments: list[dict]) -> list[tuple[dict, dict]]:
+    """Resolve every instrument against the same index the report uses, so
+    the claims the kernel checks are the claims the report lists."""
 
-    An instrument that is itself over the budget stays in one shard. The
-    next instrument starts a new shard.
-    """
-
-    shards: list[list] = []
-    current: list = []
-    count = 0
-    for item, weight in weights:
-        if current and count + weight > max_refs:
-            shards.append(current)
-            current = []
-            count = 0
-        current.append(item)
-        count += weight
-    if current:
-        shards.append(current)
-    return shards
+    index = CorpusIndex.build(instruments)
+    return [(instrument, resolve_instrument(instrument, index)) for instrument in instruments]
 
 
-def generate(instruments: list[dict], out_root: Path, max_refs: int = 10_000) -> list[Path]:
-    """Write ``Gen/``, ``NzLaw/Corpus.lean``, and ``NzLaw/Checked.lean``.
+def generate(
+    instruments: list[dict],
+    out_root: Path,
+    prov_chunk: int = PROV_CHUNK,
+    ref_chunk: int = REF_CHUNK,
+) -> list[Path]:
+    """Write ``Gen/Data``, ``Gen/Check`` and ``NzLaw/Checked.lean``.
 
     ``out_root`` is the repository root (the directory that contains ``NzLaw``
-    and ``Gen``). Existing ``Gen/*.lean`` files are replaced.
+    and ``Gen``). Existing generated Lean files under ``Gen`` are replaced.
     """
 
     check_unique_names(instruments)
     out_root = Path(out_root)
     gen = out_root / "Gen"
     nz = out_root / "NzLaw"
-    gen.mkdir(parents=True, exist_ok=True)
-    nz.mkdir(parents=True, exist_ok=True)
-    for stale in gen.glob("*.lean"):
+    for directory in (gen / "Data", gen / "Check", nz):
+        directory.mkdir(parents=True, exist_ok=True)
+    for stale in list(gen.glob("*.lean")) + list(gen.glob("*/*.lean")):
         stale.unlink()
 
-    # The same index the report uses (titles included), so the claims the
-    # kernel checks are the claims the report lists.
-    index = CorpusIndex.build(instruments)
-    instr_rows, prov_rows = index.instr_rows, index.prov_rows
-    prepared = []
-    for instrument in instruments:
-        resolved = resolve_instrument(instrument, instr_rows, prov_rows, index)
-        module = module_name(instrument["id"])
-        name = def_name(module)
-        weight = len(resolved["int_refs"]) + len(resolved["ext_refs"])
-        prepared.append((instrument, resolved, module, name, weight))
-
     written = []
-    for instrument, resolved, module, _name, _weight in prepared:
-        path = gen / f"{module}.lean"
-        path.write_text(
-            _header([instrument]) + emit_instrument(instrument, resolved),
+    check_modules = []
+    for instrument, resolved in prepare(instruments):
+        module = module_name(instrument["id"])
+        data = gen / "Data" / f"{module}.lean"
+        data.write_text(_header([instrument]) + emit_data(instrument, prov_chunk), encoding="utf-8")
+        check = gen / "Check" / f"{module}.lean"
+        check.write_text(
+            _header([instrument]) + emit_check(instrument, resolved, prov_chunk, ref_chunk),
             encoding="utf-8",
         )
-        written.append(path)
+        written.extend([data, check])
+        check_modules.append(check_module(instrument["id"]))
 
-    groups = shard_instruments([(item, item[4]) for item in prepared], max_refs)
-    shard_names = []
-    for index, group in enumerate(groups):
-        items = [(item[0], item[1], item[2], item[3]) for item in group]
-        name = f"Shard{index}"
-        path = gen / f"{name}.lean"
-        path.write_text(_header(instruments) + emit_shard(index, items), encoding="utf-8")
-        written.append(path)
-        shard_names.append(name)
-
-    corpus = nz / "Corpus.lean"
-    corpus.write_text(emit_corpus(instruments, instr_rows, prov_rows), encoding="utf-8")
-    written.append(corpus)
-
-    imports = "\n".join(f"import Gen.{name}" for name in shard_names)
+    imports = "\n".join(f"import {module}" for module in sorted(check_modules))
     checked = nz / "Checked.lean"
-    checked_text = _header(instruments) + (imports + "\n" if imports else "")
-    checked.write_text(checked_text, encoding="utf-8")
+    checked.write_text(_header(instruments) + (imports + "\n" if imports else ""), encoding="utf-8")
     written.append(checked)
     return written

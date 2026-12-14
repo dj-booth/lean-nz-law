@@ -9,21 +9,22 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.generate import GenerateError, generate, load_instruments  # noqa: E402
+from nzlaw.generate import PROV_CHUNK, REF_CHUNK, GenerateError, generate, load_instruments  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory of instrument JSON")
     parser.add_argument("-o", "--out", type=Path, default=Path("."), help="repository root to write into")
-    parser.add_argument("--max-refs", type=int, default=10_000, help="reference budget per proof shard")
+    parser.add_argument("--prov-chunk", type=int, default=PROV_CHUNK, help="target rows per chunk")
+    parser.add_argument("--ref-chunk", type=int, default=REF_CHUNK, help="references per kernel check")
     args = parser.parse_args(argv)
     instruments = load_instruments(args.source)
     if not instruments:
         print(f"no instrument JSON in {args.source}", file=sys.stderr)
         return 2
     try:
-        written = generate(instruments, args.out, max_refs=args.max_refs)
+        written = generate(instruments, args.out, prov_chunk=args.prov_chunk, ref_chunk=args.ref_chunk)
     except GenerateError as error:
         print(error, file=sys.stderr)
         return 2

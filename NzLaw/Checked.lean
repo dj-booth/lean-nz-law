@@ -2,4 +2,6 @@
 -- Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.
 -- Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.
 
-import Gen.Shard0
+import Gen.Check.DlmSynHost
+import Gen.Check.DlmSynOther
+import Gen.Check.DlmSynRepealed

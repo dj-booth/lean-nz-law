@@ -125,42 +125,21 @@ def miss_reason(miss: dict | None) -> str:
     return f"href points at a non-target element (kind {miss['kind']})"
 
 
-def corpus_indexes(instruments: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Instrument rows, then host-target rows, both in id order.
-
-    Target rows inside one instrument stay in document order.
-    """
-
-    ordered = sorted(instruments, key=lambda item: item["id"])
-    instr_rows = [{"id": item["id"], "status": item["status"]} for item in ordered]
-    prov_rows: list[dict] = []
-    for item in ordered:
-        for target in host_targets(item):
-            prov_rows.append(
-                {
-                    "instr_id": item["id"],
-                    "id": target["id"],
-                    "key": prov_key(item["id"], target["id"]),
-                    "status": target["status"],
-                }
-            )
-    return instr_rows, prov_rows
-
-
-def _lookup(rows: list[dict], position: int, target: str, field: str, status_of) -> str:
-    """Twin of the Lean ``resolve*`` functions: the position is a hint.
+def _lookup(rows: list[dict], position: int, target: str, status_of=None) -> str:
+    """Twin of the Lean ``resolveProv``: the position is a hint.
 
     If the row at the hint does not carry the target, every row is
     searched, so a wrong position cannot make an existing target look
     absent. An empty target is always absent.
     """
 
+    status_of = status_of or PROV_STATUS
     if not target:
         return "absent"
-    if 0 <= position < len(rows) and rows[position][field] == target:
+    if 0 <= position < len(rows) and rows[position]["id"] == target:
         return status_of[rows[position]["status"]]
     for row in rows:
-        if row[field] == target:
+        if row["id"] == target:
             return status_of[row["status"]]
     return "absent"
 
@@ -174,6 +153,8 @@ def first_positions(rows: list[dict], field: str) -> dict[str, int]:
 
     The same answer as a linear scan, in one pass. An empty id is never
     indexed, so an empty target cannot match an element without an id.
+    The generator's hints use these first positions, so a hint always
+    names the row a full search would find (AUDIT-2 note on duplicates).
     """
 
     found: dict[str, int] = {}
@@ -207,63 +188,62 @@ def title_index(instruments: list[dict]) -> dict[str, str]:
 
 
 class CorpusIndex:
-    """Dict views of the corpus rows, built once per corpus.
+    """Per-instrument views of the loaded corpus, built once.
 
-    ``owner`` maps each host-target id to the instrument that holds it.
-    ``others`` maps every other id of a loaded instrument (non-host targets
-    and non-target elements) to what it is, for ids no host target
-    carries. ``clashes`` lists ids that two loaded instruments both carry;
-    such an id resolves to the first instrument in id order.
+    ``status`` maps each instrument id to its status, ``hosts`` to its host
+    targets (the Lean ``provs`` rows, in document order) and ``positions``
+    to the first position of each id in those rows. ``owner`` maps each
+    host-target id to the instrument that holds it. ``others`` maps every
+    other id of a loaded instrument (non-host targets and non-target
+    elements) to what it is, for ids no host target carries. ``clashes``
+    lists ids that two loaded instruments both carry; such an id resolves
+    to the first instrument in id order.
     """
 
-    def __init__(
-        self,
-        instr_rows: list[dict],
-        prov_rows: list[dict],
-        others: dict[str, dict] | None = None,
-        clashes: dict[str, list[str]] | None = None,
-    ):
-        self.instr_rows = instr_rows
-        self.prov_rows = prov_rows
-        self.instr_pos = first_positions(instr_rows, "id")
-        self.key_pos = first_positions(prov_rows, "key")
+    def __init__(self, instruments: list[dict]):
+        ordered = sorted(instruments, key=lambda item: item["id"])
+        self.status: dict[str, str] = {}
+        self.hosts: dict[str, list[dict]] = {}
+        self.positions: dict[str, dict[str, int]] = {}
         self.owner: dict[str, str] = {}
-        for row in prov_rows:
-            if row["id"]:
-                self.owner.setdefault(row["id"], row["instr_id"])
-        self.others = {ident: entry for ident, entry in (others or {}).items() if ident not in self.owner}
-        self.clashes = clashes or {}
+        others: dict[str, dict] = {}
+        holders: dict[str, list[str]] = {}
+        for item in ordered:
+            ident = item["id"]
+            if ident in self.status:
+                continue
+            rows = host_targets(item)
+            self.status[ident] = item["status"]
+            self.hosts[ident] = rows
+            self.positions[ident] = first_positions(rows, "id")
+            for row in rows:
+                if row["id"]:
+                    self.owner.setdefault(row["id"], ident)
+            mine = {target["id"] for target in targets_of(item) if target["id"]}
+            mine.update(entry["id"] for entry in item.get("non_targets", []) if entry["id"])
+            for value in mine:
+                holders.setdefault(value, []).append(ident)
+            for value, entry in other_ids(item).items():
+                others.setdefault(value, entry)
+        self.others = {value: entry for value, entry in others.items() if value not in self.owner}
+        self.clashes = {value: found for value, found in holders.items() if len(found) > 1}
 
     @classmethod
     def build(cls, instruments: list[dict]) -> "CorpusIndex":
-        instr_rows, prov_rows = corpus_indexes(instruments)
-        others: dict[str, dict] = {}
-        holders: dict[str, list[str]] = {}
-        for item in sorted(instruments, key=lambda item: item["id"]):
-            mine = {target["id"] for target in targets_of(item) if target["id"]}
-            mine.update(entry["id"] for entry in item.get("non_targets", []) if entry["id"])
-            for ident in mine:
-                holders.setdefault(ident, []).append(item["id"])
-            for ident, entry in other_ids(item).items():
-                others.setdefault(ident, entry)
-        clashes = {ident: found for ident, found in holders.items() if len(found) > 1}
-        return cls(instr_rows, prov_rows, others, clashes)
+        return cls(instruments)
 
 
-def resolve_instrument(
-    instrument: dict,
-    instr_rows: list[dict],
-    prov_rows: list[dict],
-    index: CorpusIndex | None = None,
-) -> dict:
+def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> dict:
     """Return internal and external refs with positions and statuses filled in.
 
-    ``int_refs[i]["ref_index"]`` and ``ext_refs[i]["ref_index"]`` give the
-    reference's place in ``instrument["refs"]``, so one reference can be
-    counted once however many lists it is on.
+    ``index`` describes the loaded corpus; without one, the instrument is
+    its own corpus. ``int_refs[i]["ref_index"]`` and
+    ``ext_refs[i]["ref_index"]`` give the reference's place in
+    ``instrument["refs"]``, so one reference can be counted once however
+    many lists it is on.
     """
 
-    index = index or CorpusIndex(instr_rows, prov_rows)
+    index = index or CorpusIndex([instrument])
     hosts = host_targets(instrument)
     own = first_positions(hosts, "id")
     own_other = other_ids(instrument)
@@ -324,11 +304,14 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     carries the id on some other element (``basis`` ``id``, and the target
     is then absent from its host targets); the ``document`` attribute
     (synthetic fixtures only; real PCO extrefs have none). With none of
-    these the target cannot be checked: ``instr_target`` is empty and the
-    reference is unverified. A web address is never looked up as an id.
+    these, or when the named instrument is not loaded, the target cannot be
+    checked: ``instr_status`` is ``absent``, the reference is unverified,
+    and it is not a Lean claim. A web address is never looked up as an id.
+
+    ``position`` indexes the attributed instrument's host targets, the rows
+    its Lean ``provs`` hold.
     """
 
-    instr_rows, prov_rows = index.instr_rows, index.prov_rows
     document = ref.get("document") or ""
     href = ref["href"] or ""
     shape = href_shape(href)
@@ -344,23 +327,16 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
         attributed, basis = document, "document-attribute"
     else:
         attributed, basis = "", "none"
-    instr_pos = len(instr_rows)
     instr_status = "absent"
-    if attributed and attributed in index.instr_pos:
-        instr_pos = index.instr_pos[attributed]
-        instr_status = INSTR_STATUS[instr_rows[instr_pos]["status"]]
-    key = prov_key(attributed, href) if attributed else href
-    prov_pos = len(prov_rows)
     prov_status = "absent"
-    if instr_status != "absent" and href and key in index.key_pos:
-        prov_pos = index.key_pos[key]
-        prov_status = PROV_STATUS[prov_rows[prov_pos]["status"]]
+    position = 0
+    if attributed and attributed in index.status:
+        instr_status = INSTR_STATUS[index.status[attributed]]
+        position, prov_status = _find_prov(index.hosts[attributed], href, index.positions[attributed])
     return {
         "site": ref["site"],
         "instr_target": attributed,
-        "instr_pos": instr_pos,
-        "prov_target": key,
-        "prov_pos": prov_pos,
+        "position": position,
         "instr_status": instr_status,
         "prov_status": prov_status,
         "href": href,
@@ -372,41 +348,64 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     }
 
 
-def _pairs(refs: list[dict], status_field: str, target_field: str, want: str) -> list[list[str]]:
-    return [
-        [ref["site"], ref[target_field]]
-        for ref in refs
-        if ref[status_field] == want
-    ]
+def lean_ext_refs(resolved: dict) -> list[dict]:
+    """The external references that are Lean claims: those attributed to a
+    loaded instrument. The rest are unverified and the kernel says nothing
+    about them."""
+
+    return [ref for ref in resolved["ext_refs"] if ref["instr_status"] != "absent"]
 
 
 def lean_faults(resolved: dict) -> dict[str, list[list[str]]]:
-    """The lists the generated theorems state, as ``[site, target]`` pairs."""
+    """The lists the generated theorems state, as ``[site, target]`` pairs.
+
+    External targets are written ``instrument id#target id``.
+    """
+
+    ints = resolved["int_refs"]
+    exts = lean_ext_refs(resolved)
+
+    def internal(want: str) -> list[list[str]]:
+        return [[ref["site"], ref["target"]] for ref in ints if ref["status"] == want]
+
+    def external(want: str) -> list[list[str]]:
+        return [[ref["site"], prov_key(ref["instr_target"], ref["href"])] for ref in exts if ref["prov_status"] == want]
 
     return {
-        "int_dangling": _pairs(resolved["int_refs"], "status", "target", "absent"),
-        "int_repealed": _pairs(resolved["int_refs"], "status", "target", "repealed"),
-        "int_expired": _pairs(resolved["int_refs"], "status", "target", "expired"),
-        "ext_dangling_instr": _pairs(resolved["ext_refs"], "instr_status", "instr_target", "absent"),
-        "ext_dangling_prov": _pairs(resolved["ext_refs"], "prov_status", "prov_target", "absent"),
-        "ext_repealed_prov": _pairs(resolved["ext_refs"], "prov_status", "prov_target", "repealed"),
-        "ext_expired_prov": _pairs(resolved["ext_refs"], "prov_status", "prov_target", "expired"),
-        "ext_repealed_instr": _pairs(resolved["ext_refs"], "instr_status", "instr_target", "repealed"),
+        "int_dangling": internal("absent"),
+        "int_repealed": internal("repealed"),
+        "int_expired": internal("expired"),
+        "ext_dangling": external("absent"),
+        "ext_repealed": external("repealed"),
+        "ext_expired": external("expired"),
+        "ext_repealed_instr": [[ref["site"], ref["instr_target"]] for ref in exts if ref["instr_status"] == "repealed"],
     }
 
 
-def statuses_agree(resolved: dict, instrument: dict, instr_rows: list[dict], prov_rows: list[dict]) -> bool:
-    """Recompute every claim from the indexes. Mirrors the Lean agree checks."""
+def statuses_agree(resolved: dict, instrument: dict, index: CorpusIndex | None = None) -> bool:
+    """Recompute every claim from the loaded data. Mirrors the Lean checks.
 
+    A reference that is not a Lean claim (unverified) must really be
+    uncheckable: its id is on no loaded instrument, and any instrument a
+    ``document`` attribute names is not loaded.
+    """
+
+    index = index or CorpusIndex([instrument])
     provs = host_targets(instrument)
     for ref in resolved["int_refs"]:
-        found = _lookup(provs, ref["position"], ref["target"], "id", PROV_STATUS)
-        if found != ref["status"]:
+        if _lookup(provs, ref["position"], ref["target"]) != ref["status"]:
             return False
     for ref in resolved["ext_refs"]:
-        found_i = _lookup(instr_rows, ref["instr_pos"], ref["instr_target"], "id", INSTR_STATUS)
-        found_p = _lookup(prov_rows, ref["prov_pos"], ref["prov_target"], "key", PROV_STATUS)
-        if found_i != ref["instr_status"] or found_p != ref["prov_status"]:
+        if ref["instr_status"] == "absent":
+            if ref["href"] in index.owner or ref["href"] in index.others:
+                return False
+            if ref["instr_target"] in index.status:
+                return False
+            continue
+        rows = index.hosts.get(ref["instr_target"])
+        if rows is None or INSTR_STATUS[index.status[ref["instr_target"]]] != ref["instr_status"]:
+            return False
+        if _lookup(rows, ref["position"], ref["href"]) != ref["prov_status"]:
             return False
     return True
 
@@ -477,7 +476,6 @@ def defect_lists(instruments: list[dict]) -> dict:
     """
 
     index = CorpusIndex.build(instruments)
-    instr_rows, prov_rows = index.instr_rows, index.prov_rows
     dangling = []
     unverified = []
     repealed_provs = []
@@ -485,7 +483,7 @@ def defect_lists(instruments: list[dict]) -> dict:
     repealed_instrs = []
     mismatches = []
     for instrument in sorted(instruments, key=lambda item: item["id"]):
-        resolved = resolve_instrument(instrument, instr_rows, prov_rows, index)
+        resolved = resolve_instrument(instrument, index)
         title = instrument["title"]
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"

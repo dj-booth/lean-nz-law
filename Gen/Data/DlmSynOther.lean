@@ -6,18 +6,18 @@ import NzLaw.Basic
 
 open NzLaw
 
+set_option maxRecDepth 1000000
+
+def dlmSynOther_p0 : List Prov := [
+  Prov.mk "body" [] "" "DLM-SYN-OTHER" ProvStatus.live "en-NZ",
+  Prov.mk "body" ["4"] "4" "DLM-C-4" ProvStatus.repealed "en-NZ",
+  Prov.mk "body" ["9"] "9" "DLM-C-9" ProvStatus.live "en-NZ"
+]
+
 def dlmSynOther : Instr where
   id := "DLM-SYN-OTHER"
   title := "Synthetic Other Act 2010"
   kind := "act"
   status := InstrStatus.inForce
-  provs := [
-    Prov.mk "body" [] "" "DLM-SYN-OTHER" ProvStatus.live "en-NZ",
-    Prov.mk "body" ["4"] "4" "DLM-C-4" ProvStatus.repealed "en-NZ",
-    Prov.mk "body" ["9"] "9" "DLM-C-9" ProvStatus.live "en-NZ"
-  ]
+  provs := [dlmSynOther_p0]
   defs := []
-  intRefs := [
-]
-  extRefs := [
-]

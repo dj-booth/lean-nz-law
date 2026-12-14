@@ -5,6 +5,7 @@ from __future__ import annotations
 import filecmp
 import json
 import os
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -13,13 +14,13 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from nzlaw.faults import (  # noqa: E402
-    corpus_indexes,
+    CorpusIndex,
     defect_lists,
     lean_faults,
     resolve_instrument,
     statuses_agree,
 )
-from nzlaw.generate import GenerateError, generate, load_instruments, shard_instruments  # noqa: E402
+from nzlaw.generate import GenerateError, chunks, generate, hint, load_instruments  # noqa: E402
 from nzlaw.ingest import IngestError, _portable_path, ingest_files  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
 from nzlaw.report import build_report  # noqa: E402
@@ -123,9 +124,9 @@ class PipelineTests(unittest.TestCase):
         for href in GOLDEN["excluded_hrefs"]:
             self.assertNotIn(href, host_hrefs)
             self.assertTrue(any(ref["href"] == href and ref["host"] is False for ref in host["refs"]))
-        instr_rows, prov_rows = corpus_indexes(documents)
-        resolved = resolve_instrument(host, instr_rows, prov_rows)
-        self.assertTrue(statuses_agree(resolved, host, instr_rows, prov_rows))
+        index = CorpusIndex.build(documents)
+        resolved = resolve_instrument(host, index)
+        self.assertTrue(statuses_agree(resolved, host, index))
         self.assertEqual(lean_faults(resolved), GOLDEN["lean"])
         by_internal = {(ref["site"], ref["target"]): ref["status"] for ref in resolved["int_refs"]}
         by_external = {(ref["site"], ref["href"], ref["document"]): ref for ref in resolved["ext_refs"]}
@@ -147,15 +148,14 @@ class PipelineTests(unittest.TestCase):
         for other in documents:
             if other["id"] == "DLM-SYN-HOST":
                 continue
-            other_resolved = resolve_instrument(other, instr_rows, prov_rows)
+            other_resolved = resolve_instrument(other, index)
             self.assertEqual(lean_faults(other_resolved), {
                 "int_dangling": [],
                 "int_repealed": [],
                 "int_expired": [],
-                "ext_dangling_instr": [],
-                "ext_dangling_prov": [],
-                "ext_repealed_prov": [],
-                "ext_expired_prov": [],
+                "ext_dangling": [],
+                "ext_repealed": [],
+                "ext_expired": [],
                 "ext_repealed_instr": [],
             })
 
@@ -194,17 +194,28 @@ class PipelineTests(unittest.TestCase):
                 generate(documents, Path(tmp))
             self.assertFalse((Path(tmp) / "Gen").exists())
 
-    def test_shard_budget_splits_whole_instruments(self):
-        weights = [("host", 12), ("other", 0), ("repealed", 0)]
-        self.assertEqual(shard_instruments(weights, max_refs=10_000), [["host", "other", "repealed"]])
-        self.assertEqual(shard_instruments(weights, max_refs=1), [["host"], ["other", "repealed"]])
+    def test_chunks_cover_every_item_once_and_hints_point_at_the_row(self):
+        # Chunking must leave no gap and no overlap, and a two-level hint
+        # must name the same row as the flat position; a position past the
+        # end must name no row, so the kernel searches.
+        rows = list(range(1003))
+        for size in (1, 7, 250, 1003, 5000):
+            parts = chunks(rows, size)
+            self.assertEqual([item for part in parts for item in part], rows)
+            self.assertTrue(all(0 < len(part) <= size for part in parts))
+            for position in (0, 1, 249, 250, 251, 1002):
+                chunk, offset = hint(position, size)
+                self.assertEqual(parts[chunk][offset], position)
+            chunk, offset = hint(len(rows), size)
+            self.assertTrue(chunk >= len(parts) or offset >= len(parts[chunk]))
+        self.assertEqual(chunks([], 250), [])
 
     def test_generator_matches_committed_files_and_has_no_forbidden_tactics(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)
             documents = _ingest(out / "json")
-            generate(documents, out, max_refs=10_000)
-            for relative in ("Gen", "NzLaw/Corpus.lean", "NzLaw/Checked.lean"):
+            generate(documents, out)
+            for relative in ("Gen/Data", "Gen/Check", "NzLaw/Checked.lean"):
                 self._assert_same(out / relative, ROOT / relative)
             report_dir = out / "report"
             from nzlaw.report import write_report
@@ -212,15 +223,18 @@ class PipelineTests(unittest.TestCase):
             write_report(documents, report_dir)
             self._assert_same(report_dir, ROOT / "results" / "fixtures")
             self._assert_same(out / "json", ROOT / "fixtures" / "synthetic" / "normalized")
-            lean_text = "\n".join(path.read_text(encoding="utf-8") for path in (out / "Gen").glob("*.lean"))
+            self.assertEqual(sorted(path.name for path in (out / "Gen").glob("*.lean")), [])
+            lean_text = "\n".join(path.read_text(encoding="utf-8") for path in (out / "Gen").glob("**/*.lean"))
             for suffix, pairs in GOLDEN["lean"].items():
                 rendered = _render_pairs(pairs)
                 self.assertIn(f"_{suffix} :", lean_text)
                 self.assertIn(rendered, lean_text)
         forbidden = []
-        for path in list(ROOT.glob("*.lean")) + list((ROOT / "NzLaw").glob("*.lean")) + list((ROOT / "Gen").glob("*.lean")):
+        lean_files = list(ROOT.glob("*.lean")) + list((ROOT / "NzLaw").glob("**/*.lean")) + list((ROOT / "Gen").glob("**/*.lean"))
+        self.assertTrue(lean_files)
+        for path in lean_files:
             text = path.read_text(encoding="utf-8")
-            if "sorry" in text or "native_decide" in text:
+            if re.search(r"\bsorry\b|native_decide|decide\s*\+native|^\s*admit\b", text, re.MULTILINE):
                 forbidden.append(path)
         self.assertEqual(forbidden, [])
 
@@ -261,9 +275,9 @@ class RealExcerptMutationTests(unittest.TestCase):
 
     def _faults(self, text: str) -> dict:
         document = parse_instrument(text, "excerpt.xml", classification="pco")
-        instr_rows, prov_rows = corpus_indexes([document])
-        resolved = resolve_instrument(document, instr_rows, prov_rows)
-        self.assertTrue(statuses_agree(resolved, document, instr_rows, prov_rows))
+        index = CorpusIndex.build([document])
+        resolved = resolve_instrument(document, index)
+        self.assertTrue(statuses_agree(resolved, document, index))
         return {"lists": defect_lists([document]), "lean": lean_faults(resolved)}
 
     def _tree(self):

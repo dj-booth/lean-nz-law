@@ -72,33 +72,23 @@
     }
   ],
   "lean": {
-    "ext_dangling_instr": [
-      [
-        "body:10",
-        "DLM-NOT-IN-CORPUS"
-      ]
-    ],
-    "ext_dangling_prov": [
+    "ext_dangling": [
       [
         "body:10",
         "DLM-SYN-OTHER#DLM-C-MISSING"
-      ],
-      [
-        "body:10",
-        "DLM-NOT-IN-CORPUS#DLM-GHOST"
       ]
     ],
-    "ext_expired_prov": [],
+    "ext_expired": [],
+    "ext_repealed": [
+      [
+        "body:10",
+        "DLM-SYN-OTHER#DLM-C-4"
+      ]
+    ],
     "ext_repealed_instr": [
       [
         "body:10",
         "DLM-SYN-REPEALED"
-      ]
-    ],
-    "ext_repealed_prov": [
-      [
-        "body:10",
-        "DLM-SYN-OTHER#DLM-C-4"
       ]
     ],
     "int_dangling": [
