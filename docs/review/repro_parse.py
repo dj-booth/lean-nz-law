@@ -23,10 +23,10 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from nzlaw.faults import corpus_indexes, defect_lists, resolve_instrument  # noqa: E402
+from nzlaw.faults import CorpusIndex, defect_lists, resolve_instrument  # noqa: E402
 from nzlaw.generate import module_name  # noqa: E402
 from nzlaw.ingest import ingest_files  # noqa: E402
-from nzlaw.parse_xml import parse_instrument  # noqa: E402
+from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
 from nzlaw.report import build_report, classification_of  # noqa: E402
 
 try:  # IngestError exists from commit 0456366; older checkouts lack it.
@@ -217,8 +217,7 @@ def r09_empty_href_resolves_to_idless_provision():
         '<prov id="S2"><label>2</label><prov.body><para><text>See <intref>section 9</intref>.</text></para></prov.body></prov>'
     )
     document = parse(xml)
-    rows_i, rows_p = corpus_indexes([document])
-    resolved = resolve_instrument(document, rows_i, rows_p)
+    resolved = resolve_instrument(document, CorpusIndex.build([document]))
     print("  int_refs:", resolved["int_refs"])
     show_faults([document], keys=("dangling_refs",))
 
@@ -354,7 +353,11 @@ def r17_macron_normalisation():
 def r18_deletion_status_edge_values():
     for value in ("", "expired", "spent", "inserted", "Repealed", "not-in-force", "not in force"):
         xml = act(f'<prov id="S1" deletion-status="{value}"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov>')
-        print(f"  deletion-status={value!r:16} -> status {parse(xml)['provisions'][0]['status']}")
+        try:
+            outcome = f"status {parse(xml)['provisions'][0]['status']}"
+        except UnknownMarkup as error:  # the parser fails closed on values it has not seen
+            outcome = f"refused: {error}"
+        print(f"  deletion-status={value!r:16} -> {outcome}")
 
 
 @case

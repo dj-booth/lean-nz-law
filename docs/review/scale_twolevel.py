@@ -7,6 +7,10 @@ The check is otherwise the same: one lookup and one id comparison. The
 file ends with `#print axioms tl_status`. Output goes to build/scale/
 (gitignored).
 
+This was the proposal. The generator now uses two-level hints, with a full
+search when the hint misses (`NzLaw/Basic.lean`); `scale_lean.py` probes the
+generator itself, and `docs/PILOT-claude.md` has the real-data numbers.
+
 Usage (repo root):
   python3 docs/review/scale_twolevel.py N R [--chunk C] [--kernel] [--timeout S]
 
@@ -24,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.faults import corpus_indexes, lean_faults, resolve_instrument  # noqa: E402
+from nzlaw.faults import CorpusIndex, lean_faults, resolve_instrument  # noqa: E402
 from nzlaw.generate import PROV_LEAN, TARGET_LEAN, _pairs, lean_string  # noqa: E402
 from scale_lean import run_lean, synthetic_instrument  # noqa: E402
 
@@ -66,8 +70,7 @@ def main() -> None:
     timeout = int(sys.argv[sys.argv.index("--timeout") + 1]) if "--timeout" in sys.argv else 600
     tactic = "decide +kernel" if "--kernel" in sys.argv else "decide"
     instrument = synthetic_instrument(n, r, False)
-    instr_rows, prov_rows = corpus_indexes([instrument])
-    resolved = resolve_instrument(instrument, instr_rows, prov_rows)
+    resolved = resolve_instrument(instrument, CorpusIndex.build([instrument]))
     faults = lean_faults(resolved)
     provs = instrument["provisions"]
     nchunks = (len(provs) + size - 1) // size
