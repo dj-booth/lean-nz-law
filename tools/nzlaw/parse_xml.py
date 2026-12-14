@@ -17,6 +17,10 @@ A provision's identity is ``(ctx, label path, PCO id)``. ``ctx`` is
 labels (``5A``, then ``1``, then ``a``, then ``ii``). An empty label
 does not add a path step: this parser does not invent the implicit
 subsection ``(1)`` the DTD guide mentions for single-subprovision sections.
+
+Each record also carries a numbering ``scope``: the label path plus one
+``def:<id>`` step per enclosing ``def-para``. Paragraph labels restart in
+every definition, so the duplicate-label check compares scopes, not paths.
 """
 
 from __future__ import annotations
@@ -111,6 +115,11 @@ def classify_source(raw: str, override: str | None) -> str:
 class State:
     ctx: str = "body"
     path: tuple[str, ...] = ()
+    # The numbering scope: the label path plus one step per enclosing
+    # def-para. Paragraph labels restart inside every definition, so
+    # paragraph (a) of two definitions in one section shares a path but
+    # not a scope. Only the duplicate-label check uses it.
+    scope: tuple[str, ...] = ()
     host: bool = True
     block: str = "operative"
     status: str = "live"
@@ -270,6 +279,7 @@ def parse_instrument(
     refs: list[dict] = []
     defs: list[str] = []
     tree: list[dict] = []
+    def_para_seq = [0]
 
     def nearest_host(stack: list[dict]) -> dict | None:
         for entry in reversed(stack):
@@ -321,14 +331,18 @@ def parse_instrument(
                 "children": [],
             }
             tree_parent.append(node)
-            child_state = replace(state, ctx=ctx, path=())
+            child_state = replace(state, ctx=ctx, path=(), scope=())
             for child in list(el):
                 walk(child, child_state, node["children"], stack)
             return
-        if tag == "def-para" and state.host and state.block == "operative":
-            for term in defined_terms(el):
-                if term not in defs:
-                    defs.append(term)
+        if tag == "def-para":
+            if state.host and state.block == "operative":
+                for term in defined_terms(el):
+                    if term not in defs:
+                        defs.append(term)
+            def_para_seq[0] += 1
+            marker = "def:" + (el.get("id") or f"#{def_para_seq[0]}")
+            state = replace(state, scope=state.scope + (marker,))
         if tag in TREE_TAGS:
             label = direct_text(el, "label") if tag in LABELLED or tag in {"part", "subpart", "schedule"} else ""
             node = {
@@ -348,14 +362,16 @@ def parse_instrument(
         if tag in LABELLED:
             label = direct_text(el, "label")
             path = state.path + (label,) if label else state.path
+            scope = state.scope + (label,) if label else state.scope
             status, deletion = combine_status(state.status, el.get("deletion-status"))
             lang = xml_lang(el) or state.lang
-            child_state = replace(state, path=path, status=status, lang=lang)
+            child_state = replace(state, path=path, scope=scope, status=status, lang=lang)
             if label:
                 record = {
                     "id": el.get("id") or "",
                     "ctx": child_state.ctx,
                     "path": list(path),
+                    "scope": list(scope),
                     "label": label,
                     "heading": direct_text(el, "heading") or None,
                     "status": status,

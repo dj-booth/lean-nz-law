@@ -140,8 +140,10 @@ def _ref_line(row: dict) -> str:
 
 def _dup_line(row: dict) -> str:
     ids = ", ".join(f"`{ident}`" for ident in row["ids"])
+    scope = row.get("scope")
+    within = f" (numbering scope `{scope}`)" if scope and scope != row["path"] else ""
     return (
-        f"`{row['instrument_id']}` context `{row['ctx']}` path `{row['path']}`: {ids}"
+        f"`{row['instrument_id']}` context `{row['ctx']}` path `{row['path']}`{within}: {ids}"
     )
 
 

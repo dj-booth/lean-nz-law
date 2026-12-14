@@ -167,34 +167,38 @@ def statuses_agree(resolved: dict, instrument: dict, instr_rows: list[dict], pro
 
 
 def duplicate_labels(instruments: list[dict]) -> list[dict]:
-    """Same full label path twice in one context of one instrument.
+    """Same label twice in one numbering scope of one instrument.
 
-    Subsection labels restart under every section, so the path is the whole
-    chain, not the leaf label. Non-host provisions are not the host's labels.
+    Subsection labels restart under every section, so the key is the whole
+    chain, not the leaf label. Paragraph labels also restart inside every
+    definition (``def-para``), so the chain is the provision's ``scope``:
+    its label path plus one step per enclosing definition. Non-host
+    provisions are not the host's labels.
     """
 
     found = []
     for instrument in sorted(instruments, key=lambda item: item["id"]):
-        groups: dict[tuple, list[str]] = {}
+        groups: dict[tuple, list[dict]] = {}
         order: list[tuple] = []
         for prov in instrument["provisions"]:
-            key = (prov["ctx"], tuple(prov["path"]))
+            key = (prov["ctx"], tuple(prov.get("scope") or prov["path"]))
             if key not in groups:
                 order.append(key)
                 groups[key] = []
-            groups[key].append(prov["id"])
+            groups[key].append(prov)
         for key in order:
-            ids = groups[key]
-            if len(ids) < 2:
+            provs = groups[key]
+            if len(provs) < 2:
                 continue
-            ctx, path = key
+            ctx, scope = key
             found.append(
                 {
                     "instrument_id": instrument["id"],
                     "instrument_title": instrument["title"],
                     "ctx": ctx,
-                    "path": "/".join(path),
-                    "ids": ids,
+                    "path": "/".join(provs[0]["path"]),
+                    "scope": "/".join(scope),
+                    "ids": [prov["id"] for prov in provs],
                 }
             )
     return found

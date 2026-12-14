@@ -29,6 +29,10 @@
         "11",
         "3A"
       ],
+      "scope": [
+        "11",
+        "3A"
+      ],
       "status": "live"
     },
     {
@@ -43,6 +47,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "1"
+      ],
+      "scope": [
         "1"
       ],
       "status": "live"
@@ -64,6 +71,9 @@
       "path": [
         "1"
       ],
+      "scope": [
+        "1"
+      ],
       "status": "live"
     },
     {
@@ -80,6 +90,9 @@
         "taonga"
       ],
       "path": [
+        "4"
+      ],
+      "scope": [
         "4"
       ],
       "status": "live"
@@ -112,6 +125,9 @@
       "path": [
         "5A"
       ],
+      "scope": [
+        "5A"
+      ],
       "status": "live"
     },
     {
@@ -129,6 +145,10 @@
         "5A",
         "1"
       ],
+      "scope": [
+        "5A",
+        "1"
+      ],
       "status": "live"
     },
     {
@@ -143,6 +163,11 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "5A",
+        "1",
+        "a"
+      ],
+      "scope": [
         "5A",
         "1",
         "a"
@@ -166,6 +191,12 @@
         "a",
         "ii"
       ],
+      "scope": [
+        "5A",
+        "1",
+        "a",
+        "ii"
+      ],
       "status": "live"
     },
     {
@@ -182,6 +213,9 @@
       "path": [
         "6"
       ],
+      "scope": [
+        "6"
+      ],
       "status": "live"
     },
     {
@@ -196,6 +230,10 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "6",
+        "1"
+      ],
+      "scope": [
         "6",
         "1"
       ],
@@ -217,6 +255,11 @@
         "1",
         "a"
       ],
+      "scope": [
+        "6",
+        "1",
+        "a"
+      ],
       "status": "live"
     },
     {
@@ -231,6 +274,12 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "6",
+        "1",
+        "a",
+        "i"
+      ],
+      "scope": [
         "6",
         "1",
         "a",
@@ -255,6 +304,12 @@
         "a",
         "ii"
       ],
+      "scope": [
+        "6",
+        "1",
+        "a",
+        "ii"
+      ],
       "status": "live"
     },
     {
@@ -269,6 +324,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "7"
+      ],
+      "scope": [
         "7"
       ],
       "status": "repealed"
@@ -287,6 +345,9 @@
       "path": [
         "8"
       ],
+      "scope": [
+        "8"
+      ],
       "status": "live"
     },
     {
@@ -301,6 +362,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "8"
+      ],
+      "scope": [
         "8"
       ],
       "status": "live"
@@ -319,6 +383,9 @@
       "path": [
         "9"
       ],
+      "scope": [
+        "9"
+      ],
       "status": "not-in-force"
     },
     {
@@ -335,6 +402,9 @@
       "path": [
         "10"
       ],
+      "scope": [
+        "10"
+      ],
       "status": "live"
     },
     {
@@ -349,6 +419,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "11"
+      ],
+      "scope": [
         "11"
       ],
       "status": "live"
@@ -370,6 +443,9 @@
       "path": [
         "12"
       ],
+      "scope": [
+        "12"
+      ],
       "status": "live"
     },
     {
@@ -386,6 +462,9 @@
       "path": [
         "1"
       ],
+      "scope": [
+        "1"
+      ],
       "status": "live"
     },
     {
@@ -400,6 +479,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "2"
+      ],
+      "scope": [
         "2"
       ],
       "status": "live"

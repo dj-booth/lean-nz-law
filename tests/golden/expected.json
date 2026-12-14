@@ -45,7 +45,8 @@
       "ids": ["DLM-H-8", "DLM-H-8-DUP"],
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "path": "8"
+      "path": "8",
+      "scope": "8"
     }
   ],
   "excluded_hrefs": [

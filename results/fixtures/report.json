@@ -44,7 +44,8 @@
       ],
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "path": "8"
+      "path": "8",
+      "scope": "8"
     }
   ],
   "external_unverified_refs": [

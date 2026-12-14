@@ -28,6 +28,9 @@
       "path": [
         "4"
       ],
+      "scope": [
+        "4"
+      ],
       "status": "repealed"
     },
     {
@@ -42,6 +45,9 @@
       "lang": "en-NZ",
       "maori_spans": [],
       "path": [
+        "9"
+      ],
+      "scope": [
         "9"
       ],
       "status": "live"

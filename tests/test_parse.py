@@ -109,6 +109,45 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(document["provisions"][0]["status"], "repealed")
         self.assertEqual(document["provisions"][0]["deletion_status"], "withdrawn")
 
+    def test_paragraphs_of_different_definitions_are_not_duplicates(self):
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="S4"><label>4</label>
+                  <prov.body>
+                    <subprov id="S4-1"><label>1</label>
+                      <para><text>In this Act,—</text>
+                        <def-para id="D-EE"><para><text><def-term>employee</def-term> means—</text>
+                          <label-para id="D-EE-a"><label>a</label><para><text>one; and</text></para></label-para>
+                          <label-para id="D-EE-b"><label>b</label><para><text>two</text></para></label-para>
+                        </para></def-para>
+                        <def-para><para><text><def-term>employer</def-term> means—</text>
+                          <label-para id="D-ER-a"><label>a</label><para><text>one; and</text>
+                            <label-para id="D-ER-a-i"><label>i</label><para><text>sub</text></para></label-para>
+                          </para></label-para>
+                          <label-para id="D-ER-b"><label>b</label><para><text>two</text></para></label-para>
+                        </para></def-para>
+                        <def-para id="D-BAD"><para><text><def-term>worker</def-term> means—</text>
+                          <label-para id="D-BAD-a1"><label>a</label><para><text>one</text></para></label-para>
+                          <label-para id="D-BAD-a2"><label>a</label><para><text>repeated</text></para></label-para>
+                        </para></def-para>
+                      </para>
+                    </subprov>
+                  </prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        paths = {prov["id"]: "/".join(prov["path"]) for prov in document["provisions"]}
+        self.assertEqual(paths["D-EE-a"], "4/1/a")
+        self.assertEqual(paths["D-ER-a"], "4/1/a")
+        duplicates = defect_lists([document])["duplicate_labels"]
+        self.assertEqual([row["ids"] for row in duplicates], [["D-BAD-a1", "D-BAD-a2"]])
+        self.assertEqual(duplicates[0]["scope"], "4/1/def:D-BAD/a")
+
     def test_reference_outside_the_corpus_is_unverified_not_dangling(self):
         host = parse(
             """<?xml version="1.0"?>

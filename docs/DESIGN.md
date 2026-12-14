@@ -26,6 +26,10 @@ not a reference to a repealed provision.
 Duplicate labels are an executable check in the defect report. The same label
 path in one context (`body` or `sch1`) is a duplicate. A repeated subsection
 number under different sections is not, because the path includes the parents.
+Paragraph labels also restart inside every definition (`def-para`), so the
+check compares each provision's numbering scope (its label path plus one step
+per enclosing definition), not its bare path. Paragraph (a) of two definitions
+in one interpretation section is not a duplicate.
 
 ## What is left out of the host's own references
 
