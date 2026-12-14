@@ -99,6 +99,8 @@ def ingest_api_work(
 
     if client is None:
         client = LegislationClient.from_env(cache_dir)
+    # A document fetched from the API is PCO data, whatever its text says.
+    classification = classification or "pco"
     listing = client.list_versions(work_id)
     chosen = choose_latest_version(listing.get("results") or [])
     version, xml = client.fetch_version_xml(chosen["version_id"])

@@ -201,6 +201,31 @@ class FetchTests(unittest.TestCase):
             self.assertIn("From the API stub", text)
             self.assertIn("act_public_2020_1_en_2024-06-01", text)
             self.assertNotIn("secret-key", text)
+            self.assertEqual(json.loads(text)["classification"], "pco")
+
+    def test_api_document_is_pco_even_if_its_title_says_synthetic(self):
+        xml = (
+            b'<?xml version="1.0"?><act id="DLM-SYN-TITLE" stage="in-force">'
+            b"<cover><title>Synthetic Biology Act 2031</title></cover>"
+            b'<body><prov id="S1"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov></body></act>'
+        )
+
+        def transport(url, headers):
+            if url.endswith("/versions/"):
+                return HttpResponse(200, b'{"results":[{"version_id":"act_public_2031_5_en_2031-01-01"}],"total":1,"page":1}', {})
+            if "/v0/versions/" in url:
+                body = (
+                    b'{"version_id":"act_public_2031_5_en_2031-01-01","work_id":"act_public_2031_5",'
+                    b'"formats":[{"type":"xml","url":"https://api.legislation.govt.nz/files/s.xml"}]}'
+                )
+                return HttpResponse(200, body, {})
+            return HttpResponse(200, xml, {})
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            client = LegislationClient("k", Cache(root / "c"), RateLimiter(root / "c" / "r.json"), transport=transport)
+            path = ingest_api_work("act_public_2031_5", root / "out", root / "c", client=client)
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8"))["classification"], "pco")
 
 
 if __name__ == "__main__":

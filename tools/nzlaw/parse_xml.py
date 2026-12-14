@@ -102,11 +102,19 @@ def direct_text(el: ET.Element, tag: str) -> str:
     return ""
 
 
+SYNTHETIC_MARKER = re.compile(r"<!--\s*SYNTHETIC\b", re.IGNORECASE)
+
+
 def classify_source(raw: str, override: str | None) -> str:
+    """``synthetic`` only for files that open with a ``<!-- SYNTHETIC`` comment.
+
+    The marker has to be an XML comment. A word in the text (an Act titled
+    "Synthetic ...") must not turn real legislation into a fixture.
+    """
+
     if override:
         return override
-    head = raw[:800].upper()
-    if "SYNTHETIC" in head:
+    if SYNTHETIC_MARKER.search(raw[:2000]):
         return "synthetic"
     return "pco"
 

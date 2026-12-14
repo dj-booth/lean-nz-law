@@ -217,6 +217,19 @@ class ParseTests(unittest.TestCase):
             [("RMA-5", "RMA", "instrument-not-in-corpus"), ("B-1", None, "no-target-document")],
         )
 
+    def test_a_title_word_does_not_make_real_legislation_synthetic(self):
+        body = '<body><prov id="S1"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov></body>'
+        real = (
+            '<?xml version="1.0"?><act id="R" stage="in-force">'
+            f"<cover><title>Synthetic Drugs (Control) Act 2030</title></cover>{body}</act>"
+        )
+        fixture = (
+            '<?xml version="1.0"?>\n<!-- SYNTHETIC fixture. Not PCO output. -->\n'
+            f'<act id="F" stage="in-force"><cover><title>Fixture</title></cover>{body}</act>'
+        )
+        self.assertEqual(parse_instrument(real, "r.xml")["classification"], "pco")
+        self.assertEqual(parse_instrument(fixture, "f.xml")["classification"], "synthetic")
+
     def test_terminated_instrument_is_repealed(self):
         document = parse(
             """<?xml version="1.0"?>
