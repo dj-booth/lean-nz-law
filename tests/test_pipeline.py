@@ -108,6 +108,7 @@ class PipelineTests(unittest.TestCase):
         faults = defect_lists(documents)
         for key in (
             "dangling_refs",
+            "external_unverified_refs",
             "repealed_provision_refs",
             "repealed_instrument_refs",
             "duplicate_labels",

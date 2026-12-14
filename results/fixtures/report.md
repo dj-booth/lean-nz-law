@@ -12,7 +12,12 @@ modules ask the kernel to check. An empty list is a pass for that check.
 - `DLM-SYN-HOST` `body:6/1/a/ii` → `DLM-NOPE` (internal, absent)
 - `DLM-SYN-HOST` `sch1:2` → `DLM-H-SCH1-9` (internal, absent)
 - `DLM-SYN-HOST` `body:10` → `DLM-C-MISSING` in `DLM-SYN-OTHER` (external, provision-absent)
-- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, instrument-absent)
+
+## References to instruments outside the corpus (not checked)
+
+The target instrument is not in this corpus, or the reference names no target document. These references are unverified. They are not dangling references.
+
+- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, instrument-not-in-corpus)
 
 ## References to repealed provisions
 

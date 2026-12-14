@@ -203,13 +203,17 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
 def defect_lists(instruments: list[dict]) -> dict:
     """Human-facing fault lists. One row per reference.
 
-    An external reference whose instrument is missing is
-    ``instrument-absent`` and is not also listed as a missing provision.
-    The Lean lists keep both kernel checks.
+    An external reference whose target instrument is not in the corpus
+    (or that names no target document) is not a dangling reference: the
+    corpus cannot say whether its target exists. It is listed in
+    ``external_unverified_refs``, not in ``dangling_refs``, and it is not
+    also listed as a missing provision. The Lean lists keep both raw
+    kernel checks (``extDanglingInstr`` and ``extDanglingProv``).
     """
 
     instr_rows, prov_rows = corpus_indexes(instruments)
     dangling = []
+    unverified = []
     repealed_provs = []
     repealed_instrs = []
     for instrument in sorted(instruments, key=lambda item: item["id"]):
@@ -225,7 +229,8 @@ def defect_lists(instruments: list[dict]) -> dict:
         for ref in resolved["ext_refs"]:
             base = _row(ident, title, ref["site"], "external", ref["href"], ref["document"])
             if ref["instr_status"] == "absent":
-                dangling.append({**base, "reason": "instrument-absent"})
+                reason = "instrument-not-in-corpus" if ref["document"] else "no-target-document"
+                unverified.append({**base, "reason": reason})
             elif ref["prov_status"] == "absent":
                 dangling.append({**base, "reason": "provision-absent"})
             if ref["prov_status"] == "repealed":
@@ -234,6 +239,7 @@ def defect_lists(instruments: list[dict]) -> dict:
                 repealed_instrs.append({**base, "reason": "repealed-instrument"})
     return {
         "dangling_refs": dangling,
+        "external_unverified_refs": unverified,
         "repealed_provision_refs": repealed_provs,
         "repealed_instrument_refs": repealed_instrs,
         "duplicate_labels": duplicate_labels(instruments),

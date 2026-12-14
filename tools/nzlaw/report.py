@@ -1,8 +1,9 @@
 """Defect report for a normalized corpus.
 
-The report lists dangling references, references to repealed provisions,
-references to repealed instruments, and duplicate provision labels.
-Amendment-chain and te reo parity checks are stubs.
+The report lists dangling references, references to instruments outside
+the corpus (unverified, and not counted as dangling), references to
+repealed provisions, references to repealed instruments, and duplicate
+provision labels. Amendment-chain and te reo parity checks are stubs.
 
 Every report starts with the disclaimer. A synthetic corpus says so in
 the same header, and its counts are counts of the fixtures.
@@ -73,6 +74,18 @@ def render_markdown(report: dict) -> str:
     lines.extend(_section("Dangling references", report["dangling_refs"], _ref_line))
     lines.extend(
         _section(
+            "References to instruments outside the corpus (not checked)",
+            report["external_unverified_refs"],
+            _ref_line,
+            note=(
+                "The target instrument is not in this corpus, or the reference names no "
+                "target document. These references are unverified. They are not dangling "
+                "references."
+            ),
+        )
+    )
+    lines.extend(
+        _section(
             "References to repealed provisions",
             report["repealed_provision_refs"],
             _ref_line,
@@ -103,8 +116,10 @@ def render_markdown(report: dict) -> str:
     return "\n".join(lines)
 
 
-def _section(title: str, rows: list[dict], render) -> list[str]:
+def _section(title: str, rows: list[dict], render, note: str | None = None) -> list[str]:
     lines = [f"## {title}", ""]
+    if note:
+        lines.extend([note, ""])
     if not rows:
         lines.append("None.")
         lines.append("")

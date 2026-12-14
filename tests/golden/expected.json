@@ -26,12 +26,14 @@
       "scope": "external",
       "site": "body:10",
       "target_id": "DLM-C-MISSING"
-    },
+    }
+  ],
+  "external_unverified_refs": [
     {
       "document": "DLM-NOT-IN-CORPUS",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "reason": "instrument-absent",
+      "reason": "instrument-not-in-corpus",
       "scope": "external",
       "site": "body:10",
       "target_id": "DLM-GHOST"

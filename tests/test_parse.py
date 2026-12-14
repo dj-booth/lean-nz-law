@@ -109,6 +109,45 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(document["provisions"][0]["status"], "repealed")
         self.assertEqual(document["provisions"][0]["deletion_status"], "withdrawn")
 
+    def test_reference_outside_the_corpus_is_unverified_not_dangling(self):
+        host = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Host</title></cover>
+              <body>
+                <prov id="P1"><label>1</label>
+                  <prov.body><para><text>
+                    See <extref href="RMA-5" document="RMA">section 5 of an Act not in the corpus</extref>,
+                    <extref href="B-1">a reference with no target document</extref>,
+                    and <extref href="B-9" document="B">a missing section of an Act in the corpus</extref>.
+                  </text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        other = parse(
+            """<?xml version="1.0"?>
+            <act id="B" stage="in-force">
+              <cover><title>Other</title></cover>
+              <body>
+                <prov id="B-1"><label>1</label>
+                  <prov.body><para><text>Text.</text></para></prov.body>
+                </prov>
+              </body>
+            </act>
+            """
+        )
+        faults = defect_lists([host, other])
+        self.assertEqual(
+            [(row["target_id"], row["reason"]) for row in faults["dangling_refs"]],
+            [("B-9", "provision-absent")],
+        )
+        self.assertEqual(
+            [(row["target_id"], row["document"], row["reason"]) for row in faults["external_unverified_refs"]],
+            [("RMA-5", "RMA", "instrument-not-in-corpus"), ("B-1", None, "no-target-document")],
+        )
+
     def test_terminated_instrument_is_repealed(self):
         document = parse(
             """<?xml version="1.0"?>

@@ -31,15 +31,6 @@
       "scope": "external",
       "site": "body:10",
       "target_id": "DLM-C-MISSING"
-    },
-    {
-      "document": "DLM-NOT-IN-CORPUS",
-      "instrument_id": "DLM-SYN-HOST",
-      "instrument_title": "Synthetic Host Act 2020",
-      "reason": "instrument-absent",
-      "scope": "external",
-      "site": "body:10",
-      "target_id": "DLM-GHOST"
     }
   ],
   "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
@@ -54,6 +45,17 @@
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "path": "8"
+    }
+  ],
+  "external_unverified_refs": [
+    {
+      "document": "DLM-NOT-IN-CORPUS",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "reason": "instrument-not-in-corpus",
+      "scope": "external",
+      "site": "body:10",
+      "target_id": "DLM-GHOST"
     }
   ],
   "kind": "defect-report",

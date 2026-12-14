@@ -60,6 +60,8 @@ Real, and kernel-checked on the synthetic fixtures:
 - dangling references, references to repealed provisions, and references to repealed instruments
 - duplicate label paths, in the report
 
+A reference to an instrument that is not in the corpus is not a dangling reference. The report lists it separately as unverified. The Lean list `extDanglingInstr` still states those references exactly, under its own theorem.
+
 Stubbed, with an explicit TODO in the report:
 
 - amendment-chain checks (the history note is parsed; it is not matched to another instrument)
