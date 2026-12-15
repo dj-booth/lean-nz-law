@@ -1,0 +1,251 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "totals": {
+    "nonhost.legacy.intref": 805,
+    "nonhost.legacy.amending-provision": 3372,
+    "history.amending-leg": 185598,
+    "host.legacy.intref": 6732,
+    "nonhost.legacy.leg-title": 2815,
+    "nonhost.extref": 137313,
+    "nonhost.amending-provision": 176505,
+    "deleted_site.legacy.intref": 28,
+    "host.legacy.leg-title": 5104,
+    "host.legacy.extref": 27051,
+    "nonhost.legacy.extref": 5649,
+    "host.extref": 157517,
+    "nonhost.leg-title": 27728,
+    "host.leg-title": 31479,
+    "deleted_site.legacy.extref": 37,
+    "deleted_site.legacy.leg-title": 15,
+    "host.amending-provision": 113,
+    "deleted_site.extref": 63,
+    "host.legacy.amending-provision": 1,
+    "deleted_site.leg-title": 4
+  },
+  "status": {
+    "nonhost.legacy.intref": {
+      "in_force": 803,
+      "undetermined": 2
+    },
+    "nonhost.legacy.amending-provision": {
+      "in_force": 1894,
+      "undetermined": 1478
+    },
+    "history.amending-leg": {
+      "in_force": 170568,
+      "repealed": 12594,
+      "undetermined": 1928,
+      "revoked": 508
+    },
+    "host.legacy.intref": {
+      "in_force": 6729,
+      "undetermined": 3
+    },
+    "nonhost.legacy.leg-title": {
+      "in_force": 2383,
+      "undetermined": 66,
+      "repealed": 287,
+      "revoked": 79
+    },
+    "nonhost.extref": {
+      "undetermined": 36404,
+      "in_force": 98438,
+      "repealed": 2457,
+      "revoked": 14
+    },
+    "nonhost.amending-provision": {
+      "undetermined": 6144,
+      "in_force": 170361
+    },
+    "deleted_site.legacy.intref": {
+      "in_force": 28
+    },
+    "host.legacy.leg-title": {
+      "in_force": 3470,
+      "undetermined": 223,
+      "repealed": 1324,
+      "revoked": 87
+    },
+    "host.legacy.extref": {
+      "in_force": 22714,
+      "undetermined": 4052,
+      "repealed": 267,
+      "revoked": 18
+    },
+    "nonhost.legacy.extref": {
+      "in_force": 3809,
+      "undetermined": 1569,
+      "repealed": 232,
+      "revoked": 39
+    },
+    "host.extref": {
+      "in_force": 146099,
+      "undetermined": 9471,
+      "repealed": 1706,
+      "revoked": 233,
+      "not_yet_in_force": 8
+    },
+    "nonhost.leg-title": {
+      "undetermined": 673,
+      "in_force": 24627,
+      "repealed": 1170,
+      "revoked": 1250,
+      "not_yet_in_force": 8
+    },
+    "host.leg-title": {
+      "undetermined": 368,
+      "in_force": 27028,
+      "repealed": 3291,
+      "revoked": 786,
+      "not_yet_in_force": 6
+    },
+    "deleted_site.legacy.extref": {
+      "in_force": 35,
+      "repealed": 1,
+      "undetermined": 1
+    },
+    "deleted_site.legacy.leg-title": {
+      "in_force": 8,
+      "undetermined": 3,
+      "repealed": 4
+    },
+    "host.amending-provision": {
+      "in_force": 104,
+      "undetermined": 9
+    },
+    "deleted_site.extref": {
+      "in_force": 62,
+      "undetermined": 1
+    },
+    "host.legacy.amending-provision": {
+      "in_force": 1
+    },
+    "deleted_site.leg-title": {
+      "in_force": 3,
+      "repealed": 1
+    }
+  },
+  "inactive_context": {
+    "repealed.history.amending-leg": {
+      "undetermined": 12594
+    },
+    "repealed.nonhost.extref": {
+      "undetermined": 2457
+    },
+    "repealed.nonhost.legacy.leg-title": {
+      "undetermined": 287
+    },
+    "repealed.host.leg-title": {
+      "undetermined": 2934,
+      "transitional/savings": 357,
+      "stale": 0
+    },
+    "repealed.nonhost.leg-title": {
+      "undetermined": 1170
+    },
+    "repealed.host.extref": {
+      "undetermined": 1166,
+      "transitional/savings": 540,
+      "stale": 0
+    },
+    "repealed.host.legacy.extref": {
+      "undetermined": 258,
+      "transitional/savings": 9
+    },
+    "repealed.host.legacy.leg-title": {
+      "undetermined": 1314,
+      "transitional/savings": 10
+    },
+    "revoked.history.amending-leg": {
+      "undetermined": 508
+    },
+    "revoked.nonhost.extref": {
+      "undetermined": 14
+    },
+    "revoked.nonhost.leg-title": {
+      "undetermined": 1250
+    },
+    "revoked.host.leg-title": {
+      "undetermined": 646,
+      "transitional/savings": 140,
+      "stale": 0
+    },
+    "revoked.host.extref": {
+      "transitional/savings": 97,
+      "undetermined": 136,
+      "stale": 0
+    },
+    "repealed.nonhost.legacy.extref": {
+      "undetermined": 232
+    },
+    "repealed.deleted_site.legacy.leg-title": {
+      "undetermined": 4
+    },
+    "revoked.nonhost.legacy.leg-title": {
+      "undetermined": 79
+    },
+    "revoked.host.legacy.extref": {
+      "undetermined": 15,
+      "transitional/savings": 3
+    },
+    "revoked.host.legacy.leg-title": {
+      "undetermined": 83,
+      "transitional/savings": 4
+    },
+    "repealed.deleted_site.legacy.extref": {
+      "undetermined": 1
+    },
+    "revoked.nonhost.legacy.extref": {
+      "undetermined": 39
+    },
+    "repealed.deleted_site.leg-title": {
+      "undetermined": 1
+    },
+    "expired.host.extref": {
+      "stale": 0,
+      "transitional/savings": 0,
+      "undetermined": 0
+    },
+    "expired.host.leg-title": {
+      "stale": 0,
+      "transitional/savings": 0,
+      "undetermined": 0
+    }
+  },
+  "history": {
+    "notes": 186767,
+    "names": 185598,
+    "number": 173274,
+    "outside_series": 303,
+    "absent_title_and_number": 1243,
+    "undetermined_title_only": 241,
+    "without_amending_leg": 1740,
+    "undetermined_ambiguous": 1,
+    "title": 10377,
+    "undetermined_conflict": 116,
+    "loaded_href": 19,
+    "undetermined_empty": 24
+  },
+  "unmatched_title": {
+    "occurrences": 3386,
+    "distinct_normalized": 745,
+    "notes": 3375,
+    "by_evidence": {
+      "outside_series": 303,
+      "absent_title_and_number": 1243,
+      "number": 1577,
+      "undetermined_title_only": 241,
+      "loaded_href": 19,
+      "undetermined_conflict": 3
+    },
+    "notes_with_absent_number_or_outside_series": 1544
+  },
+  "inactive_pages": [
+    "inactive-001.json",
+    "inactive-002.json"
+  ],
+  "history_pages": [
+    "unmatched-001.json"
+  ]
+}

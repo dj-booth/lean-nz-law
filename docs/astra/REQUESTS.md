@@ -1,6 +1,47 @@
 # Requests for the pipeline owner
 
-Structural checks of published text, not legal advice.
+Structural checks only, never legal advice.
+
+## Corpus support
+
+Use [the inventory](../../results/astra/markup.json) as the complete input to an UnknownMarkup regression test. It records source qualified names, new name pairs and an exact value dictionary against the pilot. The inventory is evidence for review. It does not determine which inputs a particular parser version rejects.
+
+* Admit both act and regulation roots. Retain original work_id, version_id, source path, root ID, status, series and as-at data. Treat nulldate as unknown. Stage, terminated, date.terminated, deletion-status and manifest status describe different fields. Never treat the unavailable Electoral Amendment Regulations 2001 as a failed parse.
+* These are the new element names, grouped for review. Preserve namespaces to distinguish atidlm:metadata from metadata. Do not dereference locators.
+
+| Area | New element names |
+|---|---|
+| Regulation and publication structure | regulation, authorisation, date.text, gazette-date, gg, issue-authority, made, made.at, made.present, proclamation, promulgation, pursuant, sig.officer, sig.separator, title.former |
+| Explanatory material | explnote, explnote.crosshead, explnote.group, explnote.part, explnote.ris, explnote.subhead1, explnote.subhead2 |
+| Skeletons | skeleton.reg, skeleton.reg.body, skeleton.reg.cover, skeleton.reg.end, skeleton.reg.front |
+| Hierarchy and text | changeable, conv.front, delete, denominator, external-document, footnote, fraction, graphic-text, head6, leader, numerator, pcnote, preamble.headlev2, preamble.headlev3, quoted-heading, subscript |
+| Legacy metadata | atict:info, atict:user, atidlm:delete, atidlm:link, atidlm:linkcontent, atidlm:metadata, atidlm:resourcepair, info, metadata, resourcepair, user |
+
+Review new_attributes and new_element_attributes in markup.json. Compare closed fields separately from open values like dates, IDs, filenames and URLs. For the latter use validation of the relevant type. Keep rejection diagnostics with file, element path, attribute and observed value. Report unhandled items explicitly.
+
+* Preserve revoked and spent as distinct deletion values alongside repealed, expired and not-in-force. Inherit an enclosing deletion. Include quote levels 1 and 2, in.amend true and false, and skeleton yes and no. New stage values include assent, draft, in-force, not-in-force and reprint. New prov-type values include item, order, regulation and rule. See new_values for sr.type, series, jurisdiction and other enums. Keep status on the source separate from status on the target.
+* Preserve legacy linkcontent for visible text and classify resourcepair markupType separately from native elements. Record targetXmlId as legacy evidence, never as an id-bearing element. Keep metadata and skeleton material out of operative text. Determine a policy for explanatory material and preambles. Report any differences from the [independent scope](FULL.md).
+* Report per-work totals, labelled and unlabelled host sites, exclusion reasons, and outcomes for every reference kind. A source ID is optional. Use version, kind and one-based document ordinal as a fallback. Retain href-only references, missing hrefs, URLs, and direct quote attributes on links. Check all target kinds in target-ids.json. head6 requires a scope decision even though it is outside the requested target set.
+* Index every id with every owner. Check intref locally, extref globally and leg-title against roots. Preserve direction mismatches, non-target IDs, embedded targets, status and collisions. A missing external ID alone leaves ownership undetermined. For any claimed absence verify membership against the complete appropriate index. A failed positive lookup at a supplied position or in an incomplete slice is insufficient.
+* Key labels by inherited language and numbering scope. Surface potential untagged pairs independently. The Mokomoko and Rua Kēnana examples in duplicates.json illustrate why inference should retain the raw XML classification.
+
+## Wiring the independent checks
+
+Run the following jobs sequentially after local download verification. Pass the same corpus root and a separate output directory, then join by manifest work_id and pin the version and SHA-256 in the integrated run. The paths below are relative to the repository. C is the corpus root and OUT is the run's Astra output directory.
+
+```sh
+python3 tools/verify/parallels.py "$C" --out "$OUT"
+python3 tools/verify/chains.py "$C" --out "$OUT"
+python3 tools/amend.py "$C/xml" --manifest "$C/manifest.jsonl" --out "$OUT/amend"
+```
+
+* Read parity.json per_instrument. Show tags, comparison bases, source anchors, mismatches and unpaired material. Preserve the pilot prose heuristic from tools/parity.py as a separate screen for untagged material. Do not infer equivalence from a zero difference count. Preserve evidence in both languages.
+* Read chains.json with all indexed inactive and unmatched pages. Keep direct citations, history names and amending-provision hrefs in separate counts. Carry manifest status, title or number evidence, and transitional context through to the report. For the independent date and repeal checks use amend/summary.json per_act keyed by version and local events.jsonl for investigation. A review row needs XML review before promotion. An undetermined case is never a verified defect.
+* Label these results as mechanical XML checks. Keep them distinct from Lean-checked results. Validate file sets and denominators before comparing outputs, with a hard failure for unreadable XML, omitted works or unaccounted references. Run the commands in [the summary](SUMMARY.md) for independent replay. No pipeline, generator, Lean, golden or CI changes have been applied here.
+
+## Historical pilot proposals
+
+The earlier suggestions below are retained for context. The full-corpus scope and identity guidance above takes precedence.
 
 These proposals target e95e2bb. No patch has been applied to the core pipeline. The diffs below are independent of any subsequent changes on Claude's branch.
 

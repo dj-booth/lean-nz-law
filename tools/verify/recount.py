@@ -5,7 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from collections import Counter, defaultdict
+import sqlite3
+from contextlib import closing
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -59,7 +61,7 @@ def raw_act(path, ids, links, roots):
             counts["id." + tag] += 1
             if e.get("id"):
                 local_ids[e.get("id")] += 1
-                ids[e.get("id")].append((key, tag, deleted))
+                ids.append((e.get("id"), key, tag, deleted))
                 counts["ids"] += 1
         for attr, name in [("quote", "quote_attr"), ("in.amend", "in_amend_attr"),
                            (LANG, "xml:lang"), ("deletion-status", "deletion_status")]:
@@ -108,11 +110,11 @@ def raw_act(path, ids, links, roots):
     return counts, grep
 
 
-def resolve(acts, ids, links, roots):
+def resolve(acts, db, roots):
     by_root = {v[0]: k for k, v in roots.items() if v[0]}
-    for key, tag, href, site, document, labelled in links:
+    for key, tag, href, site, document, labelled in db.execute("SELECT * FROM links"):
         counts = acts[key]
-        owners = ids.get(href, ())
+        owners = db.execute("SELECT source, tag, deleted FROM ids WHERE id=?", (href,)).fetchall()
         target = next((x for x in owners if x[0] == key), owners[0] if owners else None)
         location = ("same-act" if target[0] == key else "other-pilot-act") if target else (
             "url" if href.startswith("http") else "outside-corpus")
@@ -140,22 +142,36 @@ def resolve(acts, ids, links, roots):
 
 
 def recount(paths):
-    acts, grep, ids, links, roots = {}, {}, defaultdict(list), [], {}
+    with closing(sqlite3.connect("")) as db:
+        db.execute("PRAGMA temp_store=FILE")
+        db.execute("PRAGMA cache_size=-65536")
+        db.execute("CREATE TABLE ids(id,source,tag,deleted)")
+        db.execute("CREATE TABLE links(source,tag,href,site,document,labelled)")
+        return _recount(paths, db)
+
+
+def _recount(paths, db):
+    acts, grep, roots = {}, {}, {}
     mismatches = []
     for path in paths:
         if path.stem in acts:
             raise ValueError("duplicate file stem " + path.stem)
+        ids, links = [], []
         raw, lex = raw_act(path, ids, links, roots)
+        db.executemany("INSERT INTO ids VALUES(?,?,?,?)", ids)
+        db.executemany("INSERT INTO links VALUES(?,?,?,?,?,?)", links)
         acts[path.stem], grep[path.stem] = raw, lex
         comparable = {k: raw[k] for tag in REFS for k in (tag, tag + "@href")}
         comparable["history-note"] = raw["history-note"]
         mismatches.extend(differences("regex " + path.stem, comparable, lex))
-    resolve(acts, ids, links, roots)
+    db.execute("CREATE INDEX targets ON ids(id,source)")
+    resolve(acts, db, roots)
     total = Counter()
     for counts in acts.values():
         total.update(counts)
-    total["shared_ids"] = sum(len({v[0] for v in owners}) > 1 for owners in ids.values())
-    total["unique_ids"] = len(ids)
+    total["unique_ids"], total["shared_ids"] = db.execute(
+        "SELECT count(*), coalesce(sum(shared),0) FROM "
+        "(SELECT min(source) <> max(source) AS shared FROM ids GROUP BY id)").fetchone()
     return dict(per_act=acts, regex=grep, totals=total, roots=roots), mismatches
 
 
@@ -278,7 +294,7 @@ def main():
     for name in ("census", "report", "norm", "out"):
         parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
-    files = sorted(args.xml.glob("*.xml"))
+    files = sorted(args.xml.rglob("*.xml"))
     if not files:
         parser.error("no XML files")
     result, issues = recount(files)

@@ -57,10 +57,10 @@ def parse_day(raw):
 def read_manifest(path):
     if not path:
         return []
-    raw = Path(path).read_text(encoding="utf-8")
     if str(path).endswith(".jsonl"):
-        return [json.loads(line) for line in raw.splitlines() if line.strip()]
-    rows = json.loads(raw)
+        with Path(path).open(encoding="utf-8") as stream:
+            return [json.loads(line) for line in stream if line.strip()]
+    rows = json.loads(Path(path).read_bytes())
     if isinstance(rows, dict):
         rows = rows.get("works", rows.get("instruments", list(rows.values())))
     return rows
@@ -369,7 +369,8 @@ def run(paths, manifest=None, stream=None):
     if not paths:
         raise ValueError("no XML files")
     with closing(sqlite3.connect("")) as db:
-        db.execute("PRAGMA temp_store=MEMORY")
+        db.execute("PRAGMA temp_store=FILE")
+        db.execute("PRAGMA cache_size=-65536")
         audit = Audit(db, read_manifest(manifest), stream)
         for path in paths:
             audit.index(path, ET.parse(path).getroot())

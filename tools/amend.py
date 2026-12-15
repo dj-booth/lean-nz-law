@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    paths = sorted(args.xml.glob("*.xml")) if args.xml.is_dir() else [args.xml]
+    paths = sorted(args.xml.rglob("*.xml")) if args.xml.is_dir() else [args.xml]
     if not paths:
         parser.error("no XML files")
     if args.out:

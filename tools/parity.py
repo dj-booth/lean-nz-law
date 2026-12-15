@@ -12,7 +12,7 @@ def main():
     parser.add_argument("inputs", nargs="+", type=Path)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args()
-    files = [p for arg in args.inputs for p in (sorted(arg.glob("*.xml")) if arg.is_dir() else [arg])]
+    files = [p for arg in args.inputs for p in (sorted(arg.rglob("*.xml")) if arg.is_dir() else [arg])]
     if not files:
         parser.error("no XML files")
     print("Act | detected | mi tags | heuristic blocks | layout | paired groups | differences")
