@@ -94,8 +94,8 @@ Each ordinal counts all elements of that kind in document order, starting at one
 | `act_public_1982_133_en_1999-04-29.xml` | 3 | DLM35015 | Section 3 | DLM2965958 | none |
 | `act_public_2004_59_en_2023-06-15.xml` | 7 | DLM274481 | section 59(1) | LMS1524247 | none |
 | `act_public_2005_31_en_2007-09-03.xml` | 1 | DLM297345 | 13 | DLM1904117 | none |
-| `act_public_2010_121_en_2010-11-01.xml` | 7 | DLM314307 | Part 1 of Schedule 1 | LMS136061 | none |
-| `act_public_2010_121_en_2010-11-01.xml` | 14 | DLM314307 | Part 1 of Schedule 1 | LMS136061 | none |
+| `act_public_2010_121_en_2010-11-01.xml` | 7 | DLM314307 | Part 1 of Schedule 1 | LMS136061<br>**Label-reuse match** · ambiguous schedule 1 | none<br>LMS135258 repealed / LMS136062 live |
+| `act_public_2010_121_en_2010-11-01.xml` | 14 | DLM314307 | Part 1 of Schedule 1 | LMS136061<br>**Label-reuse match** · ambiguous schedule 1 | none<br>LMS135258 repealed / LMS136062 live |
 | `secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml` | 15 | DLM274481 | section 59(1) | LMS1524247 | none |
 | `secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml` | 18 | DLM274483 | section 60(1) | LMS1524249 | none |
 | `secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml` | 21 | DLM274485 | section 61(1) | LMS1524251 | none |

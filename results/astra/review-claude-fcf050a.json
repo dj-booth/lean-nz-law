@@ -5287,9 +5287,9 @@
   },
   "duplicates": {
     "assessments": {
-      "tool error": 11,
+      "tool error": 12,
       "true duplicate": 6,
-      "undetermined": 3
+      "undetermined": 2
     },
     "c4_bridge": {
       "C4 within language": 3,
@@ -7551,8 +7551,8 @@
         ]
       },
       {
-        "assessment": "undetermined",
-        "basis": "The two starred 1 entries concern the manager and a constable. The marker alone cannot establish whether these are alternatives.",
+        "assessment": "tool error",
+        "basis": "As in #105, *1 is a form marker. The manager and constable entries cannot establish a duplicate number.",
         "c4": "includes subprov or label-para",
         "cause": "note-mark",
         "excerpts": [

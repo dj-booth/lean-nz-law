@@ -69,8 +69,13 @@ def targets(root):
 
 def match(query, candidates):
     unit, label = query["unit"], query["label"]
-    matches = []
+    matches, containers = [], {}
     for kind, number, target in candidates:
+        if kind in ("schedule", "part", "subpart") and number:
+            if (kind == "schedule" and number == query["schedule"]) or (
+                    kind == unit and label == number and
+                    (not query["schedule"] or target["scope"] == "schedule " + query["schedule"])):
+                containers.setdefault((kind, number, target["scope"]), []).append(target)
         if kind != KINDS.get(unit) or label != number:
             continue
         if not number and unit not in ("schedule", "convention"):
@@ -82,7 +87,12 @@ def match(query, candidates):
         if unit in ("section", "regulation") and target["scope"] != "body":
             continue
         matches.append(target)
-    return dict(**query, matches=matches)
+    result = dict(**query, matches=matches)
+    reused = [dict(unit=k, label=n, scope=s, candidates=items)
+              for (k, n, s), items in containers.items() if len(items) > 1]
+    if matches and reused:
+        result.update(status="ambiguous", label_reuse=reused)
+    return result
 
 
 def external_hint(path, ref, stack):
@@ -107,7 +117,9 @@ def internal_hint(root, ref, stack):
         if different:
             candidate["confidence"] = "probable"
     matches = hint["matches"]
-    if not matches:
+    if hint.get("label_reuse"):
+        status = "ambiguous"
+    elif not matches:
         status = "no_match" if query["unit"] else "undetermined"
     elif all(t["scope_differs"] for t in matches):
         status = "probable"
@@ -115,4 +127,4 @@ def internal_hint(root, ref, stack):
         status = "ambiguous"
     else:
         status = "label_match" if matches[0]["id"] else "label_without_id"
-    return dict(**hint, status=status)
+    return dict(hint, status=status)

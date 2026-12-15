@@ -164,6 +164,30 @@
             "deleted": false,
             "deletion_status": null
           }
+        ],
+        "status": "ambiguous",
+        "label_reuse": [
+          {
+            "unit": "schedule",
+            "label": "1",
+            "scope": "body",
+            "candidates": [
+              {
+                "id": "LMS135258",
+                "tag": "schedule",
+                "scope": "body",
+                "deleted": true,
+                "deletion_status": "repealed"
+              },
+              {
+                "id": "LMS136062",
+                "tag": "schedule",
+                "scope": "body",
+                "deleted": false,
+                "deletion_status": null
+              }
+            ]
+          }
         ]
       },
       "excerpt": [
@@ -333,6 +357,30 @@
             "scope": "schedule 1",
             "deleted": false,
             "deletion_status": null
+          }
+        ],
+        "status": "ambiguous",
+        "label_reuse": [
+          {
+            "unit": "schedule",
+            "label": "1",
+            "scope": "body",
+            "candidates": [
+              {
+                "id": "LMS135258",
+                "tag": "schedule",
+                "scope": "body",
+                "deleted": true,
+                "deletion_status": "repealed"
+              },
+              {
+                "id": "LMS136062",
+                "tag": "schedule",
+                "scope": "body",
+                "deleted": false,
+                "deletion_status": null
+              }
+            ]
           }
         ]
       },

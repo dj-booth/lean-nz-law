@@ -1,3 +1,22 @@
+# Astra Brief 5 · Offline verification
+
+Structural checks only. This is not legal advice.
+
+## E0 · Reused labels and starred forms
+
+SR 1999/238 #137 and SR 1989/295 #105 both treat the form marker `*1` as a number. Both are tool errors. Two of the 34 host external label matches are ambiguous. The [evidence table](EVIDENCE.md) now flags a repeated container even when only one child matches. One nonhost reference to the same schedule also receives the annotation. Reference counts are unchanged.
+
+Use the corpus and pilot paths below. For archive replay see D2.
+
+```sh
+C=../lean-nz-law-context/corpus
+P=../lean-nz-law-context/pilot/xml
+python3 -B tools/verify/baseline.py "$C"
+python3 -B tools/verify/evidence.py "$C" --check
+python3 -B tools/verify/review.py "$C" "$P" --revision fcf050a --check
+python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
+```
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.
@@ -79,7 +98,7 @@ The [new review](REVIEW-CLAUDE-fcf050a.md) and [JSON](../../results/astra/review
 | Pilot | 72 | 0 | 61 | 11 | 0 |
 | Corpus | 1,134 | 412 | 459 | 50 | 213 |
 
-Of the 412 live rows, 373 involve smaller units and 34 lack direct provision labels. The rest are the Building Code’s generic Clause label, one bracketed alternative and the three exact C4 groups. The [six categories](REVIEW-CLAUDE-fcf050a.md#classification-of-live-rows) use XML ancestry and an explicit marker rule. This gives 148 marker rows against Claude’s rough count of 155. Of [20 hand checks](REVIEW-CLAUDE-fcf050a.md#twenty-xml-checks), six are true structural duplicates, eleven are tool errors and three are undetermined. The sample was chosen for coverage. Neither the item 7 run nor an ITA split was present at the pinned tip.
+Of the 412 live rows, 373 involve smaller units and 34 lack direct provision labels. The rest are the Building Code’s generic Clause label, one bracketed alternative and the three exact C4 groups. The [six categories](REVIEW-CLAUDE-fcf050a.md#classification-of-live-rows) use XML ancestry and an explicit marker rule. This gives 148 marker rows against Claude’s rough count of 155. Of [20 hand checks](REVIEW-CLAUDE-fcf050a.md#twenty-xml-checks), six are true structural duplicates, twelve are tool errors and two are undetermined. The sample was chosen for coverage. Neither the item 7 run nor an ITA split was present at the pinned tip.
 
 ## D4 · Pilot reference definitions
 
@@ -101,7 +120,7 @@ The insertion and deletion filters overlap at ten external references and one le
 
 ### Label evidence
 
-The [complete absence rows](../../results/astra/absent-001.json) now include the cited text, label, candidate IDs, numbering scope and inherited deletion status. All 34 host extrefs had exactly one candidate, giving 11 distinct IDs. None carries a deletion marker. In the Maori Purposes Act 1981, section 10 cites section 14(2) of the 1926 Act. The missing href is `DLM202952`. The current section 14 is `DLM5389702`. Two references to Part 1 of Schedule 1 of the Summary Proceedings Act have a single matching Part, but the owner contains two schedules numbered 1, one repealed. Label reuse is possible.
+The [complete absence rows](../../results/astra/absent-001.json) now include the cited text, label, candidate IDs, numbering scope and inherited deletion status. All 34 host extrefs had exactly one candidate, giving 11 distinct IDs. None carries a deletion marker. In the Maori Purposes Act 1981, section 10 cites section 14(2) of the 1926 Act. The missing href is `DLM202952`. The current section 14 is `DLM5389702`. Two references to Part 1 of Schedule 1 of the Summary Proceedings Act have a single matching Part, but the owner contains two schedules numbered 1, one repealed. Both matches are ambiguous.
 
 | Loaded owner and cited label | Occurrences | Matched ID | Deleted |
 |---|---:|---|---|
@@ -112,7 +131,7 @@ The [complete absence rows](../../results/astra/absent-001.json) now include the
 | Same Act s 61 | 1 | LMS1524251 | No |
 | Same Act s 62 | 1 | LMS1524253 | No |
 | Building (Forms) Regulations 2004 form 13 | 1 | DLM1904117 | No |
-| Summary Proceedings Act 1957 Sch 1 Part 1 | 2 | LMS136061 | No |
+| Summary Proceedings Act 1957 Sch 1 Part 1 | 2 | LMS136061 · **label-reuse match** | Live Part, possible repealed Schedule LMS135258 |
 | Fisheries Act 1996 Sch 1 Part 1 | 20 | DLM3209636 | No |
 | Fisheries Act 1996 Sch 1 Part 3 | 3 | DLM3209655 | No |
 | Local Government Act 2002 Sch 3 cl 7 | 1 | DLM4926398 | No |
@@ -156,12 +175,12 @@ I checked the enclosing citations as well as the windows below. The first ten po
 | 2 | `xml/act-public/act_public_2004_59_en_2023-06-15.xml` | 7 | `DLM274481` | <code>ttorney-General to obtain the issue of a search warrant under &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM274481" id="DLM678596"&gt;<br>section 59(1)&lt;/extref&gt; of the Mutual Assistance in Criminal Matters Act 1992&lt;/citation&gt;, a</code> | Mutual Assistance in Criminal Matters Act 1992, s 59(1). Candidate LMS1524247. |
 | 3 | `xml/act-public/act_public_1981_112_en_1996-06-24.xml` | 5 | `DLM202952` | <code>r="no" denominator="no"/&gt;&lt;para xml:lang="en-NZ"&gt;&lt;text&gt;&lt;citation jurisdiction="nz"&gt;Section <br>&lt;extref href="DLM202952"&gt;<br>14(2)&lt;/extref&gt; of the &lt;leg-title href="DLM202921"&gt;Maori Land Amendment and Maori Land Clai</code> | The cited root DLM202921 names the 1926 Act. Section 14 is DLM5389702. |
 | 4 | `xml/act-public/act_public_2005_31_en_2007-09-03.xml` | 1 | `DLM297345` | <code> denominator="yes"&gt;2&lt;/label&gt;&lt;para xml:lang="en-NZ"&gt;&lt;text&gt;&lt;citation jurisdiction="nz"&gt;Form <br>&lt;extref href="DLM297345"&gt;<br>13&lt;/extref&gt; in the Schedule of the &lt;atidlm:link atidlm:key="293064" atidlm:branchLabel="_N</code> | The title follows the link in the citation. Form 13 is DLM1904117. |
-| 5 | `xml/act-public/act_public_2010_121_en_2010-11-01.xml` | 7 | `DLM314307` | <code>241(c), or 247(c) (as the case may be) was not referred to in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM314307"&gt;<br>Part 1 of Schedule 1&lt;/extref&gt; of the Summary Proceedings Act 1957&lt;/citation&gt;.&lt;/text&gt;&lt;/para</code> | Summary Proceedings Act 1957, Part 1 is LMS136061. Two schedules carry label 1. |
+| 5 | `xml/act-public/act_public_2010_121_en_2010-11-01.xml` | 7 | `DLM314307` | <code>241(c), or 247(c) (as the case may be) was not referred to in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM314307"&gt;<br>Part 1 of Schedule 1&lt;/extref&gt; of the Summary Proceedings Act 1957&lt;/citation&gt;.&lt;/text&gt;&lt;/para</code> | **Label-reuse match** · Part LMS136061 in live transitional Schedule LMS136062. Possibly repealed original LMS135258. |
 | 6 | `xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_275_en_2003-10-03.xml` | 4 | `DLM174281` | <code>the Tauranga District Council meets the criteria specified in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM174281"&gt;<br>clause 7&lt;/extref&gt; of Schedule 3 of the Local Government Act 2002&lt;/citation&gt;.&lt;/text&gt;&lt;/para</code> | Local Government Act 2002, Sch 3 cl 7. Candidate DLM4926398. |
 | 7 | `xml/act-public/act_public_1982_133_en_1999-04-29.xml` | 3 | `DLM35015` | <code>ubprov&gt;&lt;subprov&gt;&lt;label denominator="yes"&gt;2&lt;/label&gt;&lt;para&gt;&lt;text&gt;&lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM35015"&gt;<br>Section 3&lt;/extref&gt; of the Reserves and Other Lands Disposal Act 1979&lt;/citation&gt; shall appl</code> | Reserves and Other Lands Disposal Act 1979, s 3. Candidate DLM2965958. |
 | 8 | `xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml` | 4 | `DLM401197` | <code>management areas described by reference to the same number in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM401197" id="DLM635148"&gt;<br>Part 1&lt;/extref&gt; of Schedule 1 of the Fisheries Act 1996&lt;/citation&gt;, except as provided in </code> | Another reference to Fisheries Act Sch 1 Part 1. Candidate DLM3209636. |
 | 9 | `xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml` | 15 | `DLM274481` | <code>uest from [&lt;emphasis style="italic"&gt;country&lt;/emphasis&gt;] under &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM274481" id="DLM2342252"&gt;<br>section 59(1)&lt;/extref&gt; of the Mutual Assistance in Criminal Matters Act 1992&lt;/citation&gt;, t</code> | Same s 59(1) as row 2 in a different file. Candidate LMS1524247. |
-| 10 | `xml/act-public/act_public_2010_121_en_2010-11-01.xml` | 14 | `DLM314307` | <code>ion&gt; on the ground that that provision was not referred to in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM314307"&gt;<br>Part 1 of Schedule 1&lt;/extref&gt; of the Summary Proceedings Act 1957&lt;/citation&gt; at the date o</code> | Another Part 1 in the same source as row 5. Same schedule ambiguity. |
+| 10 | `xml/act-public/act_public_2010_121_en_2010-11-01.xml` | 14 | `DLM314307` | <code>ion&gt; on the ground that that provision was not referred to in &lt;citation jurisdiction="nz"&gt;<br>&lt;extref href="DLM314307"&gt;<br>Part 1 of Schedule 1&lt;/extref&gt; of the Summary Proceedings Act 1957&lt;/citation&gt; at the date o</code> | **Label-reuse match** · LMS136061, possibly the original Schedule LMS135258 (repealed). |
 
 **No owner established**
 

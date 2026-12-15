@@ -18,7 +18,7 @@
     ["secondary-legislation_pco-drafted_1992_150", 531, "tool error", "Generic Clause labels have distinct codes in their headings, beginning A1, A2 and A3."],
     ["secondary-legislation_pco-drafted_1992_305", 297, "tool error", "Checkboxes mark different recipients, including patient, welfare guardian and caregiver."],
     ["secondary-legislation_pco-drafted_1993_34", 28, "tool error", "The pursuant paragraph and the explanatory note each have an (a) in different lists."],
-    ["secondary-legislation_pco-drafted_1999_238", 1789, "undetermined", "The two starred 1 entries concern the manager and a constable. The marker alone cannot establish whether these are alternatives."],
+    ["secondary-legislation_pco-drafted_1999_238", 1789, "tool error", "As in #105, *1 is a form marker. The manager and constable entries cannot establish a duplicate number."],
     ["secondary-legislation_pco-drafted_2000_250", 4218, "tool error", "The word To introduces the registrar and the respondent as separate addressees."],
     ["secondary-legislation_pco-drafted_2010_36", 17057, "true duplicate", "Distinct provisions numbered 30 under one subpart concern earthing monitors and ignition prevention."],
     ["secondary-legislation_pco-drafted_2018_154", 31, "tool error", "Regulation 1 is the title. Paragraph 1 in the explanatory note introduces reasons for the exemption."]

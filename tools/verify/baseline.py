@@ -44,8 +44,15 @@ def stratified(rows, corpus, size=50):
     for row in rows:
         if row["scope"] == "host":
             groups[row["kind"], row["file"].split("/")[1], row["site"]].append(row)
+    def sample_key(row):
+        # Preserve the published sample when annotating an existing external hint.
+        if "label_reuse" in row.get("label_hint", {}):
+            row = dict(row, label_hint={k: v for k, v in row["label_hint"].items()
+                                        if k not in ("label_reuse", "status")})
+        return hashlib.sha256(json.dumps(row, sort_keys=True).encode()).digest()
+
     for candidates in groups.values():
-        candidates.sort(key=lambda r: hashlib.sha256(json.dumps(r, sort_keys=True).encode()).digest())
+        candidates.sort(key=sample_key)
     sample = []
     while groups and len(sample) < size:
         for key in sorted(groups):

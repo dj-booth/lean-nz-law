@@ -20,6 +20,10 @@ def defect(row):
     for match in hint["matches"]:
         ids.append(match["id"] or "no ID")
         flags.append(match["deletion_status"] or "none")
+    for container in hint.get("label_reuse", []):
+        ids.append("**Label-reuse match** · ambiguous " + container["unit"] + " " + container["label"])
+        flags.append(" / ".join((c["id"] or "no ID") + " " + (c["deletion_status"] or "live")
+                                for c in container["candidates"]))
     return [f'`{Path(row["file"]).name}`', row["ordinal"], row["href"],
             escape(hint["text"]) or "empty", "<br>".join(ids) or "—", "<br>".join(flags) or "—"]
 
