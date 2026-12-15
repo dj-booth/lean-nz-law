@@ -507,6 +507,23 @@ def deletion_status_of(el: ET.Element) -> str | None:
     return raw
 
 
+def body_deletion_status(el: ET.Element) -> str | None:
+    """The ``deletion-status`` of a ``prov``'s body when that body is one
+    unlabelled ``subprov`` (no label, or an empty one) that carries it: the
+    deletion of the provision's whole text, marked on its body. Income Tax
+    Act 2007 s MB 14 has no status of its own; its one unlabelled subsection
+    is ``repealed`` (queue 09 item 1, bug 4; 11 provisions in the corpus).
+    None otherwise."""
+
+    body = next((child for child in el if local(child.tag) == "prov.body"), None)
+    if body is None:
+        return None
+    subs = [child for child in body if local(child.tag) == "subprov"]
+    if len(subs) != 1 or direct_text(subs[0], "label"):
+        return None
+    return subs[0].get("deletion-status") or None
+
+
 def combine_status(inherited: str, raw: str | None) -> tuple[str, str | None]:
     """Return ``(status, raw deletion-status)``.
 
@@ -1573,6 +1590,14 @@ def parse_instrument(
                     # No label element at all (the extract's label null), as
                     # against an empty one (""). The corpus has none.
                     record["label_missing"] = True
+                if tag == "prov" and not el.get("deletion-status") and child_state.status not in {"repealed",
+                                                                                                    "expired"}:
+                    # A provision unmarked itself whose one unlabelled
+                    # subsection is marked deleted: the chain checks read it
+                    # as deleted (queue 09 item 1, bug 4). Not used elsewhere.
+                    body_status = body_deletion_status(el)
+                    if body_status:
+                        record["body_deletion_status"] = body_status
                 record_of[el] = record
                 if record["host"]:
                     provisions.append(record)

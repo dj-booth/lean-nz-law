@@ -93,6 +93,7 @@
         },
         "deletions": {
           "deleted_provisions": 2,
+          "marked_on_its_body": 0,
           "not_checked_inside_a_deleted_part_or_schedule": 0,
           "recorded": 0,
           "recorded_elsewhere": 0,

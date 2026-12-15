@@ -28,7 +28,9 @@ structured fields PCO marks up (``amended-provision``,
    amending-provision link. An earlier note date is listed, but it is
    usually a retrospective provision, not a defect.
 2. **Deletions.** A provision marked repealed, revoked, expired or spent
-   (its own ``deletion-status``) has a note one of whose operations records
+   (its own ``deletion-status``, or, when it has none, that of its body's
+   one unlabelled subsection: ``marked_deletion``, Income Tax Act 2007
+   s MB 14) has a note one of whose operations records
    a deletion and whose name covers it: the provision, one containing it, a
    range or list holding it ("Sections 26 to 28", "Subsections (1)-(4)")
    or a Part with the sections it comprises ("Part 1 (sections 2 to
@@ -480,12 +482,21 @@ def path_of(record: dict) -> tuple[str, ...]:
     return tuple(plain(label) for label in record["path"])
 
 
+def marked_deletion(record: dict) -> str | None:
+    """The deletion status the text marks on a provision: its own
+    ``deletion-status``, or else that of its body when the body is one
+    unlabelled subsection marked deleted (``body_deletion_status``: Income
+    Tax Act 2007 s MB 14, queue 09 item 1, bug 4)."""
+
+    return record.get("deletion_status") or record.get("body_deletion_status")
+
+
 def bare_path(record: dict) -> tuple[str, ...] | None:
     """The path a note naming nothing ("Repealed, as from ...") names when
     this record holds it: the record's own, if it is itself marked deleted.
     On a provision in force such a note may concern a subsection."""
 
-    return path_of(record) if record.get("deletion_status") in DELETION_STATUSES else None
+    return path_of(record) if marked_deletion(record) in DELETION_STATUSES else None
 
 
 def top(record: dict) -> str:
@@ -759,8 +770,11 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                    # What bore out an identifier or format variant (queue 09 item 1).
                    "confirmed_by": {"link": 0, "title": 0},
                    "not_checked": {}},
-        "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
-                      "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
+        # ``marked_on_its_body``: deleted provisions whose deletion is marked
+        # on their one unlabelled subsection, not on themselves (queue 09
+        # item 1, bug 4; ``marked_deletion``).
+        "deletions": {"deleted_provisions": 0, "marked_on_its_body": 0, "recorded": 0, "recorded_on_it_or_above": 0,
+                      "recorded_elsewhere": 0, "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
                       "unrecorded_with_no_note_above": 0, "unrecorded_with_a_deletion_note_not_read": 0},
         # ``partial_deletions_words_removed``: notes whose only deletion
         # removes words from the provision ("the words ... were omitted"),
@@ -813,12 +827,13 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
             return out
 
         def deleted_in_text(target: dict) -> bool:
-            """Deleted itself, through a provision above it, or through a
-            Part or schedule above it (its effective status)."""
+            """Deleted itself (on it or on its body, ``marked_deletion``),
+            through a provision above it, or through a Part or schedule
+            above it (its effective status)."""
 
             path = path_of(target)
             return target["status"] in DELETION_STATUSES or any(
-                other.get("deletion_status") in DELETION_STATUSES
+                marked_deletion(other) in DELETION_STATUSES
                 for size in range(1, len(path) + 1)
                 for other in by_path.get((target["ctx"], path[:size]), []))
 
@@ -986,9 +1001,10 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
             # note on it or on a provision above it, or else anywhere in the
             # instrument, that records a deletion and names it, a provision
             # containing it, a range or list holding it, or a Part comprising it.
-            if record.get("deletion_status") in DELETION_STATUSES:
+            if marked_deletion(record) in DELETION_STATUSES:
                 group = counts["deletions"]
                 group["deleted_provisions"] += 1
+                group["marked_on_its_body"] += not record.get("deletion_status")
                 path = path_of(record)
                 above = notes_over(record)
                 deleting_above = [(holder, note) for holder, note in above if deleting(note)]
@@ -1015,8 +1031,9 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                         group["unrecorded_with_no_note_above"] += 1
                     elif unread:
                         group["unrecorded_with_a_deletion_note_not_read"] += 1
-                    rows.append(row("deleted-unrecorded", record, None, deletion_status=record["deletion_status"],
-                                    notes_above=len(above), deletion_notes_above=len(deleting_above),
+                    body = {} if record.get("deletion_status") else {"deletion_marked_on": "its one unlabelled subsection"}
+                    rows.append(row("deleted-unrecorded", record, None, deletion_status=marked_deletion(record),
+                                    **body, notes_above=len(above), deletion_notes_above=len(deleting_above),
                                     deletion_notes_not_read=unread))
             # 2b. A note recording a deletion names a deleted provision.
             for note in history:

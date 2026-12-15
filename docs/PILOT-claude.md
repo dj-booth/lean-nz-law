@@ -4444,3 +4444,137 @@ Both old trees ran with a shim for the new `removing_words` import
   and Training Act 2020); the whole bench peaks at 1,640 MB, in 423 s. The
   generated Lean is byte-identical to bug 2's bench. History notes are not
   Lean claims.
+
+### Bug 4: a repeal marked on a provision's only, unlabelled subsection
+
+Before this fix, a provision was deleted in the text only when it, or a
+provision, Part or schedule above it, carried a deletion status. Income Tax
+Act 2007 s MB 14 has none. Its body is one `subprov` with an empty label,
+an empty paragraph and `deletion-status="repealed"`. Its note DLM7225562,
+"Section MB 14: repealed, on 30 March 2017, …", therefore named a section
+read as in force, and gave a deletion-live row.
+
+The parser makes a provision record only for a labelled element (or a
+`prov` with an id). The unlabelled subsection has no record, and its status
+reached only its own descendants, so nothing the chain checks read held it.
+
+**The rule now:**
+
+- **Parser** (`body_deletion_status`, `tools/nzlaw/parse_xml.py`). Take a
+  `prov` with no `deletion-status` of its own, inside nothing deleted.
+  When its `prov.body` holds exactly one `subprov`, that subprov has no
+  label (or an empty one), and it carries a `deletion-status`, the
+  provision's record gains `body_deletion_status` with that value.
+  - Nothing else in the record changes, and no other code reads the new
+    field.
+  - The record's `status` stays `live`: the reference checks and the Lean
+    claims are unchanged.
+- **Chain checks** (`marked_deletion`, `tools/nzlaw/chains.py`). The
+  deletion status the text marks on a provision is its own or, when it has
+  none, its body's. The deletion checks read that:
+  - whether a note's named provision is deleted in the text;
+  - whether a provision is a deleted one that needs a note recording it
+    (`deletions.marked_on_its_body` counts these);
+  - the provision a bare "Repealed, as from …" note names.
+
+  A deleted-unrecorded row for such a provision says
+  `deletion_marked_on: its one unlabelled subsection`.
+- **Not widened.** A section whose labelled subsections are each repealed,
+  with no status of its own, stays in force. Each labelled subsection is
+  its own record with its own status. There are 6 such sections in the
+  corpus, and their notes record each subsection's repeal, not the
+  section's.
+
+**The corpus has 11 such provisions, not 1.** `docs/review/body_deletions.py`
+scans the raw XML: 11 unmarked `prov` elements whose body is one
+unlabelled, deleted `subprov`, each with no text left. The scan's output is
+`results/review/body-deletions.json`, with each provision's notes.
+
+| Instrument | Provision | Body's status | The note recording it |
+|---|---|---|---|
+| Animal Welfare Act 1999 | s 201 | expired | DLM1859822 "Section 201: expired, on 1 January 2006, by section 202." |
+| Cadastral Survey Act 2002 | s 50 | expired | DLM2392902 "Section 50: expired, on 2 June 2003, by section 51." |
+| Land Transport Management Act 2003 | s 114 | repealed | LMS1607383, repealed on 7 May 2026 |
+| Social Workers Registration Act 2003 | s 43 | repealed | LMS636361, repealed on 28 October 2021 |
+| Income Tax Act 2007 | s MB 14 | repealed | DLM7225562, repealed on 30 March 2017 (the audit's row) |
+| Waitaha Claims Settlement Act 2013 | s 55 | repealed | LMS635563, repealed on 28 October 2021 |
+| Food Act 2014 | s 214 | repealed | LMS564344, repealed on 28 October 2021 |
+| Rights for Victims of Insane Offenders Act 2021 | s 29 | repealed | LMS631896, repealed on 21 December 2021 |
+| Resource Management (National Environmental Standards for Commercial Forestry) Regulations 2017 | r 77A; Sch 3 cl 3, cl 4 | revoked | LMS1624698, LMS1624805, LMS1624806, revoked on 4 June 2026 |
+
+- Each of the 11 had a deletion-live row before the fix.
+- The audit counted 1 because only MB 14 was one-sided in the cross-review.
+  - All 11 rows are in the 1,475 committed rows of `6bdae76`
+    (`results/corpus/amendment-chain-findings.jsonl.gz`), which the
+    cross-review compared.
+  - The cross-review names its 11 Claude-only deletion-live rows
+    (`docs/review/ASTRA-35b8fd4.md`, section 8, lines 11 to 19). MB 14 is
+    the only one of these 11 provisions among them.
+  - So the other 10 were among the 50 rows that both tools reported
+    ("deletion note, element in force", section 4.3). Astra's E3 reads
+    these 10 sections as in force too.
+
+**Corpus counts, after bug 3 → after bug 4.** Over the 8,890 files, from a
+fresh ingest and index at this code, compared with `summary_diff.py`:
+
+| | After bug 3 | After bug 4 |
+|---|---:|---:|
+| deleted provisions | 24,211 | 24,222 |
+| &nbsp;&nbsp;of which marked on their body | | 11 |
+| &nbsp;&nbsp;recorded (on it or above) | 23,630 (23,629) | 23,641 (23,640) |
+| deletion notes naming provisions deleted in the text | 22,709 | 22,720 |
+| **deletion-live** | 60 | 49 |
+| findings | 1,524 | 1,513 |
+
+**Which rows changed** (`docs/review/chain_diff.py`):
+
+- 11 deletion-live rows leave, the 11 provisions above.
+- No row arrives. In particular no deleted-unrecorded row arrives: each of
+  the 11 is recorded by its own note.
+- No row changes.
+
+**Tests.** `BodyDeletionTests` in `tests/test_chains.py` uses four
+sections:
+
+- s 17, shaped like MB 14, with its two notes;
+- s 18, whose one unlabelled subsection is in force;
+- s 19, whose one subsection is labelled and repealed;
+- s 20, marked on its body, with no note.
+
+There are three tests:
+
+- `test_a_repeal_marked_on_the_only_unlabelled_subsection_deletes_the_provision`
+  (the records' new field, and no row for M1) fails on the bug 3 code
+  (`875610f`).
+- `test_a_provision_deleted_on_its_body_needs_a_note_recording_it` (s 20 is
+  deleted-unrecorded; counts) fails on `875610f`.
+- `test_an_unlabelled_subsection_in_force_or_a_labelled_one_does_not` is a
+  control: ss 18 and 19 stay deletion-live. It passes on both.
+
+Two older tests compare the whole `deletions` count and gain the new key
+(0); on `875610f` they fail by that key only.
+
+**Gates** (this run):
+
+- Fresh ingest: 8,890 read, 8,890 normalized, 0 refused; 244 s, peak
+  1,117 MB. Against the bug 2 ingest (`norm_fields_diff.py … 
+  body_deletion_status`), no file differs beyond the new field: 11 objects
+  carry it.
+- Index: content identical to the bug 2 index (decompressed sha256 equal);
+  137 s, peak 770 MB.
+- Report: rc 0, 39 s, peak 7,461 MB (this Mac's `ru_maxrss` for the same
+  report has ranged from 4.9 to 7.5 GB today; item 4 measures it properly).
+- Extract: two runs from this ingest are byte-identical (788 shards and
+  the manifest). Against the committed manifest, only the header's
+  `parser_revision` and so shard 0 differ, so no extract row changed.
+  `results/extract/manifest.json` and `totals.json` carry the new revision.
+  `totals.json` had still carried an older revision than the manifest,
+  with the same counts. `extract_check.py --expect` finds 0 problems.
+- `results/fixtures/report.json` and `report.md` gain the new counter (0).
+- Tests: 412 pass (409 after bug 3, 3 new).
+- `bench_pilot.py --limit-mb 6144`: 56 modules, all rc 0, none killed, 25
+  of 25 Acts. 25,952 target rows, 29,645 internal and 2,085 external
+  claims, 1 hint miss. The largest `lean` process is 1,656 MB (Income Tax
+  Act 2007, Part 3 check); the whole bench peaks at 1,656 MB, in 164 s. The
+  generated Lean is byte-identical to bug 3's bench: the new field is read
+  only by the chain checks.

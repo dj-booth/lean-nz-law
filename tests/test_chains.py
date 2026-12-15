@@ -153,8 +153,9 @@ class ChainTests(unittest.TestCase):
         self.assertEqual((row["holder_path"], row["deletion_status"], row["notes_above"]), ("body:3", "repealed", 0))
         # Section 2 (its own note) and section 4(2) (a note on section 4) are recorded.
         self.assertEqual(self.summary["checks"]["deletions"],
-                         {"deleted_provisions": 3, "recorded": 2, "recorded_on_it_or_above": 2,
-                          "recorded_elsewhere": 0, "not_checked_inside_a_deleted_part_or_schedule": 0,
+                         {"deleted_provisions": 3, "marked_on_its_body": 0, "recorded": 2,
+                          "recorded_on_it_or_above": 2, "recorded_elsewhere": 0,
+                          "not_checked_inside_a_deleted_part_or_schedule": 0,
                           "unrecorded": 1, "unrecorded_with_no_note_above": 1,
                           "unrecorded_with_a_deletion_note_not_read": 0})
 
@@ -596,8 +597,9 @@ class OlderNoteTests(unittest.TestCase):
         # 14's note records only the repeal of its subsection (2). Section
         # 15 is in a repealed Part, whose own notes the parser does not keep.
         self.assertEqual(self.summary["checks"]["deletions"],
-                         {"deleted_provisions": 13, "recorded": 9, "recorded_on_it_or_above": 8,
-                          "recorded_elsewhere": 1, "not_checked_inside_a_deleted_part_or_schedule": 1,
+                         {"deleted_provisions": 13, "marked_on_its_body": 0, "recorded": 9,
+                          "recorded_on_it_or_above": 8, "recorded_elsewhere": 1,
+                          "not_checked_inside_a_deleted_part_or_schedule": 1,
                           "unrecorded": 3, "unrecorded_with_no_note_above": 1,
                           "unrecorded_with_a_deletion_note_not_read": 1})
         unrecorded = {row["holder_path"]: row["deletion_notes_not_read"]
@@ -614,6 +616,66 @@ class OlderNoteTests(unittest.TestCase):
         self.assertEqual((group["notes"], group["deleted_in_text"], group["missing_in_a_deleted_provision"],
                           group["live"], group["not_in_text"]), (9, 7, 1, 1, 0))
         self.assertEqual(group["not_checked"], {"the amended provision is not a label path": 1})
+
+
+# Queue 09 item 1, bug 4: a repeal marked on a provision's body. M1 is the
+# Income Tax Act 2007 s MB 14 note DLM7225562: the section has no
+# deletion-status, and its one unlabelled subsection is repealed. Section 18's
+# one unlabelled subsection is in force; section 19's one subsection is
+# labelled; section 20 is marked on its body and no note records it.
+UNLABELLED = '<subprov deletion-status="repealed"><label denominator="yes"/><para><text/></para></subprov>'
+BODY = f"""<?xml version="1.0"?>
+<act id="DLM450" stage="in-force" act.no="97" year="2007" date.assent="2007-11-01" date.as.at="2026-09-04">
+<cover><title>Body Act 2007</title></cover><body>
+{prov("17", [note("M0", "Section 17", "inserted", "30 March 2017"), note("M1", "Section 17", "repealed",
+                                                                          "30 March 2017")], UNLABELLED)}
+{prov("18", [note("M2", "Section 18", "repealed", "30 March 2017")],
+      "<subprov><label/><para><text>Text.</text></para></subprov>")}
+{prov("19", [note("M3", "Section 19", "repealed", "30 March 2017")], subprov("1", deleted="repealed"))}
+{prov("20", [], UNLABELLED)}
+</body></act>
+"""
+
+
+class BodyDeletionTests(unittest.TestCase):
+    """Bug 4: a provision whose only, unlabelled subsection is marked deleted
+    is deleted in the text, though it carries no status itself."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.act = parse_instrument(BODY, "act_public_2007_97_en_x.xml", "pco")
+        cls.rows, cls.summary = chain_checks([cls.act])
+
+    def test_a_repeal_marked_on_the_only_unlabelled_subsection_deletes_the_provision(self):
+        # M1: before the fix section 17 was read as in force: a
+        # deletion-live row. Now its repeal is in the text.
+        records = {"/".join(record["path"]): record for record in self.act["provisions"]}
+        self.assertEqual({path: (record["status"], record["deletion_status"], record.get("body_deletion_status"))
+                          for path, record in records.items()},
+                         {"17": ("live", None, "repealed"), "18": ("live", None, None), "19": ("live", None, None),
+                          "19/1": ("repealed", "repealed", None), "20": ("live", None, "repealed")})
+        self.assertNotIn("M1", [row.get("note_id") for row in self.rows])
+        group = self.summary["checks"]["deletion_notes"]
+        self.assertEqual((group["notes"], group["deleted_in_text"], group["live"]), (3, 1, 2))
+
+    def test_a_provision_deleted_on_its_body_needs_a_note_recording_it(self):
+        # Sections 17 and 20 are deleted provisions, marked on their bodies;
+        # section 17's note records the repeal, section 20 has none. Section
+        # 19's labelled subsection is its own record, recorded by M3.
+        unrecorded, = [row for row in self.rows if row["check"] == "deleted-unrecorded"]
+        self.assertEqual((unrecorded["holder_path"], unrecorded["deletion_status"]), ("body:20", "repealed"))
+        deletions = self.summary["checks"]["deletions"]
+        self.assertEqual((deletions["deleted_provisions"], deletions["marked_on_its_body"], deletions["recorded"],
+                          deletions["unrecorded"]), (3, 2, 2, 1))
+
+    def test_an_unlabelled_subsection_in_force_or_a_labelled_one_does_not(self):
+        # M2: section 18's one unlabelled subsection is in force; M3: section
+        # 19's one subsection is labelled (19(1), repealed), and section 19
+        # stays in force. Both notes name an in-force section, as before the
+        # fix (a control).
+        live = sorted((row["note_id"], row["named_path"]) for row in self.rows
+                      if row["check"] == "deletion-live" and row["note_id"] in {"M2", "M3"})
+        self.assertEqual(live, [("M2", "body:18"), ("M3", "body:19")])
 
 
 class NameAndDateTests(unittest.TestCase):
