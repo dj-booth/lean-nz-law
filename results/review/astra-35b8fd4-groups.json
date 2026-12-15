@@ -1,0 +1,2153 @@
+{
+ "note": "Structural checks of published text, not legal advice. Names, ids, labels and statuses; at most 80 characters of a heading or text; no XML.",
+ "astra": "codex/astra-tooling 35b8fd4, results/astra/alignment.json and repealed-provisions-001.json",
+ "repeated_label_groups": {
+  "groups": 213,
+  "by_member_check": {
+   "order and counts": 9,
+   "counts only": 3,
+   "agree": 201
+  },
+  "disagreeing": [
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JA",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691511",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 4,
+        "para": 12,
+        "label-para": 8
+       },
+       "labels": 13
+      },
+      {
+       "id": "LMS894282",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JA",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691511",
+      "LMS894282"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691511",
+       "label": "186JA",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Chief executive may seek information or consult certain persons for purpose of m",
+      "first_words": "186JAChief executive may seek information or consult certain persons for purpose",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JA: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894282",
+       "label": "186JA",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Chief executive may seek information or consult certain persons for purposes of ",
+      "first_words": "186JAChief executive may seek information or consult certain persons for purpose",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JA: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JB",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691512",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 4,
+        "para": 13,
+        "label-para": 9
+       },
+       "labels": 14
+      },
+      {
+       "id": "LMS894283",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JB",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691512",
+      "LMS894283"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691512",
+       "label": "186JB",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Chief executive to make aquaculture area decision",
+      "first_words": "186JBChief executive to make aquaculture area decision1Within 4 months after rec",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JB: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894283",
+       "label": "186JB",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Chief executive to make aquaculture area decision",
+      "first_words": "186JBChief executive to make aquaculture area decisionSection 186JB: repealed, o",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JB: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JC",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691513",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 2,
+        "para": 2
+       },
+       "labels": 3
+      },
+      {
+       "id": "LMS894284",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JC",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691513",
+      "LMS894284"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691513",
+       "label": "186JC",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Order in which requests for aquaculture area decisions to be processed",
+      "first_words": "186JCOrder in which requests for aquaculture area decisions to be processed1The ",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JC: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894284",
+       "label": "186JC",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Order in which requests for aquaculture area decisions to be processed",
+      "first_words": "186JCOrder in which requests for aquaculture area decisions to be processedSecti",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JC: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JD",
+    "astra": {
+     "same_order": true,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691514",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 1,
+        "para": 1
+       },
+       "labels": 1
+      },
+      {
+       "id": "LMS894285",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JD",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691514",
+      "LMS894285"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691514",
+       "label": "186JD",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Provision of fisheries information relating to stock",
+      "first_words": "186JDProvision of fisheries information relating to stockFor the purposes of thi",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JD: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894285",
+       "label": "186JD",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Provision of fisheries information relating to stock",
+      "first_words": "186JDProvision of fisheries information relating to stockSection 186JD: repealed",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JD: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JE",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691515",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 1,
+        "para": 8,
+        "label-para": 7
+       },
+       "labels": 8
+      },
+      {
+       "id": "LMS894286",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JE",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691515",
+      "LMS894286"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691515",
+       "label": "186JE",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Matters to be considered before aquaculture area decision made",
+      "first_words": "186JEMatters to be considered before aquaculture area decision madeIn making an ",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JE: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894286",
+       "label": "186JE",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Matters to be considered before aquaculture area decision made",
+      "first_words": "186JEMatters to be considered before aquaculture area decision madeSection 186JE",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JE: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JF",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691516",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 5,
+        "para": 22,
+        "label-para": 17
+       },
+       "labels": 23
+      },
+      {
+       "id": "LMS894287",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JF",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691516",
+      "LMS894287"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691516",
+       "label": "186JF",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Requirements for aquaculture area decision",
+      "first_words": "186JFRequirements for aquaculture area decision1An aquaculture area decision mus",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JF: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894287",
+       "label": "186JF",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Requirements for aquaculture area decision",
+      "first_words": "186JFRequirements for aquaculture area decisionSection 186JF: repealed, on 23 De",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JF: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JG",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691517",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 2,
+        "para": 4,
+        "label-para": 2
+       },
+       "labels": 5
+      },
+      {
+       "id": "LMS894288",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JG",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691517",
+      "LMS894288"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691517",
+       "label": "186JG",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Judicial review of aquaculture area decision",
+      "first_words": "186JGJudicial review of aquaculture area decision1Any person wishing to seek, un",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JG: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894288",
+       "label": "186JG",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Judicial review of aquaculture area decision",
+      "first_words": "186JGJudicial review of aquaculture area decisionSection 186JG: repealed, on 23 ",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JG: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JH",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691519",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 2,
+        "para": 8,
+        "label-para": 6
+       },
+       "labels": 9
+      },
+      {
+       "id": "LMS894290",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JH",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691519",
+      "LMS894290"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691519",
+       "label": "186JH",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Expiry of aquaculture area decision",
+      "first_words": "186JHExpiry of aquaculture area decision1An aquaculture area decision expires 10",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JH: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894290",
+       "label": "186JH",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Expiry of aquaculture area decision",
+      "first_words": "186JHExpiry of aquaculture area decisionSection 186JH: repealed, on 23 December ",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JH: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_1996_88",
+    "title": "Fisheries Act 1996",
+    "path": "186JI",
+    "astra": {
+     "same_order": true,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS1691520",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 1,
+        "para": 1
+       },
+       "labels": 1
+      },
+      {
+       "id": "LMS894291",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "186JI",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS1691520",
+      "LMS894291"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      12,
+      13
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS1691520",
+       "label": "186JI",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS1691521",
+        "label": "1A",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Extension of duration of aquaculture area decision",
+      "first_words": "186JIExtension of duration of aquaculture area decisionIf the chief executive re",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS1691521",
+       "label": "1A",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JI: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)."
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS894291",
+       "label": "186JI",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM394195",
+        "label": null,
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "part",
+        "id": "DLM397980",
+        "label": "9A",
+        "deletion_status": null,
+        "lang": "en-NZ"
+       },
+       {
+        "tag": "subpart",
+        "id": "LMS894292",
+        "label": "1A",
+        "deletion_status": "repealed",
+        "lang": "en-NZ"
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Extension of duration of aquaculture area decision",
+      "first_words": "186JIExtension of duration of aquaculture area decisionSection 186JI: repealed, ",
+      "container": {
+       "tag": "subpart",
+       "id": "LMS894292",
+       "label": "1A",
+       "deletion_status": "repealed",
+       "lang": "en-NZ"
+      },
+      "container_section_run": [
+       "186JA",
+       "186JB",
+       "186JC",
+       "186JD",
+       "186JE",
+       "186JF",
+       "186JG",
+       "186JH",
+       "186JI"
+      ],
+      "own_history_notes": [
+       "Section 186JI: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fas"
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_2009_32",
+    "title": "Local Government (Auckland Council) Act 2009",
+    "path": "79",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS933004",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 4,
+        "para": 20,
+        "label-para": 16
+       },
+       "labels": 21
+      },
+      {
+       "id": "DLM3338660",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "79",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS933004",
+      "DLM3338660"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      10,
+      11
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS933004",
+       "label": "79",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM2044911",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "LMS933006",
+        "label": "6",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Spatial plan for Auckland",
+      "first_words": "79Spatial plan for Auckland1The Auckland Council must prepare and adopt a spatia",
+      "container": {
+       "tag": "part",
+       "id": "LMS933006",
+       "label": "6",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "79",
+       "80"
+      ],
+      "own_history_notes": [
+       "Section 79: inserted, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fast-t"
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM3338660",
+       "label": "79",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM2044911",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM3338659",
+        "label": "6",
+        "deletion_status": "repealed",
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Spatial plan for Auckland",
+      "first_words": "79Spatial plan for AucklandSection 79: repealed, on 24 August 2023, by section 7",
+      "container": {
+       "tag": "part",
+       "id": "DLM3338659",
+       "label": "6",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "container_section_run": [
+       "79",
+       "80"
+      ],
+      "own_history_notes": [
+       "Section 79: repealed, on 24 August 2023, by section 75 of the Spatial Planning Act 2023 (2023 No 47)."
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_2009_32",
+    "title": "Local Government (Auckland Council) Act 2009",
+    "path": "80",
+    "astra": {
+     "same_order": false,
+     "same_counts": false,
+     "members": [
+      {
+       "id": "LMS933005",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1,
+        "subprov": 5,
+        "para": 12,
+        "label-para": 7
+       },
+       "labels": 13
+      },
+      {
+       "id": "DLM3338661",
+       "signal": "undetermined",
+       "counts": {
+        "prov": 1
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "80",
+     "lang": "en-NZ",
+     "ids": [
+      "LMS933005",
+      "DLM3338661"
+     ],
+     "statuses": [
+      "live",
+      "repealed"
+     ],
+     "parallel_runs": [
+      10,
+      11
+     ],
+     "kind_without_the_parallel_run": "reused-after-repeal"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "LMS933005",
+       "label": "80",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM2044911",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "LMS933006",
+        "label": "6",
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "en-NZ",
+      "heading": "Development, adoption, and implementation of spatial plan",
+      "first_words": "80Development, adoption, and implementation of spatial plan1The Auckland Council",
+      "container": {
+       "tag": "part",
+       "id": "LMS933006",
+       "label": "6",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "79",
+       "80"
+      ],
+      "own_history_notes": [
+       "Section 80: inserted, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fast-t"
+      ],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM3338661",
+       "label": "80",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "DLM2044911",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM3338659",
+        "label": "6",
+        "deletion_status": "repealed",
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [
+       "repealed",
+       "repealed"
+      ],
+      "inherited_lang": "en-NZ",
+      "heading": "Development, adoption, and implementation of spatial plan",
+      "first_words": "80Development, adoption, and implementation of spatial planSection 80: repealed,",
+      "container": {
+       "tag": "part",
+       "id": "DLM3338659",
+       "label": "6",
+       "deletion_status": "repealed",
+       "lang": null
+      },
+      "container_section_run": [
+       "79",
+       "80"
+      ],
+      "own_history_notes": [
+       "Section 80: repealed, on 24 August 2023, by section 75 of the Spatial Planning Act 2023 (2023 No 47)."
+      ],
+      "container_history_notes": []
+     }
+    ]
+   },
+   {
+    "work": "act_public_2022_50",
+    "title": "Maniapoto Claims Settlement Act 2022",
+    "path": "10/g",
+    "astra": {
+     "same_order": true,
+     "same_counts": false,
+     "members": [
+      {
+       "id": null,
+       "signal": "mi-NZ",
+       "counts": {
+        "label-para": 1,
+        "para": 2
+       },
+       "labels": 1
+      },
+      {
+       "id": null,
+       "signal": "undetermined",
+       "counts": {
+        "label-para": 1,
+        "para": 3
+       },
+       "labels": 1
+      }
+     ]
+    },
+    "claude": {
+     "kind": "parallel-text",
+     "scope": "10/unnumbered:5/g",
+     "lang": "mi-NZ",
+     "ids": [
+      "",
+      ""
+     ],
+     "statuses": [
+      "live",
+      "live"
+     ],
+     "parallel_runs": [
+      7,
+      8
+     ],
+     "kind_without_the_parallel_run": "live"
+    },
+    "members": [
+     {
+      "element": {
+       "tag": "label-para",
+       "id": null,
+       "label": "g",
+       "deletion_status": null,
+       "lang": "mi-NZ"
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "LMS296078",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "LMS295781",
+        "label": "1",
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "prov",
+        "id": "LMS295668",
+        "label": "10",
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "prov.body",
+        "id": null,
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "subprov",
+        "id": null,
+        "label": "",
+        "deletion_status": null,
+        "lang": "mi-NZ"
+       },
+       {
+        "tag": "para",
+        "id": null,
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "mi-NZ",
+      "heading": null,
+      "first_words": "gKa takahia e Te Karauna tō whakawhirinaki i a ia me āna whakaoatia ki ō tūpuna.",
+      "container": {
+       "tag": "part",
+       "id": "LMS295781",
+       "label": "1",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23"
+      ],
+      "own_history_notes": [],
+      "container_history_notes": []
+     },
+     {
+      "element": {
+       "tag": "label-para",
+       "id": null,
+       "label": "g",
+       "deletion_status": null,
+       "lang": null
+      },
+      "ancestors": [
+       {
+        "tag": "body",
+        "id": "LMS296078",
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "part",
+        "id": "LMS295781",
+        "label": "1",
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "prov",
+        "id": "LMS295668",
+        "label": "10",
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "prov.body",
+        "id": null,
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       },
+       {
+        "tag": "subprov",
+        "id": null,
+        "label": "",
+        "deletion_status": null,
+        "lang": "mi-NZ"
+       },
+       {
+        "tag": "para",
+        "id": null,
+        "label": null,
+        "deletion_status": null,
+        "lang": null
+       }
+      ],
+      "deleted_itself_or_above": [],
+      "inherited_lang": "mi-NZ",
+      "heading": null,
+      "first_words": "gThe Crown broke your trust and the whakaoati made to your tūpuna. The Crown now",
+      "container": {
+       "tag": "part",
+       "id": "LMS295781",
+       "label": "1",
+       "deletion_status": null,
+       "lang": null
+      },
+      "container_section_run": [
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "13",
+       "14",
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23"
+      ],
+      "own_history_notes": [],
+      "container_history_notes": []
+     }
+    ]
+   }
+  ],
+  "claude_parallel_text_rows_by_status": {
+   "live + repealed": 11,
+   "live": 202
+  },
+  "mixed_status_rows": [
+   "act_public_1996_88 186JA",
+   "act_public_1996_88 186JB",
+   "act_public_1996_88 186JC",
+   "act_public_1996_88 186JD",
+   "act_public_1996_88 186JE",
+   "act_public_1996_88 186JF",
+   "act_public_1996_88 186JG",
+   "act_public_1996_88 186JH",
+   "act_public_1996_88 186JI",
+   "act_public_2009_32 79",
+   "act_public_2009_32 80"
+  ],
+  "mixed_status_rows_astra_agrees_with": []
+ },
+ "pilot_inactive_targets": {
+  "repealed_provision_refs": {
+   "claude": 276,
+   "claude_by_scope": {
+    "internal": 272,
+    "external": 4
+   },
+   "claude_by_citing_site_status": {
+    "live": 261,
+    "repealed": 15
+   },
+   "astra_pilot_rows": 418,
+   "astra_by_status": {
+    "repealed": 417,
+    "revoked": 1
+   },
+   "astra_target_in_the_25": 261,
+   "astra_target_outside_the_25": 157,
+   "astra_outside_by_kind": {
+    "extref": 157
+   },
+   "astra_outside_in_claudes_pilot_report": {
+    "target id in an unloaded corpus instrument": 157
+   },
+   "both": 261,
+   "claude_live_sites_equal_astra_in_the_25": true,
+   "claude_at_deleted_sites": [
+    "act_public_1961_43 intref DLM328059",
+    "act_public_1989_44 intref DLM163176",
+    "act_public_1991_69 intref DLM239094",
+    "act_public_1993_105 intref LMS348187",
+    "act_public_1993_105 intref LMS349139",
+    "act_public_2000_24 intref LMS606847",
+    "act_public_2007_97 intref DLM1172673",
+    "act_public_2007_97 intref DLM1172679",
+    "act_public_2007_97 intref DLM1172685",
+    "act_public_2007_97 intref DLM1172692",
+    "act_public_2007_97 intref DLM1518362",
+    "act_public_2007_97 intref LMS675456",
+    "act_public_2015_70 intref DLM6544163",
+    "act_public_2020_31 intref LMS23664",
+    "act_public_2020_31 intref LMS23706"
+   ],
+   "claude_only": [
+    "act_public_1961_43 intref DLM328059",
+    "act_public_1989_44 intref DLM163176",
+    "act_public_1991_69 intref DLM239094",
+    "act_public_1993_105 intref LMS348187",
+    "act_public_1993_105 intref LMS349139",
+    "act_public_2000_24 intref LMS606847",
+    "act_public_2007_97 intref DLM1172673",
+    "act_public_2007_97 intref DLM1172679",
+    "act_public_2007_97 intref DLM1172685",
+    "act_public_2007_97 intref DLM1172692",
+    "act_public_2007_97 intref DLM1518362",
+    "act_public_2007_97 intref LMS675456",
+    "act_public_2015_70 intref DLM6544163",
+    "act_public_2020_31 intref LMS23664",
+    "act_public_2020_31 intref LMS23706"
+   ],
+   "astra_only_in_the_25": []
+  },
+  "expired_provision_refs": {
+   "claude": 7,
+   "claude_by_scope": {
+    "internal": 7
+   },
+   "claude_by_citing_site_status": {
+    "live": 6,
+    "expired": 1
+   },
+   "astra_pilot_rows": 7,
+   "astra_by_status": {
+    "expired": 7
+   },
+   "astra_target_in_the_25": 6,
+   "astra_target_outside_the_25": 1,
+   "astra_outside_by_kind": {
+    "extref": 1
+   },
+   "astra_outside_in_claudes_pilot_report": {
+    "target id in an unloaded corpus instrument": 1
+   },
+   "both": 6,
+   "claude_live_sites_equal_astra_in_the_25": true,
+   "claude_at_deleted_sites": [
+    "act_public_1982_156 intref DLM65688"
+   ],
+   "claude_only": [
+    "act_public_1982_156 intref DLM65688"
+   ],
+   "astra_only_in_the_25": []
+  }
+ }
+}

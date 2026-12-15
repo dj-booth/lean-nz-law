@@ -3654,3 +3654,46 @@ run wrote a byte-identical `amend-series.json`.
   is byte-identical to the 40f0660 bench's (`diff -rq`).
 
 These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 6: Astra's 12 disagreeing groups, and the pilot against E5
+
+Queue 05 item 8 cross-reviewed Astra at 35b8fd4 (`docs/review/ASTRA-35b8fd4.md`).
+Its section 1 ran the four checkers this item names, `amendments.py`,
+`repealed.py`, `alignment.py` and `timeline.py`, with `--check`: all rc 0.
+That part is not repeated. Two pieces were not done, and are now section
+12 of that file, from `docs/review/astra_35b8fd4_groups.py` (new) and
+`results/review/astra-35b8fd4-groups.json`.
+
+- **The 12 repeated-label groups.** Astra's E4 finds the two members
+  different in 12 of Claude's 213 parallel-text groups (9 in order and
+  counts, 3 in counts only). Each was read in the XML.
+  - 11 are a repealed section beside a later live section with the same
+    label: Fisheries Act 1996 ss 186JA–186JI (subpart 1A, repealed on 23
+    December 2023 and inserted again on 1 October 2026) and Local
+    Government (Auckland Council) Act 2009 ss 79 and 80 (Part 6, repealed
+    on 24 August 2023 and inserted again on 23 December 2023). Astra is
+    right. Claude's kind should be reused-after-repeal: the parser's
+    "sections" rule pairs two containers with the same run of section
+    labels without looking at their status (Claude bug 6 there).
+  - 1 is the Maniapoto Claims Settlement Act 2022 s 10(g): the Māori text
+    and its English text, where the English adds a translation of the
+    quoted words (2 paragraphs against 3). Claude's parallel-text is right.
+  - Of all 213 parallel-text rows, 202 are all live, and 11 pair a live
+    member with a repealed one: exactly those 11. Requiring equal statuses
+    would make parallel-text 202 and reused-after-repeal 470. Not changed
+    here: the brief asks for the verdicts, and duplicate rows are
+    report-only.
+- **The pilot's 276 repealed and 7 expired references against E5.** The
+  rows of Claude's pilot report at live citing sites are exactly E5's
+  pilot rows whose target is in the 25 Acts: 261 and 6. The rest is scope.
+  Claude also lists 15 + 1 references from repealed or expired provisions.
+  E5 also has 157 + 1 extrefs into works outside the 25, which the pilot
+  report lists as unverified (target in an unloaded instrument).
+
+### Gates
+
+- No pipeline code changed. Tests: 194 pass.
+- `bench_pilot.py` at item 5: 56 modules, all rc 0, 25 of 25 Acts. The
+  Lean input is unchanged since.
+
+These are structural checks, not legal advice.

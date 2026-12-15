@@ -9,6 +9,7 @@ Structural checks only, never legal advice. Where something cannot be decided fr
   - `results/review/astra-35b8fd4-checks.json`: Astra's runs.
   - `results/review/astra-35b8fd4-e3.json`: E3 against item 6, with examples and the raw-XML evidence for the hand checks.
   - `results/review/astra-35b8fd4-e4.json`: E4 against item 7.
+  - `results/review/astra-35b8fd4-groups.json`: the 12 repeated-label groups that disagree, and the pilot against E5 (section 12, queue 06 item 6).
 
 ## Summary
 
@@ -38,6 +39,9 @@ Structural checks only, never legal advice. Where something cannot be decided fr
   3. **Words read as a provision.** "In subsection (1) the words … were omitted" is read as the deletion of subsection (1), giving 1 false deletion-live row.
   4. **Reader limit.** Income Tax Act section MB 14 is marked repealed on its only, unlabelled subsection, not on the section itself. Claude reads the section as in force, giving 1 deletion-live row.
   5. **Undocumented scope.** Item 6 says Claude keeps the notes of provisions, not of Parts and schedules. It does not give the size (19,752 notes), or say that paragraphs and forms in schedules, end-matter copies and front matter are also outside.
+- **Queue 06 item 6 (section 12).**
+  - Of the 12 parallel-text groups whose members Astra finds different, 11 are a repealed section beside a later live section with the same label (Fisheries Act 1996 ss 186JA–186JI; Local Government (Auckland Council) Act 2009 ss 79, 80). Astra is right, and Claude's kind is wrong (bug 6). The 12th, Maniapoto Claims Settlement Act 2022 s 10(g), is a Māori text and its English text, and Claude is right.
+  - The pilot's 276 repealed and 7 expired references equal E5's pilot rows wherever both read: 261 and 6. The rest is scope: Claude also lists 16 references from deleted provisions, and E5 also has 158 extrefs into works outside the 25.
 - **Astra issues found:**
   1. E3 reads no date from 37 `amendment-date` elements that hold a date with other text, such as "on 1 July 2001", "1 July 1993," or "1 April 1995 (applying …)". These notes drop out of Astra's date comparisons.
   2. E4's label normalization strips "Te Āpitihanga" but not "Āpitihanga". Two pairs are "different labels" only by that container word.
@@ -253,7 +257,7 @@ The 4 pairs both call different are Astra's numbered-structure records, which it
 
 In 16 more pairs the labels agree but Astra's element counts differ. The differences are unlabelled `subprov` and `para` counts (for example 12 against 13) and `label-para.crosshead` counts. Item 7's claims are about labels. These count differences fall under Astra's paragraph-break and empty-element classes, which item 7 lists as findings and does not claim.
 
-Astra's untagged screen (17 candidates, 8 of them in Claude's 213 parallel-text groups) and its member-by-member check of those groups have no item-7 counterpart. Item 7 claims only the tagged pairs.
+Astra's untagged screen (17 candidates, 8 of them in Claude's 213 parallel-text groups) and its member-by-member check of those groups have no item-7 counterpart. Item 7 claims only the tagged pairs. Section 12.1 hand-checks the 12 groups that the member-by-member check finds different.
 
 ## 6. E5 · Inactive targets
 
@@ -265,7 +269,7 @@ These host counts are the ones item 3 reconciled, row by row, with Claude's repo
 - intref expired or spent: 71 = 69 + 2;
 - extref repealed or revoked: 6,345 = 5,156 + 1,189.
 
-Item 3 gives every difference with Claude a cause. Examples are revoked read as repealed, front-matter references and SR 2016/225. Nothing here changes them.
+Item 3 gives every difference with Claude a cause. Examples are revoked read as repealed, front-matter references and SR 2016/225. Nothing here changes them. Section 12.2 compares the pilot's 276 and 7 with E5's rows from the 25 pilot Acts.
 
 E5's new part has no Claude counterpart. It classifies the 1,706 citations to repealed works by nearby headings: 832 undetermined, 777 savings or transitional, 47 application, and 50 repeal or historical, with 11 restored under insertwords still undetermined. Headings are context, not evidence of legal effect.
 
@@ -334,7 +338,9 @@ Totals: 23 lines, 26 rows. Line 15 is three notes and line 23 is two chains. Lin
 | 4 | A provision whose repeal is marked on its only, unlabelled subsection is read as in force | 1 deletion-live row | `deleted_in_text` looks at the provision and those above it, not below |
 | 5 | 19,752 notes are outside item 6's reading: the notes of Parts, subparts, schedules, schedule paragraphs and forms, the body element, end-matter copies and front matter. Item 6 mentions Parts and schedules only | 20 of Astra's 71 unmarked deletions, 67 of its 330 before-assent notes, 2,798 of its 4,858 mixed-chain notes | `nearest_host`, `tools/nzlaw/parse_xml.py` |
 
-None of these affects a Lean claim: item 6's rows are report-only.
+| 6 | Two containers holding the same run of section labels give their sections a parallel run whatever their status, and parallel-text wins before the status rules. A repealed subpart or Part beside a later live one with the same label is then called parallel text (section 12.1; queue 06 item 6) | 11 duplicate rows that should be reused-after-repeal | the "sections" rule in `tools/nzlaw/parse_xml.py`; `duplicate_kind` in `tools/nzlaw/faults.py` |
+
+None of these affects a Lean claim: item 6's rows and the duplicate rows are report-only.
 
 ## 10. Astra findings
 
@@ -367,5 +373,61 @@ python3 docs/review/astra_35b8fd4_e4.py "$C" results/review/astra-35b8fd4-e4.jso
 - The E3 script checks its inputs. Claude's parse must hold exactly item 6's 166,164 notes, and the raw XML must hold Astra's 186,767.
 - It runs Astra's `scan` through `docs/review/astra_35b8fd4_subjects.py` in an isolated interpreter (`python3 -I`), because Astra's `tools/nzlaw` and Claude's share a package name.
 - Wall times on this Mac: checks about 8 minutes; E3 about 6 minutes; E4 under a minute.
+- Section 12 (queue 06 item 6) has its own commands.
+
+These are structural checks, not legal advice.
+
+## 12. Queue 06 item 6: the 12 groups, and the pilot's 276 and 7
+
+Queue 06 item 6 asks for two comparisons that sections 1 to 11 (queue 05 item 8) did not make. The four checkers it names, `amendments.py`, `repealed.py`, `alignment.py` and `timeline.py`, already ran with `--check` in section 1, all rc 0. Their results depend only on Astra's tree, the corpus and the pinned Claude archives, so they were not run again.
+
+`docs/review/astra_35b8fd4_groups.py` (new) reads Astra's committed `alignment.json` and `repealed-provisions-001.json` at 35b8fd4, taken with `git show` into scratch. It also reads the corpus XML and Claude's pilot report. Its output is `results/review/astra-35b8fd4-groups.json`, with names, ids, labels, statuses and at most 160 characters of a note or heading. It ran with rc 0 in 6.0 s, peak 0.29 GiB.
+
+### 12.1 The 12 repeated-label groups that disagree
+
+Astra's E4 checks Claude's 213 `parallel-text` duplicate groups member by member (`claude_groups`). The script reproduces Astra's tally: 201 have the same labels in the same order and the same element counts, 3 differ in counts only, and 9 differ in both. Every group has two members.
+
+For each of the 12, the script reads both members in the corpus XML: the element and its ancestors with their `deletion-status` and `xml:lang`, the heading, the member's own history notes, and its container's run of section labels. It gives Claude's row too: kind, statuses and parallel runs.
+
+| Groups | Astra | What the XML holds | Which side is right |
+|---|---|---|---|
+| Fisheries Act 1996 (act_public_1996_88), ss 186JA, 186JB, 186JC, 186JE, 186JF, 186JG, 186JH (order and counts differ) and 186JD, 186JI (counts only): 9 | the two members differ | Part 9A has two subparts "1A". In LMS1691521 each section is live, with its text and the note "Section 186JA: inserted, on 1 October 2026, by section 343(1) of the Planning Act 2026 (2026 No 70)". In LMS894292 the subpart and each section are marked `repealed`. Each section keeps its heading and the note "Section 186JA: repealed, on 23 December 2023, by section 6 of the Resource Management (Natural and Built Environment and Spatial Planning Repeal and Interim Fast-track Consenting) Act 2023", and its body is empty | **Astra.** These are not two texts of one provision. They are a repealed section and a later live section with the same label. Claude's kind should be reused-after-repeal |
+| Local Government (Auckland Council) Act 2009 (act_public_2009_32), ss 79 and 80 (order and counts differ): 2 | the two members differ | Two Parts "6". In LMS933006, s 79 (LMS933004, "Spatial plan for Auckland") and s 80 are live: "Section 79: inserted, on 23 December 2023, by section 6 of the Resource Management (…) Act 2023". In DLM3338659, marked `repealed`, ss 79 and 80 (DLM3338660, DLM3338661) are `repealed`: "Section 79: repealed, on 24 August 2023, by section 75 of the Spatial Planning Act 2023 (2023 No 47)" | **Astra.** The same: repealed, then put back by a later Act. Claude's kind should be reused-after-repeal |
+| Maniapoto Claims Settlement Act 2022 (act_public_2022_50), s 10(g) (counts only): 1 | same labels; 2 paragraphs against 3 | Two `label-para` "g", no ids, in one unnumbered subsection of s 10, both live, both inheriting `xml:lang="mi-NZ"`. The first is the Māori text ("Ka takahia e Te Karauna tō whakawhirinaki …") and quotes Wahanui's words in te reo: 2 paragraphs. The second is the English text ("The Crown broke your trust …"), which gives the same te reo words and then their English: 3 paragraphs | **Claude.** A Māori text and its English text, so parallel-text is right. Astra's count difference is real, and it is the added translation, not a different provision |
+
+**Claude bug 6.** In 11 of the 12, Claude's kind is wrong. The parser's "sections" rule (`tools/nzlaw/parse_xml.py`, the parallel-text comment and the marking after the walk) gives a parallel run to two containers that hold the same run of section labels. It does not look at their status. `duplicate_kind` then lets parallel-text win before the status rules. Here the two containers are a live subpart or Part and a repealed one with the same label.
+
+Of Claude's 213 parallel-text rows, 202 have all members live, and 11 pair a live member with a repealed one. Those 11 are exactly these 11 groups: Astra agrees with no mixed-status row. If parallel-text needed equal statuses, `duplicate_kind` would make the 11 reused-after-repeal (the script's `kind_without_the_parallel_run`). Parallel-text would go from 213 to 202, and reused-after-repeal from 459 to 470. That is not changed here, because the brief asks for the verdicts. Duplicate labels are report-only, and item 7's te reo Lean claims use Astra's tagged pairs, not these groups.
+
+### 12.2 The pilot's repealed and expired references against E5
+
+The 25 pilot files are byte-identical to their corpus copies, so Astra's E5 rows whose citing work is a pilot Act compare directly with Claude's pilot report. That report is at this tree, with the corpus index. The script counts E5's revoked with repealed and its spent with expired, as Claude's report does. Rows are joined by citing work, reference kind (`intref`, `extref`) and target id, as multisets.
+
+| | Repealed | Expired |
+|---|---:|---:|
+| Claude's pilot report | 276 (272 internal, 4 external) | 7 (all internal) |
+| &nbsp;&nbsp;at a live citing site | 261 | 6 |
+| &nbsp;&nbsp;at a repealed or expired citing site | 15 | 1 |
+| Astra's E5 rows from the 25 | 418 (417 repealed, 1 revoked) | 7 |
+| &nbsp;&nbsp;target in the 25 | 261 | 6 |
+| &nbsp;&nbsp;target in a work outside the 25 (all `extref`) | 157 | 1 |
+| both | 261 | 6 |
+
+- **Where both look, they are identical.** Claude's rows at live citing sites are, as multisets, exactly Astra's rows whose target is in the 25: 261 and 6.
+- **Claude only (15 + 1): the citing site is deleted.** Claude lists references from repealed or expired provisions too, with `site_status`. E5 has none of them. The 16 are in 9 pilot Acts, 6 of them in the Income Tax Act 2007.
+- **Astra only (157 + 1): the target is outside the 25.** In the pilot report the target's instrument is not loaded, so Claude does not read its status. All 158 are in Claude's unverified list as "target id in an unloaded corpus instrument". The corpus report checks them (section 6). Astra's one revoked row is one of them: an `extref` of the Legislation Act 2019 to a revoked Part of SR 2021/246.
+
+So the 276 and 7 differ from E5 by scope only, with no disagreement on any reference both read.
+
+To reproduce, with `C`, `P` and `W` as in section 11 and the corpus index `IDS.json.gz`:
+
+```sh
+git show 35b8fd4:results/astra/alignment.json > "$W/alignment.json"
+git show 35b8fd4:results/astra/repealed-provisions-001.json > "$W/repealed-provisions-001.json"
+python3 tools/ingest.py "$P/xml" -o "$W/pilot-norm"
+python3 tools/report.py "$W/pilot-norm" --corpus-index IDS.json.gz -o "$W/pilot-rep"
+python3 docs/review/astra_35b8fd4_groups.py "$C/xml" "$P/xml" "$W/alignment.json" \
+    "$W/repealed-provisions-001.json" "$W/pilot-rep/report.json" results/review/astra-35b8fd4-groups.json
+```
 
 These are structural checks, not legal advice.
