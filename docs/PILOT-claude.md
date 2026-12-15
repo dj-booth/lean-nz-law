@@ -5402,7 +5402,14 @@ tests now include `amending-leg title`: 0. In the fixtures,
 
 ### Gates
 
-- Tests: 427 pass (425 before; one test replaced by three).
+- Tests: 427 pass (425 before; one test replaced by three). That run came
+  before a last edit to the report's "Not checked" text. ae3ee13 therefore
+  committed a fixture report with the old sentence, and two tests fail at
+  ae3ee13: `test_the_report_from_the_store_is_the_committed_report` and
+  `test_generator_matches_committed_files_and_has_no_forbidden_tactics`.
+  94d365f regenerates the fixture report, which differs only in that
+  sentence, and all tests pass again. The corpus summary in ae3ee13 was
+  generated after the edit and is current.
 - Ingest: 8,890 files, none refused, 140 s, peak 1,311 MB. Only
   `note_amending_legs` differs from the item 3 normalized JSON.
 - Corpus index: 145 s, peak 767 MB. It is identical to the item 3 index
@@ -5417,5 +5424,108 @@ tests now include `amending-leg title`: 0. In the fixtures,
   largest Lean process was 1,581 MB (ITA). The bench took 178 s, run
   beside the item 5 corpus build. The generated Lean, `Checked.lean` and
   the census are byte-identical to the item 4 bench.
+
+These are structural checks, not legal advice.
+
+## Queue 10 (AUDIT-8) item 4: two source typos are not identifier mismatches
+
+Queue 09 item 1 (bug 1) binds a note's identifier to an amending
+instrument only when the note bears it out: the link's holder is that
+instrument, or the note's text gives its title. Otherwise the note is an
+`identifier-mismatch` row and no date is compared. AUDIT-8 found that two
+of the 52 rows are typos in the published text, not mismatches. Both are
+in the Reserves and other Lands Disposal and Public Bodies Empowering Act
+1922 (`act_public_1922_50`), and both have a stray "x" after the year of the
+Act the identifier names:
+
+| Note | Section | The note's words | Identifier | Its Act in the corpus |
+|---|---|---|---|---|
+| DLM195799 | 47 | "Subsection (1A) was inserted, as from 6 November 1924, by section 47(b) Reserves and other Lands Disposal and Public Bodies Empowering Act 1924x (1924 No 55)." | Act 1924 No 55 | Reserves and other Lands Disposal and Public Bodies Empowering Act 1924 |
+| DLM196187 | 101 | "... pursuant to section 7(1) Decimal Currency Act 1964x (1964 No 27)." | Act 1964 No 27 | Decimal Currency Act 1964 |
+
+Neither note's link has a corpus holder, so only the title can bear the
+identifier out. `names_title` matched whole words, and "1964x" is not
+"1964".
+
+**Which fix: the fold.** The brief offers either the fold or a reason of
+their own, and asks which was chosen.
+
+- The fold is chosen. `title_key` (`tools/nzlaw/chains.py`) drops one
+  letter written straight after a four-digit year (18xx, 19xx, 20xx) when
+  a note's text is compared with a title. Both notes are now bound to the
+  Act their identifier names, confirmed by title, and their dates are
+  compared.
+- A reason of their own would have left both notes unchecked, although
+  nothing in them disagrees except the typo.
+
+The fold is narrow:
+
+- it applies to titles only. `name_key`, which also compares provision
+  designations ("Section 2001A" against "Section 2001B"), keeps every
+  letter;
+- two letters ("1964xy") or a digit ("19645") after the year are not
+  folded.
+
+**A third row in that Act stays.** DLM196705 (section 110) reads "...
+pursuant to section 7(1) Decimal Currency Act 1964x (1924 No 55)". Its
+identifier names the Reserves Act of 1924, and its text names the Decimal
+Currency Act 1964. That is a real disagreement between identifier and
+text, with or without the fold, so it stays an `identifier-mismatch` row.
+
+### What moved, over the 8,890 files
+
+`summary_diff.py` against the item 6 summary, and `chain_diff.py` between
+the two reports:
+
+| Count | Before | After |
+|---|---:|---:|
+| chain findings | 1,513 | 1,511 |
+| `identifier-mismatch` rows (and `assent.not_checked` for that reason) | 52 | 50 |
+| `assent.confirmed_by.title` | 2,005 | 2,007 |
+| `assent.found_by.identifier` | 149,993 | 149,995 |
+| `assent.checked` (against an assent date) | 150,939 (129,462) | 150,941 (129,464) |
+
+`chain_diff.py` finds exactly the two rows above leaving, none arriving,
+and no row changed. Nothing else in the summary moved.
+
+The expected counts were 50 identifier-mismatch rows and 2 confirmed by
+title. Both hold: the two are counted in `confirmed_by.title`, as notes and
+not as rows. A bound note gives a row only when a date disagrees, and
+neither does:
+
+- DLM195799 is dated 6 November 1924, the day the 1924 Act was assented
+  to (the corpus index: assent 1924-11-06), so it is not before it.
+- DLM196187 is dated 10 July 1967. The Decimal Currency Act 1964 was
+  assented to on 3 November 1964.
+
+### Tests
+
+`YearLetterTests` in `tests/test_chains.py`:
+
+- `test_a_letter_after_the_year_is_dropped_for_titles_only`: "1964x" reads
+  as "1964" in a title. "1964xy" and "19645" do not, a section label such
+  as "12A" keeps its letter, and `name_key` keeps "2001A" apart from
+  "2001B".
+- `test_the_typos_bind_and_a_real_disagreement_stays_a_mismatch`: four
+  notes shaped like the Act's.
+  - T1 and T3 are the two typos, and both bind, confirmed by title.
+  - T2 is DLM196705's disagreement, and T4 has two letters after the year.
+    Both stay mismatches.
+  - Two comparisons are checked, and neither is before assent.
+
+With `names_title` as it was, the second test fails, because T1 and T3 are
+mismatches too.
+
+### Gates
+
+- Tests: 429 pass (427 before, 2 new).
+- No parser change, so no re-ingest and no extract change. The report ran
+  on the item 6 normalized corpus and index: rc 0, 87 s, and
+  `report_memory.py` gives "ok: peak 2.4 GiB, recorded 2.37 GiB
+  (75225b5), limit 2.61 GiB".
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts. The
+  largest Lean process was 1,620 MB (ITA), and the bench took 173 s, run
+  beside the item 5 corpus build. The generated Lean, `Checked.lean` and
+  the census are byte-identical to the item 6 bench.
 
 These are structural checks, not legal advice.

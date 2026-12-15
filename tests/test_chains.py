@@ -16,8 +16,8 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.chains import (chain_checks, deleting, designation, in_range, named_path, note_date,  # noqa: E402
-                          note_dates, note_path, note_targets, removing_words)
+from nzlaw.chains import (chain_checks, deleting, designation, in_range, name_key, named_path,  # noqa: E402
+                          note_date, note_dates, note_path, note_targets, removing_words, title_key)
 from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.faults import defect_lists  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
@@ -322,6 +322,58 @@ class IdentifierBindingTests(unittest.TestCase):
                          (5, {"identifier": 4, "format variant": 1, "link holder": 0}, {"link": 1, "title": 4}))
         self.assertEqual(self.summary["findings_by_check"],
                          {"assent": 4, "identifier-mismatch": 1, "signature": 1})
+
+
+# Queue 10 item 4: a stray letter after the year of the title. Shaped like
+# four notes of act_public_1922_50: T1 is DLM196187 ("Decimal Currency Act
+# 1964x (1964 No 27)") and T3 is DLM195799 ("... Empowering Act 1924x (1924
+# No 55)"), each the Act its identifier names. T2 is DLM196705, whose
+# identifier, 1924 No 55, names another Act than its title. T4 has two letters
+# after the year.
+TYPO_RESERVES = "Reserves and other Lands Disposal and Public Bodies Empowering Act"
+TYPOS = f"""<?xml version="1.0"?>
+<act id="DLM700" stage="in-force" act.no="50" year="1922" date.assent="1922-11-08" date.as.at="2026-06-30">
+<cover><title>{TYPO_RESERVES} 1922</title></cover><body>
+{prov("101", [bound_note("T1", "Subsection (2)", "10 July 1967", "DLM9990", "Decimal Currency Act 1964x", "1964 No 27")])}
+{prov("110", [bound_note("T2", "Subsection (1)", "10 July 1967", "DLM9991", "Decimal Currency Act 1964x", "1924 No 55")])}
+{prov("47", [bound_note("T3", "Subsection (1A)", "6 November 1924", "DLM9992", f"{TYPO_RESERVES} 1924x",
+                        "1924 No 55")])}
+{prov("48", [bound_note("T4", "Section 48", "10 July 1967", "DLM9993", "Decimal Currency Act 1964xy", "1964 No 27")])}
+</body></act>
+"""
+
+TYPO_CORPUS = (
+    ("act_public_1922_50_en_x.xml", TYPOS),
+    ("act_public_1964_27_en_x.xml", small_act("DLM701", "27", "1964", "Decimal Currency Act 1964", "1964-10-30")),
+    ("act_public_1924_55_en_x.xml", small_act("DLM702", "55", "1924", f"{TYPO_RESERVES} 1924", "1924-11-06")),
+)
+
+
+class YearLetterTests(unittest.TestCase):
+    """Queue 10 item 4: one letter straight after a year is dropped when a
+    note's text is compared with a title, so a stray "x" does not turn the
+    note's own Act into an identifier mismatch."""
+
+    def test_a_letter_after_the_year_is_dropped_for_titles_only(self):
+        self.assertEqual(title_key("Decimal Currency Act 1964x"), title_key("Decimal Currency Act 1964"))
+        self.assertNotEqual(title_key("Decimal Currency Act 1964xy"), title_key("Decimal Currency Act 1964"))
+        self.assertNotEqual(title_key("Decimal Currency Act 19645"), title_key("Decimal Currency Act 1964"))
+        self.assertEqual(title_key("section 12A of the Land Act 1948"), " section 12a of the land act 1948 ")
+        # Provision designations keep the letter.
+        self.assertNotEqual(name_key("Section 2001A"), name_key("Section 2001B"))
+
+    def test_the_typos_bind_and_a_real_disagreement_stays_a_mismatch(self):
+        corpus = corpus_of(*TYPO_CORPUS)
+        act = parse_instrument(TYPOS, "act_public_1922_50_en_x.xml", "pco")
+        rows, summary = chain_checks([act], corpus)
+        mismatches = {row["note_id"]: row["note_identifier"] for row in rows if row["check"] == "identifier-mismatch"}
+        self.assertEqual(mismatches, {"T2": "Act 1924 No 55", "T4": "Act 1964 No 27"})
+        assent = summary["checks"]["assent"]
+        self.assertEqual((assent["checked"], assent["found_by"]["identifier"], assent["confirmed_by"]),
+                         (2, 2, {"link": 0, "title": 2}))
+        # T1 (1967, after the 1964 Act's assent) and T3 (the day of the 1924
+        # Act's assent) are compared and are not before it.
+        self.assertEqual([row for row in rows if row["check"] in {"assent", "signature"}], [])
 
 
 # Queue 09 item 1, bug 2: every amendment date of a note is read, event by

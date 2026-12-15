@@ -655,8 +655,8 @@ def _excerpt(note: dict) -> str:
 def name_key(text: str | None) -> str:
     """Text for comparing a title with a note: case, diacritics, dashes,
     apostrophes, brackets and other punctuation ignored, and padded with
-    spaces, so that a title matches whole words only ("Decimal Currency Act
-    1964" is not in "Decimal Currency Act 1964x")."""
+    spaces, so that a title matches whole words only ("Land Act 1948" is
+    not in "Island Act 1948")."""
 
     text = unicodedata.normalize("NFKD", text or "")
     text = "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
@@ -664,10 +664,26 @@ def name_key(text: str | None) -> str:
     return " " + " ".join(re.sub(r"[^0-9a-z]+", " ", text).split()) + " "
 
 
-def names_title(note: dict, title: str | None) -> bool:
-    """Whether the note's text gives the title (``name_key``)."""
+# One letter written straight after a year (queue 10 item 4). Two notes of
+# the Reserves and other Lands Disposal and Public Bodies Empowering Act 1922
+# (act_public_1922_50) name their amending Act "... Empowering Act 1924x
+# (1924 No 55)" and "Decimal Currency Act 1964x (1964 No 27)": a stray "x"
+# in the published text, after the year of the Act the identifier names.
+YEAR_LETTER = re.compile(r" ((?:18|19|20)\d\d)[a-z](?= )")
 
-    return bool(title) and name_key(title) in name_key(note.get("raw"))
+
+def title_key(text: str | None) -> str:
+    """``name_key``, with one letter straight after a four-digit year
+    dropped ("Decimal Currency Act 1964x" reads as "Decimal Currency Act
+    1964"). For titles only: provision designations keep their letters."""
+
+    return YEAR_LETTER.sub(r" \1", name_key(text))
+
+
+def names_title(note: dict, title: str | None) -> bool:
+    """Whether the note's text gives the title (``title_key``)."""
+
+    return bool(title) and title_key(title) in title_key(note.get("raw"))
 
 
 # What the date check does with a note whose one identifier is not borne out

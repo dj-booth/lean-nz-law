@@ -20,7 +20,7 @@
   "loaded": 8890
  },
  "list_lengths": {
-  "amendment_chain_findings": 1513,
+  "amendment_chain_findings": 1511,
   "amendment_faults": 91,
   "dangling_refs": 342,
   "defined_term_faults": 63,
@@ -35,7 +35,7 @@
   "type_mismatch_refs": 294
  },
  "summary": {
-  "amendment_chain_findings": 1513,
+  "amendment_chain_findings": 1511,
   "amendment_chain_findings_by_check": {
    "after-version": 375,
    "assent": 250,
@@ -43,7 +43,7 @@
    "deleted-unrecorded": 544,
    "deletion-live": 49,
    "deletion-missing": 25,
-   "identifier-mismatch": 52,
+   "identifier-mismatch": 50,
    "not-monotone": 9,
    "signature": 3
   },
@@ -351,25 +351,25 @@
       "assent": 250,
       "signature": 3
      },
-     "checked": 150939,
+     "checked": 150941,
      "checked_against": {
-      "assent": 129462,
+      "assent": 129464,
       "signature": 21477
      },
      "confirmed_by": {
       "link": 147988,
-      "title": 2005
+      "title": 2007
      },
      "found_by": {
       "format variant": 0,
-      "identifier": 149993,
+      "identifier": 149995,
       "link holder": 946
      },
      "not_checked": {
       "an earlier event of the note has the same amending instrument (compared once)": 5,
       "format variant: the secondary legislation of the note's Act-form number is outside the corpus": 5,
       "identifier outside the corpus": 12638,
-      "identifier-mismatch: the note's identifier names a corpus instrument that neither its link nor its text names": 52,
+      "identifier-mismatch: the note's identifier names a corpus instrument that neither its link nor its text names": 50,
       "no identifier and no link": 477,
       "no identifier, and the link has no single corpus holder": 9,
       "several identifiers": 408,
@@ -419,7 +419,7 @@
      "sequences": 7370
     }
    },
-   "findings": 1513,
+   "findings": 1511,
    "findings_by_check": {
     "after-version": 375,
     "assent": 250,
@@ -427,7 +427,7 @@
     "deleted-unrecorded": 544,
     "deletion-live": 49,
     "deletion-missing": 25,
-    "identifier-mismatch": 52,
+    "identifier-mismatch": 50,
     "not-monotone": 9,
     "signature": 3
    },
