@@ -35,9 +35,9 @@
     "corpus_files": 8890,
     "format": "nzlaw-extract",
     "parser": "astra",
-    "parser_revision": "sha256:597891e0367f609914805f3e40fc01b48ad55b9cd5024f6d6bf3eff8f7a99d0c",
+    "parser_revision": "sha256:a27d5c0f6a1d9740e51eace26ce511e9429c58e28235784653948cf6f8bc9bde",
     "type": "header",
-    "version": 1
+    "version": 2
   },
   "host_languages": {
     "en-NZ": 1139546,
@@ -125,30 +125,44 @@
     "text": 1
   },
   "non-operative": {
-    "conv.end.provision": 3056,
-    "conv.end.ref": 567,
+    "conv.end.provision": 2696,
+    "conv.end.ref": 394,
     "signature-block.provision": 27,
-    "signature-block.ref": 75,
-    "skeleton=yes.provision": 142,
-    "skeleton=yes.ref": 15,
+    "signature-block.ref": 52,
+    "skeleton=yes.provision": 3,
     "struckoutwords.ref": 1
   },
+  "non_operative_languages": {
+    "en-NZ": 2726
+  },
+  "non_operative_provision": {
+    "label-para": 2407,
+    "prov": 142,
+    "subprov": 177
+  },
+  "non_operative_ref": {
+    "atidlm:link": 13,
+    "extref": 65,
+    "intref": 307,
+    "leg-title": 11,
+    "pageref": 51
+  },
   "nonhost_languages": {
-    "en-NZ": 362597,
+    "en-NZ": 359871,
     "mi-NZ": 16
   },
   "nonhost_provision": {
-    "label-para": 222495,
-    "prov": 34594,
-    "subprov": 105524
+    "label-para": 220088,
+    "prov": 34452,
+    "subprov": 105347
   },
   "nonhost_ref": {
     "amending-provision": 176491,
-    "atidlm:link": 10865,
-    "extref": 124422,
-    "intref": 5623,
-    "leg-title": 24108,
-    "pageref": 62,
+    "atidlm:link": 10852,
+    "extref": 124357,
+    "intref": 5316,
+    "leg-title": 24097,
+    "pageref": 11,
     "quote.in": 1,
     "term": 2641
   },

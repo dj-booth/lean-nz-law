@@ -194,7 +194,7 @@ if __name__ == "__main__":
     parser.add_argument("pilot_xml", type=Path)
     parser.add_argument("--revision", choices=[END, "fcf050a"], default=END,
                         help="pinned review to rebuild")
-    parser.add_argument("--archives", type=Path, help="directory of <short>/ trees and <short>.tree SHA files")
+    parser.add_argument("--archives", type=Path, help="directory of verified full-commit trees or legacy short trees with .tree files")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.revision == END:

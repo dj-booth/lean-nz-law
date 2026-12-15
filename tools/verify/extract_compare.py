@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outer join two v1 extracts. Missing means absent from Claude."""
+"""Outer join two extracts of the same version. Missing means absent from Claude."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import groupby
@@ -54,18 +54,32 @@ for record in ("id", "note"):
     ROW_FIELDS[record].add("id")
 
 
-def validated_rows(rows, source):
+V2_FIELDS = {kind: {"non_operative"} for kind in ("provision", "ref")}
+
+
+def classes(version):
+    return CLASSES + ([kind + " non_operative differs" for kind in V2_FIELDS] if version == 2 else [])
+
+
+def validated_rows(rows, source, version=1):
     # Validate before grouping or comparing. Both inputs can have the same typo.
     for line, row in enumerate(rows, 2):
         kind = row.get("type") if isinstance(row, dict) else None
         if not isinstance(kind, str) or kind not in ROW_FIELDS:
             raise ValueError(f"Unknown record type in {source} at line {line}")
-        validate_fields(row, ROW_FIELDS[kind], f"{source} line {line} ({kind})")
+        required = ROW_FIELDS[kind]
+        scoped = version == 2 and kind in V2_FIELDS
+        if scoped:
+            required = required | V2_FIELDS[kind]
+        validate_fields(row, required, f"{source} line {line} ({kind})")
+        if scoped and (type(row["host"]) is not bool or type(row["non_operative"]) is not bool
+                       or (row["host"] and row["non_operative"])):
+            raise ValueError(f"Invalid host/non_operative flags in {source} at line {line}")
         yield row
 
 
-def counts():
-    return Counter(dict.fromkeys(CLASSES, 0))
+def counts(version):
+    return Counter(dict.fromkeys(classes(version), 0))
 
 
 def cause_counts():
@@ -178,9 +192,10 @@ def open_extract(source):
     rows = read_rows(source)
     header = next(rows, {})
     validate_fields(header, HEADER_FIELDS, f"{source} line 1 (header)")
-    if (header.get("type"), header.get("format"), header.get("version")) != ("header", "nzlaw-extract", 1):
-        raise ValueError("Expected nzlaw-extract v1 header")
-    return header, files(validated_rows(rows, source), header)
+    if (header["type"] != "header" or header["format"] != "nzlaw-extract"
+            or type(header["version"]) is not int or header["version"] not in (1, 2)):
+        raise ValueError("Expected nzlaw-extract v1 or v2 header")
+    return header, files(validated_rows(rows, source, header["version"]), header)
 
 
 def join(left, right):
@@ -217,6 +232,9 @@ def differences(kind, left, right):
         if affected:
             yield label, sorted(affected)
             changed -= affected
+    if "non_operative" in changed and kind in V2_FIELDS:
+        yield kind + " non_operative differs", ["non_operative"]
+        changed.remove("non_operative")
     if changed:
         yield UNKNOWN, sorted(changed)
 
@@ -232,17 +250,20 @@ def baseline(path):
 def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=None):
     ch, left = open_extract(claude)
     ah, right = open_extract(astra)
+    version = ch["version"]
+    if version != ah["version"]:
+        raise ValueError("Cannot compare different extract versions")
     old = baseline(previous) if previous else None
     paths = {p.name: p for p in inputs(corpus)} if corpus else {}
     contexts = defaultdict(Counter)
     writer = Shards(out, "diff", check, stream)
-    populations, cohorts = Counter(), defaultdict(counts)
-    totals, both = counts(), counts()
+    populations, cohorts = Counter(), {}
+    totals, both = counts(version), counts(version)
     by_cause, shared_causes = cause_counts(), cause_counts()
     class_causes = defaultdict(cause_counts)
     agreement = Counter(dict.fromkeys(
         ("jointly_accepted", "core", "representation", "host_path_or_site_differ", "other_only"), 0))
-    adapter = ch["parser"] == "claude-normalized-adapter" and ch["parser_revision"] == ADAPTER_REVISION
+    adapter = version == 1 and ch["parser"] == "claude-normalized-adapter" and ch["parser_revision"] == ADAPTER_REVISION
     rows = {side: Counter() for side in ("claude", "astra")}
     kinds, fields_changed = defaultdict(Counter), defaultdict(Counter)
     files_with_diffs, compared = Counter(), Counter()
@@ -264,7 +285,7 @@ def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=
                 cohort = "newly-admitted" if name in old else "previously-admitted"
             old.discard(name)
         populations[cohort] += 1
-        cohorts.setdefault(cohort, counts())
+        cohorts.setdefault(cohort, counts(version))
         for side, group in (("claude", a), ("astra", b)):
             rows[side].update(kind for kind, _ in group)
             if ("file", 1) in group and not group["file", 1]["accepted"]:
@@ -279,7 +300,7 @@ def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=
             for label, fields in differences(kind, one, two):
                 reason = cause(label, fields, one, two, adapter and (common or gated), gated)
                 # Never infer scope from the direction of a direct host flip alone.
-                if (corpus and common and fields == ["host"] and one["host"] is True
+                if (version == 1 and corpus and common and fields == ["host"] and one["host"] is True
                         and two["host"] is False):
                     if sites is None:
                         sites = nonoperative_sites(paths[name])
@@ -324,7 +345,7 @@ def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=
                    both_matched_keys=compared, fields_changed=fields_changed,
                    by_kind=kinds, refused=refused,
                    direction="Missing from Claude / extra in Claude. Each class counts once per key.")
-    if corpus:
+    if contexts:
         summary["non-operative"] = contexts
     writer.finish(summary)
     if totals[UNKNOWN]:
@@ -336,7 +357,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("claude_extract", type=Path)
     ap.add_argument("astra_extract", type=Path)
-    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct"))
+    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct-v2"))
     ap.add_argument("--previous-refusals", type=Path, help="1b280c2 results/corpus/refusals.json")
     ap.add_argument("--corpus", type=Path, help="verify non-operative ancestry for host differences")
     ap.add_argument("--check", action="store_true")

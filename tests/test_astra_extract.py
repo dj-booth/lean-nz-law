@@ -102,6 +102,16 @@ class ExtractTests(unittest.TestCase):
                          "signature-block.ref": 1, "skeleton=yes.provision": 1,
                          "skeleton=yes.ref": 1, "struckoutwords.ref": 1})
 
+    def test_ordinary_exclusions_win_inside_and_outside(self):
+        data = read("""<act><conv.body><prov/></conv.body><conv.end><prov/><history-note>
+            <intref/></history-note><quote><prov/></quote><prov in.amend="1"/>
+            <signature-block><extref/></signature-block></conv.end>
+            <amend><struckoutwords><intref/></struckoutwords></amend>
+            <example><prov skeleton="yes"/></example><prov skeleton="yes"/></act>""")
+        self.assertEqual([(r["host"], r["non_operative"]) for r in data["provision"]],
+                         [(True, False), (False, True)] + [(False, False)] * 3 + [(False, True)])
+        self.assertEqual([r["non_operative"] for r in data["ref"]], [False, True, False])
+
     def test_manifest_check_and_refusal(self):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = Path(tmp)
@@ -196,13 +206,13 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(data["root_languages"], {"en-NZ": 7992, "absent": 898})
         self.assertEqual(manifest["rows_by_type"], data["rows"])
         self.assertEqual(manifest["shard_limit_bytes"], 1_000_000)
-        self.assertEqual(len(manifest["shards"]), 736)
+        self.assertEqual((manifest["version"], len(manifest["shards"])), (2, 788))
         self.assertTrue(all(p["jsonl_bytes"] <= 1_000_000 and p["first_file"] <= p["last_file"]
                             for p in manifest["shards"]))
         self.assertEqual(data["files"]["mi_provision"], 36)
         self.assertEqual(data["non-operative"], {
-            "conv.end.provision": 3056, "conv.end.ref": 567, "signature-block.provision": 27,
-            "signature-block.ref": 75, "skeleton=yes.provision": 142, "skeleton=yes.ref": 15,
+            "conv.end.provision": 2696, "conv.end.ref": 394, "signature-block.provision": 27,
+            "signature-block.ref": 52, "skeleton=yes.provision": 3,
             "struckoutwords.ref": 1})
         self.assertEqual((data["host_languages"]["mi-NZ"], data["nonhost_languages"]["mi-NZ"]),
                          (2960, 16))
