@@ -179,6 +179,13 @@ if __name__ == "__main__":
                     help="read regenerated JSONL and verify each page against diff-manifest.json")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    result = review(args.corpus, args.diff, stream=args.diff_stream)
+    try:
+        result = review(args.corpus, args.diff, stream=args.diff_stream)
+    except FileNotFoundError as error:
+        name = Path(error.filename).name
+        if name.startswith("diff-") and name.endswith(".jsonl.gz"):
+            ap.error(f"missing {name}. Supply --diff-stream with the regenerated draft diff "
+                     "or --diff with the complete shards. run_all.py can rebuild them.")
+        ap.error(f"missing input {name}")
     metadata(args.diff, "review.json", result, args.check)
     print(NOTICE, len(result["hand_checks"]), "source positions verified")

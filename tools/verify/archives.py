@@ -34,6 +34,11 @@ PINS = {
     "15e05506e3b0854e7b96d5b52f3191af289bb705": "ee0d65b14a25bd274e0fd21d2b0d48a735b9ad42",
     "42db77eedd94e1978fd8866b1416b24e5a87de01": "f08cbf94abe9a725c595ceacc709273943674554",
     "3a6ed75627b22b0094548a65cca2440c173dc90f": "8abdccb34921e5b1decc94335e77408e095729f0",
+    # Canonical comparison and historical adapter replay.
+    "6094348da8aa8c273e9d74d14a9bcfc054eff7ed": "49e4b2ecd8580a9b2d50755a83597f7e3f56f7d0",
+    "82bed040fb02b989d4c291f1ff788de32863bc65": "a922dc38eaf57056a0bd47efd0403f71d5e7e0d0",
+    "41a4de9bbc05f02bcb0f11fb3988f12510a6025c": "940882a62d33ad751f2e5e9b1bcd6085547057bc",
+    "1b280c259f95507f3afd1b1bba02737c6aa433dd": "b159620198730e38ba0cab249e982a10231e7508",
 }
 
 
@@ -62,22 +67,35 @@ def tree_hash(directory):
     return object_hash("tree", b"".join(entry for _, entry in sorted(entries)))
 
 
+def supplied_tree(archives, rev):
+    """A full commit directory needs no sidecar. Accept legacy exports too."""
+    path = archives / rev
+    if path.exists() or path.is_symlink():
+        return path
+    return archives / rev[:7]
+
+
 def extract(root, folder, revisions, archives=None):
     """Check all inputs before executing any code. Never build in the supplied trees."""
+    revisions = tuple(revisions)
     for rev in revisions:
         short = rev[:7]
         dest = folder / short
         if archives is None:
-            dest.mkdir()
+            dest.mkdir(parents=True)
             with tempfile.TemporaryFile() as stream:
                 subprocess.run(["git", "archive", rev], cwd=root, stdout=stream, check=True)
                 stream.seek(0)
                 subprocess.run(["tar", "-xf", "-"], cwd=dest, stdin=stream, check=True)
         else:
-            supplied = (archives / (short + ".tree")).read_text(encoding="ascii").strip()
-            if supplied != PINS[rev]:
-                raise ValueError(f"Wrong declared tree for {short}, expected {PINS[rev]}")
-            shutil.copytree(archives / short, dest, symlinks=True)
+            src = supplied_tree(archives, rev)
+            if src.is_symlink() or not src.is_dir():
+                raise ValueError(f"Needs pinned tree {rev}")
+            if src.name == short:
+                declared = (archives / (short + ".tree")).read_text(encoding="ascii").strip()
+                if declared != PINS[rev]:
+                    raise ValueError(f"Wrong declared tree for {short}, expected {PINS[rev]}")
+            shutil.copytree(src, dest, symlinks=True)
         actual = tree_hash(dest).hex()
         if actual != PINS[rev]:
             raise ValueError(f"Tree mismatch for {short}, expected {PINS[rev]}, got {actual}")
@@ -89,3 +107,20 @@ def revision(prefix):
     if len(matches) != 1:
         raise ValueError("Expected a pinned revision (at least seven hex digits)")
     return matches[0]
+
+
+def export(root, folder):
+    """Make a fresh, portable set. Never update or build in existing exports."""
+    folder.mkdir(parents=True)
+    with tempfile.TemporaryDirectory(dir=folder) as tmp:
+        scratch = Path(tmp)
+        for rev in PINS:
+            extract(root, scratch, [rev])
+            (scratch / rev[:7]).rename(folder / rev)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export", type=Path, required=True, help="new directory for all pinned trees")
+    export(Path(__file__).resolve().parents[2], parser.parse_args().export)
