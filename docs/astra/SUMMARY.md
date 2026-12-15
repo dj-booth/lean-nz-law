@@ -48,6 +48,25 @@ jq '.rows[]|select(.file|contains("_1980_215_"))' "$R/absent-001.json"
 git show 9a9b678:results/astra/dangling-baseline.json | jq '.totals,.results,.absent_from_corpus'
 ```
 
+## D2 · Replay from extracted trees
+
+The `trees` map in each `review-claude-*.json` associates original full commit IDs with their Git tree SHA-1 values. With a replayed history, supply an archive directory containing one pristine subdirectory per seven-character **original** ID and a neighbouring `<id>.tree` file containing its full tree SHA. For example, use `bb6f038/` and `bb6f038.tree`. Keep the original names even if the replayed commit has a different ID. The verifier checks the declaration and hashes the copied files, directories, executable bits and symbolic links against its pinned values before any build. It runs only in temporary copies. No Git objects are needed in this mode.
+
+The following creates the layout when the original objects are available. An auditor with supplied trees can skip preparation and run just the last command with `T` pointing to that directory.
+
+```sh
+T=$(mktemp -d /tmp/astra-review.XXXXXXXX)
+for rev in 58412a1 5f12e50 cce47e2 286bae0 bb6f038
+do
+    mkdir "$T/$rev"
+    git archive "$rev" | tar -xf - -C "$T/$rev"
+    git show -s --format=%T "$rev" > "$T/$rev.tree"
+done
+python3 -B tools/verify/review.py "$C" "$P" --archives "$T" --check
+```
+
+Both replay modes require the local Lean 4.23.0 toolchain and Python. The JSON and generated tables are checked byte for byte. The introductory prose records manual assessments.
+
 ## D4 · Pilot reference definitions
 
 The [25-Act replay](REVIEW-CLAUDE-bb6f038.md#per-act-counts) now gives all host sites and live citing sites separately. Front matter is a subset of Claude’s host count. Astra excludes it. The last two columns show how much the old difference fell, first for all sites and then for live citing sites. These are source definitions, independent of target status.

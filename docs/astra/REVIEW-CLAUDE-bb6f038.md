@@ -10,6 +10,8 @@ Structural checks only, never legal advice.
 
 I pinned the offline ref `origin/claude/pilot-real-data` at `bb6f038cbd392eca540aed9bcfd3fc77a1d593b0` on entry. The comparison starts at `58412a15998cb9eca946eadc289c2e8481b429cd`. The four commits below are the complete intervening range. The status entries are the three run-4 rows in the context directory’s STATUS.md at review time. Later work is outside this review.
 
+For a replayed history, follow the [extracted tree procedure](SUMMARY.md#d2--replay-from-extracted-trees). The JSON includes the full commit-to-tree map.
+
 Run from the Astra checkout with the local corpus, pilot and installed Lean 4.23.0 toolchain. The replay uses temporary archives, no checkout changes and no network. It checks the JSON and generated Markdown tables byte for byte. The prose is a manual review.
 
 ```sh

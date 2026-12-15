@@ -14,6 +14,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from mutation.review import measure
+from verify.archives import PINS, extract
 from verify.corpus import NOTICE
 from verify.pilot_review import FINDINGS, REFS, review
 
@@ -39,21 +40,11 @@ def python(cwd, *args, **options):
     return execute(cwd, sys.executable, "-B", *args, **options)
 
 
-def archive(folder):
-    history = execute(ROOT, "git", "log", "--reverse", "--format=%H", BASE + ".." + TIP).splitlines()
-    assert tuple(h[:7] for h in history) == STEPS
-    for rev in [BASE] + history:
-        dest = folder / rev[:7]
-        dest.mkdir()
-        with tempfile.TemporaryFile() as stream:
-            subprocess.run(["git", "archive", rev], cwd=ROOT, stdout=stream, check=True)
-            stream.seek(0)
-            subprocess.run(["tar", "-xf", "-"], cwd=dest, stdin=stream, check=True)
-    return history
-
-
-def replay(folder, corpus, pilot):
-    history = archive(folder)
+def replay(folder, corpus, pilot, archives=None):
+    revisions = list(PINS)[:list(PINS).index(TIP) + 1]
+    history = revisions[1:]
+    assert revisions[0] == BASE and tuple(h[:7] for h in history) == STEPS
+    trees = extract(ROOT, folder, revisions, archives)
     tip = folder / END
     index = folder / "ids.gz"
     python(tip, "tools/corpus_index.py", corpus / "xml", "--manifest", corpus / "manifest.jsonl", "-o", index)
@@ -93,7 +84,7 @@ def replay(folder, corpus, pilot):
     print("Recounting raw XML", flush=True)
     independent = review(corpus, pilot, tip / "norm", read(tip / "indexed/report.json"), history_map)
     mutations = measure(tip, pilot, folder)
-    return dict(notice=NOTICE, base=BASE, tip=TIP, replay=result, **independent, mutations=mutations)
+    return dict(notice=NOTICE, base=BASE, tip=TIP, trees=trees, replay=result, **independent, mutations=mutations)
 
 
 def compare_versions(folder, pilot):
@@ -196,10 +187,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", type=Path)
     parser.add_argument("pilot_xml", type=Path)
+    parser.add_argument("--archives", type=Path, help="directory of <short>/ trees and <short>.tree SHA files")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        data = replay(Path(tmp), args.corpus.resolve(), args.pilot_xml.resolve())
+        data = replay(Path(tmp), args.corpus.resolve(), args.pilot_xml.resolve(), args.archives)
     from verify.review_tables import render
     payload = (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
     assert len(payload) < 1_000_000
