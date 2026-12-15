@@ -4,7 +4,7 @@ Structural checks only, never legal advice.
 
 **73 host intrefs and 34 host extrefs have absent IDs in identifiable loaded works.** All 34 external citations have one label match each. A shared number cannot establish intended identity or continuity of substance.
 
-[Cross-review of Claude bb6f038](REVIEW-CLAUDE-bb6f038.md) · [Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/)
+[107 defect rows and bilingual excerpts](EVIDENCE.md) · [Cross-review of Claude bb6f038](REVIEW-CLAUDE-bb6f038.md) · [Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/)
 
 ## Reproduce the checks
 
@@ -15,6 +15,7 @@ C=../lean-nz-law-context/corpus
 P=../lean-nz-law-context/pilot/xml
 R=results/astra
 python3 -B tools/verify/scale.py "$C" --pilot-xml "$P" --check
+python3 -B tools/verify/evidence.py "$C" --check
 python3 -B tools/verify/review.py "$C" "$P" --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
