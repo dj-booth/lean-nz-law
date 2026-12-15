@@ -1,7 +1,7 @@
 {
  "source": "manifest.json",
  "parser": "claude",
- "parser_revision": "sha256:989c7aa3a6899d100bf8c36e48a52e6c861980bbd3c5ef81e399b81850a06e53",
+ "parser_revision": "sha256:95337ed4920c19785550cbaffcd81d41c205360edfa1453e855ea9aa9acf509e",
  "files": {
   "accepted": 8890,
   "files": 8890,

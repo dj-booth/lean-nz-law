@@ -3845,3 +3845,77 @@ gained the case that catches it, and it now fails.
   item 0 bench.
 
 These are structural checks, not legal advice.
+
+## Queue 07 (parser coverage) item 3: the two extracts, row by row
+
+`docs/review/compare_extracts.py A B -o OUT` joins two canonical extracts and
+puts every difference in one class from the spec's fixed list.
+`docs/review/check_extract_diffs.py` then reads the XML again for every
+difference row and says whose value is the spec's. The full write-up, with
+the 26-row hand check and the reconciliation with Astra's classifier, is
+`docs/review/EXTRACT-COMPARE.md`. The counts are in
+`results/extract-compare/`.
+
+### Result (Astra's extract at 41a4de9 as A, Claude's as B)
+
+- Both read all 8,890 files. 387,063 differences in six classes;
+  **unclassified 0**:
+  - `ref site_id differs` 380,117, where the spec agrees with Claude;
+  - `lang id differs` 3,133 (Claude);
+  - `provision host differs` 2,726 (Astra);
+  - `provision path differs` 640 (Claude);
+  - `ref host differs` 446 (Astra);
+  - `ref extra` 1 (the quote.in).
+- Every id, note, label, status, kind, href and file field agrees.
+- The XML check matched all 387,063 rows to their elements. In each row,
+  exactly one side has the spec's value. The host rows are all non-operative
+  matter (`conv.end`, `signature-block`, `skeleton="yes"`), which Claude's
+  parser does not yet set apart (item 4 of the queue 06 addendum A6). The
+  site, lang-id and path rows are Astra's extract following the draft where
+  the spec chose otherwise.
+- Hand check: 26 rows, all six classes and every reason, read in the raw
+  file text by a tag scan with no XML library
+  (`docs/review/handcheck_extract_diffs.py`). All 26 are as described.
+- Astra's classifier compared against an adapter over Claude's 82bed04 JSON.
+  Each of its classes maps onto this comparison. The one count that differs
+  between the two comparisons with the same cause, `ref host differs` 447
+  against 446, is a reference in struck-out words in SR 1999/238. Claude's
+  parser has read it as non-host since 5fcdf53, after 82bed04.
+
+### Changes made on the way
+
+- The validator and the manifest checks moved from
+  `tools/nzlaw/extract_format.py` to `tools/nzlaw/extract_validate.py`. The
+  first module decides an extract's bytes and is hashed into its
+  `parser_revision`, so a change to a check no longer changes the extract.
+  The move changed the hash once. The extract was regenerated, and against
+  the item 2 manifest only the header shard differs (`extract_check.py
+  --expect` reported exactly that), so `results/extract/` was updated.
+- `check_manifest` crashed with a `KeyError` on a manifest in the draft's
+  schema (Astra's). It now lists the missing keys as problems and still
+  checks the hashes and row counts the manifest does hold.
+
+### Tests
+
+`tests/test_extract.py` gains five tests:
+- an extract against itself has no difference;
+- each kind of difference gets its class: label, path, href, id kind, lang
+  id, `root_lang`, a missing note and an extra id, plus a file read by one
+  side only and a file only one side has;
+- a field one side never carries goes to the schema list;
+- a field only some rows carry, an unknown field and a line that is not
+  JSON are unclassified (exit 1), and an unreadable input exits 2;
+- a manifest in another schema is reported, not a crash.
+
+Three deliberate breaks of the comparison were each caught: no pairing in
+a replaced run, a partly missing field taken as schema, and one side's rows
+not counted for a file read by one side only.
+
+### Gates
+
+- Tests: 210 pass (205 before, 5 new).
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts; peak
+  1,571 MB. The census and all 59 generated Lean files are byte-identical to
+  the item 2 bench.
+
+These are structural checks, not legal advice.

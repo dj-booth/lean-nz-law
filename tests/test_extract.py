@@ -17,18 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "docs" / "review"))
 
+import compare_extracts  # noqa: E402
 import extract as extract_cli  # noqa: E402
 import extract_check  # noqa: E402
 import ingest as ingest_cli  # noqa: E402
 import make_extract_golden  # noqa: E402
-from nzlaw.extract_format import (  # noqa: E402
-    Validator,
-    canonical_line,
-    check_manifest,
-    compare_manifests,
-    iter_lines,
-    write_shards,
-)
+from nzlaw.extract_format import canonical_line, iter_lines, write_shards  # noqa: E402
+from nzlaw.extract_validate import Validator, check_manifest, compare_manifests  # noqa: E402
 
 GOLDEN = ROOT / "tests" / "golden" / "extract"
 EXAMPLE = GOLDEN / "example.jsonl"
@@ -189,6 +184,27 @@ class ValidatorTests(unittest.TestCase):
             write_shards(lines_of(rows), out, rows[0], limit=700)
             self.assertEqual([p.read_bytes() for p in sorted(out.iterdir())],
                              [p.read_bytes() for p in sorted(again.iterdir())])
+
+    def test_a_manifest_in_another_schema_is_reported_not_a_crash(self):
+        rows = example_rows()
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "x"
+            manifest = write_shards(lines_of(rows), out, rows[0], limit=700)
+            # The draft's manifest: no format, sizes, file names or header fields.
+            draft = {"encoding": "gzip", "rows": manifest["rows"], "shards": [
+                {key: shard[key] for key in ("path", "rows", "jsonl_sha256", "bytes", "sha256")}
+                for shard in manifest["shards"]]}
+            (out / "manifest.json").write_text(json.dumps(draft), encoding="utf-8")
+            found = check_manifest(out / "manifest.json")
+            self.assertIn("manifest: wrong format or version", found)
+            self.assertIn("extract-00000.jsonl.gz: the manifest lacks ['jsonl_bytes', 'first_file', 'last_file']",
+                          found)
+            self.assertFalse(any("do not match" in text for text in found))
+            # What it does hold is still checked.
+            shard = out / "extract-00001.jsonl.gz"
+            shard.write_bytes(gzip.compress(gzip.decompress(shard.read_bytes()).replace(b"\n", b" \n", 1), mtime=0))
+            self.assertIn("extract-00001.jsonl.gz: uncompressed bytes do not match the manifest",
+                          check_manifest(out / "manifest.json"))
 
 
 def ingest_and_extract(tmp: Path, files: dict[str, str], manifest: list[dict] | None = None) -> list[dict]:
@@ -353,6 +369,113 @@ class EmitterTests(unittest.TestCase):
             with redirect_stderr(err):
                 self.assertEqual(extract_cli.main([str(norm), "-o", str(Path(tmp) / "x")]), 2)
             self.assertIn("written before the extract fields existed", err.getvalue())
+
+
+def compared(tmp: Path, a_rows: list[dict], b_rows: list[dict], b_raw: list[bytes] | None = None):
+    """Run docs/review/compare_extracts.py on two extracts; return its exit
+    code, summary and difference rows."""
+
+    (tmp / "a.jsonl").write_bytes(b"".join(lines_of(a_rows)))
+    (tmp / "b.jsonl").write_bytes(b"".join(b_raw if b_raw is not None else lines_of(b_rows)))
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        code = compare_extracts.main([str(tmp / "a.jsonl"), str(tmp / "b.jsonl"), "-o", str(tmp / "out")])
+    if code == 2:
+        return code, None, []
+    summary = json.loads((tmp / "out" / "summary.json").read_text(encoding="utf-8"))
+    rows = [json.loads(line) for line in iter_lines(tmp / "out" / "rows" / "manifest.json")]
+    return code, summary, rows
+
+
+def nonzero(summary: dict, scope: str = "all_files") -> dict[str, int]:
+    return {name: count for name, count in summary["classes"][scope].items() if count}
+
+
+class CompareTests(unittest.TestCase):
+    def test_an_extract_against_itself_has_no_difference(self):
+        rows = example_rows()
+        with TemporaryDirectory() as tmp:
+            code, summary, diffs = compared(Path(tmp), rows, rows)
+        self.assertEqual((code, nonzero(summary), diffs), (0, {}, []))
+        self.assertEqual(summary["files"]["both_accepted"], 1)
+        self.assertEqual(summary["row_totals"]["all_files"]["a"]["provision"], 5)
+        self.assertEqual(set(summary["classes"]["all_files"]), set(compare_extracts.CLASSES))
+
+    def test_each_difference_gets_its_class(self):
+        rows = example_rows()
+        changed = [dict(row) for row in rows]
+
+        def where(kind: str, ordinal: int, name: str = "example-act.xml") -> dict:
+            return next(row for row in changed if row["type"] == kind and row.get("file") == name
+                        and row["ordinal"] == ordinal)
+
+        where("provision", 3).update(label="2A", path=["2A"])
+        where("ref", 1).update(href="EX8")
+        where("id", 2).update(kind="front")
+        where("lang", 2).update(id=None)
+        where("file", 1).update(root_lang=None)
+        changed.remove(where("note", 1))
+        changed.insert(changed.index(where("id", 8)) + 1, {"type": "id", "file": "example-act.xml", "ordinal": 9,
+                                                           "id": "EX9", "kind": "text", "class": "non-target"})
+        with TemporaryDirectory() as tmp:
+            code, summary, diffs = compared(Path(tmp), rows, changed)
+        self.assertEqual(code, 0)
+        self.assertEqual(nonzero(summary), {
+            "file root_lang differs": 1, "id extra": 1, "id kind differs": 1, "lang id differs": 1,
+            "note missing": 1, "provision label differs": 1, "provision path differs": 1, "ref href differs": 1})
+        self.assertEqual(summary["differences"], {"all_files": 8, "both_accepted": 8})
+        label = next(row for row in diffs if row["class"] == "provision label differs")
+        self.assertEqual((label["a"], label["b"], label["a_ordinal"], label["key"]),
+                         ("2", "2A", 3, {"id": "EX5", "kind": "prov", "label": "2"}))
+        # One file read by one side only: all its rows count there, on both sides.
+        refused = [dict(row) for row in rows]
+        refused[-1].update(accepted=True, reasons=[])
+        refused.append({"type": "id", "file": "example-refused.xml", "ordinal": 1, "id": "EX20", "kind": "act",
+                        "class": "target"})
+        with TemporaryDirectory() as tmp:
+            _, summary, _ = compared(Path(tmp), rows, refused)
+        self.assertEqual(nonzero(summary), {"accepted-by-one-only": 3})
+        self.assertEqual(summary["files"]["accepted_by_one_only"], ["example-refused.xml"])
+        self.assertEqual(nonzero(summary, "both_accepted"), {})
+        # A file only one side has.
+        with TemporaryDirectory() as tmp:
+            _, summary, _ = compared(Path(tmp), rows, rows[:-1])
+        self.assertEqual(nonzero(summary), {"file missing": 1})
+
+    def test_schema_and_unclassified(self):
+        rows = example_rows()
+        # A field one side never carries is reported once and left out.
+        no_lang = [{key: value for key, value in row.items() if not (row["type"] == "file" and key == "lang")}
+                   for row in rows]
+        no_lang[1]["root_lang"] = None
+        with TemporaryDirectory() as tmp:
+            code, summary, _ = compared(Path(tmp), rows, no_lang)
+        self.assertEqual(code, 0)
+        self.assertEqual([(item["side"], item["type"], item["field"]) for item in summary["schema"]],
+                         [("b", "file", "lang")])
+        self.assertEqual(nonzero(summary), {"file root_lang differs": 1})
+        # A field only some rows carry, an unknown field, a line that is not
+        # JSON: unclassified, and the exit status is 1.
+        some = [dict(row) for row in rows]
+        del next(row for row in some if row["type"] == "provision")["status"]
+        next(row for row in some if row["type"] == "ref")["text"] = "words"
+        raw = lines_of(some)
+        raw.insert(3, b"not json\n")
+        with TemporaryDirectory() as tmp:
+            code, summary, _ = compared(Path(tmp), rows, some, raw)
+        self.assertEqual(code, 1)
+        self.assertEqual(summary["unclassified"]["count"], 3)
+        problems = sorted(item["problem"] for item in summary["unclassified"]["first"])
+        self.assertEqual(problems, ["not JSON", "provision.status missing on 1 of 5 rows",
+                                    "ref: fields the type does not have ['text']"])
+
+    def test_an_input_that_cannot_be_read_exits_2(self):
+        rows = example_rows()
+        with TemporaryDirectory() as tmp:
+            (Path(tmp) / "a.jsonl").write_bytes(b"".join(lines_of(rows)))
+            with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                code = compare_extracts.main([str(Path(tmp) / "a.jsonl"), str(Path(tmp) / "nowhere.jsonl"),
+                                              "-o", str(Path(tmp) / "out")])
+        self.assertEqual(code, 2)
 
 
 if __name__ == "__main__":

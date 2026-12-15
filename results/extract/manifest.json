@@ -4,7 +4,7 @@
  "format": "nzlaw-extract-manifest",
  "notice": "Structural checks only, never legal advice.",
  "parser": "claude",
- "parser_revision": "sha256:989c7aa3a6899d100bf8c36e48a52e6c861980bbd3c5ef81e399b81850a06e53",
+ "parser_revision": "sha256:95337ed4920c19785550cbaffcd81d41c205360edfa1453e855ea9aa9acf509e",
  "rows": 3998343,
  "rows_by_type": {
   "file": 8890,
@@ -21,11 +21,11 @@
    "bytes": 58270,
    "first_file": "act_public_1858_38_en_2007-09-03.xml",
    "jsonl_bytes": 999907,
-   "jsonl_sha256": "1b8507e2644ecf27fea7443ecd52eb5a44cce106d500054af9c956b86424bf2a",
+   "jsonl_sha256": "2252f6d71b1131cfe09b3d19cb28eda2a3cd7d39ad3caa0d75894e8dabb79ab7",
    "last_file": "act_public_1908_105_en_2021-10-28.xml",
    "path": "extract-00000.jsonl.gz",
    "rows": 5928,
-   "sha256": "fd51f12c55914d9f5eff312539fe95b16e4517b07b8c60a41dd47980f66bd69a"
+   "sha256": "88c966361272238e17d3fd505035e2b58c2faeb827a5dcf4cbdba4e345044b8a"
   },
   {
    "bytes": 58211,

@@ -234,10 +234,11 @@ history note is therefore never host.
 
 Claude's parser at this commit still reads the three non-operative blocks as
 host text. Moving them out, and reporting them as a separate "non-operative"
-class in every count, is queue 06b item 4. Until then Claude's extract differs
-from this rule there, and the comparison counts those rows under `provision
-host differs` and `ref host differs` (see
-`docs/review/EXTRACT-COMPARE.md`).
+class in every count, is item 4 of the queue 06 addendum A6. Until then
+Claude's extract differs from this rule there, and the comparison counts
+those rows under `provision host differs` and `ref host differs` (see
+`docs/review/EXTRACT-COMPARE.md`). Struck-out words, which the parent
+decision also names, are already outside host in Claude's parser.
 
 ## Status
 
@@ -272,7 +273,10 @@ else. `--expect MANIFEST` also requires the extract's manifest to match a
 committed one: the same code revision, counts, and shards with the same
 uncompressed bytes.
 
-The fields and checks are in `tools/nzlaw/extract_format.py`. The golden
+The fields are in `tools/nzlaw/extract_format.py` and the checks in
+`tools/nzlaw/extract_validate.py`. The checks are kept out of the first file
+on purpose: it decides the bytes of an extract and is part of its
+`parser_revision`, and a change to the checks should not change that. The golden
 example `tests/golden/extract/example.jsonl` is a hand-built extract of two
 invented files, one read and one refused, with every record type. It is
 written by `docs/review/make_extract_example.py`, whose docstring holds the
@@ -283,7 +287,11 @@ Astra's extract at 41a4de9, checked with `--allow-missing file.lang`, has
 57,557 problems, all of one kind: a `site_id` that names an element that is
 not a target (end.reprint-note 31,843, explnote 21,824, cover 3,048,
 long-title 455, body 383, end 4). That is the site rule in [Changes from the
-draft](#changes-from-the-draft).
+draft](#changes-from-the-draft). Its manifest follows the draft too. Checked
+with it, all 742 shards match their row counts and uncompressed hashes, and
+747 more problems say what the draft's manifest lacks: per shard
+`jsonl_bytes`, `first_file` and `last_file`; the format, `rows_by_type` and
+the header fields.
 
 ## Comparing two extracts
 
@@ -308,7 +316,7 @@ The classes:
 
 | Record | Classes |
 |---|---|
-| file | `accepted-by-one-only`, and `file <field> differs` for `work`, `root`, `root_id`, `root_lang`, `lang`, `reasons` |
+| file | `file missing` and `file extra` (a file only one extract has; all its rows count there), `accepted-by-one-only`, and `file <field> differs` for `work`, `root`, `root_id`, `root_lang`, `lang`, `reasons` |
 | id | `id missing`, `id extra`, `id kind differs`, `id class differs` |
 | provision | `provision missing`, `provision extra`, and `provision <field> differs` for `id`, `kind`, `label`, `path`, `host`, `status`, `deletion-status`, `lang` |
 | ref | `ref missing`, `ref extra`, and `ref <field> differs` for `kind`, `ref_id`, `href`, `host`, `site_id`, `site_status` |
@@ -328,6 +336,19 @@ once, under `schema`, and left out of the comparison of that type.
 Totals are given two ways: over all files, and over the files both parsers
 read.
 
+The output is `OUT/summary.json` (the counts) and `OUT/rows/`: one row per
+difference, in stream order, in gzip shards of at most 1,000,000
+uncompressed bytes with a manifest. The exit status is 0 when the run
+completed and every difference has a class, 1 when some rows are
+unclassified, and 2 when an input cannot be read.
+`docs/review/check_extract_diffs.py OUT XML_DIR` then reads the XML again
+for every difference row and says which side's value is the spec's.
+
+The comparison of Claude's extract with Astra's at 41a4de9, and the hand
+check of its differences against the raw XML, is
+`docs/review/EXTRACT-COMPARE.md`. It runs with Astra's extract as A, so
+*missing* means missing from Claude, as Astra's own classifier counts it.
+
 ## Changes from the draft
 
 The draft is the shape proposed in queue 07 item 1. Astra's extract at
@@ -338,12 +359,12 @@ is here.
 | Point | Draft | Astra at 41a4de9 | This spec | Why |
 |---|---|---|---|---|
 | Record order inside a file | "record type" | type name order | type name order | as Astra; one order, stated |
-| `file.lang` | not in draft | absent | effective language beside `root_lang` | queue 06b item 4: hold both the explicit attribute and the effective language, not one |
+| `file.lang` | not in draft | absent | effective language beside `root_lang` | queue 06 addendum A6, item 4: hold both the explicit attribute and the effective language, not one |
 | `ref.site_id` | "site id", not defined | nearest of a set of site elements (provisions, `def-para`, Parts, schedules, amendment groups, `explnote`, `end.reprint-note`, `cover` ...), `null` when that element has no id: 322,560 of 822,472 refs are `null` | nearest enclosing target with an id | a site should locate the reference. Most `null`s in Astra's rule are references in a `label-para` or `subprov`, which never carry an id in this corpus; the rule here passes over those to the nearest enclosing target that has one, usually the section. It is always an id row of class `target` in the same file, so it can be checked. |
-| `provision.path` | "path", not defined | literal nesting of labels | a schedule starts a new path | a schedule numbers its own clauses. Only schedules inside a labelled provision (inserted by an amendment) differ: Act 1998/115 Schedule M clause 1 is `["1"]` here and `["2","2","1"]` in literal nesting. AUDIT-A6 counted 640 such rows in six files (queue 06b item 4). |
+| `provision.path` | "path", not defined | literal nesting of labels | a schedule starts a new path | a schedule numbers its own clauses. Only schedules inside a labelled provision (inserted by an amendment) differ: Act 1998/115 Schedule M clause 1 is `["1"]` here and `["2","2","1"]` in literal nesting. AUDIT-A6 counted 640 such rows in six files (queue 06 addendum A6, item 4). |
 | `lang.id` | "id if it has one, else its nearest id-bearing ancestor" | the element's own id, else `null` (3,133 of 3,425 rows `null`) | as the draft | it locates the Māori span; a `null` id says nothing |
 | `ref` for `quote.in` with an `href` | not in draft | no row (counted as "other href") | a row of kind `quote.in` | every link in the corpus gets a row (queue 07 item 0) |
-| `host` | not defined | excludes non-operative matter | excludes non-operative matter | parent decision of 2026-12-15 (queue 06b). Claude's parser does not yet. |
+| `host` | not defined | excludes non-operative matter | excludes non-operative matter | parent decision of 2026-12-15 (queue 06 addendum A6). Claude's parser does not yet. |
 | `note.identifiers` order | not defined | text order, repeats kept | text order, repeats kept | as Astra; matches `titles` and `dates` |
 | `note.provision_id` | "the provision id it annotates" | nearest enclosing `prov` | nearest enclosing `prov` | as Astra; a history note annotates a section-level provision |
 | Shard encoding | not stated | gzip | gzip; the canonical hash is over the uncompressed bytes | the compressed bytes depend on the zlib build |

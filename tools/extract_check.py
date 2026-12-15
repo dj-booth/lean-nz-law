@@ -36,7 +36,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.extract_format import Validator, check_manifest, compare_manifests, iter_lines  # noqa: E402
+from nzlaw.extract_format import iter_lines  # noqa: E402
+from nzlaw.extract_validate import Validator, check_manifest, compare_manifests  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
