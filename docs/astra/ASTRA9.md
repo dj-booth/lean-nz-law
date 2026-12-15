@@ -132,3 +132,22 @@ python3 -B tools/verify/scale.py "$C" --pilot-xml "$P/xml" --check
 NZW_PILOT_DIR="$P" python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 NZW_PILOT_DIR="$P" python3 -B -m unittest discover -s tests
 ```
+
+## Verification on 15 December 2026
+
+All 177 Astra tests passed with the pilot set. Full discovery passed **207 of 209**. The two failures are the [known shared fixture comparisons](REQUESTS.md#audit-6--synthetic-expectations-at-astras-launch-revision) in `test_pipeline`, for the generated report and golden faults. Those files remain for the integrator. The offline Claude ref was still `11eefe3` at the end of the checks.
+
+All 18 Astra tools offering `--check` passed. The commands above cover the five extract tools, amendments, timeline, alignment and scale. The remaining nine replay earlier checks against their own pinned inputs. The older refusal counts refer to those revisions. The memory check completed 25 builds with none over target on macOS.
+
+```sh
+for tool in evidence repealed reuse
+do
+  python3 -B "tools/verify/$tool.py" "$C" --check
+done
+for tool in round6 round5 queue review
+do
+  python3 -B "tools/verify/$tool.py" "$C" "$P/xml" --check
+done
+python3 -B tools/verify/failclosed.py 79fb26a "$C" --pilot-xml "$P/xml" --check
+python3 -B tools/verify/memory.py 79fb26a "$P/xml" --unsplit 1edf99b --split-done --check
+```
