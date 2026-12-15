@@ -3919,3 +3919,43 @@ not counted for a file read by one side only.
   the item 2 bench.
 
 These are structural checks, not legal advice.
+
+## Queue 07 (parser coverage) item 4: fallback (c), not triggered
+
+Fallback (c), the Parliamentary Counsel Office's published markup spec,
+applies only if normalized files fall below 8,800. They were 8,889 at the
+end of queue 06 and are 8,890 of 8,890 since item 0, so no fallback work was
+done.
+
+`docs/review/PCO-MARKUP-SPEC.md` records, from the brief:
+- the auditor's findings: the PCO page, and the guide and DTD zip it links;
+- the licence: the DTD is treated as CC BY, with attribution to PCO. Neither
+  the PDF nor the DTD is committed;
+- the auditor's approximate coverage check;
+- what to do if the fallback is ever triggered.
+
+Nothing was fetched. No request went to any legislation.govt.nz host.
+
+`docs/review/corpus_element_names.py` checks the coverage numbers against the
+local corpus (28 s, peak 144 MB):
+- The 8,890 files use 184 distinct element names, the auditor's number.
+- All 184 are in `KNOWN_ELEMENTS`. The vocabulary has one more name,
+  `deletewords`, which no corpus file uses.
+- All 13 names the auditor found undeclared in the DTDs do occur.
+- The largest is the Arbortext link markup: 51,609 links in 2,025 files. A
+  vocabulary taken from the DTD alone would refuse these. So the DTD is a
+  cross-check, not a replacement for the decided vocabulary.
+
+If the fallback is ever triggered, the next step is to compare the DTD's and
+the guide's names with `DECIDED_ELEMENTS` and `DECIDED_ATTRIBUTES` and
+record every difference.
+
+### Gates
+
+- Tests: 210 pass. No code the tests or the extract use changed.
+- `bench_pilot.py --limit-mb 6144 --no-search-cost`: 56 modules, all rc 0,
+  none killed, 25 of 25 Acts; peak 1,656 MB; 476 s, against 145 s for the
+  item 3 bench. The census and all 59 generated Lean files are
+  byte-identical to the item 3 bench.
+
+These are structural checks, not legal advice.
