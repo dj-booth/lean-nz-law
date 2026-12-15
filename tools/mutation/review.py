@@ -123,9 +123,66 @@ def probes(pipeline, folder):
     return rows
 
 
-def measure(pipeline, pilot, folder):
+def numbering_cases():
+    """Each control removes only the scope boundary or breaks the matching run."""
+    a, b = provision(41), provision(42)
+    one = [("live", ["DLM41", "DLM42"])]
+    for label, left, right in [
+            ("head6", '<head6 id="DLM81"/>', '<head6 id="DLM82"/>'),
+            ("id-less heading", "<head3/>", "<head3/>")]:
+        yield label + " restarts numbering", left + a + right + b, []
+        yield label + " control, one heading", left + a + b, one
+
+    def item(i, label="a"):
+        return f'<label-para id="DLM{i}"><label>{label}</label></label-para>'
+
+    x, y = item(41, "1"), item(42, "1")
+    yield "Preamble separates recitals from sections", "<preamble>" + x + "</preamble>" + b, []
+    yield "Preamble control, two recitals together", "<preamble>" + x + y + "</preamble>", one
+    for separate in (True, False):
+        middle = "</preamble-block><preamble-block>" if separate else ""
+        doc = "<preamble><preamble-block>" + x + middle + y + "</preamble-block></preamble>"
+        yield ("Preamble blocks restart" if separate else "Block control, same block"), doc, [] if separate else one
+
+    x, y = item(41), item(42)
+    defn = '<def-para id="DLM71"><def-term>first</def-term></def-para>'
+    second = '<def-para id="DLM72"><def-term>second</def-term></def-para>'
+    yield "Sibling list after each definition", "<para>" + defn + x + second + y + "</para>", []
+    yield "Definition control, same sibling list", "<para>" + defn + x + y + "</para>", one
+    first = "<para><text>First—</text>" + x + "</para>"
+    yield "New lead-in starts a list", first + "<para><text>Next—</text>" + y + "</para>", []
+    yield "Lead-in control, whitespace continues", first + "<para>   " + y + "</para>", one
+
+    for halves in (True, False):
+        for equal in (True, False):
+            first_run = a + provision(43, "2")
+            second_run = b + provision(44, "2" if equal else "3")
+            if halves:
+                name, body = "Repeated halves", first_run + second_run
+            else:
+                name = "Matching section runs across Parts"
+                body = f"<part>{first_run}</part><part>{second_run}</part>"
+            expected = [("parallel-text", ["DLM41", "DLM42"]),
+                        ("parallel-text", ["DLM43", "DLM44"])]
+            yield name + ("" if equal else " control, last label differs"), body, expected if equal else one
+
+
+def numbering_probes(pipeline, folder):
+    rows = []
+    for i, (description, body, expected) in enumerate(numbering_cases(), 35):
+        report = scenario(pipeline, folder, [instrument(4, body)], [])
+        observed = [(r.get("kind"), r["ids"]) for r in report["duplicate_labels"]]
+        caught = int(observed == expected)
+        note = f"observed {observed}" + ("" if caught else f", expected {expected}")
+        rows.append([f"M{i}", description, 1, caught, 1 - caught, note])
+    return rows
+
+
+def measure(pipeline, pilot, folder, numbering=False):
     crimes, = pilot.glob("act_public_1961_43_*.xml")
     rows = run.run(crimes, folder / "mutations", pipeline) + probes(pipeline, folder)
+    if numbering:
+        rows.extend(numbering_probes(pipeline, folder))
     return [dict(id=ident, mutation=name, injected=n, caught=yes, missed=no, observation=note)
             for ident, name, n, yes, no, note in rows]
 
@@ -134,7 +191,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pipeline", type=Path)
     parser.add_argument("pilot_xml", type=Path)
+    parser.add_argument("--numbering", action="store_true", help="include the eight scope and parallel-text pairs")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        rows = measure(args.pipeline.resolve(), args.pilot_xml, Path(folder))
+        rows = measure(args.pipeline.resolve(), args.pilot_xml, Path(folder), args.numbering)
         print(json.dumps(dict(notice=NOTICE, mutations=rows), ensure_ascii=False, indent=2))

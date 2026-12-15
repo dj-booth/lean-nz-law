@@ -40,3 +40,18 @@ class MutationTests(unittest.TestCase):
         inherited = cases[13][0][0][2]
         self.assertIsNotNone(root.find(f".//part[@deletion-status='repealed']/prov[@id='{inherited}']"))
         self.assertIsNone(root.find(f".//prov[@id='{inherited}']").get("deletion-status"))
+
+    def test_paired_numbering_probes(self):
+        from mutation.review import numbering_cases, instrument
+        cases = list(numbering_cases())
+        self.assertEqual(len(cases), 16)
+        for n in range(0, 16, 2):
+            _, mutation, expected = cases[n]
+            _, control, duplicate = cases[n+1]
+            self.assertNotEqual(mutation, control)
+            for case in (mutation, control):
+                root = ET.fromstring(instrument(4, case))
+                for ident in ("DLM41", "DLM42"):
+                    self.assertIsNotNone(root.find(f".//*[@id='{ident}']"))
+            self.assertEqual(duplicate, [("live", ["DLM41", "DLM42"])])
+            self.assertEqual([k for k, ids in expected], ["parallel-text"] * (2 if n >= 12 else 0))

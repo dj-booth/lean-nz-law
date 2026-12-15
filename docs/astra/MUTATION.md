@@ -58,3 +58,26 @@ FAILED (failures=2)
 ```
 
 Only the two existing test_pipeline fixture comparisons failed.
+
+## Brief 4 · Numbering scope controls
+
+Structural checks only, never legal advice.
+
+Run on a pristine extracted tree with the local pilot. The same command applies to c88297e and fcf050a.
+
+```sh
+python3 -B tools/mutation/review.py "$T/fcf050a" ../lean-nz-law-context/pilot/xml --numbering
+```
+
+M35–M50 add eight pairs to the original 34. The first six pairs check that a new boundary separates matching numbers, then require a live collision after removing that boundary. The last two require both parallel groups, then one live collision when the final number differs. The oracle checks group kinds and the exact IDs in each result. Both revisions pass all 16 and 28 of the original 34. M6, M12, M13, M20, M21 and M33 still miss.
+
+| Case and control | Boundary or shape |
+|---|---|
+| M35 / M36 | Two head6 headings versus one |
+| M37 / M38 | Two id-less head3 headings versus one |
+| M39 / M40 | Recital and section versus two recitals in one preamble |
+| M41 / M42 | Two preamble blocks versus one |
+| M43 / M44 | Sibling list after each definition versus two labels after one definition |
+| M45 / M46 | Later block with a lead-in versus whitespace |
+| M47 / M48 | Repeated halves in one parent versus unequal halves |
+| M49 / M50 | Identical section runs across Parts versus unequal runs |
