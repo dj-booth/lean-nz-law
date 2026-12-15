@@ -239,6 +239,9 @@ def _summary(counts: dict) -> list[str]:
                 f"| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) "
                 f"| {counts['unresolved_external']} |"
             )
+        if key == "duplicate_labels" and "duplicate_labels_by_kind" in counts:
+            for kind, number in counts["duplicate_labels_by_kind"].items():
+                lines.append(f"| &nbsp;&nbsp;of which: {kind} | {number} |")
     lines.append("")
     by_site = counts.get("by_site_status")
     if by_site:
@@ -323,11 +326,18 @@ def _ref_line(row: dict) -> str:
 
 
 def _dup_line(row: dict) -> str:
-    ids = ", ".join(f"`{ident}`" for ident in row["ids"])
+    ids = ", ".join(f"`{ident or '(no id)'}`" for ident in row["ids"])
     scope = row.get("scope")
     within = f" (numbering scope `{scope}`)" if scope and scope != row["path"] else ""
+    lang = f", `{row['lang']}`" if row.get("lang") else ""
+    kind = f" — {row['kind']}" if row.get("kind") else ""
+    cascade = ""
+    if row.get("cascade"):
+        cascade = f"; {len(row['cascade'])} labels under it collide as a result: " + ", ".join(
+            f"`{path}`" for path in row["cascade"][:8]
+        ) + (" …" if len(row["cascade"]) > 8 else "")
     return (
-        f"`{row['instrument_id']}` context `{row['ctx']}` path `{row['path']}`{within}: {ids}"
+        f"`{row['instrument_id']}` context `{row['ctx']}`{lang} path `{row['path']}`{within}: {ids}{kind}{cascade}"
     )
 
 

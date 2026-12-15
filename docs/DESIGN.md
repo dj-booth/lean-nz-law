@@ -24,12 +24,24 @@ For each instrument the shard proves:
 not a reference to a repealed provision.
 
 Duplicate labels are an executable check in the defect report. The same label
-path in one context (`body` or `sch1`) is a duplicate. A repeated subsection
-number under different sections is not, because the path includes the parents.
-Paragraph labels also restart inside every definition (`def-para`), so the
-check compares each provision's numbering scope (its label path plus one step
-per enclosing definition), not its bare path. Paragraph (a) of two definitions
-in one interpretation section is not a duplicate.
+path in one context (`body` or `sch1`) and one language (the inherited
+`xml:lang`) is a duplicate. A repeated subsection number under different
+sections is not, because the path includes the parents, and a Māori provision
+and its English parallel are not, because their languages differ. Paragraph
+labels also restart inside every definition (`def-para`), so the check
+compares each provision's numbering scope, not its bare path. The scope is
+the label path plus one step per enclosing element that restarts numbering:
+a definition, a schedule Part, a heading group (`head1`–`head6`), a form, a
+table cell, a formula variable, a preamble and each of its blocks, or a
+block that opens a new list with its own lead-in text. Label-paras that follow a definition as its siblings take
+its step. Paragraph (a) of two definitions in one interpretation section is
+not a duplicate. A duplicated section number is one finding: its colliding
+subsections and paragraphs are listed under it (`cascade`). Each finding says
+whether two copies are live, the number was reused after a repeal, every
+copy is repealed, or the copies have the label-order shape of a parallel
+Māori and English text without `xml:lang` (`parallel-text`: one container's
+labels run S then S again, or two containers hold sections with the same run
+of labels).
 
 ## What is left out of the host's own references
 

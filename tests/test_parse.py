@@ -509,6 +509,160 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(document["terminated"], "spent")
         self.assertEqual(document["provisions"][0]["status"], "live")
 
+    def test_duplicate_labels_are_keyed_by_language_and_cascades_are_one_finding(self):
+        # AUDIT-3 item 4, AUDIT-A2 addendum 5. Parallel Māori and English
+        # texts number in parallel: not duplicates. A duplicated section
+        # number makes its subsections collide too: one finding, with the
+        # subsections under "cascade". A number reused after a repeal, and
+        # paragraphs numbered afresh after a head6 "Alternative B", are told
+        # apart.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="M1" xml:lang="mi-NZ"><label>1</label><prov.body>
+                  <subprov><label>1</label><para><text>Kupu.</text></para></subprov></prov.body></prov>
+                <prov id="E1"><label>1</label><prov.body>
+                  <subprov><label>1</label><para><text>Words.</text></para></subprov></prov.body></prov>
+                <prov id="S5"><label>5</label><prov.body>
+                  <subprov><label>1</label><para><text>A.</text>
+                    <label-para><label>a</label><para><text>x</text></para></label-para></para></subprov>
+                  <subprov><label>2</label><para><text>B.</text></para></subprov></prov.body></prov>
+                <prov id="S5-DUP"><label>5</label><prov.body>
+                  <subprov><label>1</label><para><text>C.</text>
+                    <label-para><label>a</label><para><text>y</text></para></label-para></para></subprov>
+                  <subprov><label>2</label><para><text>D.</text></para></subprov></prov.body></prov>
+                <prov id="S7-OLD" deletion-status="repealed"><label>7</label><prov.body/></prov>
+                <prov id="S7"><label>7</label><prov.body><para><text>New.</text></para></prov.body></prov>
+              </body>
+              <schedule.group><schedule id="SCH"><label>1</label><schedule.misc>
+                <head2 id="ART"><label>Article XI</label></head2>
+                <prov id="A1"><label>1.</label><prov.body><para><text>a</text></para></prov.body></prov>
+                <head6 id="ALT-A"><heading>Alternative A</heading></head6>
+                <prov id="A2"><label>2.</label><prov.body><para><text>b</text></para></prov.body></prov>
+                <head6 id="ALT-B"><heading>Alternative B</heading></head6>
+                <prov id="B2"><label>2.</label><prov.body><para><text>c</text></para></prov.body></prov>
+              </schedule.misc></schedule></schedule.group>
+            </act>
+            """
+        )
+        rows = defect_lists([document])["duplicate_labels"]
+        self.assertEqual(
+            [(row["path"], row["lang"], row["ids"], row["kind"], row["cascade"]) for row in rows],
+            [
+                ("5", "en-NZ", ["S5", "S5-DUP"], "live", ["5/1", "5/1/a", "5/2"]),
+                ("7", "en-NZ", ["S7-OLD", "S7"], "reused-after-repeal", []),
+            ],
+        )
+        summary = defect_lists([document])["summary"]
+        self.assertEqual(summary["duplicate_labels"], 2)
+        self.assertEqual(summary["duplicate_labels_by_kind"],
+                         {"live": 1, "reused-after-repeal": 1, "all-repealed": 0, "parallel-text": 0})
+        # head6 is a structural target like head1-head5.
+        self.assertIn("ALT-B", {target["id"] for target in document["targets"]})
+
+    def test_lists_restart_after_a_definition_and_under_a_new_lead_in(self):
+        # AUDIT-3 item 4: the 21 "live" duplicate labels left in the pilot.
+        # Income Tax Act 2007 s YA 1 puts a definition's (a), (b) after its
+        # def-para, as siblings; the next definition's (a), (b) are a new
+        # list. A later block with its own lead-in ("Policy 5: ...", RMA
+        # Sch 3B) starts a new list; a block with no lead-in continues the
+        # list before it (Privacy Act 2020 Sch 2), so an (a) repeated there
+        # is still a duplicate.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="D"><label>2</label><prov.body><subprov><para>
+                  <text>In this Act,&#8212;</text>
+                  <def-para id="T1"><para><text><def-term>alpha</def-term> means&#8212;</text></para></def-para>
+                  <label-para><label>a</label><para><text>one</text></para></label-para>
+                  <label-para><label>b</label><para><text>two</text></para></label-para>
+                  <def-para id="T2"><para><text><def-term>beta</def-term> means&#8212;</text></para></def-para>
+                  <label-para><label>a</label><para><text>three</text></para></label-para>
+                  <label-para><label>b</label><para><text>four</text></para></label-para>
+                </para></subprov></prov.body></prov>
+              </body>
+              <schedule.group><schedule id="SCH"><label>1</label><schedule.misc>
+                <para><text>Policy 3:</text>
+                  <label-para><label>a</label><para><text>x</text></para></label-para>
+                  <label-para><label>b</label><para><text>y</text></para></label-para></para>
+                <para><text>Policy 5:</text>
+                  <label-para><label>a</label><para><text>z</text></para></label-para></para>
+                <para><text/>
+                  <label-para><label>b</label><para><text>w</text></para></label-para></para>
+                <para><text/>
+                  <label-para><label>a</label><para><text>again</text></para></label-para></para>
+              </schedule.misc></schedule></schedule.group>
+            </act>
+            """
+        )
+        rows = defect_lists([document])["duplicate_labels"]
+        # Only the (a) that a lead-in-less block repeats in the "Policy 5" list.
+        self.assertEqual([(row["ctx"], row["path"]) for row in rows], [("sch1", "a")])
+        self.assertEqual(len({tuple(p["scope"]) for p in document["provisions"] if p["ctx"] == "body" and p["label"] == "a"}), 2)
+
+    def test_preamble_recitals_are_not_sections(self):
+        # A preamble's recitals (1), (2) are not sections 1 and 2, and each
+        # preamble-block numbers afresh (parallel English and Māori
+        # versions, some without xml:lang: Mokomoko Act 2013). A section
+        # number used twice in the body is still found.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <front><preamble id="PRE">
+                <preamble-block id="PB1">
+                  <subprov><label>1</label><para><text>Whereas.</text></para></subprov>
+                  <subprov><label>2</label><para><text>And whereas.</text></para></subprov></preamble-block>
+                <preamble-block id="PB2">
+                  <subprov><label>1</label><para><text>I te mea.</text></para></subprov></preamble-block>
+              </preamble></front>
+              <body>
+                <prov id="S1"><label>1</label><prov.body><para><text>Title.</text></para></prov.body></prov>
+                <prov id="S2"><label>2</label><prov.body><para><text>Commencement.</text></para></prov.body></prov>
+                <prov id="S2-AGAIN"><label>2</label><prov.body><para><text>Again.</text></para></prov.body></prov>
+              </body>
+            </act>
+            """
+        )
+        rows = defect_lists([document])["duplicate_labels"]
+        self.assertEqual([(row["path"], row["ids"]) for row in rows], [("2", ["S2", "S2-AGAIN"])])
+
+    def test_untagged_parallel_text_is_reported_as_such(self):
+        # AUDIT-A2 section 4: a Māori and an English text without xml:lang
+        # number in parallel (Mokomoko Act 2013 ss 1-7, Ngati Porou Claims
+        # Settlement Act 2012 s 7). Labels that run S then S again in one
+        # container are "parallel-text", not live duplicates. A single
+        # repeated number is not that shape.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="T1"><label>1</label><prov.body><para><text>Taitara.</text></para></prov.body></prov>
+                <prov id="T2"><label>2</label><prov.body><para><text>T&#299;matatanga.</text></para></prov.body></prov>
+                <prov id="E1"><label>1</label><prov.body><para><text>Title.</text></para></prov.body></prov>
+                <prov id="E2"><label>2</label><prov.body><para><text>Commencement.</text></para></prov.body></prov>
+                <part id="P1"><label>1</label>
+                <prov id="S7"><label>7</label><prov.body>
+                  <subprov><label>1</label><para><text>A.</text></para></subprov>
+                  <subprov><label>2</label><para><text>B.</text></para></subprov>
+                  <subprov><label>2</label><para><text>C.</text></para></subprov></prov.body></prov>
+                </part>
+              </body>
+            </act>
+            """
+        )
+        lists = defect_lists([document])
+        self.assertEqual(
+            [(row["path"], row["ids"], row["kind"]) for row in lists["duplicate_labels"]],
+            [("1", ["T1", "E1"], "parallel-text"), ("2", ["T2", "E2"], "parallel-text"), ("7/2", ["", ""], "live")],
+        )
+        self.assertEqual(lists["summary"]["duplicate_labels_by_kind"]["parallel-text"], 2)
+
     def test_references_outside_labelled_provisions_are_host_at_their_container(self):
         # Review N02, AUDIT-1 A6, AUDIT-3 item 1: a reference in a schedule's
         # empowering provision, a table cell or a heading is host text, sited

@@ -572,14 +572,49 @@ def statuses_agree(resolved: dict, instrument: dict, index: CorpusIndex | None =
     return True
 
 
+LIVE_STATUSES = {"live", "not-in-force"}
+
+
+DUPLICATE_KINDS = ("live", "reused-after-repeal", "all-repealed", "parallel-text")
+
+
+def duplicate_kind(statuses: list[str], runs: list | None = None) -> str:
+    """``live``: two or more copies are live (or not yet in force), a real
+    duplicate number. ``reused-after-repeal``: one copy is live and the rest
+    are repealed or expired, so the number was used again after a repeal.
+    ``all-repealed``: no copy is live. ``parallel-text``: each copy is in a
+    different run of a container whose labels run S then S again, the
+    shape of a Māori and an English text without xml:lang (the parser's
+    ``parallel_run``); not a same-language duplicate (AUDIT-A2 section 4)."""
+
+    if runs and all(runs) and len(set(runs)) == len(runs):
+        return "parallel-text"
+    live = sum(1 for status in statuses if status in LIVE_STATUSES)
+    if live >= 2:
+        return "live"
+    if live == 1:
+        return "reused-after-repeal"
+    return "all-repealed"
+
+
 def duplicate_labels(instruments: list[dict]) -> list[dict]:
-    """Same label twice in one numbering scope of one instrument.
+    """Same label twice in one numbering scope and language of one instrument.
 
     Subsection labels restart under every section, so the key is the whole
     chain, not the leaf label. Paragraph labels also restart inside every
-    definition (``def-para``), so the chain is the provision's ``scope``:
-    its label path plus one step per enclosing definition. Non-host
-    provisions are not the host's labels.
+    definition (``def-para``), table cell, form, schedule Part and heading
+    group (``head1``-``head6``, which marks the alternatives of a treaty
+    text), so the chain is the provision's ``scope``. A bilingual Act
+    numbers its Māori and English texts in parallel, so the inherited
+    ``xml:lang`` is part of the key (AUDIT-3 item 4, AUDIT-A2 addendum 5).
+    Non-host provisions are not the host's labels.
+
+    One duplicated section number makes every subsection and paragraph
+    under it collide too (mutation M4: 9 rows for one number). Such a
+    cascade is one finding: a group whose scope has a duplicated ancestor
+    in the same context and language is folded into the top-most one, and
+    listed under its ``cascade``. Each finding says what its copies are
+    (``kind``, see ``duplicate_kind``).
     """
 
     found = []
@@ -587,24 +622,40 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
         groups: dict[tuple, list[dict]] = {}
         order: list[tuple] = []
         for prov in instrument["provisions"]:
-            key = (prov["ctx"], tuple(prov.get("scope") or prov["path"]))
+            key = (prov["ctx"], prov.get("lang") or "", tuple(prov.get("scope") or prov["path"]))
             if key not in groups:
                 order.append(key)
                 groups[key] = []
             groups[key].append(prov)
-        for key in order:
-            provs = groups[key]
-            if len(provs) < 2:
+        duplicated = [key for key in order if len(groups[key]) > 1]
+        duplicated_set = set(duplicated)
+        roots: dict[tuple, list[tuple]] = {}
+        for key in duplicated:
+            ctx, lang, scope = key
+            ancestors = [(ctx, lang, scope[:size]) for size in range(1, len(scope))]
+            top = next((ancestor for ancestor in ancestors if ancestor in duplicated_set), None)
+            if top is None:
+                roots.setdefault(key, [])
+            else:
+                roots.setdefault(top, []).append(key)
+        for key in duplicated:
+            if key not in roots:
                 continue
-            ctx, scope = key
+            provs = groups[key]
+            ctx, lang, scope = key
+            statuses = [prov["status"] for prov in provs]
             found.append(
                 {
                     "instrument_id": instrument["id"],
                     "instrument_title": instrument["title"],
                     "ctx": ctx,
+                    "lang": lang,
                     "path": "/".join(provs[0]["path"]),
                     "scope": "/".join(scope),
                     "ids": [prov["id"] for prov in provs],
+                    "statuses": statuses,
+                    "kind": duplicate_kind(statuses, [prov.get("parallel_run") for prov in provs]),
+                    "cascade": ["/".join(groups[child][0]["path"]) for child in roots[key]],
                 }
             )
     return found
@@ -840,6 +891,10 @@ def summary(lists: dict) -> dict:
     counts["unresolved_external"] = sum(1 for row in lists["external_unverified_refs"] if row.get("unresolved"))
     counts["host_id_clashes"] = sum(1 for row in lists.get("shared_ids", []) if row["decision"].startswith("clash"))
     counts["duplicate_labels"] = len(lists["duplicate_labels"])
+    kinds = {kind: 0 for kind in DUPLICATE_KINDS}
+    for row in lists["duplicate_labels"]:
+        kinds[row.get("kind", "live")] = kinds.get(row.get("kind", "live"), 0) + 1
+    counts["duplicate_labels_by_kind"] = kinds
     counts["duplicate_ids"] = len(lists["duplicate_ids"])
     return counts
 

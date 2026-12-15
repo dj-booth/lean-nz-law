@@ -358,6 +358,22 @@ class RealExcerptMutationTests(unittest.TestCase):
         self.assertEqual(len(after["lists"]["repealed_provision_refs"]) - before, cited.count(target))
         self.assertIn(target, [t for _, t in after["lean"]["int_repealed"]])
 
+    def test_m4_a_duplicated_section_number_is_one_finding(self):
+        # audit/mutate.py M4 relabels a live body section to its neighbour's
+        # number; every subsection and paragraph under it then collides too
+        # (9 rows before AUDIT-3 item 4). It must be one finding, with the
+        # rest under "cascade".
+        root, _ = self._tree()
+        body = root.find("body")
+        first, second = [el for el in body.findall("prov")][:2]
+        second.find("label").text = first.find("label").text
+        after = self._mutate(root)["lists"]["duplicate_labels"]
+        new = [row for row in after if row not in self.base["lists"]["duplicate_labels"]]
+        self.assertEqual(len(new), 1, new)
+        self.assertEqual(new[0]["ids"], [first.get("id"), second.get("id")])
+        self.assertEqual(new[0]["kind"], "live")
+        self.assertTrue(new[0]["cascade"])
+
     def test_m7_link_to_another_reference_element(self):
         root, parent = self._tree()
         refs = [el for el in root.iter() if el.tag in ("intref", "extref") and el.get("id")]

@@ -473,3 +473,179 @@ dangling: it is unverified and names the principal. Without the index, the
 quoted copy is all there is, and the row says so. Every unverified reason
 is counted, and none is dropped. A refused file's id is never "nowhere".
 Two host copies are a clash and not a claim. Tests: 47/47.
+
+## AUDIT-3 item 4: duplicate labels (and AUDIT-A2 addendum 5)
+
+### What changed
+
+- **Key.** A duplicate is the same label twice in one instrument with the
+  same context, the same inherited `xml:lang` and the same numbering scope.
+  Before, the key had no language, so every section of a bilingual Act
+  collided with its parallel text.
+- **One finding per duplicated number.** When a duplicated key's scope
+  prefix is itself duplicated (same context and language), the row goes
+  into the `cascade` list of its top-most duplicated ancestor. A duplicated
+  section number is one finding, and its subsections and paragraphs are
+  listed under it.
+- **Kind.** Each row is `live` (two or more copies live or not yet in
+  force: a real duplicate number), `reused-after-repeal` (one live copy,
+  the rest repealed or expired: the number was used again),
+  `all-repealed` (no live copy) or `parallel-text`. The summary counts each
+  kind. `parallel-text` is AUDIT-A2's "untagged parallel" class: a Māori
+  and an English text without `xml:lang`, numbered alike. The parser marks
+  two label-order shapes, at least 2 labels each, and reads no words. In
+  the first, one container's labelled children run S and then S again
+  (Ngāti Awa Claims Settlement Act 2005 preamble: recitals 1–53, then 1–53;
+  Ngati Porou Claims Settlement Act 2012 s 7). In the second, two containers
+  hold sections with the same run of labels (Mokomoko Act 2013: ss 3–7 in
+  one Part, ss 3–7 in the next). The second shape counts sections only, so
+  a repeated (a), (b) list is never filed as parallel text. These rows stay
+  listed.
+- **Scope rules in the parser.**
+  - `head6` is a heading level like `head1`–`head5`: a structural target and
+    a scope step. It occurs 1,461 times in the corpus and not in the pilot.
+    It marks, among other things, the "Alternative A" and "Alternative B"
+    texts of a treaty article (Civil Aviation Act 2023 Sch 8, Protocol
+    Article XI), whose paragraphs are numbered afresh.
+  - An id-less heading gets its own scope step. Before, two id-less
+    headings of one level could share a step.
+  - A preamble, and each of its `preamble-block`s, is a scope step. Its
+    recitals are not sections: in 35 corpus files a recital label equals a
+    section label, and the Mokomoko Act 2013's recitals (1)–(11) collided
+    with ss 1–7. All 8 corpus preambles with two or more labelled blocks
+    number each block afresh (parallel English and Māori versions); none
+    runs on.
+  - The label-paras that follow a `def-para` as its siblings take the
+    definition's scope, up to the next `def-para`. ITA 2007 s YA 1 puts the
+    (a), (b) of "creditor workout" and of "lines trust" there.
+  - A later block that opens with its own lead-in text starts a new list. A
+    block with no lead-in continues the list before it, so an (a) repeated
+    there is still a duplicate. The pilot containers involved are listed in
+    the hand check below.
+
+### 25 pilot Acts
+
+Host references (unchanged by this item): intref 29,645, extref 6,642,
+leg-title 2,914 (cross-references 39,201), pageref 101 (navigation), term
+22,915. The other finding counts are unchanged: dangling 1, repealed
+provision 276, expired 7, type mismatch 8 (all against host intref +
+extref), and external unverified 5,190 of host extref 6,642.
+
+| Duplicate labels | Rows |
+|---|---:|
+| bb6f038 key (context, scope) | 431 |
+| + language in the key | 93 |
+| + cascades folded | 93 (no duplicated number with duplicated children in the pilot) |
+| + sibling list rules (this commit) | **72** |
+| … live | 0 |
+| … reused after repeal or expiry | 61 |
+| … all copies repealed | 11 |
+| … parallel text | 0 |
+
+| Act | bb6f038 | + language | this commit |
+|---|---:|---:|---:|
+| Te Ture mō Te Reo Māori 2016 | 338 | 0 | 0 |
+| Employment Relations Act 2000 | 26 | 26 | 26 |
+| Local Government Act 2002 | 13 | 13 | 13 |
+| Privacy Act 2020 | 11 | 11 | 0 |
+| Income Tax Act 2007 | 10 | 10 | 5 |
+| Resource Management Act 1991 | 10 | 10 | 8 |
+| Electoral Act 1993 | 8 | 8 | 8 |
+| Education and Training Act 2020 | 4 | 4 | 4 |
+| Property Law Act 2007 | 3 | 3 | 0 |
+| Crimes Act 1961 | 3 | 3 | 3 |
+| Public Finance Act 1989 | 3 | 3 | 3 |
+| Legislation Act 2019 | 1 | 1 | 1 |
+| Te Ture Whenua Maori Act 1993 | 1 | 1 | 1 |
+
+All 338 Te Ture mō Te Reo Māori rows were a Māori provision and its English
+parallel (`mi-NZ` and `en-NZ`), none a same-language pair.
+
+Outside the pilot, the Civil Aviation Act 2023 had 7 rows at 58412a1 (Sch 8
+Protocol Article XI, Alternatives A and B, and their paragraphs). It has 0
+with the `head6` rule.
+
+### Whole corpus, before item 7's fail-closed gate
+
+All 8,890 corpus files with this commit's parser (1 refused):
+1,134 rows. 412 are live (in 112 files), 459 reused after repeal, 50 all
+repealed, and 213 parallel text. (Scratch: `work2/run4/dup_corpus.py`.)
+
+The groups AUDIT-A2 hand-checked:
+
+| Group | AUDIT-A2 | This commit |
+|---|---|---|
+| Medicines Act 1981 s 5A | true duplicate | live, 1 row |
+| Local Electoral Amendment Act 2006 s 1 | true duplicate | live, 1 row |
+| Electricity (Safety) Regulations 2010 Sch 8 r 30 | true duplicate | live, 1 row |
+| Civil Aviation Act 2023 Sch 8 Art XI | tool error (alternatives) | 0 rows |
+| Double Taxation Relief (Czech Republic) Order 2008 | tool error (unlabelled articles) | 0 rows |
+| Mokomoko Act 2013 ss 1–7 | untagged parallel text | 7 rows, all `parallel-text` (11 before the preamble rule: its recitals collided with ss 1–7) |
+| Rua Kēnana 2019 s 8 | untagged parallel text | `parallel-text`, 1 row |
+| Public Bodies Leases Act 1969 Sch 1 cl 17 | undetermined (alternatives) | live, 1 row |
+
+The 412 live rows are not triaged yet. By rough class: 155 in 37 files
+have a note-mark label ("*1", "†3": markers on form fields, not list
+numbers); 73 in 17 files sit in forms; 87 in 33 files in schedules; 90 in
+34 files in the body; 4 in one preamble; and 3 in one table cell. Some of
+the body rows come from markup the pilot does not have. For example, the
+Overseas Investment Amendment Regulations 2018 explanatory note (`explnote`)
+numbers its paragraphs 1–54, and they collide with regulations 1–21.
+`explnote` is one of the 54 elements Astra found outside the pilot, and
+item 7's fail-closed gate refuses such files instead of guessing.
+
+### Hand check: the 21 "live" rows after the language key, against the raw XML
+
+None of them is a duplicate number. Each comes from one of seven containers
+(scratch: `work2/run4/entry_lists.py`, `sibling_runs.py`):
+
+| Act and container | Rows | What the XML holds | Rule |
+|---|---:|---|---|
+| ITA 2007 s YA 1, the definitions para | 2 | (a), (b) after the def-para "creditor workout", and (a), (b) after "lines trust", all siblings of the def-paras | run-on after a def-para |
+| ITA 2007 s YA 1, def-para DLM1522889 ("trustee") | 3 | "trust, in the definitions of … (a)–(c)", then "and trustee has a corresponding meaning and includes— (a)–(c)" | lead-in block |
+| RMA 1991 Sch 3B, schedule.misc | 2 | "Policy 3: … (a)–(d)", then "Policy 5: … (a), (b)" | lead-in block |
+| Privacy Act 2020 Sch 2, one table cell | 9 | "Information from Ministry of Education: (a)–(o)" (one para block per item), then "Information from Oranga Tamariki—Ministry for Children: (a)–(i)" | lead-in block (the first list's 14 lead-in-less blocks continue it) |
+| Privacy Act 2020 Sch 4, one table cell | 2 | "Department of Corrections (access is limited to … (a)–(c)", then "Ministry of Justice (access is limited to— (a), (b)" | lead-in block |
+| PLA 2007 Sch 1 form, and Sch 4 head2 DLM3027705 | 3 | the form's "*1" note marker, again in "(Alternative to be used if attorney is a body corporate)"; Sch 4 "This Part applies to … (a), (b)", then "Person A covenants … (a)–(c)" | lead-in block |
+
+Sample of the 72 that remain: Crimes Act s 253 and s 254 (a live
+"Designing, writing, or adapting software…" and a repealed "Qualified
+exemption…" under each number), Electoral Act ss 55A–55E (live sections and
+expired ones with the same numbers), LGA 2002 s 83B (two repealed sections,
+"Interpretation" and a COVID-19 consultative-procedure section). Each is a
+number really used twice in the consolidation. These are statements about
+the markup, and the kind says which are live.
+
+### Mutations
+
+`audit/mutate.py` on the Crimes Act 1961: **M4 (duplicate section 8) +1
+finding** (was +9 rows: the section, its subsections and paragraphs), M5
+(duplicate paragraph label in one subsection) +1, M1 dangling +5, M2 +3, M3
+repealed +10, M6 0 (item 5). The Crimes Act's own 3 rows are all reused
+after repeal.
+
+### What the scope rules cannot tell
+
+A block that opens with words is a new list. If a drafter meant one list to
+run on through a block with a lead-in and restarted it at (a) by mistake,
+this check does not report it. A block with no words before its first item
+continues the list, so a restart there is reported.
+
+`parallel-text` is a shape, not a reading. A section block copied in by
+mistake would have the same shape. It is listed under its own kind, not
+dropped. A parallel text whose two versions differ in their run of labels
+(one version has an extra item) does not have the shape, and its rows stay
+`live`.
+
+### Tests
+
+`test_duplicate_labels_are_keyed_by_language_and_cascades_are_one_finding`
+(parallel Māori and English text, a duplicated section with its cascade, a
+number reused after repeal, head6 alternatives),
+`test_lists_restart_after_a_definition_and_under_a_new_lead_in` (the two
+sibling rules, and an (a) repeated in a lead-in-less block is still found),
+`test_preamble_recitals_are_not_sections`,
+`test_untagged_parallel_text_is_reported_as_such` (ss 1–2 twice is
+parallel text, while one subsection number used twice stays live), and
+`test_m4_a_duplicated_section_number_is_one_finding` on the golden excerpt.
+Tests: 52/52.

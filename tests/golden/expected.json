@@ -41,6 +41,7 @@
   ],
   "duplicate_labels": [
     {
+      "cascade": [],
       "ctx": "body",
       "ids": [
         "DLM-H-8",
@@ -48,8 +49,14 @@
       ],
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "kind": "live",
+      "lang": "en-NZ",
       "path": "8",
-      "scope": "8"
+      "scope": "8",
+      "statuses": [
+        "live",
+        "live"
+      ]
     }
   ],
   "excluded_hrefs": [

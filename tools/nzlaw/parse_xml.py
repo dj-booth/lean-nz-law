@@ -14,7 +14,7 @@ lesson (reprinted and quoted text).
 
 Reference targets (``targets``) are the structural elements that carry
 an ``id``: provisions, subprovisions and paragraphs, Parts, subparts,
-schedules, headings ``head1``-``head5``, crossheads, forms, the preamble,
+schedules, headings ``head1``-``head6``, crossheads, forms, the preamble,
 amendment-schedule groups, definitions (``def-para``) and the root. Real
 ``intref`` elements point at Parts, subparts, schedules, headings, forms
 and preambles as well as sections, so a target index of labelled
@@ -35,7 +35,10 @@ subsection ``(1)`` the DTD guide mentions for single-subprovision sections
 Each record also carries a numbering ``scope``: the label path plus one
 step per enclosing element that restarts numbering (a definition, a
 schedule Part, a schedule heading group, a form, a table cell, a formula
-variable). The duplicate-label check compares scopes, not paths.
+variable, a preamble and each of its blocks, a block that opens a new list
+with its own lead-in text). The
+label-paras that follow a definition as its siblings take its step. The
+duplicate-label check compares scopes and language, not paths.
 
 Unknown values of ``deletion-status``, ``quote`` and ``in.amend``, and an
 ``href`` on an element this parser does not know, raise ``UnknownMarkup``
@@ -140,7 +143,7 @@ AMEND_SCHEDULE_TAGS = frozenset({"schedule.amendments"}) | AMEND_GROUPS
 STRUCTURAL_TARGETS = LABELLED | AMEND_GROUPS | frozenset(
     {
         "part", "subpart", "schedule",
-        "head1", "head2", "head3", "head4", "head5",
+        "head1", "head2", "head3", "head4", "head5", "head6",
         "crosshead", "form", "preamble", "def-para",
     }
 )
@@ -154,16 +157,39 @@ STRUCTURAL_TARGETS = LABELLED | AMEND_GROUPS | frozenset(
 # ``schedule`` reset the container: the context then names the site.
 SITE_CONTAINERS = frozenset(
     {
-        "part", "subpart", "crosshead", "head1", "head2", "head3", "head4", "head5",
+        "part", "subpart", "crosshead", "head1", "head2", "head3", "head4", "head5", "head6",
         "form", "preamble", "long-title", "entry", "empowering-prov", "schedule.misc",
     }
 )
 # Parts of an instrument outside its body and schedules; their name is the site.
 OUTER_PARTS = frozenset({"cover", "front", "end"})
 
-HEAD_LEVELS = {"head1": 1, "head2": 2, "head3": 3, "head4": 4, "head5": 5}
+# head6 occurs 1,461 times in the corpus, not in the pilot. It marks, among
+# other things, the "Alternative A" / "Alternative B" texts of a treaty
+# article (Civil Aviation Act 2023 Sch 8, Protocol Article XI), whose
+# paragraphs are numbered afresh (AUDIT-A2 addendum 5).
+HEAD_LEVELS = {"head1": 1, "head2": 2, "head3": 3, "head4": 4, "head5": 5, "head6": 6}
 # Scope steps are "<kind>:<id>"; labels never contain a colon.
-HEAD_STEP = re.compile(r"head([1-5]):")
+HEAD_STEP = re.compile(r"head([1-6]):")
+
+
+def holds_list(block: ET.Element) -> bool:
+    """True if the element has label-para children: it holds an (a)/(i) list."""
+
+    return any(local(child.tag) == "label-para" for child in block)
+
+
+def has_lead_in(block: ET.Element) -> bool:
+    """True if words come before the block's first label-para (its lead-in)."""
+
+    if collapse(block.text or ""):
+        return True
+    for child in block:
+        if local(child.tag) == "label-para":
+            return False
+        if collapse("".join(child.itertext())) or collapse(child.tail or ""):
+            return True
+    return False
 
 TREE_TAGS = LABELLED | {
     "part",
@@ -529,6 +555,12 @@ def parse_instrument(
     tree: list[dict] = []
     def_para_seq = [0]
     scope_seq = [0]
+    # Each def-para's scope step, for the label-paras that run on after it.
+    def_steps: dict = {}
+    # Runs of labelled children that look like parallel texts without
+    # xml:lang: (label sequence, children). See walk_children.
+    label_runs: list[tuple[tuple[str, ...], list]] = []
+    record_of: dict = {}
 
     def add_target(el: ET.Element, tag: str, st: State, label: str) -> None:
         """Record an id: a reference target if the element is structural."""
@@ -672,6 +704,7 @@ def parse_instrument(
                         defs.append(term)
             def_para_seq[0] += 1
             marker = "def:" + (el.get("id") or f"#{def_para_seq[0]}")
+            def_steps[el] = marker
             state = replace(state, scope=state.scope + (marker,))
         if tag in TREE_TAGS:
             label = direct_text(el, "label") if tag in LABELLED or tag in {"part", "subpart", "schedule"} else ""
@@ -693,8 +726,13 @@ def parse_instrument(
             # Clause numbering restarts in each Part of a schedule. In the
             # body, section numbers run on across Parts.
             child_state = replace(child_state, scope=child_state.scope + ("part:" + (el.get("id") or tag),))
-        if tag in {"variable-def", "entry", "form"}:
-            # Formula variables, table cells and forms hold their own (a)/(i) lists.
+        if tag in {"variable-def", "entry", "form", "preamble", "preamble-block"}:
+            # Formula variables, table cells and forms hold their own (a)/(i)
+            # lists. A preamble's recitals are not sections: in 35 corpus
+            # files a recital label equals a section label. Each
+            # preamble-block numbers afresh: all 8 corpus preambles with two
+            # or more labelled blocks restart (parallel English and Māori
+            # versions, some without xml:lang, e.g. the Mokomoko Act 2013).
             scope_seq[0] += 1
             child_state = replace(child_state, scope=child_state.scope + (f"{tag}:{el.get('id') or scope_seq[0]}",))
         if tag in LABELLED:
@@ -719,6 +757,7 @@ def parse_instrument(
                     "maori_spans": maori_spans(el, child_state.lang),
                     "history": [],
                 }
+                record_of[el] = record
                 if record["host"]:
                     provisions.append(record)
                 else:
@@ -737,21 +776,85 @@ def parse_instrument(
         walk_children(el, child_state, children_target, stack2)
 
     def walk_children(el: ET.Element, child_state: State, children_target: list[dict], stack: list[dict]) -> None:
+        # Two sibling rules for (a)/(i) lists (AUDIT-3 item 4). All 21 "live"
+        # duplicate labels left in the 25 pilot Acts came from them:
+        # - a definition's list can run on after its def-para as sibling
+        #   label-paras (Income Tax Act 2007 s YA 1, "creditor workout" and
+        #   "lines trust"). What follows a def-para takes the definition's
+        #   scope, up to the next def-para;
+        # - a later block that opens with its own lead-in text starts a new
+        #   list ("Policy 3: ... (a)-(d)", then "Policy 5: ... (a), (b)" in
+        #   RMA Sch 3B). A block with no lead-in continues the list before
+        #   it: Privacy Act 2020 Sch 2 spreads (a)-(o) over 15 para blocks.
+        def_step = None
+        list_step = None
+        lists = 0
+        # Parallel texts without xml:lang (AUDIT-A2 section 4): a Māori and
+        # an English version numbered alike. Two shapes, at least 2 labels:
+        # - one container's labelled children run S and then S again
+        #   (Ngāti Awa Claims Settlement Act 2005 preamble, recitals 1-53
+        #   twice; Ngati Porou Claims Settlement Act 2012 s 7; Mokomoko Act
+        #   2013 ss 1-2);
+        # - two containers hold sections with the same run of labels
+        #   (Mokomoko Act 2013: ss 3-7 in one Part, ss 3-7 in the next).
+        #   Only sections: a repeated (a), (b) list stays a duplicate.
+        # The copies are marked after the walk, and the duplicate check
+        # reports them as possible parallel text, not as live duplicates.
+        labelled = [child for child in el if local(child.tag) in LABELLED and direct_text(child, "label")]
+        labels = tuple(direct_text(child, "label") for child in labelled)
+        half = len(labels) // 2
+        if half >= 2 and len(labels) == 2 * half and labels[:half] == labels[half:]:
+            label_runs.append((("halves",) + labels[:half], labelled[:half]))
+            label_runs.append((("halves",) + labels[half:], labelled[half:]))
+        elif len(labels) >= 2 and all(local(child.tag) == "prov" for child in labelled):
+            label_runs.append((("sections",) + labels, labelled))
         for child in list(el):
             ctag = local(child.tag)
             if ctag in HEAD_LEVELS:
-                # head1..head5 restart numbering for what follows them, up to
+                # head1..head6 restart numbering for what follows them, up to
                 # the next heading of the same or a higher level (pilot rule).
-                # head1 and head2 also contain provisions; head3-5 do not.
+                # head1 and head2 also contain provisions; head3-6 do not.
                 level = HEAD_LEVELS[ctag]
                 kept = tuple(
                     step for step in child_state.scope
                     if not ((m := HEAD_STEP.match(step)) and int(m.group(1)) >= level)
                 )
-                child_state = replace(child_state, scope=kept + (f"head{level}:{child.get('id') or scope_seq[0]}",))
-            walk(child, child_state, children_target, stack)
+                ident = child.get("id")
+                if not ident:
+                    # Two id-less headings must not share a step.
+                    scope_seq[0] += 1
+                    ident = f"#{scope_seq[0]}"
+                child_state = replace(child_state, scope=kept + (f"head{level}:{ident}",))
+                def_step, list_step, lists = None, None, 0
+            state_for = child_state
+            if def_step and ctag != "def-para":
+                state_for = replace(state_for, scope=state_for.scope + (def_step,))
+            if ctag not in LABELLED and ctag != "def-para" and holds_list(child):
+                if lists and has_lead_in(child):
+                    scope_seq[0] += 1
+                    list_step = f"list:{scope_seq[0]}"
+                lists += 1
+                if list_step:
+                    state_for = replace(state_for, scope=state_for.scope + (list_step,))
+            walk(child, state_for, children_target, stack)
+            if ctag == "def-para":
+                def_step = def_steps.get(child)
 
     walk_children(root, state, tree, [])
+
+    # Mark the copies of each label run that occurs at least twice. A copy's
+    # parallel_run is its run's number; copies of one label in different
+    # runs of the same shape are possible parallel text.
+    run_count: dict[tuple, int] = {}
+    for signature, _ in label_runs:
+        run_count[signature] = run_count.get(signature, 0) + 1
+    for run_number, (signature, children) in enumerate(label_runs, 1):
+        if run_count[signature] < 2:
+            continue
+        for child in children:
+            record = record_of.get(child)
+            if record is not None:
+                record["parallel_run"] = run_number
 
     api_block = {
         "work_id": None,

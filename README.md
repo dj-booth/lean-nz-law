@@ -65,7 +65,7 @@ Real, and kernel-checked on the synthetic fixtures:
 - ingest of PCO-shaped XML, including alphanumeric label paths, `intref` / `extref`, `deletion-status`, `xml:lang="mi-NZ"`, and history notes
 - non-host blocks, so references inside them are not the host's
 - dangling references, references to repealed provisions, and references to repealed instruments
-- duplicate label paths, in the report
+- duplicate label paths, keyed by language and numbering scope, one finding per duplicated number, in the report
 
 An external reference that no loaded instrument can check is not a dangling reference and not a Lean claim. The report lists it as unverified, with one of four reasons: the target id is in a corpus instrument that is not loaded (named, with what the element is there), the id is nowhere in the corpus (with the instrument named when a history note's structure names it, else "unresolved"), a web address, or an id that several instruments hold as a host target (a clash; no instrument is picked).
 

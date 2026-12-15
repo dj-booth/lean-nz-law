@@ -24,6 +24,10 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 |
 | &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 |
 | Duplicate provision labels | 1 |
+| &nbsp;&nbsp;of which: live | 1 |
+| &nbsp;&nbsp;of which: reused-after-repeal | 0 |
+| &nbsp;&nbsp;of which: all-repealed | 0 |
+| &nbsp;&nbsp;of which: parallel-text | 0 |
 | Duplicate ids | 0 |
 
 Rows by the status of the citing site. A reference from inside a repealed or
@@ -108,7 +112,7 @@ None.
 
 ## Duplicate provision labels
 
-- `DLM-SYN-HOST` context `body` path `8`: `DLM-H-8`, `DLM-H-8-DUP`
+- `DLM-SYN-HOST` context `body`, `en-NZ` path `8`: `DLM-H-8`, `DLM-H-8-DUP` — live
 
 ## Amendment chains
 
