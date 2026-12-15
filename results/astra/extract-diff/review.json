@@ -1,0 +1,676 @@
+{
+  "contexts": {
+    "file metadata differs": {
+      "en-NZ to None": 898
+    },
+    "host_direction": {
+      "True to False": 3173
+    },
+    "language record differs": {
+      "crosshead": 35,
+      "def-para": 40,
+      "def-term": 4,
+      "example": 1,
+      "explnote.subhead2": 1,
+      "head1": 2,
+      "head5": 8,
+      "heading": 1,
+      "label-para": 1296,
+      "label-para.crosshead": 19,
+      "legtable": 1,
+      "list": 2,
+      "para": 308,
+      "part": 20,
+      "preamble-block": 2,
+      "prov": 148,
+      "schedule": 12,
+      "schedule.amendments.group1": 3,
+      "schedule.amendments.group2": 17,
+      "subprov": 1239,
+      "subprov.crosshead": 265,
+      "table": 1
+    },
+    "note dates differ": {
+      "0 to 1": 4,
+      "1 to 2": 178,
+      "1 to 3": 68,
+      "1 to 4": 17,
+      "1 to 5": 5
+    },
+    "note identifiers differ": {
+      "(L)": 168,
+      "(P)": 73,
+      "LI": 6059,
+      "SL": 6763,
+      "SR": 6546,
+      "multiple": 497
+    },
+    "note missing": {
+      "enclosing prov ID": 675,
+      "no prov ID": 19077
+    },
+    "note provision differs": {
+      "adapter null": 99,
+      "different IDs": 46
+    },
+    "note titles differ": {
+      "0 to 1": 8,
+      "1 to 2": 350,
+      "1 to 3": 69,
+      "1 to 4": 18,
+      "1 to 5": 5
+    },
+    "provision host differs": {
+      "conv.end": 2696,
+      "signature-block": 27,
+      "skeleton=yes": 3
+    },
+    "provision label differs": {
+      "nested schedule": 640
+    },
+    "ref host differs": {
+      "conv.end": 394,
+      "signature-block": 52,
+      "struckoutwords": 1
+    },
+    "ref site differs": {
+      "end to def-para": 5,
+      "end to end.reprint-note": 31793,
+      "end to explnote": 21814,
+      "end to null": 5768,
+      "form to null": 2,
+      "head1 to def-para": 4,
+      "head2 to def-para": 4,
+      "null to def-para": 10907,
+      "null to explnote": 10,
+      "null to form": 1663,
+      "null to head1": 5340,
+      "null to head2": 137,
+      "null to part": 786,
+      "null to preamble": 1,
+      "null to schedule": 32084,
+      "null to schedule.amendments.group1": 234,
+      "null to schedule.amendments.group2": 8,
+      "null to subpart": 286,
+      "part to def-para": 3,
+      "prov to def-para": 12811,
+      "schedule to def-para": 380,
+      "schedule to schedule.amendments.group1": 445,
+      "schedule to schedule.amendments.group2": 31326,
+      "schedule to schedule.amendments.group3": 20
+    },
+    "refusal": {
+      "accepted-by-one-only": 1,
+      "id missing": 5863,
+      "note missing": 851,
+      "provision missing": 7433,
+      "ref missing": 3025
+    },
+    "site_areas": {
+      "explnote": 21829,
+      "promulgation": 5729
+    }
+  },
+  "hand_checks": [
+    {
+      "ancestors": [
+        "act",
+        "front",
+        "preamble",
+        "preamble-block",
+        "notes",
+        "history"
+      ],
+      "byte": 4901,
+      "category": "note missing",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1858_38_en_2007-09-03.xml",
+      "id": "DLM128422",
+      "number": 1,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "conv",
+        "conv.end",
+        "schedule.group",
+        "schedule",
+        "schedule.misc"
+      ],
+      "byte": 59878,
+      "category": "provision host differs",
+      "cohort": "N",
+      "element": "prov",
+      "file": "act_public_1858_38_en_2007-09-03.xml",
+      "id": "DLM128433",
+      "number": 2,
+      "ordinal": 3
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "schedule.misc",
+        "para",
+        "text",
+        "citation"
+      ],
+      "byte": 119278,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "atidlm:link",
+      "file": "act_public_1871_24_en_2007-09-03.xml",
+      "id": "DLM615637",
+      "number": 3,
+      "ordinal": 33
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "schedule.forms",
+        "form",
+        "notes",
+        "history"
+      ],
+      "byte": 123653,
+      "category": "note missing",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1871_24_en_2007-09-03.xml",
+      "id": "DLM128972",
+      "number": 4,
+      "ordinal": 17
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "part",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 4256,
+      "category": "note identifiers differ",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1874_34_en_2007-09-03.xml",
+      "id": "DLM129604",
+      "number": 5,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 13588,
+      "category": "note identifiers differ",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1874_41_en_2007-09-03.xml",
+      "id": "DLM129670",
+      "number": 6,
+      "ordinal": 2
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "part",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 24904,
+      "category": "note titles differ",
+      "cohort": "P",
+      "element": "history-note",
+      "file": "act_public_1876_86_en_2021-10-28.xml",
+      "id": "DLM131938",
+      "number": 7,
+      "ordinal": 39
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 4922,
+      "category": "note identifiers differ",
+      "cohort": "P",
+      "element": "history-note",
+      "file": "act_public_1885_33_en_2018-11-12.xml",
+      "id": "DLM132651",
+      "number": 8,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "act",
+        "end",
+        "skeletons",
+        "skeleton.act",
+        "skeleton.act.body",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 76130,
+      "category": "note missing",
+      "cohort": "P",
+      "element": "history-note",
+      "file": "act_public_1885_33_en_2018-11-12.xml",
+      "id": "DLM6969903",
+      "number": 9,
+      "ordinal": 24
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 8099,
+      "category": "note dates differ",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1886_42_en_2007-09-03.xml",
+      "id": "DLM133418",
+      "number": 10,
+      "ordinal": 2
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "prov",
+        "prov.body",
+        "subprov",
+        "para",
+        "def-para",
+        "para",
+        "text",
+        "insertwords",
+        "citation"
+      ],
+      "byte": 2453,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "atidlm:link",
+      "file": "act_public_1896_21_en_2007-09-03.xml",
+      "id": "DLM624602",
+      "number": 11,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [],
+      "byte": 38,
+      "category": "file metadata differs",
+      "cohort": "P",
+      "element": "act",
+      "file": "act_public_1908_112_en_2013-07-01.xml",
+      "id": "DLM170781",
+      "number": 12,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "conv",
+        "conv.end",
+        "schedule.group",
+        "schedule",
+        "schedule.misc",
+        "para",
+        "text",
+        "citation"
+      ],
+      "byte": 1816374,
+      "category": "ref host differs",
+      "cohort": "N",
+      "element": "atidlm:link",
+      "file": "act_public_1924_55_en_2007-09-03.xml",
+      "id": "DLM681485",
+      "number": 13,
+      "ordinal": 508
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "schedule.amendments",
+        "schedule.amendments.group2",
+        "para",
+        "text",
+        "emphasis",
+        "citation"
+      ],
+      "byte": 184668,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "extref",
+      "file": "act_public_1931_32_en_2021-10-28.xml",
+      "id": "DLM5218604",
+      "number": 14,
+      "ordinal": 186
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "part",
+        "prov",
+        "prov.body",
+        "subprov",
+        "para",
+        "def-para",
+        "para",
+        "notes",
+        "history"
+      ],
+      "byte": 164981,
+      "category": "note provision differs",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_1955_94_en_2007-09-03.xml",
+      "id": "DLM293824",
+      "number": 15,
+      "ordinal": 18
+    },
+    {
+      "ancestors": [
+        "act",
+        "schedule.group",
+        "schedule",
+        "schedule.forms",
+        "form",
+        "form.body",
+        "signature-block",
+        "para",
+        "text",
+        "insertwords",
+        "citation"
+      ],
+      "byte": 1250879,
+      "category": "ref host differs",
+      "cohort": "P",
+      "element": "extref",
+      "file": "act_public_1981_35_en_2026-10-23.xml",
+      "id": "LMS1700082",
+      "number": 16,
+      "ordinal": 1684
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "prov",
+        "prov.body",
+        "subprov",
+        "para",
+        "amend",
+        "schedule",
+        "schedule.misc"
+      ],
+      "byte": 5134,
+      "category": "provision label differs",
+      "cohort": "P",
+      "element": "prov",
+      "file": "act_public_1998_115_en_2010-10-01.xml",
+      "id": "DLM18066",
+      "number": 17,
+      "ordinal": 10
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "part",
+        "prov",
+        "prov.body",
+        "subprov",
+        "para",
+        "amend",
+        "part",
+        "subpart",
+        "prov",
+        "notes",
+        "history"
+      ],
+      "byte": 153518,
+      "category": "note provision differs",
+      "cohort": "N",
+      "element": "history-note",
+      "file": "act_public_2004_83_en_2010-11-01.xml",
+      "id": "DLM3372764",
+      "number": 18,
+      "ordinal": 2
+    },
+    {
+      "ancestors": [
+        "act",
+        "body",
+        "part",
+        "prov",
+        "prov.body",
+        "subprov",
+        "para"
+      ],
+      "byte": 455251,
+      "category": "provision host differs",
+      "cohort": "P",
+      "element": "label-para",
+      "file": "act_public_2004_90_en_2026-02-17.xml",
+      "id": null,
+      "number": 19,
+      "ordinal": 1324
+    },
+    {
+      "ancestors": [
+        "act",
+        "front",
+        "preamble"
+      ],
+      "byte": 1123,
+      "category": "language record differs",
+      "cohort": "N",
+      "element": "preamble-block",
+      "file": "act_public_2005_84_en_2022-04-12B.xml",
+      "id": "DLM359214",
+      "number": 20,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "promulgation",
+        "issue-authority",
+        "citation"
+      ],
+      "byte": 9117,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "extref",
+      "file": "secondary-legislation_pco-drafted_1901_531_en_1901-06-14.xml",
+      "id": null,
+      "number": 21,
+      "ordinal": 2
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "signature-block",
+        "para",
+        "text",
+        "citation"
+      ],
+      "byte": 6263,
+      "category": "ref host differs",
+      "cohort": "N",
+      "element": "leg-title",
+      "file": "secondary-legislation_pco-drafted_1949_112_en_2007-09-03.xml",
+      "id": "DLM450288",
+      "number": 22,
+      "ordinal": 5
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "explnote",
+        "para",
+        "text",
+        "citation"
+      ],
+      "byte": 16428,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "extref",
+      "file": "secondary-legislation_pco-drafted_1958_46_en_1981-10-01.xml",
+      "id": null,
+      "number": 23,
+      "ordinal": 13
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "signature-block",
+        "para"
+      ],
+      "byte": 11604,
+      "category": "provision host differs",
+      "cohort": "N",
+      "element": "label-para",
+      "file": "secondary-legislation_pco-drafted_1970_84_en_1970-02-05.xml",
+      "id": null,
+      "number": 24,
+      "ordinal": 1
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "schedule.group",
+        "schedule",
+        "schedule.forms",
+        "form",
+        "form.body",
+        "para",
+        "text",
+        "struckoutwords",
+        "citation"
+      ],
+      "byte": 30223,
+      "category": "ref host differs",
+      "cohort": "N",
+      "element": "extref",
+      "file": "secondary-legislation_pco-drafted_1999_238_en_2013-07-01.xml",
+      "id": null,
+      "number": 25,
+      "ordinal": 47
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "explnote",
+        "para",
+        "table",
+        "tgroup",
+        "tbody",
+        "row",
+        "entry",
+        "citation"
+      ],
+      "byte": 45544,
+      "category": "ref site differs",
+      "cohort": "N",
+      "element": "atidlm:link",
+      "file": "secondary-legislation_pco-drafted_2008_180_en_2008-06-25.xml",
+      "id": "DLM1415961",
+      "number": 26,
+      "ordinal": 13
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "schedule.group",
+        "schedule",
+        "schedule.forms",
+        "form",
+        "form.body",
+        "signature-block",
+        "para"
+      ],
+      "byte": 43066,
+      "category": "provision host differs",
+      "cohort": "N",
+      "element": "label-para",
+      "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+      "id": null,
+      "number": 27,
+      "ordinal": 76
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "schedule.group",
+        "schedule",
+        "schedule.forms",
+        "form",
+        "form.body",
+        "para",
+        "label-para",
+        "para",
+        "text",
+        "insertwords",
+        "citation"
+      ],
+      "byte": 1892674,
+      "category": "id missing",
+      "cohort": "R",
+      "element": "quote.in",
+      "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+      "id": "DLM6955623",
+      "number": 28,
+      "ordinal": 4816
+    },
+    {
+      "ancestors": [
+        "regulation",
+        "end",
+        "explnote"
+      ],
+      "byte": 246408,
+      "category": "language record differs",
+      "cohort": "N",
+      "element": "explnote.subhead2",
+      "file": "secondary-legislation_pco-drafted_2023_210_en_2023-08-28.xml",
+      "id": null,
+      "number": 29,
+      "ordinal": 604
+    }
+  ],
+  "notice": "Structural checks only, never legal advice."
+}
