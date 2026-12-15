@@ -950,6 +950,15 @@ def parse_instrument(
                 ]
             if el.get("id"):
                 add_target(el, tag, child_state, label)
+            if not label:
+                # An element that carries no number of its own holds its own
+                # list: two unnumbered subprovisions introduce two separate
+                # (a), (b) lists, not one list that repeats (Astra's request
+                # 3 at fcf050a). Its own record keeps the enclosing scope.
+                scope_seq[0] += 1
+                child_state = replace(
+                    child_state, scope=child_state.scope + (f"unnumbered:{el.get('id') or scope_seq[0]}",)
+                )
         elif el.get("id"):
             add_target(el, tag, child_state, direct_text(el, "label"))
         walk_children(el, child_state, children_target, stack2)

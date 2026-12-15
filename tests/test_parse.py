@@ -829,6 +829,42 @@ class ParseTests(unittest.TestCase):
         self.assertNotIn("2/1/jm", {row["path"] for row in rows})
         self.assertNotIn("11/2/gd", {row["path"] for row in rows})
 
+    def test_lists_under_separate_unnumbered_subprovisions_are_separate(self):
+        # Astra's request 3 at fcf050a, the negative control: two unnumbered
+        # subprovisions that introduce separate (a), (b) lists ("Loans:",
+        # "Powers:") are two lists, not one list numbered twice; so are the
+        # subclauses of an unnumbered clause and the clauses after it. A
+        # label repeated inside one unnumbered subprovision is still a
+        # duplicate.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="S5"><label>5</label><prov.body>
+                  <subprov><label/><para><text>Loans:</text>
+                    <label-para><label>a</label><para><text>one</text></para></label-para>
+                    <label-para><label>b</label><para><text>two</text></para></label-para>
+                  </para></subprov>
+                  <subprov><label/><para><text>Powers:</text>
+                    <label-para><label>a</label><para><text>three</text></para></label-para>
+                    <label-para><label>b</label><para><text>four</text></para></label-para>
+                    <label-para><label>b</label><para><text>five</text></para></label-para>
+                  </para></subprov>
+                </prov.body></prov>
+                <prov id="S3"><label/><prov.body>
+                  <subprov><label>2(1)</label><para><text>Old instruments.</text></para></subprov>
+                  <subprov><label>2</label><para><text>Instrument includes an award.</text></para></subprov>
+                </prov.body></prov>
+                <prov id="S4"><label>2</label><prov.body><para><text>Intestacy.</text></para></prov.body></prov>
+              </body>
+            </act>
+            """
+        )
+        rows = defect_lists([document])["duplicate_labels"]
+        self.assertEqual([(row["path"], row["kind"]) for row in rows], [("5/b", "live")])
+        self.assertEqual(rows[0]["cascade"], [])
+
     def test_insertwords_in_live_text_is_host_text(self):
         # AUDIT-4 item 6. In a consolidation, <insertwords> marks words a past
         # amendment inserted into live text: a reference in them is the

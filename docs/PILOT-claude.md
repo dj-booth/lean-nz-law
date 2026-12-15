@@ -1585,3 +1585,52 @@ Both fail on the code before this item. Tests: 73/73. The synthetic
 fixture's normalized JSON gains `note_amending_legs` on its one
 amending-provision link, and the fixture report gains `named_by`. `Gen/*`
 is unchanged: history links are not Lean claims.
+
+## Astra's request 3 (fcf050a): lists under unnumbered subprovisions
+
+### What changed
+
+An element that could carry a number but carries none (a `subprov` or
+`prov` with an empty label, for example) now starts its own numbering
+space for what it holds. Two unnumbered subprovisions that introduce
+separate (a), (b) lists ("Loans:", "Powers:") are two lists, not one
+list numbered twice. The element's own record keeps the enclosing
+scope, so two id-bearing wrappers with no label are still grouped as
+`unlabelled`. A label repeated inside one unnumbered subprovision is
+still a duplicate. This is the negative control Astra's request 3 asks
+for. Astra counted the Local Legislation Act 1932–33 s 30 lists as a tool
+error of this kind.
+
+### Effect
+
+- **25 pilot Acts:** no change in rows or kinds (72 = 0 live + 61 + 11).
+  Two Employment Relations Act rows (s 31(aa), s 80(bb), both reused
+  after repeal) gain an `unnumbered:` step in their scope. The generated
+  Lean is byte-identical (57 files compared).
+- **Whole corpus** (`docs/review/dup_corpus.py`, rows joined by file,
+  context, language, label path and ids): 1,134 rows become 1,091. 43
+  live rows go, and nothing else changes kind (4 note-mark rows are
+  regrouped, still 148). Live: 228 → **185** over all 8,889 read files,
+  31 → **24** in the 1,281 gate-admitted files. Checked by hand among the
+  admitted files: the Ngāti Rāhiri Tumutumu Claims Settlement Act 2026
+  s 10 apology lists (an English and an untagged parallel list, each
+  under its own unnumbered subprovision), and a 1970 Act's Schedule 3,
+  whose unnumbered clause holds subclauses labelled "2(1)" and "2" that
+  had collided with clauses 2 and 3.
+- **Astra's 20 hand-checked groups:** the 6 true duplicates stay `live`.
+  Of the 11 tool errors, 5 are no longer live (the Local Legislation Act
+  1932–33 s 30 lists now). The 6 left are the Law Reform Act 1936
+  long-title list, the Māori Television Service recitals, the Building
+  Regulations "Clause" labels, the National Provident Fund order's
+  (a)s, the Employment Court "To" lines and the Overseas Investment 2018
+  explanatory note. All but the Law Reform Act are in files the gate
+  refuses. Request 1 (a separate numbering space for long titles and
+  explanatory notes) is not done; it is the next step for these.
+
+### Tests
+
+`test_lists_under_separate_unnumbered_subprovisions_are_separate`: two
+lists under unnumbered subprovisions, and the subclauses of an unnumbered
+clause beside a clause 2, are not duplicates; a (b) repeated within one
+unnumbered subprovision is one `live` row with no cascade. It fails on
+the parser before this change. Tests: 74/74.
