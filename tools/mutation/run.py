@@ -155,7 +155,7 @@ def prepare(root):
     return companion, cases
 
 
-def report(root, companion, temp):
+def report(root, companion, temp, pipeline=ROOT):
     with tempfile.TemporaryDirectory(dir=temp) as work:
         folder = Path(work)
         source = folder / "xml"
@@ -167,7 +167,7 @@ def report(root, companion, temp):
             ("ingest", source, "norm", ["--classification", "pco"]),
             ("report", folder / "norm", "rep", []),
         ]:
-            subprocess.run([sys.executable, str(ROOT / "tools" / (script + ".py")),
+            subprocess.run([sys.executable, "-B", str(pipeline / "tools" / (script + ".py")),
                             str(src), "-o", str(folder / dest), *extra],
                            check=True, timeout=180, stdout=subprocess.DEVNULL)
         return json.loads((folder / "rep/report.json").read_text(encoding="utf-8"))
@@ -215,13 +215,13 @@ def compare(number, before, after, injected):
     return [f"M{number}", desc, injected, caught, missed, why]
 
 
-def run(xml, out):
+def run(xml, out, pipeline=ROOT):
     root = ET.parse(xml).getroot()
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         companion, cases = prepare(root)
-        baseline = report(root, companion, tmp)
+        baseline = report(root, companion, tmp, pipeline)
         for i, (edits, count) in enumerate(cases, 1):
             originals = []
             for node, key, value in edits:
@@ -230,7 +230,7 @@ def run(xml, out):
                     node.set(key, value)
                 else:
                     node.text = value
-            result = report(root, companion, tmp) if edits else baseline
+            result = report(root, companion, tmp, pipeline) if edits else baseline
             for node, key, value in originals:
                 if not key:
                     node.text = value
@@ -249,9 +249,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--xml", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--pipeline", type=Path, default=ROOT, help="directory containing tools/ingest.py and tools/report.py")
     args = parser.parse_args()
     try:
-        rows = run(args.xml or default_xml(), args.out)
+        rows = run(args.xml or default_xml(), args.out, args.pipeline)
     except (ValueError, OSError, ET.ParseError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
     print("id | description | injected | caught | missed | why")
