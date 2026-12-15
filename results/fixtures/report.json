@@ -218,8 +218,10 @@
       "all-repealed": 0,
       "alternatives": 0,
       "live": 1,
+      "note-mark": 0,
       "parallel-text": 0,
-      "reused-after-repeal": 0
+      "reused-after-repeal": 0,
+      "unlabelled": 0
     },
     "expired_provision_refs": 0,
     "external_unverified_by_reason": {

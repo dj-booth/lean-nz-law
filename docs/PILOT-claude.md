@@ -569,7 +569,10 @@ with the `head6` rule.
 
 All 8,890 corpus files with this commit's parser (1 refused):
 1,134 rows. 412 are live (in 112 files), 459 reused after repeal, 50 all
-repealed, and 213 parallel text. (Scratch: `work2/run4/dup_corpus.py`.)
+repealed, and 213 parallel text. (Scratch: `work2/run4/dup_corpus.py`, now
+`docs/review/dup_corpus.py`.) These counts are re-stated under AUDIT-4
+item 1 below: note marks and unlabelled wrappers are no longer live, and
+228 rows are.
 
 The groups AUDIT-A2 hand-checked:
 
@@ -1097,3 +1100,118 @@ three things:
 The fixture report was regenerated; the only change is the new zero row.
 
 Tests: 63/63.
+
+## AUDIT-4 item 1: duplicate labels finished (note marks, Astra's M27 to M30, the corpus script)
+
+### Where the work is
+
+The duplicate-label code went in with the watchdog's WIP save c88297e. It
+was re-checked and committed with its own message in fcf050a ("Key
+duplicate labels by language and numbering scope; one finding per
+number"). History is not rewritten, so c88297e stays in the log, and
+fcf050a is the commit that describes it. This item adds what AUDIT-4 asked
+for on top of it. The pilot target holds: **72 rows = 0 live + 61 reused
+after repeal + 11 all repealed.**
+
+### What changed
+
+- **Note marks are not list numbers.** A duplicate group whose label is a
+  note mark is kind `note-mark`, not `live`. A note mark is a label that
+  starts with an asterisk or a dagger (`*1`, `*(a)`, `†3`), or a checkbox,
+  bullet or dash used alone (`□`, `•`, `—`, `–`, `-`). The predicate is
+  Astra's, word for word (`review_duplicates.classify` at 8600dd4), so the
+  two tools count the same rows. A quoted number (`“1`) and a bracketed
+  numeral (`(ii)`) are still numbers.
+- **Unlabelled wrappers number nothing.** A `prov` with an id and an empty
+  label is kept as a provision record (it is a reference target), but it
+  carries no number. A group in which fewer than two copies carry a label
+  of their own is kind `unlabelled`. This is Astra's request 2 at fcf050a
+  ("excluding empty direct labels from counts of repeated numbers"). The
+  Age of Majority Act 1970 schedule is an example.
+- Both kinds are tested first, before `parallel-text`, `alternatives` and
+  the status kinds. Their rows stay listed with their cascades, for review.
+  They are not counted as live. `duplicate_labels_by_kind` has two new
+  keys.
+- **The corpus script is in the repository**: `docs/review/dup_corpus.py`
+  (it was `work2/run4/dup_corpus.py`). It runs the parser and the
+  duplicate check on one file at a time. It tries each file with the
+  fail-closed vocabulary gate first and, if the gate refuses it for
+  unseen markup, again without the gate, the way the corpus index reads
+  it. So one run gives the counts both ways. It writes every row, with
+  its file name, to a JSON file outside the repository: names and ids, no
+  XML.
+
+### 25 pilot Acts
+
+Duplicate labels: 72 = 0 live + 61 reused after repeal + 11 all repealed;
+0 note-mark, 0 unlabelled, 0 parallel text, 0 alternatives. No pilot group
+has a note-mark or empty label. Against the previous report, the only
+change is the two new zero keys in the summary. The normalized JSON and
+`Gen/*` are unchanged, so no Lean build was needed.
+
+### Whole corpus, re-stated
+
+```
+python3 docs/review/dup_corpus.py ~/lean-nz-law-context/corpus/xml <scratch>/dup-corpus.json
+```
+
+110 s on this Mac. 8,890 files: 8,889 read, 1 refused even without the
+gate (secondary-legislation_pco-drafted_2016_225, the `quote.in` with an
+`href`), and 1,281 admitted by the gate.
+
+| Kind | All 8,889 read files, before (c88297e code) | All 8,889, now | 1,281 gate-admitted files, before | 1,281 gate-admitted, now |
+|---|---:|---:|---:|---:|
+| live | 412 | **228** | 49 | **31** |
+| reused after repeal | 459 | 459 | 277 | 277 |
+| all repealed | 50 | 49 | 34 | 34 |
+| parallel text | 213 | 213 | 149 | 149 |
+| alternatives | 0 | 2 | 0 | 1 |
+| note-mark | — | 148 | — | 2 |
+| unlabelled | — | 35 | — | 15 |
+| **rows** | **1,134** | **1,134** | **509** | **509** |
+
+The rows are the same 1,134 groups as before, joined by file, context,
+language, scope and ids. Only their kinds moved:
+
+| From | To | Rows |
+|---|---|---:|
+| live | note-mark | 148 |
+| live | unlabelled | 34 |
+| all repealed | unlabelled | 1 (act_public_2002_40: two repealed wrappers with no label) |
+| live | alternatives | 2 (Public Bodies Leases Act 1969 Sch 1 cl 17; Family Court Rules 2002 form clause 7, a file the gate refuses) |
+
+Both of the first two counts equal Astra's at fcf050a: 148 note-mark rows
+under the same predicate, and 34 live rows that Astra files as
+"unlabelled provision".
+
+The 228 live rows are in 80 files (112 before). By rough location: 91 in
+the body, 73 in forms, 57 in schedules, 4 in a preamble and 3 in a table
+cell. Only 31 are in files the gate admits (16 files).
+
+### Astra's 20 hand-checked groups (REVIEW-CLAUDE-fcf050a), now
+
+| Astra's verdict | Groups | Now |
+|---|---:|---|
+| true duplicate | 6 | all 6 still `live` (Summary Proceedings Act 1957 s 2(1)(jn), Family Court Act 1980 s 11(1)(gd), Medicines Act 1981 s 5A, Charities Act 2005 s 31(5), Local Electoral Amendment Act 2006 s 1, Electricity (Safety) Regulations 2010 r 30) |
+| tool error | 11 | 4 no longer live: Sharemilking Agreements Act 1937 (`•`), Oranga Tamariki Rules 1989 (`*1`) and Mental Health (Forms) Regulations 1992 (`□`) are `note-mark`; Age of Majority Act 1970 is `unlabelled`. 7 stay `live`; 6 of them are in files the gate refuses (the Local Legislation Act 1932–33 lists, Māori Television Service recitals, the Building Regulations 1992 "Clause" labels, the National Provident Fund order of 1993 (its pursuant paragraph and its explanatory note each have an (a)), the Employment Court "To" lines, the Overseas Investment 2018 explanatory note). The 7th is the Law Reform Act 1936, whose long-title list collides with section 1. |
+| undetermined | 3 | Public Bodies Leases Act 1969 cl 17 is `alternatives`; Extradition Regulations 1999 `*1` is `note-mark`; Family Proceedings Rules 1981 form 1 stays `live` (the gate refuses the file) |
+
+So no true duplicate is lost, and the rule removes the marker class
+without touching numbers.
+
+### Tests
+
+- `test_astra_m27_to_m30_language_and_cascade` runs Astra's own probe
+  documents through the parser and the duplicate check, in several
+  orders. M27: an English and a Māori section 1 are no duplicate. M28: two
+  Māori section 1s are one group. M29: with English, Māori and English,
+  the group is the two English ids, whichever language comes first. M30: a
+  section number used twice, with a subsection 1 under each, is one
+  finding, and the subsections are its cascade.
+- `test_note_marks_and_unlabelled_wrappers_are_not_list_numbers`: `□`,
+  `*1` and `†3` used twice are `note-mark`; two id-bearing wrappers with no
+  label are `unlabelled` and stay reference targets; a quoted `“1` and a
+  section number used twice stay `live`.
+
+Tests: 65/65 (63 before). The committed fixture report gains the two zero
+rows.

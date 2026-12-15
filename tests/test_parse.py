@@ -559,7 +559,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(summary["duplicate_labels"], 2)
         self.assertEqual(summary["duplicate_labels_by_kind"],
                          {"live": 1, "reused-after-repeal": 1, "all-repealed": 0, "parallel-text": 0,
-                          "alternatives": 0})
+                          "alternatives": 0, "note-mark": 0, "unlabelled": 0})
         # head6 is a structural target like head1-head5.
         self.assertIn("ALT-B", {target["id"] for target in document["targets"]})
 
@@ -700,6 +700,83 @@ class ParseTests(unittest.TestCase):
             [("body", "2", ["S2", "S2-DUP", "S2-ALT"], "live"), ("sch1", "17", ["C17", "C17-ALT"], "alternatives")],
         )
         self.assertEqual(lists["summary"]["duplicate_labels_by_kind"]["alternatives"], 1)
+
+    def test_astra_m27_to_m30_language_and_cascade(self):
+        # The same documents as Astra's probes M27-M30 (codex/astra-tooling
+        # tools/mutation/review.py): sections labelled 1 in English (en-NZ)
+        # and Māori (mi-NZ), in the order given, run through the parser and
+        # the duplicate check.
+        def labels(languages, child=""):
+            body = "".join(
+                f'<prov id="DLM{number}" xml:lang="{lang}"><label>1</label>{child}</prov>'
+                for number, lang in enumerate(languages, 41)
+            )
+            document = parse_instrument(f'<act id="DLM4"><body>{body}</body></act>', "4.xml", classification="pco")
+            return defect_lists([document])["duplicate_labels"]
+
+        en, mi = "en-NZ", "mi-NZ"
+        # M27: a bilingual pair is not a duplicate.
+        self.assertEqual(labels([en, mi]), [])
+        self.assertEqual(labels([mi, en]), [])
+        # M28: a same-language collision survives.
+        self.assertEqual([row["ids"] for row in labels([mi, mi])], [["DLM41", "DLM42"]])
+        self.assertEqual([row["ids"] for row in labels([en, en])], [["DLM41", "DLM42"]])
+        # M29: a mixed triple isolates the two ids of one language, in any order.
+        self.assertEqual([(row["ids"], row["lang"]) for row in labels([en, mi, en])], [(["DLM41", "DLM43"], en)])
+        self.assertEqual([(row["ids"], row["lang"]) for row in labels([mi, en, mi])], [(["DLM41", "DLM43"], mi)])
+        self.assertEqual([(row["ids"], row["lang"]) for row in labels([mi, en, en])], [(["DLM42", "DLM43"], en)])
+        # M30: one parent collision with matching children counts once; the
+        # children are its cascade.
+        rows = labels([en, en], "<subprov><label>1</label></subprov>")
+        self.assertEqual([(row["path"], row["kind"], row["cascade"]) for row in rows], [("1", "live", ["1/1"])])
+        rows = labels([en, mi, en], "<subprov><label>1</label></subprov>")
+        self.assertEqual([(row["ids"], row["cascade"]) for row in rows], [(["DLM41", "DLM43"], ["1/1"])])
+
+    def test_note_marks_and_unlabelled_wrappers_are_not_list_numbers(self):
+        # AUDIT-4 item 1, Astra's request 2 at fcf050a. A note mark ("*1",
+        # "†3") or a checkbox used twice is not a number used twice, and nor
+        # are two id-bearing wrappers with no label. Their groups stay listed,
+        # under their own kinds, and are not live. A quoted number ("“1") is
+        # still a number.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="S1"><label>1</label><prov.body><para><text>Tick one:</text>
+                  <label-para id="C1"><label>&#9633;</label><para><text>the patient</text></para></label-para>
+                  <label-para id="C2"><label>&#9633;</label><para><text>the guardian</text></para></label-para>
+                  <label-para id="N1"><label>*1</label><para><text>A notice is filed.</text></para></label-para>
+                  <label-para id="N2"><label>*1</label><para><text>The time has expired.</text></para></label-para>
+                  <label-para id="D1"><label>&#8224;3</label><para><text>x</text></para></label-para>
+                  <label-para id="D2"><label>&#8224;3</label><para><text>y</text></para></label-para>
+                  <label-para id="Q1"><label>&#8220;1</label><para><text>quoted</text></para></label-para>
+                  <label-para id="Q2"><label>&#8220;1</label><para><text>quoted again</text></para></label-para>
+                </para></prov.body></prov>
+                <prov id="W1"><label/><prov.body><para><text>Wrapper.</text></para></prov.body></prov>
+                <prov id="W2"><label/><prov.body><para><text>Wrapper.</text></para></prov.body></prov>
+                <prov id="S2"><label>2</label><prov.body><para><text>A.</text></para></prov.body></prov>
+                <prov id="S2-DUP"><label>2</label><prov.body><para><text>B.</text></para></prov.body></prov>
+              </body>
+            </act>
+            """
+        )
+        lists = defect_lists([document])
+        self.assertEqual(
+            [(row["path"], row["ids"], row["kind"]) for row in lists["duplicate_labels"]],
+            [
+                ("1/□", ["C1", "C2"], "note-mark"),
+                ("1/*1", ["N1", "N2"], "note-mark"),
+                ("1/†3", ["D1", "D2"], "note-mark"),
+                ("1/“1", ["Q1", "Q2"], "live"),
+                ("", ["W1", "W2"], "unlabelled"),
+                ("2", ["S2", "S2-DUP"], "live"),
+            ],
+        )
+        by_kind = lists["summary"]["duplicate_labels_by_kind"]
+        self.assertEqual((by_kind["live"], by_kind["note-mark"], by_kind["unlabelled"]), (2, 3, 1))
+        # The wrappers are still reference targets.
+        self.assertTrue({"W1", "W2"} <= {target["id"] for target in document["targets"]})
 
     def test_references_outside_labelled_provisions_are_host_at_their_container(self):
         # Review N02, AUDIT-1 A6, AUDIT-3 item 1: a reference in a schedule's

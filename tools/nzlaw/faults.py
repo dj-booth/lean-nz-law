@@ -671,22 +671,58 @@ def statuses_agree(resolved: dict, instrument: dict, index: CorpusIndex | None =
 LIVE_STATUSES = {"live", "not-in-force"}
 
 
-DUPLICATE_KINDS = ("live", "reused-after-repeal", "all-repealed", "parallel-text", "alternatives")
+DUPLICATE_KINDS = ("live", "reused-after-repeal", "all-repealed", "parallel-text", "alternatives", "note-mark",
+                   "unlabelled")
+
+# A label that marks an item instead of numbering it (AUDIT-4 item 1): a note
+# mark ("*1", "†3", "*(a)": a form's "delete what does not apply" or note
+# marker), or a checkbox, bullet or dash used alone ("□", "•", "—"). This is
+# Astra's predicate (codex/astra-tooling 8600dd4, review_duplicates.classify),
+# so the two tools count the same rows. Quoted numbers ("“1") and bracketed
+# numerals ("(ii)") stay numbers.
+NOTE_MARK = re.compile(r"^(?:[*†‡]|[□•—–-]$)")
 
 
-def duplicate_kind(statuses: list[str], runs: list | None = None, alternatives: list | None = None) -> str:
-    """``live``: two or more copies are live (or not yet in force), a real
-    duplicate number. ``reused-after-repeal``: one copy is live and the rest
-    are repealed or expired, so the number was used again after a repeal.
-    ``all-repealed``: no copy is live. ``parallel-text``: each copy is in a
+def is_note_mark(label: str) -> bool:
+    """True for a label that is a mark, not a list number."""
+
+    return bool(NOTE_MARK.match(label or ""))
+
+
+def duplicate_kind(
+    statuses: list[str],
+    runs: list | None = None,
+    alternatives: list | None = None,
+    labels: list[str] | None = None,
+) -> str:
+    """What the copies of one duplicated key are, first match wins.
+
+    ``unlabelled``: fewer than two copies carry a label of their own. A
+    ``prov`` wrapper with an id and an empty label is a record (it is a
+    reference target), but it numbers nothing, so no number is used twice
+    (Astra's request 2 at fcf050a: the Age of Majority Act 1970 schedule).
+    ``note-mark``: the label is a mark, not a list number (``is_note_mark``).
+    Both stay listed, with their cascades, for review; neither is a live
+    duplicate number.
+    ``parallel-text``: each copy is in a
     different run of a container whose labels run S then S again, the
     shape of a Māori and an English text without xml:lang (the parser's
     ``parallel_run``); not a same-language duplicate (AUDIT-A2 section 4).
     ``alternatives``: every copy after the first follows the copy before it
     and a line that reads only "or" (the parser's ``alternative``), two
     versions of one clause to choose from, not a second clause with the
-    same number (Public Bodies Leases Act 1969 Sch 1 cl 17)."""
+    same number (Public Bodies Leases Act 1969 Sch 1 cl 17).
+    ``live``: two or more copies are live (or not yet in force), a real
+    duplicate number. ``reused-after-repeal``: one copy is live and the rest
+    are repealed or expired, so the number was used again after a repeal.
+    ``all-repealed``: no copy is live."""
 
+    if labels is not None:
+        own = [label for label in labels if label]
+        if len(own) < 2:
+            return "unlabelled"
+        if any(is_note_mark(label) for label in own):
+            return "note-mark"
     if runs and all(runs) and len(set(runs)) == len(runs):
         return "parallel-text"
     if alternatives and len(alternatives) >= 2 and all(alternatives[1:]):
@@ -716,7 +752,10 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
     cascade is one finding: a group whose scope has a duplicated ancestor
     in the same context and language is folded into the top-most one, and
     listed under its ``cascade``. Each finding says what its copies are
-    (``kind``, see ``duplicate_kind``).
+    (``kind``, see ``duplicate_kind``). A note mark ("*1", "†3", a
+    checkbox) or an empty label is not a list number: its rows are kept,
+    under the kinds ``note-mark`` and ``unlabelled``, and are not live
+    duplicates (AUDIT-4 item 1).
     """
 
     found = []
@@ -760,6 +799,8 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
                         statuses,
                         [prov.get("parallel_run") for prov in provs],
                         [bool(prov.get("alternative")) for prov in provs],
+                        # Records written before ``label`` existed are not read as unlabelled.
+                        [prov["label"] for prov in provs] if all("label" in prov for prov in provs) else None,
                     ),
                     "cascade": ["/".join(groups[child][0]["path"]) for child in roots[key]],
                 }
