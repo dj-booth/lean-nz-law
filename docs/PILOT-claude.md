@@ -426,7 +426,7 @@ pageref 101 (navigation).
 | … target id nowhere in the corpus | 736 | 4 named by history links, 732 unresolved |
 | … web address | 29 | |
 | … clash | 0 | |
-| shared ids touching a loaded Act | 74 | 43 decided by a host copy in a loaded Act (copies in amending Acts lose); 31 with no host copy anywhere (non-target elements in ITA 2007 and the Taxation (Limited Partnerships) Act 2008) |
+| shared ids touching a loaded Act | 74 | 43 decided by a host copy in a loaded Act (copies in amending Acts lose); 31 with no host copy anywhere: 30 in the Income Tax Act 2007 and Taxation (Limited Partnerships) Act 2008 pair (15 defined terms, 11 `ird.aids`, 2 cross-headings, 2 equations; non-target in ITA, unparsed in the refused 2008 file), and DLM5977537, a table that the Health and Safety at Work Act 2015 and the Fire and Emergency New Zealand Act 2017 both carry (corrected under AUDIT-4 item 5: this row first gave all 31 to the tax pair) |
 
 These match AUDIT-3: 5,161 "not in loaded corpus" = 4,425 in the corpus
 + 736 nowhere. The 159 rows that point at repealed or expired provisions of
@@ -434,8 +434,12 @@ unloaded instruments are AUDIT-A2's "Astra resolves … 149 as repealed"
 class. They stay unverified here because the instrument is not loaded, and
 they become findings on a full-corpus run.
 
-Lean claims are unchanged by the index on the pilot: 29,645 intref and
-1,452 extref claims, and identical fault lists with and without it.
+With and without the index, on the pilot: 29,645 intref and 1,452
+extref claims either way. Kernel claims and finding membership are
+unchanged; row metadata changed (the ERA dangling row's direction-mismatch
+reason and holder, and the unverified rows' reasons). (Wording corrected
+under AUDIT-4 item 5; it first said "identical fault lists", which holds
+for the claims and the rows on each list, not for every row's fields.)
 
 ### Hand check: the 4 history-link attributions
 
