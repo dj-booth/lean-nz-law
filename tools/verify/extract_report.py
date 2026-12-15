@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Stream a canonical v2 extract and recount structural findings. Never legal advice."""
+"""Stream a canonical v2 extract and recount structural findings. Never legal advice.
+
+The reader checks the 1 GiB peak RSS limit after the run. It imposes no cap during processing.
+"""
 import argparse
 from collections import Counter, defaultdict
 from itertools import groupby
@@ -21,6 +24,8 @@ INACTIVE = {"repealed", "expired"}
 PCO = re.compile(r"(?:DLM|LMS)[1-9][0-9]*")
 METRICS = ("cross_references", "live_sites", "dangling", "expired", "repealed",
            "unverified", "type_mismatch")
+DEFAULT_REVISION = "6094348"
+MATCH_SECTION_STATUS = {DEFAULT_REVISION: False, "73b17bf": True}
 
 
 def documents(source):
@@ -103,8 +108,10 @@ def add_targets(index, targets, source, root):
         index[ident] = (*index[ident], hit)
 
 
-def recount(source, corpus=None):
+def recount(source, corpus=None, *, revision=DEFAULT_REVISION):
     """Store compact owners and spill cross-references until forward targets are known."""
+    if revision not in MATCH_SECTION_STATUS:
+        raise ValueError("Unknown duplicate rule revision " + revision)
     index, roots, names = {}, set(), []
     paths = {p.name: p for p in inputs(corpus)} if corpus else None
     # XML changes only sparse facts absent from v2. Do not use it in the extract-only tally.
@@ -120,7 +127,7 @@ def recount(source, corpus=None):
             if paths is not None:
                 if filename not in paths:
                     raise ValueError("Missing XML input " + filename)
-                context = Context(paths.pop(filename))
+                context = Context(paths.pop(filename), match_section_status=MATCH_SECTION_STATUS[revision])
             for row in rows:
                 tag = row["type"]
                 counts[tag] += 1
@@ -193,10 +200,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("source", type=Path, help="manifest, shard directory or JSONL[.gz]")
     ap.add_argument("--corpus", type=Path, help="also resolve missing fields separately from the source XML")
+    ap.add_argument("--revision", choices=MATCH_SECTION_STATUS, default=DEFAULT_REVISION,
+                    help="duplicate rule with --corpus (default %(default)s). "
+                         "73b17bf also requires matching section container status")
     ap.add_argument("-o", "--out", type=Path)
     ap.add_argument("--expect", type=Path, help="compare the full deterministic result with a saved run")
     args = ap.parse_args()
-    report = recount(args.source, args.corpus)
+    report = recount(args.source, args.corpus, revision=args.revision)
     if args.expect and json.loads(args.expect.read_bytes()) != report:
         raise SystemExit("Changed extract report")
     payload = json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
@@ -204,8 +214,9 @@ def main():
         args.out.write_text(payload, encoding="utf-8")
     else:
         sys.stdout.write(payload)
-    print("Peak RSS in bytes", peak_bytes(), file=sys.stderr)
-    if peak_bytes() >= 2**30:
+    peak = peak_bytes()
+    print("Peak RSS in bytes", peak, file=sys.stderr)
+    if peak >= 2**30:
         raise SystemExit("Report reached the 1 GiB memory limit")
 
 

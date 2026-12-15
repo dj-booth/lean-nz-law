@@ -1,12 +1,12 @@
-# Recount of the 6094348 report
+# V2 recount at 6094348 and 73b17bf
 
-Structural checks only, never legal advice. The baseline is David’s 8,890-file reproduction at Claude `6094348da8aa8c273e9d74d14a9bcfc054eff7ed`. The historical `results/corpus/report-summary.json` at that pin covers only 8,889 loaded files. The comparison below uses the supplied 8,890-file numbers.
+Structural checks only, never legal advice. **David’s run on all 8,890 files** at Claude `6094348da8aa8c273e9d74d14a9bcfc054eff7ed` supplied the comparison figures in ASTRA10 C2. The historical `results/corpus/report-summary.json` at that pin lists 8,890 inputs but covers only 8,889 loaded files and records one refusal. The table uses David’s full run.
 
-[Extract alone](../../results/astra/brief10/extract-only.json) · [Same pass with XML evidence](../../results/astra/brief10/extract-report.json) · [Reader](../../tools/verify/extract_report.py) · [XML supplement](../../tools/verify/extract_context.py)
+[Extract alone](../../results/astra/brief10/extract-only.json) · [6094348 with XML](../../results/astra/brief10/extract-report.json) · [73b17bf with XML](../../results/astra/brief11/extract-report-73b17bf.json) · [Reader](../../tools/verify/extract_report.py) · [XML supplement](../../tools/verify/extract_context.py)
 
 **The v2 stream reproduces the cross-reference totals and the type-mismatch count exactly.** Some target IDs have no extract row carrying their scope or status. The separate XML-assisted count agrees with all the supplied numbers. The two runs preserve the extract-only result unchanged.
 
-| Measure | Claude | Extract alone | Difference | With XML | Result with XML |
+| Measure | David’s 6094348 run | Extract alone | Difference | With XML | Result with XML |
 |---|---:|---:|---:|---:|---|
 | Dangling | 342 | 296 | −46 | 342 | Equal |
 | ↳ Internal | 269 | 231 | −38 | 269 | Equal |
@@ -52,15 +52,33 @@ Four apparent clashes disappear. DLM1172927 also occurs as the target of Act 202
 | ref | The distinct leg-title hrefs of the qualifying enclosing NZ citation, or its unique candidate root ID | Resolves DLM202952’s attribution. Neighbouring rows alone do not establish common ancestry. |
 | provision | Numbering context and full scope, parallel-run identity and the alternative-clause flag | A schedule resets path. Separate schedules, definitions, forms, table cells, heading groups and restarted lists can have identical paths within a language. An intervening “or” is absent from v2. |
 
-The XML-assisted duplicate check groups by file, scope and language, then folds descendants into the highest repeated key. Host groups comprise **141 live, 466 reused after repeal, 49 all repealed, 213 parallel text, 2 alternatives, 146 note marks and 35 unlabelled**. The separate non-operative class has two live groups and three note marks. The stream by itself does not justify a duplicate-label count by kind.
+## Duplicate labels by revision
+
+The XML-assisted check groups by file, scope and language, then folds descendants into the highest repeated key. The stream alone lacks the container information for this classification. The revision switch selects the rule for matching section runs across containers. Both rules handle repeated halves within a container identically.
+
+| Host groups | `6094348` matching labels | `73b17bf` matching labels and effective container status |
+|---|---:|---:|
+| Live | 141 | 141 |
+| Reused after repeal | 466 | 477 |
+| All repealed | 49 | 49 |
+| Parallel text | 213 | 202 |
+| Alternatives | 2 | 2 |
+| Note mark | 146 | 146 |
+| Unlabelled | 35 | 35 |
+| **Total** | **1,052** | **1,052** |
+
+Claude’s `73b17bf11a5b7d42ea955cb91502558ec2ffb3c5` pairs runs only when the containers share a status, including inherited status. Eleven groups move from parallel text to reuse after repeal. They are sections 186JA–186JI of the Fisheries Act 1996 and sections 79–80 of the Local Government (Auckland Council) Act 2009. Their labels and IDs match Claude’s `results/review/parallel-status.json` at that revision. Both recounts retain two live groups and three note marks in non-operative matter. All reference counts are unchanged.
+
+As a cross-check, Claude’s `results/corpus/report-summary.json` loads all 8,890 files at `717b9d5`, `73b17bf` and the reviewed tip `04ed90c`. The parent `717b9d5` matches the first column of counts. The other two revisions match the second.
 
 ## Reproduction
 
-Use either v2 shard directory or the single JSONL from [the v2 replay](EXTRACT-V2.md#reproduction) for SOURCE. C is the offline corpus directory. The reader compares the deterministic data and separately enforces a peak below 1 GiB.
+Use either v2 shard directory or the single JSONL from [the v2 replay](EXTRACT-V2.md#reproduction) for SOURCE. C is the offline corpus directory. The default rule is `6094348`. The switch affects only the XML-assisted duplicate check. The reader checks peak RSS **after the run** and exits unsuccessfully at 1 GiB or above. It imposes no memory cap during processing.
 
 ```sh
 python3 -B tools/verify/extract_report.py "$SOURCE" --expect results/astra/brief10/extract-only.json
-python3 -B tools/verify/extract_report.py "$SOURCE" --corpus "$C" --expect results/astra/brief10/extract-report.json
+python3 -B tools/verify/extract_report.py "$SOURCE" --corpus "$C" --revision 6094348 --expect results/astra/brief10/extract-report.json
+python3 -B tools/verify/extract_report.py "$SOURCE" --corpus "$C" --revision 73b17bf --expect results/astra/brief11/extract-report-73b17bf.json
 ```
 
-The two inputs gave identical deterministic reports. On macOS the 788 Claude shards took 39.28 seconds and **303,742,976 bytes** peak RSS for the extract alone. Including XML took 105.30 seconds and **358,121,472 bytes**. The single Astra JSONL peaked at 301,547,520 and 414,547,968 bytes respectively. The shard runs used `/usr/bin/time -l`. Its final clock-rate query was denied, so the byte measurements use the child’s `resource.getrusage` and the parent’s `wait4`, which agreed on both runs. Even the highest observation is below 40% of 1 GiB.
+In the original `6094348` run the two inputs gave identical deterministic reports. On macOS the 788 Claude shards took 39.28 seconds and **303,742,976 bytes** peak RSS for the extract alone. Including XML took 105.30 seconds and **358,121,472 bytes**. The single Astra JSONL peaked at 301,547,520 and 414,547,968 bytes respectively. The shard runs used `/usr/bin/time -l`. Its final clock-rate query was denied, so the byte measurements use the child’s `resource.getrusage` and the parent’s `wait4`, which agreed on both runs. Even the highest observation is below 40% of 1 GiB.

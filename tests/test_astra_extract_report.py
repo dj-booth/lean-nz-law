@@ -78,6 +78,31 @@ class ExtractReportTests(unittest.TestCase):
         self.assertEqual(duplicate_kind([("1", "expired", 0, False), ("1", "repealed", 1, False)]),
                          "parallel-text")
 
+    def test_section_runs_use_effective_container_status_at_73b17bf(self):
+        sections = "<prov><label>1</label></prov><prov><label>2</label></prov>"
+        live = f"<subpart>{sections}</subpart>"
+        repealed = f'<subpart deletion-status="repealed">{sections}</subpart>'
+        inherited = f'<part deletion-status="revoked">{live}</part>'
+        # Child deletions do not change the status of their enclosing subpart.
+        deleted_children = live.replace("<prov>", '<prov deletion-status="repealed">')
+        out = sample(self.folder, {
+            "a": f"<act>{live}{repealed}</act>",
+            "b": f"<act>{inherited}{live}</act>",
+            "c": f"<act>{live}{live}</act>",
+            "d": f"<act>{repealed}{inherited}</act>",
+            "e": f"<act><part>{sections}{sections}</part></act>",
+            "f": f"<act>{live}{deleted_children}</act>",
+            "g": f'<act>{repealed}<subpart deletion-status="expired">{sections}</subpart></act>',
+        })
+        original = recount(out, self.folder)
+        self.assertEqual(original, recount(out, self.folder, revision="6094348"))
+        self.assertEqual(original["duplicate_labels_with_xml"]["host"], {"parallel-text": 14})
+        updated = recount(out, self.folder, revision="73b17bf")
+        self.assertEqual(updated["duplicate_labels_with_xml"]["host"],
+                         {"reused-after-repeal": 4, "parallel-text": 8, "all-repealed": 2})
+        with self.assertRaisesRegex(ValueError, "revision"):
+            recount(out, self.folder, revision="unknown")
+
     def test_ambiguous_external_and_local_copy(self):
         index = {"X": ((1, "live", False), (2, "repealed", False)), "Z": ()}
         self.assertEqual(resolve(index, 1, "external", "X"), ("unverified",))
@@ -110,4 +135,12 @@ class ExtractReportTests(unittest.TestCase):
                          dict(dangling=342, expired=109, repealed=8582, unverified=13608, type_mismatch=294,
                               cross_references=414195, live_sites=413333))
         self.assertEqual(sum(saved["with_xml"]["non_operative"]["cross_references"].values()), 383)
-        self.assertEqual(sum(saved["duplicate_labels_with_xml"]["host"].values()), 1052)
+        old = saved["duplicate_labels_with_xml"]["host"]
+        self.assertEqual(old, {"live": 141, "reused-after-repeal": 466, "all-repealed": 49,
+                               "parallel-text": 213, "alternatives": 2, "note-mark": 146, "unlabelled": 35})
+        updated = json.loads((folder.parent / "brief11/extract-report-73b17bf.json").read_bytes())
+        self.assertEqual(sum(old.values()), 1052)
+        saved["duplicate_labels_with_xml"]["host"] = {
+            **old, "reused-after-repeal": 477, "parallel-text": 202,
+        }
+        self.assertEqual(updated, saved)

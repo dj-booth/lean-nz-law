@@ -49,7 +49,8 @@ def duplicate_kind(members):
 class Context:
     """Link structural facts to the stream by ordinal, kind and identity in one file."""
 
-    def __init__(self, path):
+    def __init__(self, path, *, match_section_status=False):
+        self.match_section_status = match_section_status
         self.targets, self.corrections = {}, {}
         self.groups, self.runs = defaultdict(list), defaultdict(list)
         self.provisions, self.refs = [], []
@@ -102,7 +103,9 @@ class Context:
             for part in (children[:half], children[half:]):
                 self.runs["halves", labels[:half]].append(tuple(map(id, part)))
         elif len(labels) >= 2 and all(c.tag == "prov" for c in children):
-            self.runs["sections", labels].append(tuple(map(id, children)))
+            # The status belongs to the container, including any inherited deletion.
+            key = ("sections", status, labels) if self.match_section_status else ("sections", labels)
+            self.runs[key].append(tuple(map(id, children)))
 
         definition = restart = ()
         seen_list = False
