@@ -5488,6 +5488,17 @@ the two reports:
 `chain_diff.py` finds exactly the two rows above leaving, none arriving,
 and no row changed. Nothing else in the summary moved.
 
+Two committed files hold the rows:
+
+- `docs/review/chain_rows.py` rewrites
+  `results/corpus/amendment-chain-findings.jsonl.gz`: 1,513 rows become
+  1,511. 875ed88 left this file out, and the next commit adds it. Before
+  that, the committed file was byte-identical to the rows of the item 6
+  report.
+- `results/review/chain-binding.json` stays as bug 1's record of its 52
+  `identifier-mismatch` rows. It compares the reports from before and
+  after bug 1. Two of its rows, DLM195799 and DLM196187, are now bound.
+
 The expected counts were 50 identifier-mismatch rows and 2 confirmed by
 title. Both hold: the two are counted in `confirmed_by.title`, as notes and
 not as rows. A bound note gives a row only when a date disagrees, and
