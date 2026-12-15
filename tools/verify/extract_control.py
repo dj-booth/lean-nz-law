@@ -85,7 +85,7 @@ def control(source):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("extract", type=Path)
-    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-diff"))
+    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct"))
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     result = control(args.extract)

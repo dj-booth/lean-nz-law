@@ -1,10 +1,14 @@
 # Astra · Offline verification
 
-## ASTRA7 · Independent parser coverage
+## ASTRA9 · Canonical extract
 
-Structural checks only, never legal advice. [Full results, class counts and replay](ASTRA7.md) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Extract](../../results/astra/extract/extract-manifest.json) · [Comparison](../../results/astra/extract-diff/diff-summary.json)
+[Published v1 replay](ASTRA9.md) · [Astra manifest](../../results/astra/extract/manifest.json) · [Extract summary](../../results/astra/extract/extract-summary.json)
 
-Astra read all 8,890 files. Claude at `82bed04` accepted 8,889 and refused SR 2016/225 for an unread quote.in href. Coverage exceeded 8,800, so the DTD fallback stayed inactive. The offline ref at `406377f` still lacks the canonical extract and specification. The draft v1 adapter control shows **100% core agreement** and **13.7% agreement across all compared fields** (1,214 files).
+## ASTRA7 · Historical adapter control
+
+Structural checks only, never legal advice. [Full results, class counts and replay](ASTRA7.md) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Comparison](../../results/astra/extract-diff/diff-summary.json)
+
+Astra read all 8,890 files. Claude at `82bed04` accepted 8,889 and refused SR 2016/225 for an unread quote.in href. Coverage exceeded 8,800, so the DTD fallback stayed inactive. The earlier offline ref at `406377f` lacked the canonical extract and specification. The draft v1 adapter control shows **100% core agreement** and **13.7% agreement across all compared fields** (1,214 files).
 
 | Shared population | Findings |
 |---|---|

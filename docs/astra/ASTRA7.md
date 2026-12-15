@@ -1,5 +1,7 @@
 # ASTRA7 · Independent parser coverage
 
+**Historical adapter control at `41a4de9`.** Use [the published v1 replay](ASTRA9.md) for the current extract. The commands below use the tools and results from `41a4de9`.
+
 Structural checks only, never legal advice. The source is the offline PCO in-force snapshot of 14 December 2026. The 8,890 downloaded versions comprise 2,992 public Acts and 5,898 PCO-drafted instruments. The manifest's unavailable Electoral Amendment Regulations 2001 have no XML in this snapshot.
 
 **Core agreement is 100% of jointly accepted files. Agreement across all compared fields is 13.7%.** The largest difference is the enclosing site ID. The adapter exposes a narrower set of sites in Claude's normalized JSON. All 155,831 affected references still agree on reference ID, kind, href and site status.
@@ -19,7 +21,7 @@ Core fields cover ID kind and target class, provision identity, printed label, s
 
 The intervening corpus reconciliation at `5fcdf53` reports 8,889 joined files. The build report at `85be3cf` covers 17,794 modules. The `406377f` notes describe changed normalized citation fields, including `note_amending_legs`, which the adapter uses. The control stays pinned to its original ingest.
 
-[Extract summary](../../results/astra/extract/extract-summary.json) · [Extract manifest](../../results/astra/extract/extract-manifest.json) · [Adapter totals](../../results/astra/extract-diff/adapter-summary.json) · [Difference summary](../../results/astra/extract-diff/diff-summary.json) · [Difference manifest](../../results/astra/extract-diff/diff-manifest.json) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Source contexts](../../results/astra/extract-diff/review.json)
+[Adapter totals](../../results/astra/extract-diff/adapter-summary.json) · [Difference summary](../../results/astra/extract-diff/diff-summary.json) · [Difference manifest](../../results/astra/extract-diff/diff-manifest.json) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Source contexts](../../results/astra/extract-diff/review.json)
 
 ## Population and definitions
 
@@ -186,7 +188,7 @@ python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 
 The optional `--jsonl` output must be a new file. For local gzip pages omit `--check` and use fresh `-o` directories under the temporary directory. Review of a complete stored diff still works without `--diff-stream`. The original 29 checks passed on a fresh `git archive` of `0d10dbb` with its stored pages. A comparison without `--previous-refusals` omits the historical split. The source review is specific to this snapshot and adapter.
 
-### Direct comparison when the specification is published
+### ASTRA8 plan for the direct comparison (completed in [ASTRA9](ASTRA9.md))
 
 Reconcile names, keys, ordering and null conventions with the published specification before using the new output. The comparator checks the exact field names of the header and every row on each side independently. A missing or extra field stops the comparison with the source, line, record type and field names, even when both readers use the same unexpected spelling. Keep the adapter control intact. Compare the canonical output against the same Astra input with the same refusal baseline in a separate output directory, then report the changes in acceptance, class counts and shared-file agreement.
 

@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Outer join two draft v1 extracts. Missing means absent from Claude."""
+"""Outer join two v1 extracts. Missing means absent from Claude."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import groupby
 import json
 from pathlib import Path
 import sys
+from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verify.corpus import NOTICE
+from nzlaw.amend import text
+from verify.corpus import NOTICE, inputs
+from verify.extract import DLM, NON_OPERATIVE, PROVISIONS, is_reference, qname
 from verify.extract_adapter import REVISION as ADAPTER_REVISION
-from verify.extract_io import Shards, read_rows
+from verify.extract_io import Shards, read_rows, validate_fields
 
 ACCEPTANCE = "accepted-by-one-only"
 LANGUAGE = "language record differs"
@@ -20,7 +23,7 @@ SCOPE = "scope-choice"
 DISAGREEMENT = "true-disagreement"
 CAUSES = (GAP, SCOPE, DISAGREEMENT)
 FIELDS = {
-    "file": {"file metadata differs": ("work", "root", "root_id", "root_lang", "reasons")},
+    "file": {"file metadata differs": ("work", "root", "root_id", "root_lang", "lang", "reasons")},
     "id": {"id kind differs": ("kind",), "id class differs": ("class",)},
     "provision": {
         "provision identity differs": ("id", "kind"),
@@ -49,15 +52,6 @@ ROW_FIELDS = {kind: {"type", "ordinal", "file"}.union(*fields.values()) for kind
 ROW_FIELDS["file"].add("accepted")
 for record in ("id", "note"):
     ROW_FIELDS[record].add("id")
-
-
-def validate_fields(row, expected, location):
-    if not isinstance(row, dict):
-        raise ValueError(f"Expected a JSON object at {location}")
-    if row.keys() != expected:
-        missing = sorted(expected - row.keys())
-        extra = sorted(row.keys() - expected)
-        raise ValueError(f"Field name mismatch at {location}, missing {missing}, unexpected {extra}")
 
 
 def validated_rows(rows, source):
@@ -109,6 +103,32 @@ def cause(label, fields, left, right, adapter, refused):
         if left[field] == right[field][:len(left[field])]:
             return GAP
     return DISAGREEMENT
+
+
+def nonoperative_sites(path):
+    """Locate only the four reviewed host exclusions by document ordinal and identity."""
+    order, sites = Counter(), {}
+
+    def visit(node, context, in_link):
+        if not context:
+            if node.tag in NON_OPERATIVE:
+                context = node.tag
+            elif node.get("skeleton") == "yes":
+                context = "skeleton=yes"
+        kind = None
+        if is_reference(node, in_link):
+            kind = "ref"
+        elif node.tag in PROVISIONS and (node.tag == "prov" or text(node.find("label"))):
+            kind = "provision"
+        if kind:
+            order[kind] += 1
+            if context:
+                sites[kind, order[kind], qname(node.tag), node.get("id") or None] = context
+        for child in node:
+            visit(child, context, in_link or node.tag == DLM + "link")
+
+    visit(ET.parse(path).getroot(), None, False)
+    return sites
 
 
 def core_difference(kind, fields):
@@ -209,10 +229,12 @@ def baseline(path):
     return names
 
 
-def compare(claude, astra, out, previous=None, check=False, stream=None):
+def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=None):
     ch, left = open_extract(claude)
     ah, right = open_extract(astra)
     old = baseline(previous) if previous else None
+    paths = {p.name: p for p in inputs(corpus)} if corpus else {}
+    contexts = defaultdict(Counter)
     writer = Shards(out, "diff", check, stream)
     populations, cohorts = Counter(), defaultdict(counts)
     totals, both = counts(), counts()
@@ -227,6 +249,7 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
     affected_files = Counter()
     refused = defaultdict(list)
     for name, a, b in join(left, right):
+        sites = None
         seen = set()
         ca = a.get(("file", 1), {}).get("accepted", False)
         aa = b.get(("file", 1), {}).get("accepted", False)
@@ -255,6 +278,18 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
                 continue
             for label, fields in differences(kind, one, two):
                 reason = cause(label, fields, one, two, adapter and (common or gated), gated)
+                # Never infer scope from the direction of a direct host flip alone.
+                if (corpus and common and fields == ["host"] and one["host"] is True
+                        and two["host"] is False):
+                    if sites is None:
+                        sites = nonoperative_sites(paths[name])
+                    id_key = "ref_id" if kind == "ref" else "id"
+                    context = sites.get((kind, key, two["kind"], two[id_key]))
+                    if context and one["kind"] == two["kind"] and one[id_key] == two[id_key]:
+                        reason = SCOPE
+                        contexts[context][kind] += 1
+                    else:
+                        reason = DISAGREEMENT
                 by_cause[reason] += 1
                 class_causes[label][reason] += 1
                 seen.add(label)
@@ -289,6 +324,8 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
                    both_matched_keys=compared, fields_changed=fields_changed,
                    by_kind=kinds, refused=refused,
                    direction="Missing from Claude / extra in Claude. Each class counts once per key.")
+    if corpus:
+        summary["non-operative"] = contexts
     writer.finish(summary)
     if totals[UNKNOWN]:
         raise ValueError("Unclassified differences recorded")
@@ -299,13 +336,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("claude_extract", type=Path)
     ap.add_argument("astra_extract", type=Path)
-    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-diff"))
+    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct"))
     ap.add_argument("--previous-refusals", type=Path, help="1b280c2 results/corpus/refusals.json")
+    ap.add_argument("--corpus", type=Path, help="verify non-operative ancestry for host differences")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--jsonl", type=argparse.FileType("xb"), help="also emit a fresh temporary JSONL stream")
     args = ap.parse_args()
     result = compare(args.claude_extract, args.astra_extract, args.out, args.previous_refusals, args.check,
-                     args.jsonl)
+                     args.jsonl, args.corpus)
     print(NOTICE, result["populations"], result["counts_all"], result["cause"])
 
 

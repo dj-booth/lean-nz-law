@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project archived 82bed04 normalized JSON and its refusal list into draft v1.
+"""Project normalized JSON into v1 fields for the historical adapter control.
 
 Consumes output only. Never backfill missing fields from the other reader.
 """
@@ -36,20 +36,32 @@ def provisions(doc):
 
 
 def history(doc, ordered, stats):
-    """Use link identifiers only on a unique (href, title) match in both directions."""
-    links = defaultdict(list)
+    """Match a unique link in both directions, without treating hrefs as titles."""
+    links, cited = defaultdict(list), defaultdict(list)
     for ref in doc["refs"]:
-        legs = ref.get("note_amending_legs") or []
-        if ref.get("href") and len(legs) == 1 and "note_identifiers" in ref:
-            links[ref["href"], legs[0]].append(ref["note_identifiers"])
+        href = ref.get("href")
+        if not href or "note_identifiers" not in ref:
+            continue
+        if "note_amending_legs" in ref:
+            legs = ref["note_amending_legs"] or []
+            if len(legs) == 1:
+                links[href, legs[0]].append(ref["note_identifiers"])
+        elif "note_cited_hrefs" in ref:
+            # The new field contains other citations, not the history title.
+            # Only the amending-provision href is shared with a history row.
+            cited[href].append(ref["note_identifiers"])
     owners = Counter((h["amending_provision_href"], h["amending_leg"])
                      for p in ordered for h in p["history"])
+    href_owners = Counter(h["amending_provision_href"] for p in ordered for h in p["history"])
     for p in ordered:
         for note in p["history"]:
             key = (note["amending_provision_href"], note["amending_leg"])
             if owners[key] == 1 and len(links[key]) == 1:
                 identifiers = links[key][0]
                 method = "unique_link"
+            elif href_owners[key[0]] == 1 and len(cited[key[0]]) == 1:
+                identifiers = cited[key[0]][0]
+                method = "unique_href"
             elif note["year"] and note["number"]:
                 identifiers = ["Act " + note["year"] + " No " + note["number"]]
                 method = "year_number"
@@ -95,11 +107,13 @@ def project(doc, stats):
                           host=ref["host"], site_id=ref["site_id"] or None, site_status=ref["site_status"])
 
 
-def convert(directory, refusals, out, check=False):
+def convert(directory, refusals, out, check=False, revision=None):
     index = {}
+    newer = False
     report = json.loads(refusals.read_bytes())
     for path in directory.glob("*.json"):
         doc = json.loads(path.read_bytes())
+        newer |= any("note_cited_hrefs" in ref for ref in doc["refs"])
         filename = doc["source_path"]
         if doc["schema_version"] != 1 or doc["classification"] != "pco" or filename in index:
             raise ValueError("Wrong schema, classification or duplicate source " + filename)
@@ -110,15 +124,16 @@ def convert(directory, refusals, out, check=False):
             or len(index) != pop["normalized"] or len(index) + len(refused) != pop["files_read"]):
         raise ValueError("Normalized population and refusals disagree")
     writer = Shards(out, check=check)
+    revision = revision or ("unversioned:note_cited_hrefs" if newer else REVISION)
     header = dict(type="header", format="nzlaw-extract", version=1, parser="claude-normalized-adapter",
-                  parser_revision=REVISION, corpus_files=pop["files_read"])
+                  parser_revision=revision, corpus_files=pop["files_read"])
     writer.add(header)
     stats = defaultdict(Counter)
     for filename in sorted(index.keys() | refused.keys()):
         doc = json.loads(index[filename].read_bytes()) if filename in index else {}
         writer.add(dict(type="file", ordinal=1, file=filename, work=filename.partition("_en_")[0],
                         root=doc.get("kind"), root_id=doc.get("id"), root_lang=doc.get("lang"),
-                        accepted=bool(doc), reasons=refused.get(filename, [])))
+                        lang=doc.get("lang"), accepted=bool(doc), reasons=refused.get(filename, [])))
         if doc:
             counts = Counter()
             for kind, row in project(doc, stats):
@@ -130,13 +145,14 @@ def convert(directory, refusals, out, check=False):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("normalized", type=Path, help="82bed04 PCO recursive ingest output")
+    ap.add_argument("normalized", type=Path, help="PCO recursive ingest output (control pinned to 82bed04)")
     ap.add_argument("--refusals", type=Path)
+    ap.add_argument("--revision", help="source ingest revision for another normalized export")
     ap.add_argument("-o", "--out", required=True, type=Path)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     convert(args.normalized, args.refusals or Path(str(args.normalized) + ".refusals.json"),
-            args.out, args.check)
+            args.out, args.check, args.revision)
 
 
 if __name__ == "__main__":

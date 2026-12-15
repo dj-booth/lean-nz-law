@@ -148,6 +148,17 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(next(history(dict(refs=[link]), ordered, stats))["identifiers"], ["SR 1980/1"])
         self.assertEqual(next(history(dict(refs=[link, link]), ordered, stats))["identifiers"], [])
 
+    def test_cited_hrefs_are_not_titles(self):
+        note = dict(id="n", amending_leg="Other Act", amending_provision_href="provision",
+                    year=None, number=None, amendment_date=None)
+        link = dict(href="provision", note_cited_hrefs=["root"], note_identifiers=["SR 1980/1"])
+        ordered = [dict(id="s", history=[note])]
+        stats = defaultdict(Counter)
+        self.assertEqual(next(history(dict(refs=[link]), ordered, stats))["identifiers"], ["SR 1980/1"])
+        self.assertEqual(next(history(dict(refs=[link, link]), ordered, stats))["identifiers"], [])
+        ordered[0]["history"].append(dict(note, id="n2", amending_leg="Different title"))
+        self.assertEqual([r["identifiers"] for r in history(dict(refs=[link]), ordered, stats)], [[], []])
+
     def test_archive_and_corpus_pins(self):
         data = json.loads((RESULTS / "adapter-summary.json").read_bytes())
         diff = json.loads((RESULTS / "diff-summary.json").read_bytes())

@@ -5,6 +5,9 @@
     "prov": 167420
   },
   "distinct_ids": 1471522,
+  "effective_languages": {
+    "en-NZ": 8890
+  },
   "elements": {
     "amending-provision": 176618,
     "atidlm:link": 51609,
@@ -14,6 +17,7 @@
     "leg-title": 59211,
     "pageref": 340,
     "prov": 253532,
+    "quote.in": 1,
     "resourcepair": 1,
     "subprov": 580866,
     "term": 25556
@@ -31,7 +35,7 @@
     "corpus_files": 8890,
     "format": "nzlaw-extract",
     "parser": "astra",
-    "parser_revision": "sha256:7edad01f83a57a1f487f073afe033d2ba60123dfdbe0a002cd26c1eb0b9d5bef",
+    "parser_revision": "sha256:597891e0367f609914805f3e40fc01b48ad55b9cd5024f6d6bf3eff8f7a99d0c",
     "type": "header",
     "version": 1
   },
@@ -145,12 +149,10 @@
     "intref": 5623,
     "leg-title": 24108,
     "pageref": 62,
+    "quote.in": 1,
     "term": 2641
   },
   "notice": "Structural checks only, never legal advice.",
-  "other_href": {
-    "quote.in": 1
-  },
   "ref_areas": {
     "explnote.nonhost": 22058,
     "promulgation.nonhost": 5729,
@@ -158,6 +160,10 @@
     "pursuant.nonhost": 44
   },
   "refused": [],
+  "root_languages": {
+    "absent": 898,
+    "en-NZ": 7992
+  },
   "rows": {
     "file": 8890,
     "header": 1,
@@ -165,6 +171,6 @@
     "lang": 3425,
     "note": 186767,
     "provision": 1505119,
-    "ref": 822472
+    "ref": 822473
   }
 }

@@ -11,19 +11,22 @@ from nzlaw.amend import ANNUAL, text
 from verify.census import KINDS
 from verify.corpus import NOTICE, inputs, records
 from verify.extract_io import Shards, digest
-from verify.links import DELETED, END_MATTER, EXCLUDE, EMBED
-from verify.recount import LANG, REFS
+from verify.links import DELETED
+from verify.recount import BLOCKS as CONTEXTS, LANG, REFS
 
 DLM = "{http://www.arbortext.com/namespace/atidlm}"
 TARGETS = set(KINDS) | {"head6"}
 PROVISIONS = {"prov", "subprov", "label-para"}
-# Front contains operative enacting words. Cover and end matter remain outside.
-BLOCKS = (EXCLUDE | END_MATTER | EMBED | {"pcnote"} |
-          {f"schedule.amendments.group{i}" for i in range(1, 4)}) - {"front"}
-SITES = TARGETS | {"cover", "long-title", "pursuant", "explnote", "promulgation",
-                   "end", "end.reprint-note", "body", "front"}
-REFERENCE = set(REFS) | {DLM + "link", "resourcepair"}
 NON_OPERATIVE = {"conv.end", "signature-block", "struckoutwords"}
+BLOCKS = ((CONTEXTS - {"front"}) | NON_OPERATIVE | {"pcnote", "skeleton.reg", "explnote", "promulgation"} |
+          {f"schedule.amendments.group{i}" for i in range(1, 4)})
+PAIRS = {"resourcepair", DLM + "resourcepair"}
+REFERENCE = set(REFS) | {DLM + "link"}
+
+
+def is_reference(node, in_link):
+    return (node.tag in REFERENCE or (node.tag in PAIRS and not in_link)
+            or (node.tag == "quote.in" and "href" in node.attrib))
 
 
 def identifiers(note):
@@ -38,14 +41,14 @@ def identifiers(note):
 
 
 def qname(tag):
-    return tag.replace(DLM, "atidlm:")
+    return tag.replace(DLM, "atidlm:").replace("{http://www.arbortext.com/namespace/atict}", "atict:")
 
 
 def reference(node):
     if node.tag == DLM + "link":
-        pairs = list(node.iter(DLM + "resourcepair"))
+        pairs = [n for n in node.iter() if n.tag in PAIRS]
         return pairs[0].get(DLM + "targetXmlId") if len(pairs) == 1 else None
-    if node.tag == "resourcepair":
+    if node.tag in PAIRS:
         return node.get(DLM + "targetXmlId")
     return node.get("href")
 
@@ -60,17 +63,19 @@ def document(raw, filename, work, stats):
 
     try:
         root = ET.fromstring(raw)
-    except ET.ParseError as exc:
-        add("file", work=work, root=None, root_id=None, root_lang=None, accepted=False,
-            reasons=[dict(reason="malformed-xml", code=exc.code, position=list(exc.position))])
+    except ET.ParseError:
+        add("file", work=work, root=None, root_id=None, root_lang=None, lang=None, accepted=False,
+            reasons=["not-well-formed"])
         return groups
 
-    add("file", work=work, root=qname(root.tag), root_id=root.get("id"), root_lang=root.get(LANG),
-        accepted=True, reasons=[])
+    add("file", work=work, root=qname(root.tag), root_id=root.get("id") or None, root_lang=root.get(LANG),
+        lang=root.get(LANG, "en-NZ"), accepted=True, reasons=[])
 
-    def visit(node, path, site, provision, host, lang, status, area, non_operative):
+    def visit(node, path, site, provision, host, lang, status, area, non_operative, ancestor_id, in_link):
         tag = node.tag
-        ident = node.get("id")
+        ident = node.get("id") or None
+        if tag == "schedule":
+            path = []
         lang = node.get(LANG, lang)
         if not non_operative:
             if tag in NON_OPERATIVE:
@@ -85,29 +90,30 @@ def document(raw, filename, work, stats):
             status = {"revoked": "repealed", "spent": "expired"}.get(deletion, deletion)
         if tag in ("explnote", "promulgation", "pursuant"):
             area = tag
-        if ident is not None:
+        if ident:
+            ancestor_id = ident
             target = node is root or tag in TARGETS
+            if target:
+                site = ident
             add("id", id=ident, kind=qname(tag), **{"class": "target" if target else "non-target"})
         if node.get(LANG) == "mi-NZ":
-            add("lang", kind=qname(tag), id=ident, lang=lang)
+            add("lang", kind=qname(tag), id=ancestor_id, lang=lang)
         if tag in PROVISIONS:
             stats["elements"][tag] += 1
-            label = text(node.find("label"))
+            child_label = node.find("label")
+            label = text(child_label) if child_label is not None else None
             if tag == "prov":
                 provision = ident
             if tag == "prov" or label:
                 if label:
                     path = path + [label]
-                site = ident
                 add("provision", kind=tag, id=ident, label=label, path=path, host=host,
                     status=status, lang=lang, **{"deletion-status": deletion})
                 if non_operative:
                     stats["non-operative"][non_operative + ".provision"] += 1
-        elif node is root or tag in SITES:
-            site = ident
-        if tag in REFERENCE:
+        if is_reference(node, in_link):
             stats["elements"][qname(tag)] += 1
-            add("ref", kind=qname(tag), ref_id=ident, href=reference(node), host=host,
+            add("ref", kind=qname(tag), ref_id=ident, href=reference(node) or None, host=host,
                 site_id=site, site_status=status)
             if non_operative:
                 stats["non-operative"][non_operative + ".ref"] += 1
@@ -120,9 +126,10 @@ def document(raw, filename, work, stats):
                 titles=[text(n) for n in node.iter("amending-leg")],
                 dates=[text(n) for n in node.iter("amendment-date")])
         for child in node:
-            visit(child, path, site, provision, host, lang, status, area, non_operative)
+            visit(child, path, site, provision, host, lang, status, area, non_operative,
+                  ancestor_id, in_link or tag == DLM + "link")
 
-    visit(root, [], None, None, True, "en-NZ", "live", None, None)
+    visit(root, [], None, None, True, "en-NZ", "live", None, None, None, False)
     return groups
 
 
@@ -144,7 +151,10 @@ def build(corpus, out, check=False, stream=None):
         if digest(raw) != expected:
             raise ValueError("Manifest SHA-256 mismatch " + path.name)
         groups = document(raw, path.name, work, stats)
-        if not groups["file"][0]["accepted"]:
+        file_row = groups["file"][0]
+        stats["root_languages"][file_row["root_lang"] or "absent"] += 1
+        stats["effective_languages"][file_row["lang"] or "absent"] += 1
+        if not file_row["accepted"]:
             refused.append(groups["file"][0])
         if groups["lang"]:
             stats["files"]["direct_mi"] += 1
