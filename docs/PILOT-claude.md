@@ -815,6 +815,9 @@ the named Act not loaded nothing is a fault. Tests: 57/57.
 
 ## AUDIT-3 item 6: Lean memory headroom (recorded, not split)
 
+(Split since: see "AUDIT-4 item 3" below. The ITA's largest module now
+peaks at 1,698 MB on this Mac.)
+
 Re-measured at 1177a5c, after items 1, 2 and 5, with the same script and
 the same 6 GB guard, one `lean` process per module. Raw results:
 `results/pilot/lean-build-1177a5c.json`. The e34f0e0 file is kept for
@@ -1237,3 +1240,79 @@ that this is right. Two things were added:
   amounts Astra's brief 4 predicted the fix would close.
 
 Tests: 66/66.
+
+## AUDIT-4 item 3: the Income Tax Act check module, split
+
+### What changed
+
+- **Part modules** (`tools/nzlaw/generate.py`, fdaadd5). An instrument
+  with more than `REF_CHUNKS_PER_MODULE` = 12 reference chunks gets part
+  modules `Gen/Check/<M>/Part<k>.lean`. The chunks are cut, in order, into
+  the fewest runs of at most 12, of even size: the Income Tax Act 2007's
+  45 chunks (44 internal, 1 external) become 12, 11, 11 and 11; the
+  Resource Management Act 1991's 18 become 9 and 9. A part holds its
+  chunks' list definitions and their `decide +kernel` agreement theorems.
+  It imports `NzLaw.Basic`, the instrument's own data module and the data
+  modules its external chunks point into.
+- `Gen/Check/<M>.lean` imports every part. It states the same
+  whole-instrument agreement theorems as before, proved by `simp only`
+  rewriting with the parts' chunk theorems, and the same seven fault-list
+  theorems. `NzLaw/Checked.lean` imports only these main modules.
+- An instrument with 12 chunks or fewer keeps its one module, byte for
+  byte: 23 of the 25 pilot Acts and every synthetic fixture. The committed
+  `Gen/*` files did not change.
+- `tools/check-shard.sh` builds each import with its own `lake build`,
+  one after another, so the parts never run side by side.
+  `docs/review/bench_pilot.py` builds each part in its own process, then
+  the main module, one row each. The generator has a
+  `--chunks-per-module` flag.
+
+### The same claims
+
+- `test_a_split_check_module_states_the_same_declarations` splits the
+  synthetic host fixture into one reference per chunk and two chunks per
+  module. The parts plus the main module declare exactly the definitions
+  and theorems of the single module, text for text.
+- The same comparison on the 25 pilot Acts (scratch script over the
+  generated text): ITA 101 declarations and RMA 47, identical; the other
+  23 are not split.
+- Lean: every data, part and main module of the 25 Acts kernel-checks
+  (exit 0). Negative control on a split fixture: one claim in a part
+  changed to `repealed` makes `decide` report the proposition false, and
+  the build fails.
+
+### Memory on this Mac (macOS arm64)
+
+```
+python3 docs/review/bench_pilot.py ~/lean-nz-law-context/pilot/xml <scratch> --limit-mb 6144 --no-search-cost
+```
+
+Raw results: `results/pilot/lean-build-fdaadd5.json`. One `lean` process
+at a time; peak RSS is `ru_maxrss`.
+
+| Module | Chunks | 1177a5c, one module | fdaadd5, split |
+|---|---:|---:|---:|
+| ITA Part0 | 12 | | 1,553 MB, 18.5 s |
+| ITA Part1 | 11 | | 1,509 MB, 16.9 s |
+| ITA Part2 | 11 | | **1,698 MB**, 15.6 s |
+| ITA Part3 (with the external chunk) | 11 | | 1,622 MB, 14.9 s |
+| ITA main (imports the parts) | 0 | | 876 MB, 5.3 s |
+| **ITA, largest process** | 45 | **3,770 MB**, 52.2 s | **1,698 MB** |
+| RMA Part0 / Part1 / main | 9 / 9 / 0 | 2,166 MB, 19.8 s | 1,249 / 1,299 / 644 MB |
+| Largest unsplit module (Education and Training Act 2020) | 11 | 1,517 MB | 1,491 MB |
+| Largest process, all 25 Acts | | 3,770 MB | **1,698 MB** (28% of the 6,144 MB guard) |
+| All check processes, sequential wall | | 164.7 s | 208.3 s |
+
+Memory does not fall in proportion to the chunks. A part pays a fixed
+cost for its imports (the ITA's main module, with no chunks, peaks at
+876 MB), plus roughly 60 to 80 MB per chunk. The total wall time rises by
+about a quarter, because each part loads its imports again; the machine
+is shared, so wall times vary.
+
+### Linux: not measured
+
+This run had no Linux machine. On the audit's Linux x86 box the ITA module
+needed 1.47 to 1.53 times this Mac's memory (5,281 / 3,595 MB; 5,771 /
+3,770 MB), and the RMA module 1.12 times (2,433 / 2,166 MB). At the higher
+ratio, the largest part would be about 2.6 GB (1,698 × 1.53), under the
+4 GB target. That is an estimate, not a measurement.
