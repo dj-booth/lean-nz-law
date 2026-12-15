@@ -1,0 +1,6712 @@
+{
+ "notice": "Structural checks only, never legal advice. Astra's E3 tables at 35b8fd4, read with git show; Claude's item-6 rows.",
+ "astra_totals": {
+  "totals": {
+   "notes": 186767,
+   "marked": 25154,
+   "no_matched_note": 2882,
+   "turns": 1254,
+   "no_note_id": 1,
+   "history_refs": 176390
+  },
+  "chronology": {
+   "singleton": 149799,
+   "constant": 2208,
+   "descending": 6133,
+   "mixed": 934,
+   "ascending": 4163
+  },
+  "deletions": {
+   "same status": 22334,
+   "unresolved address": 10368,
+   "unmarked": 71,
+   "inherited": 3,
+   "different status": 6,
+   "possible reuse": 2
+  },
+  "earlier_than": {
+   "first.valid": 30323,
+   "assent": 330,
+   "commencement": 117,
+   "signed": 12
+  },
+  "coverage": {
+   "compared": 172093,
+   "no work": 15517,
+   "no single date": 342
+  },
+  "missing_reasons": {
+   "other deletion address": 1663,
+   "no direct history": 1178,
+   "other history": 41
+  }
+ },
+ "astra_rows": 187952,
+ "astra_missing_rows": 2882,
+ "claude_rows": {
+  "after-version": 375,
+  "assent": 255,
+  "commencement": 210,
+  "deleted-unrecorded": 538,
+  "deletion-live": 61,
+  "deletion-missing": 24,
+  "not-monotone": 9,
+  "signature": 3
+ },
+ "claude_note_rows_without_note_id": 0,
+ "notes": {
+  "astra_notes": 186767,
+  "history_notes_in_the_raw_xml": 186767,
+  "claude_notes_held": 166164,
+  "notes_in_files_claudes_parser_refuses": 851,
+  "notes_not_held_by_holder_tag": {
+   "para": 6631,
+   "part": 4518,
+   "subpart": 2711,
+   "form": 2476,
+   "schedule": 1578,
+   "prov": 674,
+   "body": 394,
+   "schedule.provisions": 189,
+   "head1": 172,
+   "cover": 158,
+   "long-title": 97,
+   "preamble-block": 55,
+   "head2": 53,
+   "schedule.misc": 15,
+   "subprov": 10,
+   "schedule.forms": 9,
+   "conv": 8,
+   "skeleton.act.body": 3,
+   "conv.body": 1
+  },
+  "notes_not_held_by_holder_tag_and_region": {
+   "para in a schedule": 6474,
+   "part in the body": 3331,
+   "subpart in the body": 2574,
+   "form in a schedule": 2476,
+   "schedule in a schedule": 1578,
+   "part in a schedule": 1186,
+   "prov in the end matter": 652,
+   "body in the body": 394,
+   "schedule.provisions in a schedule": 189,
+   "head1 in a schedule": 172,
+   "cover in the front matter": 158,
+   "subpart in a schedule": 137,
+   "long-title in the front matter": 97,
+   "para in the body": 92,
+   "para in the front matter": 65,
+   "preamble-block in the front matter": 54,
+   "head2 in a schedule": 53,
+   "prov in a schedule": 18,
+   "schedule.misc in a schedule": 15,
+   "subprov in the end matter": 10,
+   "schedule.forms in a schedule": 9,
+   "conv in a schedule": 8,
+   "prov in the body": 4,
+   "skeleton.act.body in the end matter": 3,
+   "part in the end matter": 1,
+   "conv.body in a schedule": 1,
+   "preamble-block in a schedule": 1
+  },
+  "notes_without_an_id_by_holder_tag": {
+   "para": 1
+  },
+  "files_not_in_claudes_normalized_corpus": [
+   "secondary-legislation_pco-drafted_2016_225"
+  ]
+ },
+ "claude_unrecorded_rows_without_an_id": 102,
+ "dates": {
+  "assent": {
+   "claude": 255,
+   "astra": 330,
+   "both": 242,
+   "claude_only": 13,
+   "astra_only": 88,
+   "astra_only_causes": {
+    "Claude's parse holds no such note (it is on a para)": {
+     "count": 40,
+     "examples": [
+      {
+       "work": "act_public_1924_55",
+       "note_id": "DLM199584",
+       "astra_day": "1924-11-06",
+       "astra_href": null,
+       "astra_work": "act_public_1925_46",
+       "astra_made": "1925-10-01",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1956_47",
+       "note_id": "DLM4778232",
+       "astra_day": "1988-04-01",
+       "astra_href": "DLM147083",
+       "astra_work": "act_public_1989_23",
+       "astra_made": "1989-05-08",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1957_88",
+       "note_id": "DLM4572107",
+       "astra_day": "1999-05-07",
+       "astra_href": "DLM24757",
+       "astra_work": "act_public_1999_43",
+       "astra_made": "1999-05-17",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1968_147",
+       "note_id": "DLM3798708",
+       "astra_day": "1991-07-01",
+       "astra_href": "DLM260283",
+       "astra_work": "act_public_1992_19",
+       "astra_made": "1992-04-08",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1975_9",
+       "note_id": "DLM431623",
+       "astra_day": "1993-07-01",
+       "astra_href": "DLM304208",
+       "astra_work": "act_public_1993_69",
+       "astra_made": "1993-07-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      }
+     ]
+    },
+    "Claude reads no date: the note's only date is a 'with effect on' date": {
+     "count": 16,
+     "examples": [
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203826",
+       "astra_day": "2013-04-01",
+       "astra_href": "DLM6047332",
+       "astra_work": "act_public_2014_39",
+       "astra_made": "2014-06-30",
+       "claude": {
+        "holder": "body:DG 16",
+        "date": null,
+        "amendment_date": null,
+        "with_effect": true,
+        "operation": "inserted",
+        "designation": "Section DG 16(1B) heading",
+        "found_by": "identifier",
+        "amending_leg": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "amending_work": "act_public_2014_39",
+        "compared_with": "assent",
+        "made": "2014-06-30",
+        "amending_title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203827",
+       "astra_day": "2013-04-01",
+       "astra_href": "DLM6047332",
+       "astra_work": "act_public_2014_39",
+       "astra_made": "2014-06-30",
+       "claude": {
+        "holder": "body:DG 16",
+        "date": null,
+        "amendment_date": null,
+        "with_effect": true,
+        "operation": "inserted",
+        "designation": "Section DG 16(1B)",
+        "found_by": "identifier",
+        "amending_leg": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "amending_work": "act_public_2014_39",
+        "compared_with": "assent",
+        "made": "2014-06-30",
+        "amending_title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203855",
+       "astra_day": "2014-04-01",
+       "astra_href": "DLM6047338",
+       "astra_work": "act_public_2014_39",
+       "astra_made": "2014-06-30",
+       "claude": {
+        "holder": "body:EJ 20D",
+        "date": null,
+        "amendment_date": null,
+        "with_effect": true,
+        "operation": "amended",
+        "designation": "Section EJ 20D(4)",
+        "found_by": "identifier",
+        "amending_leg": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "amending_work": "act_public_2014_39",
+        "compared_with": "assent",
+        "made": "2014-06-30",
+        "amending_title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203931",
+       "astra_day": "2009-06-30",
+       "astra_href": "DLM6047352",
+       "astra_work": "act_public_2014_39",
+       "astra_made": "2014-06-30",
+       "claude": {
+        "holder": "body:EX 21E",
+        "date": null,
+        "amendment_date": null,
+        "with_effect": true,
+        "operation": "replaced",
+        "designation": "Section EX 21E(2)(c)",
+        "found_by": "identifier",
+        "amending_leg": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "amending_work": "act_public_2014_39",
+        "compared_with": "assent",
+        "made": "2014-06-30",
+        "amending_title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203932",
+       "astra_day": "2009-06-30",
+       "astra_href": "DLM6047352",
+       "astra_work": "act_public_2014_39",
+       "astra_made": "2014-06-30",
+       "claude": {
+        "holder": "body:EX 21E",
+        "date": null,
+        "amendment_date": null,
+        "with_effect": true,
+        "operation": "repealed",
+        "designation": "Section EX 21E(3)(b)",
+        "found_by": "identifier",
+        "amending_leg": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "amending_work": "act_public_2014_39",
+        "compared_with": "assent",
+        "made": "2014-06-30",
+        "amending_title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+        "names_agree": true
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a part)": {
+     "count": 10,
+     "examples": [
+      {
+       "work": "act_public_1971_51",
+       "note_id": "DLM4610884",
+       "astra_day": "1988-03-17",
+       "astra_href": "DLM128777",
+       "astra_work": "act_public_1988_16",
+       "astra_made": "1988-03-24",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1971_51",
+       "note_id": "DLM4610890",
+       "astra_day": "1988-03-17",
+       "astra_href": "DLM128777",
+       "astra_work": "act_public_1988_16",
+       "astra_made": "1988-03-24",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1989_25",
+       "note_id": "DLM1853097",
+       "astra_day": "1993-07-01",
+       "astra_href": "DLM303783",
+       "astra_work": "act_public_1993_69",
+       "astra_made": "1993-07-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1994_166",
+       "note_id": "LMS200680",
+       "astra_day": "2019-04-01",
+       "astra_href": "LMS110338",
+       "astra_work": "act_public_2019_15",
+       "astra_made": "2019-05-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1996_159",
+       "note_id": "DLM407271",
+       "astra_day": "1996-09-02",
+       "astra_href": "DLM433604",
+       "astra_work": "act_public_1998_107",
+       "astra_made": "1998-11-26",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a schedule)": {
+     "count": 7,
+     "examples": [
+      {
+       "work": "act_public_1925_46",
+       "note_id": "DLM201492",
+       "astra_day": "1925-10-01",
+       "astra_href": null,
+       "astra_work": "act_public_1926_62",
+       "astra_made": "1926-09-11",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1928_38",
+       "note_id": "DLM205697",
+       "astra_day": "1971-01-01",
+       "astra_href": null,
+       "astra_work": "act_public_1971_141",
+       "astra_made": "1971-12-09",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1969_38",
+       "note_id": "DLM392326",
+       "astra_day": "1988-04-01",
+       "astra_href": "DLM147083",
+       "astra_work": "act_public_1989_23",
+       "astra_made": "1989-05-08",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1993_95",
+       "note_id": "DLM317156",
+       "astra_day": "2005-12-13",
+       "astra_href": "DLM363802",
+       "astra_work": "act_public_2005_124",
+       "astra_made": "2005-12-21",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1997_74",
+       "note_id": "DLM413120",
+       "astra_day": "1997-09-23",
+       "astra_href": null,
+       "astra_work": "act_public_1998_7",
+       "astra_made": "1998-03-27",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a prov)": {
+     "count": 6,
+     "examples": [
+      {
+       "work": "act_public_1908_15",
+       "note_id": "DLM6510829",
+       "astra_day": "1989-07-01",
+       "astra_href": "DLM163176",
+       "astra_work": "act_public_1989_44",
+       "astra_made": "1989-07-26",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      },
+      {
+       "work": "act_public_1956_47",
+       "note_id": "DLM4768609",
+       "astra_day": "1976-04-15",
+       "astra_href": "DLM439015",
+       "astra_work": "act_public_1976_30",
+       "astra_made": "1976-11-01",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      },
+      {
+       "work": "act_public_1956_47",
+       "note_id": "DLM4778217",
+       "astra_day": "1974-04-18",
+       "astra_href": "DLM425996",
+       "astra_work": "act_public_1974_138",
+       "astra_made": "1974-11-08",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      },
+      {
+       "work": "act_public_1956_47",
+       "note_id": "DLM4778218",
+       "astra_day": "1974-04-18",
+       "astra_href": "DLM425996",
+       "astra_work": "act_public_1974_138",
+       "astra_made": "1974-11-08",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      },
+      {
+       "work": "act_public_1992_124",
+       "note_id": "DLM3603117",
+       "astra_day": "2004-10-18",
+       "astra_href": "DLM331112",
+       "astra_work": "act_public_2004_115",
+       "astra_made": "2004-12-21",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      }
+     ]
+    },
+    "Claude reads the commencement date, Astra the 'with effect on' date in amendment-date": {
+     "count": 5,
+     "examples": [
+      {
+       "work": "act_public_1959_92",
+       "note_id": "DLM324053",
+       "astra_day": "1960-04-01",
+       "astra_href": "DLM325649",
+       "astra_work": "act_public_1960_107",
+       "astra_made": "1960-10-25",
+       "claude": {
+        "holder": "body:23",
+        "date": "1960-10-25",
+        "amendment_date": "1 April 1960",
+        "with_effect": true,
+        "operation": "repealed",
+        "designation": "Section 23",
+        "found_by": "identifier",
+        "amending_leg": "Local Legislation Act 1960",
+        "amending_work": "act_public_1960_107",
+        "compared_with": "assent",
+        "made": "1960-10-25",
+        "amending_title": "Local Legislation Act 1960",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1989_99",
+       "note_id": "DLM2783205",
+       "astra_day": "1989-10-25",
+       "astra_href": "DLM372881",
+       "astra_work": "act_public_1995_94",
+       "astra_made": "1995-12-19",
+       "claude": {
+        "holder": "body:2",
+        "date": "1995-12-19",
+        "amendment_date": "25 October 1989",
+        "with_effect": true,
+        "operation": "inserted",
+        "designation": "Section 2(1) drainage works",
+        "found_by": "identifier",
+        "amending_leg": "Crown Forest Assets Amendment Act 1995",
+        "amending_work": "act_public_1995_94",
+        "compared_with": "assent",
+        "made": "1995-12-19",
+        "amending_title": "Crown Forest Assets Amendment Act 1995",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1989_99",
+       "note_id": "DLM2783206",
+       "astra_day": "1989-10-25",
+       "astra_href": "DLM372881",
+       "astra_work": "act_public_1995_94",
+       "astra_made": "1995-12-19",
+       "claude": {
+        "holder": "body:2",
+        "date": "1995-12-19",
+        "amendment_date": "25 October 1989",
+        "with_effect": true,
+        "operation": "inserted",
+        "designation": "Section 2(1) erosion works",
+        "found_by": "identifier",
+        "amending_leg": "Crown Forest Assets Amendment Act 1995",
+        "amending_work": "act_public_1995_94",
+        "compared_with": "assent",
+        "made": "1995-12-19",
+        "amending_title": "Crown Forest Assets Amendment Act 1995",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1989_99",
+       "note_id": "DLM2783214",
+       "astra_day": "1989-10-25",
+       "astra_href": "DLM372882",
+       "astra_work": "act_public_1995_94",
+       "astra_made": "1995-12-19",
+       "claude": {
+        "holder": "body:29",
+        "date": "1995-12-19",
+        "amendment_date": "25 October 1989",
+        "with_effect": true,
+        "operation": "substituted",
+        "designation": "Section 29",
+        "found_by": "identifier",
+        "amending_leg": "Crown Forest Assets Amendment Act 1995",
+        "amending_work": "act_public_1995_94",
+        "compared_with": "assent",
+        "made": "1995-12-19",
+        "amending_title": "Crown Forest Assets Amendment Act 1995",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1989_99",
+       "note_id": "DLM2783215",
+       "astra_day": "1989-10-25",
+       "astra_href": "DLM372882",
+       "astra_work": "act_public_1995_94",
+       "astra_made": "1995-12-19",
+       "claude": {
+        "holder": "body:29A",
+        "date": "1995-12-19",
+        "amendment_date": "25 October 1989",
+        "with_effect": true,
+        "operation": "inserted",
+        "designation": "Section 29A",
+        "found_by": "identifier",
+        "amending_leg": "Crown Forest Assets Amendment Act 1995",
+        "amending_work": "act_public_1995_94",
+        "compared_with": "assent",
+        "made": "1995-12-19",
+        "amending_title": "Crown Forest Assets Amendment Act 1995",
+        "names_agree": true
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a subpart)": {
+     "count": 3,
+     "examples": [
+      {
+       "work": "act_public_1994_166",
+       "note_id": "LMS200801",
+       "astra_day": "2019-04-01",
+       "astra_href": "LMS110348",
+       "astra_work": "act_public_2019_15",
+       "astra_made": "2019-05-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a subpart)"
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "LMS199219",
+       "astra_day": "2019-04-01",
+       "astra_href": "LMS110249",
+       "astra_work": "act_public_2019_15",
+       "astra_made": "2019-05-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a subpart)"
+       }
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "LMS199281",
+       "astra_day": "2019-04-01",
+       "astra_href": "LMS110287",
+       "astra_work": "act_public_2019_15",
+       "astra_made": "2019-05-07",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a subpart)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a form)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "secondary-legislation_pco-drafted_2005_97",
+       "note_id": "LMS225471",
+       "astra_day": "2018-07-01",
+       "astra_href": "LMS113400",
+       "astra_work": "act_public_2018_46",
+       "astra_made": "2018-11-12",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a form)"
+       }
+      }
+     ]
+    }
+   },
+   "claude_only_causes": {
+    "Astra finds no single corpus work for the note's link or name; the note names another Act than Claude's identifier-bound work": {
+     "count": 12,
+     "examples": [
+      {
+       "work": "act_public_1994_165",
+       "note_id": "LMS976287",
+       "claude_date": "2024-07-05",
+       "claude_amending_work": "act_public_2024_34",
+       "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Charities Amendment Act 2023",
+       "names_agree": false,
+       "astra": [
+        {
+         "href": "LMS757516",
+         "day": "2024-07-05",
+         "work": null,
+         "before": []
+        }
+       ]
+      },
+      {
+       "work": "act_public_1994_165",
+       "note_id": "LMS976651",
+       "claude_date": "2024-07-05",
+       "claude_amending_work": "act_public_2024_34",
+       "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Charities Amendment Act 2023",
+       "names_agree": false,
+       "astra": [
+        {
+         "href": "LMS757517",
+         "day": "2024-07-05",
+         "work": null,
+         "before": []
+        }
+       ]
+      },
+      {
+       "work": "act_public_1994_165",
+       "note_id": "LMS976666",
+       "claude_date": "2024-07-05",
+       "claude_amending_work": "act_public_2024_34",
+       "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Charities Amendment Act 2023",
+       "names_agree": false,
+       "astra": [
+        {
+         "href": "LMS757518",
+         "day": "2024-07-05",
+         "work": null,
+         "before": []
+        }
+       ]
+      },
+      {
+       "work": "act_public_1994_166",
+       "note_id": "LMS1019911",
+       "claude_date": "2025-01-01",
+       "claude_amending_work": "act_public_2025_11",
+       "claude_amending_title": "Regulatory Systems (Economic Development) Amendment Act 2025",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Taxation (Annual Rates for 2023–24, Multinational Tax, and Remedial Matters) Act 2024",
+       "names_agree": false,
+       "astra": [
+        {
+         "href": "LMS844393",
+         "day": "2025-01-01",
+         "work": null,
+         "before": []
+        }
+       ]
+      },
+      {
+       "work": "act_public_2006_69",
+       "note_id": "LMS1617829",
+       "claude_date": "2026-05-26",
+       "claude_amending_work": "act_public_2026_72",
+       "claude_amending_title": "Secondary Legislation Confirmation Act 2026",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Crimes Legislation (Stalking and Harassment) Amendment Act 2025",
+       "names_agree": false,
+       "astra": [
+        {
+         "href": "LMS1015370",
+         "day": "2026-05-26",
+         "work": null,
+         "before": []
+        }
+       ]
+      }
+     ]
+    },
+    "Astra has no single date for the note (it holds two amendment-date elements)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_2002_84",
+       "note_id": "LMS1456084",
+       "claude_date": "2025-07-01",
+       "claude_amending_work": "act_public_2025_43",
+       "claude_amending_title": "Local Government (Water Services) (Repeals and Amendments) Act 2025",
+       "claude_found_by": "identifier",
+       "note_amending_leg": "Local Government (Water Services) (Repeals and Amendments) Act 2025",
+       "names_agree": true,
+       "astra": [
+        {
+         "href": "LMS1463417",
+         "day": null,
+         "work": "act_public_2025_43",
+         "before": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "claude_rows_by_name_check": {
+    "the note's amending-leg names Claude's work": 242,
+    "the note names another instrument": 13
+   },
+   "claude_rows_naming_another_instrument": [
+    {
+     "work": "secondary-legislation_pco-drafted_2002_179",
+     "note_id": "DLM5445003",
+     "both": false,
+     "note_amending_leg": "Criminal Procedure Act 2011",
+     "claude_amending_work": "act_public_2013_81",
+     "claude_amending_title": "Legal Services Amendment Act (No 2) 2013"
+    },
+    {
+     "work": "act_public_1994_69",
+     "note_id": "DLM332852",
+     "both": true,
+     "note_amending_leg": "Te Ture Whenua Maori Amendment Act 2001/Maori Land Amendment Act 2001",
+     "claude_amending_work": "act_public_2001_11",
+     "claude_amending_title": "Te Ture Whenua Maori Amendment Act 2001"
+    },
+    {
+     "work": "act_public_1994_165",
+     "note_id": "LMS976651",
+     "both": false,
+     "note_amending_leg": "Charities Amendment Act 2023",
+     "claude_amending_work": "act_public_2024_34",
+     "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+     "work": "act_public_1994_165",
+     "note_id": "LMS976666",
+     "both": false,
+     "note_amending_leg": "Charities Amendment Act 2023",
+     "claude_amending_work": "act_public_2024_34",
+     "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+     "work": "act_public_1994_165",
+     "note_id": "LMS976287",
+     "both": false,
+     "note_amending_leg": "Charities Amendment Act 2023",
+     "claude_amending_work": "act_public_2024_34",
+     "claude_amending_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+     "work": "act_public_1994_166",
+     "note_id": "LMS1019911",
+     "both": false,
+     "note_amending_leg": "Taxation (Annual Rates for 2023–24, Multinational Tax, and Remedial Matters) Act 2024",
+     "claude_amending_work": "act_public_2025_11",
+     "claude_amending_title": "Regulatory Systems (Economic Development) Amendment Act 2025"
+    },
+    {
+     "work": "act_public_2006_69",
+     "note_id": "LMS1617829",
+     "both": false,
+     "note_amending_leg": "Crimes Legislation (Stalking and Harassment) Amendment Act 2025",
+     "claude_amending_work": "act_public_2026_72",
+     "claude_amending_title": "Secondary Legislation Confirmation Act 2026"
+    },
+    {
+     "work": "act_public_2006_69",
+     "note_id": "LMS1617830",
+     "both": false,
+     "note_amending_leg": "Crimes Legislation (Stalking and Harassment) Amendment Act 2025",
+     "claude_amending_work": "act_public_2026_72",
+     "claude_amending_title": "Secondary Legislation Confirmation Act 2026"
+    },
+    {
+     "work": "secondary-legislation_pco-drafted_2016_44",
+     "note_id": "DLM7214916",
+     "both": false,
+     "note_amending_leg": "Health Entitlement Cards Amendment Regulations 2017",
+     "claude_amending_work": "act_public_2017_29",
+     "claude_amending_title": "Outer Space and High-altitude Activities Act 2017"
+    },
+    {
+     "work": "secondary-legislation_pco-drafted_2016_44",
+     "note_id": "DLM7214917",
+     "both": false,
+     "note_amending_leg": "Health Entitlement Cards Amendment Regulations 2017",
+     "claude_amending_work": "act_public_2017_29",
+     "claude_amending_title": "Outer Space and High-altitude Activities Act 2017"
+    },
+    {
+     "work": "secondary-legislation_pco-drafted_2016_44",
+     "note_id": "DLM7214918",
+     "both": false,
+     "note_amending_leg": "Health Entitlement Cards Amendment Regulations 2017",
+     "claude_amending_work": "act_public_2017_29",
+     "claude_amending_title": "Outer Space and High-altitude Activities Act 2017"
+    },
+    {
+     "work": "secondary-legislation_pco-drafted_2016_44",
+     "note_id": "DLM7214919",
+     "both": false,
+     "note_amending_leg": "Health Entitlement Cards Amendment Regulations 2017",
+     "claude_amending_work": "act_public_2017_29",
+     "claude_amending_title": "Outer Space and High-altitude Activities Act 2017"
+    },
+    {
+     "work": "secondary-legislation_pco-drafted_2016_44",
+     "note_id": "DLM7214920",
+     "both": false,
+     "note_amending_leg": "Health Entitlement Cards Amendment Regulations 2017",
+     "claude_amending_work": "act_public_2017_29",
+     "claude_amending_title": "Outer Space and High-altitude Activities Act 2017"
+    }
+   ]
+  },
+  "signature": {
+   "claude": 3,
+   "astra": 12,
+   "both": 2,
+   "claude_only": 1,
+   "astra_only": 10,
+   "astra_only_causes": {
+    "Claude's parse holds no such note (it is on a para)": {
+     "count": 10,
+     "examples": [
+      {
+       "work": "secondary-legislation_pco-drafted_1954_10",
+       "note_id": "DLM4675400",
+       "astra_day": "1960-06-20",
+       "astra_href": "DLM31787",
+       "astra_work": "secondary-legislation_pco-drafted_1969_280",
+       "astra_made": "1969-12-18",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_1954_10",
+       "note_id": "DLM4675401",
+       "astra_day": "1964-12-21",
+       "astra_href": "DLM31787",
+       "astra_work": "secondary-legislation_pco-drafted_1969_280",
+       "astra_made": "1969-12-18",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_1954_10",
+       "note_id": "DLM4675402",
+       "astra_day": "1960-06-20",
+       "astra_href": "DLM31787",
+       "astra_work": "secondary-legislation_pco-drafted_1969_280",
+       "astra_made": "1969-12-18",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_1954_10",
+       "note_id": "DLM4675403",
+       "astra_day": "1955-01-08",
+       "astra_href": "DLM31787",
+       "astra_work": "secondary-legislation_pco-drafted_1969_280",
+       "astra_made": "1969-12-18",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_1954_10",
+       "note_id": "DLM4675404",
+       "astra_day": "1964-12-21",
+       "astra_href": "DLM31787",
+       "astra_work": "secondary-legislation_pco-drafted_1969_280",
+       "astra_made": "1969-12-18",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      }
+     ]
+    }
+   },
+   "claude_only_causes": {
+    "Astra finds no single corpus work for the note's link or name": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_2003_112",
+       "note_id": "LMS628217",
+       "claude_date": "2007-05-01",
+       "claude_amending_work": "secondary-legislation_pco-drafted_2006_296",
+       "claude_amending_title": "Retirement Villages Act Commencement Order (No 2) 2006",
+       "claude_found_by": "identifier",
+       "note_amending_leg": null,
+       "names_agree": null,
+       "astra": [
+        {
+         "href": null,
+         "day": "2007-05-01",
+         "work": null,
+         "before": []
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "claude_rows_by_name_check": {
+    "the note has no amending-leg": 1,
+    "the note's amending-leg names Claude's work": 2
+   },
+   "claude_rows_naming_another_instrument": []
+  },
+  "undated": {
+   "claude": 210,
+   "astra": 516,
+   "both": 190,
+   "claude_only": 20,
+   "astra_only": 326,
+   "astra_only_causes": {
+    "Astra: several dates in the note; Claude takes the first": {
+     "count": 260,
+     "examples": [
+      {
+       "work": "act_public_1874_41",
+       "note_id": "DLM129670",
+       "astra_days": [
+        "1882-09-02",
+        "1908-08-04",
+        "1928-01-01",
+        "1958-04-01"
+       ],
+       "claude": {
+        "holder": "body:9",
+        "date": "1882-09-02",
+        "amendment_date": "2 September 1882",
+        "with_effect": false,
+        "operation": "substituted",
+        "designation": "A reference to the Justices of the Peace Act 1882",
+        "found_by": "several identifiers",
+        "amending_leg": "Justices of the Peace Act 1882",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1886_42",
+       "note_id": "DLM133418",
+       "astra_days": [
+        "1889-09-16",
+        "1967-07-10"
+       ],
+       "claude": {
+        "holder": "body:4",
+        "date": "1889-09-16",
+        "amendment_date": "16 September 1889",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Subsection (5)",
+        "found_by": "several identifiers",
+        "amending_leg": "North Island Main Trunk Railway Loan Application Act Amendment Act 1889",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1896_21",
+       "note_id": "DLM134238",
+       "astra_days": [
+        "1908-08-04",
+        "1915-10-01",
+        "1953-01-01"
+       ],
+       "claude": {
+        "holder": "body:2",
+        "date": "1908-08-04",
+        "amendment_date": "4 August 1908",
+        "with_effect": false,
+        "operation": "consolidated",
+        "designation": "The Land Transfer Act 1885 (1885 No 57)",
+        "found_by": "several identifiers",
+        "amending_leg": "Land Transfer Act 1908",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1896_21",
+       "note_id": "DLM134241",
+       "astra_days": [
+        "1908-08-04",
+        "1915-10-01",
+        "1953-01-01"
+       ],
+       "claude": {
+        "holder": "body:3",
+        "date": "1908-08-04",
+        "amendment_date": "4 August 1908",
+        "with_effect": false,
+        "operation": "consolidated",
+        "designation": "The Land Transfer Act 1885 (1885 No 57)",
+        "found_by": "several identifiers",
+        "amending_leg": "Land Transfer Act 1908",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1897_28",
+       "note_id": "DLM134261",
+       "astra_days": [
+        "1905-10-31",
+        "1928-10-06",
+        "1982-02-01"
+       ],
+       "claude": {
+        "holder": "body:4",
+        "date": "1905-10-31",
+        "amendment_date": "31 October 1905",
+        "with_effect": false,
+        "operation": "repealed",
+        "designation": "The Public Works Act 1894 (1894 No 42)",
+        "found_by": "several identifiers",
+        "amending_leg": "Public Works Compilation Act 1905",
+        "amending_work": null
+       }
+      }
+     ]
+    },
+    "Astra reads no date; Claude does": {
+     "count": 27,
+     "examples": [
+      {
+       "work": "act_public_1968_36",
+       "note_id": "DLM388110",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:21",
+        "date": "1989-07-26",
+        "amendment_date": "1 July 1989)",
+        "with_effect": true,
+        "operation": "amended",
+        "designation": "Section 21(3)",
+        "found_by": "identifier",
+        "amending_leg": "Public Finance Act 1989",
+        "amending_work": "act_public_1989_44",
+        "compared_with": "assent",
+        "made": "1989-07-26",
+        "amending_title": "Public Finance Act 1989",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1977_66",
+       "note_id": "DLM444388",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:2",
+        "date": "1993-07-01",
+        "amendment_date": "1 July 1993,",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 2(1) Maori and Maori land",
+        "found_by": "identifier",
+        "amending_leg": "Te Ture Whenua Maori Act 1993",
+        "amending_work": "act_public_1993_4",
+        "compared_with": "assent",
+        "made": "1993-03-21",
+        "amending_title": "Te Ture Whenua Maori Act 1993",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1990_51",
+       "note_id": "DLM211410",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:2",
+        "date": "1995-04-01",
+        "amendment_date": "1 April 1995 (applying with respect to the tax on income derived in 1995–96 and subsequent income years)",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 2(1) inland revenue offence paragraph (a)",
+        "found_by": "identifier outside the corpus",
+        "amending_leg": "Income Tax Act 1994",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1990_51",
+       "note_id": "DLM211477",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:38",
+        "date": "1995-04-01",
+        "amendment_date": "1 April 1995 (applying with respect to the tax on income derived in 1995–96 and subsequent income years)",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 38(1)",
+        "found_by": "identifier outside the corpus",
+        "amending_leg": "Income Tax Act 1994",
+        "amending_work": null
+       }
+      },
+      {
+       "work": "act_public_1990_51",
+       "note_id": "DLM211479",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:39",
+        "date": "1995-04-01",
+        "amendment_date": "1 April 1995 (applying with respect to the tax on income derived in 1995–96 and subsequent income years)",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 39(1)",
+        "found_by": "identifier outside the corpus",
+        "amending_leg": "Income Tax Act 1994",
+        "amending_work": null
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a para)": {
+     "count": 15,
+     "examples": [
+      {
+       "work": "act_public_1875_34",
+       "note_id": "DLM130053",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1924_55",
+       "note_id": "DLM199587",
+       "astra_days": [
+        "1925-01-01",
+        "1949-04-01"
+       ],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1946_27",
+       "note_id": "DLM240800",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1956_65",
+       "note_id": "DLM2012615",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "act_public_1977_103",
+       "note_id": "DLM9069",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      }
+     ]
+    },
+    "Astra reads no date: the amendment-date element holds 'on <date>'": {
+     "count": 10,
+     "examples": [
+      {
+       "work": "act_public_1941_12",
+       "note_id": "DLM5167404",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:121",
+        "date": "2001-07-01",
+        "amendment_date": "on 1 July 2001",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 121(2)",
+        "found_by": "identifier",
+        "amending_leg": "Public Audit Act 2001",
+        "amending_work": "act_public_2001_10",
+        "compared_with": "assent",
+        "made": "2001-04-06",
+        "amending_title": "Public Audit Act 2001",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1946_7",
+       "note_id": "DLM4902307",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:2",
+        "date": "1987-01-01",
+        "amendment_date": "on 1 January 1987",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 2(1)",
+        "found_by": "identifier",
+        "amending_leg": "Constitution Act 1986",
+        "amending_work": "act_public_1986_114",
+        "compared_with": "assent",
+        "made": "1986-12-13",
+        "amending_title": "Constitution Act 1986",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_1946_7",
+       "note_id": "DLM4902308",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:4",
+        "date": "1987-01-01",
+        "amendment_date": "on 1 January 1987",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 4(1)",
+        "found_by": "identifier",
+        "amending_leg": "Constitution Act 1986",
+        "amending_work": "act_public_1986_114",
+        "compared_with": "assent",
+        "made": "1986-12-13",
+        "amending_title": "Constitution Act 1986",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2001_103",
+       "note_id": "LMS130949",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:19",
+        "date": "2018-11-13",
+        "amendment_date": "on 13 November 2018",
+        "with_effect": false,
+        "operation": "amended",
+        "designation": "Section 19",
+        "found_by": "identifier",
+        "amending_leg": "Telecommunications (New Regulatory Framework) Amendment Act 2018",
+        "amending_work": "act_public_2018_48",
+        "compared_with": "assent",
+        "made": "2018-11-12",
+        "amending_title": "Telecommunications (New Regulatory Framework) Amendment Act 2018",
+        "names_agree": true
+       }
+      },
+      {
+       "work": "act_public_2019_81",
+       "note_id": "LMS344083",
+       "astra_days": [],
+       "claude": {
+        "holder": "body:2",
+        "date": "2020-04-30",
+        "amendment_date": "on 30 April 2020",
+        "with_effect": false,
+        "operation": "inserted",
+        "designation": "Section 2(1A)",
+        "found_by": "identifier",
+        "amending_leg": "COVID-19 Response (Taxation and Other Regulatory Urgent Measures) Act 2020",
+        "amending_work": "act_public_2020_10",
+        "compared_with": "assent",
+        "made": "2020-04-30",
+        "amending_title": "COVID-19 Response (Taxation and Other Regulatory Urgent Measures) Act 2020",
+        "names_agree": true
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a schedule)": {
+     "count": 8,
+     "examples": [
+      {
+       "work": "act_public_1908_103",
+       "note_id": "DLM169541",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1946_40",
+       "note_id": "DLM242449",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1962_130",
+       "note_id": "DLM341020",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1969_38",
+       "note_id": "DLM392332",
+       "astra_days": [
+        "1986-12-25",
+        "1987-04-01",
+        "1988-04-01"
+       ],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1982_124",
+       "note_id": "DLM63955",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a prov)": {
+     "count": 2,
+     "examples": [
+      {
+       "work": "act_public_1908_81",
+       "note_id": "LMS127142",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      },
+      {
+       "work": "act_public_2011_81",
+       "note_id": "DLM6708411",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a cover)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "secondary-legislation_pco-drafted_2001_147",
+       "note_id": "DLM57557",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a cover)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a part)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1915_40",
+       "note_id": "DLM185617",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a schedule.misc)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1878_33",
+       "note_id": "DLM132607",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule.misc)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a subprov)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1996_24",
+       "note_id": "DLM3113704",
+       "astra_days": [],
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a subprov)"
+       }
+      }
+     ]
+    }
+   },
+   "claude_only_causes": {
+    "Astra reads the 'with effect on' date, which Claude never uses (the note has no other date)": {
+     "count": 16,
+     "examples": [
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203826",
+       "excerpt": "Section DG 16(1B) heading: inserted (with effect on 1 April 2013 and applying for the 2013–14 and later income years for an item of property referred to in section DG 3(2)(a)(i), and for the 2014–15 and later income years for an item of pro",
+       "claude_amendment_date": null,
+       "astra_days": [
+        "2013-04-01"
+       ]
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203827",
+       "excerpt": "Section DG 16(1B): inserted (with effect on 1 April 2013 and applying for the 2013–14 and later income years for an item of property referred to in section DG 3(2)(a)(i), and for the 2014–15 and later income years for an item of property re",
+       "claude_amendment_date": null,
+       "astra_days": [
+        "2013-04-01"
+       ]
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203855",
+       "excerpt": "Section EJ 20D(4): amended (with effect on 1 April 2014 and applying for the 2014–15 and later income years), by section 73(2) of the Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014 (2014 No 39).",
+       "claude_amendment_date": null,
+       "astra_days": [
+        "2014-04-01"
+       ]
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203931",
+       "excerpt": "Section EX 21E(2)(c): replaced (with effect on 30 June 2009 and applying for income years beginning on or after 1 July 2009), by section 91(2) of the Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014 (2014 No 39).",
+       "claude_amendment_date": null,
+       "astra_days": [
+        "2009-06-30"
+       ]
+      },
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM6203932",
+       "excerpt": "Section EX 21E(3)(b): repealed (with effect on 30 June 2009 and applying for income years beginning on or after 1 July 2009), by section 91(3) of the Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014 (2014 No 39).",
+       "claude_amendment_date": null,
+       "astra_days": [
+        "2009-06-30"
+       ]
+      }
+     ]
+    },
+    "Astra reads a date Claude does not: the first amendment-date element holds no date, a later one does": {
+     "count": 4,
+     "examples": [
+      {
+       "work": "act_public_1955_93",
+       "note_id": "DLM4720832",
+       "excerpt": "Section 2(1) Registrar: amended (with effect on 27 October 1955), on 24 September 1965, by section 2(2) of the Adoption Amendment Act 1965 (1965 No 32).",
+       "claude_amendment_date": "amended",
+       "astra_days": [
+        "1965-09-24"
+       ]
+      },
+      {
+       "work": "act_public_1958_19",
+       "note_id": "DLM318067",
+       "excerpt": "Section 9: replaced, on 10 July 1987, by section 6 of the Geneva Conventions Amendment Act 1987 (1987 No 144).",
+       "claude_amendment_date": "Section 9",
+       "astra_days": [
+        "1987-07-10"
+       ]
+      },
+      {
+       "work": "act_public_1962_133",
+       "note_id": "DLM341091",
+       "excerpt": "Section 7: replaced, on 10 October 1975, by section 14(1) of the Maori Purposes Act 1975 (1975 No 135).",
+       "claude_amendment_date": "Section 7",
+       "astra_days": [
+        "1975-10-10"
+       ]
+      },
+      {
+       "work": "act_public_1994_166",
+       "note_id": "DLM355331",
+       "excerpt": "Section 120O: replaced (with effect on 1 April 1997), on 23 September 1997, by section 84 of the Taxation (Remedial Provisions) Act 1997 (1997 No 74).",
+       "claude_amendment_date": "Section 120O",
+       "astra_days": [
+        "1997-09-23"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "deletions": {
+  "deletion_note_on_a_live_element": {
+   "claude": 61,
+   "astra": 71,
+   "both": 50,
+   "claude_only": 11,
+   "astra_only": 21,
+   "astra_only_causes": {
+    "Claude's parse holds no such note (it is on a part)": {
+     "count": 11,
+     "examples": [
+      {
+       "work": "act_public_1947_59",
+       "note_id": "DLM4878778",
+       "astra_subject": "DLM245878",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1962_119",
+       "note_id": "DLM4206808",
+       "astra_subject": "DLM340739",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1963_123",
+       "note_id": "DLM4184918",
+       "astra_subject": "DLM349931",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1972_135",
+       "note_id": "DLM408879",
+       "astra_subject": "DLM408878",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      },
+      {
+       "work": "act_public_1975_135",
+       "note_id": "DLM4139500",
+       "astra_subject": "DLM437749",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a part)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a schedule)": {
+     "count": 5,
+     "examples": [
+      {
+       "work": "act_public_1933_50",
+       "note_id": "DLM216419",
+       "astra_subject": "DLM4341100",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "act_public_1933_50",
+       "note_id": "DLM216421",
+       "astra_subject": "DLM4341101",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_1981_69",
+       "note_id": "DLM74183",
+       "astra_subject": "DLM74182",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_2003_249",
+       "note_id": "DLM4795569",
+       "astra_subject": "DLM211952",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_2011_366",
+       "note_id": "DLM4867302",
+       "astra_subject": "DLM4066306",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a schedule)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a para)": {
+     "count": 2,
+     "examples": [
+      {
+       "work": "act_public_2005_81",
+       "note_id": "DLM5495417",
+       "astra_subject": "DLM356877",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      },
+      {
+       "work": "secondary-legislation_pco-drafted_2011_352",
+       "note_id": "LMS742670",
+       "astra_subject": "DLM4044790",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a para)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a prov)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1955_37",
+       "note_id": "LMS967473",
+       "astra_subject": null,
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a prov)"
+       }
+      }
+     ]
+    },
+    "Claude's parse holds no such note (it is on a subpart)": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_2003_51",
+       "note_id": "LMS1624060",
+       "astra_subject": "DLM209368",
+       "claude": {
+        "missing": "Claude's parse holds no such note (it is on a subpart)"
+       }
+      }
+     ]
+    },
+    "the file is not in Claude's normalized corpus": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "secondary-legislation_pco-drafted_2016_225",
+       "note_id": "LMS1567334",
+       "astra_subject": "DLM6953404",
+       "claude": {
+        "missing": "the file is not in Claude's normalized corpus"
+       }
+      }
+     ]
+    }
+   },
+   "claude_only_causes": {
+    "Astra: unresolved address": {
+     "count": 8,
+     "examples": [
+      {
+       "work": "act_public_1922_50",
+       "note_id": "DLM196193",
+       "claude_holder": "body:102",
+       "claude_named": "body:102/4",
+       "astra": {
+        "operation": "repealed",
+        "days": [
+         "1924-11-06"
+        ],
+        "day": "1924-11-06",
+        "order": "singleton",
+        "deletion": "unresolved address",
+        "embedded": false,
+        "subject": null
+       }
+      },
+      {
+       "work": "act_public_1962_130",
+       "note_id": "DLM340774",
+       "claude_holder": "body:2",
+       "claude_named": "body:2/3",
+       "astra": {
+        "operation": "repealed",
+        "days": [],
+        "day": null,
+        "order": "uncompared",
+        "deletion": "unresolved address",
+        "embedded": false,
+        "subject": null
+       }
+      },
+      {
+       "work": "act_public_1980_82",
+       "note_id": "DLM38591",
+       "claude_holder": "body:6",
+       "claude_named": "body:27",
+       "astra": {
+        "operation": "repealed",
+        "days": [
+         "1989-11-01"
+        ],
+        "day": "1989-11-01",
+        "order": "singleton",
+        "deletion": "unresolved address",
+        "embedded": false,
+        "subject": null
+       }
+      },
+      {
+       "work": "act_public_1990_64",
+       "note_id": "DLM213009",
+       "claude_holder": "body:9",
+       "claude_named": "body:9/2",
+       "astra": {
+        "operation": "repealed",
+        "days": [],
+        "day": null,
+        "order": "uncompared",
+        "deletion": "unresolved address",
+        "embedded": false,
+        "subject": null
+       }
+      },
+      {
+       "work": "act_public_1991_49",
+       "note_id": "DLM230203",
+       "claude_holder": "body:32",
+       "claude_named": "body:32",
+       "astra": {
+        "operation": "repealed",
+        "days": [
+         "2003-05-06"
+        ],
+        "day": "2003-05-06",
+        "order": "singleton",
+        "deletion": "unresolved address",
+        "embedded": false,
+        "subject": null
+       }
+      }
+     ]
+    },
+    "Astra: different status": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_2005_82",
+       "note_id": "DLM4846798",
+       "claude_holder": "body:59",
+       "claude_named": "body:59",
+       "astra": {
+        "operation": "repealed",
+        "days": [
+         "2012-10-01"
+        ],
+        "day": "2012-10-01",
+        "order": "singleton",
+        "deletion": "different status",
+        "embedded": false,
+        "subject": {
+         "id": "DLM358081",
+         "tag": "prov",
+         "deletion_status": "not-in-force",
+         "label": "59"
+        }
+       }
+      }
+     ]
+    },
+    "Astra: not a deletion (operation 'omitted')": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1931_24",
+       "note_id": "DLM209573",
+       "claude_holder": "body:3",
+       "claude_named": "body:3/1",
+       "astra": {
+        "operation": "omitted",
+        "days": [],
+        "day": null,
+        "order": "uncompared",
+        "deletion": null,
+        "embedded": false,
+        "subject": null
+       }
+      }
+     ]
+    },
+    "Astra: possible reuse": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_2007_97",
+       "note_id": "DLM7225562",
+       "claude_holder": "body:MB 14",
+       "claude_named": "body:MB 14",
+       "astra": {
+        "operation": "repealed",
+        "days": [
+         "2017-03-30"
+        ],
+        "day": "2017-03-30",
+        "order": "constant",
+        "deletion": "possible reuse",
+        "embedded": false,
+        "subject": {
+         "id": "DLM7221906",
+         "tag": "prov",
+         "deletion_status": null,
+         "label": "MB 14"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "deleted_element_with_no_note": {
+   "claude": 436,
+   "astra": 2117,
+   "both": 436,
+   "claude_only": 0,
+   "astra_only": 1681,
+   "astra_elements_without_an_id_not_joined": {
+    "label-para": 402,
+    "subprov": 358,
+    "item": 5
+   },
+   "astra_only_causes": {
+    "Claude: a deletion note on it or above names it": {
+     "count": 1516,
+     "examples": [
+      {
+       "work": "act_public_1872_64",
+       "id": "DLM129219",
+       "astra_kind": "prov",
+       "astra_label": "5",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM129220"
+      },
+      {
+       "work": "act_public_1872_64",
+       "id": "DLM129221",
+       "astra_kind": "prov",
+       "astra_label": "6",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM129222"
+      },
+      {
+       "work": "act_public_1874_34",
+       "id": "DLM129603",
+       "astra_kind": "prov",
+       "astra_label": "4",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM129604"
+      },
+      {
+       "work": "act_public_1874_34",
+       "id": "DLM129605",
+       "astra_kind": "prov",
+       "astra_label": "5",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM129606"
+      },
+      {
+       "work": "act_public_1876_57",
+       "id": "DLM131237",
+       "astra_kind": "prov",
+       "astra_label": "2",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM131238"
+      }
+     ]
+    },
+    "not a provision record in Claude's parse": {
+     "count": 132,
+     "examples": [
+      {
+       "work": "act_public_1901_71",
+       "id": "DLM135248",
+       "astra_kind": "schedule",
+       "astra_label": "11",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM135249"
+      },
+      {
+       "work": "act_public_1910_28",
+       "id": "DLM177639",
+       "astra_kind": "schedule",
+       "astra_label": "Schedule",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      },
+      {
+       "work": "act_public_1927_45",
+       "id": "DLM203602",
+       "astra_kind": "schedule",
+       "astra_label": "Schedule",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM203603"
+      },
+      {
+       "work": "act_public_1934_37",
+       "id": "DLM217537",
+       "astra_kind": "schedule",
+       "astra_label": "Schedule",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM5017317"
+      },
+      {
+       "work": "act_public_1936_31",
+       "id": "DLM219819",
+       "astra_kind": "schedule",
+       "astra_label": "Schedule",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM219820"
+      }
+     ]
+    },
+    "Claude: inside a deleted Part or schedule (not checked)": {
+     "count": 31,
+     "examples": [
+      {
+       "work": "act_public_1945_40",
+       "id": "DLM239123",
+       "astra_kind": "prov",
+       "astra_label": "14",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      },
+      {
+       "work": "act_public_1945_40",
+       "id": "DLM239124",
+       "astra_kind": "prov",
+       "astra_label": "15",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      },
+      {
+       "work": "act_public_1945_40",
+       "id": "DLM239125",
+       "astra_kind": "prov",
+       "astra_label": "16",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      },
+      {
+       "work": "act_public_1945_40",
+       "id": "DLM239126",
+       "astra_kind": "prov",
+       "astra_label": "17",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      },
+      {
+       "work": "act_public_1945_40",
+       "id": "DLM239127",
+       "astra_kind": "prov",
+       "astra_label": "18",
+       "astra_reason": "no direct history",
+       "astra_related_note": null
+      }
+     ]
+    },
+    "Claude: a deletion note elsewhere in the instrument names it": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "act_public_1961_48",
+       "id": "DLM334258",
+       "astra_kind": "prov",
+       "astra_label": "17A",
+       "astra_reason": "other history",
+       "astra_related_note": null
+      }
+     ]
+    },
+    "the file is not in Claude's normalized corpus": {
+     "count": 1,
+     "examples": [
+      {
+       "work": "secondary-legislation_pco-drafted_2016_225",
+       "id": "DLM6952602",
+       "astra_kind": "subpart",
+       "astra_label": "3",
+       "astra_reason": "other deletion address",
+       "astra_related_note": "DLM6952603"
+      }
+     ]
+    }
+   },
+   "astra_only_by_astra_reason_and_claude_reading": {
+    "other deletion address | Claude: a deletion note on it or above names it": 1497,
+    "other deletion address | not a provision record in Claude's parse": 128,
+    "no direct history | Claude: inside a deleted Part or schedule (not checked)": 29,
+    "other history | Claude: a deletion note on it or above names it": 19,
+    "no direct history | not a provision record in Claude's parse": 2,
+    "other history | not a provision record in Claude's parse": 2,
+    "other deletion address | Claude: inside a deleted Part or schedule (not checked)": 2,
+    "other history | Claude: a deletion note elsewhere in the instrument names it": 1,
+    "other deletion address | the file is not in Claude's normalized corpus": 1
+   },
+   "claude_only_causes": {}
+  }
+ },
+ "order": {
+  "claude_not_monotone_chains": 9,
+  "claude_chains_with_every_note_in_an_astra_mixed_chain": 6,
+  "claude_chains": [
+   {
+    "work": "secondary-legislation_pco-drafted_1986_218",
+    "holder": "body:12A",
+    "amended_provision": "Regulation 12A(3)(c)",
+    "notes": [
+     {
+      "note_id": "LMS308570",
+      "date": "2020-01-29",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM3946123",
+      "date": "1992-11-20",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM1654954",
+      "date": "2008-10-01",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_1989_1",
+    "holder": "body:29A",
+    "amended_provision": "Section 29A",
+    "notes": [
+     {
+      "note_id": "DLM1269001",
+      "date": "2008-04-01",
+      "astra_order": "singleton",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM143201",
+      "date": "1995-04-01",
+      "astra_order": "ascending",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM143202",
+      "date": "2005-04-01",
+      "astra_order": "ascending",
+      "astra_turn": false
+     }
+    ]
+   },
+   {
+    "work": "act_public_1908_81",
+    "holder": "body:9",
+    "amended_provision": "Paragraph (f)",
+    "notes": [
+     {
+      "note_id": "DLM144483",
+      "date": "1952-10-22",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM144484",
+      "date": "1964-11-03",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM144485",
+      "date": "1964-11-18",
+      "astra_order": "uncompared",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM144486",
+      "date": "1952-10-22",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_2002_40",
+    "holder": "body:30",
+    "amended_provision": "Section 30(1)",
+    "notes": [
+     {
+      "note_id": "DLM1665803",
+      "date": "2008-09-26",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM4200776",
+      "date": "2011-12-05",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM1665804",
+      "date": "2008-09-26",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_1949_19",
+    "holder": "body:64",
+    "amended_provision": "Section 64(5)",
+    "notes": [
+     {
+      "note_id": "DLM256481",
+      "date": "1993-07-01",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM256483",
+      "date": "1996-05-31",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM256482",
+      "date": "1987-04-01",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_1969_38",
+    "holder": "body:11",
+    "amended_provision": "Section 11",
+    "notes": [
+     {
+      "note_id": "DLM3734102",
+      "date": "2011-05-01",
+      "astra_order": "singleton",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM392320",
+      "date": "1976-11-01",
+      "astra_order": "ascending",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM392322",
+      "date": "2005-04-26",
+      "astra_order": "ascending",
+      "astra_turn": false
+     }
+    ]
+   },
+   {
+    "work": "act_public_1985_141",
+    "holder": "body:25",
+    "amended_provision": "Section 25(4)",
+    "notes": [
+     {
+      "note_id": "LMS950475",
+      "date": "2024-03-28",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "LMS849848",
+      "date": "2023-04-01",
+      "astra_order": "mixed",
+      "astra_turn": true
+     },
+     {
+      "note_id": "LMS849850",
+      "date": "2023-04-01",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "LMS950466",
+      "date": "2024-03-28",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_1985_141",
+    "holder": "body:5",
+    "amended_provision": "Section 5(13) proviso paragraph (b)",
+    "notes": [
+     {
+      "note_id": "DLM5484201",
+      "date": "2010-03-03",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM4870496",
+      "date": "2012-11-02",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM82274",
+      "date": "2002-04-01",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   },
+   {
+    "work": "act_public_1985_141",
+    "holder": "body:51",
+    "amended_provision": "Section 51(1)(a)",
+    "notes": [
+     {
+      "note_id": "DLM1946308",
+      "date": "2009-03-30",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "LMS568161",
+      "date": "2021-10-28",
+      "astra_order": "mixed",
+      "astra_turn": false
+     },
+     {
+      "note_id": "DLM84825",
+      "date": "1986-08-08",
+      "astra_order": "mixed",
+      "astra_turn": true
+     }
+    ]
+   }
+  ],
+  "astra_mixed_notes": 4858,
+  "astra_turn_notes": 1254,
+  "astra_mixed_notes_by_claude_reading": {
+   "Claude's chain is falling": {
+    "count": 1393,
+    "examples": [
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM7436001",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM7436019",
+      "turn": true
+     },
+     {
+      "work": "act_public_1908_25",
+      "note_id": "DLM5365111",
+      "turn": true
+     },
+     {
+      "work": "act_public_1908_25",
+      "note_id": "DLM7197932",
+      "turn": false
+     },
+     {
+      "work": "act_public_1909_13",
+      "note_id": "DLM5380805",
+      "turn": true
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a subpart)": {
+    "count": 965,
+    "examples": [
+     {
+      "work": "act_public_1986_5",
+      "note_id": "DLM1692402",
+      "turn": false
+     },
+     {
+      "work": "act_public_1986_5",
+      "note_id": "DLM1692407",
+      "turn": false
+     },
+     {
+      "work": "act_public_1986_5",
+      "note_id": "DLM1692412",
+      "turn": false
+     },
+     {
+      "work": "act_public_1986_5",
+      "note_id": "DLM1692424",
+      "turn": false
+     },
+     {
+      "work": "act_public_1986_5",
+      "note_id": "DLM1692445",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a part)": {
+    "count": 799,
+    "examples": [
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM170343",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM170360",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM6977525",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM6977528",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM6977531",
+      "turn": true
+     }
+    ]
+   },
+   "Claude leaves the note out (it makes, deletes, renumbers or edits the text, or commences it)": {
+    "count": 610,
+    "examples": [
+     {
+      "work": "act_public_1908_105",
+      "note_id": "DLM170345",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_25",
+      "note_id": "DLM139188",
+      "turn": false
+     },
+     {
+      "work": "act_public_1909_13",
+      "note_id": "DLM176908",
+      "turn": false
+     },
+     {
+      "work": "act_public_1931_27",
+      "note_id": "DLM209848",
+      "turn": false
+     },
+     {
+      "work": "act_public_1941_12",
+      "note_id": "DLM4987343",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a para)": {
+    "count": 554,
+    "examples": [
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM1480805",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM278705",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM278708",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM3109624",
+      "turn": true
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM3474700",
+      "turn": true
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a form)": {
+    "count": 200,
+    "examples": [
+     {
+      "work": "act_public_1948_64",
+      "note_id": "DLM253260",
+      "turn": false
+     },
+     {
+      "work": "act_public_1948_64",
+      "note_id": "DLM253261",
+      "turn": true
+     },
+     {
+      "work": "act_public_1948_64",
+      "note_id": "LMS121685",
+      "turn": false
+     },
+     {
+      "work": "act_public_1993_101",
+      "note_id": "DLM318872",
+      "turn": false
+     },
+     {
+      "work": "act_public_1993_101",
+      "note_id": "DLM3282740",
+      "turn": true
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a body)": {
+    "count": 135,
+    "examples": [
+     {
+      "work": "act_public_1936_56",
+      "note_id": "DLM5014111",
+      "turn": false
+     },
+     {
+      "work": "act_public_1936_56",
+      "note_id": "DLM5014113",
+      "turn": false
+     },
+     {
+      "work": "act_public_1936_56",
+      "note_id": "DLM5014115",
+      "turn": false
+     },
+     {
+      "work": "act_public_1936_56",
+      "note_id": "DLM5014117",
+      "turn": false
+     },
+     {
+      "work": "act_public_1936_56",
+      "note_id": "DLM5014123",
+      "turn": true
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a schedule)": {
+    "count": 48,
+    "examples": [
+     {
+      "work": "act_public_1948_64",
+      "note_id": "DLM253257",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM278568",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM278570",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM278593",
+      "turn": false
+     },
+     {
+      "work": "act_public_1953_31",
+      "note_id": "DLM3109628",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a head2)": {
+    "count": 35,
+    "examples": [
+     {
+      "work": "act_public_2022_30",
+      "note_id": "LMS1568353",
+      "turn": false
+     },
+     {
+      "work": "act_public_2022_30",
+      "note_id": "LMS1568355",
+      "turn": false
+     },
+     {
+      "work": "act_public_2022_30",
+      "note_id": "LMS813486",
+      "turn": false
+     },
+     {
+      "work": "act_public_2022_30",
+      "note_id": "LMS813493",
+      "turn": false
+     },
+     {
+      "work": "act_public_2022_30",
+      "note_id": "LMS813494",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a schedule.provisions)": {
+    "count": 28,
+    "examples": [
+     {
+      "work": "act_public_1981_23",
+      "note_id": "LMS1011510",
+      "turn": false
+     },
+     {
+      "work": "act_public_1981_23",
+      "note_id": "LMS1011534",
+      "turn": true
+     },
+     {
+      "work": "act_public_1981_23",
+      "note_id": "LMS1011535",
+      "turn": false
+     },
+     {
+      "work": "act_public_1981_23",
+      "note_id": "LMS1011536",
+      "turn": false
+     },
+     {
+      "work": "act_public_1981_23",
+      "note_id": "LMS1011537",
+      "turn": true
+     }
+    ]
+   },
+   "the file is not in Claude's normalized corpus": {
+    "count": 23,
+    "examples": [
+     {
+      "work": "secondary-legislation_pco-drafted_2016_225",
+      "note_id": "DLM6953089",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2016_225",
+      "note_id": "DLM6953091",
+      "turn": true
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2016_225",
+      "note_id": "DLM6953210",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2016_225",
+      "note_id": "DLM6953211",
+      "turn": true
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2016_225",
+      "note_id": "DLM6953213",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's chain is not monotone": {
+    "count": 22,
+    "examples": [
+     {
+      "work": "act_public_1908_81",
+      "note_id": "DLM144483",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_81",
+      "note_id": "DLM144484",
+      "turn": false
+     },
+     {
+      "work": "act_public_1908_81",
+      "note_id": "DLM144486",
+      "turn": true
+     },
+     {
+      "work": "act_public_1949_19",
+      "note_id": "DLM256481",
+      "turn": false
+     },
+     {
+      "work": "act_public_1949_19",
+      "note_id": "DLM256482",
+      "turn": true
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a prov)": {
+    "count": 19,
+    "examples": [
+     {
+      "work": "act_public_1935_34",
+      "note_id": "DLM5203224",
+      "turn": false
+     },
+     {
+      "work": "act_public_1935_34",
+      "note_id": "DLM5204404",
+      "turn": true
+     },
+     {
+      "work": "act_public_1935_34",
+      "note_id": "DLM5205565",
+      "turn": false
+     },
+     {
+      "work": "act_public_1935_34",
+      "note_id": "DLM5207646",
+      "turn": true
+     },
+     {
+      "work": "act_public_1935_34",
+      "note_id": "DLM5207647",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a schedule.misc)": {
+    "count": 10,
+    "examples": [
+     {
+      "work": "secondary-legislation_pco-drafted_2005_53",
+      "note_id": "DLM1797605",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2005_53",
+      "note_id": "DLM2681463",
+      "turn": true
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2005_53",
+      "note_id": "DLM7449856",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2005_53",
+      "note_id": "DLM7449858",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2005_53",
+      "note_id": "DLM7449860",
+      "turn": false
+     }
+    ]
+   },
+   "Claude: one amendment in the chain": {
+    "count": 10,
+    "examples": [
+     {
+      "work": "act_public_1949_24",
+      "note_id": "DLM258271",
+      "turn": true
+     },
+     {
+      "work": "act_public_1949_33",
+      "note_id": "DLM258738",
+      "turn": true
+     },
+     {
+      "work": "act_public_1971_53",
+      "note_id": "DLM2107387",
+      "turn": true
+     },
+     {
+      "work": "act_public_1990_30",
+      "note_id": "DLM207543",
+      "turn": true
+     },
+     {
+      "work": "act_public_1993_87",
+      "note_id": "LMS1564472",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's parse holds no such note (it is on a head1)": {
+    "count": 5,
+    "examples": [
+     {
+      "work": "act_public_1956_65",
+      "note_id": "DLM6256706",
+      "turn": false
+     },
+     {
+      "work": "act_public_1995_55",
+      "note_id": "DLM3222552",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2000_210",
+      "note_id": "LMS116715",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2000_210",
+      "note_id": "LMS116718",
+      "turn": false
+     },
+     {
+      "work": "secondary-legislation_pco-drafted_2015_95",
+      "note_id": "LMS229152",
+      "turn": false
+     }
+    ]
+   },
+   "Claude's chain is rising": {
+    "count": 2,
+    "examples": [
+     {
+      "work": "act_public_1990_30",
+      "note_id": "DLM207541",
+      "turn": false
+     },
+     {
+      "work": "act_public_1990_30",
+      "note_id": "DLM207542",
+      "turn": false
+     }
+    ]
+   }
+  },
+  "claude_chains_holding_astra_mixed_notes_by_class": {
+   "Claude's chain is falling": 587,
+   "Claude: one amendment in the chain": 10,
+   "Claude's chain is not monotone": 7,
+   "Claude's chain is rising": 1
+  }
+ },
+ "hand_checks": [
+  {
+   "where": "dates/assent",
+   "cause": "Claude reads no date: the note's only date is a 'with effect on' date",
+   "work": "act_public_2007_97",
+   "id": "DLM6203826",
+   "raw": {
+    "text": "Section DG 16(1B) heading: inserted (with effect on 1 April 2013 and applying for the 2013–14 and later income years for an item of property referred to in section DG 3(2)﻿(a)﻿(i), and for the 2014–15 and later income years for an item of property referred to in section DG 3(2)﻿(a)﻿(ii) and (iii)), by section 56(2) of the Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014 (2014 No 39).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section DG 16(1B) heading"
+     ],
+     [
+      "amending-operation",
+      "inserted"
+     ],
+     [
+      "amending-provision",
+      "section 56(2)"
+     ],
+     [
+      "amending-leg",
+      "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM5494565",
+     "deletion_status": null,
+     "label": "DG 16"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_2014_39",
+    "title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+    "root_dates": {
+     "date.assent": "2014-06-30"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude reads the commencement date, Astra the 'with effect on' date in amendment-date",
+   "work": "act_public_1959_92",
+   "id": "DLM324053",
+   "raw": {
+    "text": "Section 23: repealed (with effect on 1 April 1960), on 25 October 1960, by section 12(3) of the Local Legislation Act 1960 (1960 No 107).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 23"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "1 April 1960"
+     ],
+     [
+      "amending-provision",
+      "section 12(3)"
+     ],
+     [
+      "amending-leg",
+      "Local Legislation Act 1960"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM324052",
+     "deletion_status": "repealed",
+     "label": "23"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_1960_107",
+    "title": "Local Legislation Act 1960",
+    "root_dates": {
+     "date.assent": "1960-10-25"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a form)",
+   "work": "secondary-legislation_pco-drafted_2005_97",
+   "id": "LMS225471",
+   "raw": {
+    "text": "Schedule form 1: amended, on 1 July 2018, by section 259(2) of the Family Violence Act 2018 (2018 No 46).",
+    "markup": [
+     [
+      "amended-provision",
+      "Schedule form 1"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "1 July 2018"
+     ],
+     [
+      "amending-provision",
+      "section 259(2)"
+     ],
+     [
+      "amending-leg",
+      "Family Violence Act 2018"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM326029",
+     "deletion_status": null,
+     "label": ""
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a para)",
+   "work": "act_public_1924_55",
+   "id": "DLM199584",
+   "raw": {
+    "text": "The item numbered 9 was amended, as from 6 November 1924, by section 34(1) Reserves and other Lands Disposal and Public Bodies Empowering Act 1925 (1925 No 46), by substituting the reference to 42 acres and 38 perches, more or less for the reference to 34 acres 2 roods 19 perches more or less.",
+    "markup": [
+     [
+      "amended-provision",
+      "9"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "6 November 1924"
+     ],
+     [
+      "link",
+      "34(1)"
+     ],
+     [
+      "amending-leg",
+      "Reserves and other Lands Disposal and Public Bodies Empowering Act 1925"
+     ],
+     [
+      "amending-instruction",
+      "by substituting the reference to 42 acres and 38 perches, more or less for the reference to 34 acres 2 roods 19 perches more or less"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM199582",
+     "deletion_status": null,
+     "label": "1"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a part)",
+   "work": "act_public_1971_51",
+   "id": "DLM4610884",
+   "raw": {
+    "text": "Heading: repealed, on 17 March 1988, pursuant to section 6(1) of the Stamp and Cheque Duties Amendment Act (No 2) 1988 (1988 No 16).",
+    "markup": [
+     [
+      "amended-provision",
+      "Heading"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "17 March 1988"
+     ],
+     [
+      "amending-provision",
+      "section 6(1)"
+     ],
+     [
+      "amending-leg",
+      "Stamp and Cheque Duties Amendment Act (No 2) 1988"
+     ]
+    ],
+    "holder": {
+     "tag": "part",
+     "id": "DLM400062",
+     "deletion_status": "repealed",
+     "label": "2"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a prov)",
+   "work": "act_public_1908_15",
+   "id": "DLM6510829",
+   "raw": {
+    "text": "Section 5(2)﻿(c): amended, on 1 July 1989, pursuant to section 87 of the Public Finance Act 1989 (1989 No 44).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 5(2)﻿(c)"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "1 July 1989"
+     ],
+     [
+      "amending-provision",
+      "section 87"
+     ],
+     [
+      "amending-leg",
+      "Public Finance Act 1989"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": null,
+     "deletion_status": null,
+     "label": "5"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a schedule)",
+   "work": "act_public_1925_46",
+   "id": "DLM201492",
+   "raw": {
+    "text": "Item 6 was amended, as from 1 October 1925, by section 17 Reserves and other Lands Disposal Act 1926 (1926 No 62) by substituting the description of the land referred to in that item.",
+    "markup": [
+     [
+      "amended-provision",
+      "6"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "1 October 1925"
+     ],
+     [
+      "link",
+      "17"
+     ],
+     [
+      "amending-leg",
+      "Reserves and other Lands Disposal Act 1926"
+     ],
+     [
+      "amending-instruction",
+      "by substituting the description of the land referred to in that item"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM201491",
+     "deletion_status": null,
+     "label": "1"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Claude's parse holds no such note (it is on a subpart)",
+   "work": "act_public_1994_166",
+   "id": "LMS200801",
+   "raw": {
+    "text": "Heading: inserted, on 1 April 2019, by section 30 (and see section 3 for application) of the Taxation (Research and Development Tax Credits) Act 2019 (2019 No 15).",
+    "markup": [
+     [
+      "amended-provision",
+      "Heading"
+     ],
+     [
+      "amending-operation",
+      "inserted"
+     ],
+     [
+      "amendment-date",
+      "1 April 2019"
+     ],
+     [
+      "amending-provision",
+      "section 30"
+     ],
+     [
+      "citation",
+      "section 3"
+     ],
+     [
+      "amending-leg",
+      "Taxation (Research and Development Tax Credits) Act 2019"
+     ]
+    ],
+    "holder": {
+     "tag": "subpart",
+     "id": "LMS195404",
+     "deletion_status": null,
+     "label": "3G"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Astra finds no single corpus work for the note's link or name; the note names another Act than Claude's identifier-bound work",
+   "work": "act_public_1994_165",
+   "id": "LMS976287",
+   "raw": {
+    "text": "Section 2(1): replaced, on 5 July 2024, by section 34 of the Charities Amendment Act 2023 (2024 No 34).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 2(1)"
+     ],
+     [
+      "amending-operation",
+      "replaced"
+     ],
+     [
+      "amendment-date",
+      "5 July 2024"
+     ],
+     [
+      "amending-provision",
+      "section 34"
+     ],
+     [
+      "amending-leg",
+      "Charities Amendment Act 2023"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM347450",
+     "deletion_status": null,
+     "label": "2"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_2024_34",
+    "title": "Firearms Prohibition Orders Legislation Amendment Act 2024",
+    "root_dates": {
+     "date.assent": "2024-09-02"
+    }
+   }
+  },
+  {
+   "where": "dates/assent",
+   "cause": "Astra has no single date for the note (it holds two amendment-date elements)",
+   "work": "act_public_2002_84",
+   "id": "LMS1456084",
+   "raw": {
+    "text": "Section 253(a): amended, on 1 July 2025, on 27 August 2025, by section 41 of the Local Government (Water Services) (Repeals and Amendments) Act 2025 (2025 No 43).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 253(a)"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "1 July 2025"
+     ],
+     [
+      "amendment-date",
+      "27 August 2025"
+     ],
+     [
+      "amending-provision",
+      "section 41"
+     ],
+     [
+      "amending-leg",
+      "Local Government (Water Services) (Repeals and Amendments) Act 2025"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM174074",
+     "deletion_status": null,
+     "label": "253"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_2025_43",
+    "title": "Local Government (Water Services) (Repeals and Amendments) Act 2025",
+    "root_dates": {
+     "date.assent": "2025-08-26"
+    }
+   }
+  },
+  {
+   "where": "dates/signature",
+   "cause": "Claude's parse holds no such note (it is on a para)",
+   "work": "secondary-legislation_pco-drafted_1954_10",
+   "id": "DLM4675400",
+   "raw": {
+    "text": "Preamble second paragraph: amended, on 20 June 1960, by Royal Warrants (The Cadet Forces Medal) (SR 1969/280).",
+    "markup": [
+     [
+      "amended-provision",
+      "Preamble second paragraph"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "20 June 1960"
+     ],
+     [
+      "amending-provision",
+      "Royal Warrants (The Cadet Forces Medal)"
+     ]
+    ],
+    "holder": {
+     "tag": "regulation",
+     "id": "DLM6804",
+     "deletion_status": null,
+     "label": null
+    }
+   }
+  },
+  {
+   "where": "dates/signature",
+   "cause": "Astra finds no single corpus work for the note's link or name",
+   "work": "act_public_2003_112",
+   "id": "LMS628217",
+   "raw": {
+    "text": "Section 2(1): Part 2, sections 38–47, 94–100, 107–110, and Schedules 1–4 brought into force, on 1 May 2007, by the Retirement Villages Act Commencement Order (No 2) 2006 (SR 2006/296).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 2(1)"
+     ],
+     [
+      "amendment-date",
+      "1 May 2007"
+     ],
+     [
+      "citation",
+      "Retirement Villages Act Commencement Order (No 2) 2006"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM220370",
+     "deletion_status": null,
+     "label": "2"
+    }
+   },
+   "claude_amending_work": {
+    "work": "secondary-legislation_pco-drafted_2006_296",
+    "title": "Retirement Villages Act Commencement Order (No 2) 2006",
+    "root_dates": {
+     "date.signed": "2008-09-25"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Astra reads no date: the amendment-date element holds 'on <date>'",
+   "work": "act_public_1941_12",
+   "id": "DLM5167404",
+   "raw": {
+    "text": "Section 121(2): amended, on 1 July 2001, pursuant to section 54(1)﻿(a) of the Public Audit Act 2001 (2001 No 10).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 121(2)"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "on 1 July 2001"
+     ],
+     [
+      "amending-provision",
+      "section 54(1)﻿(a)"
+     ],
+     [
+      "amending-leg",
+      "Public Audit Act 2001"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM232198",
+     "deletion_status": null,
+     "label": "121"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_2001_10",
+    "title": "Public Audit Act 2001",
+    "root_dates": {
+     "date.assent": "2001-04-06"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Astra reads no date; Claude does",
+   "work": "act_public_1968_36",
+   "id": "DLM388110",
+   "raw": {
+    "text": "Section 21(3): amended (with effect on 1 July 1989), on 26 July 1989, by section 86(1) of the Public Finance Act 1989 (1989 No 44).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 21(3)"
+     ],
+     [
+      "amending-operation",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "1 July 1989)"
+     ],
+     [
+      "amending-provision",
+      "section 86(1)"
+     ],
+     [
+      "amending-leg",
+      "Public Finance Act 1989"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM388104",
+     "deletion_status": null,
+     "label": "21"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_1989_44",
+    "title": "Public Finance Act 1989",
+    "root_dates": {
+     "date.assent": "1989-07-26"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Astra: several dates in the note; Claude takes the first",
+   "work": "act_public_1874_41",
+   "id": "DLM129670",
+   "raw": {
+    "text": "A reference to the Justices of the Peace Act 1882 was substituted, as from 2 September 1882, for a reference to the Justices of the Peace Act 1866 pursuant to section 327 Justices of the Peace Act 1882 (1882 No 91). That reference was in turn substituted, as from 4 August 1908, by a reference to the Justices of the Peace Act 1908 pursuant to section 1(2) Justices of the Peace Act 1908 (1908 No 91).That reference was in turn substituted, as from 1 January 1928, by a reference to the Justices of the Peace Act 1927 pursuant to section 390 Justices of the Peace Act 1927 (1927 No 37). That reference was in turn substituted, as from 1 April 1958, by a reference to the Summary Proceedings Act 1957 by section 214(1) Summary Proceedings Act 1957 (1957 No 87).",
+    "markup": [
+     [
+      "amending-operation",
+      "substituted"
+     ],
+     [
+      "amendment-date",
+      "2 September 1882"
+     ],
+     [
+      "amending-leg",
+      "Justices of the Peace Act 1882"
+     ],
+     [
+      "amending-operation",
+      "substituted"
+     ],
+     [
+      "amendment-date",
+      "4 August 1908"
+     ],
+     [
+      "amending-leg",
+      "Justices of the Peace Act 1908"
+     ],
+     [
+      "amending-operation",
+      "substituted"
+     ],
+     [
+      "amendment-date",
+      "1 January 1928"
+     ],
+     [
+      "amending-leg",
+      "Justices of the Peace Act 1927"
+     ],
+     [
+      "amending-operation",
+      "substituted"
+     ],
+     [
+      "amendment-date",
+      "1 April 1958"
+     ],
+     [
+      "link",
+      "214(1)"
+     ],
+     [
+      "amending-leg",
+      "Summary Proceedings Act 1957"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM129668",
+     "deletion_status": null,
+     "label": "9"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a cover)",
+   "work": "secondary-legislation_pco-drafted_2001_147",
+   "id": "DLM57557",
+   "raw": {
+    "text": "This Order was confirmed, as from 15 December 2001, pursuant to section 6(b) Subordinate Legislation (Confirmation and Validation) Act 2001 (2001 No 99).",
+    "markup": [],
+    "holder": {
+     "tag": "regulation",
+     "id": "DLM57554",
+     "deletion_status": null,
+     "label": null
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a para)",
+   "work": "act_public_1875_34",
+   "id": "DLM130053",
+   "raw": {
+    "text": "Clause 8 was inserted, as from 1 October 2001, by section 5(b) of the Auckland City Endowments and Reserves Amendment Act 2001 (2001 No 2 (L)).",
+    "markup": [
+     [
+      "amending-provision",
+      "section 5(b)"
+     ],
+     [
+      "amending-leg",
+      "Auckland City Endowments and Reserves Amendment Act 2001"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM130044",
+     "deletion_status": null,
+     "label": "1"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a part)",
+   "work": "act_public_1915_40",
+   "id": "DLM185617",
+   "raw": {
+    "text": "A person detained under an order of medical custody made under this Part is a patient within the meaning of the Tokelau Divorce Regulations 1975. See SR 1975/262/4 (5).",
+    "markup": [
+     [
+      "emphasis",
+      "See"
+     ]
+    ],
+    "holder": {
+     "tag": "part",
+     "id": "DLM185615",
+     "deletion_status": null,
+     "label": "21"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a prov)",
+   "work": "act_public_1908_81",
+   "id": "LMS127142",
+   "raw": {
+    "text": "",
+    "markup": [],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM6046055",
+     "deletion_status": null,
+     "label": "2"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a schedule)",
+   "work": "act_public_1908_103",
+   "id": "DLM169541",
+   "raw": {
+    "text": "Repealed by section 9(1) Local Government Amendment Act 1979.",
+    "markup": [
+     [
+      "amending-operation",
+      "Repealed"
+     ],
+     [
+      "link",
+      "9(1)"
+     ],
+     [
+      "amending-leg",
+      "Local Government Amendment Act 1979"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM169540",
+     "deletion_status": null,
+     "label": "2"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a schedule.misc)",
+   "work": "act_public_1878_33",
+   "id": "DLM132607",
+   "raw": {
+    "text": "See section 2 Statutes Repeal Act 1907 (1907 No 40) which repealed so much of Public Reserves Sales Act 1878 (1878 No 33) as relates to Nelson.",
+    "markup": [],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM132602",
+     "deletion_status": null,
+     "label": "1"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Claude's parse holds no such note (it is on a subprov)",
+   "work": "act_public_1996_24",
+   "id": "DLM3113704",
+   "raw": {
+    "text": "Section 2(3): 16 October 2001 appointed as amalgamation date, published in Gazette 2001, p 3635.",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 2(3)"
+     ],
+     [
+      "amending-operation",
+      "16 October 2001 appointed as amalgamation date"
+     ],
+     [
+      "emphasis",
+      "Gazette"
+     ]
+    ],
+    "holder": {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "4"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Astra reads a date Claude does not: the first amendment-date element holds no date, a later one does",
+   "work": "act_public_1955_93",
+   "id": "DLM4720832",
+   "raw": {
+    "text": "Section 2(1) Registrar: amended (with effect on 27 October 1955), on 24 September 1965, by section 2(2) of the Adoption Amendment Act 1965 (1965 No 32).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 2(1)"
+     ],
+     [
+      "emphasis",
+      "Registrar"
+     ],
+     [
+      "amendment-date",
+      "amended"
+     ],
+     [
+      "amendment-date",
+      "24 September 1965"
+     ],
+     [
+      "amending-leg",
+      "Adoption Amendment Act 1965"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM292666",
+     "deletion_status": null,
+     "label": "2"
+    }
+   }
+  },
+  {
+   "where": "dates/undated",
+   "cause": "Astra reads the 'with effect on' date, which Claude never uses (the note has no other date)",
+   "work": "act_public_2007_97",
+   "id": "DLM6203826",
+   "raw": {
+    "text": "Section DG 16(1B) heading: inserted (with effect on 1 April 2013 and applying for the 2013–14 and later income years for an item of property referred to in section DG 3(2)﻿(a)﻿(i), and for the 2014–15 and later income years for an item of property referred to in section DG 3(2)﻿(a)﻿(ii) and (iii)), by section 56(2) of the Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014 (2014 No 39).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section DG 16(1B) heading"
+     ],
+     [
+      "amending-operation",
+      "inserted"
+     ],
+     [
+      "amending-provision",
+      "section 56(2)"
+     ],
+     [
+      "amending-leg",
+      "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM5494565",
+     "deletion_status": null,
+     "label": "DG 16"
+    }
+   },
+   "claude_amending_work": {
+    "work": "act_public_2014_39",
+    "title": "Taxation (Annual Rates, Employee Allowances, and Remedial Matters) Act 2014",
+    "root_dates": {
+     "date.assent": "2014-06-30"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "Claude's parse holds no such note (it is on a para)",
+   "work": "act_public_2005_81",
+   "id": "DLM5495417",
+   "raw": {
+    "text": "Schedule 4: repealed, on 18 July 2013, by section 110 of the Psychoactive Substances Act 2013 (2013 No 53).",
+    "markup": [
+     [
+      "amended-provision",
+      "Schedule 4"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "18 July 2013"
+     ],
+     [
+      "amending-provision",
+      "section 110"
+     ],
+     [
+      "amending-leg",
+      "Psychoactive Substances Act 2013"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM356877",
+     "deletion_status": null,
+     "label": "4"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "Claude's parse holds no such note (it is on a part)",
+   "work": "act_public_1947_59",
+   "id": "DLM4878778",
+   "raw": {
+    "text": "Part 3: repealed, on 1 April 1954, by section 23(4) of the Maori Purposes Act 1953 (1953 No 112).",
+    "markup": [
+     [
+      "amended-provision",
+      "Part 3"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "1 April 1954"
+     ],
+     [
+      "amending-provision",
+      "section 23(4)"
+     ],
+     [
+      "amending-leg",
+      "Maori Purposes Act 1953"
+     ]
+    ],
+    "holder": {
+     "tag": "part",
+     "id": "DLM245878",
+     "deletion_status": null,
+     "label": "3"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "Claude's parse holds no such note (it is on a prov)",
+   "work": "act_public_1955_37",
+   "id": "LMS967473",
+   "raw": {
+    "text": "Clause 3(c): revoked, on 5 June 2024, by section 209(2) of the Whakatōhea Claims Settlement Act 2024 (2024 No 15).",
+    "markup": [
+     [
+      "amended-provision",
+      "Clause 3(c)"
+     ],
+     [
+      "amending-operation",
+      "revoked"
+     ],
+     [
+      "amendment-date",
+      "5 June 2024"
+     ],
+     [
+      "amending-provision",
+      "section 209(2)"
+     ],
+     [
+      "amending-leg",
+      "Whakatōhea Claims Settlement Act 2024"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "LMS142212",
+     "deletion_status": null,
+     "label": "3"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "Claude's parse holds no such note (it is on a schedule)",
+   "work": "act_public_1933_50",
+   "id": "DLM216419",
+   "raw": {
+    "text": "Schedule 1: repealed, on 1 April 1954, by section 473(1) of the Maori Affairs Act 1953 (1953 No 94).",
+    "markup": [
+     [
+      "amended-provision",
+      "Schedule 1"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "1 April 1954"
+     ],
+     [
+      "amending-leg",
+      "Maori Affairs Act 1953"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM4341100",
+     "deletion_status": null,
+     "label": "1"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "Claude's parse holds no such note (it is on a subpart)",
+   "work": "act_public_2003_51",
+   "id": "LMS1624060",
+   "raw": {
+    "text": "Subpart 6: repealed, on 6 June 2026, by section 113 of the Regulatory Systems (Internal Affairs) Amendment Act 2026 (2026 No 26).",
+    "markup": [
+     [
+      "amended-provision",
+      "Subpart 6"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "6 June 2026"
+     ],
+     [
+      "amending-provision",
+      "section 113"
+     ],
+     [
+      "amending-leg",
+      "Regulatory Systems (Internal Affairs) Amendment Act 2026"
+     ]
+    ],
+    "holder": {
+     "tag": "subpart",
+     "id": "DLM209368",
+     "deletion_status": null,
+     "label": "6"
+    }
+   }
+  },
+  {
+   "where": "deletions/live",
+   "cause": "the file is not in Claude's normalized corpus",
+   "work": "secondary-legislation_pco-drafted_2016_225",
+   "id": "LMS1567334",
+   "raw": {
+    "text": "Schedule 10: revoked, on 1 January 2026, by rule 39 of the High Court (Improved Access to Civil Justice) Amendment Rules 2025 (SL 2025/149).",
+    "markup": [
+     [
+      "amended-provision",
+      "Schedule 10"
+     ],
+     [
+      "amending-operation",
+      "revoked"
+     ],
+     [
+      "amendment-date",
+      "1 January 2026"
+     ],
+     [
+      "amending-provision",
+      "rule 39"
+     ],
+     [
+      "amending-leg",
+      "High Court (Improved Access to Civil Justice) Amendment Rules 2025"
+     ]
+    ],
+    "holder": {
+     "tag": "schedule",
+     "id": "DLM6953404",
+     "deletion_status": null,
+     "label": "10"
+    }
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1922_50",
+   "id": "DLM196193",
+   "raw": {
+    "text": "Subsection (4) was repealed, as from 6 November 1924, by section 58(c) Reserves and other Lands Disposal and Public Bodies Empowering Act 1924 (1924 No 55).",
+    "markup": [
+     [
+      "amended-provision",
+      "(4)"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "6 November 1924"
+     ],
+     [
+      "link",
+      "58(c)"
+     ],
+     [
+      "amending-leg",
+      "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM196188",
+     "deletion_status": null,
+     "label": "102"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM196188",
+     "deletion_status": null,
+     "label": "102"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM195729",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Subsection (2)(a) was amended, as from 6 November 1924, by section 58(a) Reserves and other Lands Disposal and Public Bodies Empowering Act 1924 (1924 No 55) by substituting the words in the Borough of Hamilton now subject as domain lands to the provisions of Part 2 of the Public Reserves and Domains Act 1908 for the words described in subsection four hereof.",
+     "A reference to the Land Act 1924 in subsection (2)(a) was substituted, as from 1 January 1925, for a reference to th0e Land Act 1908 pursuant to section 390 Land Act 1924 (1924 No 31). That reference was in turn substituted, as from 1 April 1949, by a reference to the Land Act 1948 pursuant to section 185(1) Land Act 1948 (1948 No 64).",
+     "The original subsection (2)(b) as amended, as from 6 November 1924, by section 58(b) Reserves and other Lands Disposal and Public Bodies Empowering Act 1924 (1924 No 55) by substituting the words and towards the payment of the expenses of the Crown and of the Hamilton Domain Board in connection with the assessments or payment of such compensation, or with any proceedings in a Court of compensation in respect thereof, and, to such extent as may be approved by the Minister of Lands, towards the improvement of the land described in subsection three hereof for the words and for the improvement of such land.",
+     "Subsection (2)(b) was substituted, as from 1 October 1925, by section 18(1) Reserves and other Lands Disposal and Public Bodies Empowering Act 1925 (1925 No 46).",
+     "Subsection (4) was repealed, as from 6 November 1924, by section 58(c) Reserves and other Lands Disposal and Public Bodies Empowering Act 1924 (1924 No 55)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM196189",
+      "markup": [
+       [
+        "amended-provision",
+        "(2)(a)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "6 November 1924"
+       ],
+       [
+        "link",
+        "58(a)"
+       ],
+       [
+        "amending-leg",
+        "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words in the Borough of Hamilton now subject as domain lands to the provisions of Part 2 of the Public Reserves and Domains Act 1908 for the"
+       ]
+      ]
+     },
+     {
+      "id": "DLM196190",
+      "markup": [
+       [
+        "amended-provision",
+        "(2)(a)"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "amendment-date",
+        "1 January 1925"
+       ],
+       [
+        "amending-leg",
+        "Land Act 1924"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "amendment-date",
+        "1 April 1949"
+       ],
+       [
+        "link",
+        "185(1)"
+       ],
+       [
+        "amending-leg",
+        "Land Act 1948"
+       ]
+      ]
+     },
+     {
+      "id": "DLM196191",
+      "markup": [
+       [
+        "amended-provision",
+        "(2)(b)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "6 November 1924"
+       ],
+       [
+        "link",
+        "58(b)"
+       ],
+       [
+        "amending-leg",
+        "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words and towards the payment of the expenses of the Crown and of the Hamilton Domain Board in connection with the assessments or payment of"
+       ]
+      ]
+     },
+     {
+      "id": "DLM196192",
+      "markup": [
+       [
+        "amended-provision",
+        "(2)(b)"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "amendment-date",
+        "1 October 1925"
+       ],
+       [
+        "link",
+        "18(1)"
+       ],
+       [
+        "amending-leg",
+        "Reserves and other Lands Disposal and Public Bodies Empowering Act 1925"
+       ]
+      ]
+     },
+     {
+      "id": "DLM196193",
+      "markup": [
+       [
+        "amended-provision",
+        "(4)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "6 November 1924"
+       ],
+       [
+        "link",
+        "58(c)"
+       ],
+       [
+        "amending-leg",
+        "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "1",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "2",
+     "direct_history": []
+    },
+    {
+     "tag": "label-para",
+     "id": null,
+     "deletion_status": null,
+     "label": "a",
+     "direct_history": []
+    },
+    {
+     "tag": "label-para",
+     "id": null,
+     "deletion_status": null,
+     "label": "b",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "3",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "4",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:102/4",
+    "raw": [
+     {
+      "element": {
+       "tag": "subprov",
+       "id": null,
+       "deletion_status": null,
+       "label": "4"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM195729",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "prov",
+        "id": "DLM196188",
+        "deletion_status": null,
+        "label": "102"
+       }
+      ],
+      "direct_history": []
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1931_24",
+   "id": "DLM209573",
+   "raw": {
+    "text": "In subsection (1) the words the Corporation or (as amended by section 11 of the Rural Intermediate Credit Amendment Act 1946) were omitted by section 45(2) of the State Advances Corporation Act 1965; and the word association was substituted for the words Corporation or association, as the case may be (as amended by section 11 of the Rural Intermediate Credit Amendment Act 1946) by section 45(2) of the State Advances Corporation Act 1965.",
+    "markup": [
+     [
+      "amended-provision",
+      "(1)"
+     ],
+     [
+      "quote.in",
+      "the Corporation or"
+     ],
+     [
+      "amending-operation",
+      "omitted"
+     ],
+     [
+      "link",
+      "45(2)"
+     ],
+     [
+      "amending-leg",
+      "State Advances Corporation Act 1965"
+     ],
+     [
+      "quote.in",
+      "association"
+     ],
+     [
+      "amending-operation",
+      "substituted"
+     ],
+     [
+      "quote.in",
+      "Corporation or association, as the case may be"
+     ],
+     [
+      "link",
+      "45(2)"
+     ],
+     [
+      "amending-leg",
+      "State Advances Corporation Act 1965"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM209571",
+     "deletion_status": null,
+     "label": "3"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM209571",
+     "deletion_status": null,
+     "label": "3"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM209567",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "In subsection (1) the words the Corporation or (as amended by section 11 of the Rural Intermediate Credit Amendment Act 1946) were omitted by section 45(2) of the State Advances Corporation Act 1965; and the word association was substituted for the words Corporation or association, as the case may be (as amended by section 11 of the Rural Intermediate Credit Amendment Act 1946) by section 45(2) of the State Advances Corporation Act 1965.",
+     "In subsection (3) the reference to a mentally disordered person was substituted for a reference to a mentally defective person by section 129(4) of the Mental Health Act 1969, and the latter Act, being the corresponding enactment in force, has been substituted for the repealed Mental Health Act 1911."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM209573",
+      "markup": [
+       [
+        "amended-provision",
+        "(1)"
+       ],
+       [
+        "quote.in",
+        "the Corporation or"
+       ],
+       [
+        "amending-operation",
+        "omitted"
+       ],
+       [
+        "link",
+        "45(2)"
+       ],
+       [
+        "amending-leg",
+        "State Advances Corporation Act 1965"
+       ],
+       [
+        "quote.in",
+        "association"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "quote.in",
+        "Corporation or association, as the case may be"
+       ],
+       [
+        "link",
+        "45(2)"
+       ],
+       [
+        "amending-leg",
+        "State Advances Corporation Act 1965"
+       ]
+      ]
+     },
+     {
+      "id": "DLM209574",
+      "markup": [
+       [
+        "amended-provision",
+        "(3)"
+       ],
+       [
+        "quote.in",
+        "mentally disordered person"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "quote.in",
+        "mentally defective person"
+       ],
+       [
+        "amending-leg",
+        "Mental Health Act 1969"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "1",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "2",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "3",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:3/1",
+    "raw": [
+     {
+      "element": {
+       "tag": "subprov",
+       "id": null,
+       "deletion_status": null,
+       "label": "1"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM209567",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "prov",
+        "id": "DLM209571",
+        "deletion_status": null,
+        "label": "3"
+       }
+      ],
+      "direct_history": []
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1962_130",
+   "id": "DLM340774",
+   "raw": {
+    "text": "Subsection 2(3) was impliedly repealed by section 2(4)(a) of the Government Superannuation Fund Amendment Act 1976.",
+    "markup": [
+     [
+      "amended-provision",
+      "2(3)"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "link",
+      "2(4)(a)"
+     ],
+     [
+      "amending-leg",
+      "Government Superannuation Fund Amendment Act 1976"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM340772",
+     "deletion_status": null,
+     "label": "2"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM340772",
+     "deletion_status": null,
+     "label": "2"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM340769",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM340771",
+      "deletion_status": null,
+      "label": "1"
+     }
+    ],
+    "direct_history": [
+     "Subsection 2(1) was repealed by section 2(4)(b) of the Government Superannuation Fund Amendment Act 1976.",
+     "Subsection 2(3) was impliedly repealed by section 2(4)(a) of the Government Superannuation Fund Amendment Act 1976."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM340773",
+      "markup": [
+       [
+        "amended-provision",
+        "2(1)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "link",
+        "2(4)(b)"
+       ],
+       [
+        "amending-leg",
+        "Government Superannuation Fund Amendment Act 1976"
+       ]
+      ]
+     },
+     {
+      "id": "DLM340774",
+      "markup": [
+       [
+        "amended-provision",
+        "2(3)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "link",
+        "2(4)(a)"
+       ],
+       [
+        "amending-leg",
+        "Government Superannuation Fund Amendment Act 1976"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": "repealed",
+     "label": "1",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "2",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "3",
+     "direct_history": []
+    },
+    {
+     "tag": "label-para",
+     "id": null,
+     "deletion_status": "repealed",
+     "label": "a",
+     "direct_history": []
+    },
+    {
+     "tag": "label-para",
+     "id": null,
+     "deletion_status": null,
+     "label": "b",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:2/3",
+    "raw": [
+     {
+      "element": {
+       "tag": "subprov",
+       "id": null,
+       "deletion_status": null,
+       "label": "3"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM340769",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM340771",
+        "deletion_status": null,
+        "label": "1"
+       },
+       {
+        "tag": "prov",
+        "id": "DLM340772",
+        "deletion_status": null,
+        "label": "2"
+       }
+      ],
+      "direct_history": []
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1980_82",
+   "id": "DLM38591",
+   "raw": {
+    "text": "Sections 5–96 were impliedly repealed, as from 1 November 1989, by section 3(1) Local Government Amendment Act (No 2) 1989 (1989 No 29).",
+    "markup": [
+     [
+      "amended-provision",
+      "5–96"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "1 November 1989"
+     ],
+     [
+      "link",
+      "3(1)"
+     ],
+     [
+      "amending-leg",
+      "Local Government Amendment Act (No 2) 1989"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM38590",
+     "deletion_status": "repealed",
+     "label": "6"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM38590",
+     "deletion_status": "repealed",
+     "label": "6"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM38579",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM38581",
+      "deletion_status": null,
+      "label": "1"
+     }
+    ],
+    "direct_history": [
+     "Sections 5–96 were impliedly repealed, as from 1 November 1989, by section 3(1) Local Government Amendment Act (No 2) 1989 (1989 No 29)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM38591",
+      "markup": [
+       [
+        "amended-provision",
+        "5–96"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 November 1989"
+       ],
+       [
+        "link",
+        "3(1)"
+       ],
+       [
+        "amending-leg",
+        "Local Government Amendment Act (No 2) 1989"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [],
+   "claude_named": {
+    "path": "body:27",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM39432",
+       "deletion_status": null,
+       "label": "27"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM38579",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM38581",
+        "deletion_status": null,
+        "label": "1"
+       }
+      ],
+      "direct_history": [
+       "Subsection (1) was repealed, as from 1 July 1990, by section 22(1)(k) Local Government Amendment Act (No 2) 1989 (1989 No 29)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1990_64",
+   "id": "DLM213009",
+   "raw": {
+    "text": "Subsection (2) was repealed by section 5(8) Goods and Services Amendment Act 1996 (1996 No 59) with application as from 1 April 1997.",
+    "markup": [
+     [
+      "amended-provision",
+      "(2)"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "link",
+      "5(8)"
+     ],
+     [
+      "amending-leg",
+      "Goods and Services Amendment Act 1996"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM213008",
+     "deletion_status": null,
+     "label": "9"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM213008",
+     "deletion_status": null,
+     "label": "9"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM212696",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Subsection (2) was repealed by section 5(8) Goods and Services Amendment Act 1996 (1996 No 59) with application as from 1 April 1997."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM213009",
+      "markup": [
+       [
+        "amended-provision",
+        "(2)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "link",
+        "5(8)"
+       ],
+       [
+        "amending-leg",
+        "Goods and Services Amendment Act 1996"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "1",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "2",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "3",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:9/2",
+    "raw": [
+     {
+      "element": {
+       "tag": "subprov",
+       "id": null,
+       "deletion_status": null,
+       "label": "2"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM212696",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "prov",
+        "id": "DLM213008",
+        "deletion_status": null,
+        "label": "9"
+       }
+      ],
+      "direct_history": []
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1991_49",
+   "id": "DLM230203",
+   "raw": {
+    "text": "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions.",
+    "markup": [
+     [
+      "amended-provision",
+      "32 to 34"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "6 May 2003"
+     ],
+     [
+      "link",
+      "38(b)"
+     ],
+     [
+      "amending-leg",
+      "Masterton Trust Lands Act 2003"
+     ],
+     [
+      "emphasis",
+      "See"
+     ],
+     [
+      "citation",
+      "sections 39 and 40 of that Act"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM230202",
+     "deletion_status": null,
+     "label": "32"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM230202",
+     "deletion_status": null,
+     "label": "32"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM229844",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM230201",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM230203",
+      "markup": [
+       [
+        "amended-provision",
+        "32 to 34"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "6 May 2003"
+       ],
+       [
+        "link",
+        "38(b)"
+       ],
+       [
+        "amending-leg",
+        "Masterton Trust Lands Act 2003"
+       ],
+       [
+        "emphasis",
+        "See"
+       ],
+       [
+        "citation",
+        "sections 39 and 40 of that Act"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [],
+   "claude_named": {
+    "path": "body:32",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM230202",
+       "deletion_status": null,
+       "label": "32"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM229844",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM230201",
+        "deletion_status": null,
+        "label": null
+       }
+      ],
+      "direct_history": [
+       "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1991_49",
+   "id": "DLM230205",
+   "raw": {
+    "text": "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions.",
+    "markup": [
+     [
+      "amended-provision",
+      "32 to 34"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "6 May 2003"
+     ],
+     [
+      "link",
+      "38(b)"
+     ],
+     [
+      "amending-leg",
+      "Masterton Trust Lands Act 2003"
+     ],
+     [
+      "emphasis",
+      "See"
+     ],
+     [
+      "citation",
+      "sections 39 and 40 of that Act"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM230204",
+     "deletion_status": "repealed",
+     "label": "33"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM230204",
+     "deletion_status": "repealed",
+     "label": "33"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM229844",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM230201",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions.",
+     "Section 33 was to be repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No 84). This amendment appears to be in error as section 34 had already been repealed, see above."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM230205",
+      "markup": [
+       [
+        "amended-provision",
+        "32 to 34"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "6 May 2003"
+       ],
+       [
+        "link",
+        "38(b)"
+       ],
+       [
+        "amending-leg",
+        "Masterton Trust Lands Act 2003"
+       ],
+       [
+        "emphasis",
+        "See"
+       ],
+       [
+        "citation",
+        "sections 39 and 40 of that Act"
+       ]
+      ]
+     },
+     {
+      "id": "DLM230206",
+      "markup": [
+       [
+        "amended-provision",
+        "33"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 July 2003"
+       ],
+       [
+        "link",
+        "266"
+       ],
+       [
+        "amending-leg",
+        "Local Government Act 2002"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [],
+   "claude_named": {
+    "path": "body:32",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM230202",
+       "deletion_status": null,
+       "label": "32"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM229844",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM230201",
+        "deletion_status": null,
+        "label": null
+       }
+      ],
+      "direct_history": [
+       "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1991_49",
+   "id": "DLM230208",
+   "raw": {
+    "text": "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions.",
+    "markup": [
+     [
+      "amended-provision",
+      "32 to 34"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "6 May 2003"
+     ],
+     [
+      "link",
+      "38(b)"
+     ],
+     [
+      "amending-leg",
+      "Masterton Trust Lands Act 2003"
+     ],
+     [
+      "emphasis",
+      "See"
+     ],
+     [
+      "citation",
+      "sections 39 and 40 of that Act"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM230207",
+     "deletion_status": "repealed",
+     "label": "34"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM230207",
+     "deletion_status": "repealed",
+     "label": "34"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM229844",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM230201",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions.",
+     "Section 34 was to be repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No 84). This amendment appears to be in error as section 34 had already been repealed, see above."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM230208",
+      "markup": [
+       [
+        "amended-provision",
+        "32 to 34"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "6 May 2003"
+       ],
+       [
+        "link",
+        "38(b)"
+       ],
+       [
+        "amending-leg",
+        "Masterton Trust Lands Act 2003"
+       ],
+       [
+        "emphasis",
+        "See"
+       ],
+       [
+        "citation",
+        "sections 39 and 40 of that Act"
+       ]
+      ]
+     },
+     {
+      "id": "DLM230209",
+      "markup": [
+       [
+        "amended-provision",
+        "34"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 July 2003"
+       ],
+       [
+        "link",
+        "266"
+       ],
+       [
+        "amending-leg",
+        "Local Government Act 2002"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [],
+   "claude_named": {
+    "path": "body:32",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM230202",
+       "deletion_status": null,
+       "label": "32"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM229844",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM230201",
+        "deletion_status": null,
+        "label": null
+       }
+      ],
+      "direct_history": [
+       "Sections 32 to 34 were repealed, as from 6 May 2003, by section 38(b) Masterton Trust Lands Act 2003 (2003 No 1(P)). See sections 39 and 40 of that Act as to the savings provisions."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_1993_65",
+   "id": "DLM303733",
+   "raw": {
+    "text": "Subsection (1) was repealed, as from 2 September 1996, by section 24(3) Resource Management Amendment Act 1996 (1996 No 160).",
+    "markup": [
+     [
+      "amended-provision",
+      "(1)"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "2 September 1996"
+     ],
+     [
+      "amended-provision",
+      "24(3)"
+     ],
+     [
+      "amending-leg",
+      "Resource Management Amendment Act 1996"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM303732",
+     "deletion_status": null,
+     "label": "202"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM303732",
+     "deletion_status": null,
+     "label": "202"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM302696",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM303593",
+      "deletion_status": null,
+      "label": "13"
+     }
+    ],
+    "direct_history": [
+     "Subsection (1) was repealed, as from 2 September 1996, by section 24(3) Resource Management Amendment Act 1996 (1996 No 160)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM303733",
+      "markup": [
+       [
+        "amended-provision",
+        "(1)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "2 September 1996"
+       ],
+       [
+        "amended-provision",
+        "24(3)"
+       ],
+       [
+        "amending-leg",
+        "Resource Management Amendment Act 1996"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "1",
+     "direct_history": []
+    },
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": null,
+     "label": "2",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:202/1",
+    "raw": [
+     {
+      "element": {
+       "tag": "subprov",
+       "id": null,
+       "deletion_status": null,
+       "label": "1"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM302696",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM303593",
+        "deletion_status": null,
+        "label": "13"
+       },
+       {
+        "tag": "prov",
+        "id": "DLM303732",
+        "deletion_status": null,
+        "label": "202"
+       }
+      ],
+      "direct_history": []
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_2005_82",
+   "id": "DLM4846798",
+   "raw": {
+    "text": "Section 59: repealed, on 1 October 2012, by section 286(6) of the Search and Surveillance Act 2012 (2012 No 24).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section 59"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "1 October 2012"
+     ],
+     [
+      "amending-provision",
+      "section 286(6)"
+     ],
+     [
+      "amending-leg",
+      "Search and Surveillance Act 2012"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM358081",
+     "deletion_status": "not-in-force",
+     "label": "59"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM358081",
+     "deletion_status": "not-in-force",
+     "label": "59"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM356883",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM358011",
+      "deletion_status": null,
+      "label": "2"
+     },
+     {
+      "tag": "subpart",
+      "id": "DLM358056",
+      "deletion_status": null,
+      "label": "5"
+     }
+    ],
+    "direct_history": [
+     "Section 59: repealed, on 1 October 2012, by section 286(6) of the Search and Surveillance Act 2012 (2012 No 24)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM4846798",
+      "markup": [
+       [
+        "amended-provision",
+        "Section 59"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 October 2012"
+       ],
+       [
+        "amending-provision",
+        "section 286(6)"
+       ],
+       [
+        "amending-leg",
+        "Search and Surveillance Act 2012"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [],
+   "claude_named": {
+    "path": "body:59",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM358081",
+       "deletion_status": "not-in-force",
+       "label": "59"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM356883",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM358011",
+        "deletion_status": null,
+        "label": "2"
+       },
+       {
+        "tag": "subpart",
+        "id": "DLM358056",
+        "deletion_status": null,
+        "label": "5"
+       }
+      ],
+      "direct_history": [
+       "Section 59: repealed, on 1 October 2012, by section 286(6) of the Search and Surveillance Act 2012 (2012 No 24)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/live (Claude only)",
+   "cause": "Claude's deletion-live row",
+   "work": "act_public_2007_97",
+   "id": "DLM7225562",
+   "raw": {
+    "text": "Section MB 14: repealed, on 30 March 2017, by section 167 of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (2017 No 14).",
+    "markup": [
+     [
+      "amended-provision",
+      "Section MB 14"
+     ],
+     [
+      "amending-operation",
+      "repealed"
+     ],
+     [
+      "amendment-date",
+      "30 March 2017"
+     ],
+     [
+      "amending-provision",
+      "section 167"
+     ],
+     [
+      "amending-leg",
+      "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017"
+     ]
+    ],
+    "holder": {
+     "tag": "prov",
+     "id": "DLM7221906",
+     "deletion_status": null,
+     "label": "MB 14"
+    }
+   },
+   "holder": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM7221906",
+     "deletion_status": null,
+     "label": "MB 14"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM1512303",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM1518405",
+      "deletion_status": null,
+      "label": "M"
+     },
+     {
+      "tag": "subpart",
+      "id": "DLM1518453",
+      "deletion_status": null,
+      "label": "MB"
+     }
+    ],
+    "direct_history": [
+     "Section MB 14: inserted (with effect on 1 April 2014 and applying for discharges from bankruptcy after 1 April 2014), on 30 March 2017, by section 166(1) of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (2017 No 14).",
+     "Section MB 14: repealed, on 30 March 2017, by section 167 of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (2017 No 14)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM7225561",
+      "markup": [
+       [
+        "amended-provision",
+        "Section MB 14"
+       ],
+       [
+        "amending-operation",
+        "inserted"
+       ],
+       [
+        "amendment-date",
+        "30 March 2017"
+       ],
+       [
+        "amending-provision",
+        "section 166(1)"
+       ],
+       [
+        "amending-leg",
+        "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017"
+       ]
+      ]
+     },
+     {
+      "id": "DLM7225562",
+      "markup": [
+       [
+        "amended-provision",
+        "Section MB 14"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "30 March 2017"
+       ],
+       [
+        "amending-provision",
+        "section 167"
+       ],
+       [
+        "amending-leg",
+        "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017"
+       ]
+      ]
+     }
+    ]
+   },
+   "holder_children": [
+    {
+     "tag": "subprov",
+     "id": null,
+     "deletion_status": "repealed",
+     "label": "",
+     "direct_history": []
+    }
+   ],
+   "claude_named": {
+    "path": "body:MB 14",
+    "raw": [
+     {
+      "element": {
+       "tag": "prov",
+       "id": "DLM7221906",
+       "deletion_status": null,
+       "label": "MB 14"
+      },
+      "above": [
+       {
+        "tag": "body",
+        "id": "DLM1512303",
+        "deletion_status": null,
+        "label": null
+       },
+       {
+        "tag": "part",
+        "id": "DLM1518405",
+        "deletion_status": null,
+        "label": "M"
+       },
+       {
+        "tag": "subpart",
+        "id": "DLM1518453",
+        "deletion_status": null,
+        "label": "MB"
+       }
+      ],
+      "direct_history": [
+       "Section MB 14: inserted (with effect on 1 April 2014 and applying for discharges from bankruptcy after 1 April 2014), on 30 March 2017, by section 166(1) of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matter",
+       "Section MB 14: repealed, on 30 March 2017, by section 167 of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (2017 No 14)."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/unrecorded",
+   "cause": "Claude: a deletion note elsewhere in the instrument names it",
+   "work": "act_public_1961_48",
+   "id": "DLM334258",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM334258",
+     "deletion_status": "repealed",
+     "label": "17A"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM332453",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM334255",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Section 17A was inserted, as from 12 October 1977, by section 7 University of Otago Amendment Act 1977, and repealed, as from 1 January 1991, by section 50(4) Education Amendment Act 1990 (1990 No 60)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM334259",
+      "markup": [
+       [
+        "amended-provision",
+        "17A"
+       ],
+       [
+        "amending-operation",
+        "inserted"
+       ],
+       [
+        "amendment-date",
+        "12 October 1977"
+       ],
+       [
+        "amending-provision",
+        "7"
+       ],
+       [
+        "amending-leg",
+        "University of Otago Amendment Act 1977"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 January 1991"
+       ],
+       [
+        "amending-provision",
+        "50(4)"
+       ],
+       [
+        "amending-leg",
+        "Education Amendment Act 1990"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/unrecorded",
+   "cause": "Claude: a deletion note on it or above names it",
+   "work": "act_public_1872_64",
+   "id": "DLM129219",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM129219",
+     "deletion_status": "repealed",
+     "label": "5"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM129213",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Sections 5 and 6 were repealed, as from 19 November 1907, by section 2 Statutes Repeal Act 1907 (1907 No 40)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM129220",
+      "markup": [
+       [
+        "amended-provision",
+        "5"
+       ],
+       [
+        "amended-provision",
+        "6"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "19 November 1907"
+       ],
+       [
+        "link",
+        "2"
+       ],
+       [
+        "amending-leg",
+        "Statutes Repeal Act 1907"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/unrecorded",
+   "cause": "Claude: inside a deleted Part or schedule (not checked)",
+   "work": "act_public_1945_40",
+   "id": "DLM239123",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM239123",
+     "deletion_status": "repealed",
+     "label": "14"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM239101",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM239118",
+      "deletion_status": "repealed",
+      "label": null
+     }
+    ],
+    "direct_history": [],
+    "direct_history_markup": []
+   }
+  },
+  {
+   "where": "deletions/unrecorded",
+   "cause": "not a provision record in Claude's parse",
+   "work": "act_public_1901_71",
+   "id": "DLM135248",
+   "raw": {
+    "element": {
+     "tag": "schedule",
+     "id": "DLM135248",
+     "deletion_status": "repealed",
+     "label": "11"
+    },
+    "above": [],
+    "direct_history": [
+     "Sections 14, 15, 48 and Schedule 11 were repealed, as from 31 March 1910, by section 431 Native Land Act 1909 (1909 No 15)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM135249",
+      "markup": [
+       [
+        "amended-provision",
+        "14"
+       ],
+       [
+        "amended-provision",
+        "15"
+       ],
+       [
+        "amended-provision",
+        "48"
+       ],
+       [
+        "amended-provision",
+        "11"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "31 March 1910"
+       ],
+       [
+        "amending-leg",
+        "Native Land Act 1909"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "deletions/unrecorded",
+   "cause": "the file is not in Claude's normalized corpus",
+   "work": "secondary-legislation_pco-drafted_2016_225",
+   "id": "DLM6952602",
+   "raw": {
+    "element": {
+     "tag": "subpart",
+     "id": "DLM6952602",
+     "deletion_status": "revoked",
+     "label": "3"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM6959803",
+      "deletion_status": null,
+      "label": null
+     },
+     {
+      "tag": "part",
+      "id": "DLM6952566",
+      "deletion_status": null,
+      "label": "23"
+     }
+    ],
+    "direct_history": [
+     "Part 23 subpart 3: revoked, on 11 October 2013, by rule 23 of the High Court (Trans-Tasman Proceedings Act 2010) Amendment Rules 2013 (SR 2013/351)."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM6952603",
+      "markup": [
+       [
+        "amended-provision",
+        "Part 23 subpart 3"
+       ],
+       [
+        "amending-operation",
+        "revoked"
+       ],
+       [
+        "amendment-date",
+        "11 October 2013"
+       ],
+       [
+        "amending-provision",
+        "rule 23"
+       ],
+       [
+        "amending-leg",
+        "High Court (Trans-Tasman Proceedings Act 2010) Amendment Rules 2013"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "order (Claude's not-monotone chain outside Astra's mixed chains)",
+   "cause": "Section 29A",
+   "work": "act_public_1989_1",
+   "id": "DLM142099",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM142099",
+     "deletion_status": null,
+     "label": "29A"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM142038",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Section 29A was inserted, as from 1 November 1989, by section 54 Local Government Amendment Act (No 2) 1989.",
+     "Section 29A: amended, on 1 April 2008, by section ZA 2(1) of the Income Tax Act 2007 (2007 No 97).",
+     "Section 29A was amended, as from 1 April 1995, by section YB 1 Income Tax Act 1994 (1994 No 164) by substituting the words Income Tax Act 1994 for the words Income Tax Act 1976.",
+     "Section 29A was amended, as from 1 April 2005, by section YA 2 Income Tax Act 2004 (2004 No 35) by substituting the words Income Tax Act 2004 for the words Income Tax Act 1994."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM143200",
+      "markup": [
+       [
+        "amended-provision",
+        "29A"
+       ],
+       [
+        "amending-operation",
+        "inserted"
+       ],
+       [
+        "amendment-date",
+        "1 November 1989"
+       ],
+       [
+        "link",
+        "54"
+       ],
+       [
+        "amending-leg",
+        "Local Government Amendment Act (No 2) 1989"
+       ]
+      ]
+     },
+     {
+      "id": "DLM1269001",
+      "markup": [
+       [
+        "amended-provision",
+        "Section 29A"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 April 2008"
+       ],
+       [
+        "amending-leg",
+        "Income Tax Act 2007"
+       ]
+      ]
+     },
+     {
+      "id": "DLM143201",
+      "markup": [
+       [
+        "amended-provision",
+        "29A"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 April 1995"
+       ],
+       [
+        "amending-leg",
+        "Income Tax Act 1994"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words Income Tax Act 1994 for the words Income Tax Act 1976"
+       ]
+      ]
+     },
+     {
+      "id": "DLM143202",
+      "markup": [
+       [
+        "amended-provision",
+        "29A"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 April 2005"
+       ],
+       [
+        "link",
+        "YA 2"
+       ],
+       [
+        "amending-leg",
+        "Income Tax Act 2004"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words Income Tax Act 2004 for the words Income Tax Act 1994"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "order (Claude's not-monotone chain outside Astra's mixed chains)",
+   "cause": "Paragraph (f)",
+   "work": "act_public_1908_81",
+   "id": "DLM144474",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM144474",
+     "deletion_status": null,
+     "label": "9"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM144409",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Paragraph (c) was repealed, as from 1 January 1972, by section 101(1) Stamp and Cheque Duties Act 1971 (1971 No 51). See now the provisions of Part 2 of that Act.",
+     "In paragraph (d) the words District Court were substituted for the words Magistrate's Court, as from 1 April 1980, pursuant to section 18 District Courts Amendment Act 1979 (1979 No 125).",
+     "Paragraph (e) proviso was amended, as from 18 November 1964, by section 2(1)﻿(a) Industrial and Provident Societies Amendment Act 1964 (1964 No 92) by substituting the expression $600 for the expression $400.",
+     "Paragraph (e) proviso was amended, as from 23 November 1967, by section 2(1)﻿(a) Industrial and Provident Societies Amendment Act 1967 (1967 No 82) by substituting the expression $1,000 for the expression $600.",
+     "Paragraph (e) proviso was amended, as from 23 November 1967, by section 2(1)﻿(a) Industrial and Provident Societies Amendment Act 1967 (1967 No 82) by substituting the expression $2,000 for the expression $600.",
+     "Paragraph (e) proviso was amended, as from 23 December 1977, by section 2(2) Industrial and Provident Societies Amendment Act 1977 (1977 No 155) by substituting the words the amount specified by or under section 2(1) of the Industrial and Provident Societies Amendment Act 1923 for the expression $2,000.",
+     "Paragraph (e) proviso was amended, as from 22 October 2003, by section 4(1)﻿(a) Industrial and Provident Societies Amendment Act 2003 (2003 No 78) by substituting the words section 4(2) of the principal Act for the words section 2(1) of the Industrial and Provident Societies Amendment Act 1923.",
+     "Paragraph (e) was amended, as from 26 April 2005, by section 7 Relationships (Statutory References) Act 2005 (2005 No 3) by inserting the words civil union partner, de facto partner, after the word wife,.",
+     "Paragraph (f) was amended, as from 22 October 1952, by section 5(c) Industrial and Provident Societies Amendment Act 1952 (1952 No 45) by omitting the words intestate and as indicated by the first set of points of omission.",
+     "Paragraph (f) was amended, as from 3 November 1964, by section 4(3) Administration Amendment Act 1964 (1964 No 24) by omitting the words or payable as indicated by the second set of points of omission..",
+     "Paragraph (f) was amended, as from 18 November 1964, by section 2(1)﻿(b) Industrial and Provident Societies Amendment Act 1964 by substituting the expression $600 for the expression $400. This paragraph was further amended, as from 23 November 1967, by section 2(1)﻿(a) Industrial and Provident Societies Amendment Act 1967 by substituting the expression $1,000 for the expression $600.",
+     "Paragraph (f) was amended, as from 22 October 1952, by section 5(d) Industrial and Provident Societies Amendment Act 1952 (1952 No 45) by inserting the words probate or.",
+     "In paragraph (h) the words mentally defective person were substituted for the word lunatic, as from 1 March 1912, pursuant to section 134 Mental Defectives Act 1911 (1911 No 6).",
+     "Paragraph (h) was further amended, as from 1 April 1970, by section 129(4) Mental Health Act 1969 (1969 No 16) by substituting the words mentally disordered person for the words mentally defective person.",
+     "Paragraph (j) was amended, as from 1 January 1971, by section 6 Age of Majority Act 1970 (1970 No 137) by substituting the expression 20 for the figure 21."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM144475",
+      "markup": [
+       [
+        "amended-provision",
+        "(c)"
+       ],
+       [
+        "amending-operation",
+        "repealed"
+       ],
+       [
+        "amendment-date",
+        "1 January 1972"
+       ],
+       [
+        "amending-provision",
+        "section 101(1)"
+       ],
+       [
+        "amending-leg",
+        "Stamp and Cheque Duties Act 1971"
+       ],
+       [
+        "emphasis",
+        "See"
+       ],
+       [
+        "citation",
+        "Part 2"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144476",
+      "markup": [
+       [
+        "amended-provision",
+        "(d)"
+       ],
+       [
+        "quote.in",
+        "District Court"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "quote.in",
+        "Magistrate's Court"
+       ],
+       [
+        "amendment-date",
+        "1 April 1980"
+       ],
+       [
+        "amending-provision",
+        "section 18"
+       ],
+       [
+        "amending-leg",
+        "District Courts Amendment Act 1979"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144477",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "18 November 1964"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1964"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression $600 for the expression $400"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144478",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "23 November 1967"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1967"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression $1,000 for the expression $600"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144479",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "23 November 1967"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1967"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression $2,000 for the expression $600"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144480",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "23 December 1977"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1977"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words the amount specified by or under section 2(1) of the Industrial and Provident Societies Amendment Act 1923 for the expression $2,000"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144481",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "22 October 2003"
+       ],
+       [
+        "amending-provision",
+        "section 4(1)﻿(a)"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 2003"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words section 4(2) of the principal Act for the words section 2(1) of the Industrial and Provident Societies Amendment Act 1923"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144482",
+      "markup": [
+       [
+        "amended-provision",
+        "(e)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "26 April 2005"
+       ],
+       [
+        "amending-provision",
+        "section 7"
+       ],
+       [
+        "amending-leg",
+        "Relationships (Statutory References) Act 2005"
+       ],
+       [
+        "amending-instruction",
+        "by inserting the words civil union partner, de facto partner, after the word wife,"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144483",
+      "markup": [
+       [
+        "amended-provision",
+        "(f)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "22 October 1952"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1952"
+       ],
+       [
+        "amending-instruction",
+        "by omitting the words intestate and as indicated by the first set of points of omission"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144484",
+      "markup": [
+       [
+        "amended-provision",
+        "(f)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "3 November 1964"
+       ],
+       [
+        "amending-provision",
+        "section 4(3)"
+       ],
+       [
+        "amending-leg",
+        "Administration Amendment Act 1964"
+       ],
+       [
+        "amending-instruction",
+        "by omitting the words or payable as indicated by the second set of points of omission."
+       ]
+      ]
+     },
+     {
+      "id": "DLM144485",
+      "markup": [
+       [
+        "amended-provision",
+        "(f)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "18 November 1964"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1964"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression $600 for the expression $400"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "23 November 1967"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1967"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression $1,000 for the expression $600"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144486",
+      "markup": [
+       [
+        "amended-provision",
+        "(f)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "22 October 1952"
+       ],
+       [
+        "amending-leg",
+        "Industrial and Provident Societies Amendment Act 1952"
+       ],
+       [
+        "amending-instruction",
+        "by inserting the words probate or"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144487",
+      "markup": [
+       [
+        "amended-provision",
+        "(h)"
+       ],
+       [
+        "quote.in",
+        "mentally defective person"
+       ],
+       [
+        "amending-operation",
+        "substituted"
+       ],
+       [
+        "quote.in",
+        "lunatic"
+       ],
+       [
+        "amendment-date",
+        "1 March 1912"
+       ],
+       [
+        "amending-leg",
+        "Mental Defectives Act 1911"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144488",
+      "markup": [
+       [
+        "amended-provision",
+        "(h)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 April 1970"
+       ],
+       [
+        "amending-leg",
+        "Mental Health Act 1969"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the words mentally disordered person for the words mentally defective person"
+       ]
+      ]
+     },
+     {
+      "id": "DLM144489",
+      "markup": [
+       [
+        "amended-provision",
+        "(j)"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 January 1971"
+       ],
+       [
+        "amending-provision",
+        "section 6"
+       ],
+       [
+        "amending-leg",
+        "Age of Majority Act 1970"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the expression 20 for the figure 21"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "where": "order (Claude's not-monotone chain outside Astra's mixed chains)",
+   "cause": "Section 11",
+   "work": "act_public_1969_38",
+   "id": "DLM392319",
+   "raw": {
+    "element": {
+     "tag": "prov",
+     "id": "DLM392319",
+     "deletion_status": null,
+     "label": "11"
+    },
+    "above": [
+     {
+      "tag": "body",
+      "id": "DLM392065",
+      "deletion_status": null,
+      "label": null
+     }
+    ],
+    "direct_history": [
+     "Section 11: amended, on 1 May 2011, by section 82 of the Financial Markets Authority Act 2011 (2011 No 5).",
+     "Section 11 was amended, as from 1 November 1976, by section 16 Government Superannuation Fund Amendment Act 1976 (1976 No 30) by substituting the word spouse for the words widow or dependent widower.",
+     "This section was amended, as from 1 October 1995, by substituting the word Superintendent for the word Board.",
+     "Section 11 was amended, as from 26 April 2005, by section 4(1) Government Superannuation Fund Amendment Act 2005 (2005 No 10) by inserting the words or partner after the word spouse."
+    ],
+    "direct_history_markup": [
+     {
+      "id": "DLM3734102",
+      "markup": [
+       [
+        "amended-provision",
+        "Section 11"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 May 2011"
+       ],
+       [
+        "amending-provision",
+        "section 82"
+       ],
+       [
+        "amending-leg",
+        "Financial Markets Authority Act 2011"
+       ]
+      ]
+     },
+     {
+      "id": "DLM392320",
+      "markup": [
+       [
+        "amended-provision",
+        "11"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 November 1976"
+       ],
+       [
+        "amending-provision",
+        "section 16"
+       ],
+       [
+        "amending-leg",
+        "Government Superannuation Fund Amendment Act 1976"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the word spouse for the words widow or dependent widower"
+       ]
+      ]
+     },
+     {
+      "id": "DLM392321",
+      "markup": [
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "1 October 1995"
+       ],
+       [
+        "amending-instruction",
+        "by substituting the word Superintendent for the word Board"
+       ]
+      ]
+     },
+     {
+      "id": "DLM392322",
+      "markup": [
+       [
+        "amended-provision",
+        "11"
+       ],
+       [
+        "amending-operation",
+        "amended"
+       ],
+       [
+        "amendment-date",
+        "26 April 2005"
+       ],
+       [
+        "amending-provision",
+        "section 4(1)"
+       ],
+       [
+        "amending-leg",
+        "Government Superannuation Fund Amendment Act 2005"
+       ],
+       [
+        "amending-instruction",
+        "by inserting the words or partner after the word spouse"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
