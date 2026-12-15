@@ -4,7 +4,9 @@ Structural checks only, never legal advice. The source is the offline PCO in-for
 
 **All 8,889 jointly accepted files agree on every ID, its kind and class, and every reference kind and href.** This includes all 7,608 newly admitted files. Both readers also agree on each printed provision label, effective language, status and direct deletion marker. They differ on host boundaries, some label paths and the choice of reference site. The most frequent difference is which enclosing element supplies the site ID.
 
-**Comparison limit.** At the last offline check, `origin/claude/pilot-real-data` was `82bed040fb02b989d4c291f1ff788de32863bc65`. The tree had no `docs/EXTRACT-FORMAT.md` or canonical extract. This report uses the brief's draft v1 and [an adapter](../../tools/verify/extract_adapter.py) over the archived ingest's normalized JSON. A direct comparison with Claude's canonical records remains open. Gaps in the adapter, particularly per-element language and complete history lists, cannot establish parser errors.
+**Comparison limit.** This control uses draft v1 and [an adapter](../../tools/verify/extract_adapter.py) over the normalized JSON from `82bed040fb02b989d4c291f1ff788de32863bc65`. At the ASTRA8 offline check, `origin/claude/pilot-real-data` was `406377fa796d7b69247a365fd1ead91f474d1990`. Neither `docs/EXTRACT-FORMAT.md` nor `tools/extract.py` was present. The direct comparison and its delta from this control remain unmeasured. Gaps in the adapter, particularly per-element language and complete history lists, cannot establish parser errors.
+
+The intervening corpus reconciliation at `5fcdf53` reports 8,889 joined files. The build report at `85be3cf` covers 17,794 modules. The `406377f` notes describe changed normalized citation fields, including `note_amending_legs`, which the adapter uses. The control stays pinned to its original ingest.
 
 [Extract summary](../../results/astra/extract/extract-summary.json) · [Extract manifest](../../results/astra/extract/extract-manifest.json) · [Adapter totals](../../results/astra/extract-diff/adapter-summary.json) · [Difference summary](../../results/astra/extract-diff/diff-summary.json) · [Difference manifest](../../results/astra/extract-diff/diff-manifest.json) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Source contexts](../../results/astra/extract-diff/review.json)
 
@@ -154,7 +156,11 @@ python3 -B tools/verify/extract_review.py "$C" --check --diff-stream "$T/diff.js
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
-The optional `--jsonl` output must be a new file. For local gzip pages omit `--check` and use fresh `-o` directories under the temporary directory. Review of a complete stored diff still works without `--diff-stream`. The original 29 checks passed on a fresh `git archive` of `0d10dbb` with its stored pages. A comparison without `--previous-refusals` omits the historical split. The source review is specific to this snapshot and adapter. For a future canonical input, first reconcile the draft schema and keys with the published specification, then run the classifier into a separate directory.
+The optional `--jsonl` output must be a new file. For local gzip pages omit `--check` and use fresh `-o` directories under the temporary directory. Review of a complete stored diff still works without `--diff-stream`. The original 29 checks passed on a fresh `git archive` of `0d10dbb` with its stored pages. A comparison without `--previous-refusals` omits the historical split. The source review is specific to this snapshot and adapter.
+
+### Direct comparison when the specification is published
+
+Reconcile names, keys, ordering and null conventions with the published specification before using the new output. The comparator checks the exact field names of the header and every row on each side independently. A missing or extra field stops the comparison with the source, line, record type and field names, even when both readers use the same unexpected spelling. Keep the adapter control intact. Compare the canonical output against the same Astra input with the same refusal baseline in a separate output directory, then report the changes in acceptance, class counts and shared-file agreement.
 
 ## PCO fallback record
 

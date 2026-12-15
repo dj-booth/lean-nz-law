@@ -39,6 +39,31 @@ CLASSES = ([ACCEPTANCE] + [kind + suffix for kind in ("id", "provision", "ref", 
                            for suffix in (" missing", " extra")] +
            [label for fields in FIELDS.values() for label in fields] + [UNKNOWN])
 
+HEADER_FIELDS = {"type", "format", "version", "parser", "parser_revision", "corpus_files"}
+ROW_FIELDS = {kind: {"type", "ordinal", "file"}.union(*fields.values()) for kind, fields in FIELDS.items()}
+ROW_FIELDS["file"].add("accepted")
+for record in ("id", "note"):
+    ROW_FIELDS[record].add("id")
+
+
+def validate_fields(row, expected, location):
+    if not isinstance(row, dict):
+        raise ValueError(f"Expected a JSON object at {location}")
+    if row.keys() != expected:
+        missing = sorted(expected - row.keys())
+        extra = sorted(row.keys() - expected)
+        raise ValueError(f"Field name mismatch at {location}, missing {missing}, unexpected {extra}")
+
+
+def validated_rows(rows, source):
+    # Validate before grouping or comparing. Both inputs can have the same typo.
+    for line, row in enumerate(rows, 2):
+        kind = row.get("type") if isinstance(row, dict) else None
+        if not isinstance(kind, str) or kind not in ROW_FIELDS:
+            raise ValueError(f"Unknown record type in {source} at line {line}")
+        validate_fields(row, ROW_FIELDS[kind], f"{source} line {line} ({kind})")
+        yield row
+
 
 def counts():
     return Counter(dict.fromkeys(CLASSES, 0))
@@ -82,9 +107,10 @@ def files(rows, header):
 def open_extract(source):
     rows = read_rows(source)
     header = next(rows, {})
+    validate_fields(header, HEADER_FIELDS, f"{source} line 1 (header)")
     if (header.get("type"), header.get("format"), header.get("version")) != ("header", "nzlaw-extract", 1):
         raise ValueError("Expected nzlaw-extract v1 header")
-    return header, files(rows, header)
+    return header, files(validated_rows(rows, source), header)
 
 
 def join(left, right):

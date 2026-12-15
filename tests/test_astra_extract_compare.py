@@ -20,7 +20,7 @@ HEADER = dict(type="header", format="nzlaw-extract", version=1, parser="astra",
 
 
 def sample():
-    yield HEADER
+    yield HEADER.copy()
     for filename in ("a.xml", "b.xml"):
         content = "".join(f'<prov id="p{i}"><label>{i}</label><intref href="x"/>'
                           f'<history-note id="n{i}"/></prov>' for i in range(8))
@@ -46,10 +46,26 @@ class ComparisonTests(unittest.TestCase):
             self.assertEqual(equal["populations"], {"both": 2})
             rows = list(sample())
             rows[-1]["unexpected"] = "unsupported"
-            with self.assertRaisesRegex(ValueError, "Unclassified"):
+            with self.assertRaisesRegex(ValueError, "Field name mismatch.*unexpected"):
                 compare(save(folder / "other.jsonl", rows), source, folder / "diff")
-            diff, = list(read_rows(folder / "diff/diff-manifest.json"))
-            self.assertEqual((diff["class"], diff["fields"]), (UNKNOWN, ["unexpected"]))
+            self.assertFalse((folder / "diff/diff-summary.json").exists())
+
+    def test_schema_drift_even_on_both_sides_and_unmatched_rows(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for kind, field in [("header", "parser_revision"), ("file", "file"), ("id", "id"),
+                                ("lang", "lang"), ("note", "dates"), ("provision", "deletion-status"),
+                                ("ref", "site_id")]:
+                with self.subTest(kind=kind):
+                    rows = list(sample())
+                    row = next(r for r in rows if r["type"] == kind)
+                    row["renamed"] = row.pop(field)
+                    source = save(folder / "typo", rows)
+                    with self.assertRaisesRegex(ValueError, f"Field name mismatch.*{field}.*renamed"):
+                        compare(source, source, folder / "diff")
+            empty = save(folder / "empty", [dict(HEADER, corpus_files=0)])
+            with self.assertRaisesRegex(ValueError, "Field name mismatch.*site_id"):
+                compare(empty, source, folder / "diff")
 
     def test_duplicate_ids_and_one_sided_file(self):
         with tempfile.TemporaryDirectory() as tmp:
