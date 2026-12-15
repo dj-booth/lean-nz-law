@@ -2,30 +2,30 @@
   "notice": "Structural checks only, never legal advice.",
   "files": 8890,
   "totals": {
-    "nonhost.legacy.intref": 818,
+    "nonhost.legacy.intref": 806,
     "nonhost.legacy.amending-provision": 3372,
     "history.amending-leg": 185598,
-    "host.legacy.intref": 6719,
-    "nonhost.legacy.leg-title": 3619,
-    "nonhost.extref": 139054,
-    "nonhost.amending-provision": 176514,
+    "host.legacy.intref": 6731,
+    "nonhost.legacy.leg-title": 3343,
+    "nonhost.extref": 132375,
+    "nonhost.amending-provision": 176513,
+    "host.legacy.leg-title": 4576,
     "deleted_site.legacy.intref": 28,
-    "host.legacy.leg-title": 4300,
-    "host.legacy.extref": 26890,
-    "nonhost.legacy.extref": 5810,
-    "host.extref": 155776,
-    "nonhost.leg-title": 30788,
-    "host.leg-title": 28419,
+    "host.legacy.extref": 26908,
+    "nonhost.legacy.extref": 5792,
+    "host.extref": 162444,
+    "nonhost.leg-title": 27051,
+    "host.leg-title": 32152,
     "deleted_site.legacy.extref": 37,
     "deleted_site.legacy.leg-title": 15,
-    "host.amending-provision": 104,
-    "deleted_site.extref": 63,
-    "host.legacy.amending-provision": 1,
-    "deleted_site.leg-title": 4
+    "host.amending-provision": 105,
+    "deleted_site.extref": 74,
+    "deleted_site.leg-title": 8,
+    "host.legacy.amending-provision": 1
   },
   "status": {
     "nonhost.legacy.intref": {
-      "in_force": 816,
+      "in_force": 804,
       "undetermined": 2
     },
     "nonhost.legacy.amending-provision": {
@@ -39,65 +39,65 @@
       "revoked": 508
     },
     "host.legacy.intref": {
-      "in_force": 6716,
+      "in_force": 6728,
       "undetermined": 3
     },
     "nonhost.legacy.leg-title": {
-      "in_force": 2383,
-      "undetermined": 66,
-      "repealed": 1091,
+      "in_force": 2120,
+      "undetermined": 65,
+      "repealed": 1079,
       "revoked": 79
     },
     "nonhost.extref": {
-      "undetermined": 38096,
-      "in_force": 98487,
-      "repealed": 2457,
+      "undetermined": 38044,
+      "in_force": 91871,
+      "repealed": 2446,
       "revoked": 14
     },
     "nonhost.amending-provision": {
       "undetermined": 6153,
-      "in_force": 170361
+      "in_force": 170360
+    },
+    "host.legacy.leg-title": {
+      "in_force": 3733,
+      "undetermined": 224,
+      "repealed": 532,
+      "revoked": 87
     },
     "deleted_site.legacy.intref": {
       "in_force": 28
     },
-    "host.legacy.leg-title": {
-      "in_force": 3470,
-      "undetermined": 223,
-      "repealed": 520,
-      "revoked": 87
-    },
     "host.legacy.extref": {
-      "in_force": 22713,
-      "undetermined": 3892,
-      "repealed": 267,
+      "in_force": 22727,
+      "undetermined": 3894,
+      "repealed": 269,
       "revoked": 18
     },
     "nonhost.legacy.extref": {
-      "in_force": 3810,
-      "undetermined": 1729,
-      "repealed": 232,
+      "in_force": 3796,
+      "undetermined": 1727,
+      "repealed": 230,
       "revoked": 39
     },
     "host.extref": {
-      "in_force": 146179,
-      "undetermined": 7650,
-      "repealed": 1706,
+      "in_force": 152784,
+      "undetermined": 7702,
+      "repealed": 1717,
       "revoked": 233,
       "not_yet_in_force": 8
     },
     "nonhost.leg-title": {
-      "undetermined": 679,
-      "in_force": 26390,
-      "repealed": 2461,
-      "revoked": 1250,
+      "undetermined": 671,
+      "in_force": 22719,
+      "repealed": 2406,
+      "revoked": 1247,
       "not_yet_in_force": 8
     },
     "host.leg-title": {
-      "undetermined": 362,
-      "in_force": 25265,
-      "repealed": 2000,
-      "revoked": 786,
+      "undetermined": 370,
+      "in_force": 28932,
+      "repealed": 2055,
+      "revoked": 789,
       "not_yet_in_force": 6
     },
     "deleted_site.legacy.extref": {
@@ -111,18 +111,18 @@
       "repealed": 4
     },
     "host.amending-provision": {
-      "in_force": 104
+      "in_force": 105
     },
     "deleted_site.extref": {
-      "in_force": 62,
+      "in_force": 73,
       "undetermined": 1
+    },
+    "deleted_site.leg-title": {
+      "in_force": 7,
+      "repealed": 1
     },
     "host.legacy.amending-provision": {
       "in_force": 1
-    },
-    "deleted_site.leg-title": {
-      "in_force": 3,
-      "repealed": 1
     }
   },
   "inactive_context": {
@@ -130,43 +130,43 @@
       "undetermined": 12594
     },
     "repealed.nonhost.extref": {
-      "undetermined": 2457
+      "undetermined": 2446
     },
-    "repealed.nonhost.legacy.leg-title": {
-      "undetermined": 1091
+    "repealed.host.legacy.leg-title": {
+      "undetermined": 522,
+      "transitional/savings": 10
     },
     "repealed.host.leg-title": {
-      "undetermined": 1645,
-      "transitional/savings": 355,
+      "undetermined": 1693,
+      "transitional/savings": 362,
       "stale": 0
     },
-    "repealed.nonhost.leg-title": {
-      "undetermined": 2461
-    },
     "repealed.host.extref": {
-      "undetermined": 1166,
+      "undetermined": 1177,
       "transitional/savings": 540,
       "stale": 0
     },
     "repealed.host.legacy.extref": {
-      "undetermined": 258,
+      "undetermined": 260,
       "transitional/savings": 9
-    },
-    "repealed.host.legacy.leg-title": {
-      "undetermined": 510,
-      "transitional/savings": 10
     },
     "revoked.history.amending-leg": {
       "undetermined": 508
+    },
+    "repealed.nonhost.leg-title": {
+      "undetermined": 2406
+    },
+    "repealed.nonhost.legacy.leg-title": {
+      "undetermined": 1079
     },
     "revoked.nonhost.extref": {
       "undetermined": 14
     },
     "revoked.nonhost.leg-title": {
-      "undetermined": 1250
+      "undetermined": 1247
     },
     "revoked.host.leg-title": {
-      "undetermined": 646,
+      "undetermined": 649,
       "transitional/savings": 140,
       "stale": 0
     },
@@ -176,7 +176,7 @@
       "stale": 0
     },
     "repealed.nonhost.legacy.extref": {
-      "undetermined": 232
+      "undetermined": 230
     },
     "repealed.deleted_site.legacy.leg-title": {
       "undetermined": 4

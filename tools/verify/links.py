@@ -11,8 +11,9 @@ from verify.recount import BLOCKS, LANG
 
 END_MATTER = {"end", "promulgation", "issue-authority", "conv.end", "signature-block"}
 EXCLUDE = BLOCKS | {"explnote", "skeleton.reg", "leg-history", "reprint.index", "readers-notes"}
+# Consolidated insertwords inherit context, including any enclosing amendment.
 EMBED = {"quote", "quote.in", "amend", "amend.in", "schedule.amendments", "skeletons",
-         "skeleton.act", "skeleton.reg", "insertwords", "struckoutwords"}
+         "skeleton.act", "skeleton.reg", "struckoutwords"}
 DELETED = {"repealed", "revoked", "expired", "spent"}
 
 

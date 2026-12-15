@@ -253,3 +253,27 @@ class CorpusTests(unittest.TestCase):
             self.assertEqual(row["scope"], "host")
         baseline(self.root, self.root)
         self.assertEqual(first, sample.read_bytes())
+
+    def test_insertwords_inherit_scope_and_struckoutwords_are_audited(self):
+        from verify.duplicates import inspect
+        from verify.links import walk
+        from xml.etree import ElementTree as ET
+        inner = '<insertwords><prov id="p"><label>1</label><intref href="p"/></prov></insertwords>'
+        for tag in ("amend", "amend.in", "quote", "quote.in", "schedule.amendments", "struckoutwords"):
+            root = ET.fromstring(f'<body>{inner}<{tag}>{inner}</{tag}></body>')
+            self.assertEqual([(embedded, block) for *_, embedded, deleted, block in
+                              walk(root, {"intref"}, ids=True)],
+                             [(False, "")] * 2 + [(True, "embedded" if tag == "struckoutwords" else tag)] * 2)
+            self.assertEqual(inspect(root)[0]["host.labelled"], 1)
+        self.add("A", f'<act>{inner}<amend><quote>{inner}</quote></amend>'
+                 '<struckoutwords/><struckoutwords><text>words</text></struckoutwords></act>')
+        self.assertEqual(preflight(self.root, inputs(self.root))["word_markers"],
+                         dict(insertwords=2, inside_amend_or_quote=1, struckoutwords=2,
+                              struck_with_children=1, struck_with_text=1))
+
+    def test_parity_includes_labels_in_inserted_text(self):
+        from verify.parallels import compare
+        from xml.etree import ElementTree as ET
+        item = ET.fromstring('<insertwords><label-para><label>a</label></label-para></insertwords>')
+        self.assertEqual(compare([item], list(item))["differences"], [])
+        self.assertEqual(compare([item], [])["differences"][0]["mi"], ["label-para a"])

@@ -5,6 +5,13 @@
     "act-public": 2992,
     "secondary-legislation-pco-drafted": 5898
   },
+  "word_markers": {
+    "insertwords": 76257,
+    "inside_amend_or_quote": 408,
+    "struckoutwords": 7725,
+    "struck_with_children": 3,
+    "struck_with_text": 1
+  },
   "manifest_works": 35913,
   "unavailable": [
     {
@@ -17,15 +24,11 @@
   "errors": [],
   "unexpected_or_changed": [],
   "missing_downloads": [],
-  "python": "3.9.6",
-  "system": "Darwin",
   "checks": {
     "preflight": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 8.678,
-      "peak_rss_bytes": 275005440
+      }
     },
     "recount": {
       "totals": {
@@ -499,9 +502,7 @@
         "unique_ids": 1471522,
         "shared_ids": 146
       },
-      "mismatches": [],
-      "elapsed_seconds": 33.686,
-      "peak_rss_bytes": 369393664
+      "mismatches": []
     },
     "parity": {
       "totals": {
@@ -511,9 +512,7 @@
         "heuristic": 862,
         "pairs": 25,
         "findings": 390
-      },
-      "elapsed_seconds": 15.587,
-      "peak_rss_bytes": 162480128
+      }
     },
     "amend": {
       "totals": {
@@ -568,51 +567,44 @@
         "target belongs to another Act": 11,
         "provision missing from named Act": 5,
         "repeal address missing": 3
-      },
-      "elapsed_seconds": 38.549,
-      "peak_rss_bytes": 538902528
+      }
     },
     "census": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 17.095,
-      "peak_rss_bytes": 436125696
+      }
     },
     "baseline": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 35.257,
-      "peak_rss_bytes": 741097472
+      }
     },
     "duplicates": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 15.723,
-      "peak_rss_bytes": 252248064
+      }
     },
     "parallels": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 9.201,
-      "peak_rss_bytes": 219299840
+      }
     },
     "chains": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 34.388,
-      "peak_rss_bytes": 754204672
+      }
     },
     "validate": {
       "totals": {
         "files": 8890
-      },
-      "elapsed_seconds": 15.986,
-      "peak_rss_bytes": 620625920
+      }
     }
+  },
+  "pilot_word_markers": {
+    "insertwords": 9204,
+    "inside_amend_or_quote": 13,
+    "struckoutwords": 943,
+    "struck_with_children": 0,
+    "struck_with_text": 0
   }
 }

@@ -1,7 +1,6 @@
 """Measure each full-corpus check in a fresh process. Structural checks only, never legal advice."""
 import argparse
 import json
-import platform
 import re
 import subprocess
 import sys
@@ -12,7 +11,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from verify.corpus import NOTICE, dump, inputs, peak_bytes, preflight
+from verify.corpus import NOTICE, dump, inputs, peak_bytes, preflight, word_markers
 
 
 WORKERS = ("recount", "parity", "amend", "census", "baseline", "duplicates", "parallels", "chains", "validate")
@@ -56,10 +55,26 @@ def measure(corpus, pilot, out, quiet=False):
     start = time.monotonic()
     files = inputs(corpus)
     data = preflight(corpus, files)
-    data.update(python=platform.python_version(), system=platform.system(), checks={})
-    data["checks"]["preflight"] = dict(totals=dict(files=len(files)),
-                                      elapsed_seconds=round(time.monotonic() - start, 3),
-                                      peak_rss_bytes=peak_bytes())
+    data["checks"] = {}
+
+    def record(name, row):
+        elapsed = row.pop("elapsed_seconds")
+        rss = row.pop("peak_rss_bytes")
+        if not quiet:
+            print(name, row["totals"]["files"], elapsed, rss, flush=True)
+        if row["totals"]["files"] != len(files) or not 0 < rss < 4_000_000_000 or elapsed < 0:
+            raise SystemExit(f"Coverage or memory limit failed for {name}")
+        # Observations vary between machines and runs. Persist only stable fields.
+        data["checks"][name] = row
+
+    record("preflight", dict(totals=dict(files=len(files)),
+                             elapsed_seconds=round(time.monotonic() - start, 3),
+                             peak_rss_bytes=peak_bytes()))
+    from xml.etree import ElementTree as ET
+    markers = Counter()
+    for path in sorted(pilot.rglob("*.xml")):
+        word_markers(ET.parse(path).getroot(), markers)
+    data["pilot_word_markers"] = markers
     dump(out, data)
     if data["errors"] or data["unexpected_or_changed"] or data["missing_downloads"]:
         raise SystemExit(f"Input checks failed. See {out}")
@@ -71,25 +86,10 @@ def measure(corpus, pilot, out, quiet=False):
             if worker.stderr:
                 sys.stderr.buffer.write(worker.stderr)
             raise SystemExit(f"{name} failed")
-        row = json.loads(worker.stdout)
-        data["checks"][name] = row
+        record(name, json.loads(worker.stdout))
         dump(out, data)
-        if not quiet:
-            print(name, row["totals"]["files"], row["elapsed_seconds"], row["peak_rss_bytes"], flush=True)
-        if row["totals"]["files"] != len(files) or row["peak_rss_bytes"] >= 4_000_000_000:
-            raise SystemExit(f"Coverage or memory limit failed for {name}")
     if data["checks"]["recount"]["mismatches"]:
         raise SystemExit("Lexical differences recorded")
-
-
-def stable_scale(path):
-    report = json.loads(path.read_bytes())
-    for row in report["checks"].values():
-        if not 0 < row.pop("peak_rss_bytes") < 4_000_000_000 or row.pop("elapsed_seconds") < 0:
-            raise ValueError("invalid measurement")
-    for field in ("system", "python"):
-        report.pop(field)
-    return report
 
 
 def corpus_reports(directory):
@@ -121,14 +121,12 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         fresh = Path(directory) / args.out.name
         measure(args.corpus, pilot, fresh, quiet=True)
-        if stable_scale(fresh) != stable_scale(args.out):
-            raise SystemExit("Scale results changed")
         generated = corpus_reports(fresh.parent)
         saved = corpus_reports(args.out.parent)
         if generated != saved:
             raise SystemExit(f"Report set changed {sorted(generated ^ saved)}")
         for path in sorted(fresh.parent.glob("*.json")):
-            if path != fresh and path.read_bytes() != (args.out.parent / path.name).read_bytes():
+            if path.read_bytes() != (args.out.parent / path.name).read_bytes():
                 raise SystemExit("Changed report " + path.name)
         print("All regenerated reports match. Live resource observations checked separately.")
 

@@ -51,6 +51,19 @@ def error_row(path, error):
     return dict(file=str(path), error=str(error), element=stack[-1] if stack else "undetermined")
 
 
+def word_markers(root, counts):
+    """Audit raw marker contents separately from any decision about host scope."""
+    inserted = set(root.iter("insertwords"))
+    enclosing = {"amend", "amend.in", "quote", "quote.in", "schedule.amendments"}
+    nested = {child for tag in enclosing for parent in root.iter(tag)
+              for child in parent.iter("insertwords")}
+    struck = list(root.iter("struckoutwords"))
+    counts.update(insertwords=len(inserted), inside_amend_or_quote=len(nested),
+                  struckoutwords=len(struck),
+                  struck_with_children=sum(bool(len(n)) for n in struck),
+                  struck_with_text=sum(bool("".join(n.itertext()).strip()) for n in struck))
+
+
 def preflight(corpus, files):
     expected, unavailable, stats = {}, [], Counter()
     for r in records(corpus):
@@ -60,18 +73,21 @@ def preflight(corpus, files):
         elif r["fetch_state"] == "http_404":
             unavailable.append(dict(work_id=r["work_id"], title=r["title"],
                                     reason="XML unavailable (HTTP 404)", status=r["status"]))
-    errors, differences = [], []
+    errors, differences, markers = [], [], Counter()
     for path in files:
         item = expected.pop(path.stem, None)
         try:
             raw = path.read_bytes()
             if not item or item["sha256"] != hashlib.sha256(raw).hexdigest():
                 differences.append(str(path))
-            ET.fromstring(raw)
+            root = ET.fromstring(raw)
+            if b"insertwords" in raw or b"struckoutwords" in raw:
+                word_markers(root, markers)
+            del root
         except (ET.ParseError, OSError, LookupError, ValueError) as exc:
             errors.append(error_row(path, exc))
     return dict(files=len(files), groups=dict(Counter(p.parent.name for p in files)),
-                manifest_works=sum(stats.values()), unavailable=unavailable, errors=errors,
+                word_markers=markers, manifest_works=sum(stats.values()), unavailable=unavailable, errors=errors,
                 unexpected_or_changed=differences, missing_downloads=sorted(expected))
 
 
