@@ -1661,7 +1661,9 @@ check named the amending instrument only by an identifier.
   `secondary-legislation_pco-drafted_2025_260`, the same pattern as SR and
   LI. The corpus index reads them too: its history links rise from 39,449
   to 43,324.
-- **A note with no identifier is named by its amending-leg title.** Each
+- **A note with no identifier is named by its amending-leg title.**
+  (Removed in 406377f, queue 05 item 5; measured over the corpus in queue
+  06 item 1, below.) Each
   amending-provision link now carries `note_amending_legs`, the titles of
   its note's `amending-leg` elements. When the note has no identifier at
   all and exactly one amending-leg title, that title names the amending
@@ -3038,5 +3040,94 @@ tests cover:
   byte-identical to item 6's run.
 - `docs/review/tereo_lean.py`: 35 modules, 95 theorems, all rc 0; both
   negative controls refuted.
+
+These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 1: the M13 title route, measured
+
+### Decision, and what was already done
+
+AUDIT-6 found that 35e8ac5 named a history note's amending instrument by
+its one `amending-leg` title (8 pilot links), against queue 05's rule
+"structure only, never titles". The parent's decision (2026-12-15) is to
+keep such a fallback only as its own, separately counted category. The
+queue-06 brief adds: skip the code if queue 05 item 5 already removed the
+title route, and record the measurement.
+
+Queue 05 item 5 removed it (406377f, above), so no code changes here.
+Titles are never matched. `amendment_chains.named_by` counts
+`identifier`, `cited root` and `nothing`. A link whose note names its
+instrument only by title text counts as `nothing`, never as `identifier`.
+History links are report-only, not Lean claims, so no Lean claim depends
+on the title route either way.
+
+### The measurement, reproduced
+
+`docs/review/m13_titles.py` reads every history note in the 8,890 corpus
+files and keeps the notes that have an `amending-provision` href and no
+identifier (`note_identifiers`). There are 1,347 such notes: 1,128 have
+no `amending-leg` and 219 have one distinct amending-leg text. For each
+link it asks which instrument the title would name, and whether the
+link's target is there (host holders from the corpus index):
+
+```
+python3 docs/review/m13_titles.py ~/lean-nz-law-context/corpus/xml \
+    ~/lean-nz-law-context/corpus/manifest.jsonl IDS.json.gz results/review/m13-titles.json
+```
+
+`IDS.json.gz` is the corpus index from `tools/corpus_index.py` (queue 05
+item 6). The output lists every named link with its outcome.
+
+| Title rule | Links named | Target in the named work | Nowhere | In another work |
+|---|---:|---:|---:|---:|
+| 35e8ac5's: one distinct amending-leg text; title unique among the 8,890 corpus files | 52 | 52 | 0 | 0 |
+| AUDIT-6's: one `amending-leg` element; title unique among the 35,913 manifest works | **53** | **49** | **4** | **0** |
+| one distinct text; title unique in the manifest | 55 | 51 | 4 | 0 |
+
+The first row is the "52" of queue 05 item 5's table, and the second is
+AUDIT-6's 53 / 49 / 4 / 0, exactly. The two differ by these links:
+
+- **−1:** SR 1967/198, note DLM4245901, "Conservation Act 1987". The
+  title is unique among corpus files. The manifest also gives it to three
+  agency-drafted notices, so the title is not unique there.
+- **−2:** SR 2000/185, notes LMS1590731 and LMS1590746. Each has two
+  `amending-leg` elements, both "Incorporated Societies Act 2022". That is
+  one distinct text but two elements.
+- **+4:** titles of works the in-force corpus does not hold. They are
+  Trustee Act 1956 (two notes in the Act 1938/20, DLM305825), Education
+  Amendment Act 1990 (Act 1961/48, DLM212679) and Niue Amendment Act 1971
+  (Act 1966/38, DLM405398). All four targets are nowhere in the corpus.
+
+So 52 − 1 − 2 + 4 = 53. Under either rule no title names the wrong
+instrument: 0 links have their target in another work. The 49 or 52
+matching links resolve by id whatever names them, so removing the route
+changed no outcome. The 4 nowhere links count as "nowhere; the note names
+no single instrument" now, and would have been "named outside the corpus"
+under the manifest rule.
+
+### Tests
+
+`test_titles_never_name_the_amending_instrument` covers the three cases
+the brief names, each with the titled instruments loaded and in a corpus
+index:
+
+- two `amending-leg` titles in one note;
+- a title that two instruments share;
+- a title whose instrument is of another year ("Mutation Act 2001" against
+  a loaded "Mutation Act 2002").
+
+Each stays unnamed: `named_by` is identifier 4, cited root 0, nothing 1.
+Control: when the link's target is in the titled Act, the link resolves
+and still counts as `nothing`, never `identifier`. Under the current rule
+titles are not read at all, so these pass by construction. They guard
+against any title route added later. 35e8ac5's own rule also named
+nothing in these three cases.
+
+### Gates
+
+- Tests: 190 pass (189 before, 1 new).
+- `bench_pilot.py` at 40f0660 (the pipeline is unchanged by this item):
+  56 modules, all rc 0, none killed, 25 of 25 Acts. 29,645 internal and
+  2,085 external kernel claims; peak RSS 1,644 MB (ITA Part3, this Mac).
 
 These are structural checks, not legal advice.

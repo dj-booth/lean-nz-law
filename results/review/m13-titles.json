@@ -1,0 +1,1112 @@
+{
+ "counts": {
+  "corpus titles": {
+   "links": 52,
+   "match": 52
+  },
+  "manifest titles": {
+   "links": 55,
+   "match": 51,
+   "nowhere": 4
+  }
+ },
+ "note": "Structural checks of published text, not legal advice.",
+ "notes": {
+  "no identifier": 1347,
+  "no identifier, distinct amending-legs 0": 1128,
+  "no identifier, distinct amending-legs 1": 219
+ },
+ "rows": {
+  "corpus titles": [
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1908_33_en_2018-11-12.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245856",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM139549",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1908_33_en_2018-11-12.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245843",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM5205200",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1923_35_en_2009-08-05.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245847",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM197530",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213254",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM210601",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213256",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5039830",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213258",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5039832",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1956",
+    "amending_leg_elements": 1,
+    "file": "act_public_1933_50_en_1956-10-25.xml",
+    "holder_work_id": "act_public_1956_43",
+    "href": "DLM294765",
+    "named_work_id": "act_public_1956_43",
+    "note": "DLM5210405",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1954",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_17_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1954_59",
+    "href": "DLM287726",
+    "named_work_id": "act_public_1954_59",
+    "note": "DLM224995",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Summary Proceedings Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1957_87",
+    "href": "DLM314306",
+    "named_work_id": "act_public_1957_87",
+    "note": "DLM226350",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Act 1948",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1948_64",
+    "href": "DLM253252",
+    "named_work_id": "act_public_1948_64",
+    "note": "DLM226353",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Act 1948",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1948_64",
+    "href": "DLM253252",
+    "named_work_id": "act_public_1948_64",
+    "note": "DLM226355",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Oaths and Declarations Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1939_39_en_2013-12-05.xml",
+    "holder_work_id": "act_public_1957_88",
+    "href": "DLM316164",
+    "named_work_id": "act_public_1957_88",
+    "note": "DLM228288",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Estate and Gift Duties Act 1968",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1968_35",
+    "href": "DLM387465",
+    "named_work_id": "act_public_1968_35",
+    "note": "DLM293846",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Estate and Gift Duties Act 1968",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1968_35",
+    "href": "DLM387465",
+    "named_work_id": "act_public_1968_35",
+    "note": "DLM293847",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1957_81",
+    "href": "DLM310718",
+    "named_work_id": "act_public_1957_81",
+    "note": "DLM293850",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1961",
+    "amending_leg_elements": 1,
+    "file": "act_public_1957_81_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1961_129",
+    "href": "DLM338476",
+    "named_work_id": "act_public_1961_129",
+    "note": "DLM310735",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1967",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1967_145",
+    "href": "DLM385503",
+    "named_work_id": "act_public_1967_145",
+    "note": "DLM325990",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Housing Amendment Act 1938",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1938_17",
+    "href": "DLM224908",
+    "named_work_id": "act_public_1938_17",
+    "note": "DLM325992",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1961",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1961_129",
+    "href": "DLM338478",
+    "named_work_id": "act_public_1961_129",
+    "note": "DLM325994",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Government Superannuation Fund Amendment Act 1986",
+    "amending_leg_elements": 1,
+    "file": "act_public_1969_38_en_2022-09-01.xml",
+    "holder_work_id": "act_public_1986_132",
+    "href": "DLM100535",
+    "named_work_id": "act_public_1986_132",
+    "note": "DLM392302",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53330",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53332",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53334",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53336",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53338",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53340",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Resource Management Act 1991",
+    "amending_leg_elements": 1,
+    "file": "act_public_1990_31_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1991_69",
+    "href": "DLM239393",
+    "named_work_id": "act_public_1991_69",
+    "note": "DLM209416",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Urban Development Act 2020",
+    "amending_leg_elements": 1,
+    "file": "act_public_1993_4_en_2026-10-01.xml",
+    "holder_work_id": "act_public_2020_42",
+    "href": "LMS291480",
+    "named_work_id": "act_public_2020_42",
+    "note": "LMS400421",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Arms Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2002_9_en_2026-09-23.xml",
+    "holder_work_id": "act_public_2026_47",
+    "href": "LMS1534153",
+    "named_work_id": "act_public_2026_47",
+    "note": "LMS1685672",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Arms Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2002_9_en_2026-09-23.xml",
+    "holder_work_id": "act_public_2026_47",
+    "href": "LMS1534153",
+    "named_work_id": "act_public_2026_47",
+    "note": "LMS1685674",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2018–19, Modernising Tax Administration, and Remedial Matters) Act 2019",
+    "amending_leg_elements": 1,
+    "file": "act_public_2006_40_en_2026-04-01.xml",
+    "holder_work_id": "act_public_2019_5",
+    "href": "LMS55656",
+    "named_work_id": "act_public_2019_5",
+    "note": "LMS228330",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2024–25, Emergency Response, and Remedial Measures) Act 2025",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2025_9",
+    "href": "LMS972576",
+    "named_work_id": "act_public_2025_9",
+    "note": "LMS1426524",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464237",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588428",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588701",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588702",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588703",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588704",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2022–23, Platform Economy, and Remedial Matters) Act 2023",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2023_5",
+    "href": "LMS749816",
+    "named_work_id": "act_public_2023_5",
+    "note": "LMS833213",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Secondary Legislation Act 2021",
+    "amending_leg_elements": 1,
+    "file": "act_public_2012_123_en_2026-06-06.xml",
+    "holder_work_id": "act_public_2021_7",
+    "href": "LMS268932",
+    "named_work_id": "act_public_2021_7",
+    "note": "LMS558080",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Conservation Act 1987",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_1967_198_en_1987-04-01.xml",
+    "holder_work_id": "act_public_1987_65",
+    "href": "DLM106995",
+    "named_work_id": "act_public_1987_65",
+    "note": "DLM4245901",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Education and Training Amendment Act 2024",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_1999_202_en_2024-10-01.xml",
+    "holder_work_id": "act_public_2024_40",
+    "href": "LMS965405",
+    "named_work_id": "act_public_2024_40",
+    "note": "LMS997256",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Incorporated Societies Act 2022",
+    "amending_leg_elements": 2,
+    "file": "secondary-legislation_pco-drafted_2000_185_en_2026-04-05.xml",
+    "holder_work_id": "act_public_2022_12",
+    "href": "LMS101190",
+    "named_work_id": "act_public_2022_12",
+    "note": "LMS1590731",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Incorporated Societies Act 2022",
+    "amending_leg_elements": 2,
+    "file": "secondary-legislation_pco-drafted_2000_185_en_2026-04-05.xml",
+    "holder_work_id": "act_public_2022_12",
+    "href": "LMS101190",
+    "named_work_id": "act_public_2022_12",
+    "note": "LMS1590746",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Building (Forms) Amendment Regulations 2022",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2004_385_en_2026-07-07.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "href": "LMS697662",
+    "named_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "note": "LMS751579",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Building (Forms) Amendment Regulations 2022",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2004_385_en_2026-07-07.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "href": "LMS697663",
+    "named_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "note": "LMS751486",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Marine Mammals Protection (Te Waewae Bay Sanctuary) Amendment Notice 2020",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2008_331_en_2020-11-05.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2020_270",
+    "href": "LMS411890",
+    "named_work_id": "secondary-legislation_pco-drafted_2020_270",
+    "note": "LMS423246",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782235",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782236",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782237",
+    "outcome": "match"
+   }
+  ],
+  "manifest titles": [
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1908_33_en_2018-11-12.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245856",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM139549",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1908_33_en_2018-11-12.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245843",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM5205200",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1947",
+    "amending_leg_elements": 1,
+    "file": "act_public_1923_35_en_2009-08-05.xml",
+    "holder_work_id": "act_public_1947_59",
+    "href": "DLM245847",
+    "named_work_id": "act_public_1947_59",
+    "note": "DLM197530",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213254",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM210601",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213256",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5039830",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5213258",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Fund Act 1934–35",
+    "amending_leg_elements": 1,
+    "file": "act_public_1931_32_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1934_45",
+    "href": "DLM217979",
+    "named_work_id": "act_public_1934_45",
+    "note": "DLM5039832",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1956",
+    "amending_leg_elements": 1,
+    "file": "act_public_1933_50_en_1956-10-25.xml",
+    "holder_work_id": "act_public_1956_43",
+    "href": "DLM294765",
+    "named_work_id": "act_public_1956_43",
+    "note": "DLM5210405",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1954",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_17_en_2021-10-28.xml",
+    "holder_work_id": "act_public_1954_59",
+    "href": "DLM287726",
+    "named_work_id": "act_public_1954_59",
+    "note": "DLM224995",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Summary Proceedings Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1957_87",
+    "href": "DLM314306",
+    "named_work_id": "act_public_1957_87",
+    "note": "DLM226350",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Act 1948",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1948_64",
+    "href": "DLM253252",
+    "named_work_id": "act_public_1948_64",
+    "note": "DLM226353",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Act 1948",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1948_64",
+    "href": "DLM253252",
+    "named_work_id": "act_public_1948_64",
+    "note": "DLM226355",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Trustee Act 1956",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": null,
+    "href": "DLM305825",
+    "named_work_id": "act_public_1956_61",
+    "note": "DLM226728",
+    "outcome": "nowhere"
+   },
+   {
+    "amending_leg": "Trustee Act 1956",
+    "amending_leg_elements": 1,
+    "file": "act_public_1938_20_en_2013-07-01.xml",
+    "holder_work_id": null,
+    "href": "DLM305825",
+    "named_work_id": "act_public_1956_61",
+    "note": "DLM226730",
+    "outcome": "nowhere"
+   },
+   {
+    "amending_leg": "Oaths and Declarations Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1939_39_en_2013-12-05.xml",
+    "holder_work_id": "act_public_1957_88",
+    "href": "DLM316164",
+    "named_work_id": "act_public_1957_88",
+    "note": "DLM228288",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Estate and Gift Duties Act 1968",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1968_35",
+    "href": "DLM387465",
+    "named_work_id": "act_public_1968_35",
+    "note": "DLM293846",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Estate and Gift Duties Act 1968",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1968_35",
+    "href": "DLM387465",
+    "named_work_id": "act_public_1968_35",
+    "note": "DLM293847",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1957",
+    "amending_leg_elements": 1,
+    "file": "act_public_1955_106_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1957_81",
+    "href": "DLM310718",
+    "named_work_id": "act_public_1957_81",
+    "note": "DLM293850",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1961",
+    "amending_leg_elements": 1,
+    "file": "act_public_1957_81_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1961_129",
+    "href": "DLM338476",
+    "named_work_id": "act_public_1961_129",
+    "note": "DLM310735",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1967",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1967_145",
+    "href": "DLM385503",
+    "named_work_id": "act_public_1967_145",
+    "note": "DLM325990",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Housing Amendment Act 1938",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1938_17",
+    "href": "DLM224908",
+    "named_work_id": "act_public_1938_17",
+    "note": "DLM325992",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Maori Purposes Act 1961",
+    "amending_leg_elements": 1,
+    "file": "act_public_1960_120_en_2007-09-03.xml",
+    "holder_work_id": "act_public_1961_129",
+    "href": "DLM338478",
+    "named_work_id": "act_public_1961_129",
+    "note": "DLM325994",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Education Amendment Act 1990",
+    "amending_leg_elements": 1,
+    "file": "act_public_1961_48_en_2010-11-29.xml",
+    "holder_work_id": null,
+    "href": "DLM212679",
+    "named_work_id": "act_public_1990_60",
+    "note": "DLM332461",
+    "outcome": "nowhere"
+   },
+   {
+    "amending_leg": "Niue Amendment Act 1971",
+    "amending_leg_elements": 1,
+    "file": "act_public_1966_38_en_2017-03-01.xml",
+    "holder_work_id": null,
+    "href": "DLM405398",
+    "named_work_id": "act_public_1971_143",
+    "note": "DLM375249",
+    "outcome": "nowhere"
+   },
+   {
+    "amending_leg": "Government Superannuation Fund Amendment Act 1986",
+    "amending_leg_elements": 1,
+    "file": "act_public_1969_38_en_2022-09-01.xml",
+    "holder_work_id": "act_public_1986_132",
+    "href": "DLM100535",
+    "named_work_id": "act_public_1986_132",
+    "note": "DLM392302",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53330",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53332",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53334",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53336",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53338",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Te Ture Whenua Maori Act 1993",
+    "amending_leg_elements": 1,
+    "file": "act_public_1981_112_en_1996-06-24.xml",
+    "holder_work_id": "act_public_1993_4",
+    "href": "DLM293026",
+    "named_work_id": "act_public_1993_4",
+    "note": "DLM53340",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Resource Management Act 1991",
+    "amending_leg_elements": 1,
+    "file": "act_public_1990_31_en_2013-07-01.xml",
+    "holder_work_id": "act_public_1991_69",
+    "href": "DLM239393",
+    "named_work_id": "act_public_1991_69",
+    "note": "DLM209416",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Urban Development Act 2020",
+    "amending_leg_elements": 1,
+    "file": "act_public_1993_4_en_2026-10-01.xml",
+    "holder_work_id": "act_public_2020_42",
+    "href": "LMS291480",
+    "named_work_id": "act_public_2020_42",
+    "note": "LMS400421",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Arms Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2002_9_en_2026-09-23.xml",
+    "holder_work_id": "act_public_2026_47",
+    "href": "LMS1534153",
+    "named_work_id": "act_public_2026_47",
+    "note": "LMS1685672",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Arms Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2002_9_en_2026-09-23.xml",
+    "holder_work_id": "act_public_2026_47",
+    "href": "LMS1534153",
+    "named_work_id": "act_public_2026_47",
+    "note": "LMS1685674",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2018–19, Modernising Tax Administration, and Remedial Matters) Act 2019",
+    "amending_leg_elements": 1,
+    "file": "act_public_2006_40_en_2026-04-01.xml",
+    "holder_work_id": "act_public_2019_5",
+    "href": "LMS55656",
+    "named_work_id": "act_public_2019_5",
+    "note": "LMS228330",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2024–25, Emergency Response, and Remedial Measures) Act 2025",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2025_9",
+    "href": "LMS972576",
+    "named_work_id": "act_public_2025_9",
+    "note": "LMS1426524",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464237",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588428",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588701",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588702",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588703",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2025–26, Compliance Simplification, and Remedial Measures) Act 2026",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2026_8",
+    "href": "LMS1464675",
+    "named_work_id": "act_public_2026_8",
+    "note": "LMS1588704",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Taxation (Annual Rates for 2022–23, Platform Economy, and Remedial Matters) Act 2023",
+    "amending_leg_elements": 1,
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "holder_work_id": "act_public_2023_5",
+    "href": "LMS749816",
+    "named_work_id": "act_public_2023_5",
+    "note": "LMS833213",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Secondary Legislation Act 2021",
+    "amending_leg_elements": 1,
+    "file": "act_public_2012_123_en_2026-06-06.xml",
+    "holder_work_id": "act_public_2021_7",
+    "href": "LMS268932",
+    "named_work_id": "act_public_2021_7",
+    "note": "LMS558080",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Education and Training Amendment Act 2024",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_1999_202_en_2024-10-01.xml",
+    "holder_work_id": "act_public_2024_40",
+    "href": "LMS965405",
+    "named_work_id": "act_public_2024_40",
+    "note": "LMS997256",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Incorporated Societies Act 2022",
+    "amending_leg_elements": 2,
+    "file": "secondary-legislation_pco-drafted_2000_185_en_2026-04-05.xml",
+    "holder_work_id": "act_public_2022_12",
+    "href": "LMS101190",
+    "named_work_id": "act_public_2022_12",
+    "note": "LMS1590731",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Incorporated Societies Act 2022",
+    "amending_leg_elements": 2,
+    "file": "secondary-legislation_pco-drafted_2000_185_en_2026-04-05.xml",
+    "holder_work_id": "act_public_2022_12",
+    "href": "LMS101190",
+    "named_work_id": "act_public_2022_12",
+    "note": "LMS1590746",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Building (Forms) Amendment Regulations 2022",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2004_385_en_2026-07-07.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "href": "LMS697662",
+    "named_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "note": "LMS751579",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Building (Forms) Amendment Regulations 2022",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2004_385_en_2026-07-07.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "href": "LMS697663",
+    "named_work_id": "secondary-legislation_pco-drafted_2022_175",
+    "note": "LMS751486",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Marine Mammals Protection (Te Waewae Bay Sanctuary) Amendment Notice 2020",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2008_331_en_2020-11-05.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2020_270",
+    "href": "LMS411890",
+    "named_work_id": "secondary-legislation_pco-drafted_2020_270",
+    "note": "LMS423246",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782235",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782236",
+    "outcome": "match"
+   },
+   {
+    "amending_leg": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+    "amending_leg_elements": 1,
+    "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+    "holder_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "href": "DLM4687638",
+    "named_work_id": "secondary-legislation_pco-drafted_2012_227",
+    "note": "DLM4782237",
+    "outcome": "match"
+   }
+  ]
+ },
+ "variants": {
+  "both": {
+   "links": 53,
+   "match": 49,
+   "nowhere": 4
+  },
+  "manifest titles, exact text (no folding)": {
+   "links": 55,
+   "match": 51,
+   "nowhere": 4
+  },
+  "manifest titles, one amending-leg element": {
+   "links": 53,
+   "match": 49,
+   "nowhere": 4
+  }
+ }
+}

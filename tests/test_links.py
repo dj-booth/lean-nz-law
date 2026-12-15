@@ -250,6 +250,56 @@ class LinkTests(unittest.TestCase):
         self.assertNotIn("DLM201", {row["target_id"] for row in lists["amendment_faults"]
                                     if row.get("note_identifier") == "Act 2001 No 7"})
 
+    def test_titles_never_name_the_amending_instrument(self):
+        # Queue 06 item 1 (AUDIT-6 discrepancy 1). 35e8ac5's title route is
+        # gone (406377f), so a title-named link can never be counted as an
+        # identifier match. These are the three cases the brief names, each
+        # with the titled instruments loaded and in the corpus index: the
+        # note has no "(2001 No N)" and no root href, so it stays unnamed.
+        leg = "<amending-leg>Mutation Act 2001</amending-leg>."
+
+        def act(root: str, title: str) -> str:
+            return (OLD.replace('id="DLM300"', f'id="{root}"').replace('"DLM301"', f'"{root}1"')
+                    .replace("Old Act 1990", title).replace(' date.terminated="2005-01-01"', ""))
+
+        cases = {
+            "two amending-leg titles in one note": (
+                CITING.replace(leg, "<amending-leg>Mutation Act 2001</amending-leg> and the "
+                                    "<amending-leg>Other Act 2001</amending-leg>."),
+                [("act_public_2001_99_en_x.xml", act("DLM400", "Mutation Act 2001"))]),
+            "a title two instruments share": (
+                CITING,
+                [("act_public_2001_99_en_x.xml", act("DLM400", "Mutation Act 2001")),
+                 ("act_public_2001_98_en_x.xml", act("DLM500", "Mutation Act 2001"))]),
+            "a title whose instrument is of another year": (
+                CITING,
+                [("act_public_2002_99_en_x.xml", act("DLM400", "Mutation Act 2002"))]),
+        }
+        for name, (citing_text, extra) in cases.items():
+            for target in ("DLM889", "DLM4001"):
+                with self.subTest(case=name, target=target):
+                    text = citing_text.replace('href="DLM889"', f'href="{target}"')
+                    with TemporaryDirectory() as tmp:
+                        root = Path(tmp)
+                        files = [("act_public_2010_3_en_x.xml", text), ("act_public_2001_7_en_x.xml", OTHER),
+                                 ("act_public_1990_9_en_x.xml", OLD)] + extra
+                        for file_name, body in files:
+                            (root / file_name).write_text(body, encoding="utf-8")
+                        corpus = CorpusIds.build(sorted(root.glob("*.xml")), root=root)
+                    loaded = [parse(body, file_name) for file_name, body in files]
+                    for lists in (defect_lists(loaded), defect_lists(loaded, corpus)):
+                        chains = lists["amendment_chains"]
+                        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+                        self.assertNotIn(target, {row["target_id"] for row in lists["amendment_faults"]})
+                        if target == "DLM889":
+                            # Nowhere, and the note names no single instrument.
+                            self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 1)
+                        else:
+                            # Control: the target is in the titled Act. The link
+                            # resolves, and it still names nothing.
+                            self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 0)
+                            self.assertEqual(chains["outcomes"][AMEND_RESOLVED], 2)
+
     def test_an_absent_extref_is_named_by_its_citations_root(self):
         # AUDIT-5 item 5, Astra's "cited root": an extref whose id is nowhere
         # in the corpus, in a citation whose one leg-title links an
