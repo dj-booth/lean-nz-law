@@ -190,36 +190,112 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(reasons, {})
         self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_NAMED_OUTSIDE], 4)
 
-    def test_m13_a_note_with_no_identifier_names_its_instrument_by_its_amending_leg(self):
-        # AUDIT-4 item 8, Astra's M13 probe: the note DLM158 links DLM889
-        # "of the Mutation Act 2001" and carries no "(2001 No N)". With the
-        # Mutation Act 2001 loaded, its amending-leg title names it (one
-        # instrument has that title), and it has no element DLM889: dangling.
+    def test_m13_a_note_with_no_identifier_is_named_by_structure_only(self):
+        # AUDIT-5 item 5, Astra's M13 probe: the note DLM158 links DLM889
+        # "of the Mutation Act 2001" and carries no "(2001 No N)". Titles are
+        # never matched: with the Mutation Act 2001 loaded, the amending-leg's
+        # words name nothing, and the link is counted as unnamed.
         mutation = parse(OLD.replace('id="DLM300"', 'id="DLM400"').replace('"DLM301"', '"DLM401"')
                          .replace("Old Act 1990", "Mutation Act 2001").replace(' date.terminated="2005-01-01"', ""),
                          "act_public_2001_99_en_2020-01-01.xml")
         lists = defect_lists([self.citing, self.other, self.old, mutation])
+        self.assertNotIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
+        chains = lists["amendment_chains"]
+        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+        self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 1)
+        # A leg-title in the note whose href is the Mutation Act's root id
+        # names it: structure. It has no element DLM889, so the link dangles.
+        leg = "<amending-leg>Mutation Act 2001</amending-leg>."
+        linked = CITING.replace(leg, '<amending-leg><leg-title href="DLM400">Mutation Act 2001</leg-title>'
+                                     "</amending-leg>.")
+        cited = parse(linked, "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([cited, self.other, self.old, mutation])
         row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM889"]
         self.assertEqual(row["reason"],
                          "dangling: the instrument the note names is loaded and carries no element with this id")
-        self.assertEqual((row["named_by"], row["note_amending_leg"], row["note_identifier"], row["named_work_id"]),
-                         ("amending-leg title", "Mutation Act 2001", None, "act_public_2001_99"))
-        chains = lists["amendment_chains"]
-        self.assertEqual(chains["named_by"], {"identifier": 4, "amending-leg title": 1, "nothing": 0})
-        self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 0)
+        self.assertEqual((row["named_by"], row["note_cited_root"], row["note_identifier"], row["named_work_id"]),
+                         ("cited root", "DLM400", None, "act_public_2001_99"))
+        self.assertEqual(lists["amendment_chains"]["named_by"], {"identifier": 4, "cited root": 1, "nothing": 0})
+        # A citation's href does the same.
+        in_citation = parse(CITING.replace(leg, '<amending-leg><citation><extref href="DLM400">Mutation Act '
+                                                "2001</extref></citation></amending-leg>."),
+                            "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([in_citation, self.other, self.old, mutation])
+        self.assertIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
         # Control: the same note linking an element the Mutation Act has.
-        fixed = parse(CITING.replace('href="DLM889"', 'href="DLM401"'), "act_public_2010_3_en_2020-01-01.xml")
+        fixed = parse(linked.replace('href="DLM889"', 'href="DLM401"'), "act_public_2010_3_en_2020-01-01.xml")
         lists = defect_lists([fixed, self.other, self.old, mutation])
         self.assertNotIn("DLM401", {row["target_id"] for row in lists["amendment_faults"]})
         self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_RESOLVED], 2)
-        # Control: two instruments with that title name neither.
-        twin = parse(OLD.replace('id="DLM300"', 'id="DLM500"').replace('"DLM301"', '"DLM501"')
-                     .replace("Old Act 1990", "Mutation Act 2001"), "act_public_2001_98_en_2020-01-01.xml")
-        lists = defect_lists([self.citing, self.other, self.old, mutation, twin])
+        # Control: root ids of two instruments name neither.
+        two = parse(linked.replace("Mutation Act 2001</leg-title>",
+                                   'Mutation Act 2001</leg-title> and <leg-title href="DLM200">Other Act 2001'
+                                   "</leg-title>"), "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([two, self.other, self.old, mutation])
         self.assertNotIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
         self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_UNNAMED], 1)
-        # A note with an identifier is named by it, whatever its title says.
+        # Control: an href that is no root id names nothing.
+        not_root = parse(linked.replace('leg-title href="DLM400"', 'leg-title href="DLM401"'),
+                         "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([not_root, self.other, self.old, mutation])
+        self.assertEqual(lists["amendment_chains"]["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+        # A note with an identifier is named by it, whatever root it links.
+        both = parse(CITING.replace("<amending-leg>Other Act 2001</amending-leg> (2001 No 7).</history-note>\n"
+                                    '      <history-note id="DLM152">',
+                                    '<amending-leg><leg-title href="DLM400">Other Act 2001</leg-title></amending-leg>'
+                                    ' (2001 No 7).</history-note>\n      <history-note id="DLM152">'),
+                     "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([both, self.other, self.old, mutation])
         self.assertEqual(lists["amendment_chains"]["named_by"]["identifier"], 4)
+        self.assertNotIn("DLM201", {row["target_id"] for row in lists["amendment_faults"]
+                                    if row.get("note_identifier") == "Act 2001 No 7"})
+
+    def test_an_absent_extref_is_named_by_its_citations_root(self):
+        # AUDIT-5 item 5, Astra's "cited root": an extref whose id is nowhere
+        # in the corpus, in a citation whose one leg-title links an
+        # instrument's root id, points into that instrument. Loaded, the
+        # instrument lacks the id: dangling, and a Lean claim.
+        cite = ('<citation><extref href="DLM7777">section 9</extref> of the '
+                '<leg-title href="DLM200">Other Act 2001</leg-title></citation>')
+        citing = CITING.replace("and the <leg-title href=\"AUDITFAKE1\">Fake Act</leg-title>.",
+                                "and the <leg-title href=\"AUDITFAKE1\">Fake Act</leg-title>. " + cite)
+        doc = parse(citing, "act_public_2010_3_en_2020-01-01.xml")
+        ref, = [ref for ref in doc["refs"] if ref["href"] == "DLM7777"]
+        self.assertEqual(ref["citation_titles"], ["DLM200"])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in (("act_public_2010_3_en_x.xml", citing), ("act_public_2001_7_en_x.xml", OTHER),
+                               ("act_public_1990_9_en_x.xml", OLD)):
+                (root / name).write_text(text, encoding="utf-8")
+            corpus = CorpusIds.build(sorted(root.glob("*.xml")), root=root)
+        lists = defect_lists([doc, self.other, self.old], corpus)
+        row, = [row for row in lists["dangling_refs"] if row["target_id"] == "DLM7777"]
+        self.assertEqual((row["reason"], row["basis"], row["holder"]),
+                         ("absent-from-named-instrument", "cited-root", "DLM200"))
+        index = CorpusIndex.build([doc, self.other, self.old], corpus)
+        self.assertIn(["body:1", "DLM200#DLM7777"], lean_faults(resolve_instrument(doc, index))["ext_dangling"])
+        # Without a corpus index "nowhere" means only "in no loaded
+        # instrument": unverified, unnamed, no claim.
+        lists = defect_lists([doc, self.other, self.old])
+        row, = [row for row in lists["external_unverified_refs"] if row["target_id"] == "DLM7777"]
+        self.assertEqual((row["reason"], row["named_instrument"]), (NOWHERE, None))
+        # The root of a corpus file that is not loaded names it, unverified.
+        lists = defect_lists([doc, self.old], corpus)
+        row, = [row for row in lists["external_unverified_refs"] if row["target_id"] == "DLM7777"]
+        self.assertEqual((row["reason"], row["named_instrument"]),
+                         (NOWHERE, {"identifier": "DLM200", "evidence": "cited-root"}))
+        # Controls: two leg-titles, a leg-title with no href, a nested
+        # citation, or a href that is no root id, name nothing.
+        for changed in (cite.replace("</leg-title>", '</leg-title> and <leg-title href="DLM300">Old Act'
+                                                     "</leg-title>"),
+                        cite.replace("</leg-title>", "</leg-title> and <leg-title>Old Act</leg-title>"),
+                        cite.replace("<extref", "<citation><extref").replace("</extref>", "</extref></citation>"),
+                        cite.replace('leg-title href="DLM200"', 'leg-title href="DLM201"')):
+            with self.subTest(citation=changed):
+                other = parse(citing.replace(cite, changed), "act_public_2010_3_en_2020-01-01.xml")
+                lists = defect_lists([other, self.other, self.old], corpus)
+                row, = [row for row in lists["external_unverified_refs"] if row["target_id"] == "DLM7777"]
+                self.assertEqual(row["basis"], "none")
 
     def test_sl_identifiers_name_secondary_legislation(self):
         # Since 2021 secondary legislation is numbered "SL 2024/195"; 34

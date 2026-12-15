@@ -2397,3 +2397,164 @@ The gates ran on the committed tree (5fcdf53 and this item's files).
   Part3).
 
 These are structural checks, not legal advice.
+
+## Queue 05 item 5: amendment links named by structure only (M13)
+
+### What changed
+
+35e8ac5 (AUDIT-4 item 8, above) named the instrument of a history note
+with no identifier by its `amending-leg` title. That fallback is gone, and
+no title is matched anywhere now. This closes "M13 by title" under the
+queue-04 addendum's "Not done here". A note names its amending instrument
+by structure only:
+
+- **Its one identifier**: "(2019 No 4)", "(SR 1999/238)", "(LI …)" or
+  "(SL …)", as before. A note with two or more identifiers names nothing,
+  as before. That holds even when the note also links a root id, as 13
+  corpus notes do.
+- **With no identifier, the one instrument whose root id the note links.**
+  The links read are the href of a `leg-title`, and the href of any element
+  inside a `citation` other than the `amending-provision` itself. A link
+  names an instrument when it is the root id of a loaded instrument or of a
+  corpus file (from the corpus index). Links to two instruments name
+  nothing, and so do links that are not root ids.
+
+Each amendment link now carries those hrefs, in `note_cited_hrefs` (which
+replaces `note_amending_legs`). `amendment_chains.named_by` counts
+`identifier`, `cited root` and `nothing`. A fault named by a root carries
+`note_cited_root`.
+
+**Absent external references now use Astra's `cited_root` evidence.** Take
+an `extref` whose id is nowhere in the corpus. It may sit in a New Zealand
+`citation` whose `leg-title` hrefs give exactly one root id
+(`citation_titles` on the reference). A nested citation gives none, and so
+do two leg-titles or a leg-title with no href. With one root id, the
+reference is attributed to that instrument (basis `cited-root`):
+
+- if that instrument is loaded, the reference is dangling
+  (`absent-from-named-instrument`) and is an `ExtRef` claim;
+- if it is a corpus file that is not loaded, the reference stays
+  unverified and names the instrument, with evidence `cited-root`.
+
+This needs a corpus index. Without one, "nowhere" means only "in no loaded
+instrument".
+
+Astra's M20, M21 and M33 were closed in queue 03 (6a4e16a). They are
+unchanged here.
+
+### Effect
+
+Before is 85be3cf, after is this item. Both use the same corpus index.
+
+| Amendment links | Pilot (25 Acts) | Corpus (8,889 instruments) |
+|---|---:|---:|
+| all | 30,371 | 174,545 |
+| named by one identifier | 30,176 | 172,956 |
+| named by an amending-leg title (before) | 8 | 52 |
+| named by a cited root (after) | 0 | 0 |
+| naming nothing | 187 → 195 | 1,537 → 1,589 |
+| faults | 8 | 91 |
+
+Every amendment outcome count is the same before and after, pilot and
+corpus. None of the title-named links was a fault, and a link that resolves
+needs no name. The title-named links are now counted as naming nothing.
+
+The new rule names nothing in the real corpus.
+`docs/review/note_roots.py` reads every history note in the corpus XML
+that holds an amending-provision link. It finds 1,465 notes with no
+identifier, holding 1,496 links. None of them has a `leg-title`, a
+`citation` or an Arbortext leg-title link to a root id. The rule is there
+for notes that do link their instrument, as the tests show.
+
+`cited_root` changes one corpus reference: Astra's one host case. The
+Maori Purposes Act 1981, s 10 (`body:10`), cites "14(2)" as
+`extref href="DLM202952"`. That sits in a citation whose leg-title links
+DLM202921, the root of the Maori Land Amendment and Maori Land Claims
+Adjustment Act 1926. DLM202952 is nowhere in the corpus. The 1926 Act is
+loaded, so the reference is now dangling: it is absent from the instrument
+its citation names. It was unverified ("nowhere in the corpus"). The
+corpus report moves by that one row: dangling 341 → 342 (live 340 → 341),
+unverified 14,036 → 14,035 (`results/corpus/report-summary.json`). Nothing
+else in the report changes.
+
+In Lean, the Maori Purposes Act 1981 check module gains that `ExtRef`. Its
+kernel claim is `extProvWith .absent dlm53323_exts = [("body:10",
+"DLM202921#DLM202952")]`. Generated from this item's code, the corpus
+differs from item 4's built sources in that one file. It was built again
+with `bench_corpus.py --rerun`: rc 0, 314 MB. All 17,794 sources then
+match this item's code byte for byte. Every module returns 0, and the
+claims are now 207,512 `IntRef` and 190,931 `ExtRef`
+(`results/corpus/lean-build-summary.json`).
+
+The normalized JSON changes only in the three keys.
+`docs/review/norm_fields_diff.py` drops `note_amending_legs`,
+`note_cited_hrefs` and `citation_titles` and compares the rest:
+
+- 8,889 of 8,889 corpus files are otherwise identical. 179,138 link
+  records carry `note_cited_hrefs` (2,821 non-empty), and 4,066 `extref`
+  carry `citation_titles`.
+- On the pilot, 25 of 25 files are otherwise identical. 30,441 link
+  records (1,678 non-empty) and 17 `extref` carry the new keys. The 56
+  pilot Lean files and `Checked.lean` are identical
+  (`docs/review/pilot_same.py`).
+
+### Astra's 50 probes
+
+Astra's `tools/mutation/review.py` at 35b8fd4 was taken by `git archive`,
+read-only, and run with `--numbering` against this tree. Its output is
+`results/review/mutations-astra-35b8fd4.json`. Two runs gave identical
+output.
+
+| Probes | Caught |
+|---|---:|
+| M1 to M34 | 33 of 34 (55 of 56 injected) |
+| M35 to M50 (`--numbering`) | 16 of 16 |
+
+**M13 is missed by design.** The probe's history note links its control
+Act only by text: `<amending-leg>Mutation Act 2001</amending-leg>`, with
+no href, no `leg-title`, no `citation` and no "(2001 No N)". Under the
+brief's rule ("structure only, never titles") such a note names no
+instrument. The broken link is counted under "nowhere; the note names no
+single instrument" (unnamed +1). It is not reported as a fault, and
+`review.py` reads only the fault list. The same probe with the title in a
+`leg-title href` to the Act's root, or in a `citation`, is a dangling
+fault named by `cited root` (the tests below).
+
+On real data, M13 is still caught where the note has an identifier.
+`docs/review/m13_real.py` points one Crimes Act note's amending-provision
+link at a fresh id. That note is "… by section 13 of the Crimes Amendment
+Act 2019 (2019 No 4)". The result is amendment faults 0 → 1, named by
+identifier "Act 2019 No 4": "the instrument the note names is in the
+corpus and carries no element with this id".
+
+### Tests
+
+- `test_m13_a_note_with_no_identifier_is_named_by_structure_only`
+  replaces the title test.
+  - The probe note's title names nothing: `named_by` is identifier 4,
+    cited root 0, nothing 1, and the outcome is unnamed 1.
+  - With a `leg-title href` to the Mutation Act's root, the link is a
+    dangling fault named by `cited root`. A `citation` href does the same.
+  - Controls: a link to an element the Act has resolves. Roots of two
+    instruments name nothing, and so does an href that is not a root. A
+    note with an identifier is named by the identifier, whatever root it
+    links.
+- `test_an_absent_extref_is_named_by_its_citations_root`.
+  - With the corpus index and the named Act loaded, the reference is
+    dangling (`absent-from-named-instrument`, basis `cited-root`) and is
+    in the Lean `ext_dangling` list.
+  - Without an index, it is unverified and unnamed.
+  - With the Act in the corpus but not loaded, it is unverified and names
+    the Act.
+  - Controls: two leg-titles, a leg-title with no href, a nested citation
+    and a non-root href all give basis `none`.
+
+### Gates
+
+- Tests: 165 pass. That is 164 before, less the title test, plus the two
+  above.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts.
+  29,645 internal and 2,085 external kernel claims; peak RSS 1,708 MB (ITA
+  Part2).
+
+These are structural checks, not legal advice.

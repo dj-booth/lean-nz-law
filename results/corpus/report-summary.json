@@ -20,12 +20,12 @@
  },
  "list_lengths": {
   "amendment_faults": 91,
-  "dangling_refs": 341,
+  "dangling_refs": 342,
   "defined_term_faults": 63,
   "duplicate_ids": 0,
   "duplicate_labels": 1047,
   "expired_provision_refs": 109,
-  "external_unverified_refs": 14036,
+  "external_unverified_refs": 14035,
   "repealed_instrument_refs": 0,
   "repealed_provision_refs": 8548,
   "shared_ids": 146,
@@ -37,7 +37,7 @@
   "by_reference_kind": {
    "dangling_refs": {
     "act-citation": 12,
-    "external": 60,
+    "external": 61,
     "internal": 269
    },
    "expired_provision_refs": {
@@ -46,7 +46,7 @@
    },
    "external_unverified_refs": {
     "act-citation": 3458,
-    "external": 10578
+    "external": 10577
    },
    "repealed_instrument_refs": {},
    "repealed_provision_refs": {
@@ -61,7 +61,7 @@
   },
   "by_site_status": {
    "dangling_refs": {
-    "live": 340,
+    "live": 341,
     "repealed": 1
    },
    "expired_provision_refs": {
@@ -69,7 +69,7 @@
     "live": 106
    },
    "external_unverified_refs": {
-    "live": 14034,
+    "live": 14033,
     "repealed": 2
    },
    "repealed_instrument_refs": {},
@@ -82,7 +82,7 @@
     "live": 294
    }
   },
-  "dangling_refs": 341,
+  "dangling_refs": 342,
   "defined_term_faults": 63,
   "defined_term_faults_by_reason": {
    "absent": 27,
@@ -105,17 +105,17 @@
   "external_unverified_by_reason": {
    "target id in an unloaded corpus instrument": 463,
    "target id is a host target of several instruments": 0,
-   "target id nowhere in the corpus": 13375,
+   "target id nowhere in the corpus": 13374,
    "web address, not a legislation id": 198
   },
-  "external_unverified_refs": 14036,
+  "external_unverified_refs": 14035,
   "host_id_clashes": 1,
   "live_sites": {
    "amendment_faults": 86,
    "by_reference_kind": {
     "dangling_refs": {
      "act-citation": 12,
-     "external": 60,
+     "external": 61,
      "internal": 268
     },
     "expired_provision_refs": {
@@ -124,7 +124,7 @@
     },
     "external_unverified_refs": {
      "act-citation": 3457,
-     "external": 10577
+     "external": 10576
     },
     "repealed_instrument_refs": {},
     "repealed_provision_refs": {
@@ -137,7 +137,7 @@
      "external": 249
     }
    },
-   "dangling_refs": 340,
+   "dangling_refs": 341,
    "defined_term_faults": 63,
    "defined_term_faults_by_reason": {
     "absent": 27,
@@ -149,21 +149,21 @@
    "external_unverified_by_reason": {
     "target id in an unloaded corpus instrument": 463,
     "target id is a host target of several instruments": 0,
-    "target id nowhere in the corpus": 13373,
+    "target id nowhere in the corpus": 13372,
     "web address, not a legislation id": 198
    },
-   "external_unverified_refs": 14034,
-   "references_with_findings": 8902,
+   "external_unverified_refs": 14033,
+   "references_with_findings": 8903,
    "repealed_instrument_refs": 0,
    "repealed_provision_refs": 8170,
    "type_mismatch_refs": 294,
-   "unresolved_external": 13268
+   "unresolved_external": 13267
   },
-  "references_with_findings": 9284,
+  "references_with_findings": 9285,
   "repealed_instrument_refs": 0,
   "repealed_provision_refs": 8548,
   "type_mismatch_refs": 294,
-  "unresolved_external": 13270
+  "unresolved_external": 13269
  },
  "reference_counts": {
   "by_kind": {
@@ -231,11 +231,11 @@
   "findings": 91,
   "links": 174545,
   "named_by": {
-   "amending-leg title": 52,
+   "cited root": 0,
    "identifier": 172956,
-   "nothing": 1537
+   "nothing": 1589
   },
-  "note": "History-note amending-provision links, resolved by id and compared with the one instrument identifier the note carries. Not Lean claims.",
+  "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. Not Lean claims.",
   "outcomes": {
    "fault": 91,
    "host target of several instruments": 0,
@@ -284,6 +284,9 @@
     },
     "href points at a non-target element (kind cover)": {
      "live": 2
+    },
+    "absent-from-named-instrument": {
+     "live": 1
     },
     "href points at a non-target element (kind conv)": {
      "live": 1
@@ -393,7 +396,7 @@
    },
    "external": {
     "target id nowhere in the corpus": {
-     "live": 10043,
+     "live": 10042,
      "repealed": 1
     },
     "target id in an unloaded corpus instrument": {

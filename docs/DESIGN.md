@@ -287,9 +287,11 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
 10. **Amendment chains and te reo parity.** History notes are parsed
     (structured elements, plus `(YYYY No N)`, `(SR YYYY/N)` or `(LI YYYY/N)`
     when the note has it). Each note's `amending-provision` link is resolved
-    by id and compared with the note's one identifier; titles in
-    `amending-leg` are never matched. Assent, commencement and version dates
-    and repeal histories are not checked yet. Māori spans are the text whose
+    by id and compared with the instrument the note names by structure: its
+    one identifier or, with none, the one instrument whose root id a
+    `leg-title` or `citation` in the note links. Titles are never matched.
+    Assent, commencement and version dates and repeal histories are not
+    checked yet. Māori spans are the text whose
     effective `xml:lang` is `mi-NZ`; parity is a stub, and when it exists it
     should compare structure only.
 

@@ -7,7 +7,7 @@
  },
  "modules_generated": 17794,
  "modules_recorded": 17794,
- "results_superseded_by_a_rerun": 1,
+ "results_superseded_by_a_rerun": 2,
  "phases": {
   "acts": {
    "jobs": [
@@ -18,7 +18,7 @@
    "data_modules_of_other_kinds": 429,
    "check_modules": 3005,
    "rc_0": 6426,
-   "wall_s": 3502.7
+   "wall_s": 3503.5
   },
   "secondary": {
    "jobs": [
@@ -49,11 +49,11 @@
  },
  "claims_in_fully_checked_instruments": {
   "IntRef": 207512,
-  "ExtRef": 190930
+  "ExtRef": 190931
  },
  "claims_generated": {
   "IntRef": 207512,
-  "ExtRef": 190930
+  "ExtRef": 190931
  },
  "top_peak_rss_mb": [
   {
@@ -117,7 +117,7 @@
    "wall_s": 7.5
   }
  ],
- "total_wall_s": 7077.8,
+ "total_wall_s": 7078.6,
  "forbidden_words_files": [],
  "stopped": {
   "next_job": null,

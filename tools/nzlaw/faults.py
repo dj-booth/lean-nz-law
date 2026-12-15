@@ -562,6 +562,23 @@ def _find_prov(provs: list[dict], target: str, positions: dict[str, int] | None 
     return found, PROV_STATUS[provs[found]["status"]]
 
 
+def _cited_root(ref: dict, index: CorpusIndex) -> str | None:
+    """The root id that names the instrument of an extref whose id is
+    nowhere in the corpus: the one ``leg-title`` href of the citation
+    around it, when that href is the root id of a loaded instrument or a
+    corpus file (AUDIT-5 item 5; Astra's ``cited_root``). Structure only:
+    the leg-title's words are never read. Only with a corpus index, since
+    without one "nowhere" means only "in no loaded instrument"."""
+
+    if index.corpus is None:
+        return None
+    hrefs = ref.get("citation_titles") or []
+    if len(hrefs) != 1 or not hrefs[0]:
+        return None
+    href = hrefs[0]
+    return href if href in index.status or href in index.corpus.roots else None
+
+
 def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     """Resolve an extref by its id.
 
@@ -572,8 +589,10 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     targets, a finding); else a corpus instrument that is not loaded
     (``basis`` ``corpus``); else several host copies (``basis`` ``clash``,
     no instrument picked). With none of these, the ``document`` attribute
-    (synthetic fixtures only; real PCO extrefs have none). Otherwise the id
-    is nowhere (``basis`` ``none``). Only a reference attributed to a loaded
+    (synthetic fixtures only; real PCO extrefs have none), then, with a
+    corpus index, the root id of the citation's one leg-title (``basis``
+    ``cited-root``, ``_cited_root``). Otherwise the id is nowhere
+    (``basis`` ``none``). Only a reference attributed to a loaded
     instrument is checked: the rest have ``instr_status`` ``absent``, are
     unverified, and are not Lean claims. A web address is never looked up.
 
@@ -602,6 +621,8 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
             attributed, basis = "", "clash"
         elif document:
             attributed, basis = document, "document-attribute"
+        elif (root := _cited_root(ref, index)) is not None:
+            attributed, basis = root, "cited-root"
         else:
             attributed, basis = "", "none"
     instr_status = "absent"
@@ -959,14 +980,17 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 # Companies Act cite correctly. Such a row is then unverified.
                 dangling.append({**base, "reason": "malformed-href"})
                 continue
-            if ref["basis"] in {"none", "document-attribute"} and ref["instr_status"] == "absent":
+            if ref["basis"] in {"none", "document-attribute", "cited-root"} and ref["instr_status"] == "absent":
                 # The id is nowhere in the corpus. Name its instrument from
-                # structure only (AUDIT-3 item 2b): a document attribute, or
-                # a history note that links the id with one instrument
+                # structure only (AUDIT-3 item 2b): a document attribute,
+                # the root id of the citation's one leg-title (AUDIT-5 item
+                # 5), or a history note that links the id with one instrument
                 # identifier. Otherwise it stays unresolved, listed and counted.
                 named = None
                 if ref["basis"] == "document-attribute":
                     named = {"identifier": ref["document"], "evidence": "document-attribute"}
+                elif ref["basis"] == "cited-root":
+                    named = {"identifier": ref["instr_target"], "evidence": "cited-root"}
                 elif corpus is not None:
                     named = corpus.named_by_history(ref["href"])
                 row = {**base, "reason": NOWHERE, "named_instrument": named}
@@ -1047,33 +1071,28 @@ def _work_of(instrument: dict) -> str:
     return normal_work_id(work_id_of(Path(instrument.get("source_path") or instrument["id"])))
 
 
-def _works_by_title(instruments: list[dict], work_of: dict[str, str], corpus=None) -> dict[str, str]:
-    """Folded title -> work id, for titles exactly one work carries: every
-    loaded instrument and, with ``corpus``, every corpus file that was read.
-    A title two works share names neither."""
+def _works_by_root(instruments: list[dict], work_of: dict[str, str], corpus=None) -> dict[str, str]:
+    """Root id -> work id: every loaded instrument and, with ``corpus``,
+    every corpus file (read or refused)."""
 
-    found: dict[str, set[str]] = {}
-    for instrument in instruments:
-        if instrument.get("title"):
-            found.setdefault(fold(instrument["title"]), set()).add(work_of[instrument["id"]])
+    roots = {instrument["id"]: work_of[instrument["id"]] for instrument in instruments}
     if corpus is not None:
-        for entry in corpus.files:
-            if entry.get("title"):
-                found.setdefault(fold(entry["title"]), set()).add(normal_work_id(entry["work_id"]))
-    return {title: next(iter(works)) for title, works in found.items() if len(works) == 1}
+        for root_id, number in corpus.roots.items():
+            roots.setdefault(root_id, normal_work_id(corpus.files[number]["work_id"]))
+    return roots
 
 
-def note_names(ref: dict, titles: dict[str, str]) -> tuple[str | None, str | None, str | None]:
-    """``(label, work id, evidence)``: the instrument a history note names.
+def note_names(ref: dict, roots: dict[str, str]) -> tuple[str | None, str | None, str | None]:
+    """``(label, work id, evidence)``: the instrument a history note names,
+    by structure only.
 
     The note's one instrument identifier ("(2019 No 4)", "(SL 2024/195)")
-    names it. A note with no identifier at all names the instrument its
-    one amending-leg title gives, when exactly one loaded or corpus
-    instrument has that title (case, space and diacritics folded): the
-    amending-leg element is the note's own field for the amending
-    instrument, not words in running text (AUDIT-4 item 8, M13). Several
-    identifiers, several titles, or a title no single instrument has,
-    name nothing.
+    names it. A note with no identifier names the one instrument whose
+    root id its leg-title or citation elements link (``note_cited_hrefs``;
+    AUDIT-5 item 5). Titles are never matched: an amending-leg's words name
+    nothing (AUDIT-4 item 8's title fallback is gone). Several identifiers,
+    root ids of several instruments, or none, name nothing; such a link is
+    counted under ``named_by`` "nothing".
     """
 
     identifiers = ref.get("note_identifiers") or []
@@ -1081,9 +1100,13 @@ def note_names(ref: dict, titles: dict[str, str]) -> tuple[str | None, str | Non
         return identifiers[0], identifier_work_id(identifiers[0]), "identifier"
     if identifiers:
         return None, None, None
-    legs = ref.get("note_amending_legs") or []
-    if len(legs) == 1 and fold(legs[0]) in titles:
-        return legs[0], titles[fold(legs[0])], "amending-leg title"
+    works = {}
+    for href in ref.get("note_cited_hrefs") or []:
+        if href in roots:
+            works.setdefault(roots[href], href)
+    if len(works) == 1:
+        work, href = next(iter(works.items()))
+        return href, work, "cited root"
     return None, None, None
 
 
@@ -1092,7 +1115,9 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
 
     The link resolves by id (``CorpusIndex.lookup``, loaded instruments and,
     with ``corpus``, every corpus file). The note's instrument identifier,
-    when it carries exactly one, names the amending instrument. Faults:
+    when it carries exactly one, names the amending instrument; with none,
+    the one instrument whose root id the note's leg-title or citation
+    elements link (``note_names``). Faults:
 
     * an empty or malformed href;
     * the id is nowhere, and the instrument the note names is loaded or in
@@ -1110,11 +1135,11 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
 
     work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
     loaded_works = set(work_of.values())
-    titles = _works_by_title(instruments, work_of, corpus)
+    roots = _works_by_root(instruments, work_of, corpus)
     faults: list[dict] = []
     undetermined: list[dict] = []
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
-    named_by = {"identifier": 0, "amending-leg title": 0, "nothing": 0}
+    named_by = {"identifier": 0, "cited root": 0, "nothing": 0}
     links = 0
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         ident = instrument["id"]
@@ -1124,9 +1149,9 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                 continue
             links += 1
             href = ref["href"] or ""
-            # What the note names: its one identifier or, with none, its
-            # one amending-leg title (``note_names``).
-            identifier, named, evidence = note_names(ref, titles)
+            # What the note names: its one identifier or, with none, the one
+            # instrument its leg-title or citation hrefs give (``note_names``).
+            identifier, named, evidence = note_names(ref, roots)
             named_by[evidence or "nothing"] += 1
             shape = href_shape(href)
             reason = None
@@ -1170,8 +1195,8 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                        {**ref, "ref_index": ref_index})
             row.update(reason=reason, note_identifier=identifier if evidence == "identifier" else None,
                        named_work_id=named)
-            if evidence == "amending-leg title":
-                row["note_amending_leg"] = identifier
+            if evidence == "cited root":
+                row["note_cited_root"] = identifier
             if evidence:
                 row["named_by"] = evidence
             if holder_work:
@@ -1182,12 +1207,15 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         "links": links,
         "findings": len(faults),
         "outcomes": outcomes,
-        # How each note named its amending instrument (AUDIT-4 item 8).
+        # How each note named its amending instrument, by structure only
+        # (AUDIT-4 item 8, AUDIT-5 item 5).
         "named_by": named_by,
         "undetermined": undetermined,
         "note": (
-            "History-note amending-provision links, resolved by id and compared with the one "
-            "instrument identifier the note carries. Not Lean claims."
+            "History-note amending-provision links, resolved by id and compared with the instrument "
+            "the note names by structure: its one instrument identifier or, with none, the one "
+            "instrument whose root id its leg-title or citation elements link. Titles are never "
+            "matched. Not Lean claims."
         ),
     }
     return faults, summary_row

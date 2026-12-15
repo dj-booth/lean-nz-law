@@ -361,10 +361,10 @@ class State:
     # Inside a history note: the instrument identifiers the note carries
     # ("Act 2019 No 4"), so its amending-provision link can be checked
     # against the instrument the note names (AUDIT-3 item 5, M13); and the
-    # titles its amending-leg elements give, for a note with no identifier
-    # (AUDIT-4 item 8).
+    # hrefs of its leg-title and citation elements, which name an
+    # instrument when one is a root id (AUDIT-5 item 5). Never titles.
     note_identifiers: tuple[str, ...] = ()
-    note_amending_legs: tuple[str, ...] = ()
+    note_cited_hrefs: tuple[str, ...] = ()
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -570,6 +570,46 @@ def cited_act(el: ET.Element, parents: dict) -> dict | None:
         return None
     kind, name, rest = phrase
     return {"kind": kind, "name": name, "rest": rest[:160]}
+
+
+def citation_titles(el: ET.Element, parents: dict) -> list[str]:
+    """The hrefs of the ``leg-title`` elements in the citation around a
+    reference, in order, each once ("" for a leg-title with no href).
+
+    Structure, not words: when an extref's id is nowhere in the corpus, a
+    single root id here names the instrument it points into (AUDIT-5 item
+    5; Astra's ``cited_root``). Empty when no citation encloses the
+    reference, when the citation is not a New Zealand one, or when it holds
+    a nested citation, as in Astra's rule.
+    """
+
+    node = parents.get(el)
+    while node is not None and local(node.tag) != "citation":
+        node = parents.get(node)
+    if node is None or (node.get("jurisdiction") or "nz") != "nz":
+        return []
+    if any(local(inner.tag) == "citation" for inner in node.iter() if inner is not node):
+        return []
+    return list(dict.fromkeys(inner.get("href") or "" for inner in node.iter() if local(inner.tag) == "leg-title"))
+
+
+def note_cited_hrefs(note: ET.Element) -> list[str]:
+    """The hrefs of a history note's ``leg-title`` elements and of anything
+    inside its citations (a citation's own href too), its
+    amending-provision links left out; in order, each once. One that is an
+    instrument's root id names the amending instrument of a note with no
+    identifier (AUDIT-5 item 5): structure only, never the title text.
+    """
+
+    found: list[str] = []
+    for node in note.iter():
+        name = local(node.tag)
+        if name == "leg-title" and node.get("href"):
+            found.append(node.get("href"))
+        elif name == "citation":
+            found.extend(inner.get("href") for inner in node.iter()
+                         if inner.get("href") and local(inner.tag) != "amending-provision")
+    return list(dict.fromkeys(found))
 
 
 def site_of(state: State) -> str:
@@ -1123,7 +1163,7 @@ def parse_instrument(
         }
         if link_kind == "amending-provision":
             record["note_identifiers"] = list(state.note_identifiers)
-            record["note_amending_legs"] = list(state.note_amending_legs)
+            record["note_cited_hrefs"] = list(state.note_cited_hrefs)
         refs.append(record)
         return content
 
@@ -1150,9 +1190,15 @@ def parse_instrument(
             # The identifiers of the enclosing history note, e.g. "Act 2019
             # No 4": structure, not citation words (AUDIT-3 item 5, M13).
             record["note_identifiers"] = list(state.note_identifiers)
-            # The note's amending-leg titles: the element that names the
-            # amending instrument (AUDIT-4 item 8).
-            record["note_amending_legs"] = list(state.note_amending_legs)
+            # The note's leg-title and citation hrefs (AUDIT-5 item 5).
+            record["note_cited_hrefs"] = list(state.note_cited_hrefs)
+        elif tag == "extref":
+            # The leg-title hrefs of the citation around the extref: if
+            # its id is nowhere, a root id here names the instrument it
+            # points into (AUDIT-5 item 5, Astra's "cited root").
+            titles = citation_titles(el, parent_map())
+            if titles:
+                record["citation_titles"] = titles
         refs.append(record)
 
     def walk(el: ET.Element, state: State, tree_parent: list[dict], stack: list[dict]) -> None:
@@ -1192,9 +1238,8 @@ def parse_instrument(
             host_rec = nearest_host(stack)
             if host_rec is not None:
                 host_rec["history"].append(note)
-            legs = [collapse("".join(node.itertext())) for node in el.iter() if local(node.tag) == "amending-leg"]
             state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])),
-                            note_amending_legs=tuple(dict.fromkeys(leg for leg in legs if leg)))
+                            note_cited_hrefs=tuple(note_cited_hrefs(el)))
             for child in list(el):
                 walk(child, state, tree_parent, stack)
             return

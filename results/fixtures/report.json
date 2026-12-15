@@ -3,11 +3,11 @@
     "findings": 0,
     "links": 1,
     "named_by": {
-      "amending-leg title": 0,
+      "cited root": 0,
       "identifier": 1,
       "nothing": 0
     },
-    "note": "History-note amending-provision links, resolved by id and compared with the one instrument identifier the note carries. Not Lean claims.",
+    "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. Not Lean claims.",
     "outcomes": {
       "fault": 0,
       "host target of several instruments": 0,
