@@ -109,7 +109,8 @@ def render_markdown(report: dict) -> str:
             ),
         )
     )
-    lines.extend(_corpus_scope(report.get("corpus")))
+    lines.extend(_corpus_scope(report.get("corpus"), report.get("shared_ids"),
+                               report["summary"].get("host_id_clashes")))
     unverified = report["external_unverified_refs"]
     for reason, title, note in UNVERIFIED_SECTIONS:
         lines.extend(
@@ -254,7 +255,7 @@ UNVERIFIED_SECTIONS = (
 )
 
 
-def _corpus_scope(corpus: dict | None) -> list[str]:
+def _corpus_scope(corpus: dict | None, shared: list[dict] | None = None, clashes: int | None = None) -> list[str]:
     if not corpus:
         return []
     index = corpus.get("index")
@@ -269,7 +270,16 @@ def _corpus_scope(corpus: dict | None) -> list[str]:
             f"and indexed by a plain scan), {index['ids']} ids, {index['shared_ids']} ids in more than one "
             f"file, {index['history_links']} history links. Loaded: {corpus['loaded']} instruments."
         )
-    return ["## Corpus", "", text, ""]
+    lines = ["## Corpus", "", text, ""]
+    if shared is not None:
+        lines.extend([
+            f"Shared ids decided for the loaded instruments (`shared_ids`): {len(shared)}, of which "
+            f"{clashes or 0} are host targets of several instruments (a clash: no instrument is picked, "
+            "and the row names every holder). A clash is listed when a loaded instrument carries the id "
+            "or a loaded reference cites it.",
+            "",
+        ])
+    return lines
 
 
 def _summary(counts: dict) -> list[str]:

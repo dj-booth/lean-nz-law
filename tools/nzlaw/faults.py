@@ -253,7 +253,10 @@ class CorpusIndex:
       or non-target copies other files hold (``owner`` if it is loaded,
       ``lookup`` basis ``unloaded`` if not);
     * two or more host copies: a clash (``host_clashes``). It is reported
-      and no instrument is picked: a reference to it is not a Lean claim;
+      and no instrument is picked: a reference to it is not a Lean claim,
+      and a row that reports it names every instrument with a host copy
+      (``holders``, ``candidates``), never one of them alone (AUDIT-4 item
+      4, M21);
     * no host copy: if a corpus file carries it in markup the parser
       refuses (class ``unparsed``), its class there is unknown and it is
       not loaded (basis ``unloaded``);
@@ -264,6 +267,14 @@ class CorpusIndex:
     ``clashes`` lists every id two or more loaded instruments carry, in
     any class, with how it was decided.
     """
+
+    @staticmethod
+    def candidates(copies: list[dict]) -> list[str]:
+        """The instruments holding a host copy, sorted: who could own a
+        clashing id. Sorted, so the row does not depend on the order the
+        instruments or corpus files come in."""
+
+        return sorted({copy["instrument"] for copy in copies if copy["class"] == HOST_COPY})
 
     def __init__(self, instruments: list[dict], corpus=None):
         ordered = sorted(instruments, key=lambda item: item["id"])
@@ -342,10 +353,17 @@ class CorpusIndex:
 
     def shared_ids(self) -> list[dict]:
         """Ids several loaded instruments carry, or one loaded instrument and
-        a corpus file that is not loaded, with how each was decided."""
+        a corpus file that is not loaded, with how each was decided; and
+        every other id a lookup decided is a clash: an id a loaded reference
+        cites whose host copies are all in corpus files that are not loaded
+        (AUDIT-4 item 4, M20). Call it after the references are resolved.
+
+        A clash row names every instrument with a host copy (``holders``,
+        sorted); ``instruments`` and ``copies`` list every copy, loaded
+        instruments first (id order), then corpus files (path order)."""
 
         rows = []
-        candidates = set(self.clashes)
+        candidates = set(self.clashes) | set(self.host_clashes)
         if self.corpus is not None:
             candidates.update(value for value in self._loaded if len(self.copies(value)) > 1)
         for value in sorted(candidates):
@@ -358,17 +376,18 @@ class CorpusIndex:
                 decision = f"belongs to {holder['instrument']} ({holder['class']} copy, not loaded)"
             else:
                 decision = f"no host copy; first loaded copy in {holder['instrument']}"
-            rows.append(
-                {
-                    "id": value,
-                    "instruments": [copy["instrument"] for copy in copies],
-                    "copies": [
-                        {key: copy.get(key) for key in ("instrument", "class", "kind", "status", "loaded")}
-                        for copy in copies
-                    ],
-                    "decision": decision,
-                }
-            )
+            row = {
+                "id": value,
+                "instruments": [copy["instrument"] for copy in copies],
+                "copies": [
+                    {key: copy.get(key) for key in ("instrument", "class", "kind", "status", "loaded")}
+                    for copy in copies
+                ],
+                "decision": decision,
+            }
+            if basis == "clash":
+                row["holders"] = self.candidates(copies)
+            rows.append(row)
         return rows
 
 
@@ -476,14 +495,17 @@ def _resolve_term(ref: dict, own: dict[str, dict], index: CorpusIndex, pco: bool
     href = ref["href"] or ""
     shape = href_shape(href)
     element = own.get(href) if href else None
-    status, reason, holder = "absent", None, None
+    status, reason, holder, holders = "absent", None, None, None
     if shape == "empty":
         reason = "empty-href"
     elif element is None and pco and shape != "pco-id":
         reason = "malformed-href"
     elif element is None:
-        _, found, copies = index.lookup(href)
-        if found is not None or copies:
+        basis, found, copies = index.lookup(href)
+        if basis == "clash":
+            # Several instruments hold a host copy: name them all, not one.
+            reason, holders = TERM_IN_ANOTHER, index.candidates(copies)
+        elif found is not None or copies:
             reason, holder = TERM_IN_ANOTHER, (found or copies[0])["instrument"]
         else:
             reason = ABSENT
@@ -499,6 +521,7 @@ def _resolve_term(ref: dict, own: dict[str, dict], index: CorpusIndex, pco: bool
         "status": status,
         "reason": reason,
         "holder": holder,
+        "holders": holders,
         "kind": element["kind"] if element else None,
         "shape": shape,
         "text": ref.get("text", ""),
@@ -519,8 +542,11 @@ def _intref_miss(index: CorpusIndex, href: str) -> dict | None:
                 "target": holder["class"] in {HOST_COPY, NON_HOST_COPY}, "host": holder["class"] == HOST_COPY,
                 "loaded": False, "class": holder["class"], "work_id": holder.get("work_id")}
     if basis == "clash":
-        return {"instrument": copies[0]["instrument"], "kind": None, "block": None, "target": True, "host": True,
-                "loaded": copies[0]["loaded"], "clash": [copy["instrument"] for copy in copies]}
+        # No instrument is picked, so none is named alone (AUDIT-4 item 4,
+        # M21): ``clash`` lists every instrument with a host copy.
+        return {"instrument": None, "kind": None, "block": None, "target": True, "host": True,
+                "loaded": any(copy["loaded"] for copy in copies if copy["class"] == HOST_COPY),
+                "clash": index.candidates(copies)}
     return None
 
 
@@ -600,7 +626,8 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
         "basis": basis,
         "miss": other if prov_status == "absent" else None,
         "corpus_copy": found if basis == "corpus" else None,
-        "copies": [copy["instrument"] for copy in copies] if basis == "clash" else None,
+        # A clash names every instrument with a host copy, sorted.
+        "copies": index.candidates(copies) if basis == "clash" else None,
         "shape": shape,
         "text": ref.get("text", ""),
     }
@@ -873,7 +900,9 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 else:
                     reason = miss_reason(miss)
                 row = {**base, "reason": reason}
-                if miss is not None and miss["instrument"] != ident:
+                if miss is not None and miss.get("clash"):
+                    row["holders"] = miss["clash"]
+                elif miss is not None and miss["instrument"] != ident:
                     row["holder"] = miss["instrument"]
                     if miss.get("work_id"):
                         row["holder_work_id"] = miss["work_id"]
@@ -891,6 +920,8 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 row = {**base, "reason": ref["reason"]}
                 if ref.get("holder"):
                     row["holder"] = ref["holder"]
+                if ref.get("holders"):
+                    row["holders"] = ref["holders"]
             else:
                 row = {**base, "reason": f"{ref['status']} definition", "target_kind": ref["kind"]}
             term_faults.append(row)
@@ -1177,15 +1208,18 @@ def summary(lists: dict) -> dict:
     counts = {name: len(lists[name]) for name in REFERENCE_FINDINGS + ("external_unverified_refs",)}
     seen = set()
     by_site: dict[str, dict[str, int]] = {}
-    for name in REFERENCE_FINDINGS:
+    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
         statuses: dict[str, int] = {}
         for row in lists[name]:
-            seen.add((row["instrument_id"], row["ref_index"]))
+            if name in REFERENCE_FINDINGS:
+                seen.add((row["instrument_id"], row["ref_index"]))
             status = row.get("site_status", "live")
             statuses[status] = statuses.get(status, 0) + 1
         by_site[name] = dict(sorted(statuses.items()))
     counts["references_with_findings"] = len(seen)
-    # Rows per list by the status of the citing site (AUDIT-A2 addendum 2).
+    # Rows per list by the status of the citing site (AUDIT-A2 addendum 2),
+    # the unverified list included (AUDIT-4 item 4, M33): unverified rows
+    # are not findings, but the split says how many cite from live text.
     counts["by_site_status"] = by_site
     # Rows per list by the kind of reference: internal (intref), external
     # (extref) or act-citation (leg-title), so a count can be read against

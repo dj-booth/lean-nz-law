@@ -57,6 +57,7 @@ drafting slip.
 | References to expired provisions | 0 | 0 | 0 | 0 |
 | References to repealed instruments | 1 | 0 | 0 | 0 |
 | Reference element type mismatches | 0 | 0 | 0 | 0 |
+| References the loaded corpus cannot check (not findings) | 1 | 0 | 0 | 0 |
 
 ## References read, by kind
 
@@ -82,6 +83,8 @@ The reference resolves to no provision, Part, schedule, heading or other structu
 ## Corpus
 
 No corpus index was given: the 3 loaded instruments are the whole corpus, so "nowhere in the corpus" means "in no loaded instrument".
+
+Shared ids decided for the loaded instruments (`shared_ids`): 0, of which 0 are host targets of several instruments (a clash: no instrument is picked, and the row names every holder). A clash is listed when a loaded instrument carries the id or a loaded reference cites it.
 
 ## External references into corpus instruments that are not loaded
 

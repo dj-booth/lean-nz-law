@@ -1316,3 +1316,81 @@ needed 1.47 to 1.53 times this Mac's memory (5,281 / 3,595 MB; 5,771 /
 3,770 MB), and the RMA module 1.12 times (2,433 / 2,166 MB). At the higher
 ratio, the largest part would be about 2.6 GB (1,698 × 1.53), under the
 4 GB target. That is an estimate, not a measurement.
+
+## AUDIT-4 item 4: clash reporting (Astra's M20, M21 and M33)
+
+### What changed
+
+- **M20: a cited clash among files that are not loaded is listed.** When
+  a loaded reference cites an id that two or more corpus files hold as a
+  host target, and none of them is loaded, the clash was decided (the
+  reference is unverified, no instrument is picked) but `shared_ids` had
+  no row for it and `summary.host_id_clashes` did not count it.
+  `shared_ids` now also lists every id a lookup decided is a clash. A
+  clash row has `holders`: every instrument with a host copy, sorted.
+  `host_id_clashes` counts these rows as before. A clash that no loaded
+  instrument carries and no loaded reference cites is still not listed:
+  it says nothing about the loaded instruments.
+- **M21: an internal clash names no single holder.** An intref whose
+  target is a host target of several other instruments stays dangling,
+  as before (the Lean claim is absent). The row used to name the first
+  copy's instrument as `holder`. It now has no `holder` and lists every
+  candidate in `holders`. Defined-term links get the same rule, and the
+  extref clash rows now list host copies only, sorted.
+- **M33: the unverified list has a site-status subtotal.**
+  `summary.by_site_status` now covers `external_unverified_refs` as well
+  as the five finding lists, and the report's site-status table has a
+  row for it. These rows are still not findings:
+  `references_with_findings` does not count them.
+- The report's Corpus section states the number of shared ids and of
+  clashes.
+
+### 25 pilot Acts
+
+Against the report before this item (same normalized JSON, same corpus
+index), the only change is the new subtotal. `shared_ids` stays at 74
+rows, `host_id_clashes` at 0, and no finding row changed. The pilot has
+no clash to report, so the M20 and M21 fixes change no pilot row.
+
+| Unverified rows, by citing site | All host sites | Live sites only | Repealed sites |
+|---|---:|---:|---:|
+| `extref` | 5,190 | **5,148** | 42 |
+| of which in a corpus instrument that is not loaded | 4,425 | 4,384 | 41 |
+| of which nowhere in the corpus | 736 | 735 | 1 |
+| of which a web address | 29 | 29 | 0 |
+| Act citations (`leg-title`) | 2,281 | 2,279 | 2 |
+| **All unverified** | **7,471** | **7,427** | **44** |
+
+The `extref` split is the one AUDIT-4 expected (5,148 live, 42
+repealed), and Astra's live-site counts at 8600dd4 (unloaded 4,384,
+nowhere 735, web 29).
+
+### Tests
+
+`tests/test_corpus.py`, three new tests, each run over reordered inputs:
+the loaded instruments in different orders, and two corpus file orders
+(the twin holding the id sorts first or second).
+
+- `test_m20_a_cited_clash_among_unloaded_files_is_listed_and_counted`:
+  one `shared_ids` row with holders `Q` and `R`, `host_id_clashes` 1, the
+  unverified row lists both holders and names none alone; the other
+  shared-id rows are the same in every order. Control: with only the
+  principal Act loaded, nothing cites the clashing id, and it is not
+  listed.
+- `test_m21_an_internal_clash_names_no_single_holder`: the intref is
+  dangling with the clash reason, `holder` absent, `holders` `Q`, `R`,
+  whether neither, one or both twins are loaded, and without a corpus
+  index.
+- `test_m33_unverified_rows_have_a_site_status_subtotal`: an extref from
+  an expired schedule into a file that is not loaded gives
+  `{"expired": 1}` for the unverified list and no finding; with the
+  target loaded it is a repealed-provision finding from expired text.
+
+All three fail on the code before this item (12 failing subtests and 2
+errors). Astra's own probe documents for M15 to M34 (its
+`tools/mutation/review.py`, run against this tree through the CLIs, from
+a scratch script) are now all caught, 20 of 20; M20, M21 and M33 were the
+three misses among them.
+
+Tests: 70/70. The fixture report gains the unverified site-status row and
+the shared-id sentence; nothing else changed.

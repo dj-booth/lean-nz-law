@@ -16,6 +16,7 @@ from nzlaw.faults import (  # noqa: E402
     IN_ANOTHER_CORPUS_INSTRUMENT,
     IN_ANOTHER_INSTRUMENT,
     IN_UNLOADED_INSTRUMENT,
+    INTREF_CLASH,
     NOWHERE,
     QUOTED_TARGET,
     WEB_LINK,
@@ -80,10 +81,36 @@ REFUSED = """<?xml version="1.0"?>
 """
 FILES = {"p.xml": PRINCIPAL, "m.xml": AMENDING, "c.xml": CITING, "q.xml": TWIN_A, "r.xml": TWIN_B,
          "h.xml": HISTORY, "z.xml": REFUSED}
+# Not corpus files: loaded on their own by the AUDIT-4 item 4 tests. An
+# intref to the clashing id Q-1, and an extref from an expired schedule's
+# empowering provision to the principal Act's repealed section 7.
+INTERNAL_CLASH = """<?xml version="1.0"?>
+<act id="I" stage="in-force"><cover><title>Internal Act</title></cover><body>
+  <prov id="I-1"><label>1</label><prov.body><para><text>See <intref href="Q-1">section 1</intref>.</text></para>
+  </prov.body></prov>
+</body></act>
+"""
+EXPIRED_SITE = """<?xml version="1.0"?>
+<act id="E" stage="in-force"><cover><title>Expired Schedule Act</title></cover>
+  <body><prov id="E-1"><label>1</label><prov.body><para><text>Text.</text></para></prov.body></prov></body>
+  <schedule.group><schedule id="E-S1" deletion-status="expired"><label>1</label>
+    <empowering-prov><citation><extref href="P-7">s 7</extref></citation></empowering-prov>
+    <heading>Spent</heading>
+  </schedule></schedule.group>
+</act>
+"""
 
 
 def parse(text: str) -> dict:
     return parse_instrument(text, "inline.xml", classification="synthetic")
+
+
+def build_corpus(files: dict[str, str]) -> CorpusIds:
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for name, text in files.items():
+            (root / name).write_text(text, encoding="utf-8")
+        return CorpusIds.build(sorted(root.glob("*.xml")), root=root)
 
 
 class CorpusIndexTests(unittest.TestCase):
@@ -191,6 +218,94 @@ class CorpusIndexTests(unittest.TestCase):
         # One copy loaded and the other only in the corpus is a clash too.
         faults, index = self.lists("c.xml", "q.xml")
         self.assertEqual(self.by_target(faults["external_unverified_refs"])["Q-1"]["reason"], HOST_CLASH)
+
+    # AUDIT-4 item 4. In every arrangement of the inputs (loaded order,
+    # corpus file order, which twin is loaded), a clash names both holders
+    # and no single one, and is listed and counted once.
+    ORDERS = {
+        "q first": {"q.xml": TWIN_A, "r.xml": TWIN_B},
+        "r first": {"a.xml": TWIN_B, "q.xml": TWIN_A},
+    }
+
+    def corpus_with(self, twins: dict[str, str]) -> CorpusIds:
+        files = {name: text for name, text in FILES.items() if name not in {"q.xml", "r.xml"}}
+        return build_corpus({**files, **twins})
+
+    def test_m20_a_cited_clash_among_unloaded_files_is_listed_and_counted(self):
+        # M20: the citing Act is loaded, both host copies of Q-1 are not.
+        # The clash was decided (the extref is unverified, no instrument
+        # picked) but shared_ids listed no row and host_id_clashes was 0.
+        seen = []
+        for name, twins in self.ORDERS.items():
+            corpus = self.corpus_with(twins)
+            for loaded in (["c.xml", "m.xml"], ["m.xml", "c.xml"]):
+                faults = defect_lists([self.docs[item] for item in loaded], corpus)
+                with self.subTest(order=name, loaded=loaded):
+                    shared = {row["id"]: row for row in faults["shared_ids"]}
+                    self.assertIn("Q-1", shared)
+                    row = shared["Q-1"]
+                    self.assertTrue(row["decision"].startswith("clash"))
+                    self.assertEqual(row["holders"], ["Q", "R"])
+                    self.assertEqual(sorted(row["instruments"]), ["Q", "R"])
+                    self.assertFalse(any(copy["loaded"] for copy in row["copies"]))
+                    self.assertEqual(faults["summary"]["host_id_clashes"], 1)
+                    unverified = self.by_target(faults["external_unverified_refs"])
+                    self.assertEqual((unverified["Q-1"]["reason"], unverified["Q-1"]["holders"]),
+                                     (HOST_CLASH, ["Q", "R"]))
+                    self.assertNotIn("holder", unverified["Q-1"])
+                    seen.append(([r for r in faults["shared_ids"] if r["id"] != "Q-1"], row["holders"],
+                                 faults["summary"]["host_id_clashes"]))
+        self.assertTrue(all(item == seen[0] for item in seen))
+        # Control: a clash no loaded reference cites is not about the loaded
+        # instruments, and is not listed.
+        faults = defect_lists([self.docs["p.xml"]], self.corpus)
+        self.assertNotIn("Q-1", {row["id"] for row in faults["shared_ids"]})
+        self.assertEqual(faults["summary"]["host_id_clashes"], 0)
+
+    def test_m21_an_internal_clash_names_no_single_holder(self):
+        # M21: an intref whose target is a host target of two other
+        # instruments stays dangling (the claim is absent), and the row lists
+        # both candidates instead of naming the first one as the holder.
+        internal = parse(INTERNAL_CLASH)
+        rows = []
+        for name, twins in self.ORDERS.items():
+            corpus = self.corpus_with(twins)
+            twin_docs = [parse(text) for text in twins.values()]
+            for loaded in ([internal], [internal, *twin_docs], [*reversed(twin_docs), internal],
+                           [twin_docs[1], internal]):
+                faults = defect_lists(loaded, corpus)
+                with self.subTest(order=name, loaded=[doc["id"] for doc in loaded]):
+                    row, = [row for row in faults["dangling_refs"] if row["instrument_id"] == "I"]
+                    self.assertEqual(row["reason"], INTREF_CLASH)
+                    self.assertIsNone(row.get("holder"))
+                    self.assertEqual(row["holders"], ["Q", "R"])
+                    shared = {item["id"]: item for item in faults["shared_ids"]}
+                    self.assertEqual(shared["Q-1"]["holders"], ["Q", "R"])
+                    self.assertEqual(faults["summary"]["host_id_clashes"], 1)
+                    rows.append(row)
+        self.assertTrue(all(row == rows[0] for row in rows))
+        # Without a corpus index, the two loaded twins are the whole corpus.
+        faults = defect_lists([internal, parse(TWIN_B), parse(TWIN_A)])
+        row, = [row for row in faults["dangling_refs"] if row["instrument_id"] == "I"]
+        self.assertEqual((row["reason"], row["holders"], row.get("holder")), (INTREF_CLASH, ["Q", "R"], None))
+
+    def test_m33_unverified_rows_have_a_site_status_subtotal(self):
+        # M33: an extref from an expired schedule into a file that is not
+        # loaded is unverified; the summary splits the unverified list by
+        # citing-site status like the finding lists, and does not count it
+        # as a finding.
+        expired = parse(EXPIRED_SITE)
+        faults = defect_lists([expired], self.corpus)
+        row, = faults["external_unverified_refs"]
+        self.assertEqual((row["target_id"], row["site_status"], row["reason"]), ("P-7", "expired", IN_UNLOADED_INSTRUMENT))
+        self.assertEqual(faults["summary"]["by_site_status"]["external_unverified_refs"], {"expired": 1})
+        self.assertEqual(faults["summary"]["references_with_findings"], 0)
+        # Loaded with the principal Act, the same reference is a finding, and
+        # the unverified subtotal is empty.
+        faults = defect_lists([expired, self.docs["p.xml"]], self.corpus)
+        self.assertEqual(faults["summary"]["by_site_status"]["repealed_provision_refs"], {"expired": 1})
+        self.assertEqual(faults["summary"]["by_site_status"]["external_unverified_refs"], {})
+        self.assertEqual(faults["summary"]["references_with_findings"], 1)
 
     def test_history_identifiers_and_work_ids(self):
         self.assertEqual(note_identifiers("by s 3 of the X Act 2001 (2001 No 7) and (SR 2019/023)"),
