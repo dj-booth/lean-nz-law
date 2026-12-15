@@ -9,7 +9,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from nzlaw.amend import deletion_result, work_dates
-from verify.timeline import scan, timing
+from verify.timeline import scan, timing, describe
 
 
 def instrument(contents):
@@ -64,18 +64,36 @@ class Timelines(unittest.TestCase):
                                                  (False, None, ["2021-01-01"], "unmarked")]:
             self.assertEqual(deletion_result("revoked", node, inherited, "2022-01-01", as_at, later), expected)
 
+    def test_retrospective_wording_and_address(self):
+        note = ET.fromstring('<history-note><amended-provision>Heading</amended-provision>: amended, '
+                             'on <amendment-date>1 May 2020</amendment-date> (with effect '
+                             '<emphasis>on</emphasis> 1 April 2019)</history-note>')
+        schedule = ET.Element("schedule")
+        self.assertEqual(describe(note, "heading", [schedule]), (True, "heading", True))
+        root = instrument("")
+        root.append(note)
+        self.assertEqual(scan(root)[0][0]["day"], "2020-05-01")
+        note = ET.fromstring("<history-note>applying for this period</history-note>")
+        self.assertEqual(describe(note, "clause 3", [schedule]), (True, "schedule", False))
+        note.text = "with effect from yesterday"
+        self.assertEqual(describe(note, "section 3", []), (False, "section", True))
+
     def test_published_join(self):
         directory = ROOT / "results/astra"
         report = json.loads((directory / "timeline.json").read_bytes())
         pilot = report["pilot"]
         self.assertEqual((pilot["links"], pilot["faults"], pilot["undetermined"]), (30371, 7, 1))
         self.assertEqual(pilot["provision_links"], 28206)
-        self.assertEqual(pilot["by_identifier"], {"match": 27732, "mismatch": 7, "nowhere": 292,
-                                                "without exactly one identifier": 175})
+        self.assertEqual(pilot["by_identifier"], {"match": 27740, "mismatch": 7, "nowhere": 292,
+                                                "without exactly one identifier": 167})
         self.assertEqual([r["site"] for r in pilot["exceptions"] if r["claude"] == "undetermined"], ["body:IQ 3"])
         keys = {(r["work"], r["note_id"], r["href"]) for r in pilot["exceptions"]}
         self.assertEqual(len(keys), 8)
         dates, counts, seen = [], Counter(), set()
+        observed = Counter()
+        manual = (ROOT / "docs/astra/TIMELINE-CHECKS.md").read_text()
+        checked = {line.split("|")[2].strip() for line in manual.splitlines() if line.startswith("| 1")}
+        self.assertEqual(len(checked), 20)
         for name in ("dates", "rows", "missing", "examples"):
             table = report[name + "_table"]
             count = 0
@@ -92,9 +110,26 @@ class Timelines(unittest.TestCase):
                         seen.add(tuple(r[:4]))
                         keys.discard(tuple(r[:3]))
                         counts.update(r[-1])
+                        group = "retrospective" if r[-3] else "other"
+                        for key in r[-1]:
+                            observed[key, group, r[-2]] += 1
+                        if r[7] and r[3] == 1:
+                            observed["date inversion", group, r[-2]] += 1
+                        if r[1] in checked:
+                            self.assertFalse(r[-3])
+                            self.assertIn("assent", r[-1])
+                            self.assertIn(f"| {r[1]} | {r[4]} |", manual)
+                            checked.remove(r[1])
                         if r[5] is not None:
                             self.assertIn(r[5], range(len(dates)))
+                    elif name == "examples" and r[-1]:
+                        observed["assent review", "retrospective" if r[-3] else "other", r[-2]] += 1
             self.assertEqual(count, table["count"])
+        self.assertFalse(checked)
+        for name, groups in report["by_wording_and_address"].items():
+            for group, kinds in groups.items():
+                for kind, total in kinds.items():
+                    self.assertEqual(observed[name, group, kind], total)
         self.assertEqual(len(dates), 8890)
         self.assertEqual(len(seen), report["rows"])
         self.assertEqual(counts, report["earlier_than"])

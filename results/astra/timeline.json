@@ -83,18 +83,94 @@
     "commencement": 117,
     "signed": 12
   },
+  "by_wording_and_address": {
+    "assent": {
+      "retrospective": {
+        "heading": 3,
+        "section": 31,
+        "schedule": 0
+      },
+      "other": {
+        "heading": 7,
+        "section": 238,
+        "schedule": 51
+      }
+    },
+    "signed": {
+      "retrospective": {
+        "heading": 0,
+        "section": 0,
+        "schedule": 0
+      },
+      "other": {
+        "heading": 0,
+        "section": 11,
+        "schedule": 1
+      }
+    },
+    "first.valid": {
+      "retrospective": {
+        "heading": 84,
+        "section": 1015,
+        "schedule": 30
+      },
+      "other": {
+        "heading": 1471,
+        "section": 25733,
+        "schedule": 1990
+      }
+    },
+    "commencement": {
+      "retrospective": {
+        "heading": 0,
+        "section": 1,
+        "schedule": 0
+      },
+      "other": {
+        "heading": 8,
+        "section": 105,
+        "schedule": 3
+      }
+    },
+    "date inversion": {
+      "retrospective": {
+        "heading": 53,
+        "section": 51,
+        "schedule": 2
+      },
+      "other": {
+        "heading": 473,
+        "section": 550,
+        "schedule": 125
+      }
+    },
+    "assent review": {
+      "retrospective": {
+        "heading": 1,
+        "section": 3,
+        "schedule": 0
+      },
+      "other": {
+        "heading": 7,
+        "section": 237,
+        "schedule": 51
+      }
+    }
+  },
+  "interpretation": "Earlier dates count bindings. Inversions count notes in source order. Both are descriptive. Review dates before the amending work’s assent without ‘with effect’.",
+  "retrospective_rule": "Full note contains ‘with effect on’ or ‘applying for’.",
   "pilot": {
     "revision": "79fb26acd2c19f167481a48dbd0c8081f7b1b65d",
     "index_sha256": "217e8e4165546d26af9d9eb79cfff653dbea01a7f64c317c5d8a98ac559ae49d",
     "links": 30371,
-    "join_sha256": "feb3c1352ff33c9e4cea6f7b5fa3792fb8fb270e2d659264264c5c0b0469c11c",
+    "join_sha256": "e652a74fac23b3d1cde1ccca07d55e38b86e2209fa9080903dba85bd3325f165",
     "faults": 7,
     "undetermined": 1,
     "provision_links": 28206,
     "by_identifier": {
-      "match": 27732,
+      "match": 27740,
       "nowhere": 292,
-      "without exactly one identifier": 175,
+      "without exactly one identifier": 167,
       "mismatch": 7
     },
     "exceptions": [
@@ -214,6 +290,8 @@
       "order",
       "turn",
       "deletion",
+      "retrospective",
+      "address_kind",
       "before"
     ],
     "count": 187952,
@@ -238,7 +316,10 @@
       "timeline-rows-018.json",
       "timeline-rows-019.json",
       "timeline-rows-020.json",
-      "timeline-rows-021.json"
+      "timeline-rows-021.json",
+      "timeline-rows-022.json",
+      "timeline-rows-023.json",
+      "timeline-rows-024.json"
     ]
   },
   "missing_table": {
@@ -265,7 +346,10 @@
       "binding",
       "target_or_reason",
       "excerpt",
-      "subject_id"
+      "subject_id",
+      "retrospective",
+      "address_kind",
+      "assent_review"
     ],
     "count": 510,
     "pages": [

@@ -1,6 +1,7 @@
 """Amendment dates and deletion evidence. Structural checks only, never legal advice."""
 import argparse
 import json
+import re
 import sys
 import tempfile
 from collections import Counter, defaultdict
@@ -19,6 +20,19 @@ from verify.history_join import pilot_join
 
 DATES = ("assent", "signed", "first.valid", "commencement")
 SUBJECTS = {"prov", "item", "schedule", "part", "subpart", "subprov", "label-para"}
+
+
+def describe(note, address, stack):
+    """Use full note wording, but only the amended address for heading cues."""
+    words = folded(text(note))
+    retrospective = bool(re.search(r"\b(?:with effect on|applying for)\b", words))
+    if re.search(r"\b(?:heading|crosshead|crossheading|subheading)\b", address):
+        kind = "heading"
+    elif re.match(r"schedule\b", address) or any(a.tag == "schedule" for a in stack):
+        kind = "schedule"
+    else:
+        kind = "section"
+    return retrospective, kind, bool(re.search(r"\bwith effect\b", words))
 
 
 def timing(day, dates):
@@ -46,13 +60,15 @@ def scan(root):
         days = note_dates(node)
         day = days[0] if len(days) == 1 else None
         address = amended_address(node)
+        retro, kind, effect = describe(node, address, stack)
         anchor = next((a for a in reversed(stack) if a.tag in {"prov", "item", "part", "schedule", "body"}), root)
         op = folded(text(node.find("amending-operation")))
         subject = deletion_subject(node, stack)
         if subject is not None and day and op.startswith(("inserted", "replaced", "added", "substituted", "re-enacted")):
             replacements[subject].append(day)
         event = dict(node=node, note=node.get("id") or "#" + str(len(events)+1), day=day, op=op,
-                     subject=subject, order="uncompared", turn=False, embedded=embedded)
+                     subject=subject, retrospective=retro, address_kind=kind, with_effect=effect,
+                     order="uncompared", turn=False, embedded=embedded)
         events.append(event)
         if day and address:
             chains[anchor, address].append((day, event))
@@ -91,6 +107,9 @@ def build(corpus, out, pilot, archives=None, cache=None):
     totals, orders, deletions, unmatched, flags, coverage = [Counter() for _ in range(6)]
     missing_reasons = Counter()
     comparisons = {k: Counter() for k in DATES}
+    breakdown = {k: {group: Counter(heading=0, section=0, schedule=0)
+                     for group in ("retrospective", "other")}
+                 for k in (*DATES, "date inversion", "assent review")}
     for work, path in index.files.items():
         root = ET.parse(path).getroot()
         events, chronology, unlinked, marked = scan(root)
@@ -107,6 +126,10 @@ def build(corpus, out, pilot, archives=None, cache=None):
         for event in events:
             node, day = event["node"], event["day"]
             deletion = event["deletion"]
+            retro, address = event["retrospective"], event["address_kind"]
+            group = "retrospective" if retro else "other"
+            if event["turn"]:
+                breakdown["date inversion"][group][address] += 1
             if deletion:
                 deletions[deletion] += 1
             totals["turns"] += event["turn"]
@@ -125,16 +148,20 @@ def build(corpus, out, pilot, archives=None, cache=None):
                         comparisons[key][result] += 1
                         if result == "before":
                             early.append(key)
+                            breakdown[key][group][address] += 1
                 else:
                     coverage[relation] += 1
                 key = [work, event["note"], href]
                 flags.update(early)
+                review = "assent" in early and not event["with_effect"]
+                if review:
+                    breakdown["assent review"][group][address] += 1
                 rows.append([*key, i, day, identifiers.get(target), event["order"],
-                             int(event["turn"]), deletion, early])
+                             int(event["turn"]), deletion, retro, address, early])
                 if set(early) - {"first.valid"} or deletion in {"unmarked", "different status"}:
                     subject = event["subject"]
                     examples.append([*key, i, target or kind, text(node)[:180],
-                                     subject.get("id") if subject is not None else None])
+                                     subject.get("id") if subject is not None else None, retro, address, review])
     old = json.loads((ROOT / "results/astra/amend.json").read_bytes())
     if (orders != old["chronology"] or totals["turns"] != old["defects"]["date inversion"]
             or totals["notes"] != old["totals"]["notes"] or totals["history_refs"] != old["totals"]["history_references"]):
@@ -142,13 +169,16 @@ def build(corpus, out, pilot, archives=None, cache=None):
     primary = ("work", "note_id", "href", "binding")
     report = dict(files=len(dates), totals=totals, calendar=sources, chronology=orders, deletions=deletions,
                   missing_by_kind=unmatched, missing_reasons=missing_reasons, rows=len(rows), coverage=coverage, comparisons=comparisons,
-                  earlier_than=flags)
+                  earlier_than=flags, by_wording_and_address=breakdown,
+                  interpretation="Earlier dates count bindings. Inversions count notes in source order. "
+                  "Both are descriptive. Review dates before the amending work’s assent without ‘with effect’.",
+                  retrospective_rule="Full note contains ‘with effect on’ or ‘applying for’.")
     report["pilot"] = pilot_join(corpus, pilot, index, rows, archives, cache)
     for family, columns, data in (
         ("dates", ("work", *DATES, "commencement_evidence"), calendar),
-        ("rows", (*primary, "day", "target_date_row_zero_based", "order", "turn", "deletion", "before"), rows),
+        ("rows", (*primary, "day", "target_date_row_zero_based", "order", "turn", "deletion", "retrospective", "address_kind", "before"), rows),
         ("missing", ("work", "id", "kind", "label", "status", "marked_ordinal", "reason", "related_note"), missing),
-        ("examples", (*primary, "target_or_reason", "excerpt", "subject_id"), examples)):
+        ("examples", (*primary, "target_or_reason", "excerpt", "subject_id", "retrospective", "address_kind", "assent_review"), examples)):
         report[family + "_table"] = dict(columns=columns, count=len(data), pages=pages(out, "timeline-" + family, data))
     dump(out / "timeline.json", report)
     print(NOTICE, totals, orders, deletions, coverage, flags, flush=True)

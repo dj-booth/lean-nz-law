@@ -73,6 +73,20 @@ The date table records assent for 2,992 Acts, signature for 5,422 instruments an
 
 These counts overlap. A further 15,517 bindings have no unique loaded work and 342 with a work have no single usable note date. Retrospective wording can explain earlier dates. The checks do not decide the legal date of effect. Source-order chains use the earlier E3 address and anchor rule. Equal days are neutral. The 934 mixed chains still have 1,254 direction changes. Each event that changes direction has a turn flag on all its bindings. Count turns once per note.
 
+### AUDIT-6 · Reading early dates and direction changes
+
+These are descriptive observations. Use the timeline's `retrospective` and `address_kind` fields for every binding. “Yes” means the full normalized note says “with effect on” or “applying for”. This is a wording test only. Use the date recorded for the operation (“on”), even where another date is given for effect. A heading or crosshead named in the amended address takes priority. A Schedule address or a note inside a Schedule comes next. Section covers other body addresses, including regulations.
+
+| Observation | Yes, heading | Yes, section | Yes, schedule | Other, heading | Other, section | Other, schedule | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Before assent | 3 | 31 | 0 | 7 | 238 | 51 | 330 |
+| Before signature | 0 | 0 | 0 | 0 | 11 | 1 | 12 |
+| Before commencement | 0 | 1 | 0 | 8 | 105 | 3 | 117 |
+| Direction changes | 53 | 51 | 2 | 473 | 550 | 125 | 1,254 |
+| Assent review subset | 1 | 3 | 0 | 7 | 237 | 51 | 299 |
+
+The only potential date defects flagged for review are the 299 bindings before the amending Act's own assent with no “with effect” phrase. That phrase is broader than “with effect on”. Four review rows say “applying for”. Other retrospective language and staged commencement remain possible. The examples table identifies this subset with `assent_review`. The [20 further source checks](TIMELINE-CHECKS.md) include “as from”, alternate application wording and two unusual year gaps. The inversion entries in E3's historical defect pages describe changes in source ordering. To count them once in the timeline, select `turn = 1` and `binding = 1`.
+
 ### Deletion evidence
 
 The checker reads the first operation and looks for an exact enclosing provision, part, subpart, item or schedule, then follows individually numbered children when present. It accepts a simple legacy “Section 6 was repealed” form and leaves ranges, headings, qualified addresses and nonunique paths unresolved. Of 32,784 deletion operations, 22,334 have the same direct status, 10,368 lack a unique address, 71 are unmarked, six have a different direct status, three inherit status and two have possible reuse. A direct-status difference can coexist with a deleted ancestor.
@@ -81,7 +95,7 @@ In the reverse direction, 25,154 directly marked host elements in those numbered
 
 ### Pilot reconciliation
 
-The join matches raw occurrences in source order to archived reference IDs and hrefs, then consumes the corresponding source keys with multiplicity. All 30,371 history-block links at 79fb26a rejoin. The separate provision audit takes the first link in each normalized provision note and requires one identifier occurrence. Its 28,206 rows yield 27,732 matches, seven mismatches, 292 nowhere and 175 without exactly one identifier. The latter include LMS1588717, where the same identifier occurs twice.
+The join matches raw occurrences in source order to archived reference IDs and hrefs, then consumes the corresponding source keys with multiplicity. All 30,371 history-block links at 79fb26a rejoin. The separate provision audit takes the first link in each normalized provision note and requires one identifier occurrence. Its 28,206 rows yield 27,740 matches, seven mismatches, 292 nowhere and 167 without exactly one identifier (including SL in the pattern). The latter include LMS1588717, where the same identifier occurs twice.
 
 Six mismatches are common to both lists. The seventh provision mismatch is ITA s IQ 3, DLM4985808 → DLM2226641. The note names 2009/34 and the raw holder is 2009/63. Claude's strict index leaves that copy unparsed. Conversely, Claude’s seventh fault, LMS599194 → LMS265638 in 2002/84, belongs to a subpart. The eight keys, Claude reference positions, named works and holders are in `pilot.exceptions`.
 
