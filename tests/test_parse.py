@@ -18,6 +18,61 @@ def parse(xml: str) -> dict:
     return parse_instrument(xml, "inline.xml", classification="synthetic")
 
 
+def astra_numbering_cases() -> list[tuple[str, list]]:
+    """Astra's numbering probes M35-M50, in order, as (body, expected rows).
+
+    The same documents as ``numbering_cases`` in codex/astra-tooling
+    ``tools/mutation/review.py`` (added in e6e5922, unchanged at 35b8fd4).
+    Each goes in ``<act id="DLM4"><body>...</body></act>``. An expected
+    row is ``(kind, ids)``. Eight pairs: in the first six, a boundary keeps
+    two items numbered alike apart, and the control is the same document
+    without it, where they collide. In the last two, the run 1, 2 is given
+    twice (parallel text), in one parent or across Parts, and the control
+    ends the second run at 3, which leaves one live collision.
+    """
+
+    def prov(number: int, label: str = "1") -> str:
+        return f'<prov id="DLM{number}"><label>{label}</label></prov>'
+
+    def item(number: int, label: str = "a") -> str:
+        return f'<label-para id="DLM{number}"><label>{label}</label></label-para>'
+
+    a, b = prov(41), prov(42)
+    one = [("live", ["DLM41", "DLM42"])]
+    cases: list[tuple[str, list]] = []
+    # M35/M36: two head6 headings, then one. M37/M38: the same with id-less head3s.
+    for left, right in [('<head6 id="DLM81"/>', '<head6 id="DLM82"/>'), ("<head3/>", "<head3/>")]:
+        cases += [(left + a + right + b, []), (left + a + b, one)]
+    # M39/M40: a preamble recital 1 and section 1, then two recitals 1 in one preamble.
+    x, y = item(41, "1"), item(42, "1")
+    cases += [("<preamble>" + x + "</preamble>" + b, []), ("<preamble>" + x + y + "</preamble>", one)]
+    # M41/M42: two preamble blocks, then one.
+    cases += [
+        ("<preamble><preamble-block>" + x + "</preamble-block><preamble-block>" + y + "</preamble-block></preamble>", []),
+        ("<preamble><preamble-block>" + x + y + "</preamble-block></preamble>", one),
+    ]
+    # M43/M44: an (a) after each of two definitions, then two after one.
+    x, y = item(41), item(42)
+    first_def = '<def-para id="DLM71"><def-term>first</def-term></def-para>'
+    second_def = '<def-para id="DLM72"><def-term>second</def-term></def-para>'
+    cases += [("<para>" + first_def + x + second_def + y + "</para>", []),
+              ("<para>" + first_def + x + y + "</para>", one)]
+    # M45/M46: a later block with a lead-in of its own, then one with only whitespace.
+    first = "<para><text>First—</text>" + x + "</para>"
+    cases += [(first + "<para><text>Next—</text>" + y + "</para>", []),
+              (first + "<para>   " + y + "</para>", one)]
+    # M47/M48: the run 1, 2 twice in one parent, then 1, 2 and 1, 3.
+    # M49/M50: the same, each run in its own Part.
+    parallel = [("parallel-text", ["DLM41", "DLM42"]), ("parallel-text", ["DLM43", "DLM44"])]
+    for in_parts in (False, True):
+        for last, expected in (("2", parallel), ("3", one)):
+            runs = [a + prov(43, "2"), b + prov(44, last)]
+            if in_parts:
+                runs = [f"<part>{run}</part>" for run in runs]
+            cases.append(("".join(runs), expected))
+    return cases
+
+
 class ParseTests(unittest.TestCase):
     def test_revoked_target_is_repealed_and_not_in_force_is_not(self):
         document = parse(
@@ -731,6 +786,23 @@ class ParseTests(unittest.TestCase):
         self.assertEqual([(row["path"], row["kind"], row["cascade"]) for row in rows], [("1", "live", ["1/1"])])
         rows = labels([en, mi, en], "<subprov><label>1</label></subprov>")
         self.assertEqual([(row["ids"], row["cascade"]) for row in rows], [(["DLM41", "DLM43"], ["1/1"])])
+
+    def test_astra_m35_to_m50_numbering_scope_controls(self):
+        # Queue-04 addendum: Astra's numbering probes M35-M50 passed against
+        # this pipeline, but its own suite did not have them. Each boundary
+        # (head6, id-less heading, preamble, preamble block, definition,
+        # lead-in) must keep alike labels apart, and its control, the same
+        # document without the boundary, must still find the collision; the
+        # parallel-text shape must hold in one parent and across Parts, and
+        # break when one label differs. A scope change that drops a boundary,
+        # or swallows a real collision, fails here.
+        cases = astra_numbering_cases()
+        self.assertEqual(len(cases), 16)
+        for number, (body, expected) in enumerate(cases, 35):
+            with self.subTest(probe=f"M{number}"):
+                document = parse_instrument(f'<act id="DLM4"><body>{body}</body></act>', "4.xml", classification="pco")
+                rows = defect_lists([document])["duplicate_labels"]
+                self.assertEqual([(row["kind"], row["ids"]) for row in rows], expected)
 
     def test_note_marks_and_unlabelled_wrappers_are_not_list_numbers(self):
         # AUDIT-4 item 1, Astra's request 2 at fcf050a. A note mark ("*1",

@@ -10,10 +10,16 @@ is edited, and no copy of Astra's code is kept in this repository.
           probe documents run through `tools/ingest.py` and
           `tools/report.py`. AUDIT-4 item 4 ran it as at 9a9b678; Astra's
           8600dd4 review used the same probe documents.
+  numbering
+          `tools/mutation/review.py`, function `numbering_probes`: M35 to
+          M50, eight numbering-scope pairs (a boundary, then the same
+          document without it), run the same way. Astra added them in
+          e6e5922; the queue-04 addendum ran them as at 35b8fd4.
 
 usage:
   astra_mutation.py runner <astra git dir> <commit> <pipeline repo> <out dir> [--xml <Crimes Act XML>]
   astra_mutation.py probes <astra git dir> <commit> <pipeline repo> <out.json>
+  astra_mutation.py numbering <astra git dir> <commit> <pipeline repo> <out.json>
 
 The runner reads the Crimes Act from $NZW_PILOT_DIR/xml (default
 ~/lean-nz-law-context/pilot/xml) unless --xml is given. Offline; temporary
@@ -40,7 +46,7 @@ def astra_tools(git_dir, commit, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("mode", choices=("runner", "probes"))
+    parser.add_argument("mode", choices=("runner", "probes", "numbering"))
     parser.add_argument("astra_git", type=Path)
     parser.add_argument("commit")
     parser.add_argument("pipeline", type=Path)
@@ -59,8 +65,9 @@ def main():
             print(f"{whole}/{len(rows)} mutations caught in full (out: {out / 'detection.json'})")
             return
         review = importlib.import_module("mutation.review")
+        probes = review.numbering_probes if args.mode == "numbering" else review.probes
         with tempfile.TemporaryDirectory() as work:
-            rows = review.probes(pipeline, Path(work))
+            rows = probes(pipeline, Path(work))
     for ident, name, _, ok, _, note in rows:
         print(f"{ident:4} {'caught' if ok else 'MISSED':7} {name}: {note}")
     print(f"{sum(1 for row in rows if row[3])}/{len(rows)} caught")

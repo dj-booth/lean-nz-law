@@ -1289,6 +1289,37 @@ controls are a (gd) used once in another subsection and a single (jm),
 which are not duplicates, and `*1` used twice at the same level, which
 is `note-mark`. Tests: 71/71.
 
+Added in the queue-04 addendum's closing run:
+`test_astra_m35_to_m50_numbering_scope_controls`. Astra's numbering
+probes M35 to M50 passed against this pipeline, but its own suite did not
+have them (the addendum's point). The test runs the same 16 documents
+(`astra_numbering_cases()` in `tests/test_parse.py`) through the parser
+and the duplicate check, and checks the exact kinds and ids Astra
+expects.
+
+- **Six boundaries:** two `head6` headings, two id-less `head3`
+  headings, a preamble before a section, two preamble blocks, a list
+  after each of two definitions, and a later block with its own lead-in.
+  Each keeps two alike labels apart. Its control, the same document
+  without the boundary, still finds the collision.
+- **Parallel text:** the run 1, 2 given twice, in one parent or across
+  Parts, is two `parallel-text` rows. If the second run ends at 3, one
+  `live` row is left.
+
+`docs/review/numbering_mirror.py` checks two things:
+
+- **The documents are Astra's.** Against `numbering_cases` at e6e5922
+  (where Astra added them) and at 35b8fd4, the documents and expected
+  rows are 16/16 identical, once the empty attribute slot in Astra's
+  `<prov id="DLM41" >` is closed up.
+- **The test can fail.** With every provision's scope emptied, the six
+  boundary cases fail and the ten others pass. The parallel-text pairs
+  rest on the run shape, not the scope.
+
+Astra's own runner for these probes also gives 16/16 against this tree.
+It is run as `docs/review/astra_mutation.py numbering`, a new mode,
+using Astra's tools at 35b8fd4. Tests: 75/75.
+
 ## AUDIT-4 item 6 and the Astra note: `insertwords` stays host text
 
 No code changed. `insertwords` has always been inline text to this parser
