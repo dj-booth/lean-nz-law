@@ -2301,3 +2301,99 @@ would remove 5 more rows, and the other 129 rows need hand checks first.
   Part3).
 
 These are structural checks, not legal advice.
+
+## Queue 05 item 4: the full corpus in Lean
+
+### The run
+
+`docs/review/bench_corpus.py` is `bench_pilot.py` for the whole corpus. It
+uses the same `Lean` runner:
+
+- the real `lean` binary, one process at a time;
+- a process is killed past 6,144 MB resident (polled every 0.2 s) or after
+  1,800 s.
+
+Generation is streamed, one instrument in memory at a time, with the
+generator's own functions, and with the corpus index as the report uses it.
+On the pilot, the streamed generator writes the same 56 files as
+`nzlaw.generate.generate`, byte for byte (`--check-against`).
+
+The input is the normalized corpus of item 3: 8,889 instruments, 2,992 Acts
+and 5,897 secondary instruments (SR 2016/225 is refused at ingest). That
+makes 17,794 modules: a data module and a check module per instrument, plus
+16 check parts (13 in Acts, 3 in regulations). Acts come first:
+
+| Phase | Jobs | Data modules | Check modules | rc 0 | Lean wall time |
+|---|---|---:|---:|---:|---:|
+| Acts | 0 to 6,425 | 3,421: the 2,992 Acts and the 429 secondary instruments they cite | 3,005: 2,992 and 13 parts | 6,426 | 3,502.7 s |
+| secondary | 6,426 to 17,793 | 5,468 | 5,900: 5,897 and 3 parts | 11,368 | 3,575.1 s |
+
+Where it stopped:
+
+- **Run 1** had a 1.8-hour limit (`--max-hours 1.8`). It stopped cleanly
+  and printed: `stopped: --max-hours 1.8 reached before job 16400 of 17794
+  (Gen/Check/Lms118284)`. By then every Acts job was done (6,426), and so
+  were all 5,468 secondary data modules and 4,506 of the 5,900 secondary
+  check modules. No module had failed.
+- **Run 2** resumed from the ledger (`build.jsonl`) at job 16,400. It did
+  the other 1,394 and recorded the run complete.
+- **One module was built again.** Runs 1 and 2 read the corpus as
+  normalized before 5fcdf53's struck-out fix. The fixed corpus changes one
+  Lean file: the check module of the Extradition Regulations 1999 (SR
+  1999/238). It loses one `ExtRef`, the claim made by the struck-out words
+  in form EA 4 (`schSchedule#form:EA 4` → DLM294857). That module was built
+  again (`--rerun Gen/Check/Dlm289932`): rc 0. Then all 17,794 built
+  sources were compared with what 5fcdf53's code generates from the fixed
+  corpus. None differ.
+
+### Results
+
+From `results/corpus/lean-build-summary.json`:
+
+- **Every module rc 0.** All 17,794 modules returned 0. None was killed by
+  the memory guard, none timed out and none was skipped. So there is no
+  failure to name.
+- **All 8,889 instruments fully checked**, meaning every check module and
+  part returned 0.
+- **Kernel claims.** There are 207,512 `IntRef` claims, one for each host
+  `intref` the report reads. There are 190,930 `ExtRef` claims. That is
+  the 170,012 host `extref` plus the 34,955 Act citations, less the 14,036
+  unverified ones (nowhere in the corpus, in SR 2016/225, or web
+  addresses), less one Act citation with an empty href. These are all the
+  claims generated.
+- **Wall time.** The 17,794 `lean` processes, run one at a time, took
+  7,077.8 s of wall time (1 h 58 min) and 5,094.0 s of CPU. The median
+  module took 0.3 s and 39 took over 5 s. Generation and the runner's own
+  overhead are not included. Other Python work ran on the machine at the
+  same time (never a second `lean`). So the slowest walls include waiting:
+  the Food Act 2014 took 21.5 s for 7.6 s of CPU, and the Fast-track
+  Approvals Act 2024 took 18.4 s for 7.2 s.
+- **No `sorry`, `axiom` or `native_decide`** outside comments in any of
+  the 17,794 generated files.
+
+The ten largest peaks (macOS `ru_maxrss`) are all under a third of the
+6,144 MB guard:
+
+| Module | Instrument | Peak RSS | Wall |
+|---|---|---:|---:|
+| Gen/Check/Dlm147087 | Oranga Tamariki Act 1989 | 1,889 MB | 12.2 s |
+| Gen/Check/Dlm6292900 | Financial Markets Conduct Regulations 2014 | 1,823 MB | 10.6 s |
+| Gen/Check/Lms170674 | Education and Training Act 2020 | 1,783 MB | 12.3 s |
+| Gen/Check/Dlm2136500 | Search and Surveillance Act 2012 | 1,760 MB | 9.8 s |
+| Gen/Check/Dlm142994 | Family Court Rules 2002 | 1,737 MB | 7.8 s |
+| Gen/Check/Dlm1512300/Part3 | Income Tax Act 2007 | 1,653 MB | 12.1 s |
+| Gen/Check/Dlm6783102/Part1 | Social Security Act 2018 | 1,565 MB | 9.6 s |
+| Gen/Check/Dlm1512300/Part4 | Income Tax Act 2007 | 1,556 MB | 8.5 s |
+| Gen/Check/Dlm1400100 | Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009 | 1,532 MB | 12.4 s |
+| Gen/Check/Dlm7309400 | Health and Safety at Work (Hazardous Substances) Regulations 2017 | 1,521 MB | 7.5 s |
+
+### Gates
+
+The gates ran on the committed tree (5fcdf53 and this item's files).
+
+- Tests: 164 pass.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts.
+  29,645 internal and 2,085 external kernel claims; peak RSS 1,614 MB (ITA
+  Part3).
+
+These are structural checks, not legal advice.
