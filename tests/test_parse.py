@@ -558,7 +558,8 @@ class ParseTests(unittest.TestCase):
         summary = defect_lists([document])["summary"]
         self.assertEqual(summary["duplicate_labels"], 2)
         self.assertEqual(summary["duplicate_labels_by_kind"],
-                         {"live": 1, "reused-after-repeal": 1, "all-repealed": 0, "parallel-text": 0})
+                         {"live": 1, "reused-after-repeal": 1, "all-repealed": 0, "parallel-text": 0,
+                          "alternatives": 0})
         # head6 is a structural target like head1-head5.
         self.assertIn("ALT-B", {target["id"] for target in document["targets"]})
 
@@ -662,6 +663,43 @@ class ParseTests(unittest.TestCase):
             [("1", ["T1", "E1"], "parallel-text"), ("2", ["T2", "E2"], "parallel-text"), ("7/2", ["", ""], "live")],
         )
         self.assertEqual(lists["summary"]["duplicate_labels_by_kind"]["parallel-text"], 2)
+
+    def test_two_versions_of_a_clause_with_or_between_are_alternatives(self):
+        # Cross-review of Astra 9a9b678: Public Bodies Leases Act 1969 Sch 1
+        # cl 17 is given twice, with a line reading only "or" between the
+        # versions. That is a choice, not a duplicate number. "or" between
+        # different numbers marks nothing, and a third copy with no "or"
+        # before it keeps the group a live duplicate.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="S1"><label>1</label><prov.body><para><text>A.</text>
+                  <label-para><label>a</label><para><text>x</text></para></label-para>
+                  <para><text>or</text></para>
+                  <label-para><label>b</label><para><text>y</text></para></label-para></para></prov.body></prov>
+                <prov id="S2"><label>2</label><prov.body><para><text>B.</text></para></prov.body></prov>
+                <prov id="S2-DUP"><label>2</label><prov.body><para><text>C.</text></para></prov.body></prov>
+                <para><text>or</text></para>
+                <prov id="S2-ALT"><label>2</label><prov.body><para><text>D.</text></para></prov.body></prov>
+              </body>
+              <schedule.group><schedule id="SCH"><label>1</label><schedule.misc>
+                <prov id="C17"><label>17</label><prov.body><para><text>Revert.</text></para></prov.body></prov>
+                <para><text><emphasis style="italic"><emphasis style="bold">or</emphasis></emphasis></text></para>
+                <prov id="C17-ALT"><label>17</label><prov.body><para><text>Compensate.</text></para></prov.body></prov>
+              </schedule.misc></schedule></schedule.group>
+            </act>
+            """
+        )
+        marked = {prov["id"] for prov in document["provisions"] if prov.get("alternative")}
+        self.assertEqual(marked, {"S2-ALT", "C17-ALT"})
+        lists = defect_lists([document])
+        self.assertEqual(
+            [(row["ctx"], row["path"], row["ids"], row["kind"]) for row in lists["duplicate_labels"]],
+            [("body", "2", ["S2", "S2-DUP", "S2-ALT"], "live"), ("sch1", "17", ["C17", "C17-ALT"], "alternatives")],
+        )
+        self.assertEqual(lists["summary"]["duplicate_labels_by_kind"]["alternatives"], 1)
 
     def test_references_outside_labelled_provisions_are_host_at_their_container(self):
         # Review N02, AUDIT-1 A6, AUDIT-3 item 1: a reference in a schedule's

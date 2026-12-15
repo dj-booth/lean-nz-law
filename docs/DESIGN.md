@@ -41,7 +41,12 @@ whether two copies are live, the number was reused after a repeal, every
 copy is repealed, or the copies have the label-order shape of a parallel
 Māori and English text without `xml:lang` (`parallel-text`: one container's
 labels run S then S again, or two containers hold sections with the same run
-of labels).
+of labels), or the copies are versions of one clause to choose between
+(`alternatives`: each copy after the first follows its same-numbered sibling
+and a line that reads only "or", as in Public Bodies Leases Act 1969 Sch 1
+cl 17). An "or" line inside a copy's own container (`<para><text>or</text>
+<label-para>…`, seen only in PCO forms the gate refuses) is not read as
+that shape.
 
 ## What is left out of the host's own references
 

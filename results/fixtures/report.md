@@ -30,6 +30,7 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | &nbsp;&nbsp;of which: reused-after-repeal | 0 |
 | &nbsp;&nbsp;of which: all-repealed | 0 |
 | &nbsp;&nbsp;of which: parallel-text | 0 |
+| &nbsp;&nbsp;of which: alternatives | 0 |
 | Duplicate ids | 0 |
 
 Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).

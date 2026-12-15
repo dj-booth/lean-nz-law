@@ -218,6 +218,13 @@ def has_lead_in(block: ET.Element) -> bool:
             return True
     return False
 
+
+def is_or_line(el: ET.Element) -> bool:
+    """True for a ``para`` or ``text`` whose whole text is the word "or"."""
+
+    return local(el.tag) in {"para", "text"} and collapse("".join(el.itertext())).lower() == "or"
+
+
 TREE_TAGS = LABELLED | {
     "part",
     "subpart",
@@ -969,7 +976,15 @@ def parse_instrument(
             label_runs.append((("halves",) + labels[half:], labelled[half:]))
         elif len(labels) >= 2 and all(local(child.tag) == "prov" for child in labelled):
             label_runs.append((("sections",) + labels, labelled))
-        for child in list(el):
+        # Alternatives (cross-review of Astra 9a9b678): a form clause can be
+        # given in two versions, with a line that reads only "or" between
+        # them, and both carry one number (Public Bodies Leases Act 1969
+        # Sch 1 cl 17: "17", "or", "17"). A labelled child whose previous
+        # sibling is such a line, and whose sibling before that has the same
+        # label, is marked "alternative"; the duplicate check does not count
+        # it as a second live copy.
+        kids = list(el)
+        for position, child in enumerate(kids):
             ctag = local(child.tag)
             if ctag in HEAD_LEVELS:
                 # head1..head6 restart numbering for what follows them, up to
@@ -1000,6 +1015,16 @@ def parse_instrument(
             walk(child, state_for, children_target, stack)
             if ctag == "def-para":
                 def_step = def_steps.get(child)
+            if (
+                ctag in LABELLED
+                and position >= 2
+                and is_or_line(kids[position - 1])
+                and local(kids[position - 2].tag) in LABELLED
+                and direct_text(kids[position - 2], "label")
+                and direct_text(kids[position - 2], "label") == direct_text(child, "label")
+                and child in record_of
+            ):
+                record_of[child]["alternative"] = True
 
     walk_children(root, state, tree, [])
 

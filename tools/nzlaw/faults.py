@@ -671,20 +671,26 @@ def statuses_agree(resolved: dict, instrument: dict, index: CorpusIndex | None =
 LIVE_STATUSES = {"live", "not-in-force"}
 
 
-DUPLICATE_KINDS = ("live", "reused-after-repeal", "all-repealed", "parallel-text")
+DUPLICATE_KINDS = ("live", "reused-after-repeal", "all-repealed", "parallel-text", "alternatives")
 
 
-def duplicate_kind(statuses: list[str], runs: list | None = None) -> str:
+def duplicate_kind(statuses: list[str], runs: list | None = None, alternatives: list | None = None) -> str:
     """``live``: two or more copies are live (or not yet in force), a real
     duplicate number. ``reused-after-repeal``: one copy is live and the rest
     are repealed or expired, so the number was used again after a repeal.
     ``all-repealed``: no copy is live. ``parallel-text``: each copy is in a
     different run of a container whose labels run S then S again, the
     shape of a Māori and an English text without xml:lang (the parser's
-    ``parallel_run``); not a same-language duplicate (AUDIT-A2 section 4)."""
+    ``parallel_run``); not a same-language duplicate (AUDIT-A2 section 4).
+    ``alternatives``: every copy after the first follows the copy before it
+    and a line that reads only "or" (the parser's ``alternative``), two
+    versions of one clause to choose from, not a second clause with the
+    same number (Public Bodies Leases Act 1969 Sch 1 cl 17)."""
 
     if runs and all(runs) and len(set(runs)) == len(runs):
         return "parallel-text"
+    if alternatives and len(alternatives) >= 2 and all(alternatives[1:]):
+        return "alternatives"
     live = sum(1 for status in statuses if status in LIVE_STATUSES)
     if live >= 2:
         return "live"
@@ -750,7 +756,11 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
                     "scope": "/".join(scope),
                     "ids": [prov["id"] for prov in provs],
                     "statuses": statuses,
-                    "kind": duplicate_kind(statuses, [prov.get("parallel_run") for prov in provs]),
+                    "kind": duplicate_kind(
+                        statuses,
+                        [prov.get("parallel_run") for prov in provs],
+                        [bool(prov.get("alternative")) for prov in provs],
+                    ),
                     "cascade": ["/".join(groups[child][0]["path"]) for child in roots[key]],
                 }
             )

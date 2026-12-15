@@ -582,7 +582,7 @@ The groups AUDIT-A2 hand-checked:
 | Double Taxation Relief (Czech Republic) Order 2008 | tool error (unlabelled articles) | 0 rows |
 | Mokomoko Act 2013 ss 1–7 | untagged parallel text | 7 rows, all `parallel-text` (11 before the preamble rule: its recitals collided with ss 1–7) |
 | Rua Kēnana 2019 s 8 | untagged parallel text | `parallel-text`, 1 row |
-| Public Bodies Leases Act 1969 Sch 1 cl 17 | undetermined (alternatives) | live, 1 row |
+| Public Bodies Leases Act 1969 Sch 1 cl 17 | undetermined (alternatives) | live, 1 row (`alternatives` after the cross-review fix, last section) |
 
 The 412 live rows are not triaged yet. By rough class: 155 in 37 files
 have a note-mark label ("*1", "†3": markers on form fields, not list
@@ -1031,3 +1031,69 @@ from item 5's only where a holder copy is now unparsed:
   and a dangling reason says when the other copy is unparsed.
 
 Tests: 62/62.
+
+## Cross-review fix: a clause given twice with "or" between (Astra 9a9b678)
+
+The cross-review of Astra's tooling (`docs/review/ASTRA-9a9b678.md`)
+hand-checked 10 of Astra's duplicate-label groups. One of them showed a
+false positive in Claude's check: Public Bodies Leases Act 1969 Sch 1 cl 17.
+The form of lease gives clause 17 in two versions, one for each kind of
+lease, with a line that reads only "or" between them:
+
+```xml
+<prov id="DLM4340917" toc="no"><label denominator="yes">17</label>…</prov>
+<para><text><emphasis style="italic"><emphasis style="bold">or</emphasis></emphasis></text></para>
+<prov id="DLM4340918" toc="no"><label denominator="yes">17</label>…</prov>
+```
+
+Astra's tool calls the group `alternatives`. AUDIT-A2 left it undetermined.
+Claude's check called it a `live` duplicate.
+
+### What changed
+
+- **Parser.** Take a labelled child (`prov`, `subprov`, `label-para`)
+  whose previous sibling is a `para` or `text` that reads only "or".
+  Case and emphasis are ignored. If the sibling before that has the same
+  label, the child's provision record gets `"alternative": true`. No other
+  record has the field.
+- **Duplicate check.** It has a new kind, `alternatives`: every copy after
+  the first carries that mark. It is tested before the status kinds, as
+  `parallel-text` is. `duplicate_labels_by_kind` has a new key.
+
+### Effect
+
+The rule was run on the whole corpus (8,890 files) with the parser's own
+test (`work2/run5/or_exact.py`). It marks 7 elements:
+
+- 1 is this clause.
+- 4 are label-paras "2A" inside an `amend` block of act_public_2025_49.
+  That is non-host text, and the duplicate check reads host provisions only.
+- 2 are label-paras "7" in PCO forms (2002/261, 2025/205), which the gate
+  refuses.
+
+31 "or" lines sit between label-paras with different numbers. They mark
+nothing.
+
+- **The 1969 Act:** one row, `sch1` 17, DLM4340917 and DLM4340918. Its kind
+  is now `alternatives` (it was `live`).
+- **25 pilot Acts:** the normalized JSON is byte-identical to the item 7
+  run. The report only adds `"alternatives": 0`. `Gen/*` is unchanged, so
+  no Lean build was needed.
+- **Not covered:** a PCO form shape where each copy sits in its own `para`,
+  and the "or" is that para's first `text`
+  (`<para><text>or</text><label-para><label>1</label>…`, form G 1 in
+  2025/205). Those files are refused, so the rule makes no decision about
+  them.
+
+### Tests
+
+`test_two_versions_of_a_clause_with_or_between_are_alternatives` checks
+three things:
+
+- the two "or" copies are marked;
+- a third copy with no "or" line before it keeps its group `live`;
+- an "or" line between (a) and (b) marks nothing.
+
+The fixture report was regenerated; the only change is the new zero row.
+
+Tests: 63/63.

@@ -216,6 +216,7 @@
     "duplicate_labels": 1,
     "duplicate_labels_by_kind": {
       "all-repealed": 0,
+      "alternatives": 0,
       "live": 1,
       "parallel-text": 0,
       "reused-after-repeal": 0
