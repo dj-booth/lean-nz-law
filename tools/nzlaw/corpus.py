@@ -53,8 +53,8 @@ ROOT_DATES = (("assent", "date.assent"), ("signed", "date.signed"), ("first_vali
 NON_TARGET = "non-target"
 UNPARSED = "unparsed"
 
-__all__ = ["CorpusIds", "act_form_variant", "identifier_series", "identifier_work_id", "normal_work_id",
-           "note_identifiers", "work_id_of"]
+__all__ = ["CorpusIds", "act_form_secondary", "act_form_variant", "identifier_series", "identifier_work_id",
+           "normal_work_id", "note_identifiers", "work_id_of"]
 
 
 def work_id_of(path: Path) -> str:
@@ -102,6 +102,19 @@ def identifier_series(identifier: str) -> str:
     return identifier.split(" ", 1)[0]
 
 
+def act_form_secondary(identifier: str | None, citing_work: str) -> str | None:
+    """The work id of the secondary legislation an Act-form number could
+    stand for in a regulation's note: "(2005 No 171)" in secondary
+    legislation may be SR 2005/171 (``secondary-legislation_pco-drafted_2005_171``).
+    None in an Act's note, for any other identifier, and for a local or
+    private Act's "(L)" or "(P)"."""
+
+    match = re.fullmatch(r"Act (\d{4}) No (\S+)", identifier or "")
+    if not match or not citing_work.startswith("secondary-legislation"):
+        return None
+    return normal_work_id(f"secondary-legislation_pco-drafted_{match.group(1)}_{match.group(2)}")
+
+
 def act_form_variant(identifier: str | None, holder_work: str | None, citing_work: str) -> bool:
     """A regulation's note that gives its amending instrument's number in Act
     form, "(2005 No 171)", while the link's holder is the secondary
@@ -110,10 +123,8 @@ def act_form_variant(identifier: str | None, holder_work: str | None, citing_wor
     legislation's own notes, and never for a local or private Act's "(L)"
     or "(P)"."""
 
-    match = re.fullmatch(r"Act (\d{4}) No (\S+)", identifier or "")
-    if not match or not citing_work.startswith("secondary-legislation"):
-        return False
-    return holder_work == normal_work_id(f"secondary-legislation_pco-drafted_{match.group(1)}_{match.group(2)}")
+    variant = act_form_secondary(identifier, citing_work)
+    return variant is not None and holder_work == variant
 
 
 def _pack(file_no: int, kind: str, cls: str, status: str) -> str:

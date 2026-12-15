@@ -12,10 +12,15 @@ structured fields PCO marks up (``amended-provision``,
    dates (``tools/corpus_index.py``), that date is compared with the
    amending instrument's assent (an Act's ``date.assent``) or signature (a
    secondary instrument's ``date.signed``). The amending instrument is the
-   one the note's single identifier names ("(2019 No 4)", "(SR 1999/238)")
-   or, with none, the corpus file that holds the note's amending-provision
-   link. An earlier note date is listed, but it is usually a retrospective
-   provision, not a defect.
+   one the note's single identifier names ("(2019 No 4)", "(SR 1999/238)"),
+   when the note bears it out: its amending-provision link's one host holder
+   is that instrument, or its text gives that instrument's title. In a
+   regulation's note "(2017 No 29)" may be SR 2017/29, a named format
+   variant. An identifier the note does not bear out is reported in its own
+   class (``identifier-mismatch``) and never bound (``_Dates.amending``). A
+   note with no identifier is bound to the corpus file that holds its
+   amending-provision link. An earlier note date is listed, but it is
+   usually a retrospective provision, not a defect.
 2. **Deletions.** A provision marked repealed, revoked, expired or spent
    (its own ``deletion-status``) has a note whose operation records a
    deletion and whose name covers it: the provision, one containing it, a
@@ -48,9 +53,10 @@ from __future__ import annotations
 
 import datetime
 import re
+import unicodedata
 from pathlib import Path
 
-from nzlaw.corpus import HOST, act_form_variant, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.corpus import HOST, act_form_secondary, identifier_work_id, normal_work_id, work_id_of
 from nzlaw.parse_xml import note_identifiers
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -106,6 +112,8 @@ CHECK_TEXT = {
     "commencement": "the note has no commencement date",
     "assent": "the note's commencement date is before the amending Act's assent",
     "signature": "the note's commencement date is before the amending instrument was signed",
+    "identifier-mismatch": ("the note's identifier names a corpus instrument that neither its link nor its text "
+                            "names, so no date is compared"),
     "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
     "deletion-live": "a note records the provision's deletion, and the text has it in force",
     "deletion-missing": "a note records a deletion of a provision the text does not have",
@@ -498,6 +506,31 @@ def _excerpt(note: dict) -> str:
     return (note.get("raw") or "")[:EXCERPT]
 
 
+def name_key(text: str | None) -> str:
+    """Text for comparing a title with a note: case, diacritics, dashes,
+    apostrophes, brackets and other punctuation ignored, and padded with
+    spaces, so that a title matches whole words only ("Decimal Currency Act
+    1964" is not in "Decimal Currency Act 1964x")."""
+
+    text = unicodedata.normalize("NFKD", text or "")
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).lower()
+    text = re.sub(r"[’‘'`]", "", text)
+    return " " + " ".join(re.sub(r"[^0-9a-z]+", " ", text).split()) + " "
+
+
+def names_title(note: dict, title: str | None) -> bool:
+    """Whether the note's text gives the title (``name_key``)."""
+
+    return bool(title) and name_key(title) in name_key(note.get("raw"))
+
+
+# What the date check does with a note whose one identifier is not borne out
+# (queue 09 item 1, bug 1). Each is counted under ``assent.not_checked``.
+IDENTIFIER_MISMATCH = ("identifier-mismatch: the note's identifier names a corpus instrument that neither its link "
+                       "nor its text names")
+VARIANT_OUTSIDE = ("format variant: the secondary legislation of the note's Act-form number is outside the corpus")
+
+
 class _Dates:
     """Assent and signature dates of corpus instruments, from the index."""
 
@@ -509,28 +542,64 @@ class _Dates:
             for entry in corpus.files:
                 self.by_work.setdefault(normal_work_id(entry["work_id"]), entry)
 
-    def amending(self, note: dict, citing_work: str = "") -> tuple[dict | None, str]:
-        """The corpus entry of the note's amending instrument, and how it was found."""
+    def amending(self, note: dict, citing_work: str = "") -> dict:
+        """The note's amending instrument: ``entry`` (its corpus entry, or
+        None), ``how`` it was found (or why it was not), ``confirmed_by``
+        ("link" or "title" for an identifier) and, for a note whose
+        identifier the note itself does not bear out, the ``mismatch``
+        fields of its row.
+
+        One identifier names a candidate: its work, and in a regulation's
+        note an Act-form number, "(2005 No 171)", may also be the secondary
+        legislation of that year and number (``act_form_secondary``, a named
+        format variant, queue 06 item 5). A candidate is bound only when the
+        note agrees with it (queue 09 item 1): the link's one host holder is
+        that instrument (structure first), or else the note's text gives its
+        title (``names_title``). With neither, nothing is bound:
+
+        * the identifier's work is not in the corpus: "identifier outside the
+          corpus", as before;
+        * a regulation's Act-form number whose Act the note names by neither
+          link nor title, while the secondary legislation of that number is
+          not in the corpus: the format variant, outside the corpus;
+        * otherwise the note's identifier and its own link or text disagree:
+          its own reported class (``IDENTIFIER_MISMATCH``), never a bind.
+
+        A note with no identifier is bound to the one corpus file holding its
+        amending-provision link, as before."""
 
         identifiers = note_identifiers(note.get("raw") or "")
         if len(identifiers) > 1:
-            return None, "several identifiers"
+            return {"entry": None, "how": "several identifiers"}
         if identifiers:
-            # A regulation's note may give its amending regulation's number
-            # in Act form, "(2005 No 171)"; the link's one host holder,
-            # SR 2005/171, shows which (``act_form_variant``, queue 06 item 5).
+            identifier = identifiers[0]
+            work = identifier_work_id(identifier) or ""
+            variant = act_form_secondary(identifier, citing_work)
+            candidates = [(work, "identifier")] + ([(variant, "format variant")] if variant else [])
             holder = self._one_host_work(note)
-            if holder and act_form_variant(identifiers[0], holder, citing_work):
-                return self.by_work.get(holder), "format variant"
-            entry = self.by_work.get(identifier_work_id(identifiers[0]) or "")
-            return entry, "identifier" if entry else "identifier outside the corpus"
+            for candidate, how in candidates:
+                if holder is not None and holder == candidate and candidate in self.by_work:
+                    return {"entry": self.by_work[candidate], "how": how, "confirmed_by": "link"}
+            for candidate, how in candidates:
+                entry = self.by_work.get(candidate)
+                if entry is not None and names_title(note, entry.get("title")):
+                    return {"entry": entry, "how": how, "confirmed_by": "title"}
+            if work not in self.by_work:
+                return {"entry": None, "how": "identifier outside the corpus"}
+            if variant and holder is None and variant not in self.by_work:
+                return {"entry": None, "how": VARIANT_OUTSIDE}
+            named = self.by_work[work]
+            return {"entry": None, "how": IDENTIFIER_MISMATCH,
+                    "mismatch": {"note_identifier": identifier, "identifier_work_id": named["work_id"],
+                                 "identifier_title": named.get("title"), "link_holder_work_id": holder,
+                                 "amending_leg": note.get("amending_leg")}}
         href = note.get("amending_provision_href")
         if not href:
-            return None, "no identifier and no link"
+            return {"entry": None, "how": "no identifier and no link"}
         files = {holder["work_id"] for holder in self.corpus.holders(href) if holder["class"] == HOST}
         if len(files) == 1:
-            return self.by_work.get(normal_work_id(next(iter(files)))), "link holder"
-        return None, "no identifier, and the link has no single corpus holder"
+            return {"entry": self.by_work.get(normal_work_id(next(iter(files)))), "how": "link holder"}
+        return {"entry": None, "how": "no identifier, and the link has no single corpus holder"}
 
     def _one_host_work(self, note: dict) -> str | None:
         """The work of the one corpus file whose host copy the note's link targets."""
@@ -553,6 +622,8 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         "assent": {"checked": 0, "before": 0, "checked_against": {"assent": 0, "signature": 0},
                    "before_by_date": {"assent": 0, "signature": 0},
                    "found_by": {"identifier": 0, "format variant": 0, "link holder": 0},
+                   # What bore out an identifier or format variant (queue 09 item 1).
+                   "confirmed_by": {"link": 0, "title": 0},
                    "not_checked": {}},
         "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
                       "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
@@ -678,9 +749,12 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                 if not dates.dated:
                     skip(counts["assent"], "the corpus index has no dates")
                     continue
-                entry, how = dates.amending(note, citing_work)
+                found = dates.amending(note, citing_work)
+                entry, how = found["entry"], found["how"]
                 if entry is None:
                     skip(counts["assent"], how)
+                    if "mismatch" in found:
+                        rows.append(row("identifier-mismatch", record, note, **found["mismatch"]))
                     continue
                 kind = "assent" if entry["kind"] == "act" else "signature"
                 made = iso_date((entry.get("dates") or {}).get("assent" if kind == "assent" else "signed"))
@@ -690,11 +764,15 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                 counts["assent"]["checked"] += 1
                 counts["assent"]["checked_against"][kind] += 1
                 counts["assent"]["found_by"][how] += 1
+                confirmed = found.get("confirmed_by")
+                if confirmed:
+                    counts["assent"]["confirmed_by"][confirmed] += 1
                 if when < made:
                     counts["assent"]["before"] += 1
                     counts["assent"]["before_by_date"][kind] += 1
+                    extra = {"amending_confirmed_by": confirmed} if confirmed else {}
                     rows.append(row(kind, record, note, amending_work_id=entry["work_id"],
-                                    amending_title=entry.get("title"), amending_found_by=how,
+                                    amending_title=entry.get("title"), amending_found_by=how, **extra,
                                     **{f"amending_{kind}_date": made.isoformat()}))
             # 3. Versions: one amended provision's dates, in document order.
             series: dict[str, list[tuple[datetime.date, dict]]] = {}

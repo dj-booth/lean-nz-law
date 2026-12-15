@@ -46,6 +46,7 @@
         "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
         "deletion-live": "a note records the provision's deletion, and the text has it in force",
         "deletion-missing": "a note records a deletion of a provision the text does not have",
+        "identifier-mismatch": "the note's identifier names a corpus instrument that neither its link nor its text names, so no date is compared",
         "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
         "signature": "the note's commencement date is before the amending instrument was signed"
       },
@@ -60,6 +61,10 @@
           "checked_against": {
             "assent": 0,
             "signature": 0
+          },
+          "confirmed_by": {
+            "link": 0,
+            "title": 0
           },
           "found_by": {
             "format variant": 0,

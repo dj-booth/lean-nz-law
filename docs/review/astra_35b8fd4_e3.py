@@ -136,7 +136,9 @@ class Claude:
 
     def note_view(self, record: dict, note: dict) -> dict:
         when = note_date(note)
-        entry, how = self.dates.amending(note)
+        # ``amending`` returns a dict since queue 09 item 1 (bug 1).
+        found = self.dates.amending(note)
+        entry, how = found["entry"], found["how"]
         out = {"holder": f"{record['ctx']}:{'/'.join(record['path'])}", "date": when.isoformat() if when else None,
                "amendment_date": note.get("amendment_date"),
                "with_effect": bool(re.search(r"with effect (?:on|from)", note.get("raw") or "")),

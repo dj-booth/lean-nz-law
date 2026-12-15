@@ -193,6 +193,136 @@ class ChainTests(unittest.TestCase):
                           "deletion-live": 1, "deletion-missing": 1, "not-monotone": 1})
 
 
+def bound_note(ident: str, provision: str, date: str, href: str, leg: str, identifier: str) -> str:
+    """A dated note whose link, amending-leg and identifier are chosen apart."""
+
+    return (f'<history-note id="{ident}"><amended-provision>{provision}</amended-provision>: '
+            f"<amending-operation>amended</amending-operation>, on <amendment-date>{date}</amendment-date>, by "
+            f'<amending-provision href="{href}">section 3</amending-provision> of the '
+            f"<amending-leg>{leg}</amending-leg> ({identifier}).</history-note>")
+
+
+def small_act(root: str, number: str, year: str, title: str, made: str, kind: str = "act") -> str:
+    date = "date.assent" if kind == "act" else "date.signed"
+    number_attr = "act.no" if kind == "act" else "sr.no"
+    return (f'<?xml version="1.0"?>\n<{kind} id="{root}" stage="in-force" {number_attr}="{number}" year="{year}" '
+            f'{date}="{made}" date.as.at="{made}"><cover><title>{title}</title></cover><body>'
+            f'<prov id="{root}1"><label>3</label><prov.body><subprov><para><text>Amends.</text></para></subprov>'
+            f"</prov.body></prov></body></{kind}>\n")
+
+
+# Queue 09 item 1, bug 1: an assent date bound by the identifier alone. The
+# Charities Amendment Act 2023 is 2023 No 34; one note writes "(2024 No 34)",
+# the number of another Act, while its link and its amending-leg name the
+# Charities Amendment Act. A regulation's "(2017 No 29)" is the Act-form number
+# of SR 2017/29, not the Outer Space and High-altitude Activities Act 2017.
+BINDING = f"""<?xml version="1.0"?>
+<act id="DLM800" stage="in-force" act.no="1" year="2010" date.assent="2010-03-01" date.as.at="2026-06-30">
+<cover><title>Binding Act 2010</title></cover><body>
+{prov("1", [bound_note("B11", "Section 1", "5 July 2024", "DLM8341", "Charities Amendment Act 2023", "2024 No 34")])}
+{prov("2", [bound_note("B21", "Section 2", "1 March 2024", "DLM9999",
+                       "Firearms Prohibition Orders Legislation Amendment Act 2024", "2024 No 34")])}
+{prov("3", [bound_note("B31", "Section 3", "1 March 2023", "DLM8341", "Charity Amendment Act 2023", "2023 No 34")])}
+{prov("4", [bound_note("B41", "Section 4", "1 March 2005", "DLM9998", "Prisoners’ and Victims’ Claims Act 2005",
+                       "2005 No 74")])}
+</body></act>
+"""
+
+REGULATION = f"""<?xml version="1.0"?>
+<regulation id="DLM900" stage="in-force" sr.no="3" year="2017" date.signed="2017-01-10" date.as.at="2020-01-01">
+<cover><title>Health Entitlement Cards Regulations 2017</title></cover><body>
+{prov("6", [bound_note("R61", "Regulation 6(3)", "1 April 2017", "DLM9997",
+                       "Health Entitlement Cards Amendment Regulations 2017", "2017 No 29")])}
+{prov("7", [bound_note("R71", "Regulation 7", "1 March 2017", "DLM9996",
+                       "Outer Space and High-altitude Activities Act 2017", "2017 No 29")])}
+{prov("8", [bound_note("R81", "Regulation 8", "1 February 2017", "DLM9995",
+                       "Health Entitlement Cards Amendment Regulations (No 2) 2017", "2017 No 5")])}
+</body></regulation>
+"""
+
+BINDING_CORPUS = (
+    ("act_public_2010_1_en_x.xml", BINDING),
+    ("secondary-legislation_pco-drafted_2017_3_en_x.xml", REGULATION),
+    ("act_public_2023_34_en_x.xml", small_act("DLM834", "34", "2023", "Charities Amendment Act 2023", "2023-08-01")),
+    ("act_public_2024_34_en_x.xml", small_act("DLM835", "34", "2024",
+                                              "Firearms Prohibition Orders Legislation Amendment Act 2024",
+                                              "2024-09-02")),
+    ("act_public_2005_74_en_x.xml", small_act("DLM836", "74", "2005", "Prisoners' and Victims' Claims Act 2005",
+                                              "2005-06-01")),
+    ("act_public_2017_29_en_x.xml", small_act("DLM837", "29", "2017",
+                                              "Outer Space and High-altitude Activities Act 2017", "2017-07-21")),
+    ("secondary-legislation_pco-drafted_2017_5_en_x.xml",
+     small_act("DLM838", "5", "2017", "Health Entitlement Cards Amendment Regulations (No 2) 2017", "2017-03-01",
+               kind="regulation")),
+)
+
+
+class IdentifierBindingTests(unittest.TestCase):
+    """Bug 1: a date is compared only with the instrument the note's own
+    evidence names. Its one identifier binds when its link's holder or its
+    text (the instrument's title) names the same instrument."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.corpus = corpus_of(*BINDING_CORPUS)
+        cls.act = parse_instrument(BINDING, "act_public_2010_1_en_x.xml", "pco")
+        cls.regulation = parse_instrument(REGULATION, "secondary-legislation_pco-drafted_2017_3_en_x.xml", "pco")
+        cls.rows, cls.summary = chain_checks([cls.act, cls.regulation], cls.corpus)
+
+    def by_note(self) -> dict:
+        return {row["note_id"]: row for row in self.rows if row.get("note_id")}
+
+    def test_an_identifier_the_notes_link_and_title_contradict_is_reported_not_bound(self):
+        # B11: "(2024 No 34)" names the Firearms Act (assented 2 September
+        # 2024), but the link is in the Charities Amendment Act 2023 and the
+        # amending-leg names it. Before the fix the note was "before assent".
+        row = self.by_note()["B11"]
+        self.assertEqual(row["check"], "identifier-mismatch")
+        self.assertEqual((row["note_identifier"], row["identifier_work_id"], row["identifier_title"],
+                          row["link_holder_work_id"], row["amending_leg"]),
+                         ("Act 2024 No 34", "act_public_2024_34",
+                          "Firearms Prohibition Orders Legislation Amendment Act 2024", "act_public_2023_34",
+                          "Charities Amendment Act 2023"))
+        self.assertNotIn("amending_assent_date", row)
+
+    def test_an_act_form_number_in_a_regulation_that_names_no_act_is_the_regulation(self):
+        # R61: "(2017 No 29)" in a regulation whose text names no Act of
+        # that number and whose link nothing holds is SR 2017/29, which the
+        # corpus lacks: not compared (it was compared with the Outer Space
+        # Act's assent before the fix). R81: "(2017 No 5)" names SR 2017/5 by
+        # its title: compared with its signature, a format variant.
+        rows = self.by_note()
+        self.assertNotIn("R61", rows)
+        self.assertEqual((rows["R81"]["check"], rows["R81"]["amending_work_id"], rows["R81"]["amending_found_by"],
+                          rows["R81"]["amending_confirmed_by"], rows["R81"]["amending_signature_date"]),
+                         ("signature", "secondary-legislation_pco-drafted_2017_5", "format variant", "title",
+                          "2017-03-01"))
+        assent = self.summary["checks"]["assent"]
+        self.assertEqual(assent["not_checked"],
+                         {"identifier-mismatch: the note's identifier names a corpus instrument that neither its link "
+                          "nor its text names": 1,
+                          "format variant: the secondary legislation of the note's Act-form number is outside the "
+                          "corpus": 1})
+
+    def test_the_identifier_binds_when_the_link_or_the_title_agrees(self):
+        # B21: identifier and title agree, the link is nowhere. B31: the
+        # link agrees, the title is written differently. B41: the title
+        # differs only by its apostrophes. R71: a regulation's note naming
+        # the Act by its title. Each is compared with that instrument.
+        rows = self.by_note()
+        self.assertEqual({note: (rows[note]["check"], rows[note]["amending_work_id"],
+                                 rows[note]["amending_confirmed_by"]) for note in ("B21", "B31", "B41", "R71")},
+                         {"B21": ("assent", "act_public_2024_34", "title"),
+                          "B31": ("assent", "act_public_2023_34", "link"),
+                          "B41": ("assent", "act_public_2005_74", "title"),
+                          "R71": ("assent", "act_public_2017_29", "title")})
+        assent = self.summary["checks"]["assent"]
+        self.assertEqual((assent["checked"], assent["found_by"], assent["confirmed_by"]),
+                         (5, {"identifier": 4, "format variant": 1, "link holder": 0}, {"link": 1, "title": 4}))
+        self.assertEqual(self.summary["findings_by_check"],
+                         {"assent": 4, "identifier-mismatch": 1, "signature": 1})
+
+
 def old_note(ident: str, text: str) -> str:
     return f'<history-note id="{ident}">{text}</history-note>'
 

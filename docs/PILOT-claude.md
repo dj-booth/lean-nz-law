@@ -2609,7 +2609,9 @@ are not Lean claims and not counted as faults.
      instrument's assent (an Act's `date.assent`) or signature (secondary
      legislation's `date.signed`). The amending instrument is the corpus
      work of the note's single identifier, or with none, the one corpus file
-     holding its amending-provision link. The corpus index now records each
+     holding its amending-provision link. (Since queue 09 item 1, below, an
+     identifier binds only when the link or the note's text bears it out.)
+     The corpus index now records each
      root's dates (`tools/corpus_index.py`, `dates`). Rebuilt, the index is
      otherwise identical to item 5's: same ids, history, works and file
      entries. All 2,992 Acts have an assent date. 5,422 of 5,898 secondary
@@ -4047,3 +4049,119 @@ document says "3,001 files" (item 6).
   09 brings to 8,890 files.
 
 These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 1: amendment-chain bugs
+
+AUDIT-7 found four bugs in the chain checks of queue 05 item 6 (above).
+Each fix has its own commit and a test that fails on the code before it.
+Counts are over the 8,890 corpus files. B0 is a fresh ingest, index and
+report at 88e0985. The committed `results/corpus/` files are regenerated
+once, after the four fixes.
+
+### Bug 1: an assent date bound by identifier alone
+
+Before this fix, a note's single identifier chose the amending instrument,
+and nothing else was looked at. The note's date was then compared with that
+instrument's assent or signature date. When the identifier in a note is
+wrong, as in "section 413 of the Criminal Procedure Act 2011 (2013 No 81)",
+the date was compared with an unrelated Act's assent.
+
+**The rule now** (`tools/nzlaw/chains.py`, `_Dates.amending`):
+
+- **Binding.** An identifier binds only when a second piece of evidence
+  bears it out. Either the note's amending-provision link has that
+  instrument as its one corpus holder (confirmed by link), or the
+  instrument's title is in the note's text (confirmed by title).
+- **Title matching.** Titles are compared after folding case, accents,
+  apostrophes and punctuation. So "Taxation Accrual Rules and Other
+  Remedial Matters) Act 1999", with a bracket missing, still names its Act.
+- **Format variant.** In a note of secondary legislation, "(YYYY No N)" is
+  also tried as SR or SL YYYY/N, under the same rule. This is the format
+  variant of queue 06 item 5.
+  - If that instrument is outside the corpus and the link has no corpus
+    holder, the note is not compared, and it is counted under its own
+    reason.
+  - There are 5 such notes: the "(2017 No 29)" notes in the Health
+    Entitlement Cards Amendment Regulations 2016.
+- **Outside the corpus.** An identifier whose instrument is outside the
+  corpus is "identifier outside the corpus", as before.
+- **New class.** Anything else is the new **identifier-mismatch** class. It
+  is a row in the findings, and no date is ever compared. The row gives:
+  - the note's identifier;
+  - the instrument it names, and that instrument's title;
+  - the link's holder;
+  - the note's amending-leg.
+- **Unchanged cases.**
+  - A note with no identifier is bound by its link's one holder.
+  - A note with several identifiers is not compared (bug 2 is about their
+    dates).
+
+**The audit's rows.** `docs/review/chain_binding.py` lists B0's assent and
+signature rows whose bound title is not in the note's full text, comparing
+with only case and accents folded. There are 13 assent rows and 1 signature
+row.
+
+- The audit's 13 are the 13 assent rows.
+- The log's 12 are those 13 less the Taxation Accrual note, whose title
+  lacks a bracket.
+- 5 are in the "(2017 No 29)" form.
+
+| Instrument, provision | Notes | Bound at B0 | What the note names | Now |
+|---|---|---|---|---|
+| Parole Regulations 2002 r 3 | DLM5445003 | Legal Services Amendment Act (No 2) 2013 | Criminal Procedure Act 2011 (2013 No 81); link in 2011 No 81 | identifier-mismatch |
+| Taxation Review Authorities Act 1994 ss 2, 13, 13A | LMS976287, LMS976651, LMS976666 | Firearms Prohibition Orders Legislation Amendment Act 2024 | Charities Amendment Act 2023 (2024 No 34); link in 2023 No 34 | identifier-mismatch (3) |
+| Tax Administration Act 1994 s 80 | LMS1019911 | Regulatory Systems (Economic Development) Amendment Act 2025 | Taxation (Annual Rates for 2023–24, …) Act 2024 (2025 No 11); link in 2024 No 11 | identifier-mismatch |
+| Evidence Act 2006 s 95 | LMS1617829, LMS1617830 | Secondary Legislation Confirmation Act 2026 | Crimes Legislation (Stalking and Harassment) Amendment Act 2025 (2026 No 72); link in 2025 No 72 | identifier-mismatch (2) |
+| Health Entitlement Cards Amendment Regulations 2016 r 4 | DLM7214916 to DLM7214920 | Outer Space and High-altitude Activities Act 2017 | Health Entitlement Cards Amendment Regulations 2017 (2017 No 29); no link | not compared: format variant, SR 2017/29 outside the corpus (5) |
+| Taxation (Simplification and Other Remedial Matters) Act 1998 s 64 | DLM433045 | Taxation (Accrual Rules and Other Remedial Matters) Act 1999 | the same Act, a bracket missing | assent, as before (confirmed by title) |
+| Court Martial Appeals Act 1953 s 1 | DLM1947600 | Courts-Martial Appeals Act Commencement Order 1955 | "Courts Martial Appeals Act Commencement Order 1955 (SR 1955/41)" | signature, as before (confirmed by title) |
+
+**The 52 identifier-mismatch rows** are listed in
+`results/review/chain-binding.json`.
+
+- 29 have a link into another instrument.
+- 22 have no link, and an amending-leg that names another instrument.
+- 1 has neither: Telecommunications (TSO, Broadband, and Other Matters)
+  Amendment Act 2011 s 2(2), DLM4193703. Its text is "an Order in Council
+  (SR 2011/302) having been made under section 36", which names the order
+  by number only.
+
+7 of the 52 were the assent rows above. At B0 the other 45 were compared
+with the date of the instrument their identifier names, and gave no
+finding.
+
+**Counts, B0 → now:**
+
+| | B0 | Now |
+|---|---:|---:|
+| notes compared | 150,788 | 150,731 |
+| found by identifier | 149,842 | 149,785 |
+| &nbsp;&nbsp;of which confirmed by link / by title | | 147,947 / 1,838 |
+| found by link holder | 946 | 946 |
+| not compared: identifier-mismatch / format variant outside the corpus | | 52 / 5 |
+| assent rows / signature rows | 255 / 3 | 243 / 3 |
+| findings | 1,485 | 1,525 |
+
+`docs/review/chain_diff.py` compares the two reports row by row:
+
+- 12 assent rows leave.
+- 52 identifier-mismatch rows arrive.
+- 246 assent and signature rows gain only the new field
+  `amending_confirmed_by`.
+
+`docs/review/summary_diff.py` compares two report summaries key by key.
+
+**Tests.** `IdentifierBindingTests` in `tests/test_chains.py` has three
+tests, and all three fail on the code before the fix:
+
+- An identifier contradicted by its link is a mismatch row, not an assent
+  row.
+- "(2017 No 29)" in a regulation:
+  - it is not compared when SR 2017/29 is outside the corpus;
+  - "(2017 No 5)", whose text names SR 2017/5 by its title, is compared
+    with that regulation's signature (a format variant).
+- Binding is confirmed by title (an apostrophe folded) and by link, and the
+  counts are checked.
+
+`results/fixtures/report.json` gains the new check's text and the
+`confirmed_by` counts (link 0, title 0).
