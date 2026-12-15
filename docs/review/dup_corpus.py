@@ -5,7 +5,7 @@ Review evidence for AUDIT-3 item 4 and AUDIT-4 item 1 (the corpus counts in
 advice.
 
 Usage (repo root):
-  python3 docs/review/dup_corpus.py CORPUS_XML_DIR OUT.json [--limit N]
+  python3 docs/review/dup_corpus.py CORPUS_XML_DIR OUT.json [--limit N] [--commit SHA]
 
 Reads every `*.xml` under CORPUS_XML_DIR (recursively; files only, no
 network), one file at a time, and runs `nzlaw.faults.duplicate_labels` on
@@ -26,22 +26,43 @@ the file, plus the refused files. It holds names and ids, no XML. For the
 live rows, `where` is a rough location read from the numbering scope
 (form, preamble, table cell, schedule, body). It only locates a pattern;
 it does not decide whether a number is wrong.
+
+`--commit SHA` runs the parser and check of an earlier commit of this
+repository instead of the working tree's: its `tools/` is taken with
+`git archive` into a temporary folder (nothing is checked out). Code from
+before the gate (53123f5) has no `vocabulary` switch, so every file it
+reads counts as admitted. With `--commit c88297e` this gives the 1,134
+rows and 412 live rows that `docs/PILOT-claude.md` gives under AUDIT-3
+item 4 (see `note_mark_155.py`).
 """
 
 from __future__ import annotations
 
 import argparse
 import collections
+import importlib
+import io
 import json
+import subprocess
 import sys
+import tarfile
+import tempfile
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
 
-from nzlaw.faults import DUPLICATE_KINDS, duplicate_labels  # noqa: E402
-from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
+
+def pipeline_tools(commit: str | None, folder: str) -> Path:
+    """The `tools/` folder to import: the working tree's, or COMMIT's."""
+
+    if commit is None:
+        return ROOT / "tools"
+    archive = subprocess.run(["git", "-C", str(ROOT), "archive", commit, "tools"],
+                             check=True, capture_output=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(folder, filter="data")
+    return Path(folder) / "tools"
 
 
 def where(row: dict) -> str:
@@ -59,24 +80,26 @@ def where(row: dict) -> str:
     return "body"
 
 
-def read(path: Path) -> tuple[dict | None, bool, str | None]:
+def read(path: Path, parse_xml) -> tuple[dict | None, bool, str | None]:
     """``(document, admitted by the gate, refusal)``."""
 
     raw = path.read_text(encoding="utf-8")
     try:
-        return parse_instrument(raw, path.name, "pco"), True, None
-    except UnknownMarkup as error:
-        if error.reason != "unseen-markup":
-            return None, False, f"{error.reason}: {str(error)[:160]}"
+        return parse_xml.parse_instrument(raw, path.name, "pco"), True, None
+    except parse_xml.UnknownMarkup as error:
+        # No reason: code from before the gate, which has no second try.
+        reason = getattr(error, "reason", None)
+        if reason != "unseen-markup":
+            return None, False, f"{reason or 'refused'}: {str(error)[:160]}"
     try:
-        return parse_instrument(raw, path.name, "pco", vocabulary=False), False, None
-    except UnknownMarkup as error:
+        return parse_xml.parse_instrument(raw, path.name, "pco", vocabulary=False), False, None
+    except parse_xml.UnknownMarkup as error:
         return None, False, f"{error.reason}: {str(error)[:160]}"
 
 
-def totals(rows: list[dict]) -> dict:
+def totals(rows: list[dict], kinds_in_order: tuple[str, ...]) -> dict:
     kinds = collections.Counter(row["kind"] for row in rows)
-    return {"rows": len(rows), "by_kind": {kind: kinds.get(kind, 0) for kind in DUPLICATE_KINDS}}
+    return {"rows": len(rows), "by_kind": {kind: kinds.get(kind, 0) for kind in kinds_in_order}}
 
 
 def main() -> None:
@@ -84,7 +107,16 @@ def main() -> None:
     parser.add_argument("corpus", type=Path, help="directory of corpus XML (read recursively)")
     parser.add_argument("out", type=Path, help="JSON file for every row (write it outside the repository)")
     parser.add_argument("--limit", type=int, default=0, help="read only the first N files (for a quick look)")
+    parser.add_argument("--commit", help="use this commit's tools/ (git archive) instead of the working tree's")
     args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as folder:
+        sys.path.insert(0, str(pipeline_tools(args.commit, folder)))
+        faults = importlib.import_module("nzlaw.faults")
+        parse_xml = importlib.import_module("nzlaw.parse_xml")
+        run(args, faults, parse_xml)
+
+
+def run(args: argparse.Namespace, faults, parse_xml) -> None:
     start = time.time()
     files = sorted(args.corpus.rglob("*.xml"))
     if args.limit:
@@ -93,24 +125,25 @@ def main() -> None:
     refused: list[list[str]] = []
     admitted_files = 0
     for path in files:
-        document, admitted, refusal = read(path)
+        document, admitted, refusal = read(path, parse_xml)
         if document is None:
             refused.append([path.name, refusal or ""])
             continue
         admitted_files += admitted
-        for row in duplicate_labels([document]):
+        for row in faults.duplicate_labels([document]):
             row["file"] = path.name
             row["admitted"] = admitted
             if row["kind"] == "live":
                 row["where"] = where(row)
             rows.append(row)
     summary = {
+        "code": args.commit or "working tree",
         "files": len(files),
         "read_with_the_gate_off": len(files) - len(refused),
         "admitted_by_the_gate": admitted_files,
         "refused_even_with_the_gate_off": len(refused),
-        "all_read_files": totals(rows),
-        "gate_admitted_files": totals([row for row in rows if row["admitted"]]),
+        "all_read_files": totals(rows, faults.DUPLICATE_KINDS),
+        "gate_admitted_files": totals([row for row in rows if row["admitted"]], faults.DUPLICATE_KINDS),
         "live_rows_by_where": dict(collections.Counter(row["where"] for row in rows if row["kind"] == "live")),
         "files_with_live_rows": len({row["file"] for row in rows if row["kind"] == "live"}),
         "seconds": round(time.time() - start),

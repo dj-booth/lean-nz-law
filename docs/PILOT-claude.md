@@ -601,11 +601,48 @@ The groups AUDIT-A2 hand-checked:
 | Rua Kēnana 2019 s 8 | untagged parallel text | `parallel-text`, 1 row |
 | Public Bodies Leases Act 1969 Sch 1 cl 17 | undetermined (alternatives) | live, 1 row (`alternatives` after the cross-review fix, last section) |
 
-The 412 live rows are not triaged yet. By rough class: 155 in 37 files
-have a note-mark label ("*1", "†3": markers on form fields, not list
-numbers); 73 in 17 files sit in forms; 87 in 33 files in schedules; 90 in
-34 files in the body; 4 in one preamble; and 3 in one table cell. Some of
-the body rows come from markup the pilot does not have. For example, the
+This item did not triage the 412 live rows. Astra's review of this commit
+did (codex/astra-tooling `docs/astra/REVIEW-CLAUDE-fcf050a.md`,
+"Classification of live rows"; `results/astra/review-claude-fcf050a.json`,
+`duplicates.causes`), and this report uses its classes. Each row gets the
+first class that matches, in this order:
+
+| Class | Rows | Files |
+|---|---:|---:|
+| note-mark: the label begins with an asterisk or dagger, or is a checkbox, bullet or dash used alone | 148 | 33 |
+| form: any member is in a form | 74 | 18 |
+| explanatory note: any member is in an `explnote` | 44 | 5 |
+| schedule: any member is in a schedule | 95 | 36 |
+| body: every member is in the body | 44 | 28 |
+| other | 7 | 2 |
+| **total** | **412** | |
+
+AUDIT-4 item 1 below puts the same note-mark predicate in the code. A
+class says where a pattern is. It does not decide whether a number is
+wrong.
+
+An earlier version of this paragraph gave a rough split of its own, with
+155 note-mark rows in 37 files. That figure is withdrawn. It came from a
+scratch script that was not committed, whose rule counted a label as a
+note mark if it had any character other than an ASCII letter, digit, dot
+or space. On the same 412 rows, that rule finds Astra's 148 and 7 more
+that are numbers, not marks. Five are quoted (“(a) once, and “1 to “4 in
+one schedule) and two are bracketed ((ii) and i)). 148 + 7 = 155. The
+rule is now in `docs/review/note_mark_155.py`, so this can be checked:
+
+```
+python3 docs/review/dup_corpus.py ~/lean-nz-law-context/corpus/xml <scratch>/dup-c88297e.json --commit c88297e
+python3 docs/review/note_mark_155.py <scratch>/dup-c88297e.json
+```
+
+The first command runs this item's code (c88297e) over the corpus: 1,134
+rows, 412 live in 112 files, as above. The second gives the whole
+withdrawn split back (155 in 37 files with a "note-mark label", 90 in 34
+in the body, 87 in 33 in schedules, 73 in 17 in forms, 4 in one preamble
+and 3 in one table cell). Then it compares the two rules: 148 rows in 33
+files under Astra's, none that the rough rule misses, and the 7 above.
+
+Some rows come from markup the pilot does not have. For example, the
 Overseas Investment Amendment Regulations 2018 explanatory note (`explnote`)
 numbers its paragraphs 1–54, and they collide with regulations 1–21.
 `explnote` is one of the 54 elements Astra found outside the pilot, and
@@ -1216,6 +1253,15 @@ cell. Only 31 are in files the gate admits (16 files).
 So no true duplicate is lost, and the rule removes the marker class
 without touching numbers.
 
+Astra later changed one verdict (codex/astra-tooling 86a11e0, its brief 5:
+"Reclassify #137 (SR 1999/238, `*1`) as a tool error, to match #105").
+The Extradition Regulations 1999 `*1` is a form marker like the Oranga
+Tamariki Rules' one. Astra's 20 verdicts are now 6 true duplicates, 12
+tool errors and 2 undetermined. Of the 12 tool errors, 5 are no longer
+`live` here (4 `note-mark`, 1 `unlabelled`) and 7 stay `live`. Astra's
+4e3f1b3 review gives the same split. This code already had #137 as
+`note-mark`, so no kind changes.
+
 ### Tests
 
 - `test_astra_m27_to_m30_language_and_cascade` runs Astra's own probe
@@ -1635,7 +1681,9 @@ error of this kind.
   `unlabelled` row, the example given under item 1.
 - **Astra's 20 hand-checked groups:** the 6 true duplicates stay `live`.
   Of the 11 tool errors, 5 are no longer live (the Local Legislation Act
-  1932–33 s 30 lists now). The 6 left are the Law Reform Act 1936
+  1932–33 s 30 lists now). With Astra's later reclassification of #137
+  (the Extradition Regulations 1999 `*1`, a `note-mark` here, see item 1)
+  that is 6 of 12. The 6 left are the Law Reform Act 1936
   long-title list, the Māori Television Service recitals, the Building
   Regulations "Clause" labels, the National Provident Fund order's
   (a)s, the Employment Court "To" lines and the Overseas Investment 2018
