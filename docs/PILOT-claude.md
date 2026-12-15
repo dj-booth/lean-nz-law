@@ -1907,4 +1907,19 @@ Reruns at 3a6ed75 (the pipeline is unchanged since 90d364f):
 | `or_exact.py` | the corpus | 8,890 files, 7 marked, the same 7 |
 | `m13_real.py` | Crimes Act, corpus index | amendment faults 0 → 1, the dangling link named by "(2019 No 4)" |
 
+## Queue 05 item 1: the ITA split, checked against 1edf99b
+
+The split landed in the 03 run (fdaadd5, 3a17c73), so it was not redone.
+Its acceptance points were checked with `docs/review/split_accept.py`. The
+script generates the pilot's Lean from one normalized folder twice: with
+the generator at 1edf99b, from `git archive`, and with this tree's.
+
+| Acceptance point | Result |
+|---|---|
+| The same IntRef and ExtRef rows | 29,645 IntRef and 2,085 ExtRef rows (2,045 distinct), the same multisets, keyed by citing instrument |
+| Theorem statements a superset of 1edf99b's 386 | 386 and 386: every statement is the same (the split adds modules, not theorems) |
+| `Gen/Data` byte-identical | 25 of 25 files |
+| No new `sorry`, `axiom` or `native_decide` | none in the 57 generated files |
+| ≤ 4 GB per module on Linux | not measured: no Linux machine. On this Mac the largest part is 1,698 MB (3a17c73) or 1,610 MB (42db77e). At AUDIT-5's 1.47 ratio that is about 2.4 to 2.5 GB, an estimate |
+
 These are structural checks, not legal advice.
