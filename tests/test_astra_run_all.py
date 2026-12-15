@@ -45,15 +45,24 @@ class OfflineSuiteTests(unittest.TestCase):
                 extract(None, self.path / "other", [rev], self.path)
 
     def test_skips_only_for_missing_inputs(self):
-        for archives in (None, self.path):
+        empty = ["--archives", str(self.path)]
+        for flags, expected in [([], 0), (["--strict"], 1), (empty, 0), ([*empty, "--strict"], 1)]:
             log = StringIO()
-            with patch.object(run_all, "ROOT", self.path), patch.object(run_all, "check") as check, \
+            with self.subTest(flags=flags), patch.object(sys, "argv", ["run_all.py", ".", *flags]), \
+                    patch.object(run_all, "ROOT", self.path), patch.object(run_all, "check") as check, \
                     redirect_stdout(log):
-                self.assertEqual(run_all.suite(None, None, archives), 0)
+                self.assertEqual(run_all.main(), expected)
                 self.assertEqual(check.call_count, 6)
             for name, keys in run_all.NEEDS.items():
                 self.assertIn(f'SKIPPED {name} needs pinned tree {", ".join(keys)}', log.getvalue())
             self.assertIn("6 of 18 passed, 0 failed, 12 skipped", log.getvalue())
+
+    def test_strict_complete_suite(self):
+        with patch.object(run_all, "availability", return_value="available"), \
+                patch.object(run_all, "check") as check, redirect_stdout(StringIO()) as log:
+            self.assertEqual(run_all.suite(None, None, self.path, strict=True), 0)
+        self.assertEqual(check.call_count, 18)
+        self.assertIn("18 of 18 passed, 0 failed, 0 skipped", log.getvalue())
 
     def test_bad_tree_and_child_failure_cannot_skip(self):
         (self.path / revision("79fb26a")).mkdir()

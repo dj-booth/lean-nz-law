@@ -23,9 +23,18 @@ From an export of Astra with no .git, set C to the corpus directory containing m
 ```sh
 python3 -B tools/verify/run_all.py "$C" --pilot-xml "$P/xml" --archives "$T/trees"
 python3 -B tools/verify/run_all.py "$C" --pilot-xml "$P/xml"
+python3 -B tools/verify/run_all.py "$C" --pilot-xml "$P/xml" --archives "$T/trees" --strict
 ```
 
-Every command has a PASS, FAIL or SKIPPED line. Exit status is nonzero for any failure. Check the final skip count to distinguish a complete replay from a partial one. A missing pin produces a named skip. A supplied tree with changed contents fails its dependent checks. Each of the nine earlier revision-based tools also accepts `--archives` directly.
+Every command has a PASS, FAIL or SKIPPED line. A missing pin produces a named skip. A supplied tree with changed contents fails its dependent checks. Each of the nine earlier revision-based tools also accepts `--archives` directly.
+
+Use `--strict` (added in ASTRA11) when a complete replay is required. The flag changes only the exit code. Both modes run all available checks and print the same summary.
+
+| Result | Default exit | Exit with `--strict` |
+|---|---:|---:|
+| All 18 pass | 0 | 0 |
+| One or more skips, no failures | 0 | 1 |
+| Any failure | 1 | 1 |
 
 | Tool group | Pins or inputs |
 |---|---|

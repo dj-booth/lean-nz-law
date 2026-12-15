@@ -118,7 +118,7 @@ def check(name, tmp, corpus, pilot, archives):
         verify(*args)
 
 
-def suite(corpus, pilot, archives, jobs=1):
+def suite(corpus, pilot, archives, jobs=1, *, strict=False):
     pins = {rev[:7]: availability(ROOT, archives, rev) for rev in PINS}
 
     def group(names):
@@ -148,7 +148,7 @@ def suite(corpus, pilot, archives, jobs=1):
         totals = sum(pool.map(group, GROUPS), Counter())
     print(f'{totals["PASS"]} of {sum(totals.values())} passed, {totals["FAIL"]} failed, '
           f'{totals["SKIPPED"]} skipped')
-    return int(bool(totals["FAIL"]))
+    return int(totals["FAIL"] > 0 or (strict and totals["SKIPPED"] > 0))
 
 
 def main():
@@ -157,6 +157,7 @@ def main():
     ap.add_argument("--pilot-xml", type=Path, help="default pilot/xml beside the corpus")
     ap.add_argument("--archives", type=Path, help="use only this directory of pre-exported full commit trees")
     ap.add_argument("--jobs", type=int, default=1, help="independent groups to run concurrently")
+    ap.add_argument("--strict", action="store_true", help="exit 1 on skips as well as failures")
     ap.add_argument("--list", action="store_true", help="list each check and its full commit pins")
     args = ap.parse_args()
     if args.list:
@@ -168,7 +169,8 @@ def main():
         ap.error("supply the corpus directory and a positive job count")
     corpus = args.corpus.resolve()
     pilot = (args.pilot_xml or corpus.parent / "pilot/xml").resolve()
-    return suite(corpus, pilot, args.archives.resolve() if args.archives else None, args.jobs)
+    return suite(corpus, pilot, args.archives.resolve() if args.archives else None, args.jobs,
+                 strict=args.strict)
 
 
 if __name__ == "__main__":
