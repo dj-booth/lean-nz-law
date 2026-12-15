@@ -1,127 +1,127 @@
 {
  "notice": "Structural checks only, not legal advice.",
- "instruments": 8889,
+ "instruments": 8890,
  "instruments_by_kind": {
   "act": 2992,
-  "regulation": 5897
+  "regulation": 5898
  },
- "modules_generated": 17794,
- "modules_recorded": 17794,
- "results_superseded_by_a_rerun": 2,
+ "modules_generated": 17796,
+ "modules_recorded": 17796,
+ "results_superseded_by_a_rerun": 0,
  "phases": {
   "acts": {
    "jobs": [
     0,
-    6425
+    6426
    ],
-   "data_modules": 3421,
-   "data_modules_of_other_kinds": 429,
+   "data_modules": 3422,
+   "data_modules_of_other_kinds": 430,
    "check_modules": 3005,
-   "rc_0": 6426,
-   "wall_s": 3503.5
+   "rc_0": 6427,
+   "wall_s": 2461.1
   },
   "secondary": {
    "jobs": [
-    6426,
-    17793
+    6427,
+    17795
    ],
    "data_modules": 5468,
    "data_modules_of_other_kinds": 0,
-   "check_modules": 5900,
-   "rc_0": 11368,
-   "wall_s": 3575.1
+   "check_modules": 5901,
+   "rc_0": 11369,
+   "wall_s": 3085.0
   }
  },
  "outcomes": {
   "check | act | rc 0": 2992,
-  "check | regulation | rc 0": 5897,
+  "check | regulation | rc 0": 5898,
   "check-part | act | rc 0": 13,
   "check-part | regulation | rc 0": 3,
   "data | act | rc 0": 2992,
-  "data | regulation | rc 0": 5897
+  "data | regulation | rc 0": 5898
  },
  "failures": [],
  "failure_count": 0,
- "instruments_fully_checked": 8889,
+ "instruments_fully_checked": 8890,
  "instruments_fully_checked_by_kind": {
   "act": 2992,
-  "regulation": 5897
+  "regulation": 5898
  },
  "claims_in_fully_checked_instruments": {
-  "IntRef": 207512,
-  "ExtRef": 190931
+  "IntRef": 208621,
+  "ExtRef": 191965
  },
  "claims_generated": {
-  "IntRef": 207512,
-  "ExtRef": 190931
+  "IntRef": 208621,
+  "ExtRef": 191965
  },
  "top_peak_rss_mb": [
   {
    "path": "Gen/Check/Dlm147087",
    "title": "Oranga Tamariki Act 1989",
-   "peak_rss_mb": 1889,
-   "wall_s": 12.2
+   "peak_rss_mb": 2073,
+   "wall_s": 10.0
   },
   {
    "path": "Gen/Check/Dlm6292900",
    "title": "Financial Markets Conduct Regulations 2014",
-   "peak_rss_mb": 1823,
-   "wall_s": 10.6
+   "peak_rss_mb": 1853,
+   "wall_s": 10.2
   },
   {
    "path": "Gen/Check/Lms170674",
    "title": "Education and Training Act 2020",
-   "peak_rss_mb": 1783,
-   "wall_s": 12.3
-  },
-  {
-   "path": "Gen/Check/Dlm2136500",
-   "title": "Search and Surveillance Act 2012",
-   "peak_rss_mb": 1760,
-   "wall_s": 9.8
+   "peak_rss_mb": 1807,
+   "wall_s": 10.2
   },
   {
    "path": "Gen/Check/Dlm142994",
    "title": "Family Court Rules 2002",
-   "peak_rss_mb": 1737,
-   "wall_s": 7.8
+   "peak_rss_mb": 1789,
+   "wall_s": 8.0
   },
   {
-   "path": "Gen/Check/Dlm1512300/Part3",
-   "title": "Income Tax Act 2007",
-   "peak_rss_mb": 1653,
-   "wall_s": 12.1
-  },
-  {
-   "path": "Gen/Check/Dlm6783102/Part1",
-   "title": "Social Security Act 2018",
-   "peak_rss_mb": 1565,
-   "wall_s": 9.6
-  },
-  {
-   "path": "Gen/Check/Dlm1512300/Part4",
-   "title": "Income Tax Act 2007",
-   "peak_rss_mb": 1556,
-   "wall_s": 8.5
+   "path": "Gen/Check/Dlm2136500",
+   "title": "Search and Surveillance Act 2012",
+   "peak_rss_mb": 1733,
+   "wall_s": 8.3
   },
   {
    "path": "Gen/Check/Dlm1400100",
    "title": "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009",
-   "peak_rss_mb": 1532,
-   "wall_s": 12.4
+   "peak_rss_mb": 1732,
+   "wall_s": 10.2
+  },
+  {
+   "path": "Gen/Check/Lms1035805",
+   "title": "Planning Act 2026",
+   "peak_rss_mb": 1620,
+   "wall_s": 8.3
+  },
+  {
+   "path": "Gen/Check/Dlm1512300/Part3",
+   "title": "Income Tax Act 2007",
+   "peak_rss_mb": 1528,
+   "wall_s": 9.9
   },
   {
    "path": "Gen/Check/Dlm7309400",
    "title": "Health and Safety at Work (Hazardous Substances) Regulations 2017",
-   "peak_rss_mb": 1521,
-   "wall_s": 7.5
+   "peak_rss_mb": 1500,
+   "wall_s": 7.6
+  },
+  {
+   "path": "Gen/Check/Dlm6783102/Part0",
+   "title": "Social Security Act 2018",
+   "peak_rss_mb": 1494,
+   "wall_s": 8.5
   }
  ],
- "total_wall_s": 7078.6,
+ "total_wall_s": 5546.1,
  "forbidden_words_files": [],
  "stopped": {
   "next_job": null,
-  "of": 17794,
+  "of": 17796,
   "phase": "all",
   "complete": true
  }

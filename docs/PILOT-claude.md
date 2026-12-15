@@ -2379,7 +2379,8 @@ Where it stopped:
 
 ### Results
 
-From `results/corpus/lean-build-summary.json`:
+From `results/corpus/lean-build-summary.json` as committed then. Queue 09
+item 5 (below) replaced it with the 8,890-file build.
 
 - **Every module rc 0.** All 17,794 modules returned 0. None was killed by
   the memory guard, none timed out and none was skipped. So there is no
@@ -2396,7 +2397,10 @@ From `results/corpus/lean-build-summary.json`:
   `lean-build-summary.json` recorded 190,931 (14,035 unverified) until
   queue 09 item 5 rebuilt the corpus at 8,890 files, with 191,965 claims.
 - **Wall time.** The 17,794 `lean` processes, run one at a time, took
-  7,077.8 s of wall time (1 h 58 min) and 5,094.0 s of CPU. The median
+  7,077.8 s of wall time (1 h 58 min) and 5,094.0 s of CPU. These totals
+  count the first row of the two modules built again. Counted by the latest
+  row, as the summary counts, they are 7,078.6 s and 5,094.2 s
+  (`docs/review/build_ledger.py`, queue 09 item 5). The median
   module took 0.3 s and 39 took over 5 s. Generation and the runner's own
   overhead are not included. Other Python work ran on the machine at the
   same time (never a second `lean`). So the slowest walls include waiting:
@@ -5725,6 +5729,166 @@ SR 2016/225 is a Māori-language instrument, but it is not one of Astra's
 
 These are structural checks, not legal advice.
 
+### The full-corpus Lean build
+
+`docs/review/bench_corpus.py`, unchanged since 85be3cf, built the corpus
+again at 8,890 files. It used the same `Lean` runner as before: the real
+`lean` binary, one process at a time, each killed past 6,144 MB resident or
+after 1,800 s.
+
+**The sources.** They were generated at the start of the build from item
+3's normalized corpus and its id index, with 75225b5's code (item 4). Item 6
+and queue 10 item 4 then changed the code, but neither changes a generated
+file. The current code (`tools/` is unchanged since 875ed88) generated the
+corpus again, from item 6's normalized corpus and index:
+
+- `bench_corpus.py NORM GEN_NOW --check-against BUILD/proj/Gen` prints
+  `Gen files: 17796 here, 17796 there, 0 differ or missing`;
+- the census and `NzLaw/Checked.lean` are byte-identical.
+
+So the build checks what HEAD generates.
+
+The 8,890 instruments are 2,992 Acts and 5,898 secondary instruments. They
+make 17,796 modules: a data module and a check module per instrument, plus
+16 check parts (13 in Acts, 3 in regulations). Acts come first:
+
+| Phase | Jobs | Data modules | Check modules | rc 0 | Lean wall time |
+|---|---|---:|---:|---:|---:|
+| Acts | 0 to 6,426 | 3,422: the 2,992 Acts and the 430 secondary instruments they cite | 3,005: 2,992 and 13 parts | 6,427 | 2,461.1 s |
+| secondary | 6,427 to 17,795 | 5,468 | 5,901: 5,898 and 3 parts | 11,369 | 3,085.0 s |
+
+The 430th secondary instrument the Acts cite is the High Court Rules 2016
+(SR 2016/225), cited by 61 Acts. So its data module is built with the Acts.
+
+Where it stopped:
+
+- **Run 1** had a 1.6-hour limit. It stopped cleanly and printed: `stopped:
+  --max-hours 1.6 reached before job 17735 of 17796
+  (Gen/Check/Dlm7324100)`. By then every Acts job was done (6,427). So were
+  all 5,468 secondary data modules and 5,840 of the 5,901 secondary check
+  modules. No module had failed.
+- **Run 2** resumed from the ledger (`build.jsonl`) at job 17,735. It did
+  the other 61: the 58 largest secondary check modules and the 3 regulation
+  parts. Then it recorded the run complete.
+- No module was built twice (`results_superseded_by_a_rerun`: 0).
+
+### Results
+
+From `results/corpus/lean-build-summary.json`, now this build's:
+
+- **Every module rc 0.** All 17,796 modules returned 0. None was killed by
+  the memory guard, none timed out and none was skipped, so there is no
+  failure to name.
+- **All 8,890 instruments fully checked** (2,992 Acts, 5,898 regulations),
+  meaning every check module and part returned 0.
+- **Kernel claims.** There are 208,621 `IntRef` and 191,965 `ExtRef`
+  claims, all the claims generated. They are the census of "The ExtRef
+  claims, reconciled" (above).
+- **The new instrument and the struck-out module**, both named by the
+  brief:
+  - The High Court Rules 2016 (SR 2016/225) make 1,416 `IntRef` and 644
+    `ExtRef` claims. Their data module returned 0 (1.1 s, 398 MB), and so
+    did their check module (7.4 s, 1,462 MB).
+  - The 8,889-file build had to build the Extradition Regulations 1999's
+    check module (`Gen/Check/Dlm289932`) again after 5fcdf53. Here it was
+    built from HEAD's sources with the rest: rc 0, 0.4 s, 364 MB, 3
+    `IntRef` and 102 `ExtRef` claims.
+- **Wall time.** `docs/review/build_ledger.py` gives the totals. The 17,796
+  `lean` processes took 5,546.1 s of wall time (1 h 32 min) and 4,396.5 s
+  of CPU. The median module took 0.2 s and 40 took over 5 s; the slowest
+  three took 10.2 s each. On the slowest modules, wall and CPU agree to
+  within half a second, so there was little waiting. Beside the build ran
+  only short Python checks, about three minutes together: the source
+  comparison above, and `census_diff.py` and `non_operative_claims.py`
+  below. Generation and the runner's own overhead are not included: run 1
+  took 5,797 s in all and run 2 took 116 s.
+- **No `sorry`, `axiom` or `native_decide`** outside comments in any of
+  the 17,796 generated files.
+- **Memory.** Run 1's largest process, at 3,226 MB, was the Python one
+  that generates the sources and runs the build. No `lean` process went
+  above 2,073 MB.
+
+The ten largest peaks (macOS `ru_maxrss`):
+
+| Module | Instrument | Peak RSS | Wall |
+|---|---|---:|---:|
+| Gen/Check/Dlm147087 | Oranga Tamariki Act 1989 | 2,073 MB | 10.0 s |
+| Gen/Check/Dlm6292900 | Financial Markets Conduct Regulations 2014 | 1,853 MB | 10.2 s |
+| Gen/Check/Lms170674 | Education and Training Act 2020 | 1,807 MB | 10.2 s |
+| Gen/Check/Dlm142994 | Family Court Rules 2002 | 1,789 MB | 8.0 s |
+| Gen/Check/Dlm2136500 | Search and Surveillance Act 2012 | 1,733 MB | 8.3 s |
+| Gen/Check/Dlm1400100 | Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009 | 1,732 MB | 10.2 s |
+| Gen/Check/Lms1035805 | Planning Act 2026 | 1,620 MB | 8.3 s |
+| Gen/Check/Dlm1512300/Part3 | Income Tax Act 2007 | 1,528 MB | 9.9 s |
+| Gen/Check/Dlm7309400 | Health and Safety at Work (Hazardous Substances) Regulations 2017 | 1,500 MB | 7.6 s |
+| Gen/Check/Dlm6783102/Part0 | Social Security Act 2018 | 1,494 MB | 8.5 s |
+
+The largest peak is about a third of the 6,144 MB guard.
+
+Peaks move from one build to the next by more than the claims explain. Of
+the 17,794 modules both builds made, 14,894 peaked lower than in the
+8,889-file build and 342 higher. The Taxation (International Taxation, Life
+Insurance, and Remedial Matters) Act 2009 is one of the higher ones: its
+claim counts did not change, yet it peaked at 1,532 MB before and 1,732 MB
+now. The Oranga Tamariki Act 1989 gained one `ExtRef` claim and went from
+1,889 MB to 2,073 MB.
+
+### What changed since the 8,889-file build
+
+`docs/review/census_diff.py` compares, instrument by instrument, this
+build's census with the census of the 8,889-file build (the build
+`lean-build-summary.json` recorded until now):
+
+| | `IntRef` | `ExtRef` | Modules |
+|---|---:|---:|---:|
+| the 8,889-file build | 207,512 | 190,931 | 17,794 |
+| SR 2016/225, the High Court Rules 2016 (read since 2078856) | +1,416 | +644 | +2 |
+| claims in 97 other instruments on the High Court Rules | | +463 | |
+| non-operative matter (39efc2b), in 21 and in 12 instruments | −307 | −73 | |
+| **this build** | **208,621** | **191,965** | **17,796** |
+
+- **The High Court Rules.** With `--gen`, the script counts the `ExtRef`
+  claims, in every generated check module, on an instrument the newer build
+  added. 464 claims, in 98 check modules, are on the High Court Rules:
+  - 463 are in 97 other instruments, which now import its data module.
+    While SR 2016/225 was refused, those references were unverified.
+  - 1 is in the Rules themselves, counted in their 644.
+- **Non-operative matter.** `docs/review/non_operative_claims.py` reads
+  each instrument's non-operative matter alone, as the report's
+  `non_operative_view` does, and resolves it with the build's index. Read
+  as host, the matter would make 307 `IntRef` and 74 `ExtRef` claims, none
+  of them on the High Court Rules. Instrument by instrument, each change in
+  this row equals what that instrument's non-operative matter would claim,
+  with one exception: the 74th `ExtRef`, the struck-out `extref` in form EA
+  4 of the Extradition Regulations 1999 (`schSchedule#form:EA 4` →
+  DLM294857). 5fcdf53 had already taken that one out of the host before the
+  8,889-file census (queue 05 item 4, above).
+  The 307 are item 7's 307 non-operative `intref`. The 73 are item 7's 65
+  `extref` and 11 `leg-title`, less the 2 unverified and the struck-out
+  one.
+- No other change since then moves a claim count.
+
+**The 8,889-file build's times, recounted.** `build_ledger.py` on that
+build's ledger reproduces the queue 05 item 4 figures: median 0.3 s, 39
+modules over 5 s, and the Food Act 2014's 21.5 s of wall for 7.6 s of CPU.
+Its totals are 7,078.6 s of wall and 5,094.2 s of CPU when each module is
+counted by its latest row, as the summary counts. The text there gives
+7,077.8 s and 5,094.0 s, which count the first row of the two modules built
+again. It now says so.
+
+### Gates (the build)
+
+- Tests: 429 pass.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts, peak
+  RSS 1,670 MB (the Income Tax Act 2007). Gen, `NzLaw/Checked.lean` and the
+  census are identical to the queue 10 item 4 bench's.
+- No code under `tools/` changed. This part adds three scripts under
+  `docs/review/` (`build_ledger.py`, `census_diff.py`,
+  `non_operative_claims.py`), the new `lean-build-summary.json`, and this
+  text.
+
+These are structural checks, not legal advice.
+
 ## The scripts behind this queue's claims
 
 Each claim in the sections above that is not a test or a report count rests
@@ -5741,5 +5905,9 @@ on a committed script under `docs/review/`:
 | `typo_without_fold.py` | queue 10 item 4: the binding test fails with titles compared as before (rc 0 when it fails) |
 | `result_strings.py` | queue 10 item 7 (README): the longest string in any committed JSON result is 760 characters, a history note; the chain rows (`.jsonl.gz`) keep at most 240 characters of a note |
 | `extref_census.py` | queue 09 item 5: 170,471 + 35,103 − 13,608 − 1 = 191,965 `ExtRef` claims, with the one empty href named |
+| `bench_corpus.py` | queue 09 item 5: the full-corpus Lean build and its summary; `--check-against`: HEAD's code generates the built sources byte for byte |
+| `build_ledger.py` | queue 09 item 5: the build's wall and CPU totals, median, modules over 5 s and largest peaks, and the 8,889-file build's recounted |
+| `census_diff.py` | queue 09 item 5: the claims added and lost since the 8,889-file build, and the 464 claims on the High Court Rules (`--gen`) |
+| `non_operative_claims.py` | queue 09 item 5: non-operative matter read as host makes 307 `IntRef` and 74 `ExtRef` claims. Per instrument, these are the claims the build lost, except one struck-out `extref` that 5fcdf53 had already taken out of the host. |
 
 These are structural checks, not legal advice.
