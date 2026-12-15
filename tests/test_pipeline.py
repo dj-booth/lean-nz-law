@@ -20,7 +20,16 @@ from nzlaw.faults import (  # noqa: E402
     resolve_instrument,
     statuses_agree,
 )
-from nzlaw.generate import GenerateError, chunks, generate, hint, load_instruments  # noqa: E402
+from nzlaw.generate import (  # noqa: E402
+    GenerateError,
+    chunks,
+    emit_check,
+    emit_check_modules,
+    even_groups,
+    generate,
+    hint,
+    load_instruments,
+)
 from nzlaw.ingest import IngestError, _portable_path, ingest_files  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
 from nzlaw.report import build_report  # noqa: E402
@@ -212,6 +221,50 @@ class PipelineTests(unittest.TestCase):
             chunk, offset = hint(len(rows), size)
             self.assertTrue(chunk >= len(parts) or offset >= len(parts[chunk]))
         self.assertEqual(chunks([], 250), [])
+
+    def test_a_split_check_module_states_the_same_declarations(self):
+        # AUDIT-4 item 3: an instrument with more reference chunks than the
+        # per-module limit is split. The part modules and the last module
+        # hold exactly the declarations of the one-file module; each part
+        # holds at most the limit of chunks and their theorems; the last
+        # module imports every part and holds no chunk theorem, so it runs
+        # no lookup. Regenerating without a split removes the parts.
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            documents = _ingest(out / "json")
+            index = CorpusIndex.build(documents)
+            host = next(item for item in documents if item["id"] == "DLM-SYN-HOST")
+            resolved = resolve_instrument(host, index)
+            single = emit_check(host, resolved, ref_chunk=1)
+            modules = emit_check_modules(host, resolved, ref_chunk=1, per_module=2)
+            self.assertEqual(emit_check_modules(host, resolved, ref_chunk=1, per_module=10 ** 6),
+                             [("Gen.Check.DlmSynHost", single)])
+            names = [name for name, _ in modules]
+            parts = names[:-1]
+            self.assertEqual(names[-1], "Gen.Check.DlmSynHost")
+            self.assertEqual(parts, [f"Gen.Check.DlmSynHost.Part{number}" for number in range(len(parts))])
+            self.assertGreater(len(parts), 2)
+            merged = [block for _, text in modules for block in _declarations(text)]
+            self.assertEqual(sorted(merged), sorted(_declarations(single)))
+            for name, text in modules[:-1]:
+                chunk_defs = re.findall(r"^def \w+_[ie]\d+ :", text, re.MULTILINE)
+                self.assertTrue(1 <= len(chunk_defs) <= 2, name)
+                self.assertEqual(len(re.findall(r"ChunkAgrees", text)), len(chunk_defs), name)
+            main = modules[-1][1]
+            self.assertNotIn("ChunkAgrees", main)
+            for part in parts:
+                self.assertIn(f"import {part}\n", main)
+            generate(documents, out / "split", ref_chunk=1, per_module=2)
+            folder = out / "split" / "Gen" / "Check" / "DlmSynHost"
+            self.assertEqual(sorted(path.name for path in folder.glob("*.lean")),
+                             sorted(f"{part.rsplit('.', 1)[1]}.lean" for part in parts))
+            checked = (out / "split" / "NzLaw" / "Checked.lean").read_text(encoding="utf-8")
+            self.assertNotIn("Part0", checked)
+            generate(documents, out / "split")
+            self.assertFalse(folder.exists())
+        self.assertEqual([len(group) for group in even_groups(list(range(45)), 12)], [12, 11, 11, 11])
+        self.assertEqual(even_groups(list(range(5)), 12), [[0, 1, 2, 3, 4]])
+        self.assertEqual(even_groups([], 12), [])
 
     def test_generator_matches_committed_files_and_has_no_forbidden_tactics(self):
         with TemporaryDirectory() as tmp:
@@ -409,6 +462,23 @@ class RealExcerptMutationTests(unittest.TestCase):
         for el, target in zip(self._section_intrefs(root, parent, 2), terms):
             el.set("href", target)
         self._assert_caught(self._mutate(root), terms, "href points at a non-target element (kind def-term)")
+
+
+def _declarations(text: str) -> list[str]:
+    """The top-level ``def`` and ``theorem`` blocks of a Lean module."""
+
+    blocks: list[str] = []
+    current: list[str] | None = None
+    for line in text.splitlines():
+        if line.startswith(("def ", "theorem ")):
+            if current is not None:
+                blocks.append("\n".join(current).rstrip())
+            current = [line]
+        elif current is not None:
+            current.append(line)
+    if current is not None:
+        blocks.append("\n".join(current).rstrip())
+    return blocks
 
 
 def _render_pairs(pairs: list[list[str]]) -> str:

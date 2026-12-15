@@ -7,7 +7,8 @@ script.
 Usage (repo root):
   python3 docs/review/bench_pilot.py XML_DIR WORK_DIR [--limit-mb 6144]
                                      [--timeout 1800] [--prov-chunk N]
-                                     [--ref-chunk N] [--no-search-cost]
+                                     [--ref-chunk N] [--chunks-per-module N]
+                                     [--no-search-cost]
 
 1. Ingests the PCO XML in XML_DIR (files only; no network) into
    WORK_DIR/norm, copies the Lake project skeleton into WORK_DIR/proj and
@@ -17,6 +18,8 @@ Usage (repo root):
    plus a check that every present target's hint lands on its row.
 3. Compiles every data module, then every check module, smallest first,
    with the real `lean` binary (not lake or the elan proxy), one at a time.
+   A split check module (AUDIT-4 item 3) is built part by part, then the
+   module that imports the parts; each is its own process and its own row.
    Peak RSS is the process's ru_maxrss (os.wait4). A run is killed when its
    resident set passes --limit-mb (polled every 0.2 s) or the timeout.
 4. Search cost: one-lookup Lean files, hint hit against full search, on the
@@ -51,7 +54,7 @@ from nzlaw.faults import host_targets, lean_ext_refs  # noqa: E402
 SKELETON = ("lakefile.toml", "lean-toolchain", "lake-manifest.json", "NzLaw.lean", "NzLaw/Basic.lean")
 
 
-def setup(xml: Path, work: Path, prov_chunk: int, ref_chunk: int) -> list[dict]:
+def setup(xml: Path, work: Path, prov_chunk: int, ref_chunk: int, per_module: int) -> list[dict]:
     norm, proj = work / "norm", work / "proj"
     if norm.exists():
         shutil.rmtree(norm)
@@ -62,7 +65,7 @@ def setup(xml: Path, work: Path, prov_chunk: int, ref_chunk: int) -> list[dict]:
         if (ROOT / name).exists():
             shutil.copy2(ROOT / name, proj / name)
     documents = G.load_instruments(norm)
-    G.generate(documents, proj, prov_chunk, ref_chunk)
+    G.generate(documents, proj, prov_chunk, ref_chunk, per_module=per_module)
     return census(documents, proj, prov_chunk, ref_chunk)
 
 
@@ -94,6 +97,7 @@ def census(documents: list[dict], proj: Path, prov_chunk: int, ref_chunk: int) -
                 scanned += len(target_rows)
                 wrong += ref["prov_status"] != "absent"
         module = G.module_name(instrument["id"])
+        parts = sorted((proj / "Gen" / "Check" / module).glob("Part*.lean"), key=lambda path: int(path.stem[4:]))
         out.append({
             "id": instrument["id"],
             "title": instrument["title"],
@@ -108,7 +112,9 @@ def census(documents: list[dict], proj: Path, prov_chunk: int, ref_chunk: int) -
             "present_targets_missing_their_hint": wrong,
             "rows_scanned_by_misses": scanned,
             "data_bytes": (proj / "Gen" / "Data" / f"{module}.lean").stat().st_size,
-            "check_bytes": (proj / "Gen" / "Check" / f"{module}.lean").stat().st_size,
+            "check_bytes": (proj / "Gen" / "Check" / f"{module}.lean").stat().st_size
+            + sum(path.stat().st_size for path in parts),
+            "check_parts": [path.stem for path in parts],
         })
         assert by_id[instrument["id"]] is instrument
     return out
@@ -237,6 +243,8 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--prov-chunk", type=int, default=G.PROV_CHUNK)
     ap.add_argument("--ref-chunk", type=int, default=G.REF_CHUNK)
+    ap.add_argument("--chunks-per-module", type=int, default=G.REF_CHUNKS_PER_MODULE,
+                    help="reference chunks per check module before it is split into parts")
     ap.add_argument("--no-search-cost", action="store_true")
     ap.add_argument("--search-cost-only", action="store_true",
                     help="reuse WORK_DIR from an earlier run; only measure the lookups")
@@ -250,7 +258,7 @@ def main() -> None:
         cost = search_cost(lean, rows, work, args.prov_chunk, documents)
         (work / "search-cost.json").write_text(json.dumps(cost, indent=1, ensure_ascii=False), encoding="utf-8")
         return
-    rows = setup(args.xml.resolve(), work, args.prov_chunk, args.ref_chunk)
+    rows = setup(args.xml.resolve(), work, args.prov_chunk, args.ref_chunk, args.chunks_per_module)
     (work / "census.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), encoding="utf-8")
     misses = sum(len(c["hint_misses"]) for c in rows)
     wrong = sum(c["present_targets_missing_their_hint"] for c in rows)
@@ -260,23 +268,26 @@ def main() -> None:
 
     proj = work / "proj"
     lean = Lean(proj, args.limit_mb, args.timeout)
-    build = proj / ".lake" / "build" / "lib" / "lean" / "Gen"
+    build = proj / ".lake" / "build" / "lib" / "lean"
     logs = work / "logs"
     logs.mkdir(exist_ok=True)
     log_path = work / "build.jsonl"
     log_path.write_text("", encoding="utf-8")
-    jobs = [("data", c) for c in sorted(rows, key=lambda c: c["data_bytes"])]
-    jobs += [("check", c) for c in sorted(rows, key=lambda c: c["check_bytes"])]
-    for kind, c in jobs:
-        folder = "Data" if kind == "data" else "Check"
-        result = lean.run(proj / "Gen" / folder / f"{c['module']}.lean", build / folder / f"{c['module']}.olean",
-                          logs / f"{kind}-{c['module']}.txt")
-        result.update({"kind": kind, "module": c["module"], "title": c["title"], "rows": c["rows"],
+    # (kind, census row, part name or None, module path below proj without ".lean")
+    jobs = [("data", c, None, f"Gen/Data/{c['module']}") for c in sorted(rows, key=lambda c: c["data_bytes"])]
+    for c in sorted(rows, key=lambda c: c["check_bytes"]):
+        jobs += [("check-part", c, part, f"Gen/Check/{c['module']}/{part}") for part in c["check_parts"]]
+        jobs.append(("check", c, None, f"Gen/Check/{c['module']}"))
+    for kind, c, part, relative in jobs:
+        label = f"{c['module']}.{part}" if part else c["module"]
+        result = lean.run(proj / f"{relative}.lean", build / f"{relative}.olean", logs / f"{kind}-{label}.txt")
+        result.update({"kind": kind, "module": c["module"], "part": part, "title": c["title"], "rows": c["rows"],
                        "int_refs": c["int_refs"], "ext_refs": c["ext_refs"]})
         with open(log_path, "a", encoding="utf-8") as handle:
             handle.write(json.dumps(result, ensure_ascii=False) + "\n")
-        print(f"{kind:5} {c['title'][:34]:34} rc={result['rc']} {result['killed'] or ''} wall={result['wall_s']}s "
-              f"rss={result['peak_rss_mb']}MB kernel={result['profile_s'].get('type checking')}s", flush=True)
+        print(f"{kind:10} {c['title'][:34]:34} {part or '':6} rc={result['rc']} {result['killed'] or ''} "
+              f"wall={result['wall_s']}s rss={result['peak_rss_mb']}MB "
+              f"kernel={result['profile_s'].get('type checking')}s", flush=True)
     if not args.no_search_cost:
         documents = {d["id"]: d for d in G.load_instruments(work / "norm")}
         cost = search_cost(lean, rows, work, args.prov_chunk, documents)

@@ -27,6 +27,14 @@ nothing about them.
 ``NzLaw/Checked.lean`` imports every check module, so ``lake build`` checks
 the corpus. For a large corpus, check modules can be built one at a time
 (``tools/check-shard.sh``).
+
+A check module's peak memory grows with the number of reference chunks it
+elaborates. An instrument with more than ``REF_CHUNKS_PER_MODULE`` chunks
+is split (AUDIT-4 item 3): part modules ``Gen/Check/<M>/Part<k>.lean``
+each hold a run of chunks and their per-chunk theorems, and are built one
+process each; ``Gen/Check/<M>.lean`` imports them and derives the
+whole-instrument theorems from the per-chunk ones by rewriting, exactly as
+the single module does. The statements the kernel checks are the same.
 """
 
 from __future__ import annotations
@@ -62,6 +70,11 @@ TARGET_LEAN = {
 # most REF_CHUNK references.
 PROV_CHUNK = 250
 REF_CHUNK = 250
+# Reference chunks per check module before the module is split into parts.
+# Measured on macOS arm64 at 1177a5c: 45 chunks (Income Tax Act 2007) peak at
+# 3,770 MB, 18 (RMA) at 2,166 MB, 9 at 1.3 to 1.5 GB. AUDIT-3 measured the
+# 45-chunk module at 5.6 to 5.8 GB on a Linux x86 box, against a 6 GB guard.
+REF_CHUNKS_PER_MODULE = 12
 # List literals of a few hundred elements need more than Lean's default
 # recursion depth to elaborate (review N27; pilot.patch).
 OPTIONS = ["set_option maxRecDepth 1000000"]
@@ -212,23 +225,12 @@ def _all_true(statement: str, whole: str, unfold: str, lemmas: list[str]) -> lis
     return [f"theorem {statement} := by", f"  simp only [{', '.join(steps)}]", ""]
 
 
-def emit_check(
-    instrument: dict,
-    resolved: dict,
-    prov_chunk: int = PROV_CHUNK,
-    ref_chunk: int = REF_CHUNK,
-) -> str:
-    """The check module: references, per-chunk theorems, fault lists."""
+def _ref_chunks(instrument: dict, resolved: dict, prov_chunk: int, ref_chunk: int) -> list[tuple]:
+    """The reference chunks of a check module, internal first, then external:
+    ``(kind, name, definition, instruments the chunk's references point into)``."""
 
     name = def_name(module_name(instrument["id"]))
-    exts = lean_ext_refs(resolved)
-    targets = sorted({ref["instr_target"] for ref in exts} - {instrument["id"]})
-    imports = ["import NzLaw.Basic", f"import {data_module(instrument['id'])}"] + [
-        f"import {data_module(target)}" for target in targets
-    ]
-    body: list[str] = ["open NzLaw", "", *CHECK_OPTIONS, ""]
-
-    int_names = []
+    items: list[tuple] = []
     for number, refs in enumerate(chunks(resolved["int_refs"], ref_chunk)):
         lines = []
         for ref in refs:
@@ -237,10 +239,8 @@ def emit_check(
                 f"IntRef.mk {lean_string(ref['site'])} {lean_string(ref['target'])} {chunk} {offset} "
                 f"{TARGET_LEAN[ref['status']]}"
             )
-        int_names.append(f"{name}_i{number}")
-        body.append(_list_def(int_names[-1], "IntRef", lines))
-    ext_names = []
-    for number, refs in enumerate(chunks(exts, ref_chunk)):
+        items.append(("int", f"{name}_i{number}", _list_def(f"{name}_i{number}", "IntRef", lines), frozenset()))
+    for number, refs in enumerate(chunks(lean_ext_refs(resolved), ref_chunk)):
         lines = []
         for ref in refs:
             chunk, offset = hint(ref["position"], prov_chunk)
@@ -249,25 +249,126 @@ def emit_check(
                 f"ExtRef.mk {lean_string(ref['site'])} {target} {lean_string(ref['href'])} {chunk} {offset} "
                 f"{TARGET_LEAN[ref['instr_status']]} {TARGET_LEAN[ref['prov_status']]}"
             )
-        ext_names.append(f"{name}_e{number}")
-        body.append(_list_def(ext_names[-1], "ExtRef", lines))
-    body.append(f"def {name}_ints : List (List IntRef) := [{', '.join(int_names)}]")
-    body.append(f"def {name}_exts : List (List ExtRef) := [{', '.join(ext_names)}]")
-    body.append("")
+        targets = frozenset(ref["instr_target"] for ref in refs) - {instrument["id"]}
+        items.append(("ext", f"{name}_e{number}", _list_def(f"{name}_e{number}", "ExtRef", lines), targets))
+    return items
 
+
+def _chunk_theorem(provs: str, kind: str, chunk_name: str) -> list[str]:
+    """One ``decide +kernel`` agreement theorem for one reference chunk."""
+
+    if kind == "int":
+        statement = f"intChunkAgrees {provs} {chunk_name} = true"
+    else:
+        statement = f"extChunkAgrees {chunk_name} = true"
+    return [f"theorem {chunk_name}_agrees : {statement} := by", "  decide +kernel", ""]
+
+
+def even_groups(items: list, limit: int) -> list[list]:
+    """``items`` in order, in the fewest runs of at most ``limit`` items, with
+    run lengths that differ by at most one."""
+
+    if not items:
+        return []
+    count = -(-len(items) // max(limit, 1))
+    base, extra = divmod(len(items), count)
+    groups, start = [], 0
+    for number in range(count):
+        size = base + (1 if number < extra else 0)
+        groups.append(items[start:start + size])
+        start += size
+    return groups
+
+
+def check_part_module(instr_id: str, number: int) -> str:
+    return f"{check_module(instr_id)}.Part{number}"
+
+
+def _text(imports: list[str], body: list[str]) -> str:
+    text = "\n".join(imports) + "\n\n" + "\n".join(body)
+    return text if text.endswith("\n") else text + "\n"
+
+
+def emit_check(
+    instrument: dict,
+    resolved: dict,
+    prov_chunk: int = PROV_CHUNK,
+    ref_chunk: int = REF_CHUNK,
+) -> str:
+    """The check module of an instrument in one file: references, per-chunk
+    theorems, fault lists."""
+
+    exts = lean_ext_refs(resolved)
+    targets = sorted({ref["instr_target"] for ref in exts} - {instrument["id"]})
+    imports = ["import NzLaw.Basic", f"import {data_module(instrument['id'])}"] + [
+        f"import {data_module(target)}" for target in targets
+    ]
+    items = _ref_chunks(instrument, resolved, prov_chunk, ref_chunk)
+    body = ["open NzLaw", "", *CHECK_OPTIONS, ""]
+    body.extend(definition for _, _, definition, _ in items)
+    body.extend(_whole_instrument(instrument, resolved, items, theorems=True))
+    return _text(imports, body)
+
+
+def emit_check_modules(
+    instrument: dict,
+    resolved: dict,
+    prov_chunk: int = PROV_CHUNK,
+    ref_chunk: int = REF_CHUNK,
+    per_module: int = REF_CHUNKS_PER_MODULE,
+) -> list[tuple[str, str]]:
+    """``(module name, text)`` for every check module of the instrument, the
+    parts first and the module that states the fault lists last.
+
+    With at most ``per_module`` reference chunks this is ``emit_check``'s one
+    module. With more, the chunks are cut into runs of at most ``per_module``
+    (``even_groups``). Part ``k`` holds its run's chunk definitions and their
+    ``decide +kernel`` theorems, and imports the data modules its external
+    references point into. The last module imports every part; its
+    whole-instrument theorems are proved by rewriting with the parts'
+    chunk theorems, so the kernel evaluates no lookup there.
+    """
+
+    items = _ref_chunks(instrument, resolved, prov_chunk, ref_chunk)
+    main = check_module(instrument["id"])
+    if len(items) <= per_module:
+        return [(main, emit_check(instrument, resolved, prov_chunk, ref_chunk))]
+    name = def_name(module_name(instrument["id"]))
     provs = f"{name}.provs"
-    for chunk_name in int_names:
-        body.extend([
-            f"theorem {chunk_name}_agrees : intChunkAgrees {provs} {chunk_name} = true := by",
-            "  decide +kernel",
-            "",
-        ])
-    for chunk_name in ext_names:
-        body.extend([
-            f"theorem {chunk_name}_agrees : extChunkAgrees {chunk_name} = true := by",
-            "  decide +kernel",
-            "",
-        ])
+    own = f"import {data_module(instrument['id'])}"
+    modules: list[tuple[str, str]] = []
+    for number, group in enumerate(even_groups(items, per_module)):
+        targets = sorted(frozenset().union(*(chunk_targets for _, _, _, chunk_targets in group)))
+        imports = ["import NzLaw.Basic", own] + [f"import {data_module(target)}" for target in targets]
+        body = ["open NzLaw", "", *CHECK_OPTIONS, ""]
+        body.extend(definition for _, _, definition, _ in group)
+        for kind, chunk_name, _, _ in group:
+            body.extend(_chunk_theorem(provs, kind, chunk_name))
+        modules.append((check_part_module(instrument["id"], number), _text(imports, body)))
+    imports = ["import NzLaw.Basic", own] + [f"import {part}" for part, _ in modules]
+    body = ["open NzLaw", "", *CHECK_OPTIONS, ""]
+    body.extend(_whole_instrument(instrument, resolved, items, theorems=False))
+    modules.append((main, _text(imports, body)))
+    return modules
+
+
+def _whole_instrument(instrument: dict, resolved: dict, items: list[tuple], theorems: bool) -> list[str]:
+    """The lists of chunks, the per-chunk theorems (when ``theorems``; a
+    split module's parts hold them), the whole-instrument agreement theorems
+    and the fault lists."""
+
+    name = def_name(module_name(instrument["id"]))
+    int_names = [chunk_name for kind, chunk_name, _, _ in items if kind == "int"]
+    ext_names = [chunk_name for kind, chunk_name, _, _ in items if kind == "ext"]
+    body = [
+        f"def {name}_ints : List (List IntRef) := [{', '.join(int_names)}]",
+        f"def {name}_exts : List (List ExtRef) := [{', '.join(ext_names)}]",
+        "",
+    ]
+    provs = f"{name}.provs"
+    if theorems:
+        for kind, chunk_name, _, _ in items:
+            body.extend(_chunk_theorem(provs, kind, chunk_name))
     body.extend(_all_true(
         f"{name}_int_agrees : intAgrees {provs} {name}_ints = true",
         "intAgrees", f"{name}_ints", [f"{chunk_name}_agrees" for chunk_name in int_names],
@@ -296,8 +397,7 @@ def emit_check(
             "  decide +kernel",
             "",
         ])
-    text = "\n".join(imports) + "\n\n" + "\n".join(body)
-    return text if text.endswith("\n") else text + "\n"
+    return body
 
 
 class GenerateError(Exception):
@@ -344,11 +444,13 @@ def generate(
     prov_chunk: int = PROV_CHUNK,
     ref_chunk: int = REF_CHUNK,
     corpus=None,
+    per_module: int = REF_CHUNKS_PER_MODULE,
 ) -> list[Path]:
     """Write ``Gen/Data``, ``Gen/Check`` and ``NzLaw/Checked.lean``.
 
     ``out_root`` is the repository root (the directory that contains ``NzLaw``
-    and ``Gen``). Existing generated Lean files under ``Gen`` are replaced.
+    and ``Gen``). Existing generated Lean files under ``Gen`` are replaced,
+    the part modules of split check modules included.
     """
 
     check_unique_names(instruments)
@@ -357,8 +459,11 @@ def generate(
     nz = out_root / "NzLaw"
     for directory in (gen / "Data", gen / "Check", nz):
         directory.mkdir(parents=True, exist_ok=True)
-    for stale in list(gen.glob("*.lean")) + list(gen.glob("*/*.lean")):
+    for stale in gen.rglob("*.lean"):
         stale.unlink()
+    for folder in sorted((path for path in gen.rglob("*") if path.is_dir()), key=lambda path: -len(path.parts)):
+        if folder not in (gen / "Data", gen / "Check") and not any(folder.iterdir()):
+            folder.rmdir()
 
     written = []
     check_modules = []
@@ -366,12 +471,12 @@ def generate(
         module = module_name(instrument["id"])
         data = gen / "Data" / f"{module}.lean"
         data.write_text(_header([instrument]) + emit_data(instrument, prov_chunk), encoding="utf-8")
-        check = gen / "Check" / f"{module}.lean"
-        check.write_text(
-            _header([instrument]) + emit_check(instrument, resolved, prov_chunk, ref_chunk),
-            encoding="utf-8",
-        )
-        written.extend([data, check])
+        written.append(data)
+        for lean_module, text in emit_check_modules(instrument, resolved, prov_chunk, ref_chunk, per_module):
+            path = out_root.joinpath(*lean_module.split(".")).with_suffix(".lean")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(_header([instrument]) + text, encoding="utf-8")
+            written.append(path)
         check_modules.append(check_module(instrument["id"]))
 
     imports = "\n".join(f"import {module}" for module in sorted(check_modules))
