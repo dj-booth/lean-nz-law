@@ -183,6 +183,19 @@ REFERENCE_KINDS = {
     "pageref": "page-reference",
 }
 
+# A quoted inline title that carries a link (queue 07 item 0). The corpus has
+# one: SR 2016/225, in a form's paragraph, inside inserted words,
+# ``<citation><quote.in href="DLM6174502" id="DLM6955623">Te Ture mō Te Reo
+# Māori 2016/the Māori Language Act 2016</quote.in></citation>``. Its href
+# is the root id of that Act (act_public_2016_17). It is read as a reference
+# of kind ``quote.in``, so the link is recorded instead of the file being
+# refused. ``quote.in`` stays a non-host block (``NON_HOST_TAGS``), so the
+# reference is never the host's own and never a Lean claim. Only ``quote.in``
+# and only an attribute named ``href``: any other element with a link
+# attribute is still refused (``unread-href``).
+QUOTED_LINK_TAGS = frozenset({"quote.in"})
+QUOTED_CITATION = "quoted-citation"
+
 LABELLED = {"prov", "subprov", "label-para"}
 
 # The amendment-schedule containers. The groups themselves are the host
@@ -654,11 +667,20 @@ def with_container(el: ET.Element, tag: str, state: State) -> State:
     return replace(state, container=name, container_id=el.get("id"))
 
 
+def is_quoted_link(el: ET.Element) -> bool:
+    """True for a ``quote.in`` that carries an ``href`` (``QUOTED_LINK_TAGS``)."""
+
+    return local(el.tag) in QUOTED_LINK_TAGS and el.get("href") is not None
+
+
 def _check_href_bearing(el: ET.Element) -> None:
     tag = local(el.tag)
     if tag in REFERENCE_KINDS:
         return
+    quoted_link = is_quoted_link(el)
     for name in el.attrib:
+        if quoted_link and name == "href":
+            continue
         if "href" in local(name).lower():
             raise UnknownMarkup(
                 f"<{tag} {local(name)}=...> (id {el.get('id')!r}): an element this parser does not "
@@ -1182,7 +1204,7 @@ def parse_instrument(
         tag = local(el.tag)
         record = {
             "kind": tag,
-            "ref_kind": REFERENCE_KINDS[tag],
+            "ref_kind": REFERENCE_KINDS.get(tag) or QUOTED_CITATION,
             "href": el.get("href") or "",
             "ref_id": el.get("id"),
             "document": el.get("document"),
@@ -1231,7 +1253,7 @@ def parse_instrument(
             for child in [] if content is None else list(content):
                 walk(child, state, tree_parent, stack)
             return
-        if tag in REFERENCE_KINDS:
+        if tag in REFERENCE_KINDS or is_quoted_link(el):
             if el.get("id"):
                 add_target(el, tag, state, "")
             add_ref(el, state, stack)

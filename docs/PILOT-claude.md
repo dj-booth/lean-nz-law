@@ -3697,3 +3697,71 @@ That part is not repeated. Two pieces were not done, and are now section
   Lean input is unchanged since.
 
 These are structural checks, not legal advice.
+
+## Queue 07 (parser coverage) item 0: SR 2016/225, the last refused file
+
+The corpus ingest at 82bed04 read 8,889 of 8,890 files. The one refusal was
+SR 2016/225 (`secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml`),
+reason `unread-href`: `<quote.in href="DLM6174502" id="DLM6955623">`. It sits
+in Schedule 1 (DLM6953078), in form DLM6953109, in a labelled paragraph,
+inside `insertwords` and a `citation`. Its text is the bilingual title "Te Ture
+mō Te Reo Māori 2016/the Māori Language Act 2016". `DLM6174502` is the root id
+of that Act (`act_public_2016_17`).
+
+### Decision
+
+The file is admitted. A `quote.in` that carries an `href` is read as a
+reference of kind `quote.in` (`ref_kind` `quoted-citation`), with its href and
+id, instead of the file being refused. `quote.in` stays a non-host block, as
+before (`NON_HOST_TAGS`): the reference is recorded with `host: false` and
+block `quote`, so it is never one of the host's own references and never a
+Lean claim. The report counts it under its own kind ("quoted citation", not
+checked).
+
+The gate is not loosened beyond that. Only `quote.in`, and only an attribute
+named exactly `href`. Any other element that carries a link attribute (a block
+`quote`, an `emphasis`) is still refused with `unread-href`.
+
+Why read it, not refuse it: the link is structure (a root id), the element
+around it is already decided (quoted text, non-host), and the link is kept
+rather than dropped. Refusing the file lost all 5,863 of its ids, 7,433
+provisions and 3,025 other references, and it is the one Māori-language
+instrument outside the te reo parity work.
+
+### Results
+
+- Full corpus ingest (`python3 tools/ingest.py <corpus xml> --recursive
+  --classification pco -o <scratch>`): 8,890 read, **8,890 normalized, 0
+  refused**, rc 0. `results/corpus/refusals.json` regenerated with
+  `docs/review/compact_refusals.py` (exit code 0, no signatures).
+- The 8,889 JSON files normalized before are byte-identical to the queue 06
+  item 5 run (tools unchanged since 8419e8e). The only new file is
+  `DLM6959800.json` (SR 2016/225): 5,863 ids (1,710 targets + 4,153
+  non-targets), 7,433 provisions (all host), 3,026 references (the 3,025 the
+  file held before plus the `quote.in`). The id counts are the auditor's
+  5,863 and the class split Astra's (419,674 − 417,964 targets, 1,051,994 −
+  1,047,841 non-targets).
+- Not rebuilt here: the full-corpus report (`results/corpus/report-summary.json`
+  is still the 8,889-file run of queue 05 item 3) and the full-corpus Lean
+  run (queue 05 item 4, 8,889 instruments). Admitting the file can change
+  other instruments' external claims, because its ids are now loaded targets.
+  Both stay with queue 05.
+
+### Tests
+
+`tests/test_ingest_gate.py`: the two-reasons test now uses an `emphasis` with
+an href as its refused link; three new tests: a `quote.in` with an href (SR
+2016/225's shape) is a non-host reference of kind `quote.in`, its id stays a
+non-target, and the report counts it as a quoted citation outside the host's
+cross-references; a `quote.in` without an href is not a reference; a `quote`
+or `emphasis` with an href is still refused. With the rule switched off
+(`QUOTED_LINK_TAGS` empty) the first test fails.
+
+### Gates
+
+- Tests: 197 pass (194 before, 3 new).
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts; peak
+  1,603 MB (ITA Part2, this Mac). The generated Lean (`proj/Gen`,
+  `Checked.lean`) is byte-identical to the queue 06 item 5 bench.
+
+These are structural checks, not legal advice.

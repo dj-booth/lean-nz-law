@@ -2,21 +2,15 @@
  "kind": "corpus-ingest-refusals",
  "notice": "Structural checks of published text. Not legal advice.",
  "command": "python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive --classification pco -o <outside the repo>",
- "exit_code": 2,
+ "exit_code": 0,
  "summary": {
   "files_read": 8890,
-  "normalized": 8889,
-  "refused": 1,
-  "refused_by_reason": {
-   "unread-href": 1
-  }
+  "normalized": 8890,
+  "refused": 0,
+  "refused_by_reason": {}
  },
- "refused_files_by_element": {
-  "quote.in": 1
- },
- "refused_files_by_attribute": {
-  "href": 1
- },
+ "refused_files_by_element": {},
+ "refused_files_by_attribute": {},
  "astra_markup_json": {
   "new_elements": 54,
   "new_attributes": 51,
@@ -130,10 +124,7 @@
    "xmlns:atidlm",
    "xmlns:dctm"
   ],
-  "refused_here_not_in_astra": [
-   "href",
-   "quote.in"
-  ],
+  "refused_here_not_in_astra": [],
   "elements_not_decided_here": [
    "footnote",
    "head6"
@@ -149,36 +140,6 @@
   ],
   "decided_here_not_in_astra": []
  },
- "signatures": [
-  {
-   "reason": "unread-href",
-   "elements": [
-    "quote.in"
-   ],
-   "attributes": [
-    "href"
-   ],
-   "files": 1,
-   "file_and_nearest_id": [
-    "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml DLM6955623"
-   ]
-  }
- ],
- "refusals": [
-  {
-   "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
-   "reasons": [
-    {
-     "reason": "unread-href",
-     "elements": [
-      "quote.in"
-     ],
-     "attributes": [
-      "href"
-     ],
-     "id": "DLM6955623"
-    }
-   ]
-  }
- ]
+ "signatures": [],
+ "refusals": []
 }

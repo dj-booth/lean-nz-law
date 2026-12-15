@@ -15,7 +15,12 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import ingest as ingest_cli  # noqa: E402
 from nzlaw.corpus import CorpusIds  # noqa: E402
-from nzlaw.faults import IN_ANOTHER_CORPUS_INSTRUMENT, IN_ANOTHER_UNPARSED_COPY, defect_lists  # noqa: E402
+from nzlaw.faults import (  # noqa: E402
+    IN_ANOTHER_CORPUS_INSTRUMENT,
+    IN_ANOTHER_UNPARSED_COPY,
+    defect_lists,
+    reference_counts,
+)
 from nzlaw.parse_xml import KNOWN_ELEMENTS, UnknownMarkup, parse_instrument, unvetted_ids  # noqa: E402
 from xml.etree import ElementTree as ET  # noqa: E402
 
@@ -39,11 +44,22 @@ UNSEEN = """<?xml version="1.0"?>
 </body></regulation>
 """
 # Unseen markup and, elsewhere in the same file, a link on an element the
-# parser does not read (SR 2016/225 has a quote.in with an href): both are
-# listed.
+# parser does not read (an emphasis with an href; SR 2016/225's quote.in
+# with an href is read since queue 07 item 0): both are listed.
 TWO_REASONS = UNSEEN.replace('id="LMS10"', 'id="LMS30"').replace(
-    "</body>",'<prov id="LMS31"><label>2</label><prov.body><para><text><quote.in href="DLM6955623">x</quote.in>'
+    "</body>",'<prov id="LMS31"><label>2</label><prov.body><para><text><emphasis href="DLM6955623">x</emphasis>'
     '</text></para></prov.body></prov></body>')
+# The shape of SR 2016/225's one quoted link (queue 07 item 0): a form's
+# paragraph, inserted words, a citation, and a quote.in with an href.
+QUOTED_LINK = """<?xml version="1.0"?>
+<regulation id="DLM40"><cover><title>Quoted Link Regulations 2016</title></cover><body>
+  <prov id="DLM41"><label>1</label><prov.body><para><text>Text.</text></para></prov.body></prov></body>
+  <schedule.group><schedule id="DLM42"><label>1</label><schedule.forms><form id="DLM43"><form.body><para>
+    <label-para><label>1</label><para><text><insertwords><citation jurisdiction="nz"><quote.in href="DLM6174502"
+      id="DLM6955623">Te Ture mō Te Reo Māori 2016/the Māori Language Act 2016</quote.in></citation></insertwords>
+    </text></para></label-para></para></form.body></form></schedule.forms></schedule></schedule.group>
+</regulation>
+"""
 BAD_VALUE = GOOD.replace('<prov id="DLM2">', '<prov id="DLM2" deletion-status="vanished">').replace("DLM1", "DLM5")
 BROKEN = "<act id='DLM9'><body>"
 TWIN = GOOD.replace("Good Act 2001", "Good Act 2001 (copy)")
@@ -74,7 +90,38 @@ class GateTests(unittest.TestCase):
         self.assertEqual(record["reason"], "unseen-markup")
         self.assertEqual([(row["reason"], row["elements"], row["attributes"], row["id"]) for row in record["reasons"]],
                          [("unseen-markup", ["mystery-note"], ["mystery.flag"], "LMS12"),
-                          ("unread-href", ["quote.in"], ["href"], None)])
+                          ("unread-href", ["emphasis"], ["href"], None)])
+
+    def test_a_quoted_link_is_read_as_a_non_host_reference(self):
+        # SR 2016/225 (queue 07 item 0): the file is read, not refused, and
+        # the link is kept as a reference of its own kind, outside the host's
+        # references because quote.in is quoted text.
+        document = parse_instrument(QUOTED_LINK, "q.xml", "pco")
+        quoted = [ref for ref in document["refs"] if ref["kind"] == "quote.in"]
+        self.assertEqual(len(document["refs"]), 1)
+        self.assertEqual(
+            [(ref["ref_kind"], ref["href"], ref["ref_id"], ref["host"], ref["block"], ref["site"]) for ref in quoted],
+            [("quoted-citation", "DLM6174502", "DLM6955623", False, "quote", "sch1:1")])
+        self.assertIn({"id": "DLM6955623", "kind": "quote.in", "host": False, "block": "quote", "status": "live"},
+                      [{key: row[key] for key in ("id", "kind", "host", "block", "status")}
+                       for row in document["non_targets"]])
+        counts = reference_counts([document])
+        self.assertEqual({key: counts["by_kind"]["quote.in"][key] for key in ("all", "host", "role")},
+                         {"all": 1, "host": 0, "role": "quoted citation"})
+        self.assertEqual(counts["host_cross_references"], 0)
+
+    def test_a_quote_in_without_href_is_not_a_reference(self):
+        document = parse_instrument(QUOTED_LINK.replace(' href="DLM6174502"', ""), "q.xml", "pco")
+        self.assertEqual(document["refs"], [])
+
+    def test_other_elements_with_a_link_attribute_are_still_refused(self):
+        # The gate is not loosened beyond quote.in's own href: a block quote
+        # or an emphasis with an href still refuses the file.
+        for tag in ("quote", "emphasis"):
+            xml = QUOTED_LINK.replace("<quote.in href", f"<{tag} href").replace("</quote.in>", f"</{tag}>")
+            with self.assertRaises(UnknownMarkup) as caught:
+                parse_instrument(xml, "q.xml", "pco")
+            self.assertEqual((caught.exception.reason, caught.exception.elements), ("unread-href", [tag]))
 
     def test_the_parser_tables_extend_the_pilot_vocabulary(self):
         self.assertTrue({"head6", "footnote", "deletewords", "explnote", "regulation"} <= KNOWN_ELEMENTS)

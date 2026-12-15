@@ -1290,6 +1290,10 @@ REFERENCE_KIND_NOTES = {
     "atidlm:link": ("link metadata", "Arbortext link metadata (link_kind, target id); not a cross-reference, "
                                      "not checked"),
     "resourcepair": ("link metadata", "Arbortext link metadata outside a link; not a cross-reference, not checked"),
+    # A quoted title with a link (queue 07 item 0; one in the corpus, SR
+    # 2016/225). Inside quote.in, so never host text.
+    "quote.in": ("quoted citation", "a quoted title that links to an instrument; inside quoted text, so not the "
+                                    "host's own reference; not checked"),
 }
 CROSS_REFERENCE_KINDS = ("intref", "extref", "leg-title")
 

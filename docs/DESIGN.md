@@ -89,8 +89,12 @@ rules and marks the rest `unparsed`.
 
 **Vocabulary decisions (AUDIT-5 item 2).** Every name the 8,890-file corpus
 uses outside the pilot vocabulary was decided one by one: 52 elements and 44
-attributes. 8,889 files are read. The one refused file is SR 2016/225, whose
-`quote.in` (DLM6955623) carries an `href`. Before the decisions, 7,609 files
+attributes. All 8,890 files are read. The last refused file was SR 2016/225:
+its `quote.in` (DLM6955623) carries an `href` to the root id of the Māori
+Language Act 2016, a quoted bilingual title inside a citation in a form.
+Since queue 07 item 0, a `quote.in` with an `href` is read as a reference of
+kind `quote.in`. It is quoted text, so the reference is never the host's.
+Any other element with a link attribute still refuses the file. Before the decisions, 7,609 files
 were refused, and 115,112 of the corpus's 568,298 citation hrefs sat under
 unseen markup; now none do. In the tables, *Rule* is how the walk reads the
 element: `root` (an instrument root, with `act`'s status rules), `non-host`,
