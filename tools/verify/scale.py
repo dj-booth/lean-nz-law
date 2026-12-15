@@ -95,7 +95,7 @@ def measure(corpus, pilot, out, quiet=False):
 def corpus_reports(directory):
     """Pinned reviews have their own reproduction command and input revision."""
     return {p.name for p in directory.glob("*.json")
-            if not re.fullmatch(r"review-claude-[0-9a-f]{7,40}\.json", p.name)}
+            if not re.fullmatch(r"(?:review-claude|failclosed|memory)-[0-9a-f]{7,40}\.json", p.name)}
 
 
 def main():

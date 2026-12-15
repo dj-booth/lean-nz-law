@@ -16,6 +16,11 @@ PINS = {
     "bb6f038cbd392eca540aed9bcfd3fc77a1d593b0": "1c6d48927d2f38a24e8adeb9fd4e629f1f3f0d92",
     "c88297e368cb59fdbe1163e39516fa561d18e1b0": "778b2abad4de9ec73132a544b6e62b026b595848",
     "fcf050ad0a417ea4c2e889796123dcacd57c468c": "8bf0e36b14303c41b18f62ad3fc0813d21389d68",
+    "1177a5c882de46c321f8cddf87c7941dc4caa522": "ac098db2520ee08ae2f1f645fea87d8ce55fd4e6",
+    "82b56a11d05b71b3c96b5878d7612475fd16e250": "9cc16044d0cae1fb4917db1e63d7086f6e02209b",
+    "53123f52a8b4d97e4a914e22045677a400175cdb": "210b9e96738394ef8fe2732638d24e98db0787fc",
+    "faede6764e1c87b5ffe0cc2f07addc9eed53c597": "90dd73d8e69c53f43db49da3943e428482a140c2",
+    "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc": "f79f3a474fb2df3a70e1bb436177438e71ccb9e4",
 }
 
 
@@ -64,3 +69,10 @@ def extract(root, folder, revisions, archives=None):
         if actual != PINS[rev]:
             raise ValueError(f"Tree mismatch for {short}, expected {PINS[rev]}, got {actual}")
     return {rev: PINS[rev] for rev in revisions}
+
+
+def revision(prefix):
+    matches = [rev for rev in PINS if len(prefix) >= 7 and rev.startswith(prefix)]
+    if len(matches) != 1:
+        raise ValueError("Expected a pinned revision (at least seven hex digits)")
+    return matches[0]

@@ -17,6 +17,21 @@ python3 -B tools/verify/review.py "$C" "$P" --revision fcf050a --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
+## E1 · Fail-closed vocabulary
+
+The independent Expat scan predicts **8,889 accepted and 1 refused** for c88297e and fcf050a. SR 2016/225 has an unread href on `quote.in` DLM6955623. At 53123f5 the new vocabulary gate runs first. All **7,609 refusals** and 1,281 remaining files agree with the archived run. The SR is among the vocabulary refusals. Counting it twice would overstate the total.
+
+The verifier imports only parser tables from a checked archive. It compares every filename, nearest ID, reason and sorted list of names, including multiplicity. The JSON gives a digest of that comparison. The pilot delta matches all 54 elements, 51 attributes and 280 pairs in markup.json. The read inventory includes generic ID registration and label containers. Explicit exclusions include legacy Arbortext metadata and layout. An excluded element with href, id, label or a direct label child refuses. An unknown element with an href also refuses. Coverage concerns names and structural fields only. An ignored metadata link may still carry information outside this model.
+
+```sh
+for rev in c88297e fcf050a 53123f5
+do
+    python3 -B tools/verify/failclosed.py "$rev" "$C" --pilot-xml "$P" --check
+done
+```
+
+Append `--archives "$T"` to use the D2 layout with each required revision.
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.
