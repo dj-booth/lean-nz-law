@@ -38,7 +38,10 @@ structured fields PCO marks up (``amended-provision``,
    the notes of provisions, not of Parts and schedules, where its deletion
    may be recorded. Conversely, a note recording a deletion
    names provisions that the text marks deleted, or that a later note (by
-   date) restores. Names are read as label paths ("Section 24(2)(ka)",
+   date) restores. A note whose operation removes words from its provision
+   ("In subsection (1) the words ... were omitted") records a partial
+   deletion: the provision stays, so it is an amendment, not a deletion
+   note (``removes_words``). Names are read as label paths ("Section 24(2)(ka)",
    "Schedule 1 clause 3(2)", "This section"), lists, ranges and Parts that
    list their sections. Definitions, headings and other names are counted
    as not read.
@@ -562,24 +565,29 @@ def _deletes(item: dict) -> bool:
 
 
 # Queue 09 item 1, bug 3: "In subsection (1) the words the Corporation or
-# ... were omitted" removes words from subsection (1), which stays.
-WORDS_REMOVED = re.compile(r"\bthe (?:words?|expressions?)\b", re.IGNORECASE)
+# ... were omitted" removes words from subsection (1), which stays. The
+# subject of the operation is the words, alone or placed by "In ...".
+WORDS_SUBJECT = re.compile(r"(?:In\s+[^;]*?\s+)?the\s+(?:words?|expressions?)\b", re.IGNORECASE)
 
 
 def removes_words(item: dict) -> bool:
     """Whether a note or event that records a deletion removes words from
-    its provision rather than the provision: its text before the operation
-    names "the words", "the word" or "the expression" ("In subsection (1)
-    the words the Corporation or ... were omitted", "In subsection (4) the
-    expression or section 46 was omitted"). A partial deletion: the
-    provision stays in the text (queue 09 item 1, bug 3)."""
+    its provision, not the provision: the subject of its operation (its
+    text before the operation) is "the words", "the word" or "the
+    expression", alone or placed by "In ..." ("The words returnable in the
+    said Court were omitted", "In subsection (1) the words the Corporation
+    or ... were omitted", "In subsection (4) the expression or section 46
+    was omitted"). A partial deletion: the provision stays in the text
+    (queue 09 item 1, bug 3). A subject that names a provision first
+    ("Subsection (3), and the words ... in subsection (2), were repealed")
+    still deletes that provision."""
 
     operation = _operation(item)
     if not operation:
         return False
     text = " ".join((item.get("raw") or "").split())
     cut = text.lower().find(operation)
-    return bool(WORDS_REMOVED.search(text[:cut] if cut >= 0 else text))
+    return cut > 0 and bool(WORDS_SUBJECT.match(text[:cut]))
 
 
 def _deletes_provision(item: dict) -> bool:
@@ -598,9 +606,10 @@ def deleting(note: dict) -> bool:
 
 
 def removing_words(note: dict) -> bool:
-    """Whether the note records only a partial deletion of its provision:
-    an event about it removes words (``removes_words``) and none deletes
-    it."""
+    """Whether the note records only a partial deletion of its provision
+    (its status in the deletion checks): an event about it removes words
+    (``removes_words``) and none deletes it. Such a note is an amendment of
+    the provision, not a deletion note."""
 
     return not deleting(note) and any(_deletes(event) and removes_words(event) for event in subject_events(note))
 
@@ -753,11 +762,12 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
                       "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
                       "unrecorded_with_no_note_above": 0, "unrecorded_with_a_deletion_note_not_read": 0},
-        # ``partial_words_removed``: notes whose only deletion removes words
-        # from the provision ("the words ... were omitted"), which stays: a
-        # partial deletion, not a deletion note (queue 09 item 1, bug 3).
+        # ``partial_deletions_words_removed``: notes whose only deletion
+        # removes words from the provision ("the words ... were omitted"),
+        # which stays: partial deletions, not deletion notes, so not in
+        # ``notes`` (queue 09 item 1, bug 3).
         "deletion_notes": {"notes": 0, "deleted_in_text": 0, "missing_in_a_deleted_provision": 0,
-                           "restored_later": 0, "live": 0, "not_in_text": 0, "partial_words_removed": 0,
+                           "restored_later": 0, "live": 0, "not_in_text": 0, "partial_deletions_words_removed": 0,
                            "not_checked": {}},
         "versions": {"sequences": 0, "rising": 0, "falling": 0, "constant": 0, "not_monotone": 0,
                      "after_version_date": 0, "after_version_date_editorial": 0, "as_at_checked": 0},
@@ -1013,7 +1023,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                 if not deleting(note):
                     # Words omitted from the provision are a partial
                     # deletion: counted, and not checked against the text.
-                    counts["deletion_notes"]["partial_words_removed"] += removing_words(note)
+                    counts["deletion_notes"]["partial_deletions_words_removed"] += removing_words(note)
                     continue
                 group = counts["deletion_notes"]
                 group["notes"] += 1

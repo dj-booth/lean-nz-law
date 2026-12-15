@@ -88,6 +88,7 @@
           "not_checked": {},
           "not_in_text": 0,
           "notes": 0,
+          "partial_deletions_words_removed": 0,
           "restored_later": 0
         },
         "deletions": {

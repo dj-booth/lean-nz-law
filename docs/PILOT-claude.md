@@ -4324,3 +4324,123 @@ date marked as an operation (D1).
 - Tests: 407 pass (402 after bug 1, 5 new).
 - `results/fixtures/report.json` gains the two new commencement counts
   (`dated_events` 1, `notes_with_several_dates` 0).
+
+### Bug 3: words omitted were read as the deletion of the provision
+
+Before this fix, any note whose operation was "omitted" was a deletion
+note, whatever was omitted. One note shows the problem. In the Rural
+Intermediate Credit Amendment Act 1931, s 3 has note DLM209573: "In
+subsection (1) the words the Corporation or (as amended by section 11 of
+the Rural Intermediate Credit Amendment Act 1946) were omitted by section
+45(2) of the State Advances Corporation Act 1965; and the word association
+was substituted …".
+
+- The note's text before "were" is longer than its name element "(1)" plus
+  120 characters, so its name was read as "(1)": subsection (1) of s 3.
+- Subsection (1) is in force, so the note gave a deletion-live row.
+
+**The rule now** (`removes_words`, `removing_words`, `tools/nzlaw/chains.py`):
+
+- **Words removed.** A deleting event about the note's provision removes
+  words when the subject of its operation (the text before the operation)
+  is "the words", "the word" or "the expression". The subject may stand
+  alone or be placed by "In …":
+  - "The words returnable in the said Court were omitted";
+  - "In subsection (4) the expression or section 46 was omitted".
+- **Partial deletion.** A note whose only deletion removes words records a
+  partial deletion. The provision stays in the text, so the note is an
+  amendment of it, not a deletion note.
+  - It is counted as `partial_deletions_words_removed` with the
+    deletion-note counts.
+  - It is never compared with the text's deletion status.
+  - Like any amendment, it may enter the provision's version sequence.
+- **Still a deletion.** A subject that names a provision first is still a
+  deletion of that provision. "Subsection (3), and the words … in
+  subsection (2), were repealed" deletes subsection (3).
+- **Why not the broader rule.** The watchdog's auto-save `00b642d` had a
+  broader rule: "the words" anywhere before the operation.
+  - On the corpus it gives the same 10 notes.
+  - But it reads the last example as words only, and so loses the repeal
+    of subsection (3). The control test below fails on it.
+
+**The 10 notes** (`docs/review/partial_deletions.py`;
+`results/review/partial-deletions.json` has the text of each):
+
+| Instrument | Provision | Note | Subject of "omitted" |
+|---|---|---|---|
+| Industrial and Provident Societies Act 1908 | s 15 | DLM144637 | In paragraph (c)(iii) the words |
+| Declaratory Judgments Act 1908 | s 3 | DLM176500 | The words |
+| Rural Intermediate Credit Amendment Act 1931 | s 3 | DLM209573 | In subsection (1) the words (the bug's row) |
+| Maori Housing Amendment Act 1938 | s 27 | DLM224977 | The words |
+| Tokelau Amendment Act 1963 | s 1 | DLM348208 | The word |
+| Government Superannuation Fund Amendment Act 1972 | s 6 | DLM406591, DLM406593, DLM406595 | In subsection (4), (5), (6)(b) the expression |
+| Tokelau Amendment Act 1974 | s 1 | DLM425930 | The word |
+| Local Government Amendment Act 1989 | s 25D | DLM142084 | The expression |
+
+- Before the fix, 9 of the 10 were deletion notes whose name is not a
+  label path, so they were not checked. The 10th is DLM209573.
+- The broader rule of `00b642d` picks out no other note in the corpus
+  (`broad_only` 0).
+- Two other notes have an "omitted" event about their provision. Both omit
+  a definition:
+  - "Minister: omitted" (Life Insurance Amendment Act 1920 s 7,
+    DLM193433);
+  - "Administering authority: inserted …, and omitted" (Cook Islands
+    Amendment Act 1957 s 76, DLM316930).
+
+  They stay deletion notes. They are not checked, because a definition's
+  name is not a label path, the same as "Section 2(1) colour of right:
+  repealed".
+
+**Corpus counts, after bug 2 → after bug 3.** Over the 8,890 files, with
+the same normalized files and index (`21a335e`), comparing the two reports
+with `summary_diff.py`:
+
+| | After bug 2 | After bug 3 |
+|---|---:|---:|
+| deletion notes | 28,317 | 28,307 |
+| partial deletions (words removed) | | 10 |
+| deletion notes not checked: the amended provision is not a label path | 4,557 | 4,548 |
+| **deletion-live** | 61 | 60 |
+| findings | 1,525 | 1,524 |
+
+No other count changes: none of the dates, deleted provisions or version
+sequences.
+
+**Which rows changed** (`docs/review/chain_diff.py`):
+
+- One row leaves, the bug's: deletion-live, Rural Intermediate Credit
+  Amendment Act 1931 s 3, note DLM209573, named `body:3/1`.
+- No row arrives, and no row changes.
+
+**Tests.** `PartialDeletionTests` in `tests/test_chains.py` uses five notes:
+
+- W1, modelled on DLM209573, with its two events;
+- W2, shaped like DLM406591;
+- W3, shaped like DLM176500;
+- X4, a repeal of a subsection that the text has in force;
+- X5, a repeal of subsection (3) together with words of subsection (2).
+
+There are two tests:
+
+- `test_words_omitted_from_a_subsection_are_a_partial_deletion` fails on
+  the bug 2 code (`f48ea59`), where W1, W2 and W3 are deletion notes.
+- `test_a_subsection_repealed_with_words_is_still_a_deletion`:
+  - fails on `f48ea59`, where W1's deletion-live row joins X4's;
+  - fails on `00b642d`, where X5 is read as words only and s 5(3) becomes
+    a deleted-unrecorded row.
+
+Both old trees ran with a shim for the new `removing_words` import
+(`work2` scratch). The other 23 chain tests pass on both.
+
+**Gates** (this run):
+
+- Report over the corpus: rc 0, 89 s, peak 5,380 MB.
+- `results/fixtures/report.json` and `report.md` gain the new counter (0).
+- Tests: 409 pass (407 after bug 2, 2 new).
+- `bench_pilot.py --limit-mb 6144`: 56 modules, all rc 0, none killed, 25
+  of 25 Acts. 25,952 target rows, 29,645 internal and 2,085 external
+  claims, 1 hint miss. The largest `lean` process is 1,453 MB (Education
+  and Training Act 2020); the whole bench peaks at 1,640 MB, in 423 s. The
+  generated Lean is byte-identical to bug 2's bench. History notes are not
+  Lean claims.

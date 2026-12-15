@@ -16,8 +16,8 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.chains import (chain_checks, designation, in_range, named_path, note_date, note_dates,  # noqa: E402
-                          note_path, note_targets)
+from nzlaw.chains import (chain_checks, deleting, designation, in_range, named_path, note_date,  # noqa: E402
+                          note_dates, note_path, note_targets, removing_words)
 from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.faults import defect_lists  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
@@ -455,6 +455,86 @@ class EveryEventTests(unittest.TestCase):
 
 def old_note(ident: str, text: str) -> str:
     return f'<history-note id="{ident}">{text}</history-note>'
+
+
+# Queue 09 item 1, bug 3: words omitted from a provision are a partial
+# deletion. W1 is the Rural Intermediate Credit Amendment Act 1931 note
+# DLM209573 (its two operations, "omitted" and "substituted", are two
+# events); W2 is shaped like the Government Superannuation Fund Amendment Act
+# 1972 note DLM406591, W3 like the Declaratory Judgments Act 1908 note
+# DLM176500. X4 repeals a subsection that the text has in force; X5 repeals
+# subsection (3) and words of subsection (2) together.
+WORDS = f"""<?xml version="1.0"?>
+<act id="DLM400" stage="in-force" act.no="24" year="1931" date.assent="1931-10-01" date.as.at="2007-09-03">
+<cover><title>Words Amendment Act 1931</title></cover><body>
+{prov("3", [old_note("W1", "In subsection <amended-provision>(1)</amended-provision> the words <quote.in>the "
+                           "Corporation or</quote.in> (as amended by section 11 of the Rural Intermediate Credit "
+                           "Amendment Act 1946) were <amending-operation>omitted</amending-operation> by section "
+                           '<amending-provision href="DLM692448">45(2)</amending-provision> of the <amending-leg>State '
+                           "Advances Corporation Act 1965</amending-leg>; and the word <quote.in>association</quote.in>"
+                           " was <amending-operation>substituted</amending-operation> for the words <quote.in>"
+                           "Corporation or association, as the case may be</quote.in> by section "
+                           '<amending-provision href="DLM692449">45(2)</amending-provision> of the <amending-leg>State '
+                           "Advances Corporation Act 1965</amending-leg>.")],
+      subprov("1") + subprov("2"))}
+{prov("6", [old_note("W2", "In subsection <amended-provision>(4)</amended-provision> the expression <quote.in>or "
+                           "section 46</quote.in> was <amending-operation>omitted</amending-operation> by section "
+                           "22(2) of the Government Superannuation Fund Amendment Act 1985.")],
+      subprov("4"))}
+{prov("7", [old_note("W3", "The words <quote.in>returnable in the said Court</quote.in> were <amending-operation>"
+                           "omitted</amending-operation> by section 2 Declaratory Judgments Amendment Act 1966 (1966 "
+                           "No 57).")])}
+{prov("4", [old_note("X4", "Subsection (1) was <amending-operation>repealed</amending-operation>, as from "
+                           "<amendment-date>1 April 1966</amendment-date>, by section 2 X Act 1966 (1966 No 2).")],
+      subprov("1"))}
+{prov("5", [old_note("X5", "Subsection (3), and the words <quote.in>subject to subsection (3)</quote.in> in "
+                           "subsection (2), were <amending-operation>repealed</amending-operation>, as from "
+                           "<amendment-date>1 April 1966</amendment-date>, by section 3 X Act 1966 (1966 No 2).")],
+      subprov("2") + subprov("3", deleted="repealed"))}
+</body></act>
+"""
+
+
+class PartialDeletionTests(unittest.TestCase):
+    """Bug 3: a note that omits words from a provision records a partial
+    deletion. The provision stays in the text, so the note is not a
+    deletion note, and the text having the provision in force is no
+    finding."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.act = parse_instrument(WORDS, "act_public_1931_24_en_x.xml", "pco")
+        cls.rows, cls.summary = chain_checks([cls.act])
+        cls.notes = {note["id"]: note for record in cls.act["provisions"] for note in record["history"]}
+
+    def test_words_omitted_from_a_subsection_are_a_partial_deletion(self):
+        # W1: before the fix the note named subsection (1) of section 3, in
+        # force, as deleted: a deletion-live row (body:3/1). W2 and W3 were
+        # deletion notes whose name is not a label path.
+        self.assertEqual([event["amending_operation"] for event in self.notes["W1"]["events"]],
+                         ["omitted", "substituted"])
+        self.assertEqual({note: (removing_words(self.notes[note]), deleting(self.notes[note]))
+                          for note in ("W1", "W2", "W3", "X4", "X5")},
+                         {"W1": (True, False), "W2": (True, False), "W3": (True, False), "X4": (False, True),
+                          "X5": (False, True)})
+        self.assertEqual([(row["note_id"], row["check"]) for row in self.rows
+                          if row.get("note_id") in {"W1", "W2", "W3"}],
+                         [("W1", "commencement"), ("W2", "commencement"), ("W3", "commencement")])
+        group = self.summary["checks"]["deletion_notes"]
+        self.assertEqual((group["notes"], group["partial_deletions_words_removed"], group["not_checked"]),
+                         (2, 3, {}))
+
+    def test_a_subsection_repealed_with_words_is_still_a_deletion(self):
+        # X4 deletes subsection (1) of section 4, in force: a deletion-live
+        # row, as before. X5's subject names subsection (3) before the words:
+        # its repeal is read, so the repealed subsection is recorded.
+        live, = [row for row in self.rows if row["check"] == "deletion-live"]
+        self.assertEqual((live["note_id"], live["named_path"]), ("X4", "body:4/1"))
+        self.assertEqual([row for row in self.rows if row["check"] == "deleted-unrecorded"], [])
+        deletions = self.summary["checks"]["deletions"]
+        self.assertEqual((deletions["deleted_provisions"], deletions["recorded_on_it_or_above"]), (1, 1))
+        group = self.summary["checks"]["deletion_notes"]
+        self.assertEqual((group["deleted_in_text"], group["live"]), (1, 1))
 
 
 REPEALED_PART = ("Part <amended-provision>1</amended-provision> (sections 2 to 3) was <amending-operation>repealed"
