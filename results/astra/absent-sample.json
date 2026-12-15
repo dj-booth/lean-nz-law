@@ -3,258 +3,102 @@
   "population": "host truly_absent",
   "rows": [
     {
-      "file": "xml/act-public/act_public_1981_112_en_1996-06-24.xml",
+      "file": "xml/act-public/act_public_2010_121_en_2010-11-01.xml",
       "kind": "extref",
-      "ordinal": 5,
-      "id": "DLM202952",
-      "href": "DLM202952",
-      "scope": "host",
-      "site": "provision",
-      "owner": "act_public_1926_64",
-      "evidence": "cited_root",
-      "reference_id": null,
-      "excerpt": [
-        "r=\"no\" denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Section ",
-        "<extref href=\"DLM202952\">",
-        "14(2)</extref> of the <leg-title href=\"DLM202921\">Maori Land Amendment and Maori Land Clai"
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_2004_20_en_2013-07-01.xml",
-      "kind": "intref",
-      "ordinal": 2,
-      "id": "DLM243481",
-      "href": "DLM243481",
-      "scope": "host",
-      "site": "provision",
-      "owner": "act_public_2004_20",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "to.number=\"no\" denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM243481\">",
-        "Part 5</intref> of Schedule 1</citation> applies to transitional arrangements for the New "
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_1963_23_en_2012-06-30.xml",
-      "kind": "intref",
       "ordinal": 7,
-      "id": "DLM348742",
-      "href": "DLM348742",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "act_public_1963_23",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "8.</label><prov.body><para><text>Subject to the provisions of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM348742\">",
-        "clause 9</intref></citation> hereof, the Crown shall debit Capital Account No. 4 with the"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2011_135_en_2011-05-16.xml",
-      "kind": "intref",
-      "ordinal": 10,
-      "id": "DLM195097",
-      "href": "DLM195097",
-      "scope": "host",
-      "site": "other",
-      "owner": "secondary-legislation_pco-drafted_2011_135",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "omulgation><issue-authority>Issued under the authority of the <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM195097\">",
-        "Acts and Regulations Publication Act 1989</intref></citation>.</issue-authority><gazette-d"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1989_270_en_1989-09-23.xml",
-      "kind": "intref",
-      "ordinal": 2,
-      "id": "DLM131482",
-      "href": "DLM131482",
+      "id": "DLM314307",
+      "href": "DLM314307",
       "scope": "host",
       "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1989_270",
-      "evidence": "local",
+      "owner": "act_public_1957_87",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1 of Schedule 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "LMS136061",
+            "tag": "part",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
       "reference_id": null,
       "excerpt": [
-        ">any member of the New Zealand Police who is designated under <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM131482\">",
-        "regulation 3(2)</intref></citation> as a Police officer.</text></para></label-para></para>"
+        "241(c), or 247(c) (as the case may be) was not referred to in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM314307\">",
+        "Part 1 of Schedule 1</extref> of the Summary Proceedings Act 1957</citation>.</text></para"
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 6,
-      "id": "DLM2017519",
-      "href": "DLM2017519",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "s not include any income which is treated as a dividend under <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017519\">",
-        "Article 10</intref></citation>. Penalty charges for late payment shall not be regarded as "
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1990_313_en_1990-10-26.xml",
-      "kind": "intref",
-      "ordinal": 7,
-      "id": "DLM142850",
-      "href": "DLM142850",
-      "scope": "host",
-      "site": "table",
-      "owner": "secondary-legislation_pco-drafted_1990_313",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "r the disposal of railways assets of the class referred to in <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM142850\">",
-        "clause 1</intref></citation>.</entry></row><row><entry colsep=\"0\" rowsep=\"0\">3</entry><ent"
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_1931_32_en_2021-10-28.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "DLM210854",
-      "href": "DLM210854",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2002_349_en_2023-10-06.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "DLM401197",
+      "href": "DLM401197",
       "scope": "host",
       "site": "provision",
-      "owner": "act_public_1931_32",
-      "evidence": "local",
-      "reference_id": "DLM5041100",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM542954",
       "excerpt": [
-        "abel><para xml:lang=\"en-NZ\"><text>The Acts referred to in the <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM210854\" id=\"DLM5041100\">",
-        "Schedule</intref></citation> are hereby repealed to the extent indicated, and in any case "
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM542954\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
       ]
     },
     {
-      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
-      "kind": "intref",
-      "ordinal": 8,
-      "id": "DLM2587814",
-      "href": "DLM2587814",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 23,
+      "id": "DLM401197",
+      "href": "DLM401197",
       "scope": "host",
       "site": "schedule",
-      "owner": "act_public_2001_48",
-      "evidence": "local",
-      "reference_id": null,
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM636015",
       "excerpt": [
-        "as described in <citation jurisdiction=\"nz\"><intref href=\"DLM99478\">clause 6</intref> and ",
-        "<intref href=\"DLM2587814\">",
-        "Schedule 2</intref></citation>.</text></para></def-para><def-para id=\"DLM99468\" xml:lang=\""
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 2,
-      "id": "LMS500765",
-      "href": "LMS500765",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618010",
-      "excerpt": [
-        "v.body><subprov><label denominator=\"yes\">1</label><para><text><citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500765\" id=\"LMS1618010\">",
-        "Clause 5</intref></citation> does not apply to an offer of equity securities under an empl"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
-      "kind": "intref",
-      "ordinal": 7,
-      "id": "LMS1548682",
-      "href": "LMS1548682",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2025_286",
-      "evidence": "local",
-      "reference_id": "LMS1553878",
-      "excerpt": [
-        "pe=\"order\"><label denominator=\"yes\">2</label><empowering-prov><citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS1548682\" id=\"LMS1553878\">",
-        "cl 3</intref></citation></empowering-prov><heading>Specified industries</heading><schedule"
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_1932_46_en_1949-04-01.xml",
-      "kind": "intref",
-      "ordinal": 2,
-      "id": "DLM213841",
-      "href": "DLM213841",
-      "scope": "host",
-      "site": "provision",
-      "owner": "act_public_1932_46",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "accordance with, and otherwise to observe the requirements of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM213841\">",
-        "clause 2</intref> of the agreement</citation>.</text></para></subprov><subprov xml:lang=\"e"
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
-      "kind": "intref",
-      "ordinal": 14,
-      "id": "DLM2587814",
-      "href": "DLM2587814",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "act_public_2001_48",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "ef href=\"DLM99476\">clause 4</intref></citation> as set out in <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2587814\">",
-        "Schedule 2</intref></citation>.</text></para></subprov><subprov skeleton=\"no\" xml:lang=\"en"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "LMS1548684",
-      "href": "LMS1548684",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2025_286",
-      "evidence": "local",
-      "reference_id": "LMS1553868",
-      "excerpt": [
-        ">The transitional, savings, and related provisions set out in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS1548684\" id=\"LMS1553868\">",
-        "Schedule 1</intref></citation> have effect according to their terms.</text></para></subpro"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 10,
-      "id": "DLM2017517",
-      "href": "DLM2017517",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "z\"><intref href=\"DLM2017513\">Article 7</intref></citation> or <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017517\">",
-        "14</intref></citation>, as the case may be, shall apply.</text></para></label-para><label-"
+        "xt>All that area of New Zealand fisheries waters described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM636015\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation> as fishery management a"
       ]
     },
     {
@@ -267,6 +111,23 @@
       "site": "provision",
       "owner": "act_public_1963_23",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 22",
+        "unit": "clause",
+        "label": "22",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM4249724",
+            "tag": "prov",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
       "reference_id": null,
       "excerpt": [
         ">The agreement may from time to time be varied as provided in <citation jurisdiction=\"nz\">",
@@ -275,394 +136,80 @@
       ]
     },
     {
-      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
-      "kind": "intref",
-      "ordinal": 9,
-      "id": "DLM2587813",
-      "href": "DLM2587813",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "act_public_2001_48",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "\"en-NZ\">SILNA Sections</def-term> means the land described in <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2587813\">",
-        "Schedule 1</intref></citation> attached to this Covenant of which Rakiura are kaitiaki and"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 8,
-      "id": "LMS500765",
-      "href": "LMS500765",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618021",
-      "excerpt": [
-        "abel denominator=\"yes\">1</label><para><text>The exemptions in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500765\" id=\"LMS1618021\">",
-        "clauses 5</intref> and <intref href=\"LMS500768\" id=\"LMS1618022\">7</intref></citation> are,"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2023_194_en_2023-08-07.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "DLM5548203",
-      "href": "DLM5548203",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2023_194",
-      "evidence": "local",
-      "reference_id": "LMS873551",
-      "excerpt": [
-        "e\" sr.type=\"order\"><label denominator=\"yes\"/><empowering-prov><citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM5548203\" id=\"LMS873551\">",
-        "cl 5</intref></citation></empowering-prov><heading>Functions, duties, and powers transferr"
-      ]
-    },
-    {
-      "file": "xml/act-public/act_public_1932_46_en_1949-04-01.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "DLM213843",
-      "href": "DLM213843",
-      "scope": "host",
-      "site": "provision",
-      "owner": "act_public_1932_46",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "a xml:lang=\"en-NZ\"><text>The right of revocation contained in <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM213843\">",
-        "clause 4</intref> of the agreement</citation> may be exercised if, in the opinion of the G"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 6,
-      "id": "LMS500765",
-      "href": "LMS500765",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618017",
-      "excerpt": [
-        "abel denominator=\"yes\">1</label><para><text>The exemptions in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500765\" id=\"LMS1618017\">",
-        "clauses 5</intref> and <intref href=\"LMS500768\" id=\"LMS1618018\">7</intref></citation> are "
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
-      "kind": "intref",
-      "ordinal": 5,
-      "id": "DLM255812",
-      "href": "DLM255812",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_1998_217",
-      "evidence": "local",
-      "reference_id": "DLM737777",
-      "excerpt": [
-        "27\" id=\"DLM737776\">section 36</extref></citation> of the Act, <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM255812\" id=\"DLM737777\">",
-        "clause 26</intref></citation> and subclause (1) do not apply and the Authority must declin"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 4,
-      "id": "LMS500765",
-      "href": "LMS500765",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618015",
-      "excerpt": [
-        "bprov><label denominator=\"yes\"/><para><text>The exemptions in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500765\" id=\"LMS1618015\">",
-        "clauses 5</intref> and <intref href=\"LMS500768\" id=\"LMS1618016\">7</intref></citation> are,"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2017_131_en_2026-09-23.xml",
-      "kind": "intref",
-      "ordinal": 1183,
-      "id": "DLM38840",
-      "href": "DLM38840",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2017_131",
-      "evidence": "local",
-      "reference_id": "DLM7323177",
-      "excerpt": [
-        ".2E, or 5.2F substance is present, issued for the purposes of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM38840\" id=\"DLM7323177\">",
-        "regulation 120</intref></citation> of the Hazardous Substances (Classes 1 to 5 Controls) R"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_227_en_2013-07-01.xml",
-      "kind": "intref",
-      "ordinal": 5,
-      "id": "DLM179621",
-      "href": "DLM179621",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1993_227",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "words> the record book required to be kept in accordance with <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM179621\">",
-        "regulation 6(1)</intref></citation>.</text></para></label-para></para></subprov><subprov s"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 9,
-      "id": "DLM2017513",
-      "href": "DLM2017513",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "t establishment or fixed base. In that case the provisions of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017513\">",
-        "Article 7</intref></citation> or <citation jurisdiction=\"nz\"><intref href=\"DLM2017517\">14<"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "DLM7045957",
-      "href": "DLM7045957",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2021_319",
-      "evidence": "local",
-      "reference_id": "LMS564545",
-      "excerpt": [
-        "tation jurisdiction=\"nz\"><intref href=\"DLM7045955\" id=\"LMS564544\">clause 9(2)</intref> or ",
-        "<intref href=\"DLM7045957\" id=\"LMS564545\">",
-        "10(2)</intref></citation> applies to the following accounting periods of the specified iss"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
-      "kind": "intref",
-      "ordinal": 6,
-      "id": "LMS1548656",
-      "href": "LMS1548656",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2025_286",
-      "evidence": "local",
-      "reference_id": "LMS1553877",
-      "excerpt": [
-        "pe=\"order\"><label denominator=\"yes\">1</label><empowering-prov><citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS1548656\" id=\"LMS1553877\">",
-        "cl 4</intref></citation></empowering-prov><heading>Transitional, savings, and related prov"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 11,
-      "id": "LMS500776",
-      "href": "LMS500776",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618024",
-      "excerpt": [
-        "i</label><para><text>the document or documents referred to in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500776\" id=\"LMS1618024\">",
-        "clause 12</intref></citation>; and</text></para></label-para></para></label-para><label-pa"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
-      "kind": "intref",
-      "ordinal": 3,
-      "id": "DLM255801",
-      "href": "DLM255801",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_1998_217",
-      "evidence": "local",
-      "reference_id": "DLM737770",
-      "excerpt": [
-        "minator=\"no\">19</label><para><text>Any expert appointed under <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM255801\" id=\"DLM737770\">",
-        "clause 17</intref></citation> may be required by the Authority to appear at a hearing of t"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
-      "kind": "intref",
-      "ordinal": 1,
-      "id": "DLM171133",
-      "href": "DLM171133",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1993_34",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "91</leg-title></citation> (SR 1991/47) and referred to in the <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM171133\">",
-        "Schedule</intref></citation> are hereby approved.</text></para></subprov></prov.body></pro"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "file": "xml/act-public/act_public_1963_23_en_2012-06-30.xml",
       "kind": "intref",
       "ordinal": 7,
-      "id": "DLM2017513",
-      "href": "DLM2017513",
+      "id": "DLM348742",
+      "href": "DLM348742",
       "scope": "host",
       "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
+      "owner": "act_public_1963_23",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 9",
+        "unit": "clause",
+        "label": "9",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM348258",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          },
+          {
+            "id": "DLM4249710",
+            "tag": "prov",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "ambiguous"
+      },
       "reference_id": null,
       "excerpt": [
-        "t establishment or fixed base. In that case the provisions of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017513\">",
-        "Article 7</intref></citation> or <citation jurisdiction=\"nz\"><intref href=\"DLM2017517\">14<"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
-      "kind": "intref",
-      "ordinal": 5,
-      "id": "DLM7045957",
-      "href": "DLM7045957",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2021_319",
-      "evidence": "local",
-      "reference_id": "LMS564547",
-      "excerpt": [
-        "tation jurisdiction=\"nz\"><intref href=\"DLM7045955\" id=\"LMS564546\">clause 9(2)</intref> or ",
-        "<intref href=\"DLM7045957\" id=\"LMS564547\">",
-        "10(2)</intref></citation>, as applicable, be required to be delivered to the Registrar for"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 5,
-      "id": "DLM2017517",
-      "href": "DLM2017517",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "z\"><intref href=\"DLM2017513\">Article 7</intref></citation> or <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017517\">",
-        "14</intref></citation>, as the case may be, shall apply.</text></para></label-para><label-"
+        "8.</label><prov.body><para><text>Subject to the provisions of <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM348742\">",
+        "clause 9</intref></citation> hereof, the Crown shall debit Capital Account No. 4 with the"
       ]
     },
     {
       "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
       "kind": "intref",
-      "ordinal": 9,
+      "ordinal": 7,
       "id": "LMS500768",
       "href": "LMS500768",
       "scope": "host",
       "site": "provision",
       "owner": "secondary-legislation_pco-drafted_2026_211",
       "evidence": "local",
-      "reference_id": "LMS1618022",
+      "renumbering_hint": {
+        "text": "7",
+        "unit": "clause",
+        "label": "7",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1617986",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": "LMS1618018",
       "excerpt": [
-        "itation jurisdiction=\"nz\"><intref href=\"LMS500765\" id=\"LMS1618021\">clauses 5</intref> and ",
-        "<intref href=\"LMS500768\" id=\"LMS1618022\">",
-        "7</intref></citation> are, in respect of an offer made by a person (<def-term id=\"LMS16179"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1989_33_en_2014-04-01.xml",
-      "kind": "intref",
-      "ordinal": 18,
-      "id": "DLM128337",
-      "href": "DLM128337",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_1989_33",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        " auto.number=\"no\" denominator=\"yes\">3</label><empowering-prov><citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM128337\">",
-        "r 16</intref></citation></empowering-prov><heading>Fees payable to Registrar</heading><not"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
-      "kind": "intref",
-      "ordinal": 13,
-      "id": "LMS500768",
-      "href": "LMS500768",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2026_211",
-      "evidence": "local",
-      "reference_id": "LMS1618027",
-      "excerpt": [
-        "abel denominator=\"yes\">1</label><para><text>The exemptions in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS500768\" id=\"LMS1618027\">",
-        "clause 7</intref></citation> are subject to the further condition that, at the time of the"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 11,
-      "id": "DLM2017511",
-      "href": "DLM2017511",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "the alienation of real property (as defined in paragraph 2 of <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017511\">",
-        "Article 6</intref></citation>) situated in the other Contracting State may be taxed in tha"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1989_270_en_1989-09-23.xml",
-      "kind": "intref",
-      "ordinal": 9,
-      "id": "DLM131483",
-      "href": "DLM131483",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1989_270",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        ">iii</label><para xml:lang=\"en-NZ\"><text>fails to comply with <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM131483\">",
-        "regulation 4(4)</intref> or <intref href=\"DLM131497\">regulation 15(1)</intref> or <intref "
+        "itation jurisdiction=\"nz\"><intref href=\"LMS500765\" id=\"LMS1618017\">clauses 5</intref> and ",
+        "<intref href=\"LMS500768\" id=\"LMS1618018\">",
+        "7</intref></citation> are subject to the condition that the total number of equity securit"
       ]
     },
     {
@@ -675,6 +222,23 @@
       "site": "schedule",
       "owner": "secondary-legislation_pco-drafted_2023_129",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "r 8",
+        "unit": "regulation",
+        "label": "8",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS852133",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
       "reference_id": "LMS852150",
       "excerpt": [
         ".type=\"regulation\"><label denominator=\"yes\"/><empowering-prov><citation jurisdiction=\"nz\">",
@@ -683,37 +247,213 @@
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1990_313_en_1990-10-26.xml",
       "kind": "intref",
-      "ordinal": 2,
-      "id": "LMS1548686",
-      "href": "LMS1548686",
+      "ordinal": 7,
+      "id": "DLM142850",
+      "href": "DLM142850",
       "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2025_286",
+      "site": "table",
+      "owner": "secondary-legislation_pco-drafted_1990_313",
       "evidence": "local",
-      "reference_id": "LMS1553866",
+      "renumbering_hint": {
+        "text": "clause 1",
+        "unit": "clause",
+        "label": "1",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM142835",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
       "excerpt": [
-        "pecified industries</def-term> means the industries listed in <citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS1548686\" id=\"LMS1553866\">",
-        "Schedule 2</intref></citation></text></para></def-para><def-para id=\"LMS1553245\"><para><te"
+        "r the disposal of railways assets of the class referred to in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM142850\">",
+        "clause 1</intref></citation>.</entry></row><row><entry colsep=\"0\" rowsep=\"0\">3</entry><ent"
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2019_26_en_2019-02-25.xml",
-      "kind": "intref",
+      "file": "xml/act-public/act_public_2005_31_en_2007-09-03.xml",
+      "kind": "extref",
+      "ordinal": 1,
+      "id": "DLM297345",
+      "href": "DLM297345",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2004_385",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "13",
+        "unit": "form",
+        "label": "13",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM1904117",
+            "tag": "form",
+            "scope": "schedule 2",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        " denominator=\"yes\">2</label><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Form ",
+        "<extref href=\"DLM297345\">",
+        "13</extref> in the Schedule of the <atidlm:link atidlm:key=\"293064\" atidlm:branchLabel=\"_N"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_349_en_2005-12-23.xml",
+      "kind": "extref",
       "ordinal": 3,
-      "id": "LMS157873",
-      "href": "LMS157873",
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM705778",
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM705778\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>.</text></para></subprov"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 14,
+      "id": "DLM401197",
+      "href": "DLM401197",
       "scope": "host",
       "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2019_26",
-      "evidence": "local",
-      "reference_id": "LMS158125",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM635194",
       "excerpt": [
-        ".type=\"regulation\"><label denominator=\"yes\"/><empowering-prov><citation jurisdiction=\"nz\">",
-        "<intref href=\"LMS157873\" id=\"LMS158125\">",
-        "r 32</intref></citation></empowering-prov><heading>New Schedule 1AA inserted</heading><sch"
+        "xt>All that area of New Zealand fisheries waters described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM635194\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation> as fishery management a"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_2004_20_en_2013-07-01.xml",
+      "kind": "intref",
+      "ordinal": 2,
+      "id": "DLM243481",
+      "href": "DLM243481",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_2004_20",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Part 5",
+        "unit": "part",
+        "label": "5",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM1928740",
+            "tag": "part",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "to.number=\"no\" denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM243481\">",
+        "Part 5</intref> of Schedule 1</citation> applies to transitional arrangements for the New "
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
+      "kind": "intref",
+      "ordinal": 14,
+      "id": "DLM2587814",
+      "href": "DLM2587814",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_2001_48",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Schedule 2",
+        "unit": "schedule",
+        "label": "2",
+        "schedule": "2",
+        "matches": [
+          {
+            "id": "DLM99454",
+            "tag": "schedule",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          },
+          {
+            "id": "DLM3254226",
+            "tag": "head1",
+            "scope": "schedule 2",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "ambiguous"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "ef href=\"DLM99476\">clause 4</intref></citation> as set out in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2587814\">",
+        "Schedule 2</intref></citation>.</text></para></subprov><subprov skeleton=\"no\" xml:lang=\"en"
       ]
     },
     {
@@ -726,45 +466,28 @@
       "site": "provision",
       "owner": "secondary-legislation_pco-drafted_2023_194",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 6",
+        "unit": "clause",
+        "label": "6",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS873537",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
       "reference_id": "LMS873550",
       "excerpt": [
         "label><para xml:lang=\"en-NZ\"><text>This clause does not limit <citation jurisdiction=\"nz\">",
         "<intref href=\"DLM5548290\" id=\"LMS873550\">",
         "clause 6</intref></citation>.</text></para></subprov></prov.body></prov><prov id=\"LMS87353"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
-      "kind": "intref",
-      "ordinal": 8,
-      "id": "DLM2017517",
-      "href": "DLM2017517",
-      "scope": "host",
-      "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_2001_350",
-      "evidence": "local",
-      "reference_id": null,
-      "excerpt": [
-        "z\"><intref href=\"DLM2017513\">Article 7</intref></citation> or <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM2017517\">",
-        "14</intref></citation>, as the case may be, shall apply.</text></para></label-para><label-"
-      ]
-    },
-    {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2019_242_en_2020-12-12.xml",
-      "kind": "intref",
-      "ordinal": 1,
-      "id": "DLM6313725",
-      "href": "DLM6313725",
-      "scope": "host",
-      "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_2019_242",
-      "evidence": "local",
-      "reference_id": "LMS258974",
-      "excerpt": [
-        "term id=\"LMS258921\">levy</def-term> means the levy imposed by <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM6313725\" id=\"LMS258974\">",
-        "clause 4</intref></citation></text></para></def-para><def-para id=\"LMS258924\"><para><text>"
       ]
     },
     {
@@ -777,6 +500,23 @@
       "site": "schedule",
       "owner": "secondary-legislation_pco-drafted_2018_273",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "cl 3",
+        "unit": "clause",
+        "label": "3",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS131447",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
       "reference_id": "LMS131468",
       "excerpt": [
         "e\" sr.type=\"order\"><label denominator=\"yes\"/><empowering-prov><citation jurisdiction=\"nz\">",
@@ -785,20 +525,1095 @@
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1990_313_en_1990-10-26.xml",
-      "kind": "intref",
-      "ordinal": 1,
-      "id": "DLM142863",
-      "href": "DLM142863",
+      "file": "xml/act-public/act_public_2004_59_en_2023-06-15.xml",
+      "kind": "extref",
+      "ordinal": 7,
+      "id": "DLM274481",
+      "href": "DLM274481",
       "scope": "host",
       "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1990_313",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 59(1)",
+        "unit": "section",
+        "label": "59",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524247",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM678596",
+      "excerpt": [
+        "ttorney-General to obtain the issue of a search warrant under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274481\" id=\"DLM678596\">",
+        "section 59(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, a"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM635148",
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM635148\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 24,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM636017",
+      "excerpt": [
+        "xt>All that area of New Zealand fisheries waters described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM636017\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation> as fishery management a"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_1932_46_en_1949-04-01.xml",
+      "kind": "intref",
+      "ordinal": 3,
+      "id": "DLM213843",
+      "href": "DLM213843",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1932_46",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 4",
+        "unit": "clause",
+        "label": "4",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM213824",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          }
+        ],
+        "status": "probable"
+      },
       "reference_id": null,
       "excerpt": [
-        "interests in land, not being interests in land referred to in <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM142863\">",
-        "clause 14</intref> of Schedule 1</citation>:</text></para></label-para><label-para skeleto"
+        "a xml:lang=\"en-NZ\"><text>The right of revocation contained in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM213843\">",
+        "clause 4</intref> of the agreement</citation> may be exercised if, in the opinion of the G"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
+      "kind": "intref",
+      "ordinal": 8,
+      "id": "DLM2587814",
+      "href": "DLM2587814",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_2001_48",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Schedule 2",
+        "unit": "schedule",
+        "label": "2",
+        "schedule": "2",
+        "matches": [
+          {
+            "id": "DLM99454",
+            "tag": "schedule",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          },
+          {
+            "id": "DLM3254226",
+            "tag": "head1",
+            "scope": "schedule 2",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "ambiguous"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "as described in <citation jurisdiction=\"nz\"><intref href=\"DLM99478\">clause 6</intref> and ",
+        "<intref href=\"DLM2587814\">",
+        "Schedule 2</intref></citation>.</text></para></def-para><def-para id=\"DLM99468\" xml:lang=\""
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2018_273_en_2018-12-17.xml",
+      "kind": "intref",
+      "ordinal": 1,
+      "id": "LMS131129",
+      "href": "LMS131129",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2018_273",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Schedule",
+        "unit": "schedule",
+        "label": "",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS131457",
+            "tag": "schedule",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": "LMS131467",
+      "excerpt": [
+        "Act 2016</citation> with the Schedules 3 and 4 set out in the <citation jurisdiction=\"nz\">",
+        "<intref href=\"LMS131129\" id=\"LMS131467\">",
+        "Schedule</intref></citation> of this order.</text></para></subprov></prov.body><notes><ame"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1989_33_en_2014-04-01.xml",
+      "kind": "intref",
+      "ordinal": 18,
+      "id": "DLM128337",
+      "href": "DLM128337",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_1989_33",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "r 16",
+        "unit": "regulation",
+        "label": "16",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM4650409",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        " auto.number=\"no\" denominator=\"yes\">3</label><empowering-prov><citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM128337\">",
+        "r 16</intref></citation></empowering-prov><heading>Fees payable to Registrar</heading><not"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_1981_112_en_1996-06-24.xml",
+      "kind": "extref",
+      "ordinal": 5,
+      "id": "DLM202952",
+      "href": "DLM202952",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1926_64",
+      "evidence": "cited_root",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "14(2)",
+        "unit": "section",
+        "label": "14",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM5389702",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "r=\"no\" denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Section ",
+        "<extref href=\"DLM202952\">",
+        "14(2)</extref> of the <leg-title href=\"DLM202921\">Maori Land Amendment and Maori Land Clai"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_41_en_2003-03-14.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2006_363_en_2006-12-01.xml",
+      "kind": "extref",
+      "ordinal": 6,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "within fishery management area 6—Sub-Antarctic described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation> that surrounds the Auck"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_1932_46_en_1949-04-01.xml",
+      "kind": "intref",
+      "ordinal": 2,
+      "id": "DLM213841",
+      "href": "DLM213841",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1932_46",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 2",
+        "unit": "clause",
+        "label": "2",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM213820",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          }
+        ],
+        "status": "probable"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "accordance with, and otherwise to observe the requirements of <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM213841\">",
+        "clause 2</intref> of the agreement</citation>.</text></para></subprov><subprov xml:lang=\"e"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_2001_48_en_2008-04-01.xml",
+      "kind": "intref",
+      "ordinal": 9,
+      "id": "DLM2587813",
+      "href": "DLM2587813",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_2001_48",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Schedule 1",
+        "unit": "schedule",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM99453",
+            "tag": "schedule",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": true,
+            "confidence": "probable"
+          },
+          {
+            "id": "DLM3254225",
+            "tag": "head1",
+            "scope": "schedule 2",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "ambiguous"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "\"en-NZ\">SILNA Sections</def-term> means the land described in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2587813\">",
+        "Schedule 1</intref></citation> attached to this Covenant of which Rakiura are kaitiaki and"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+      "kind": "intref",
+      "ordinal": 12,
+      "id": "LMS500776",
+      "href": "LMS500776",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2026_211",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "clause 12(1)(a)",
+        "unit": "clause",
+        "label": "12",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1617994",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": "LMS1618025",
+      "excerpt": [
+        "raph (c)) requests a document referred to in paragraph (c) or <citation jurisdiction=\"nz\">",
+        "<intref href=\"LMS500776\" id=\"LMS1618025\">",
+        "clause 12(1)﻿(a)</intref></citation>, A must provide that document to that person within"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "kind": "intref",
+      "ordinal": 9,
+      "id": "DLM2017513",
+      "href": "DLM2017513",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_350",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Article 7",
+        "unit": "article",
+        "label": "7",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2670503",
+            "tag": "head1",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "t establishment or fixed base. In that case the provisions of <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2017513\">",
+        "Article 7</intref></citation> or <citation jurisdiction=\"nz\"><intref href=\"DLM2017517\">14<"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_1982_133_en_1999-04-29.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM35015",
+      "href": "DLM35015",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1979_69",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Section 3",
+        "unit": "section",
+        "label": "3",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2965958",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "ubprov><subprov><label denominator=\"yes\">2</label><para><text><citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM35015\">",
+        "Section 3</extref> of the Reserves and Other Lands Disposal Act 1979</citation> shall appl"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1999_287_en_1999-08-27.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM401418",
+      "href": "DLM401418",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 3",
+        "unit": "part",
+        "label": "3",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209655",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        " Quota Management Area OYS7—Nelson/Marlborough described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401418\">",
+        "Part 3</extref> of Schedule 1 of the Fisheries Act 1996</citation>.</text> </para></subpro"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 9,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM635181",
+      "excerpt": [
+        "xt>All that area of New Zealand fisheries waters described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM635181\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation> as fishery management a"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_1931_32_en_2021-10-28.xml",
+      "kind": "intref",
+      "ordinal": 3,
+      "id": "DLM210854",
+      "href": "DLM210854",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1931_32",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Schedule",
+        "unit": "schedule",
+        "label": "",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM5040826",
+            "tag": "schedule",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": "DLM5041100",
+      "excerpt": [
+        "abel><para xml:lang=\"en-NZ\"><text>The Acts referred to in the <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM210854\" id=\"DLM5041100\">",
+        "Schedule</intref></citation> are hereby repealed to the extent indicated, and in any case "
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+      "kind": "intref",
+      "ordinal": 9,
+      "id": "LMS500768",
+      "href": "LMS500768",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2026_211",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "7",
+        "unit": "clause",
+        "label": "7",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1617986",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": "LMS1618022",
+      "excerpt": [
+        "itation jurisdiction=\"nz\"><intref href=\"LMS500765\" id=\"LMS1618021\">clauses 5</intref> and ",
+        "<intref href=\"LMS500768\" id=\"LMS1618022\">",
+        "7</intref></citation> are, in respect of an offer made by a person (<def-term id=\"LMS16179"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "kind": "intref",
+      "ordinal": 10,
+      "id": "DLM2017517",
+      "href": "DLM2017517",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_350",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "14",
+        "unit": "article",
+        "label": "14",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2670505",
+            "tag": "head1",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "z\"><intref href=\"DLM2017513\">Article 7</intref></citation> or <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2017517\">",
+        "14</intref></citation>, as the case may be, shall apply.</text></para></label-para><label-"
+      ]
+    },
+    {
+      "file": "xml/act-public/act_public_2010_121_en_2010-11-01.xml",
+      "kind": "extref",
+      "ordinal": 14,
+      "id": "DLM314307",
+      "href": "DLM314307",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1957_87",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1 of Schedule 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "LMS136061",
+            "tag": "part",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "ion> on the ground that that provision was not referred to in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM314307\">",
+        "Part 1 of Schedule 1</extref> of the Summary Proceedings Act 1957</citation> at the date o"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_277_en_2004-09-06.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml",
+      "kind": "extref",
+      "ordinal": 24,
+      "id": "DLM274488",
+      "href": "DLM274488",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 62(1)",
+        "unit": "section",
+        "label": "62",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524253",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM2342264",
+      "excerpt": [
+        "uest from [<emphasis style=\"italic\">country</emphasis>] under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274488\" id=\"DLM2342264\">",
+        "section 62(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, t"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_227_en_2013-07-01.xml",
+      "kind": "intref",
+      "ordinal": 2,
+      "id": "DLM179621",
+      "href": "DLM179621",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_1993_227",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "regulation 6(1)",
+        "unit": "regulation",
+        "label": "6",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM4234816",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "</def-term> means a record book to be kept in accordance with <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM179621\">",
+        "regulation <insertwords>6(1)</insertwords></intref></citation></text></para></def-para><de"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "kind": "intref",
+      "ordinal": 7,
+      "id": "DLM2017513",
+      "href": "DLM2017513",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_350",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "Article 7",
+        "unit": "article",
+        "label": "7",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2670503",
+            "tag": "head1",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "t establishment or fixed base. In that case the provisions of <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2017513\">",
+        "Article 7</intref></citation> or <citation jurisdiction=\"nz\"><intref href=\"DLM2017517\">14<"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_275_en_2003-10-03.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "DLM174281",
+      "href": "DLM174281",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_2002_84",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "clause 7",
+        "unit": "clause",
+        "label": "7",
+        "schedule": "3",
+        "matches": [
+          {
+            "id": "DLM4926398",
+            "tag": "prov",
+            "scope": "schedule 3",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "the Tauranga District Council meets the criteria specified in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM174281\">",
+        "clause 7</extref> of Schedule 3 of the Local Government Act 2002</citation>.</text></para"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml",
+      "kind": "extref",
+      "ordinal": 18,
+      "id": "DLM274483",
+      "href": "DLM274483",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 60(1)",
+        "unit": "section",
+        "label": "60",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524249",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM2342256",
+      "excerpt": [
+        "uest from [<emphasis style=\"italic\">country</emphasis>] under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274483\" id=\"DLM2342256\">",
+        "section 60(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, t"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2004_185_en_2012-10-01.xml",
+      "kind": "intref",
+      "ordinal": 1,
+      "id": "DLM268773",
+      "href": "DLM268773",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2004_185",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "form 1",
+        "unit": "form",
+        "label": "1",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM1845110",
+            "tag": "form",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "209341\">section 163</extref> of the Act</citation> must be in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM268773\">",
+        "form 1</intref> of the Schedule</citation>.</text></para></subprov></prov.body></prov><pro"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "kind": "intref",
+      "ordinal": 8,
+      "id": "DLM2017517",
+      "href": "DLM2017517",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_350",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "14",
+        "unit": "article",
+        "label": "14",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2670505",
+            "tag": "head1",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "z\"><intref href=\"DLM2017513\">Article 7</intref></citation> or <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM2017517\">",
+        "14</intref></citation>, as the case may be, shall apply.</text></para></label-para><label-"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_318_en_2001-10-19.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM401197",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml",
+      "kind": "extref",
+      "ordinal": 21,
+      "id": "DLM274485",
+      "href": "DLM274485",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 61(1)",
+        "unit": "section",
+        "label": "61",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524251",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": "DLM2342260",
+      "excerpt": [
+        "uest from [<emphasis style=\"italic\">country</emphasis>] under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274485\" id=\"DLM2342260\">",
+        "section 61(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, t"
+      ]
+    },
+    {
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2004_185_en_2012-10-01.xml",
+      "kind": "intref",
+      "ordinal": 2,
+      "id": "DLM268776",
+      "href": "DLM268776",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2004_185",
+      "evidence": "local",
+      "renumbering_hint": {
+        "text": "form 2",
+        "unit": "form",
+        "label": "2",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM1845111",
+            "tag": "form",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
+      "reference_id": null,
+      "excerpt": [
+        "210279\">section 331</extref> of the Act</citation> must be in <citation jurisdiction=\"nz\">",
+        "<intref href=\"DLM268776\">",
+        "form 2</intref> of the Schedule</citation>.</text></para></subprov></prov.body></prov><pro"
       ]
     },
     {
@@ -811,6 +1626,23 @@
       "site": "schedule",
       "owner": "secondary-legislation_pco-drafted_2001_350",
       "evidence": "local",
+      "renumbering_hint": {
+        "text": "Article 7",
+        "unit": "article",
+        "label": "7",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2670503",
+            "tag": "head1",
+            "scope": "schedule –",
+            "deleted": false,
+            "deletion_status": null,
+            "scope_differs": false
+          }
+        ],
+        "status": "label_match"
+      },
       "reference_id": null,
       "excerpt": [
         " establishment or fixed base. In that case, the provisions of <citation jurisdiction=\"nz\">",
@@ -819,37 +1651,69 @@
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1955_67_en_1955-05-20.xml",
-      "kind": "intref",
-      "ordinal": 1,
-      "id": "DLM9259",
-      "href": "DLM9259",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_277_en_2004-09-06.xml",
+      "kind": "extref",
+      "ordinal": 6,
+      "id": "DLM401197",
+      "href": "DLM401197",
       "scope": "host",
       "site": "provision",
-      "owner": "secondary-legislation_pco-drafted_1955_67",
-      "evidence": "local",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
       "reference_id": null,
       "excerpt": [
-        "tlestops across public roads shall be those prescribed in the <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM9259\">",
-        "Schedule</intref></citation>.</text></para></subprov></prov.body></prov></body><schedule.g"
+        "nagement area 7—Challenger/Central (Plateau), as defined in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, that is adjacent to qu"
       ]
     },
     {
-      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
-      "kind": "intref",
-      "ordinal": 4,
-      "id": "DLM255812",
-      "href": "DLM255812",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2006_363_en_2006-12-01.xml",
+      "kind": "extref",
+      "ordinal": 7,
+      "id": "DLM401197",
+      "href": "DLM401197",
       "scope": "host",
       "site": "schedule",
-      "owner": "secondary-legislation_pco-drafted_1998_217",
-      "evidence": "local",
-      "reference_id": "DLM737775",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "reference_id": null,
       "excerpt": [
-        "><item><label denominator=\"no\">27(1)</label><para><text>Where <citation jurisdiction=\"nz\">",
-        "<intref href=\"DLM255812\" id=\"DLM737775\">",
-        "clause 26</intref></citation> does not apply, the Authority must take into account the ext"
+        "within fishery management area 6—Sub-Antarctic described in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, excluding prawn killer"
       ]
     }
   ]

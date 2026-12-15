@@ -60,7 +60,7 @@ def validate(corpus, pilot, directory):
         equal(sum(links["results"][k].values()), total, k)
         equal(sum(links["evidence"][k].values()), total, k)
     absent = list(rows(links["absent_pages"]))
-    equal(len(absent), sum(v.get("truly_absent", 0) for v in links["results"].values()), "absences")
+    equal(len(absent), sum(n for v in links["results"].values() for k, n in v.items() if k.startswith("truly_absent")), "absences")
     missing = {r["href"] for r in absent}
     sample = list(rows(["absent-sample.json"]))
     equal(len(sample), min(50, sum(r["scope"] == "host" for r in absent)), "sample")

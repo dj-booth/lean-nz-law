@@ -9,6 +9,7 @@ from verify.census import KINDS
 from verify.corpus import inputs, records
 from verify.recount import BLOCKS, LANG
 
+END_MATTER = {"end", "promulgation", "issue-authority", "conv.end", "signature-block"}
 EXCLUDE = BLOCKS | {"explnote", "skeleton.reg", "leg-history", "reprint.index", "readers-notes"}
 EMBED = {"quote", "quote.in", "amend", "amend.in", "schedule.amendments", "skeletons",
          "skeleton.act", "skeleton.reg", "insertwords", "struckoutwords"}
@@ -35,7 +36,7 @@ def walk(root, wanted=(), ids=False):
     """Yield selected nodes and a borrowed ancestor stack. Consume before advancing."""
     stack = []
 
-    def visit(node, lang, embedded, deleted, block):
+    def visit(node, lang, embedded, deleted, block, end):
         tag = node.tag
         lang = node.get(LANG, lang)
         if deleted not in DELETED:
@@ -43,17 +44,20 @@ def walk(root, wanted=(), ids=False):
         embedded = (embedded or tag in EMBED or node.get("quote", "").strip() not in ("", "0")
                     or node.get("in.amend", "").lower() in ("1", "true", "yes")
                     or node.get("skeleton") == "yes")
+        # Preserve earlier exclusions within end matter to measure the scope delta.
+        if not end and tag in END_MATTER:
+            end = tag
         if not block:
             block = tag if tag in EXCLUDE else "embedded" if embedded else ""
         if tag in wanted or (ids and node.get("id")):
-            yield node, stack, lang, embedded, deleted, block
+            yield node, stack, lang, embedded, deleted, block or end
         if len(node):
             stack.append(node)
             for child in node:
-                yield from visit(child, lang, embedded, deleted, block)
+                yield from visit(child, lang, embedded, deleted, block, end)
             stack.pop()
 
-    return visit(root, "en-NZ", False, "", "")
+    return visit(root, "en-NZ", False, "", "", "")
 
 
 def source_scope(block, deleted):
@@ -143,6 +147,11 @@ class Index:
             if not local:
                 return "truly_absent", source, "local"
             matches = local
+        if len(matches) > 1:
+            primary = [t for t in matches if not t.embedded]
+            if len(primary) == 1:
+                target = primary[0]
+                return target.outcome(), target.work, "unique_nonembedded"
         if len(matches) == 1:
             target = matches[0]
             return target.outcome(), target.work, "id"
@@ -159,4 +168,4 @@ class Index:
             return "outside." + self.outside(owner), owner, evidence
         if evidence == "root":
             return "truly_absent", owner, "cited_root"
-        return "undetermined", owner, "loaded_title_only"
+        return "truly_absent.loaded_owner", owner, "loaded_title_only"

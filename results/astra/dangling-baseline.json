@@ -2,42 +2,43 @@
   "notice": "Structural checks only, never legal advice.",
   "files": 8890,
   "totals": {
-    "nonhost.extref": 137313,
-    "nonhost.intref": 13642,
-    "host.intref": 199865,
-    "host.extref": 157517,
+    "nonhost.extref": 139054,
+    "nonhost.intref": 13950,
+    "host.intref": 199557,
+    "host.extref": 155776,
     "deleted_site.intref": 737,
     "deleted_site.extref": 63
   },
   "results": {
     "nonhost.extref": {
-      "undetermined": 36399,
-      "structural": 87225,
+      "undetermined": 38077,
+      "structural": 87266,
       "outside.repealed": 2457,
-      "repealed": 3969,
-      "non_target_id": 6453,
+      "repealed": 3972,
+      "non_target_id": 6458,
       "spent": 7,
       "outside.revoked": 14,
       "revoked": 708,
       "outside.absent": 19,
       "quoted_or_amending": 54,
-      "expired": 8
+      "expired": 8,
+      "truly_absent.loaded_owner": 14
     },
     "nonhost.intref": {
-      "structural": 12915,
+      "structural": 13222,
       "repealed": 246,
       "expired": 21,
       "absent_locally_found_elsewhere": 191,
       "non_target_id": 36,
       "quoted_or_amending": 71,
-      "truly_absent": 40,
+      "truly_absent": 41,
       "undetermined": 46,
       "revoked": 76
     },
     "host.intref": {
-      "structural": 197637,
+      "structural": 197330,
       "repealed": 1440,
-      "truly_absent": 72,
+      "truly_absent": 71,
       "absent_locally_found_elsewhere": 108,
       "expired": 68,
       "non_target_id": 17,
@@ -47,16 +48,17 @@
       "revoked": 199
     },
     "host.extref": {
-      "structural": 136918,
-      "undetermined": 9465,
+      "structural": 136979,
+      "undetermined": 7611,
       "outside.absent": 39,
-      "non_target_id": 2814,
-      "repealed": 5074,
+      "non_target_id": 2809,
+      "repealed": 5098,
       "outside.repealed": 1706,
       "outside.revoked": 233,
       "spent": 3,
       "expired": 31,
       "truly_absent": 1,
+      "truly_absent.loaded_owner": 33,
       "quoted_or_amending": 40,
       "revoked": 1185,
       "outside.not_yet_in_force": 8
@@ -77,31 +79,31 @@
   },
   "evidence": {
     "nonhost.extref": {
-      "undetermined": 31675,
-      "id": 98424,
+      "undetermined": 33369,
+      "id": 98471,
       "suffix": 2295,
       "url": 4667,
       "title": 176,
       "no_manifest_title": 19,
       "ambiguous": 41,
-      "multiple_targets": 2,
+      "unique_nonembedded": 2,
       "loaded_title_only": 14
     },
     "nonhost.intref": {
-      "id": 13365,
+      "id": 13672,
       "other_work": 191,
-      "local": 40,
+      "local": 41,
       "missing_href": 46
     },
     "host.intref": {
-      "id": 199683,
-      "local": 72,
+      "id": 199376,
+      "local": 71,
       "other_work": 108,
       "missing_href": 2
     },
     "host.extref": {
-      "id": 146065,
-      "undetermined": 9117,
+      "id": 146018,
+      "undetermined": 7423,
       "no_manifest_title": 39,
       "suffix": 1920,
       "title": 27,
@@ -109,7 +111,7 @@
       "cited_root": 1,
       "url": 184,
       "loaded_title_only": 33,
-      "multiple_targets": 127
+      "unique_nonembedded": 127
     },
     "deleted_site.intref": {
       "id": 736,
@@ -123,7 +125,7 @@
   "sites": {
     "cover": 2760,
     "front": 8095,
-    "host": 357382,
+    "host": 355333,
     "end.reprint-note": 27354,
     "embedded": 14923,
     "notes": 24770,
@@ -131,40 +133,106 @@
     "cf": 24105,
     "skeletons": 65,
     "schedule.amendments": 31715,
+    "conv.end": 316,
     "amend": 1978,
     "quote.in": 29,
     "example": 712,
     "amend.in": 33,
     "quote": 9,
+    "signature-block": 27,
+    "end": 1706,
     "explnote": 14393,
     "footnote": 14
   },
+  "absent_from_corpus": {
+    "nonhost.extref": {
+      "total": 40581,
+      "by_owner": {
+        "no_owner": 33410,
+        "suffix -> outside.repealed": 2284,
+        "url": 4667,
+        "title -> outside.revoked": 3,
+        "title -> outside.repealed": 173,
+        "no_manifest_title -> outside.absent": 19,
+        "suffix -> outside.revoked": 11,
+        "loaded_title_only": 14
+      }
+    },
+    "host.extref": {
+      "total": 9631,
+      "by_owner": {
+        "no_owner": 7427,
+        "no_manifest_title -> outside.absent": 39,
+        "suffix -> outside.repealed": 1683,
+        "title -> outside.repealed": 23,
+        "suffix -> outside.revoked": 229,
+        "cited_root": 1,
+        "url": 184,
+        "loaded_title_only": 33,
+        "title -> outside.revoked": 4,
+        "suffix -> outside.not_yet_in_force": 8
+      }
+    },
+    "deleted_site.extref": {
+      "total": 1,
+      "by_owner": {
+        "no_owner": 1
+      }
+    }
+  },
+  "moved_from_host": {
+    "intref": {
+      "structural": 307,
+      "truly_absent": 1
+    },
+    "extref": {
+      "undetermined": 1694,
+      "structural": 40,
+      "non_target_id": 5,
+      "repealed": 2
+    },
+    "absent_from_corpus": {
+      "no_owner": 1694
+    }
+  },
+  "preferred_nonembedded": {
+    "host.extref": {
+      "repealed": 26,
+      "structural": 101
+    },
+    "nonhost.extref": {
+      "repealed": 1,
+      "structural": 1
+    }
+  },
   "resolved_tags": {
     "nonhost.intref": {
-      "schedule": 684,
-      "prov": 11788,
-      "part": 424,
-      "head1": 72,
+      "schedule": 687,
+      "prov": 11942,
+      "part": 425,
+      "head1": 167,
       "act": 9,
       "subpart": 235,
+      "head2": 45,
       "def-para": 1,
       "schedule.amendments.group1": 9,
       "conv": 2,
       "form": 116,
       "end": 1,
       "explnote": 17,
+      "head3": 9,
       "regulation": 7
     },
     "host.intref": {
-      "schedule": 11044,
-      "prov": 172671,
-      "head1": 2008,
-      "part": 6358,
+      "schedule": 11041,
+      "prov": 172517,
+      "head1": 1913,
+      "part": 6357,
       "form": 1848,
       "subpart": 5055,
       "conv": 2,
-      "head2": 73,
-      "head3": 254,
+      "head2": 28,
+      "head3": 245,
       "schedule.amendments.group1": 268,
       "preamble": 16,
       "def-para": 2,
@@ -178,11 +246,11 @@
       "def-term": 1
     },
     "nonhost.extref": {
-      "subpart": 3249,
+      "subpart": 3253,
       "part": 1720,
-      "prov": 82671,
+      "prov": 82711,
       "schedule": 3192,
-      "act": 3962,
+      "act": 3967,
       "regulation": 2400,
       "head1": 457,
       "body": 5,
@@ -200,8 +268,8 @@
     },
     "host.extref": {
       "part": 7959,
-      "prov": 123103,
-      "act": 1832,
+      "prov": 123188,
+      "act": 1827,
       "schedule": 7368,
       "subpart": 1712,
       "body": 15,

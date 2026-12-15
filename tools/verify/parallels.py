@@ -18,7 +18,7 @@ NODES = set("part subpart schedule head1 head2 head3 head4 head5 head6 prov subp
 
 
 def key(n):
-    raw = label(n)
+    raw = label(n).strip('“”"()')
     if n.tag in ("part", "schedule"):
         raw = re.sub(r"^(?:āpitihanga|wāhanga)\s+", "", raw, flags=re.I)
         if raw.casefold() in {"whakaritenga ki te reo māori", "provisions in english"}:
@@ -26,40 +26,122 @@ def key(n):
     return (n.tag + " " + raw).strip()
 
 
+CLASSES = ("numbered_structure", "paragraph_breaks", "headings", "empty_elements")
+
+
+def heading(n):
+    if n.tag.endswith("crosshead") or n.tag in ("heading", "explnote.subhead2") or n.tag.startswith("preamble.headlev"):
+        return n.tag
+    if n.tag == "subprov" and not label(n):
+        content = text(n)
+        if content and (content == text(n.find("para/text/emphasis")) or
+                        content == text(n.find("heading")) or
+                        content.casefold() in ("crown apology", "te reo māori", "english")):
+            return "heading-only subprov"
+
+
+def definition_key(n):
+    """Sort by structural shape, ignoring translated text and alphabetical order."""
+    children = [definition_key(c) for c in n if c.tag not in IGNORE and not heading(c)]
+    if n.tag in NODES and label(n):
+        return (key(n), tuple(child for child in children if child))
+    return tuple(child for child in children if child)
+
+
 def structure(nodes):
-    """Sibling order, headings, and para counts at paths qualified by occurrence."""
-    rows = defaultdict(list)
+    """Collect siblings under the closest numbered ancestor, isolating layout."""
+    groups = defaultdict(lambda: dict(numbers=[], headings=[], breaks=[], empty=[]))
+    definitions = defaultdict(list)
     counts = Counter()
+
     def descend(n, path):
         if n.tag in IGNORE:
             return
-        if n.tag in NODES:
-            name = key(n)
-            rows[path].append(name)
-            path = path + "/" + name + "#" + str(rows[path].count(name))
-            if value(n, "heading") or (n.tag.endswith("crosshead") and text(n)):
-                rows[path].append("heading")
-        if n.tag == "para":
-            rows[path].append("para")
+        group = groups[path]
+        position = len(group["numbers"])
+        h = heading(n)
+        if h:
+            counts[h] += 1
+            group["headings" if text(n) else "empty"].append([position, h])
+            return
         if n.tag in NODES or n.tag == "para":
             counts[n.tag] += 1
+        if n.tag in ("para", "subprov", "def-para") and not text(n) and not any(
+                c.tag in ("graphic", "table", "figure", "eqn") for c in n.iter()):
+            group["empty"].append([position, n.tag])
+            return
+        if n.tag == "def-para":
+            definitions[path].append(n)
+            return
+        if n.tag in NODES and label(n):
+            name = key(n)
+            group["numbers"].append(name)
+            path += ((name, group["numbers"].count(name)),)
+        if n.tag == "para":
+            group["breaks"].append(position)
         for child in n:
             descend(child, path)
+
     for n in nodes:
-        descend(n, "")
-    return rows, counts
+        descend(n, ())
+    # Compare a multiset of definition shapes per enclosing provision. Equal
+    # shapes use paragraph counts to make their comparison order-independent.
+    while definitions:
+        path, unordered = definitions.popitem()
+        defs = sorted(unordered, key=lambda n: (
+            repr(definition_key(n)), len(list(n.iter("para")))))
+        groups[path]["definition_count"] = len(defs)
+        for i, n in enumerate(defs, 1):
+            sub = path + (("def-para", i),)
+            for child in n:
+                descend(child, sub)
+    return groups, counts
+
+
+def offset(x, y):
+    if len(x) < 2 or len(x) != len(y):
+        return
+    labels = [re.fullmatch(r"(\S+) (\d+)", s) for s in x + y]
+    if not all(labels) or len({m[1] for m in labels}) != 1:
+        return
+    a, b = [int(m[2]) for m in labels[:len(x)]], [int(m[2]) for m in labels[len(x):]]
+    if all(v == u + 1 for side in (a, b) for u, v in zip(side, side[1:])):
+        return b[0] - a[0]
 
 
 def compare(left, right):
     a, ac = structure(left)
     b, bc = structure(right)
     differences = []
-    for path in sorted(a.keys() | b.keys()):
-        x, y = a[path], b[path]
+
+    def visit(p, q):
+        site = "".join(f"/{name}#{i}" for name, i in p) or "/"
+        first, second = a[p], b[q]
+        x, y = first["numbers"], second["numbers"]
+        shift = offset(x, y) if x != y else None
         if x != y:
-            first = next((i for i, (u, v) in enumerate(zip(x, y)) if u != v), min(len(x), len(y)))
-            differences.append(dict(path=path or "/", sizes=[len(x), len(y)], first=first + 1,
-                                    mi=x[first:first+3], en=y[first:first+3]))
+            differences.append(dict(category="numbered_structure", path=site,
+                                    reason="numbering offset" if shift else "label sequence",
+                                    mi=x, en=y))
+        for field, category in (("headings", "headings"), ("empty", "empty_elements"),
+                                ("breaks", "paragraph_breaks")):
+            u, v = first[field], second[field]
+            if u != v and (field != "breaks" or x == y or shift):
+                differences.append(dict(category=category, path=site, mi=u, en=v))
+        m, e = first.get("definition_count", 0), second.get("definition_count", 0)
+        if m != e:
+            differences.append(dict(category="numbered_structure", reason="definition count",
+                                    path=site, mi=m, en=e))
+        for i in range(1, min(m, e) + 1):
+            visit(p + (("def-para", i),), q + (("def-para", i),))
+        seen = Counter()
+        for i, name in enumerate(x):
+            seen[name] += 1
+            other = y[i] if shift else name
+            if shift or seen[name] <= y.count(name):
+                visit(p + ((name, seen[name]),), q + ((other, seen[name]),))
+
+    visit((), ())
     return dict(mi=ac, en=bc, differences=differences)
 
 
@@ -73,14 +155,18 @@ def has_marker(node):
 
 def split(nodes, unit, allow_continuous=False):
     """A repeated leading number locates the boundary even with missing local tags."""
-    units = [(i, n) for i, n in enumerate(nodes) if n.tag == unit]
+    units = [(i, n) for i, n in enumerate(nodes) if n.tag == unit and not heading(n)]
     if len(units) < 2:
         return
     numbered = [(i, n) for i, n in units if label(n)]
     repeats = [i for i, n in numbered if key(n) == key(numbered[0][1])]
     if len(repeats) == 2:
         pos = repeats[1]
-        while pos > 0 and nodes[pos - 1].tag.endswith(("crosshead", "subhead2")):
+        # An unnumbered dedication can follow the switch heading.
+        if (pos >= 2 and not label(nodes[pos-1]) and nodes[pos-1].tag == unit
+                and heading(nodes[pos-2]) and marked(nodes[pos-1]) == marked(nodes[pos])):
+            pos -= 1
+        while pos > 0 and heading(nodes[pos - 1]):
             pos -= 1
         basis = "number restart"
     else:
@@ -91,7 +177,7 @@ def split(nodes, unit, allow_continuous=False):
         if len(transitions) != 1 or (numbered and not allow_continuous):
             return
         pos = units[transitions[0]][0]
-        while pos > 0 and nodes[pos - 1].tag.endswith(("crosshead", "subhead2")):
+        while pos > 0 and heading(nodes[pos - 1]):
             pos -= 1
         basis = "language runs"
     a, b = nodes[:pos], nodes[pos:]
@@ -157,7 +243,23 @@ def analyse(root):
         body = prov.find("prov.body")
         if body is None:
             continue
-        children = [n for n in body if n.tag in ("subprov", "subprov.crosshead")]
+        children = [n for n in body if n.tag == "subprov" or heading(n)]
+        switches = [(i, text(n).casefold()) for i, n in enumerate(children)
+                    if heading(n) and text(n).casefold() in ("te reo māori", "english")]
+        # "Te reo Māori" is also a topic within either run. A language
+        # heading must start the group or introduce a fresh numbering run.
+        switches = [(i, lang) for i, lang in switches if i == 0 or
+                    next((label(n) for n in children[i+1:] if label(n)), "1") == "1"]
+        if (len(switches) >= 2 and switches[0][0] == 0 and
+                all(x[1] != y[1] for x, y in zip(switches, switches[1:]))):
+            for i in range(0, len(switches) - 1, 2):
+                start, lang = switches[i]
+                mid, other = switches[i+1]
+                end = switches[i+2][0] if i+2 < len(switches) else len(children)
+                if lang != other:
+                    sides = {lang: children[start:mid], other: children[mid:end]}
+                    add(prov, sides["te reo māori"], sides["english"], "language headings", "subprov")
+            continue
         # A heading can be typeset as a plain, unnumbered subprov. Explicit
         # heading pairs locate the blocks even when the first heading is mistagged.
         if (children and text(children[0]).casefold() == "crown apology" and
@@ -215,7 +317,8 @@ def analyse(root):
             cur = parents.get(cur)
         if cur is None:
             unpaired.append([anchor(n), key(n)])
-    return dict(tags=tags, explicit=sum(tags.values()), pairs=pairs, undetermined=unpaired,
+    classes = Counter(d["category"] for pair in pairs for d in pair["differences"])
+    return dict(classes=classes, tags=tags, explicit=sum(tags.values()), pairs=pairs, undetermined=unpaired,
                 outcome=("undetermined" if not pairs else
                          "differences" if any(r["differences"] for r in pairs) else "compared groups match"))
 
@@ -230,7 +333,9 @@ def build(corpus, out):
             m = names[path.stem]
             docs[m["work_id"]] = dict(title=m["title"], file=path.relative_to(corpus).as_posix(), **result)
     totals = Counter(r["outcome"] for r in docs.values())
-    data = dict(files=len(files), instruments=len(docs), outcomes=totals,
+    classes = {k: dict(instruments=sum(k in d["classes"] for d in docs.values()),
+                       differences=sum(d["classes"][k] for d in docs.values())) for k in CLASSES}
+    data = dict(classes=classes, files=len(files), instruments=len(docs), outcomes=totals,
                 explicit=sum(d["explicit"] for d in docs.values()),
                 pairs=sum(len(d["pairs"]) for d in docs.values()), per_instrument=docs)
     dump(out / "parity.json", data, compact=True)

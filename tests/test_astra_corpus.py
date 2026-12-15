@@ -130,8 +130,8 @@ class CorpusTests(unittest.TestCase):
         root.findall(".//subprov")[-1].find("label").text = "4"
         row = analyse(root)["pairs"][0]
         self.assertEqual(row["site"], "P")
-        self.assertEqual(row["differences"][0]["mi"], ["subprov 2"])
-        self.assertEqual(row["differences"][0]["en"], ["subprov 4"])
+        self.assertEqual(row["differences"][0]["mi"], ["subprov 1", "subprov 2"])
+        self.assertEqual(row["differences"][0]["en"], ["subprov 1", "subprov 4"])
 
     def test_local_mi_does_not_imply_parallel_text(self):
         from verify.parallels import analyse
@@ -177,3 +177,38 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(d["inactive_context"]["repealed.host.leg-title"],
                          {"stale": 0, "transitional/savings": 1, "undetermined": 1})
         self.assertEqual(d["inactive_context"]["repealed.host.extref"]["transitional/savings"], 1)
+
+    def test_corpus_absence_is_independent_of_owner_and_label(self):
+        from verify.baseline import baseline
+        self.add("A", '<act><citation>Section <extref href="x">14(2)</extref> of '
+                 '<leg-title href="b">B</leg-title></citation><citation>'
+                 '<extref href="y">Part 1</extref> of Schedule 3 of B</citation>'
+                 '<extref href="z"/><extref href="http://example.invalid"/>'
+                 '<quote><prov id="shared"/></quote><extref href="shared"/></act>')
+        self.add("B", '<act id="b"><body><prov id="shared"><label>14</label></prov>'
+                 '<part id="body"><label>1</label></part></body><schedule deletion-status="repealed">'
+                 '<label>3</label><head1 id="part"><label>Part 1</label></head1></schedule></act>')
+        baseline(self.root, self.root)
+        d = json.loads((self.root / "dangling-baseline.json").read_bytes())
+        self.assertEqual(d["absent_from_corpus"]["host.extref"],
+                         dict(total=4, by_owner=dict(cited_root=1, loaded_title_only=1, no_owner=1, url=1)))
+        self.assertEqual(d["results"]["host.extref"]["truly_absent.loaded_owner"], 1)
+        self.assertEqual(d["preferred_nonembedded"]["host.extref"], {"structural": 1})
+        rows = json.loads((self.root / "absent-001.json").read_bytes())["rows"]
+        first, second = (r["label_hint"]["matches"][0] for r in rows)
+        self.assertEqual((first["id"], first["deleted"]), ("shared", False))
+        self.assertEqual((second["id"], second["deleted"]), ("part", True))
+
+    def test_end_matter_and_renumbering(self):
+        from verify.baseline import baseline
+        self.add("A", '<act><body><prov id="s2"><label>2</label><citation>'
+                 '<intref href="old">clause 2</intref> of the agreement</citation></prov></body>'
+                 '<end><promulgation><issue-authority><intref href="absent">section 2</intref>'
+                 '</issue-authority></promulgation></end></act>')
+        baseline(self.root, self.root)
+        rows = json.loads((self.root / "absent-001.json").read_bytes())["rows"]
+        self.assertEqual([r["scope"] for r in rows], ["host", "nonhost"])
+        agreement, authority = [r["renumbering_hint"] for r in rows]
+        self.assertEqual(agreement["matches"][0]["id"], "s2")
+        self.assertTrue(agreement["matches"][0]["scope_differs"])
+        self.assertEqual((agreement["status"], authority["status"]), ("probable", "label_match"))

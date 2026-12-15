@@ -11,7 +11,8 @@ from xml.parsers import expat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify.corpus import NOTICE, dump, pages
-from verify.links import Index, source_scope, walk
+from verify.labels import external_hint, internal_hint
+from verify.links import END_MATTER, Index, source_scope, walk
 
 
 def excerpt(path, row):
@@ -58,10 +59,20 @@ def stratified(rows, corpus, size=50):
     return sample
 
 
+def owner_bucket(outcome, evidence):
+    if evidence in ("cited_root", "loaded_title_only", "url"):
+        return evidence
+    if outcome.startswith("outside."):
+        return evidence + " -> " + outcome
+    return "no_owner"
+
+
 def baseline(corpus, out, detail=None):
     index = Index(corpus)
     totals, results, reasons, kinds = Counter(), defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     outside, absent, mismatch, sites = Counter(), [], Counter(), Counter()
+    absent_id, preferred = defaultdict(Counter), defaultdict(Counter)
+    moved = defaultdict(Counter)
     per_work = []
     for source, path in index.files.items():
         root = ET.parse(path).getroot()
@@ -77,9 +88,18 @@ def baseline(corpus, out, detail=None):
             reasons[key][why] += 1
             by_work[key, outcome] += 1
             sites[block or scope] += 1
-            if why == "id":
+            missing = tag == "extref" and bool(ref.get("href")) and ref.get("href") not in index.ids
+            if block in END_MATTER and not deleted:
+                moved[tag][outcome] += 1
+                if missing:
+                    moved["absent_from_corpus"][owner_bucket(outcome, why)] += 1
+            if missing:
+                absent_id[key][owner_bucket(outcome, why)] += 1
+            if why == "unique_nonembedded":
+                preferred[key][outcome] += 1
+            if why in ("id", "unique_nonembedded"):
                 candidates = index.ids[ref.get("href")]
-                target = next(t for t in candidates if t.work == owner)
+                target = next(t for t in candidates if t.work == owner and (why == "id" or not t.embedded))
                 kinds[key][target.tag] += 1
                 if tag == "extref" and owner == source:
                     mismatch[key] += 1
@@ -87,14 +107,21 @@ def baseline(corpus, out, detail=None):
                 mismatch[key] += 1
             if outcome.startswith("outside.") and owner:
                 outside[key, owner, outcome, why] += 1
-            if detail or outcome == "truly_absent":
+            dangling = outcome in ("truly_absent", "truly_absent.loaded_owner")
+            if detail or dangling:
                 site = ("table" if any(x.tag == "entry" for x in stack) else
                         "schedule" if any(x.tag == "schedule" for x in stack) else
                         "provision" if any(x.tag == "prov" for x in stack) else "other")
                 row = dict(file=path.relative_to(corpus).as_posix(), kind=tag, ordinal=ordinal[tag],
                            id=ref.get("id"), href=ref.get("href"), scope=scope, site=site,
                            owner=owner, evidence=why)
-                if outcome == "truly_absent":
+                if tag == "extref":
+                    row["absent_from_corpus"] = missing
+                    if dangling:
+                        row["label_hint"] = external_hint(index.files[owner], ref, stack)
+                elif dangling:
+                    row["renumbering_hint"] = internal_hint(root, ref, stack)
+                if dangling:
                     absent.append(row)
                 if detail:
                     print(json.dumps(dict(notice=NOTICE, outcome=outcome, **row)), file=detail)
@@ -104,7 +131,9 @@ def baseline(corpus, out, detail=None):
     if sum(totals.values()) != sum(sites.values()):
         raise ValueError("unaccounted reference")
     data = dict(files=len(index.files), totals=totals, results=results, evidence=reasons, sites=sites,
-                resolved_tags=kinds, direction_mismatches=mismatch, sample_size=len(sample),
+                absent_from_corpus={k: dict(total=sum(v.values()), by_owner=v)
+                                    for k, v in absent_id.items()},
+                moved_from_host=moved, preferred_nonembedded=preferred, resolved_tags=kinds, direction_mismatches=mismatch, sample_size=len(sample),
                 absent_pages=pages(out, "absent", absent),
                 instrument_pages=pages(out, "resolution", per_work),
                 outside_pages=pages(out, "outside", (
