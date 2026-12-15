@@ -16,6 +16,13 @@
     "ref missing": 1,
     "ref site differs": 7566
   },
+  "agreement": {
+    "core": 8889,
+    "host_path_or_site_differ": 7569,
+    "jointly_accepted": 8889,
+    "other_only": 106,
+    "representation": 1214
+  },
   "astra": {
     "corpus_files": 8890,
     "format": "nzlaw-extract",
@@ -120,6 +127,93 @@
       "intref": 38928,
       "leg-title": 14327,
       "pageref": 340
+    }
+  },
+  "cause": {
+    "adapter-gap": 217154,
+    "scope-choice": 4711,
+    "true-disagreement": 0
+  },
+  "cause_both_accepted": {
+    "adapter-gap": 199981,
+    "scope-choice": 4711,
+    "true-disagreement": 0
+  },
+  "cause_by_class": {
+    "accepted-by-one-only": {
+      "adapter-gap": 1,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "file metadata differs": {
+      "adapter-gap": 0,
+      "scope-choice": 898,
+      "true-disagreement": 0
+    },
+    "id missing": {
+      "adapter-gap": 5863,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "language record differs": {
+      "adapter-gap": 3425,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note dates differ": {
+      "adapter-gap": 272,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note identifiers differ": {
+      "adapter-gap": 20106,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note missing": {
+      "adapter-gap": 20603,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note provision differs": {
+      "adapter-gap": 145,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note titles differ": {
+      "adapter-gap": 450,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "provision host differs": {
+      "adapter-gap": 0,
+      "scope-choice": 2726,
+      "true-disagreement": 0
+    },
+    "provision label differs": {
+      "adapter-gap": 0,
+      "scope-choice": 640,
+      "true-disagreement": 0
+    },
+    "provision missing": {
+      "adapter-gap": 7433,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "ref host differs": {
+      "adapter-gap": 0,
+      "scope-choice": 447,
+      "true-disagreement": 0
+    },
+    "ref missing": {
+      "adapter-gap": 3025,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "ref site differs": {
+      "adapter-gap": 155831,
+      "scope-choice": 0,
+      "true-disagreement": 0
     }
   },
   "claude": {

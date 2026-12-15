@@ -22,6 +22,8 @@ class SourceReviewTests(unittest.TestCase):
             self.assertEqual(cases[case["file"]][case["category"], case["ordinal"]],
                              (case["number"], case["cohort"], case["byte"]))
         contexts = review["contexts"]
+        self.assertEqual(contexts["non-operative"], dict(provision=2726, ref=447))
+        self.assertEqual(contexts["cause"], {"adapter-gap": 217154, "scope-choice": 4711})
         self.assertEqual(contexts["ref host differs"],
                          {"conv.end": 394, "signature-block": 52, "struckoutwords": 1})
         self.assertEqual(contexts["site_areas"], dict(explnote=21829, promulgation=5729))
@@ -30,7 +32,7 @@ class SourceReviewTests(unittest.TestCase):
     def test_offset_is_measured_in_original_bytes(self):
         raw = '<act>ā<signature-block><intref id="i"/></signature-block></act>'.encode()
         offset = raw.index(b"<intref")
-        row = {"class": "ref host differs", "type": "ref", "fields": ["host"],
+        row = {"class": "ref host differs", "type": "ref", "fields": ["host"], "cause": "scope-choice",
                "both_accepted": True, "cohort": "newly-admitted",
                "claude": dict(host=True), "astra": dict(ordinal=1, ref_id="i", kind="intref", host=False)}
         with tempfile.TemporaryDirectory() as tmp:
@@ -42,3 +44,6 @@ class SourceReviewTests(unittest.TestCase):
             self.assertEqual(stats["ref host differs"], {"signature-block": 1})
             with self.assertRaisesRegex(ValueError, "offset"):
                 trace(path, [row], {("ref host differs", 1): (1, "N", offset - 1)}, stats, checked)
+            path.write_bytes(raw.replace(b"signature-block", b"body"))
+            with self.assertRaisesRegex(ValueError, "outside reviewed"):
+                trace(path, [row], {}, stats, checked)

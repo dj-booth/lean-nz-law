@@ -9,11 +9,16 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify.corpus import NOTICE
+from verify.extract_adapter import REVISION as ADAPTER_REVISION
 from verify.extract_io import Shards, read_rows
 
 ACCEPTANCE = "accepted-by-one-only"
 LANGUAGE = "language record differs"
 UNKNOWN = "unclassified"
+GAP = "adapter-gap"
+SCOPE = "scope-choice"
+DISAGREEMENT = "true-disagreement"
+CAUSES = (GAP, SCOPE, DISAGREEMENT)
 FIELDS = {
     "file": {"file metadata differs": ("work", "root", "root_id", "root_lang", "reasons")},
     "id": {"id kind differs": ("kind",), "id class differs": ("class",)},
@@ -67,6 +72,51 @@ def validated_rows(rows, source):
 
 def counts():
     return Counter(dict.fromkeys(CLASSES, 0))
+
+
+def cause_counts():
+    return Counter(dict.fromkeys(CAUSES, 0))
+
+
+def cause(label, fields, left, right, adapter, refused):
+    """Only the reviewed normalized projection gets exceptions to a direct comparison."""
+    if not adapter:
+        return DISAGREEMENT
+    if refused:
+        # No normalized document was produced for the unread-href refusal.
+        if label == ACCEPTANCE or (left is None and right is not None):
+            return GAP
+        return DISAGREEMENT
+    if left is None and label in (LANGUAGE, "note missing"):
+        return GAP
+    if left is None or right is None:
+        return DISAGREEMENT
+    if fields == ["root_lang"] and left["root_lang"] == "en-NZ" and right["root_lang"] is None:
+        return SCOPE
+    if fields == ["path"]:
+        short, full = left["path"], right["path"]
+        if short and len(short) < len(full) and full[-len(short):] == short:
+            return SCOPE
+    # extract_review independently checks all such rows against XML ancestry.
+    if fields == ["host"] and left["host"] is True and right["host"] is False:
+        return SCOPE
+    if fields in (["site_id"], ["provision_id"]):
+        return GAP
+    if fields == ["identifiers"] and not (Counter(left["identifiers"]) - Counter(right["identifiers"])):
+        return GAP
+    if fields in (["titles"], ["dates"]):
+        field, = fields
+        if left[field] == right[field][:len(left[field])]:
+            return GAP
+    return DISAGREEMENT
+
+
+def core_difference(kind, fields):
+    if kind == "id":
+        return True
+    if kind in ("provision", "ref"):
+        return not fields or bool(set(fields) - {"path", "host", "site_id"})
+    return False
 
 
 def files(rows, header):
@@ -166,6 +216,11 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
     writer = Shards(out, "diff", check, stream)
     populations, cohorts = Counter(), defaultdict(counts)
     totals, both = counts(), counts()
+    by_cause, shared_causes = cause_counts(), cause_counts()
+    class_causes = defaultdict(cause_counts)
+    agreement = Counter(dict.fromkeys(
+        ("jointly_accepted", "core", "representation", "host_path_or_site_differ", "other_only"), 0))
+    adapter = ch["parser"] == "claude-normalized-adapter" and ch["parser_revision"] == ADAPTER_REVISION
     rows = {side: Counter() for side in ("claude", "astra")}
     kinds, fields_changed = defaultdict(Counter), defaultdict(Counter)
     files_with_diffs, compared = Counter(), Counter()
@@ -176,6 +231,10 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
         ca = a.get(("file", 1), {}).get("accepted", False)
         aa = b.get(("file", 1), {}).get("accepted", False)
         common = ca and aa
+        rejected = a.get(("file", 1), {}).get("reasons", [])
+        gated = (not ca and aa and len(rejected) == 1 and isinstance(rejected[0], dict)
+                 and rejected[0].get("reason") == "unread-href")
+        core_changed = host_path_site = False
         cohort = "both" if common else "claude-only" if ca else "astra-only" if aa else "neither"
         if old is not None:
             if common:
@@ -195,22 +254,36 @@ def compare(claude, astra, out, previous=None, check=False, stream=None):
             if one == two:
                 continue
             for label, fields in differences(kind, one, two):
+                reason = cause(label, fields, one, two, adapter and (common or gated), gated)
+                by_cause[reason] += 1
+                class_causes[label][reason] += 1
                 seen.add(label)
                 totals[label] += 1
                 cohorts[cohort][label] += 1
                 if common:
                     both[label] += 1
+                    shared_causes[reason] += 1
+                    core_changed |= core_difference(kind, fields)
+                    host_path_site |= bool({"host", "path", "site_id"}.intersection(fields))
                 fields_changed[label].update(fields)
                 if kind in ("id", "provision", "ref", "lang"):
                     kinds[label][(two or one)["kind"]] += 1
                 writer.add(dict(type=kind, file=name, key=key, cohort=cohort, both_accepted=common,
-                                fields=fields, claude=one, astra=two, **{"class": label}))
+                                fields=fields, cause=reason, claude=one, astra=two, **{"class": label}))
+        if common:
+            agreement["jointly_accepted"] += 1
+            agreement["core"] += int(not core_changed)
+            agreement["representation"] += int(not seen)
+            agreement["host_path_or_site_differ"] += int(host_path_site)
+            agreement["other_only"] += int(bool(seen) and not host_path_site)
         affected_files.update(seen)
         if seen:
             files_with_diffs[cohort] += 1
     if old:
         raise ValueError("Files missing from both inputs relative to earlier refusal list")
     summary = dict(claude=ch, astra=ah, inputs=rows, populations=populations,
+                   agreement=agreement, cause=by_cause, cause_both_accepted=shared_causes,
+                   cause_by_class=class_causes,
                    counts_all=totals, counts_both_accepted=both, counts_by_cohort=cohorts,
                    affected_files=affected_files, files_with_diffs=files_with_diffs,
                    both_matched_keys=compared, fields_changed=fields_changed,
@@ -233,7 +306,7 @@ def main():
     args = ap.parse_args()
     result = compare(args.claude_extract, args.astra_extract, args.out, args.previous_refusals, args.check,
                      args.jsonl)
-    print(NOTICE, result["populations"], result["counts_all"])
+    print(NOTICE, result["populations"], result["counts_all"], result["cause"])
 
 
 if __name__ == "__main__":

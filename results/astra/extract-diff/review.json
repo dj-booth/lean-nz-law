@@ -1,5 +1,9 @@
 {
   "contexts": {
+    "cause": {
+      "adapter-gap": 217154,
+      "scope-choice": 4711
+    },
     "file metadata differs": {
       "en-NZ to None": 898
     },
@@ -29,6 +33,10 @@
       "subprov": 1239,
       "subprov.crosshead": 265,
       "table": 1
+    },
+    "non-operative": {
+      "provision": 2726,
+      "ref": 447
     },
     "note dates differ": {
       "0 to 1": 4,

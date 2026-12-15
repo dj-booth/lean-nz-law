@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from verify.extract import document
 from verify.extract_adapter import history, provisions, REVISION
-from verify.extract_compare import CLASSES, UNKNOWN, compare, files
+from verify.extract_compare import CLASSES, DISAGREEMENT, GAP, SCOPE, UNKNOWN, compare, files
 from verify.extract_control import control
 from verify.extract_io import encode, read_rows
 
@@ -40,10 +40,14 @@ class ComparisonTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             source = save(folder / "input.jsonl", sample())
-            self.assertEqual(sum(control(source)["counts_all"].values()), len(CLASSES) - 1)
+            injected = control(source)
+            self.assertEqual(sum(injected["counts_all"].values()), len(CLASSES) - 1)
+            self.assertEqual(injected["cause"], {DISAGREEMENT: 27, GAP: 0, SCOPE: 0})
+            self.assertEqual(injected["cause_both_accepted"], {DISAGREEMENT: 26, GAP: 0, SCOPE: 0})
             equal = compare(source, source, folder / "equal")
             self.assertEqual(sum(equal["counts_all"].values()), 0)
             self.assertEqual(equal["populations"], {"both": 2})
+            self.assertEqual(equal["agreement"]["representation"], 2)
             rows = list(sample())
             rows[-1]["unexpected"] = "unsupported"
             with self.assertRaisesRegex(ValueError, "Field name mismatch.*unexpected"):
@@ -85,6 +89,37 @@ class ComparisonTests(unittest.TestCase):
             first = next(read_rows(folder / "diff/diff-manifest.json"))
             self.assertEqual(first["key"], ["p0", 2])
             compare(other, source, folder / "diff", check=True)
+
+    def test_causes_depend_on_projection_direction_and_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            rows = list(sample())
+            first = {row["type"]: row for row in rows if row.get("file") == "a.xml"}
+            first["file"]["root_lang"] = None
+            first["provision"]["path"] = ["2", "7"]
+            source = save(folder / "astra", rows)
+            rows[0].update(parser="claude-normalized-adapter", parser_revision=REVISION)
+            first["file"]["root_lang"] = "en-NZ"
+            first["provision"]["path"] = ["7"]
+            first["ref"]["site_id"] = None
+            rows.remove(first["lang"])
+            result = compare(save(folder / "adapter", rows), source, folder / "diff")
+            self.assertEqual(result["cause"], {GAP: 2, SCOPE: 2, DISAGREEMENT: 0})
+            self.assertEqual(result["agreement"], dict(jointly_accepted=2, core=2, representation=1,
+                                                       host_path_or_site_differ=1, other_only=0))
+            diff = list(read_rows(folder / "diff/diff-manifest.json"))
+            self.assertEqual(Counter(r["cause"] for r in diff), {SCOPE: 2, GAP: 2})
+            # Changing the label itself or site status must not be excused by the superclass.
+            first["provision"]["label"] = "wrong"
+            first["ref"]["site_status"] = "wrong"
+            first["note"]["identifiers"] = ["invented"]
+            first["file"]["root_lang"] = "wrong"
+            result = compare(save(folder / "adapter", rows), source, folder / "changes")
+            self.assertEqual(result["cause"], {GAP: 1, SCOPE: 0, DISAGREEMENT: 4})
+            self.assertEqual(result["agreement"]["core"], 1)
+            rows[0]["parser"] = "direct"
+            result = compare(save(folder / "direct", rows), source, folder / "direct-diff")
+            self.assertEqual(result["cause"], {GAP: 0, SCOPE: 0, DISAGREEMENT: 5})
 
     def test_truncated_or_disordered_input(self):
         rows = list(sample())[1:]
@@ -139,7 +174,16 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(diff["counts_all"]["id missing"], 5863)
         self.assertEqual(diff["counts_all"][UNKNOWN], 0)
         self.assertEqual(diff["counts_both_accepted"]["note missing"], 19752)
+        self.assertEqual(diff["agreement"], dict(jointly_accepted=8889, core=8889, representation=1214,
+                                                 host_path_or_site_differ=7569, other_only=106))
+        self.assertEqual(diff["cause"], {GAP: 217154, SCOPE: 4711, DISAGREEMENT: 0})
+        self.assertEqual(diff["cause_both_accepted"], {GAP: 199981, SCOPE: 4711, DISAGREEMENT: 0})
+        self.assertEqual(diff["cause_by_class"]["ref site differs"][GAP], 155831)
+        self.assertEqual(injected["cause"], {GAP: 0, SCOPE: 0, DISAGREEMENT: 27})
+        for cause, total in diff["cause"].items():
+            self.assertEqual(total, sum(row[cause] for row in diff["cause_by_class"].values()))
         for label in CLASSES:
+            self.assertEqual(sum(diff["cause_by_class"].get(label, {}).values()), diff["counts_all"][label])
             self.assertEqual(injected["counts_all"][label], int(label != UNKNOWN))
             self.assertEqual(diff["counts_all"][label],
                              sum(c[label] for c in diff["counts_by_cohort"].values()))

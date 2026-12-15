@@ -4,7 +4,7 @@
 
 Structural checks only, never legal advice. [Full results, class counts and replay](ASTRA7.md) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Extract](../../results/astra/extract/extract-manifest.json) · [Comparison](../../results/astra/extract-diff/diff-summary.json)
 
-Astra read all 8,890 files. Claude at `82bed04` accepted 8,889 and refused SR 2016/225 for an unread quote.in href. Coverage exceeded 8,800, so the DTD fallback stayed inactive. The offline ref had no committed extract specification. The comparison uses draft v1 and Claude's archived normalized JSON through an adapter.
+Astra read all 8,890 files. Claude at `82bed04` accepted 8,889 and refused SR 2016/225 for an unread quote.in href. Coverage exceeded 8,800, so the DTD fallback stayed inactive. The offline ref at `406377f` still lacks the canonical extract and specification. The draft v1 adapter control shows **100% core agreement** and **13.7% agreement across all compared fields** (1,214 files).
 
 | Shared population | Findings |
 |---|---|
@@ -14,7 +14,7 @@ Astra read all 8,890 files. Claude at `82bed04` accepted 8,889 and refused SR 20
 | 166,164 matched history notes | 20,106 identifier lists differ. A further 19,752 XML notes lack projected provision histories. |
 | 3,425 explicit mi-NZ tags | The adapter lacks direct tag positions. Claude's 4,649 host spans occur on 3,001 provisions across 37 files. |
 
-Across 7,608 newly admitted and 1,281 previously admitted files the comparison recorded 204,692 class occurrences. Including the refusal gives 221,865, with zero unclassified. Of the 29 hand checks, 21 cover new admissions, seven earlier admissions and one the refusal. All 158 Astra tests passed. Full discovery passed 188 of 190 with the [two existing synthetic failures](REQUESTS.md#audit-6--synthetic-expectations-at-astras-launch-revision) unchanged from the launch baseline.
+The [ASTRA8 cause split](ASTRA7.md#differences-by-cause) gives 199,981 adapter gaps, 4,711 scope choices and zero true disagreements across 7,608 newly admitted and 1,281 previously admitted files. The refusal adds 17,173 adapter gaps. All 27 injected changes registered as true disagreements. The manifest replay checked all 29 source positions from temporary JSONL. All 162 Astra tests passed with the pilot. Full discovery passed 192 of 194 with the [two known integration failures](REQUESTS.md#audit-6--synthetic-expectations-at-astras-launch-revision).
 
 ## AUDIT-6
 

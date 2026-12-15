@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from nzlaw.amend import text
 from verify.corpus import NOTICE, inputs
-from verify.extract import DLM, LANG, PROVISIONS, REFERENCE, qname
+from verify.extract import DLM, LANG, NON_OPERATIVE, PROVISIONS, REFERENCE, qname
+from verify.extract_compare import GAP, SCOPE
 from verify.extract_io import metadata, read_rows
 
 TABLE = ROOT / "docs/astra/ASTRA7-CHECKS.md"
@@ -44,14 +45,21 @@ def positions(raw):
 def context(row, stack, kinds, stats):
     a, b = row["claude"], row["astra"]
     label = row["class"]
+    # This replay is specific to the reviewed adapter. Stop for any new cause.
+    scope = row["both_accepted"] and row["fields"] in (["host"], ["path"], ["root_lang"])
+    if row["cause"] != (SCOPE if scope else GAP):
+        raise ValueError("New difference requires cause review " + label)
+    stats["cause"][row["cause"]] += 1
     if not row["both_accepted"]:
         stats["refusal"][label] += 1
         return
     tags = [n.tag for n in stack]
     if "host" in row["fields"]:
-        reason = next((name for name in ("conv.end", "signature-block", "struckoutwords", "end")
-                       if name in tags), "skeleton=yes" if any(n.get("skeleton") == "yes" for n in stack)
-                       else "other")
+        reason = next((n.tag if n.tag in NON_OPERATIVE else "skeleton=yes" for n in stack
+                       if n.tag in NON_OPERATIVE or n.get("skeleton") == "yes"), None)
+        if reason is None or not a["host"] or b["host"]:
+            raise ValueError("Host difference outside reviewed non-operative contexts")
+        stats["non-operative"][row["type"]] += 1
         stats[label][reason] += 1
         stats["host_direction"][str(a["host"]) + " to " + str(b["host"])] += 1
     elif label == "ref site differs":
@@ -61,7 +69,9 @@ def context(row, stack, kinds, stats):
             if area in tags:
                 stats["site_areas"][area] += 1
     elif label == "provision label differs":
-        stats[label]["nested schedule" if "schedule" in tags else "other"] += 1
+        if "schedule" not in tags:
+            raise ValueError("Path restart outside a schedule")
+        stats[label]["nested schedule"] += 1
     elif label == "note missing":
         stats[label]["enclosing prov ID" if b["provision_id"] else "no prov ID"] += 1
     elif label == "note identifiers differ":
@@ -153,6 +163,8 @@ def review(corpus, directory, table=TABLE, stream=None):
     for label, total in summary["counts_all"].items():
         if sum(stats.get(label, {}).values()) + stats["refusal"][label] != total:
             raise ValueError("Source review population changed for " + label)
+    if stats["cause"] != +Counter(summary["cause"]):
+        raise ValueError("Source review cause totals changed")
     return dict(notice=NOTICE, contexts=stats, hand_checks=checked)
 
 

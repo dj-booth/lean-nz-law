@@ -1,4 +1,14 @@
 {
+  "cause": {
+    "adapter-gap": 0,
+    "scope-choice": 0,
+    "true-disagreement": 27
+  },
+  "cause_both_accepted": {
+    "adapter-gap": 0,
+    "scope-choice": 0,
+    "true-disagreement": 26
+  },
   "counts_all": {
     "accepted-by-one-only": 1,
     "file metadata differs": 1,

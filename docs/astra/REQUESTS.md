@@ -156,7 +156,9 @@ The M13 title fallback at 35e8ac5 and the supplied Linux split series address th
 
 ## ASTRA7 · Canonical extract at the next parser revision
 
-The last offline ref was `82bed04`. Please specify how to choose the site ID when a reference lies inside a definition, amendment group, explanatory note or table, and whether an anonymous inner site can fall back to an outer ID. [The comparison](ASTRA7.md) finds 155,831 site ID differences with matching site status and target href. The [hand checks](ASTRA7-CHECKS.md) also show scheduled provisions inside conv.end, references in signatures and one extref inside struckoutwords. Please make those host decisions explicit.
+The ASTRA7 control uses `82bed04`. The offline ref at `406377f` still has no canonical extract specification. Please specify how to choose the site ID when a reference lies inside a definition, amendment group, explanatory note or table, and whether an anonymous inner site can fall back to an outer ID. [The comparison](ASTRA7.md) finds 155,831 site ID differences with matching site status and target href.
+
+The 15 December host decision settles the [hand-checked cases](ASTRA7-CHECKS.md). Treat convention end matter, signature blocks, `skeleton="yes"` content and struck words as non-operative and exclude them from host counts.
 
 For the direct comparison, please preserve direct language markers separately from spans, keep a note row even outside a provision, and distinguish the nearest provision from the outer amending section. Check 18 shows a note naming 43ZZH(2) inside section 5. The adapter cannot reconstruct every identifier from single-value histories or match links uniquely in all notes. These are limits on comparison at this revision.
 

@@ -9,7 +9,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify.corpus import NOTICE
-from verify.extract_compare import ACCEPTANCE, CLASSES, UNKNOWN, compare
+from verify.extract_compare import ACCEPTANCE, CLASSES, DISAGREEMENT, UNKNOWN, cause_counts, compare
 from verify.extract_io import Shards, metadata, read_rows
 
 
@@ -71,7 +71,14 @@ def control(source):
     expected[ACCEPTANCE] = 0
     if result["counts_both_accepted"] != expected:
         raise ValueError("Wrong common population")
+    for field, count in (("cause", sum(result["counts_all"].values())),
+                         ("cause_both_accepted", sum(result["counts_both_accepted"].values()))):
+        causes = cause_counts()
+        causes[DISAGREEMENT] = count
+        if result[field] != causes:
+            raise ValueError("Injected change misclassified as a projection or scope difference")
     return dict(notice=NOTICE, source=result["astra"], populations=result["populations"],
+                cause=result["cause"], cause_both_accepted=result["cause_both_accepted"],
                 counts_all=result["counts_all"], counts_both_accepted=result["counts_both_accepted"])
 
 

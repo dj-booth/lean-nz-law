@@ -2,7 +2,18 @@
 
 Structural checks only, never legal advice. The source is the offline PCO in-force snapshot of 14 December 2026. The 8,890 downloaded versions comprise 2,992 public Acts and 5,898 PCO-drafted instruments. The manifest's unavailable Electoral Amendment Regulations 2001 have no XML in this snapshot.
 
-**All 8,889 jointly accepted files agree on every ID, its kind and class, and every reference kind and href.** This includes all 7,608 newly admitted files. Both readers also agree on each printed provision label, effective language, status and direct deletion marker. They differ on host boundaries, some label paths and the choice of reference site. The most frequent difference is which enclosing element supplies the site ID.
+**Core agreement is 100% of jointly accepted files. Agreement across all compared fields is 13.7%.** The largest difference is the enclosing site ID. The adapter exposes a narrower set of sites in Claude's normalized JSON. All 155,831 affected references still agree on reference ID, kind, href and site status.
+
+| Measure in jointly accepted files | Count | Denominator | Rate | Interpretation |
+|---|---:|---:|---:|---|
+| Core agreement | 8,889 | 8,889 files | 100% | All ID, provision and reference keys and core fields agree |
+| Representation agreement | 1,214 | 8,889 files | 13.7% | No difference in any compared field |
+| Reference site ID differs | 155,831 | 819,447 references | 19.0% | Adapter gap in enclosing site information |
+| Provision host differs | 2,726 | 1,497,686 provisions | 0.18% | Scope choice for non-operative content |
+| Provision label path differs | 640 | 1,497,686 provisions | 0.04% | Scope choice for numbering inside schedules |
+| Reference host differs | 447 | 819,447 references | 0.05% | Scope choice for non-operative content |
+
+Core fields cover ID kind and target class, provision identity, printed label, status, direct deletion marker and effective language, plus reference ID, kind, href and site status. This agreement includes all 7,608 newly admitted files. Representation also covers file metadata, direct language marks, notes, both host flags, paths and site IDs. Of the 7,675 files with differences, **7,569** differ on host, path or site and **106** differ only in metadata, language marks or notes. Row classes can overlap. The rates measure structural differences and do not estimate parser error rates.
 
 **Comparison limit.** This control uses draft v1 and [an adapter](../../tools/verify/extract_adapter.py) over the normalized JSON from `82bed040fb02b989d4c291f1ff788de32863bc65`. At the ASTRA8 offline check, `origin/claude/pilot-real-data` was `406377fa796d7b69247a365fd1ead91f474d1990`. Neither `docs/EXTRACT-FORMAT.md` nor `tools/extract.py` was present. The direct comparison and its delta from this control remain unmeasured. Gaps in the adapter, particularly per-element language and complete history lists, cannot establish parser errors.
 
@@ -61,6 +72,8 @@ The 15 December host decision places four contexts in a separate **non-operative
 - Across all 8,890 Astra files, select `type == "provision"` and `lang == "mi-NZ"`, including inherited language. The result is **2,976 rows in 36 files**, comprising 2,960 host and 16 non-host. The same filter on the adapter's combined host and non-host rows gives the same counts.
 - Select `type == "lang"` for **3,425 elements in 38 files** with a direct mi-NZ declaration. These include elements outside provisions. Act 2001/10 has one such mark on a schedule paragraph outside the host provision spans.
 
+### Reference coverage
+
 | Reference kind | Astra | Claude | Difference |
 |---|---:|---:|---:|
 | extref | 294,893 | 294,327 | 566 |
@@ -76,6 +89,21 @@ The 15 December host decision places four contexts in a separate **non-operative
 All differences in this table come from **SR 2016/225**, version 2026-09-04. At byte 1,892,674, quote.in DLM6955623 has href DLM6174502 under insertwords and citation in form DLM6953109. Claude gives `unread-href`. Astra records the ID and counts this sole href outside the reference vocabulary separately. It does not infer a reference kind. The file contributes 5,863 IDs, 7,433 provisions, 3,025 reference elements and 851 notes. Its rejection explains all one-sided IDs, provisions and references.
 
 All occurrences of the named reference elements count, including empty hrefs. The 51,609 Arbortext links in 2,025 files use the sole namespaced resourcepair's targetXmlId. Claude identifies every one as `link-metadata-only`. The pair belongs to the link and adds no second row. One standalone unqualified resourcepair in 2014/179 is a separate record. No target locator was opened.
+
+## Differences by cause
+
+Each diff row has one `cause`. The [summary](../../results/astra/extract-diff/diff-summary.json) gives totals in `cause`, shared counts in `cause_both_accepted` and the breakdown in `cause_by_class`.
+
+| Cause | Both accepted | Refusal and its records | All | What it covers |
+|---|---:|---:|---:|---|
+| `adapter-gap` | 199,981 | 17,173 | 217,154 | Site ID, direct language tags, provision-history projection and absent normalized output |
+| `scope-choice` | 4,711 | 0 | 4,711 | 3,173 host boundaries, 640 path restarts and 898 root-language defaults |
+| `true-disagreement` | 0 | 0 | 0 | Changes unexplained by the reviewed projection or scope rules |
+| **Total** | **204,692** | **17,173** | **221,865** | Class occurrences |
+
+For SR 2016/225, the ingest gate produced no normalized document. We count the acceptance difference and 17,172 unavailable rows as adapter gaps and show them separately. They reflect a single refusal. The shared-file comparison excludes them.
+
+The cause rules apply only to the pinned normalized adapter. The XML review checks the ancestry of every host difference and every schedule path restart. Site ID differences are distinct from changes in site status. Projected note identifiers can omit or reorder citations. A new identifier, a changed printed label or a changed href counts as a true disagreement. Zero observed true disagreements describes this control only.
 
 ## Disagreements by class
 
@@ -126,13 +154,13 @@ All 1,465,805 ID keys, 1,497,686 provision keys and 819,447 reference keys join 
 
 ## Draft format and reproducibility
 
-The extract contains 3,998,342 lines including one header, split into 742 pages. The diff uses 131. Starting with ASTRA8, Git holds manifests, summaries, the control and the source review. The 873 gzip files from `0d10dbb` remain in history. The release directories under `results/astra` now omit regenerated pages.
+The extract contains 3,998,342 lines including one header, split into 742 pages. Adding the cause field grew the diff from 131 to 135 pages. Starting with ASTRA8, Git holds manifests, summaries, the control and the source review. The 873 gzip files from `0d10dbb` remain in history. The release directories under `results/astra` now omit regenerated pages.
 
 Each manifest records the page order, line counts and SHA-256 hashes for gzip and plain JSONL. Both sizes are below 1 MB per page. With `--check`, the reader and comparator regenerate each page and verify its line count and uncompressed SHA-256, so gzip encoder differences across platforms are harmless. If any gzip files are present, the check also requires a complete set with matching compressed sizes and hashes. The review accepts a fresh JSONL stream and verifies each page against the committed diff manifest before parsing it. Truncated, changed or trailing data fails the check. No provision prose, span text or raw note body is exported.
 
 The header gives format `nzlaw-extract`, version 1, parser, parser_revision and corpus_files. Astra's revision is the SHA-256 of its reader source. Version filenames are unique in this corpus. Rows sort by filename, type and one-based ordinal within type. The [classifier](../../tools/verify/extract_compare.py) accepts a directory, its manifest, or a plain or gzipped JSONL stream. A file has one key. ID and note keys use ID and occurrence, including null. Their ordinals preserve provenance across reordered lists. Provisions, references and direct language tags join by ordinal. A change in sequence can affect subsequent keys. The adapter restores provision order by following the normalized tree and checking the host and non-host lists against it. Separate classes cover remaining fields such as site, title and date. Unknown differences fail the run.
 
-[The full-copy control](../../results/astra/extract-diff/control.json) injects one isolated change in every non-error class. All 27 are detected once and only the acceptance change falls outside the shared population. The negative unit test introduces an unknown field and requires failure.
+[The full-copy control](../../results/astra/extract-diff/control.json) injects one isolated change in every non-error class. The comparator identifies all 27 as `true-disagreement` exactly once. Only the acceptance change falls outside the shared population. The negative unit tests reject unexpected fields and exercise mixed projection, scope and substantive changes.
 
 Run from the checkout with Python 3. The archive and generated comparison input stay in temporary storage. The following commands use no network.
 
