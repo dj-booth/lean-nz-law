@@ -210,6 +210,19 @@ class ElementDecisionTests(unittest.TestCase):
         ref = probe_of(parse(ELEMENT_CASES["changeable"][0]))
         self.assertEqual(ref["cited_act"]["name"], "Test Act 2001")
 
+    def test_struck_out_words_are_not_the_host(self):
+        # AUDIT-5 item 3: words an amendment struck out are not the current
+        # text (the corpus's one case is SR 1999/238 form EA 4). Inserted
+        # words stay host text, and an empty marker changes nothing.
+        struck = parse(regulation(in_prov(f"within the meaning of <struckoutwords>{PROBE}</struckoutwords>.")))
+        self.assertEqual(where(probe_of(struck))[:2], (False, "struck-out"))
+        inserted = parse(regulation(in_prov(f"within the meaning of <insertwords>{PROBE}</insertwords>.")))
+        self.assertEqual(where(probe_of(inserted)), (True, "operative", "body:1"))
+        marker = parse(regulation(in_prov(f"the <struckoutwords/>meaning of {PROBE}.")))
+        plain = parse(regulation(in_prov(f"the meaning of {PROBE}.")))
+        self.assertEqual(where(probe_of(marker)), where(probe_of(plain)))
+        self.assertEqual(NON_HOST_TAGS["struckoutwords"], "struck-out")
+
 
 for _name in ELEMENT_CASES:
     setattr(ElementDecisionTests, "test_element_" + re.sub(r"\W", "_", readable_name(_name)),

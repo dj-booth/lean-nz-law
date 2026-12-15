@@ -2071,3 +2071,233 @@ The five `intref` links whose target is in no corpus file are four in SR
   Part2).
 
 These are structural checks, not legal advice.
+
+## Queue 05 item 3: the full-corpus report, reconciled with Astra's baseline (8600dd4)
+
+### The run
+
+`tools/report.py` with the corpus index, over every normalized file: 8,889
+instruments (SR 2016/225 is the one file the gate refuses). One process was
+enough, so no chunks were needed:
+
+```
+python3 docs/review/peak_rss.py python3 tools/report.py <corpus-norm> \
+    --corpus-index <corpus-ids.json.gz> -o <out>
+rc 0  wall 36.2 s  peak 4.63 GiB
+```
+
+The full report is 10.5 MB of rows and is not committed. Its summary is
+`results/corpus/report-summary.json` (`docs/review/report_summary.py`).
+That file holds the counts of each list by scope, reason and citing-site
+status. A second run gave a byte-identical report.
+
+| Finding | All citing sites | Live citing sites |
+|---|---:|---:|
+| dangling | 341 (269 internal, 60 external, 12 Act citations) | 340 |
+| repealed provision | 8,548 (2,075 internal, 6,469 external, 4 Act citations) | 8,170 |
+| expired provision | 109 (74 internal, 35 external) | 106 |
+| type mismatch | 294 (249 extrefs into their own instrument, 45 Act citations not at a root) | 294 |
+| unverified external | 14,036: 13,375 nowhere in the corpus, 463 in SR 2016/225 (the refused file), 198 web addresses, 0 clashes | 14,034 |
+| amendment faults | 91 | 86 |
+| defined-term faults | 63 | 63 |
+| duplicate labels | 1,047 rows, 141 `live` (below) | |
+| host id clashes | 1 | |
+| references with findings | 9,284 | 8,902 |
+
+Host references read: 207,512 `intref` (206,739 at live sites), 170,012
+`extref` (169,938) and 34,955 Act citations (34,947). There are 174,545
+history-note amendment links. 168,436 resolve in a loaded instrument and
+91 are faults. For 5,830 the target is nowhere and the note names an
+instrument the corpus does not hold. For 162 the note names no single
+instrument, and 26 hit only a non-host or non-target copy. 52 links are
+named by the amending-leg title, which item 5 replaces. Until then the
+report's own note ("Titles are never matched") is wrong on those 52.
+
+### Reconciliation, reference by reference
+
+`docs/review/corpus_reconcile.py` imports Astra's resolver unchanged from
+`git archive 8600dd4 tools` (`tools/verify/links.py`: `Index`, `walk`,
+`source_scope`). It runs that resolver over the corpus as Astra's
+`baseline.py` does. Each `intref` and `extref` is then joined to Claude's
+normalized reference at the same document position, with tag and href
+checked:
+
+- 8,889 files joined, 0 misaligned;
+- 1 file not read by Claude (SR 2016/225);
+- Astra's own counts reproduce `results/astra/dangling-baseline.json` at
+  8600dd4 exactly, for every metric that file has.
+
+The output is `results/corpus/reconcile-astra-8600dd4.json`. For every
+difference it gives the cause, the tags of the targets, Claude's citing
+sites, the part of the front matter where that applies, and three
+examples.
+
+Scopes are each side's own. Claude's "host" is a host reference at a live
+or not-yet-in-force site, and "deleted site" is a host reference at a
+repealed or expired site. **Astra on Claude's scope** is Astra's outcome
+over exactly Claude's references for that row.
+
+| Metric | Claude | Astra | Astra on Claude's scope | Astra's baseline (8600dd4) |
+|---|---:|---:|---:|---:|
+| host `intref` | 206,739 | 207,710 | 206,739 | 207,710 |
+| host `intref`, truly absent | 73 | 73 | 73 | 73 |
+| host `intref`, absent locally, found elsewhere | 107 | 110 | 110 | 110 |
+| host `intref`, repealed target | 1,700 | 1,501 | 1,501 | 1,501 |
+| host `intref`, repealed or revoked target | 1,700 | 1,708 | 1,700 | — |
+| host `intref`, expired or spent target | 71 | 71 | 71 | — |
+| host `intref`, target in quoted or amending text | 55 | 320 | 320 | 320 |
+| host `intref`, target not a structural element | 31 | 17 | 37 | 17 |
+| host `extref` | 169,938 | 162,444 | 169,938 | 162,444 |
+| host `extref`, absent from the corpus | 10,241 | 9,694 | 10,241 | 9,694 |
+| host `extref`, repealed or revoked target | 6,466 | 6,345 | 6,494 | — |
+| deleted-site `intref` | 773 | 780 | 773 | 780 |
+| deleted-site `extref` | 74 | 74 | 74 | 74 |
+
+The 73 truly absent references are the same 73 on both sides, reference by
+reference. They include SR 1980/215's DLM71432 and DLM71610, one row each.
+
+Every difference, with its cause:
+
+| Metric | Only in | Refs | Cause | Class |
+|---|---|---:|---|---|
+| host `intref` | Claude | 291 | in a convention's end matter (`conv.end`) set out in a schedule. Claude reads the scheduled convention as the instrument's text; Astra leaves out `conv.end` as end matter | definitional |
+| host `intref` | Claude | 131 | in front matter: 85 in "made under" (`pursuant`) paragraphs, 46 in preambles. Claude reads both as host text; Astra leaves out `front` | definitional |
+| host `intref` | Claude | 16 | in a signature block inside a schedule or form. Claude reads it as form text; Astra leaves out every `signature-block` | definitional |
+| host `intref` | Astra | 1,409 | in SR 2016/225, which Claude's gate refuses (`quote.in` with an `href`) | definitional (gate) |
+| found elsewhere | Astra | 3 | the target's only copy is quoted text in another instrument (Court Martial Appeals Act 1953 s 20(2); Sentencing Act 2002 s 137C(1), twice). Claude reports "target is quoted/amending text" and names the holder; Astra reports "found elsewhere". Both report the reference | definitional |
+| repealed target | Claude | 198 | the target is revoked. Claude reads `revoked` as repealed (and `spent` as expired); Astra counts revoked separately | definitional |
+| repealed target | Claude | 1 | front matter | definitional |
+| repealed or revoked | Claude / Astra | 1 / 9 | front matter / SR 2016/225 | definitional |
+| quoted or amending | Astra | 268 | the target is an amendment-schedule group (`schedule.amendments.group1`), e.g. "Part A" of the Fair Trading Act 1986's repeal schedule, cited from s 49(2). Claude has read the groups as the instrument's own structure since AUDIT-2. Astra's walk marks everything inside `schedule.amendments` as embedded. Astra's own list of structural kinds includes `schedule.amendments.group1` to `group3`, which its walk can then never return as structural | **bug (Astra)**, by Astra's own kinds |
+| quoted or amending | Claude | 3 | the 3 "found elsewhere" references above | definitional |
+| not a structural element | Claude | 20 | front matter: "made under" paragraphs that point at the explanatory note (17), a convention (2) or the end matter (1) | definitional |
+| not a structural element | Astra | 6 | the target is the citing instrument's own root (`act` 3, `regulation` 3). Claude reads it as a reference to the whole instrument; Astra's structural kinds have no root | definitional |
+| host `extref` | Claude | 7,951 | front matter: 7,824 in "made under" paragraphs, 126 in preambles, 1 in a long title | definitional |
+| host `extref` | Claude | 35 / 29 | signature blocks in forms / convention end matter | definitional |
+| host `extref` | Astra | 521 | SR 2016/225 | definitional (gate) |
+| host `extref` | Claude | 1 (now 0) | inside struck-out words (SR 1999/238 form EA 4). Claude read them as host text | **bug (Claude), fixed here** |
+| absent from the corpus | Claude / Astra | 571 / 24 | front matter (562 "made under", 9 preamble) / SR 2016/225. In the shared scope the two sets are identical | definitional |
+| `extref` repealed or revoked | Claude | 149 / 2 | "made under" paragraphs / convention end matter | definitional |
+| `extref` repealed or revoked | Claude | 1 | the target is an amendment-schedule group, as above | **bug (Astra)** |
+| `extref` repealed or revoked | Astra | 18 | the target is in SR 2016/225. Claude cannot read its status ("target id in an unloaded corpus instrument"); all 463 such rows point into that file | definitional (gate) |
+| `extref` repealed or revoked | Astra | 11 | the target is the long title of a repealed Act. Claude reports "href points at a non-target element (kind long-title)"; Astra checks deletion status before element kind | definitional |
+| `extref` repealed or revoked | Astra | 2 | SR 2016/225 | definitional (gate) |
+| deleted-site `intref` | Astra | 7 | SR 2016/225 | definitional (gate) |
+
+One naming point, not a count: a reference in a labelled paragraph of a
+preamble or "made under" paragraph carries the site `body:<label>` (1,647
+of the 7,951 front-matter extrefs). The container is not named, so "(b)"
+of a preamble reads like a body provision "b". This is Astra's request 1
+(own numbering spaces for long titles and front matter), not done here.
+
+### The bug, fixed: struck-out words
+
+The corpus has 7,725 `struckoutwords` elements. All but one are empty
+markers. The exception is the Extradition Regulations 1999 (SR 1999/238)
+form EA 4: "any officer or
+security officer within the meaning of
+`<struckoutwords>`section 3(1) of the Corrections Act
+2004`</struckoutwords>`". Words an amendment struck out are not current
+text, so a reference in them is not the instrument's reference.
+`struckoutwords` is now a non-host block (`struck-out`). `insertwords`
+stays host text (AUDIT-4 item 6).
+
+- Normalized corpus before and after (`diff -rq`): one file differs,
+  DLM289932.json (SR 1999/238). One reference in it changed: ref 46, from
+  `host: true`, `operative` to `host: false`, `struck-out`.
+- Report (`docs/review/report_diff.py`): every list and every summary
+  value is the same, because the reference had no finding.
+  `reference_counts` loses one host `extref` (170,013 → 170,012).
+- Duplicates: unchanged, 1,047 rows and 141 `live` (`dup_join.py`).
+- Test: `test_struck_out_words_are_not_the_host`. A reference inside
+  struck-out words is non-host; one inside `insertwords` is host; an
+  empty marker changes nothing.
+
+Two labels in `reference_counts` are also corrected:
+
+- `atidlm:link` and the stray `resourcepair` (item 2) had the role
+  "unknown". They are now "link metadata", not checked.
+- `amending-provision` said "in history notes, never host text". The
+  corpus has 127 in host text: 114 in bodies, 13 in schedules. 58 are in
+  the Taxation (International Taxation, Life Insurance, and Remedial
+  Matters) Act 2009 alone; one is in SR 2008/125's "made under"
+  paragraph. The label now says that outside history notes they are
+  counted but not checked. The committed fixture report changes in that
+  one line.
+
+### Duplicates, restated with the kinds from queue 03
+
+`docs/review/dup_corpus.py` over all 8,890 files. In each run, 8,889 are
+read; SR 2016/225 is refused even with the gate off.
+
+| Kind | c88297e | AUDIT-4 item 1 | fcf050a request 3 | now (item 2, and item 3's fix) |
+|---|---:|---:|---:|---:|
+| live | 412 | 228 | 185 | **141** |
+| reused after repeal | 459 | 459 | 459 | 459 |
+| all repealed | 50 | 49 | 49 | 49 |
+| parallel text | 213 | 213 | 213 | 213 |
+| alternatives | 0 | 2 | 2 | 2 |
+| note-mark | — | 148 | 148 | 148 |
+| unlabelled | — | 35 | 35 | 35 |
+| **rows** | **1,134** | **1,134** | **1,091** | **1,047** |
+
+From fcf050a to now, 44 live rows go and nothing else changes
+(`docs/review/dup_join.py`). `docs/review/dup_explnote.py` checks each of
+the 44: in all 44, one of the two labels is in the regulation's
+explanatory note. Item 2 made the explanatory note non-host, so it
+numbers on its own. The rows by file:
+
+- 21 in SR 2018/154 (Overseas Investment Amendment Regulations 2018)
+- 10 in SR 2020/162
+- 8 in SR 2020/110
+- 3 in SR 1993/34
+- 2 in SR 2023/70
+
+In SR 1993/34 and SR 2023/70 the other label is in the "made under"
+paragraph.
+
+Astra's 20 hand-checked groups (`fixtures/astra/duplicate-checks.json`,
+read with `git show`), found among the rows by
+`docs/review/dup_astra20.py`. A group is matched by the element at its
+`first_element` position, by label and by id:
+
+| Astra's verdict | Groups | Live at c88297e | Live at fcf050a | Live now |
+|---|---:|---:|---:|---:|
+| true duplicate | 6 | 6 | 6 | **6** |
+| tool error | 12 | 12 | 6 | **4** |
+| undetermined | 2 | 2 | 1 | **1** |
+
+All 6 true duplicates stay `live`. Two tool errors are new this time,
+both explanatory-note collisions: SR 1993/34, whose "made under"
+paragraph and explanatory note each have an (a), and SR 2018/154. The 4
+tool errors still live:
+
+- the Law Reform Act 1936 long-title list against s 1;
+- the Māori Television Service Act 2003 recitals, Māori and English
+  restarting at 1 in one preamble block;
+- the Building Regulations 1992 "Clause" labels;
+- the Employment Court "To" lines (2 rows).
+
+These are Astra's requests 1 to 3 at fcf050a, not done here. The
+undetermined one still live is the Family Proceedings Rules 1981 form,
+two paragraphs that both start at 1.
+
+The 141 live rows are in 60 files: 53 in forms, 42 in bodies, 39 in
+schedules, 4 in preambles and 3 in table cells. Twelve of them are
+Astra's checked groups above (6 true duplicates, 5 tool-error rows, 1
+undetermined). The other 129 have not been checked by hand. The Family
+Court Rules 2002 hold 25 of them, all in forms. So live has fallen from
+412 to 141. It is not yet at Astra's 6: Astra's three open requests
+would remove 5 more rows, and the other 129 rows need hand checks first.
+
+### Gates
+
+- Tests: 164 pass (163 before, plus the struck-out words test).
+- Pilot (`docs/review/pilot_same.py` against item 2's run): 82 of 82
+  files identical. That is 25 normalized JSON files, 56 Lean files and
+  `Checked.lean`; the pilot has no struck-out words with content.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts.
+  29,645 internal and 2,085 external kernel claims; peak RSS 1,683 MB (ITA
+  Part3).
+
+These are structural checks, not legal advice.

@@ -167,6 +167,10 @@ NON_HOST_TAGS = {
     "promulgation": "promulgation",
     "skeleton.reg": "skeleton",
     "pcnote": "pco-note",
+    # Words an amendment struck out are not the current text. Of the
+    # corpus's 7,725 struckoutwords elements one holds words, and a
+    # reference: SR 1999/238 form EA 4 (AUDIT-5 item 3).
+    "struckoutwords": "struck-out",
 }
 
 # Elements that carry an href, and what kind of reference each is.

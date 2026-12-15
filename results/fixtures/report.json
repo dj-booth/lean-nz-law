@@ -118,7 +118,7 @@
     "by_kind": {
       "amending-provision": {
         "all": 1,
-        "checked": "in history notes, never host text; checked against the note's instrument identifier (report only)",
+        "checked": "checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked",
         "host": 0,
         "host_live_site": 0,
         "role": "history link"

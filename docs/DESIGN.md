@@ -61,6 +61,8 @@ They are not emitted as the instrument's references:
 - a regulation's explanatory note (`explnote`) and promulgation statement
   (`promulgation`), a PCO note (`pcnote`), and the outlines of old Acts and
   regulations (`skeletons`, `skeleton.act`, `skeleton.reg`)
+- words an amendment struck out (`struckoutwords`); inserted words
+  (`insertwords`) stay host text
 
 `schedule.provisions` stays part of the host. A schedule that sets out the
 host's own clauses (the usual case, and the Cook Islands / High Court Rules

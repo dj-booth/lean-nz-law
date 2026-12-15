@@ -70,7 +70,7 @@ stated with these counts.
 
 | Element | Host | Host, live sites only | All | What it is | Checked |
 |---|---|---|---|---|---|
-| `amending-provision` | 0 | 0 | 1 | history link | in history notes, never host text; checked against the note's instrument identifier (report only) |
+| `amending-provision` | 0 | 0 | 1 | history link | checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked |
 | `extref` | 5 | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
 | `intref` | 7 | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
 

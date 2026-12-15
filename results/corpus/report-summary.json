@@ -1,0 +1,539 @@
+{
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "kind": "defect-report",
+ "classification": "pco",
+ "schema_version": 1,
+ "corpus": {
+  "index": {
+   "files": 8890,
+   "history_links": 43324,
+   "ids": 1471522,
+   "parsed": 8889,
+   "refused": 1,
+   "refused_but_classified": 0,
+   "shared_ids": 146,
+   "source": "xml",
+   "unparsed_copies": 5863
+  },
+  "loaded": 8889
+ },
+ "list_lengths": {
+  "amendment_faults": 91,
+  "dangling_refs": 341,
+  "defined_term_faults": 63,
+  "duplicate_ids": 0,
+  "duplicate_labels": 1047,
+  "expired_provision_refs": 109,
+  "external_unverified_refs": 14036,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8548,
+  "shared_ids": 146,
+  "synthetic_instruments": 0,
+  "type_mismatch_refs": 294
+ },
+ "summary": {
+  "amendment_faults": 91,
+  "by_reference_kind": {
+   "dangling_refs": {
+    "act-citation": 12,
+    "external": 60,
+    "internal": 269
+   },
+   "expired_provision_refs": {
+    "external": 35,
+    "internal": 74
+   },
+   "external_unverified_refs": {
+    "act-citation": 3458,
+    "external": 10578
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "act-citation": 4,
+    "external": 6469,
+    "internal": 2075
+   },
+   "type_mismatch_refs": {
+    "act-citation": 45,
+    "external": 249
+   }
+  },
+  "by_site_status": {
+   "dangling_refs": {
+    "live": 340,
+    "repealed": 1
+   },
+   "expired_provision_refs": {
+    "expired": 3,
+    "live": 106
+   },
+   "external_unverified_refs": {
+    "live": 14034,
+    "repealed": 2
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "expired": 1,
+    "live": 8170,
+    "repealed": 377
+   },
+   "type_mismatch_refs": {
+    "live": 294
+   }
+  },
+  "dangling_refs": 341,
+  "defined_term_faults": 63,
+  "defined_term_faults_by_reason": {
+   "absent": 27,
+   "definition is in non-host text (schedule-amendments)": 1,
+   "direction mismatch: term link to an element of another instrument": 1,
+   "repealed definition": 34
+  },
+  "duplicate_ids": 0,
+  "duplicate_labels": 1047,
+  "duplicate_labels_by_kind": {
+   "all-repealed": 49,
+   "alternatives": 2,
+   "live": 141,
+   "note-mark": 148,
+   "parallel-text": 213,
+   "reused-after-repeal": 459,
+   "unlabelled": 35
+  },
+  "expired_provision_refs": 109,
+  "external_unverified_by_reason": {
+   "target id in an unloaded corpus instrument": 463,
+   "target id is a host target of several instruments": 0,
+   "target id nowhere in the corpus": 13375,
+   "web address, not a legislation id": 198
+  },
+  "external_unverified_refs": 14036,
+  "host_id_clashes": 1,
+  "live_sites": {
+   "amendment_faults": 86,
+   "by_reference_kind": {
+    "dangling_refs": {
+     "act-citation": 12,
+     "external": 60,
+     "internal": 268
+    },
+    "expired_provision_refs": {
+     "external": 35,
+     "internal": 71
+    },
+    "external_unverified_refs": {
+     "act-citation": 3457,
+     "external": 10577
+    },
+    "repealed_instrument_refs": {},
+    "repealed_provision_refs": {
+     "act-citation": 4,
+     "external": 6466,
+     "internal": 1700
+    },
+    "type_mismatch_refs": {
+     "act-citation": 45,
+     "external": 249
+    }
+   },
+   "dangling_refs": 340,
+   "defined_term_faults": 63,
+   "defined_term_faults_by_reason": {
+    "absent": 27,
+    "definition is in non-host text (schedule-amendments)": 1,
+    "direction mismatch: term link to an element of another instrument": 1,
+    "repealed definition": 34
+   },
+   "expired_provision_refs": 106,
+   "external_unverified_by_reason": {
+    "target id in an unloaded corpus instrument": 463,
+    "target id is a host target of several instruments": 0,
+    "target id nowhere in the corpus": 13373,
+    "web address, not a legislation id": 198
+   },
+   "external_unverified_refs": 14034,
+   "references_with_findings": 8902,
+   "repealed_instrument_refs": 0,
+   "repealed_provision_refs": 8170,
+   "type_mismatch_refs": 294,
+   "unresolved_external": 13268
+  },
+  "references_with_findings": 9284,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8548,
+  "type_mismatch_refs": 294,
+  "unresolved_external": 13270
+ },
+ "reference_counts": {
+  "by_kind": {
+   "amending-provision": {
+    "all": 175765,
+    "checked": "checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked",
+    "host": 127,
+    "host_live_site": 127,
+    "role": "history link"
+   },
+   "atidlm:link": {
+    "all": 51609,
+    "checked": "Arbortext link metadata (link_kind, target id); not a cross-reference, not checked",
+    "host": 40757,
+    "host_live_site": 40677,
+    "role": "link metadata"
+   },
+   "extref": {
+    "all": 294327,
+    "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
+    "host": 170012,
+    "host_live_site": 169938,
+    "role": "cross-reference"
+   },
+   "intref": {
+    "all": 212828,
+    "checked": "checked against the citing instrument's host targets",
+    "host": 207512,
+    "host_live_site": 206739,
+    "role": "cross-reference"
+   },
+   "leg-title": {
+    "all": 59021,
+    "checked": "Act citation: checked like an extref; the href should be an instrument's root id",
+    "host": 34955,
+    "host_live_site": 34947,
+    "role": "cross-reference"
+   },
+   "pageref": {
+    "all": 340,
+    "checked": "page link in a contents table; not a cross-reference",
+    "host": 329,
+    "host_live_site": 329,
+    "role": "navigation"
+   },
+   "resourcepair": {
+    "all": 1,
+    "checked": "Arbortext link metadata outside a link; not a cross-reference, not checked",
+    "host": 1,
+    "host_live_site": 0,
+    "role": "link metadata"
+   },
+   "term": {
+    "all": 25556,
+    "checked": "checked against the citing instrument's definitions (report only)",
+    "host": 22915,
+    "host_live_site": 22915,
+    "role": "defined-term link"
+   }
+  },
+  "host_cross_references": 412479,
+  "host_cross_references_live_site": 411624
+ },
+ "amendment_chains": {
+  "findings": 91,
+  "links": 174545,
+  "named_by": {
+   "amending-leg title": 52,
+   "identifier": 172956,
+   "nothing": 1537
+  },
+  "note": "History-note amending-provision links, resolved by id and compared with the one instrument identifier the note carries. Not Lean claims.",
+  "outcomes": {
+   "fault": 91,
+   "host target of several instruments": 0,
+   "in a corpus instrument that is not loaded": 0,
+   "nowhere; the note names an instrument that is not in the corpus": 5830,
+   "nowhere; the note names no single instrument": 162,
+   "on a non-host or non-target copy only": 26,
+   "resolved in a loaded instrument": 168436,
+   "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
+  },
+  "status": "checked",
+  "todo": "Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched.",
+  "undetermined": 0
+ },
+ "rows_by_scope_reason_and_site": {
+  "dangling_refs": {
+   "act-citation": {
+    "href points at a non-target element (kind cover)": {
+     "live": 6
+    },
+    "href points at a non-target element (kind body)": {
+     "live": 2
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 2
+    },
+    "empty-href": {
+     "live": 1
+    },
+    "href points at a non-target element (kind long-title)": {
+     "live": 1
+    }
+   },
+   "external": {
+    "target is quoted/amending text": {
+     "live": 28
+    },
+    "href points at a non-target element (kind body)": {
+     "live": 15
+    },
+    "href points at a non-target element (kind long-title)": {
+     "live": 11
+    },
+    "href points at a non-target element (kind front)": {
+     "live": 3
+    },
+    "href points at a non-target element (kind cover)": {
+     "live": 2
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 1
+    }
+   },
+   "internal": {
+    "direction mismatch: intref target is in another loaded instrument": {
+     "live": 107,
+     "repealed": 1
+    },
+    "absent": {
+     "live": 73
+    },
+    "target is quoted/amending text": {
+     "live": 55
+    },
+    "href points at a non-target element (kind explnote)": {
+     "live": 17
+    },
+    "href points at a non-target element (kind figure)": {
+     "live": 5
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 4
+    },
+    "href points at a non-target element (kind table)": {
+     "live": 3
+    },
+    "empty-href": {
+     "live": 2
+    },
+    "href points at a non-target element (kind def-term)": {
+     "live": 1
+    },
+    "href points at a non-target element (kind end)": {
+     "live": 1
+    }
+   }
+  },
+  "repealed_provision_refs": {
+   "act-citation": {
+    "repealed-provision": {
+     "live": 4
+    }
+   },
+   "external": {
+    "repealed-provision": {
+     "live": 6466,
+     "repealed": 2,
+     "expired": 1
+    }
+   },
+   "internal": {
+    "repealed-provision": {
+     "live": 1700,
+     "repealed": 375
+    }
+   }
+  },
+  "expired_provision_refs": {
+   "external": {
+    "expired-provision": {
+     "live": 35
+    }
+   },
+   "internal": {
+    "expired-provision": {
+     "live": 71,
+     "expired": 3
+    }
+   }
+  },
+  "repealed_instrument_refs": {},
+  "type_mismatch_refs": {
+   "act-citation": {
+    "act citation points at a prov element, not an instrument": {
+     "live": 26
+    },
+    "act citation points at a schedule element, not an instrument": {
+     "live": 16
+    },
+    "act citation points at a def-para element, not an instrument": {
+     "live": 1
+    },
+    "act citation points at a form element, not an instrument": {
+     "live": 1
+    },
+    "act citation points at a head1 element, not an instrument": {
+     "live": 1
+    }
+   },
+   "external": {
+    "extref target is in its own instrument": {
+     "live": 249
+    }
+   }
+  },
+  "external_unverified_refs": {
+   "act-citation": {
+    "target id nowhere in the corpus": {
+     "live": 3330,
+     "repealed": 1
+    },
+    "target id in an unloaded corpus instrument": {
+     "live": 127
+    }
+   },
+   "external": {
+    "target id nowhere in the corpus": {
+     "live": 10043,
+     "repealed": 1
+    },
+    "target id in an unloaded corpus instrument": {
+     "live": 336
+    },
+    "web address, not a legislation id": {
+     "live": 198
+    }
+   }
+  },
+  "defined_term_faults": {
+   "defined-term": {
+    "repealed definition": {
+     "live": 34
+    },
+    "absent": {
+     "live": 27
+    },
+    "definition is in non-host text (schedule-amendments)": {
+     "live": 1
+    },
+    "direction mismatch: term link to an element of another instrument": {
+     "live": 1
+    }
+   }
+  },
+  "amendment_faults": {
+   "amendment-link": {
+    "the note names SR 2012/345, but its link's target is in act_public_2001_51": {
+     "live": 24
+    },
+    "dangling: the instrument the note names is loaded and carries no element with this id": {
+     "live": 11,
+     "repealed": 2
+    },
+    "the note names Act 2007 No 14, but its link's target is in act_public_2017_14": {
+     "live": 4
+    },
+    "the note names LI 2021/247, but its link's target is in act_public_2019_59": {
+     "live": 4
+    },
+    "the note names Act 2005 No 171, but its link's target is in secondary-legislation_pco-drafted_2005_171": {
+     "live": 3
+    },
+    "the note names Act 2020 No 45, but its link's target is in act_public_2023_45": {
+     "live": 3
+    },
+    "the note names Act 2023 No 30, but its link's target is in act_public_2024_30": {
+     "live": 3
+    },
+    "the note names Act 2024 No 34, but its link's target is in act_public_2023_34": {
+     "live": 3
+    },
+    "the note names Act 2011 No 22, but its link's target is in act_public_2010_22": {
+     "live": 2
+    },
+    "the note names Act 2018 No 48, but its link's target is in act_public_2018_47": {
+     "live": 2
+    },
+    "the note names Act 2026 No 72, but its link's target is in act_public_2025_72": {
+     "live": 2
+    },
+    "the note names SL 2023/289, but its link's target is in secondary-legislation_pco-drafted_2022_289": {
+     "live": 2
+    },
+    "the note names SL 2023/83, but its link's target is in secondary-legislation_pco-drafted_2023_82": {
+     "live": 2
+    },
+    "the note names SR 2013/49, but its link's target is in secondary-legislation_pco-drafted_2003_187": {
+     "live": 2
+    },
+    "the note names Act 1933 No 46, but its link's target is in act_public_1964_27": {
+     "live": 1
+    },
+    "the note names Act 1959 No 90, but its link's target is in act_public_1956_43": {
+     "live": 1,
+     "repealed": 1
+    },
+    "the note names Act 1991 No 30, but its link's target is in act_public_1991_70": {
+     "repealed": 1
+    },
+    "the note names Act 2003 No 6, but its link's target is in act_public_2002_6": {
+     "live": 1
+    },
+    "the note names Act 2005 No 17, but its link's target is in secondary-legislation_pco-drafted_2005_171": {
+     "live": 1
+    },
+    "the note names Act 2007 No 35, but its link's target is in act_public_2007_97": {
+     "live": 1
+    },
+    "the note names Act 2009 No 34, but its link's target is in act_public_2009_63": {
+     "live": 1
+    },
+    "the note names Act 2010 No 93, but its link's target is in act_public_1999_142": {
+     "live": 1
+    },
+    "the note names Act 2012 No 119, but its link's target is in act_public_2021_7": {
+     "live": 1
+    },
+    "the note names Act 2012 No 69, but its link's target is in act_public_2013_69": {
+     "repealed": 1
+    },
+    "the note names Act 2013 No 81, but its link's target is in act_public_2011_81": {
+     "live": 1
+    },
+    "the note names Act 2018 No 31, but its link's target is in act_public_2018_32": {
+     "live": 1
+    },
+    "the note names Act 2020 No 7, but its link's target is in act_public_2021_7": {
+     "live": 1
+    },
+    "the note names Act 2025 No 11, but its link's target is in act_public_2024_11": {
+     "live": 1
+    },
+    "the note names Act 2026 No 75, but its link's target is in act_public_2026_7": {
+     "live": 1
+    },
+    "the note names SL 2022/77, but its link's target is in secondary-legislation_pco-drafted_2022_79": {
+     "live": 1
+    },
+    "the note names SL 2024/181, but its link's target is in secondary-legislation_pco-drafted_2022_203": {
+     "live": 1
+    },
+    "the note names SL 2025/189, but its link's target is in secondary-legislation_pco-drafted_2024_54": {
+     "live": 1
+    },
+    "the note names SR 2002/15, but its link's target is in secondary-legislation_pco-drafted_2002_155": {
+     "live": 1
+    },
+    "the note names SR 2008/221, but its link's target is in act_public_2008_62": {
+     "live": 1
+    },
+    "the note names SR 2010/451, but its link's target is in secondary-legislation_pco-drafted_2004_138": {
+     "live": 1
+    }
+   }
+  }
+ },
+ "te_reo_parity": {
+  "status": "stub",
+  "todo": "TODO: for instruments that carry mi-NZ spans, compare structure only (provision counts, order, and headings present in both languages). Māori and English texts may differ in meaning. Nearly all New Zealand legislation is English-only, so this check covers a small set."
+ }
+}

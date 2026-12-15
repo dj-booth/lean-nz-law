@@ -1210,9 +1210,14 @@ REFERENCE_KIND_NOTES = {
     "leg-title": ("cross-reference", "Act citation: checked like an extref; the href should be an instrument's "
                                      "root id"),
     "term": ("defined-term link", "checked against the citing instrument's definitions (report only)"),
-    "amending-provision": ("history link", "in history notes, never host text; checked against the note's "
-                                           "instrument identifier (report only)"),
+    "amending-provision": ("history link", "checked in history notes against the note's instrument identifier "
+                                           "(report only); elsewhere, host text included, counted but not "
+                                           "checked"),
     "pageref": ("navigation", "page link in a contents table; not a cross-reference"),
+    # Arbortext link records read as link metadata only (AUDIT-5 item 2).
+    "atidlm:link": ("link metadata", "Arbortext link metadata (link_kind, target id); not a cross-reference, "
+                                     "not checked"),
+    "resourcepair": ("link metadata", "Arbortext link metadata outside a link; not a cross-reference, not checked"),
 }
 CROSS_REFERENCE_KINDS = ("intref", "extref", "leg-title")
 
