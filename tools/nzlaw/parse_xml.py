@@ -7,9 +7,10 @@ It does not validate against the DTD.
 Host operative provisions are ``prov``, ``subprov``, and ``label-para``
 nodes that are not inside amending text, quotations, amendment schedules,
 history, compare or reprint notes, editorial notes, examples, footnotes,
-or old-Act skeletons. References inside those blocks are kept on the
-document with ``host: false`` so they are not charged to the host
-instrument. That split is the Canadian project's main false-positive
+old-Act and old-regulation skeletons, a regulation's explanatory note or
+promulgation statement, or a PCO note. References inside those blocks are
+kept on the document with ``host: false`` so they are not charged to the
+host instrument. That split is the Canadian project's main false-positive
 lesson (reprinted and quoted text).
 
 Reference targets (``targets``) are the structural elements that carry
@@ -47,11 +48,21 @@ instead of being guessed (review findings N01, N16, N24).
 The parser is fail-closed on vocabulary (AUDIT-3 item 7). A document that
 uses an element or attribute name outside ``KNOWN_ELEMENTS`` and
 ``KNOWN_ATTRIBUTES`` is refused before it is read. Those sets hold every
-name in the 25 pilot Acts and the synthetic fixtures, plus the names the
-parser's own tables handle. Unseen markup can carry links the parser would
-drop (``atidlm:link`` holds a link with no ``href``) or text that is not the
-host's (``explnote``), so the file is refused rather than guessed at. The
-refusal names every unknown element and attribute in the file.
+name in the 25 pilot Acts and the synthetic fixtures, the names the
+parser's own tables handle, and the names decided one by one over the whole
+corpus (``DECIDED_ELEMENTS``, ``DECIDED_ATTRIBUTES``; AUDIT-5 item 2).
+Unseen markup can carry links the parser would drop or text that is not the
+host's, so the file is refused rather than guessed at. A refusal lists
+every reason the file has, not only the first (``UnknownMarkup.reasons``).
+
+Arbortext link metadata (``atidlm:link``) is a link with no ``href``: the
+element stands where an ``intref``, ``extref``, ``leg-title`` or
+``amending-provision`` would, and its kind and target are only in its
+resource pair (``atidlm:markupType``, ``atidlm:targetXmlId``). Each is read
+as a reference of its own kind, ``ref_kind`` ``link-metadata-only``, with
+``link_kind`` and ``href`` taken from the pair. A link that does not have
+exactly one pair of a known kind with a target refuses the file
+(``unclassified-link``).
 """
 
 from __future__ import annotations
@@ -71,6 +82,8 @@ XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
 INLINE_TAGS = {
     "citation", "emphasis", "insertwords", "deletewords",
     "intref", "extref", "leg-title", "term", "def-term",
+    # Wraps a citation in an empowering provision's text (21 corpus files).
+    "changeable",
 }
 FOLLOW_LIMIT = 240
 
@@ -78,10 +91,12 @@ FOLLOW_LIMIT = 240
 class UnknownMarkup(ValueError):
     """The document uses an attribute value or element this parser has not seen.
 
-    ``reason`` is ``unseen-value``, ``unread-href`` or ``unseen-markup``.
-    ``elements`` and ``attributes`` list the unknown names (for
-    ``unseen-markup``, every one in the file) and ``ident`` the id of the
-    first offending element or, failing that, the nearest id before it.
+    ``reason`` is ``unseen-value``, ``unread-href``, ``unseen-markup`` or
+    ``unclassified-link``. ``elements`` and ``attributes`` list the unknown
+    names (for ``unseen-markup``, every one in the file) and ``ident`` the id
+    of the first offending element or, failing that, the nearest id before
+    it. ``reasons`` holds every reason the file has, this one first
+    (``markup_problems``); the fields above describe the first.
     """
 
     def __init__(self, message: str, *, reason: str = "unseen-value", elements=(), attributes=(),
@@ -91,10 +106,14 @@ class UnknownMarkup(ValueError):
         self.elements = list(elements)
         self.attributes = list(attributes)
         self.ident = ident
+        self.reasons: list[UnknownMarkup] = [self]
 
-    def record(self) -> dict:
+    def own_record(self) -> dict:
         return {"reason": self.reason, "elements": self.elements, "attributes": self.attributes,
                 "id": self.ident, "message": str(self)}
+
+    def record(self) -> dict:
+        return {**self.own_record(), "reasons": [problem.own_record() for problem in self.reasons]}
 
 
 # deletion-status values. repealed, expired and not-in-force occur in the 25
@@ -139,6 +158,15 @@ NON_HOST_TAGS = {
     "skeleton.act": "skeleton",
     # The cover repeats the title and reprint information.
     "cover": "cover",
+    # Secondary legislation (AUDIT-5 item 2). An explanatory note "is not
+    # part of the regulations"; the promulgation statement (issuing
+    # authority, Gazette date, administering office) is publication
+    # information; the outline of an old regulation in <skeletons> is the
+    # regulation counterpart of skeleton.act; a PCO note is about the release.
+    "explnote": "explnote",
+    "promulgation": "promulgation",
+    "skeleton.reg": "skeleton",
+    "pcnote": "pco-note",
 }
 
 # Elements that carry an href, and what kind of reference each is.
@@ -186,6 +214,10 @@ SITE_CONTAINERS = frozenset(
     {
         "part", "subpart", "crosshead", "head1", "head2", "head3", "head4", "head5", "head6",
         "form", "preamble", "long-title", "entry", "empowering-prov", "schedule.misc",
+        # A regulation's enacting words ("Pursuant to section 5 of the ...
+        # Act, ... makes the following regulations"): host text, like an
+        # Act's long title and preamble (AUDIT-5 item 2).
+        "pursuant",
     }
 )
 # Parts of an instrument outside its body and schedules; their name is the site.
@@ -607,13 +639,147 @@ fontsize frame href id increment indented irdnumbering jurisdiction leading more
 orientation pgwide prov-type quote restart.at rowsep scaletofit schedule.heading.continue skeleton
 space-before stage style terminated toc type valign year year.imprint
 """.split()) | {XML_LANG}
+ATIDLM = "{http://www.arbortext.com/namespace/atidlm}"
+ATICT = "{http://www.arbortext.com/namespace/atict}"
+
+# Names decided one by one over the 8,890-file corpus (AUDIT-5 item 2). The
+# survey behind each decision is docs/review/vocab_survey.py; the table in
+# docs/DESIGN.md is generated from these entries by docs/review/vocab_table.py.
+# Each element's rule says how the walk reads it:
+#   root      an instrument root: ``act``'s status rules (date.terminated, stage)
+#   non-host  a block whose text is not the instrument's (``NON_HOST_TAGS``)
+#   host      host text with a rule of its own (a site, a numbering scope)
+#   inline    read through, and a citation's following words run on through it
+#   inherit   read through like a pilot element with no rule: host or not,
+#             live or not, as the element it sits in
+#   link      link metadata, read as a ``link-metadata-only`` reference
+#   metadata  editor or publication metadata that holds no text
+DECIDED_ELEMENTS = {
+    "regulation": ("root", "secondary legislation; same status attributes as act"),
+    "pursuant": ("host", "enacting words in front; site and numbering scope 'pursuant'"),
+    "promulgation": ("non-host", "issuing authority, Gazette date, administering office"),
+    "gazette-date": ("inherit", "in promulgation"),
+    "issue-authority": ("inherit", "in promulgation; cites the publication Act"),
+    "explnote": ("non-host", "'not part of the regulations'"),
+    "explnote.group": ("inherit", "in explnote"),
+    "explnote.subhead1": ("inherit", "in explnote"),
+    "explnote.subhead2": ("inherit", "in explnote"),
+    "explnote.crosshead": ("inherit", "in explnote"),
+    "explnote.part": ("inherit", "in explnote"),
+    "explnote.ris": ("inherit", "in explnote (regulatory impact statement)"),
+    "gg": ("inherit", "in cover (non-host)"),
+    "made": ("inherit", "in cover (non-host)"),
+    "made.at": ("inherit", "in made"),
+    "made.present": ("inherit", "in made"),
+    "title.former": ("inherit", "in cover (non-host)"),
+    "sig.officer": ("inherit", "in signature-block"),
+    "sig.separator": ("inherit", "empty, in signature-block"),
+    "authorisation": ("inherit", "in form: the form's own words"),
+    "proclamation": ("inherit", "closing words in end"),
+    "pcnote": ("non-host", "PCO note on the release"),
+    "skeleton.reg": ("non-host", "outline of an old regulation, in skeletons"),
+    "skeleton.reg.cover": ("inherit", "in skeleton.reg"),
+    "skeleton.reg.front": ("inherit", "in skeleton.reg"),
+    "skeleton.reg.body": ("inherit", "in skeleton.reg"),
+    "skeleton.reg.end": ("inherit", "in skeleton.reg"),
+    "conv.front": ("inherit", "front of a convention, like conv.body"),
+    "preamble.headlev2": ("inherit", "heading in a preamble block"),
+    "preamble.headlev3": ("inherit", "heading in a preamble block"),
+    "quoted-heading": ("inherit", "in quote (non-host)"),
+    "date.text": ("inherit", "in history-item (non-host)"),
+    "changeable": ("inline", "wraps a citation"),
+    "subscript": ("inherit", "formatting"),
+    "leader": ("inherit", "formatting (dot leader)"),
+    "fraction": ("inherit", "formatting"),
+    "numerator": ("inherit", "in fraction"),
+    "denominator": ("inherit", "in fraction"),
+    "graphic-text": ("inherit", "text of a graphic"),
+    "external-document": ("metadata", "fileref names a PDF; its text is not in the XML"),
+    "info": ("metadata", "editor information, empty"),
+    "user": ("metadata", "editor user, empty"),
+    ATICT + "info": ("metadata", "editor information, empty"),
+    ATICT + "user": ("metadata", "editor user, empty"),
+    ATIDLM + "link": ("link", "a link with no href; kind and target from its pair"),
+    ATIDLM + "linkcontent": ("link", "the link's visible text"),
+    ATIDLM + "resourcepair": ("link", "the link's kind (markupType) and target (targetXmlId)"),
+    ATIDLM + "metadata": ("link", "name/value metadata in a pair"),
+    ATIDLM + "delete": ("link", "empty link-manager marker"),
+    "resourcepair": ("link", "a resource pair outside a link"),
+    "metadata": ("link", "name/value metadata in a pair"),
+    "delete": ("link", "empty link-manager marker"),
+}
+# Each attribute's rule:
+#   metadata  changes nothing the parser reads
+#   checked   metadata only with the value(s) seen; another value refuses the file
+#   link      link metadata, read only on a link's pair (atidlm:xmlId on the link)
+_INSTRUMENT_METADATA = "instrument metadata, repeated below the root"
+_DRAFTING = "drafting-office metadata"
+_LINK = "link-manager metadata"
+DECIDED_ATTRIBUTES = {
+    "series": ("metadata", _INSTRUMENT_METADATA),
+    "gazette-only": ("metadata", _INSTRUMENT_METADATA),
+    "imperial": ("metadata", _INSTRUMENT_METADATA),
+    "sr.type": ("metadata", _INSTRUMENT_METADATA),
+    "date.gazetted": ("metadata", _INSTRUMENT_METADATA),
+    "date.signed": ("metadata", _INSTRUMENT_METADATA),
+    "rule-after": ("metadata", "a rule printed after an explanatory note"),
+    "rule-before": ("metadata", "a rule printed before an explanatory note"),
+    "auto.number": ("metadata", "label numbered by the editor; an empty label stays empty"),
+    "date.instructed": ("metadata", _DRAFTING),
+    "instructing.office": ("metadata", _DRAFTING),
+    "hard.copy.reprint": ("metadata", _DRAFTING),
+    "sonz": ("metadata", _DRAFTING),
+    "description": ("metadata", _DRAFTING),
+    "footer": ("metadata", "printed page footer"),
+    "charoff": ("metadata", "table alignment"),
+    "char": ("metadata", "table alignment"),
+    "ref": ("metadata", "editor information"),
+    "tracking": ("metadata", "editor information"),
+    "fullname": ("metadata", "editor user (a name; never printed)"),
+    "user": ("metadata", "editor user (an id; never printed)"),
+    "color": ("metadata", "editor user"),
+    "prospective.consolidation": ("checked", "'F' only: not a prospective consolidation"),
+    "prospective.consolidation.based.on": ("checked", "empty only"),
+    "prospective.consolidation.base.version": ("checked", "empty only"),
+    "amend.level1": ("checked", "struck out at a bill stage; only on an element with no text"),
+    ATIDLM + "markupType": ("link", "read: the reference element the link stands for (link_kind)"),
+    ATIDLM + "targetXmlId": ("link", "read: the link's target (href)"),
+    ATIDLM + "sourceXmlId": ("link", "recorded as link_source"),
+    ATIDLM + "xmlId": ("link", "recorded as link_id"),
+    **{ATIDLM + name: ("link", _LINK) for name in (
+        "key", "branchLabel", "name", "state", "isIncludeOrRef", "seqNum", "targetKey", "targetName",
+        "sourceName", "targetLocator", "sourceLocator", "value", "locale", "parentFolderId",
+    )},
+}
+# Values a checked attribute may have. Anything else refuses the file
+# (``unseen-value``): prospective.consolidation="T" would mark text that is
+# not yet in force, and struck-out text would be read as host text.
+CHECKED_VALUES = {
+    "prospective.consolidation": {"F"},
+    "prospective.consolidation.based.on": {""},
+    "prospective.consolidation.base.version": {""},
+}
+STRUCK_OUT = "amend.level1"
+
 # Names the parser's tables handle although the pilot lacks them (head6,
-# footnote), and attributes it reads (in.amend, sr.no, bill.no).
+# footnote), attributes it reads (in.amend, sr.no, bill.no), and the decided
+# names above.
 KNOWN_ELEMENTS = (
     PILOT_ELEMENTS | set(NON_HOST_TAGS) | set(REFERENCE_KINDS) | LABELLED | AMEND_SCHEDULE_TAGS
     | STRUCTURAL_TARGETS | SITE_CONTAINERS | OUTER_PARTS | set(HEAD_LEVELS) | INLINE_TAGS
+    | set(DECIDED_ELEMENTS)
 )
-KNOWN_ATTRIBUTES = PILOT_ATTRIBUTES | {"in.amend", "sr.no", "bill.no"}
+KNOWN_ATTRIBUTES = PILOT_ATTRIBUTES | {"in.amend", "sr.no", "bill.no"} | set(DECIDED_ATTRIBUTES)
+
+# Link metadata (AUDIT-5 item 2).
+LINK_METADATA_ONLY = "link-metadata-only"
+LINK_TAG = ATIDLM + "link"
+LINK_CONTENT_TAG = ATIDLM + "linkcontent"
+LINK_PAIR_TAGS = frozenset({ATIDLM + "resourcepair", "resourcepair"})
+LINK_DATA_TAGS = frozenset({ATIDLM + "metadata", "metadata"})
+LINK_DELETE_TAGS = frozenset({ATIDLM + "delete", "delete"})
+# What a link may stand for: the reference elements it replaces.
+LINK_KINDS = frozenset({"intref", "extref", "leg-title", "amending-provision"})
 # Readable prefixes for namespaced names in a refusal.
 NAMESPACE_PREFIXES = {
     "http://www.arbortext.com/namespace/atidlm": "atidlm",
@@ -636,6 +802,14 @@ def check_vocabulary(root: ET.Element) -> None:
     """Refuse a document with element or attribute names outside the known
     vocabulary, naming every unknown one (AUDIT-3 item 7)."""
 
+    problem = vocabulary_problem(root)
+    if problem is not None:
+        raise problem
+
+
+def vocabulary_problem(root: ET.Element) -> UnknownMarkup | None:
+    """The ``unseen-markup`` refusal for a document, or ``None``."""
+
     elements: dict[str, int] = {}
     attributes: dict[str, int] = {}
     first_id = None
@@ -653,13 +827,136 @@ def check_vocabulary(root: ET.Element) -> None:
                 bad = True
         if bad and first_id is None:
             first_id = el.get("id") or last_id
-    if elements or attributes:
-        listed = ", ".join([f"<{name}> x{count}" for name, count in sorted(elements.items())]
-                           + [f"@{name} x{count}" for name, count in sorted(attributes.items())])
+    if not (elements or attributes):
+        return None
+    listed = ", ".join([f"<{name}> x{count}" for name, count in sorted(elements.items())]
+                       + [f"@{name} x{count}" for name, count in sorted(attributes.items())])
+    return UnknownMarkup(
+        f"markup outside the checked vocabulary (near id {first_id!r}): {listed}",
+        reason="unseen-markup", elements=sorted(elements), attributes=sorted(attributes), ident=first_id,
+    )
+
+
+def _blank(text: str | None) -> bool:
+    return not (text or "").strip()
+
+
+def classify_link(el: ET.Element) -> tuple[str, str, str | None, ET.Element | None]:
+    """``(link kind, target id, source id, visible text element)`` of an
+    ``atidlm:link`` or of a resource pair outside any link.
+
+    A link classifies when it holds exactly one resource pair and at most one
+    ``atidlm:linkcontent``, and nothing else (no text outside them); the pair's
+    ``atidlm:markupType`` is a reference element a link may replace
+    (``LINK_KINDS``), its ``atidlm:targetXmlId`` is not empty, and it holds
+    only empty metadata elements. Anything else raises ``UnknownMarkup``
+    (``unclassified-link``): the file is refused rather than a link guessed at.
+    """
+
+    if el.tag == LINK_TAG:
+        pairs = [child for child in el if child.tag in LINK_PAIR_TAGS]
+        contents = [child for child in el if child.tag == LINK_CONTENT_TAG]
+        ok = (len(pairs) == 1 and len(contents) <= 1 and len(el) == len(pairs) + len(contents)
+              and _blank(el.text) and all(_blank(child.tail) for child in el))
+        pair = pairs[0] if pairs else None
+        content = contents[0] if contents else None
+    else:
+        ok, pair, content = True, el, None
+    kind = target = None
+    if ok:
+        kind = pair.get(ATIDLM + "markupType")
+        target = pair.get(ATIDLM + "targetXmlId")
+        ok = (kind in LINK_KINDS and bool(target) and _blank(pair.text)
+              and all(child.tag in LINK_DATA_TAGS and len(child) == 0 and _blank(child.text) and _blank(child.tail)
+                      for child in pair))
+    if not ok:
         raise UnknownMarkup(
-            f"markup outside the checked vocabulary (near id {first_id!r}): {listed}",
-            reason="unseen-markup", elements=sorted(elements), attributes=sorted(attributes), ident=first_id,
+            f"<{readable_name(el.tag)}> (link id {el.get(ATIDLM + 'xmlId')!r}): not one resource pair of a "
+            f"known kind with a target (kind {kind!r}, target {target!r}); the link cannot be classified",
+            reason="unclassified-link", elements=[readable_name(el.tag)], ident=el.get("id"),
         )
+    return kind, target, pair.get(ATIDLM + "sourceXmlId"), content
+
+
+def _checked_value_problems(el: ET.Element) -> list[UnknownMarkup]:
+    """Values of the checked attributes (``CHECKED_VALUES``, ``amend.level1``)
+    that nobody has looked at."""
+
+    found = []
+    for attr, allowed in CHECKED_VALUES.items():
+        raw = el.get(attr)
+        if raw is not None and raw not in allowed:
+            found.append(UnknownMarkup(
+                f"<{readable_name(el.tag)} {attr}={raw!r}> (id {el.get('id')!r}): unseen value",
+                elements=[readable_name(el.tag)], attributes=[f"{attr}={raw}"], ident=el.get("id"),
+            ))
+    if el.get(STRUCK_OUT) is not None and (len(el) or not _blank("".join(el.itertext()))):
+        found.append(UnknownMarkup(
+            f"<{readable_name(el.tag)} {STRUCK_OUT}={el.get(STRUCK_OUT)!r}> (id {el.get('id')!r}): "
+            "struck-out markup on an element that holds text or elements",
+            elements=[readable_name(el.tag)], attributes=[f"{STRUCK_OUT}={el.get(STRUCK_OUT)}"],
+            ident=el.get("id"),
+        ))
+    return found
+
+
+def markup_problems(root: ET.Element, vocabulary: bool = True) -> list[UnknownMarkup]:
+    """Every reason to refuse a document, the vocabulary first, then each
+    offending element in document order (the order the walk would meet them).
+
+    * ``unseen-markup``: names outside the vocabulary (skipped with
+      ``vocabulary=False``);
+    * ``unread-href``: a link attribute on an element not read as a reference;
+    * ``unseen-value``: a value of ``quote``, ``in.amend``, ``deletion-status``
+      or a checked attribute (``CHECKED_VALUES``) that is not in the parser's
+      tables, or ``amend.level1`` on an element that holds text;
+    * ``unclassified-link``: link metadata that does not classify
+      (``classify_link``), a link's visible text or metadata outside a link,
+      or a link-manager delete marker that holds text.
+    """
+
+    problems: list[UnknownMarkup] = []
+    if vocabulary:
+        problem = vocabulary_problem(root)
+        if problem is not None:
+            problems.append(problem)
+    # The root is not walked, but its checked attributes count:
+    # prospective.consolidation sits on 1,633 corpus roots.
+    problems.extend(_checked_value_problems(root))
+    stack = [(child, root) for child in reversed(list(root))]
+    while stack:
+        el, parent = stack.pop()
+        found: list[UnknownMarkup] = []
+        try:
+            _check_href_bearing(el)
+        except UnknownMarkup as error:
+            found.append(error)
+        for attr, values in (("quote", QUOTE_VALUES), ("in.amend", IN_AMEND_VALUES)):
+            try:
+                _flag(el, attr, values)
+            except UnknownMarkup as error:
+                found.append(error)
+        try:
+            deletion_status_of(el)
+        except UnknownMarkup as error:
+            found.append(error)
+        found.extend(_checked_value_problems(el))
+        if el.tag == LINK_TAG or (el.tag in LINK_PAIR_TAGS and parent.tag != LINK_TAG):
+            try:
+                classify_link(el)
+            except UnknownMarkup as error:
+                found.append(error)
+        elif ((el.tag == LINK_CONTENT_TAG and parent.tag != LINK_TAG)
+              or (el.tag in LINK_DATA_TAGS and parent.tag not in LINK_PAIR_TAGS)
+              or (el.tag in LINK_DELETE_TAGS and (len(el) or not _blank(el.text)))):
+            found.append(UnknownMarkup(
+                f"<{readable_name(el.tag)}> in <{readable_name(parent.tag)}> (id {el.get('id')!r}): "
+                "link metadata out of place, or a delete marker that holds text",
+                reason="unclassified-link", elements=[readable_name(el.tag)], ident=el.get("id"),
+            ))
+        problems.extend(found)
+        stack.extend((child, el) for child in reversed(list(el)))
+    return problems
 
 
 def unvetted_ids(root: ET.Element) -> set[str]:
@@ -694,7 +991,8 @@ def parse_instrument(
 ) -> dict:
     """Normalize one instrument. ``vocabulary=False`` skips the vocabulary
     gate; only the corpus index uses it, and only together with
-    ``unvetted_ids``."""
+    ``unvetted_ids``. A refused document raises ``UnknownMarkup`` for its
+    first problem, with every problem in ``reasons``."""
 
     if isinstance(raw, bytes):
         text = raw.decode("utf-8")
@@ -702,8 +1000,11 @@ def parse_instrument(
         text = raw
     kind = classify_source(text, classification)
     root = ET.fromstring(text)
-    if vocabulary:
-        check_vocabulary(root)
+    problems = markup_problems(root, vocabulary)
+    if problems:
+        first = problems[0]
+        first.reasons = problems
+        raise first
     status, stage, terminated = instrument_status(root)
     title = ""
     for el in root.iter():
@@ -780,20 +1081,50 @@ def parse_instrument(
                     parents[child] = node
         return parents
 
-    def add_ref(el: ET.Element, state: State, stack: list[dict]) -> None:
+    def ref_site(state: State, stack: list[dict]) -> tuple[bool, str, str | None]:
+        """``(host, site, site id)`` of a reference at this point of the walk."""
+
         node = stack[-1] if stack else None
         if node is not None:
-            host = state.host and node["host"]
-            site = node["site"]
-            site_id = node["record"]["id"] if node["record"] else None
-        else:
-            # No labelled provision encloses the reference: its site is the
-            # innermost container (a table cell, an empowering provision, a
-            # heading), and it is host text unless a non-host block encloses
-            # it (review N02; before, all of these were dropped as non-host).
-            host = state.host and state.block == "operative"
-            site = container_site(state)
-            site_id = state.container_id
+            return state.host and node["host"], node["site"], node["record"]["id"] if node["record"] else None
+        # No labelled provision encloses the reference: its site is the
+        # innermost container (a table cell, an empowering provision, a
+        # heading), and it is host text unless a non-host block encloses
+        # it (review N02; before, all of these were dropped as non-host).
+        return state.host and state.block == "operative", container_site(state), state.container_id
+
+    def add_link(el: ET.Element, state: State, stack: list[dict]) -> ET.Element | None:
+        """Record Arbortext link metadata as a ``link-metadata-only``
+        reference; return the link's visible text element, if any."""
+
+        link_kind, target, source, content = classify_link(el)
+        host, site, site_id = ref_site(state, stack)
+        record = {
+            "kind": readable_name(el.tag),
+            "ref_kind": LINK_METADATA_ONLY,
+            "href": target,
+            "ref_id": el.get("id"),
+            "document": None,
+            "text": "" if content is None else collapse("".join(content.itertext())),
+            "cited_act": None,
+            "site": site,
+            "site_id": site_id,
+            "host": host,
+            "block": state.block,
+            "site_status": state.status,
+            # What the link stands for, from its resource pair.
+            "link_kind": link_kind,
+            "link_source": source,
+            "link_id": el.get(ATIDLM + "xmlId"),
+        }
+        if link_kind == "amending-provision":
+            record["note_identifiers"] = list(state.note_identifiers)
+            record["note_amending_legs"] = list(state.note_amending_legs)
+        refs.append(record)
+        return content
+
+    def add_ref(el: ET.Element, state: State, stack: list[dict]) -> None:
+        host, site, site_id = ref_site(state, stack)
         tag = local(el.tag)
         record = {
             "kind": tag,
@@ -832,6 +1163,14 @@ def parse_instrument(
         lang = xml_lang(el)
         if lang and lang != state.lang:
             state = replace(state, lang=lang)
+        if el.tag == LINK_TAG or el.tag in LINK_PAIR_TAGS:
+            # A link with no href (or a resource pair outside any link): read
+            # from its pair. Its visible text can hold inline markup, which
+            # is walked like a reference's; the pair holds only metadata.
+            content = add_link(el, state, stack)
+            for child in [] if content is None else list(content):
+                walk(child, state, tree_parent, stack)
+            return
         if tag in REFERENCE_KINDS:
             if el.get("id"):
                 add_target(el, tag, state, "")
@@ -905,13 +1244,15 @@ def parse_instrument(
             # Clause numbering restarts in each Part of a schedule. In the
             # body, section numbers run on across Parts.
             child_state = replace(child_state, scope=child_state.scope + ("part:" + (el.get("id") or tag),))
-        if tag in {"variable-def", "entry", "form", "preamble", "preamble-block"}:
+        if tag in {"variable-def", "entry", "form", "preamble", "preamble-block", "pursuant"}:
             # Formula variables, table cells and forms hold their own (a)/(i)
             # lists. A preamble's recitals are not sections: in 35 corpus
             # files a recital label equals a section label. Each
             # preamble-block numbers afresh: all 8 corpus preambles with two
             # or more labelled blocks restart (parallel English and Māori
             # versions, some without xml:lang, e.g. the Mokomoko Act 2013).
+            # A regulation's enacting words (pursuant) number their own
+            # (a), (b) list, apart from the regulations they make.
             scope_seq[0] += 1
             child_state = replace(child_state, scope=child_state.scope + (f"{tag}:{el.get('id') or scope_seq[0]}",))
         if tag in LABELLED:

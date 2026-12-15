@@ -24,17 +24,26 @@ GOOD = """<?xml version="1.0"?>
   <prov id="DLM2"><label>1</label><prov.body><para><text>Text.</text></para></prov.body></prov>
 </body></act>
 """
-# An explanatory note and an Arbortext link: neither is in the checked
-# vocabulary, and the link carries its target without an href.
+# Markup outside the vocabulary: an invented block and attribute. Every name
+# in the corpus has been decided since AUDIT-5 item 2, so a regulation, its
+# explanatory note and an Arbortext link are all read now.
 UNSEEN = """<?xml version="1.0"?>
 <regulation id="LMS10" xmlns:atidlm="http://www.arbortext.com/namespace/atidlm">
   <cover><title>Unseen Regulations 2020</title></cover><body>
   <prov id="LMS11"><label>1</label><prov.body><para><text>See
-    <atidlm:link atidlm:targetXmlId="DLM2"><atidlm:linkcontent>section 1</atidlm:linkcontent></atidlm:link>.
+    <atidlm:link atidlm:xmlId="LMS13"><atidlm:linkcontent>section 1</atidlm:linkcontent>
+      <atidlm:resourcepair atidlm:markupType="extref" atidlm:targetXmlId="DLM2" atidlm:sourceXmlId="LMS13"/>
+    </atidlm:link>.
   </text></para></prov.body></prov>
-  <explnote id="LMS12"><para><text>This note is not part of the regulations.</text></para></explnote>
+  <mystery-note id="LMS12" mystery.flag="yes"><para><text>Not checked.</text></para></mystery-note>
 </body></regulation>
 """
+# Unseen markup and, elsewhere in the same file, a link on an element the
+# parser does not read (SR 2016/225 has a quote.in with an href): both are
+# listed.
+TWO_REASONS = UNSEEN.replace('id="LMS10"', 'id="LMS30"').replace(
+    "</body>",'<prov id="LMS31"><label>2</label><prov.body><para><text><quote.in href="DLM6955623">x</quote.in>'
+    '</text></para></prov.body></prov></body>')
 BAD_VALUE = GOOD.replace('<prov id="DLM2">', '<prov id="DLM2" deletion-status="vanished">').replace("DLM1", "DLM5")
 BROKEN = "<act id='DLM9'><body>"
 TWIN = GOOD.replace("Good Act 2001", "Good Act 2001 (copy)")
@@ -53,17 +62,27 @@ class GateTests(unittest.TestCase):
             parse_instrument(UNSEEN, "u.xml", "pco")
         error = caught.exception
         self.assertEqual(error.reason, "unseen-markup")
-        self.assertEqual(error.elements, ["atidlm:link", "atidlm:linkcontent", "explnote", "regulation"])
-        self.assertEqual(error.attributes, ["atidlm:targetXmlId"])
-        self.assertEqual(error.ident, "LMS10")
+        self.assertEqual(error.elements, ["mystery-note"])
+        self.assertEqual(error.attributes, ["mystery.flag"])
+        self.assertEqual(error.ident, "LMS12")
+        self.assertEqual([problem.reason for problem in error.reasons], ["unseen-markup"])
+
+    def test_every_reason_is_listed_not_only_the_first(self):
+        with self.assertRaises(UnknownMarkup) as caught:
+            parse_instrument(TWO_REASONS, "t.xml", "pco")
+        record = caught.exception.record()
+        self.assertEqual(record["reason"], "unseen-markup")
+        self.assertEqual([(row["reason"], row["elements"], row["attributes"], row["id"]) for row in record["reasons"]],
+                         [("unseen-markup", ["mystery-note"], ["mystery.flag"], "LMS12"),
+                          ("unread-href", ["quote.in"], ["href"], None)])
 
     def test_the_parser_tables_extend_the_pilot_vocabulary(self):
-        self.assertTrue({"head6", "footnote", "deletewords"} <= KNOWN_ELEMENTS)
-        self.assertNotIn("explnote", KNOWN_ELEMENTS)
+        self.assertTrue({"head6", "footnote", "deletewords", "explnote", "regulation"} <= KNOWN_ELEMENTS)
+        self.assertIn("{http://www.arbortext.com/namespace/atidlm}link", KNOWN_ELEMENTS)
+        self.assertNotIn("mystery-note", KNOWN_ELEMENTS)
 
     def test_only_ids_in_or_under_unseen_markup_are_unvetted(self):
-        # The root's own name (regulation) does not count; the prov outside
-        # the explanatory note is read by the checked rules.
+        # The prov outside the unseen block is read by the checked rules.
         self.assertEqual(unvetted_ids(ET.fromstring(UNSEEN)), {"LMS12"})
 
     def test_corpus_index_classifies_refused_files_outside_unseen_markup(self):
@@ -75,7 +94,7 @@ class GateTests(unittest.TestCase):
         classes = {ident: [(h["kind"], h["class"]) for h in corpus.holders(ident)]
                    for ident in ("LMS10", "LMS11", "LMS12", "DLM2")}
         self.assertEqual(classes, {"LMS10": [("regulation", "host")], "LMS11": [("prov", "host")],
-                                   "LMS12": [("explnote", "unparsed")], "DLM2": [("prov", "unparsed")]})
+                                   "LMS12": [("mystery-note", "unparsed")], "DLM2": [("prov", "unparsed")]})
         stats = corpus.stats()
         self.assertEqual((stats["parsed"], stats["refused"], stats["refused_but_classified"]), (0, 2, 1))
         self.assertEqual(stats["unparsed_copies"], 1 + 2)
@@ -104,10 +123,11 @@ class GateTests(unittest.TestCase):
             self.assertEqual(summary["refused_by_reason"],
                              {"collision": 1, "not-well-formed": 1, "unseen-markup": 1, "unseen-value": 1})
             by_file = {row["file"]: row for row in report["refusals"]}
-            self.assertEqual(by_file["b.xml"]["elements"], ["atidlm:link", "atidlm:linkcontent", "explnote", "regulation"])
+            self.assertEqual(by_file["b.xml"]["elements"], ["mystery-note"])
+            self.assertEqual([row["reason"] for row in by_file["b.xml"]["reasons"]], ["unseen-markup"])
             self.assertEqual(by_file["c.xml"]["attributes"], ["deletion-status=vanished"])
             self.assertEqual(by_file["e.xml"]["reason"], "collision")
-            self.assertEqual(summary["refused_files_by_element"]["explnote"], 1)
+            self.assertEqual(summary["refused_files_by_element"]["mystery-note"], 1)
             self.assertIn('"refused": 4', err.getvalue())
 
 

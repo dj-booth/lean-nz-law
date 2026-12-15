@@ -65,8 +65,8 @@ def _portable_path(path: Path) -> str:
 
 
 def _refusal(path: Path, reason: str, message: str, ident: str | None = None) -> dict:
-    return {"file": _portable_path(path), "reason": reason, "elements": [], "attributes": [], "id": ident,
-            "message": message}
+    own = {"reason": reason, "elements": [], "attributes": [], "id": ident, "message": message}
+    return {"file": _portable_path(path), **own, "reasons": [own]}
 
 
 def ingest_files(
@@ -81,9 +81,10 @@ def ingest_files(
     With ``refusals`` (a list), every file is read: a file the parser
     refuses (``UnknownMarkup``), XML that is not well formed, and a file
     that would overwrite another's JSON are each recorded there as ``file``,
-    ``reason``, ``elements``, ``attributes``, ``id`` and ``message``, and
-    the run goes on (AUDIT-3 item 7). Without it, the first such file
-    raises, as before.
+    ``reason``, ``elements``, ``attributes``, ``id`` and ``message`` (the
+    first reason) and ``reasons`` (every reason the file has, each with the
+    same fields; AUDIT-5 item 2), and the run goes on (AUDIT-3 item 7).
+    Without it, the first such file raises, as before.
     """
 
     written = []
@@ -122,16 +123,19 @@ def ingest_files(
 
 def refusal_summary(files_read: int, written: int, refusals: list[dict]) -> dict:
     """Counts for a corpus run: files read, normalized, refused, and how
-    many refused files name each reason, element and attribute."""
+    many refused files name each reason, element and attribute. A file
+    with several reasons counts once under each of them."""
 
     by_reason: dict[str, int] = {}
     by_element: dict[str, int] = {}
     by_attribute: dict[str, int] = {}
     for row in refusals:
-        by_reason[row["reason"]] = by_reason.get(row["reason"], 0) + 1
-        for name in row["elements"]:
+        reasons = row.get("reasons") or [row]
+        for reason in sorted({item["reason"] for item in reasons}):
+            by_reason[reason] = by_reason.get(reason, 0) + 1
+        for name in sorted({name for item in reasons for name in item["elements"]}):
             by_element[name] = by_element.get(name, 0) + 1
-        for name in row["attributes"]:
+        for name in sorted({name for item in reasons for name in item["attributes"]}):
             by_attribute[name] = by_attribute.get(name, 0) + 1
     return {
         "files_read": files_read,
