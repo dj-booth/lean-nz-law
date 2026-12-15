@@ -1613,10 +1613,15 @@ error of this kind.
   regrouped, still 148). Live: 228 → **185** over all 8,889 read files,
   31 → **24** in the 1,281 gate-admitted files. Checked by hand among the
   admitted files: the Ngāti Rāhiri Tumutumu Claims Settlement Act 2026
-  s 10 apology lists (an English and an untagged parallel list, each
-  under its own unnumbered subprovision), and a 1970 Act's Schedule 3,
-  whose unnumbered clause holds subclauses labelled "2(1)" and "2" that
-  had collided with clauses 2 and 3.
+  s 10 apology lists, (a) to (c) in English and again in te reo Māori.
+  Each list is under its own unnumbered subprovision. Neither carries a
+  language tag (the `mi-NZ` subprovisions beside them are empty), so the
+  parallel-text rule could not tell them apart; these were 3 live rows.
+  And the Age of Majority Act 1970 Schedule 3: its two unnumbered clauses
+  hold subclauses labelled "2(1)" and "2", and "2" and "3". These were 2
+  live rows: the two "2"s, and the second "3" with the numbered clause 3
+  (DLM396861). The two unnumbered clauses themselves are still one
+  `unlabelled` row, the example given under item 1.
 - **Astra's 20 hand-checked groups:** the 6 true duplicates stay `live`.
   Of the 11 tool errors, 5 are no longer live (the Local Legislation Act
   1932–33 s 30 lists now). The 6 left are the Law Reform Act 1936
