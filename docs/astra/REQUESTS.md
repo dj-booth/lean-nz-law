@@ -142,3 +142,12 @@ The [archive replay](SUMMARY.md#queue-archive-replay) closes the M20, M21 and M3
 **M13 remains uncovered.** The mutation changes an amending-provision href in a note without an annual identifier. Preserve that evidence as unresolved when the target cannot be attributed. A missing identifier alone cannot establish a wrong owner. The [reconciliation](CHAINS.md#pilot-reconciliation) distinguishes unidentifiable notes from owner disagreements.
 
 The vocabulary has not changed through 79fb26a. When the gate admits new names, retain the normalized output for comparison against [the raw ID and link inventory](SUMMARY.md#addendum--strict-and-legacy-lists), including repeated Arbortext targets. The split passed the macOS checks. A Linux split measurement is still outstanding.
+
+## AUDIT-6 · Synthetic expectations at Astra's launch revision
+
+On an unmodified archive of 35b8fd4, `python3 -B -m unittest discover -s tests -p test_pipeline.py` passes five tests and fails two. The same two failures remain in the Astra checkout. Please reconcile the synthetic expectations with the intended resolver schema when integrating the branches.
+
+- `test_golden_faults_and_excluded_blocks` fails first on `dangling_refs`. All three rows remain, with additional `cited` and `text` fields. Some other lists also have `basis`.
+- `test_generator_matches_committed_files_and_has_no_forbidden_tactics` reaches the comparison with the saved synthetic report and fails on `report.json`.
+
+The M13 title fallback at 35e8ac5 and the supplied Linux split series address the two later questions above. The fallback depends on a title match. Keep its evidence separate from the annual identifier counts.

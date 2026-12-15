@@ -1,3 +1,54 @@
+# Astra · Offline verification
+
+## AUDIT-6
+
+Structural checks only, never legal advice. The corpus covers 8,890 documents. The archived pilot covers 25 Acts. All **144 Astra tests passed** with the local pilot. At launch, 35b8fd4 passed 132 Astra tests. Broader discovery passes 174 of 176 tests. [Two synthetic pipeline failures](REQUESTS.md#audit-6--synthetic-expectations-at-astras-launch-revision) reproduce on an unchanged launch archive.
+
+| Check | Result |
+|---|---|
+| [F0 · History identifiers](../../results/astra/amend.json) | At 3a6ed75 all 43,324 pairs agree. Zero unique to either index. Of 11,210 SL link occurrences, 11,182 agree with the holder, seven disagree and 21 have no holder. |
+| [F1 · Work conflicts](CHAINS.md#audit-6--work-conflicts) | Eight format variants, three private Act collisions and 112 other mismatches. Only 58 mismatches have a holder. Five of the 59 rows without holders have corroborating secondary titles and numbers. |
+| [F2 · Dates](CHAINS.md#audit-6--reading-early-dates-and-direction-changes) | The timeline separates the two retrospective phrases by heading, section and schedule. Of 330 bindings before assent, 299 lack “with effect” and warrant review. The 117 before commencement and 1,254 changes of direction are descriptive. [Twenty further checks](TIMELINE-CHECKS.md) show examples of other date qualifications. |
+| [F3 · Inactive targets](REPEALED.md) | The outermost inactive status wins. DLM323899 inherits spent from DLM323877. Tests cover both orders. |
+| [F4 · Memory](#audit-6--linux-and-macos-series) | Linux ITA fell from 5,833 to 1,781 MiB. Both fresh macOS builds passed the structural check against the supplied Linux series. |
+| [F5 · Language and repetition](ALIGNMENT-CHECKS.md) | The Treaty pair is identified by sibling heading titles. Eleven unequal groups pair a populated provision with a repealed copy. Maniapoto 10(g) has two Māori and three English paragraphs. |
+| [F6 · Numbering](REVIEW-CLAUDE-15e0550.md) | The apparent 42-row gap is a net change. The source join flags 45 live groups with no counterpart, two splits adding two rows and one all-repealed row moving into unlabelled. |
+
+### Claude archives
+
+The existing [6a4e16a](REVIEW-CLAUDE-6a4e16a.md) and [280cdca](REVIEW-CLAUDE-280cdca.md) reviews passed the queue replay again. Four further reviews record full commit and tree hashes. Each archive's files were hashed before execution. The last three have identical tools trees and share a pilot run. Every archive ran its own tests.
+
+| Revision | Tests | Evidence |
+|---|---:|---|
+| [35e8ac5](REVIEW-CLAUDE-35e8ac5.md) | 73 | Eight pilot title matches. Both ambiguity probes stay unnamed. The full-manifest screen finds 49 matching holders, four absent and zero mismatches. |
+| [15e0550](REVIEW-CLAUDE-15e0550.md) | 74 | The earlier 412 live rows split into 148 / 74 / 44 / 95 / 44 / 7. At 3a6ed75 there are 1,091 groups, 185 live. |
+| [42db77e](REVIEW-CLAUDE-42db77e.md) | 75 | Dropping numbering scope breaks M35, M37, M39, M41, M43 and M45 in both suites. |
+| [3a6ed75](REVIEW-CLAUDE-3a6ed75.md) | 75 | All 50 Astra probes pass across 72 injections. The pilot has seven amendment faults and one undetermined link. |
+
+The following checks use local Git archives and temporary directories. For a checkout without Git data, use the extracted trees and matching `.tree` files described [below](#claude-archive-reviews) with `--archives DIRECTORY`. Round 6 needs c88297e and the four revisions above. The optional `--index FILE` must match the 3a6ed75 digest. Queue and timeline retain their separate 79fb26a control.
+
+```sh
+C=../lean-nz-law-context/corpus
+P=../lean-nz-law-context/pilot/xml
+python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
+python3 -B tools/verify/round6.py "$C" "$P" --check
+python3 -B tools/verify/amendments.py "$C" --check
+python3 -B tools/verify/timeline.py "$C" --pilot-xml "$P" --check
+python3 -B tools/verify/repealed.py "$C" --check
+python3 -B tools/verify/alignment.py "$C" --check
+python3 -B tools/verify/scale.py "$C" --pilot-xml "$P" --check
+```
+
+### Later offline snapshots
+
+I verified the following additional archive trees, ran their Python suites and dependency-free Lake builds, and regenerated the pilot. All three builds passed. Normalized pilot JSON and generated Lean matched 3a6ed75 by SHA-256. The 82bed04 archive reports 8,889 normalized files and one unread href refusal. This later corpus count comes from its saved refusal report. The index and whole-corpus comparison above remain pinned to 3a6ed75.
+
+| Revision | Verified tree | Python tests passed |
+|---|---|---:|
+| 5ea1779 | `e60ac3fe6f65a92ee4322ece358cf7e358876566` | 75 |
+| 1b280c2 | `b159620198730e38ba0cab249e982a10231e7508` | 75 |
+| 82bed04 | `a922dc38eaf57056a0bd47efd0403f71d5e7e0d0` | 163 |
+
 # Astra Brief 5 · Offline verification
 
 Structural checks only. This is not legal advice.
@@ -134,7 +185,7 @@ python3 -B -m unittest discover -s tests -p 'test_astra_memory.py'
 
 The [history census](../../results/astra/amend.json) covers 186,767 notes, 185,598 names and 176,618 amending-provision links including 228 outside history. The [method and 20 source checks](CHAINS.md) explain the distinct denominators. The 3,375 previously unmatched notes contain 3,386 names. The earlier rule recovers 1,577 by number and 19 by href, leaving 1,243 misses, 303 local or private, 241 title-only and three conflicts.
 
-All **43,324** href and annual-identifier pairs agree at 3a6ed75, with zero unique to Claude and zero unique to Astra. Of these, 31 lack a unanimous work in the separate owner comparison. SL support arrived at 35e8ac5. Among 11,210 SL link occurrences, 11,182 match the holder, seven disagree and 21 have no holder. The [defect table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. These are review candidates. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
+All **43,324** href and annual-identifier pairs agree at 3a6ed75, with zero unique to Claude and zero unique to Astra. Of these, 31 lack a unanimous work in the separate owner comparison. SL support arrived at 35e8ac5. Among 11,210 SL link occurrences, 11,182 match the holder, seven disagree and 21 have no holder. The [review table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. The direction changes describe source order. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
 
 ```sh
 python3 -B tools/verify/amendments.py "$C" --archives "$T" --check
@@ -161,9 +212,9 @@ The [ordered comparisons](../../results/astra/alignment.json) cover 3,425 explic
 
 The separate untagged screen found **17 candidate pairs**. Seven Mokomoko provisions and Rua Kēnana section 8 reproduce the eight C4 pairs. The latter has a tagged descendant. All eight match Claude groups by exact positions. Seven additional preambles and two convention passages have paired headings or a prose signal. In the Waikato Raupatu preamble (1995/58), both sides run A–X. The Māori side has three extra dash items under the last group, 33 paragraphs to 30 and nine crossheads to seven. The other six preambles share counts and label order.
 
-In **Treaty of Waitangi Act 1975 Schedule 1**, English begins at DLM4356009 and Māori at DLM4356013. The three articles align in order, First to Third and Tuatahi to Tuatoru, with a paragraph each. The opening has three paragraphs in Māori and one in English. The Ngāi Tahu Act 1998 Schedule 1 also pairs those headings. Closing matter and signatures are outside the article comparison.
+In **Treaty of Waitangi Act 1975 Schedule 1**, English begins at DLM4356009 and Māori at DLM4356013. The heading titles establish the pair, with no language attribute on either heading. The three articles align in order, First to Third and Tuatahi to Tuatoru, with a paragraph each. The opening has three paragraphs in Māori and one in English. The Ngāi Tahu Act 1998 Schedule 1 also pairs those headings. Closing matter and signatures are outside the article comparison.
 
-For each passage the JSON lists counts and ordered triples of depth, element and normalized label. This raw ordering retains definition order and marker labels. C3 separately compares definition shapes without alphabetical order. Claude’s 213 repeated-label groups at fcf050a are checked member by member. In 201 both counts and ordering agree, three have only count differences and nine differ on both measures. For 13 groups neither a Māori tag nor the prose screen supplies language evidence. Matching structure alone cannot identify the languages. No translation assessment is made.
+For each passage the JSON lists counts and ordered triples of depth, element and normalized label. This raw ordering retains definition order and marker labels. C3 separately compares definition shapes without alphabetical order. Claude’s 213 repeated-label groups at fcf050a are checked member by member. In 201 the members agree on both counts and ordering. [Three differ on count alone and nine differ on both](ALIGNMENT-CHECKS.md). For 13 groups neither a Māori tag nor the prose screen supplies language evidence. Matching structure alone cannot identify the languages. No translation assessment is made.
 
 ```sh
 python3 -B tools/verify/alignment.py "$C" --archives "$T" --check
@@ -204,7 +255,7 @@ python3 -B tools/verify/reuse.py "$C" --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
-At 35b8fd4 all 132 Astra tests passed with the local pilot. The older scale command below checks the Brief 4 report family. Brief 5 verifiers have separate replay commands above.
+The older scale command below checks the Brief 4 report family. Brief 5 verifiers have separate replay commands above.
 
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
