@@ -99,3 +99,18 @@ I selected the first three contrasting cases for each date source and deletion o
 | DLM1015073, DLM1015234, DLM4185025 | Sections 416, 563 and 14 each have an unmarked provision under a repealed parent. |
 | LMS1624781, DLM216419, DLM216421 | Section 56 and Schedules 1 and 2 have repeal notes and lack their own deletion attribute. |
 | LMS1564263, DLM7225562 | Section 2(2) has a 2021 repeal and 2025 insertion. Section MB 14 has insertion and repeal notes dated the same day in 2017. |
+
+## AUDIT-6 · Work conflicts
+
+All 123 [conflict rows](../../results/astra/amend-defects-002.json) retain the original ID holders, annual and normalized title candidates. The `class` column separates three explanations. These observations describe incompatible evidence, with no inferred correction to the source.
+
+| Evidence | Format variant | Private Act | Mismatch | Total |
+|---|---:|---:|---:|---:|
+| Holder present | 3 | 3 | 58 | 64 |
+| No holder | 5 | 0 | 54 | 59 |
+| Total | 8 | 3 | 112 | 123 |
+
+- An Act-style annual identifies a format variant only when its year and number resolve to the unique secondary work named by the title and any holder agrees. Radiocommunications (2005 No 171) qualifies three times. The same title with (2005 No 17) fails the number check.
+- The three private Act notes DLM4107041–43 cite Te Runanga o Ngai Tahu Act 1996, 1996 No 1 (P). DLM373324 belongs to the public Conservation Amendment Act 1996.
+- Among the **59 without holders**, 58 have annuals. Only five qualify as variants. DLM7214916–20 name Health Entitlement Cards Amendment Regulations 2017 and give (2017 No 29). The title resolves to secondary 2017/29. DLM7117609 is absent, so that link remains unverified. The others comprise 47 Act-style annuals with inconsistent Act titles or numbers, six secondary annuals with different medal records and one ambiguous title without an annual (DLM134256). These 54 residual mismatches cannot demonstrate a wrong link. Across all 59, 52 rows lack an href and seven have an absent target.
+- Even with a holder, a mismatch may concern the printed annual alone. Gas Governance gives SL 2023/289 while the title and holder agree on 2022/289. [Regression cases](../../fixtures/astra/work-conflicts.json) also cover Tariff SR 2008/221 pointing to Act 2008/62, Gambling SL 2023/83 pointing to 2023/82, and the Animal Welfare Amendment Act 2010 pointing to the 1999 Act.

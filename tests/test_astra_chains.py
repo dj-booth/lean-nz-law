@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from nzlaw.amend import (annual_key, chain_bindings, link_evidence, note_dates,
                          amended_address, monotonicity, provision_check)
-from verify.amendments import join_votes, targets
+from verify.amendments import conflict_class, join_votes, targets
 from verify.links import Target
 from verify.pilot_review import history_vote, LEGACY_IDENTIFIER
 
@@ -39,6 +39,29 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(link_evidence(index, {}, name, ref), ("conflict", None))
         self.assertEqual(link_evidence(index, {}, None, ref), ("matched by href", "B"))
         self.assertEqual(link_evidence(index, {}, name, None), ("title-only", "A"))
+
+    def test_conflict_fixtures_and_totals(self):
+        from collections import Counter
+        folder = ROOT / "results/astra"
+        report = json.loads((folder / "amend.json").read_bytes())
+        rows = [r for p in report["defect_pages"] for r in json.loads((folder / p).read_bytes())["rows"]
+                if r["reason"] == "work conflict"]
+        self.assertEqual(len(rows), 123)
+        for part, selected in [("all", rows), ("with_holder", [r for r in rows if r["holders"]]),
+                               ("without_holder", [r for r in rows if not r["holders"]])]:
+            self.assertEqual(Counter(r["class"] for r in selected), report["work_conflicts"][part])
+        for sample in json.loads((ROOT / "fixtures/astra/work-conflicts.json").read_bytes()):
+            expected = sample.pop("expected")
+            row, = [r for r in rows if r["note"] == sample["note"]]
+            self.assertEqual(sample, {k: row[k] for k in sample})
+            self.assertEqual(row["class"], expected)
+            keys = {}
+            if row["annual"]:
+                _, year, number = row["annual"]
+                keys = {("secondary", year, number): {f"secondary-legislation_pco-drafted_{year}_{number}"},
+                        ("act", year, number): {f"act_public_{year}_{number}"}}
+            self.assertEqual(conflict_class(row["annual"], set(row["holders"]),
+                                            set(row["title_works"]), keys), expected)
 
     def test_unbalanced_names_and_refs(self):
         self.assertEqual(chain_bindings(["A"], [1, 2]), [("A", 1), ("A", 2)])

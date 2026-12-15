@@ -1,0 +1,132 @@
+[
+  {
+    "note": "DLM72154",
+    "name": "Radiocommunications Amendment Regulations 2005",
+    "annual": [
+      "act",
+      "2005",
+      "171"
+    ],
+    "href": "DLM334394",
+    "holders": [
+      "secondary-legislation_pco-drafted_2005_171"
+    ],
+    "expected": "format variant"
+  },
+  {
+    "note": "DLM7214916",
+    "name": "Health Entitlement Cards Amendment Regulations 2017",
+    "annual": [
+      "act",
+      "2017",
+      "29"
+    ],
+    "href": "DLM7117609",
+    "holders": [],
+    "expected": "format variant"
+  },
+  {
+    "note": "DLM4107041",
+    "name": "Te Runanga o Ngai Tahu Act 1996",
+    "annual": [
+      "P",
+      "1996",
+      "1"
+    ],
+    "href": "DLM373324",
+    "holders": [
+      "act_public_1996_1"
+    ],
+    "expected": "private Act"
+  },
+  {
+    "note": "DLM1657407",
+    "name": "Tariff Amendment Order 2008",
+    "annual": [
+      "secondary",
+      "2008",
+      "221"
+    ],
+    "href": "DLM1583701",
+    "holders": [
+      "act_public_2008_62"
+    ],
+    "expected": "mismatch"
+  },
+  {
+    "note": "LMS858948",
+    "name": "Gambling (Harm Prevention and Minimisation) Amendment Regulations 2023",
+    "annual": [
+      "secondary",
+      "2023",
+      "83"
+    ],
+    "href": "LMS839232",
+    "holders": [
+      "secondary-legislation_pco-drafted_2023_82"
+    ],
+    "expected": "mismatch"
+  },
+  {
+    "note": "LMS831007",
+    "name": "Gas Governance (Compliance) Amendment Regulations 2022",
+    "annual": [
+      "secondary",
+      "2023",
+      "289"
+    ],
+    "href": "LMS777139",
+    "holders": [
+      "secondary-legislation_pco-drafted_2022_289"
+    ],
+    "expected": "mismatch"
+  },
+  {
+    "note": "DLM3104502",
+    "name": "Animal Welfare Amendment Act 2010",
+    "annual": [
+      "act",
+      "2010",
+      "93"
+    ],
+    "href": "DLM3094404",
+    "holders": [
+      "act_public_1999_142"
+    ],
+    "expected": "mismatch"
+  },
+  {
+    "note": "DLM72193",
+    "name": "Radiocommunications Amendment Regulations 2005",
+    "annual": [
+      "act",
+      "2005",
+      "17"
+    ],
+    "href": "DLM334394",
+    "holders": [
+      "secondary-legislation_pco-drafted_2005_171"
+    ],
+    "expected": "mismatch"
+  },
+  {
+    "note": "DLM139804",
+    "name": "Survey Act 1986",
+    "annual": [
+      "act",
+      "1986",
+      "12"
+    ],
+    "href": null,
+    "holders": [],
+    "expected": "mismatch"
+  },
+  {
+    "note": "DLM134256",
+    "name": "Conservation Act 1987",
+    "annual": null,
+    "href": null,
+    "holders": [],
+    "expected": "mismatch"
+  }
+]

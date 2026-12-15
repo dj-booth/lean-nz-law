@@ -52,6 +52,19 @@ def work_keys(index):
     return keys
 
 
+def conflict_class(annual, holders, titles, keys):
+    """Adjudicate only exact cross-series collisions. An absent href proves no owner."""
+    if annual:
+        series, year, number = annual
+        if series == "P" and holders and holders == keys.get(("act", year, number)):
+            return "private Act"
+        secondary = keys.get(("secondary", year, number), set())
+        if (series == "act" and len(secondary) == 1 and titles == secondary
+                and (not holders or holders == secondary)):
+            return "format variant"
+    return "mismatch"
+
+
 def targets(root):
     by_label, by_id = defaultdict(list), defaultdict(list)
     for n, stack, _, _, deletion, block in walk(root, {"prov", "item"}):
@@ -106,8 +119,12 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
             print(json.dumps(dict(notice=NOTICE, **row, classification=kind, coverage=coverage),
                              ensure_ascii=False), file=ledger)
         if kind == "conflict":
-            issue("work conflict", row, annual=annual_key(name),
-                  holders=sorted({t.work for t in index.ids.get(href, ())}))
+            annual = annual_key(name)
+            holders = {t.work for t in index.ids.get(href, ())}
+            titles = index.titles.get(folded(text(name)), set())
+            category = conflict_class(annual, holders, titles, keys)
+            issue("work conflict", row, annual=annual, holders=sorted(holders),
+                  title_works=sorted(titles), **{"class": category})
         elif kind == "missed" and annual_key(name):
             issue("missing work", row, annual=annual_key(name))
         if ref is None:
@@ -205,6 +222,11 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
                   totals=totals, chronology=chronology, names=names, links=classes, work_coverage=works,
                   provisions=provisions, unmatched=dict(notes=len(unmatched_notes), names=unmatched),
                   reconciliation=reconciliation, defects=Counter(r["reason"] for r in defects),
+                  work_conflicts={group: Counter(r["class"] for r in defects
+                                                if r["reason"] == "work conflict"
+                                                and (present is None or bool(r["holders"]) == present))
+                                  for group, present in [("all", None), ("with_holder", True),
+                                                         ("without_holder", False)]},
                   defect_pages=pages(out, "amend-defects", defects))
     dump(out / "amend.json", result)
     print(NOTICE, totals, result["defects"], decisions)

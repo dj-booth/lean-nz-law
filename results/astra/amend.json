@@ -107,6 +107,22 @@
     "missing work": 1243,
     "work conflict": 123
   },
+  "work_conflicts": {
+    "all": {
+      "mismatch": 112,
+      "private Act": 3,
+      "format variant": 8
+    },
+    "with_holder": {
+      "mismatch": 58,
+      "private Act": 3,
+      "format variant": 3
+    },
+    "without_holder": {
+      "mismatch": 54,
+      "format variant": 5
+    }
+  },
   "defect_pages": [
     "amend-defects-001.json",
     "amend-defects-002.json"
