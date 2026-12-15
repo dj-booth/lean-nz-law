@@ -96,6 +96,7 @@ def corpus_reports(directory):
     """Pinned reviews have their own reproduction command and input revision."""
     return {p.name for p in directory.glob("*.json")
             if not re.fullmatch(r"(?:review-claude|failclosed|memory)-[0-9a-f]{7,40}\.json", p.name)
+            and not re.fullmatch(r"memory-[0-9a-f]{7}-linux\.json", p.name)
             and p.name not in {"alignment.json", "review-claude-1edf99b-addendum.json"}
             and not re.fullmatch(r"timeline(?:-(?:rows|dates|examples|missing)-[0-9]+)?\.json", p.name)
             and not re.fullmatch(r"reuse(?:-(?:containers|references)-[0-9]+)?\.json", p.name)

@@ -163,10 +163,9 @@ def measure(rev, pilot, archives, ref, split):
         for other in trees:
             if other != rev and generate(dest / other[:7], pilot) != acts:
                 raise ValueError("Pilot changed between revisions")
-        details = {}
+        details = {"platform": sys.platform}
         if full:
             details["pilot"] = coverage(folder, dest / "1edf99b", dest / "c88297e", acts)
-            details["platform"] = sys.platform
         actual, control = fingerprint(folder), fingerprint(baseline)
         if len(dependencies(baseline, ITA)) != 1 or actual != control:
             raise ValueError(f"ITA comparison failed {actual} vs {control}")
@@ -201,6 +200,37 @@ def measure(rev, pilot, archives, ref, split):
                     over_target=[m for m, r in acts.items() if r["peak_rss_bytes"] > TARGET])
 
 
+def series_path(folder, rev, platform):
+    # Keep the original macOS filenames so earlier links remain valid.
+    suffix = "" if platform == "darwin" else "-" + platform
+    return folder / f"memory-{rev[:7]}{suffix}.json"
+
+
+def structure(report):
+    """Stable build evidence shared by full reports and audit extracts."""
+    data = {k: report[k] for k in ("revision", "trees", "unsplit", "split_done", "ita_check_modules",
+                                  "ita_equivalent", "ita")}
+    if "pilot" in report:
+        data["pilot"] = report["pilot"]
+    if "acts" in report:
+        data["modules"] = {m: [a["data"]["file"], *(p["file"] for p in a["checks"])]
+                           for m, a in report["acts"].items()}
+    else:
+        data["modules"] = report["modules"]
+    return data
+
+
+def check_report(actual, saved):
+    if structure(actual) != structure(saved):
+        raise ValueError("Changed modules, revisions or declaration evidence")
+    if not actual["ita_equivalent"] or not passed(actual["acts"], actual["split_done"]):
+        raise ValueError("Build failed or exceeded the active limit")
+    # RSS fluctuates even on one host. Check the local outcome, never exact bytes.
+    if actual["platform"] == saved["platform"]:
+        if bool(actual["over_target"]) != bool(saved["over_target"]):
+            raise ValueError("Local 4 GiB outcome changed")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("revision", type=revision)
@@ -208,13 +238,22 @@ def main():
     ap.add_argument("--unsplit", type=revision, help="pinned control from the same generation of claims")
     ap.add_argument("--archives", type=Path)
     ap.add_argument("--split-done", action="store_true", help="require a split and enforce 4 GiB")
+    ap.add_argument("--check", action="store_true", help="verify a fresh build without writing measurements")
+    ap.add_argument("--reference", type=Path, help="compare with this saved series, including another platform")
     args = ap.parse_args()
+    if args.reference and not args.check:
+        ap.error("--reference requires --check")
     earlier = list(PINS).index(args.revision) < list(PINS).index(revision("1177a5c"))
     later = list(PINS).index(args.revision) >= list(PINS).index(revision("fdaadd5"))
     ref = args.unsplit or revision("c88297e" if earlier else "1edf99b" if later else "1177a5c")
     report = measure(args.revision, args.pilot, args.archives, ref, args.split_done)
-    target = ROOT / f"results/astra/memory-{args.revision[:7]}.json"
-    dump(target, report)
+    target = series_path(ROOT / "results/astra", args.revision, sys.platform)
+    if args.check:
+        reference = args.reference or (target if target.exists() else
+                                       series_path(target.parent, args.revision, "darwin"))
+        check_report(report, json.loads(reference.read_bytes()))
+    else:
+        dump(target, report)
     print(NOTICE, report["successful"], "successful,", len(report["over_target"]), "over target")
     if not passed(report["acts"], report["split_done"]):
         raise SystemExit("Lean failed or exceeded the active guard")

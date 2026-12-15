@@ -103,7 +103,7 @@ The 6 GiB guard uses Lean’s 6,144 MiB allocation option and a measured RSS che
 ```sh
 for rev in bb6f038 c88297e 1edf99b
 do
-    python3 -B tools/verify/memory.py "$rev" "$P" --archives "$T"
+    python3 -B tools/verify/memory.py "$rev" "$P" --archives "$T" --check
 done
 ```
 
@@ -113,10 +113,20 @@ done
 
 The new verifier follows imports and rejects unreachable parts. All 597 pilot check declarations, including proof bodies, match the unsplit 1edf99b control. The 25 data modules match byte for byte back to c88297e. There are 29,645 IntRef rows, 2,085 ExtRef rows, 386 theorems and 336 uses of `decide +kernel`. Every one of the 384 earlier theorem statements remains. The two additions are `lms1520773_e1_agrees` and `lms170674_e1_agrees`. ITA alone retains all 136 data and check declarations and 10,786 internal and 168 external rows.
 
-No Linux split measurement was made here. The supplied Linux ITA measurements at 1edf99b are 5,484 and 5,785 MB under time and 5,545 MB on the bench. The c88297e pair is 5,576 and 5,721 MB. Allow about ±300 MB of run variation within that series.
+### AUDIT-6 · Linux and macOS series
+
+| ITA build | macOS MiB | Linux MiB | Linux bytes | Linux outcome |
+|---|---:|---:|---:|---|
+| [Unsplit 1edf99b](../../results/astra/memory-1edf99b-linux.json) | 3,723 | 5,833 | 6,116,368,384 | Above 4 GiB, below the 6 GiB guard |
+| [Split 79fb26a](../../results/astra/memory-79fb26a-linux.json) | 1,381 | 1,781 | 1,867,550,720 | Five ITA check modules, all 25 Acts under 4 GiB |
+
+Linux measurements come from AUDIT-6 using `/usr/bin/time -v`. The unsplit Linux peak varies by about 6% across runs. The extracts record only the supplied measurements. They use the same pinned module lists and declaration digests as structural controls from the corresponding macOS builds. No per-module Linux byte values were inferred.
+
+The original filenames hold macOS runs. Linux writes to the separate `-linux.json` files. Use `--check` for read-only verification and optionally `--reference FILE` to choose a series. Across platforms it compares module membership, ITA equivalence, declarations and SHA-256 digests. A fresh build always has to pass its own guard. On the same platform it also checks the 4 GiB outcome.
 
 ```sh
-python3 -B tools/verify/memory.py 79fb26a "$P" --unsplit 1edf99b --split-done
+python3 -B tools/verify/memory.py 1edf99b "$P" --check --reference results/astra/memory-1edf99b-linux.json
+python3 -B tools/verify/memory.py 79fb26a "$P" --unsplit 1edf99b --split-done --check --reference results/astra/memory-79fb26a-linux.json
 python3 -B -m unittest discover -s tests -p 'test_astra_memory.py'
 ```
 

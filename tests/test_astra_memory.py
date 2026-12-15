@@ -110,3 +110,33 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual([pilot["previous"]["theorems"], pilot["theorems"], pilot["decide_kernel"]],
                          [384, 386, 336])
         self.assertEqual(len(pilot["added_theorems"]), 2)
+
+    def test_linux_audit_evidence_and_cross_platform_check(self):
+        import json
+        from copy import deepcopy
+        from verify.memory import ITA, check_report, series_path
+        folder = Path(__file__).resolve().parents[1] / "results/astra"
+        for rev, peak in [("1edf99b", 6116368384), ("79fb26a", 1867550720)]:
+            mac, linux = [json.loads(series_path(folder, rev, system).read_bytes())
+                          for system in ("darwin", "linux")]
+            self.assertEqual(linux["ita_peak_rss_bytes"], peak)
+            self.assertEqual(linux["over_target"], [ITA] if peak > TARGET else [])
+            self.assertLess(peak, GUARD)
+            check_report(mac, linux)
+            for field in ("modules", "ita_equivalent", "ita"):
+                bad = deepcopy(linux)
+                if field == "modules":
+                    bad[field][ITA].pop()
+                elif field == "ita":
+                    bad[field]["sha256"] = "0" * 64
+                else:
+                    bad[field] = False
+                with self.assertRaisesRegex(ValueError, "Changed"):
+                    check_report(mac, bad)
+            local = deepcopy(mac)
+            local["over_target"] = [ITA]
+            with self.assertRaisesRegex(ValueError, "Local"):
+                check_report(mac, local)
+            mac["acts"][ITA]["peak_rss_bytes"] = GUARD + 1
+            with self.assertRaisesRegex(ValueError, "limit"):
+                check_report(mac, linux)
