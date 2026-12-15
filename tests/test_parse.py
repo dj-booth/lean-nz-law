@@ -443,13 +443,20 @@ class ParseTests(unittest.TestCase):
             [(row["target_id"], row["reason"], row["basis"]) for row in faults["dangling_refs"]],
             [("B-9", "absent-from-named-instrument", "document-attribute")],
         )
+        # Without a corpus index the loaded instruments are the corpus, so
+        # both ids are nowhere in it. RMA-5's instrument is named by its
+        # document attribute; X-7's by nothing, so it is unresolved
+        # (AUDIT-3 item 2).
         self.assertEqual(
-            [(row["target_id"], row["document"], row["reason"]) for row in faults["external_unverified_refs"]],
+            [(row["target_id"], row["document"], row["reason"], (row["named_instrument"] or {}).get("identifier"),
+              row.get("unresolved", False)) for row in faults["external_unverified_refs"]],
             [
-                ("RMA-5", "RMA", "target instrument not in loaded corpus"),
-                ("X-7", None, "target id not in loaded corpus"),
+                ("RMA-5", "RMA", "target id nowhere in the corpus", "RMA", False),
+                ("X-7", None, "target id nowhere in the corpus", None, True),
             ],
         )
+        self.assertEqual(faults["summary"]["unresolved_external"], 1)
+        self.assertIsNone(faults["corpus"]["index"])
 
     def test_a_title_word_does_not_make_real_legislation_synthetic(self):
         body = '<body><prov id="S1"><label>1</label><prov.body><para><text>x</text></para></prov.body></prov></body>'

@@ -18,6 +18,11 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | Reference element type mismatches | 0 |
 | References on any list above, each counted once | 6 |
 | References the loaded corpus cannot check (not findings) | 1 |
+| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 |
+| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 |
+| &nbsp;&nbsp;of which: web address, not a legislation id | 0 |
+| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 |
+| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 |
 | Duplicate provision labels | 1 |
 | Duplicate ids | 0 |
 
@@ -48,17 +53,39 @@ Host cross-references (`intref`, `extref`, `leg-title`): 12.
 
 ## Dangling references
 
-The reference resolves to no provision, Part, schedule, heading or other structural element in host text. The reason says what the id is: absent (nothing loaded carries it), quoted or amending text, a non-target element such as a history note, or a target in another loaded instrument.
+The reference resolves to no provision, Part, schedule, heading or other structural element in host text. The reason says what the id is: absent (nothing in the corpus carries it), quoted or amending text, a non-target element such as a history note, or a target in another instrument (a direction mismatch).
 
 - `DLM-SYN-HOST` `body:6/1/a/ii` → `DLM-NOPE` (internal, absent)
 - `DLM-SYN-HOST` `sch1:2` → `DLM-H-SCH1-9` (internal, absent)
 - `DLM-SYN-HOST` `body:10` → `DLM-C-MISSING` in `DLM-SYN-OTHER` (external, absent-from-named-instrument)
 
-## References to instruments outside the corpus (not checked)
+## Corpus
 
-The target instrument is not in this corpus, or the reference names no target document. These references are unverified. They are not dangling references.
+No corpus index was given: the 3 loaded instruments are the whole corpus, so "nowhere in the corpus" means "in no loaded instrument".
 
-- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, target instrument not in loaded corpus)
+## External references into corpus instruments that are not loaded
+
+The target id is in a corpus instrument this report did not load. The row names that instrument and what the element is there. Not checked, not dangling, and not a Lean claim.
+
+None.
+
+## External references whose target id is nowhere in the corpus
+
+No corpus file carries the target id. Where a history note links the id with one instrument identifier, or a document attribute names one, the row names that instrument; the rest are unresolved. Most cite instruments outside the in-force corpus (repealed or revoked). Not checked, not dangling, and not a Lean claim.
+
+- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, target id nowhere in the corpus, named by document-attribute: DLM-NOT-IN-CORPUS)
+
+## External references to an id that several instruments hold as a host target
+
+The same id is a host target of two or more instruments, so no instrument is picked. Not checked, not dangling, and not a Lean claim.
+
+None.
+
+## External references to web addresses
+
+The link is a web address, not a legislation id. Not checked, not dangling, and not a Lean claim.
+
+None.
 
 ## References to repealed provisions
 

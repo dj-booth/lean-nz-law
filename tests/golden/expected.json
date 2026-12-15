@@ -66,7 +66,11 @@
       "document": "DLM-NOT-IN-CORPUS",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "reason": "target instrument not in loaded corpus",
+      "named_instrument": {
+        "evidence": "document-attribute",
+        "identifier": "DLM-NOT-IN-CORPUS"
+      },
+      "reason": "target id nowhere in the corpus",
       "ref_index": 12,
       "scope": "external",
       "site": "body:10",

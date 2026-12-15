@@ -360,3 +360,116 @@ python3 tools/report.py <work>/norm -o <work>/rep
 python3 ~/lean-nz-law-context/audit/mutate.py . ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml <work>/mut
 python3 tests/golden/pco/make_excerpt.py ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml tests/golden/pco/crimes-act-1961-excerpt.xml
 ```
+
+## AUDIT-3 items 2 and 3: unverified external references, and shared ids
+
+### What changed
+
+- **Full-corpus id index** (`tools/corpus_index.py`, `nzlaw/corpus.py`).
+  Every id of every corpus file is recorded, with its element kind and
+  class. The classes are host target, non-host target (quoted or amending
+  text), non-target (history note, reference, defined term, table), and
+  unparsed (a file the parser refuses, read by a plain scan). So an id
+  that some corpus file carries, on any element, is never reported as
+  "nowhere" (item 2c). The index also records history links: each history
+  note's `amending-provision` href, with the one "(YYYY No N)", "(SR YYYY/N)"
+  or "(LI YYYY/N)" identifier the note carries. It is gzip JSON written
+  outside the repository. `report.py` and `generate.py` take it with
+  `--corpus-index`.
+- **Unverified references split by reason** (item 2a). The reasons are:
+  the target id is in a corpus instrument that is not loaded (the row
+  names it and what the element is there); the id is nowhere in the
+  corpus; a web address; or a clash (several host copies). None of them is
+  a Lean claim. The summary counts each reason.
+- **Naming the instrument for "nowhere" ids from structure only** (item
+  2b). There are two sources: a `document` attribute (synthetic fixtures
+  only), or a corpus history note that links the id with exactly one
+  instrument identifier. The identifier maps to a manifest work id. A row
+  with neither stays "unresolved", listed and counted. Citation words are
+  not read.
+- **Shared-id rule** (item 3, AUDIT-A2 addendum 1). One host copy wins over
+  any non-host or non-target copies, loaded or not. Two or more host copies
+  are a clash: it is reported, no instrument is picked, and a reference to
+  it is not a Lean claim. With no host copy anywhere, the first loaded
+  copy decides (a finding), and otherwise the first unloaded copy. A copy
+  in a refused file counts as "class unknown", so it is never ignored.
+  `shared_ids` rows list every copy and the decision.
+- **Direction mismatch** (AUDIT-A2 addendum 3). An intref whose target is a
+  host target of another instrument, loaded or not, stays dangling. Its
+  reason now reads "direction mismatch: …" and the row names the holder.
+
+### The corpus index
+
+```
+python3 tools/corpus_index.py ~/lean-nz-law-context/corpus/xml \
+    --manifest ~/lean-nz-law-context/corpus/manifest.jsonl -o <scratch>/corpus-ids.json.gz
+{"files": 8890, "parsed": 8889, "refused": 1, "ids": 1471522, "shared_ids": 146, "history_links": 39449}
+```
+
+It took 66 s on this Mac and wrote 5.7 MB. The id count matches a plain
+iterparse of all 8,890 files (1,471,522 distinct ids, 1,471,668 occurrences,
+so 146 ids occur twice and none three times).
+
+### 25 pilot Acts, with the index
+
+Host references (unchanged): intref 29,645, extref 6,642, leg-title 2,914,
+pageref 101 (navigation).
+
+| List | Count | Notes |
+|---|---:|---|
+| dangling | 1 | ERA Sch 1AA cl 2(4) → DLM5160239: now "direction mismatch: intref target is in another corpus instrument (not loaded)", held by DLM5160201 (`act_public_2014_61`) |
+| repealed provision | 276 | 261 from live text, 15 from repealed text |
+| expired provision | 7 | 6 live, 1 expired |
+| type mismatch | 8 | |
+| external unverified, of host extref 6,642 | 5,190 | |
+| … target id in an unloaded corpus instrument | 4,425 | the holder's element: 4,263 live host targets (3,739 prov, 283 part, 114 schedule, 94 subpart, 31 head1, 2 act), 158 repealed (149 prov, 9 part), 1 expired, 3 non-host copies |
+| … target id nowhere in the corpus | 736 | 4 named by history links, 732 unresolved |
+| … web address | 29 | |
+| … clash | 0 | |
+| shared ids touching a loaded Act | 74 | 43 decided by a host copy in a loaded Act (copies in amending Acts lose); 31 with no host copy anywhere (non-target elements in ITA 2007 and the Taxation (Limited Partnerships) Act 2008) |
+
+These match AUDIT-3: 5,161 "not in loaded corpus" = 4,425 in the corpus
++ 736 nowhere. The 159 rows that point at repealed or expired provisions of
+unloaded instruments are AUDIT-A2's "Astra resolves … 149 as repealed"
+class. They stay unverified here because the instrument is not loaded, and
+they become findings on a full-corpus run.
+
+Lean claims are unchanged by the index on the pilot: 29,645 intref and
+1,452 extref claims, and identical fault lists with and without it.
+
+### Hand check: the 4 history-link attributions
+
+For each one, every corpus history note that links the id was read, and the
+citing words were compared by hand (the tool does not read them):
+
+| Citing site | Link | Named by history links | Citing words (hand check only) | Verdict |
+|---|---|---|---|---|
+| Companies Act 1993 s 316B | section 2 → DLM328327 | Act 1993 No 126, Companies Act Repeal Act 1993 (repealed); 4 notes, e.g. "by section 2(2) of the Companies Act Repeal Act 1993 (1993 No 126)" | "… Companies Act Repeal Act 1993" | correct |
+| Legislation Act 2019 Sch 1 cl 27(1)(a) | section 77(2) → DLM2998633 | Act 2012 No 119, Legislation Act 2012 (repealed); 35 notes | "… Legislation Act 2012" | correct |
+| Legislation Act 2019 Sch 1 cl 36(2)(a) | sections 3 → DLM367228 | Act 1995 No 39, Department of Justice (Restructuring) Act 1995 (repealed); 8 notes | "… Department of Justice (Restructuring) Act 1995" | correct |
+| Education and Training Act 2020 Sch 1 cl 48(5) | section 78(1) → LMS245981 | Act 2020 No 1, Education (Vocational Education and Training Reform) Amendment Act 2020 (repealed); 19 notes | "… Education (Vocational Education and Training Reform) Amendment Act 2020" | correct |
+
+### What structure cannot do
+
+Structure names the instrument for only 4 of the 736 nowhere rows (460
+distinct ids). The rest are plain `<citation><extref>section N</extref> of
+the X Act</citation>` markup. The Act's name is plain text, not an element
+with an href: only 1 of the 736 has a `leg-title` sibling, and its href is
+nowhere too. Neither `<amend>` nor `<amending-leg>` carries an instrument
+attribute. Only 66 history-note `amending-provision` elements in the whole
+corpus link any of the 460 ids, and they cover 4 distinct ids. Reading the
+citation words would name most of the rest, but the rules exclude that, so
+they are reported as unresolved: 732 rows, each listed.
+
+### Tests
+
+`tests/test_corpus.py` (6 tests) builds an index from 7 small files: a
+principal Act, an amending Act carrying a copy of the principal's section
+inside `<amend>`, a citing Act, two Acts sharing a host id, a history note
+linking an id no file carries, and a file the parser refuses. They check
+the following. The host copy wins, in any sort order, and is a Lean claim.
+With the principal not loaded, the amending copy does not make the extref
+dangling: it is unverified and names the principal. Without the index, the
+quoted copy is all there is, and the row says so. Every unverified reason
+is counted, and none is dropped. A refused file's id is never "nowhere".
+Two host copies are a clash and not a claim. Tests: 47/47.

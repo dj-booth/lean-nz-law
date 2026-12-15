@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.generate import PROV_CHUNK, REF_CHUNK, GenerateError, generate, load_instruments  # noqa: E402
 
 
@@ -18,13 +19,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("-o", "--out", type=Path, default=Path("."), help="repository root to write into")
     parser.add_argument("--prov-chunk", type=int, default=PROV_CHUNK, help="target rows per chunk")
     parser.add_argument("--ref-chunk", type=int, default=REF_CHUNK, help="references per kernel check")
+    parser.add_argument(
+        "--corpus-index",
+        type=Path,
+        help="full-corpus id index (tools/corpus_index.py); use the same one as report.py",
+    )
     args = parser.parse_args(argv)
     instruments = load_instruments(args.source)
     if not instruments:
         print(f"no instrument JSON in {args.source}", file=sys.stderr)
         return 2
     try:
-        written = generate(instruments, args.out, prov_chunk=args.prov_chunk, ref_chunk=args.ref_chunk)
+        corpus = CorpusIds.load(args.corpus_index) if args.corpus_index else None
+        written = generate(instruments, args.out, prov_chunk=args.prov_chunk, ref_chunk=args.ref_chunk,
+                           corpus=corpus)
     except GenerateError as error:
         print(error, file=sys.stderr)
         return 2

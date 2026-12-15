@@ -329,11 +329,12 @@ def check_unique_names(instruments: list[dict]) -> None:
         seen_modules[module] = ident
 
 
-def prepare(instruments: list[dict]) -> list[tuple[dict, dict]]:
+def prepare(instruments: list[dict], corpus=None) -> list[tuple[dict, dict]]:
     """Resolve every instrument against the same index the report uses, so
-    the claims the kernel checks are the claims the report lists."""
+    the claims the kernel checks are the claims the report lists. Pass the
+    report's full-corpus id index as ``corpus`` when it used one."""
 
-    index = CorpusIndex.build(instruments)
+    index = CorpusIndex.build(instruments, corpus)
     return [(instrument, resolve_instrument(instrument, index)) for instrument in instruments]
 
 
@@ -342,6 +343,7 @@ def generate(
     out_root: Path,
     prov_chunk: int = PROV_CHUNK,
     ref_chunk: int = REF_CHUNK,
+    corpus=None,
 ) -> list[Path]:
     """Write ``Gen/Data``, ``Gen/Check`` and ``NzLaw/Checked.lean``.
 
@@ -360,7 +362,7 @@ def generate(
 
     written = []
     check_modules = []
-    for instrument, resolved in prepare(instruments):
+    for instrument, resolved in prepare(instruments, corpus):
         module = module_name(instrument["id"])
         data = gen / "Data" / f"{module}.lean"
         data.write_text(_header([instrument]) + emit_data(instrument, prov_chunk), encoding="utf-8")

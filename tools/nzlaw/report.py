@@ -15,7 +15,14 @@ import json
 from pathlib import Path
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
-from nzlaw.faults import attribution_diagnostics, defect_lists
+from nzlaw.faults import (
+    HOST_CLASH,
+    IN_UNLOADED_INSTRUMENT,
+    NOWHERE,
+    WEB_LINK,
+    attribution_diagnostics,
+    defect_lists,
+)
 from nzlaw.generate import load_instruments
 
 AMENDMENT_TODO = (
@@ -53,9 +60,11 @@ def notice_for(classification: str, synthetic_ids: list[str]) -> str:
     return COPYRIGHT_NOTE
 
 
-def build_report(instruments: list[dict]) -> dict:
+def build_report(instruments: list[dict], corpus=None) -> dict:
+    """``corpus``: an optional full-corpus id index (``nzlaw.corpus.CorpusIds``)."""
+
     classification = classification_of(instruments)
-    faults = defect_lists(instruments)
+    faults = defect_lists(instruments, corpus)
     synthetic_ids = sorted(item["id"] for item in instruments if item["classification"] == "synthetic")
     return {
         "schema_version": SCHEMA_VERSION,
@@ -92,23 +101,23 @@ def render_markdown(report: dict) -> str:
             note=(
                 "The reference resolves to no provision, Part, schedule, heading or other "
                 "structural element in host text. The reason says what the id is: absent "
-                "(nothing loaded carries it), quoted or amending text, a non-target element "
-                "such as a history note, or a target in another loaded instrument."
+                "(nothing in the corpus carries it), quoted or amending text, a non-target "
+                "element such as a history note, or a target in another instrument (a "
+                "direction mismatch)."
             ),
         )
     )
-    lines.extend(
-        _section(
-            "References to instruments outside the corpus (not checked)",
-            report["external_unverified_refs"],
-            _ref_line,
-            note=(
-                "The target instrument is not in this corpus, or the reference names no "
-                "target document. These references are unverified. They are not dangling "
-                "references."
-            ),
+    lines.extend(_corpus_scope(report.get("corpus")))
+    unverified = report["external_unverified_refs"]
+    for reason, title, note in UNVERIFIED_SECTIONS:
+        lines.extend(
+            _section(
+                title,
+                [row for row in unverified if row["reason"] == reason],
+                _ref_line,
+                note=note + " Not checked, not dangling, and not a Lean claim.",
+            )
         )
-    )
     lines.extend(
         _section(
             "References to repealed provisions",
@@ -176,11 +185,60 @@ SUMMARY_ROWS = (
 
 SITE_STATUSES = ("live", "repealed", "expired", "not-in-force")
 
+# The unverified external references, one section per reason (AUDIT-3 item 2a).
+UNVERIFIED_SECTIONS = (
+    (
+        IN_UNLOADED_INSTRUMENT,
+        "External references into corpus instruments that are not loaded",
+        "The target id is in a corpus instrument this report did not load. The row names "
+        "that instrument and what the element is there.",
+    ),
+    (
+        NOWHERE,
+        "External references whose target id is nowhere in the corpus",
+        "No corpus file carries the target id. Where a history note links the id with one "
+        "instrument identifier, or a document attribute names one, the row names that "
+        "instrument; the rest are unresolved. Most cite instruments outside the in-force "
+        "corpus (repealed or revoked).",
+    ),
+    (
+        HOST_CLASH,
+        "External references to an id that several instruments hold as a host target",
+        "The same id is a host target of two or more instruments, so no instrument is picked.",
+    ),
+    (WEB_LINK, "External references to web addresses", "The link is a web address, not a legislation id."),
+)
+
+
+def _corpus_scope(corpus: dict | None) -> list[str]:
+    if not corpus:
+        return []
+    index = corpus.get("index")
+    if index is None:
+        text = (
+            f"No corpus index was given: the {corpus['loaded']} loaded instruments are the whole "
+            "corpus, so \"nowhere in the corpus\" means \"in no loaded instrument\"."
+        )
+    else:
+        text = (
+            f"Corpus index: {index['files']} files ({index['parsed']} parsed, {index['refused']} refused "
+            f"and indexed by a plain scan), {index['ids']} ids, {index['shared_ids']} ids in more than one "
+            f"file, {index['history_links']} history links. Loaded: {corpus['loaded']} instruments."
+        )
+    return ["## Corpus", "", text, ""]
+
 
 def _summary(counts: dict) -> list[str]:
     lines = ["## Summary", "", "| List | Count |", "|---|---|"]
     for key, label in SUMMARY_ROWS:
         lines.append(f"| {label} | {counts[key]} |")
+        if key == "external_unverified_refs" and "external_unverified_by_reason" in counts:
+            for reason, number in counts["external_unverified_by_reason"].items():
+                lines.append(f"| &nbsp;&nbsp;of which: {reason} | {number} |")
+            lines.append(
+                f"| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) "
+                f"| {counts['unresolved_external']} |"
+            )
     lines.append("")
     by_site = counts.get("by_site_status")
     if by_site:
@@ -243,6 +301,21 @@ def _section(title: str, rows: list[dict], render, note: str | None = None) -> l
 def _ref_line(row: dict) -> str:
     document = f" in `{row['document']}`" if row.get("document") else ""
     holder = f", held by `{row['holder']}`" if row.get("holder") and row["holder"] != row.get("document") else ""
+    if row.get("holder_work_id"):
+        holder += f" (`{row['holder_work_id']}`"
+        element = row.get("holder_element")
+        if element:
+            holder += f", {element['class']} {element['kind']}, {element['status']}"
+        holder += ")"
+    named = row.get("named_instrument")
+    if named:
+        holder += f", named by {named['evidence']}: {named['identifier']}"
+        if named.get("work_id"):
+            holder += f" (`{named['work_id']}`, {named.get('status')})"
+    elif row.get("unresolved"):
+        holder += ", unresolved"
+    if row.get("holders"):
+        holder += ", held by " + ", ".join(f"`{item}`" for item in row["holders"])
     return (
         f"`{row['instrument_id']}` `{row['site']}` → `{row['target_id']}`"
         f"{document} ({row['scope']}, {row['reason']}{holder})"
@@ -263,10 +336,10 @@ def _id_line(row: dict) -> str:
     return f"`{row['instrument_id']}` id `{row['id']}` at {sites}"
 
 
-def write_report(instruments: list[dict], out_dir: Path) -> tuple[Path, Path]:
+def write_report(instruments: list[dict], out_dir: Path, corpus=None) -> tuple[Path, Path]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    report = build_report(instruments)
+    report = build_report(instruments, corpus)
     json_path = out_dir / "report.json"
     md_path = out_dir / "report.md"
     json_path.write_text(

@@ -15,12 +15,12 @@ The checked text in this repository is **synthetic**. It is not an extract of th
 | Path | Role |
 | --- | --- |
 | `NzLaw/Basic.lean` | Types and the lookup the kernel runs |
-| `NzLaw/Corpus.lean` | Generated instrument and provision indexes |
-| `NzLaw/Checked.lean` | Imports the fixture proof shard |
-| `Gen/` | One generated module per instrument, plus `Shard0.lean` |
+| `NzLaw/Checked.lean` | Imports every generated check module |
+| `Gen/Data/`, `Gen/Check/` | Per instrument: its target rows; its references and theorems |
 | `tools/ingest.py` | PCO XML to normalized JSON |
 | `tools/generate.py` | JSON to Lean |
 | `tools/report.py` | Defect report (JSON and Markdown) |
+| `tools/corpus_index.py` | Full-corpus id index, so unverified references can be told apart |
 | `fixtures/synthetic/` | Synthetic XML in the shape of the PCO LENZ DTD |
 | `docs/DESIGN.md` | Rules and open questions |
 
@@ -40,7 +40,14 @@ python3 tools/report.py fixtures/synthetic/normalized -o results/fixtures
 lake build
 ```
 
-`lake build` builds the library and the fixture shard, including the `decide` proofs. `sh tools/check-shard.sh Gen/Shard0.lean` checks one shard on its own. That is the path a later, larger shard would use if importing it from the root used too much memory.
+`lake build` builds the library and every check module, including the `decide +kernel` proofs. `sh tools/check-shard.sh Gen/Check/<Module>.lean` checks one instrument on its own, which is how a large corpus is checked one process at a time.
+
+To tell apart external references into corpus instruments that are not loaded from references whose target id is nowhere in the corpus, build a corpus id index once and pass it to the report (and to the generator, so the Lean claims match the report):
+
+```sh
+python3 tools/corpus_index.py <corpus xml dir> --manifest <manifest.jsonl> -o <outside the repo>/corpus-ids.json.gz
+python3 tools/report.py <normalized dir> -o <report dir> --corpus-index <outside the repo>/corpus-ids.json.gz
+```
 
 The official API needs a key this repository does not have:
 
@@ -60,7 +67,7 @@ Real, and kernel-checked on the synthetic fixtures:
 - dangling references, references to repealed provisions, and references to repealed instruments
 - duplicate label paths, in the report
 
-A reference to an instrument that is not in the corpus is not a dangling reference. The report lists it separately as unverified. The Lean list `extDanglingInstr` still states those references exactly, under its own theorem.
+An external reference that no loaded instrument can check is not a dangling reference and not a Lean claim. The report lists it as unverified, with one of four reasons: the target id is in a corpus instrument that is not loaded (named, with what the element is there), the id is nowhere in the corpus (with the instrument named when a history note's structure names it, else "unresolved"), a web address, or an id that several instruments hold as a host target (a clash; no instrument is picked).
 
 Stubbed, with an explicit TODO in the report:
 

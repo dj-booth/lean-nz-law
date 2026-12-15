@@ -4,6 +4,11 @@
     "todo": "TODO: match each history note's amending legislation to a corpus instrument by '(YYYY No N)' when present, otherwise by title; check the amending provision exists; check the note date is on or after that instrument's assent and that a commencement date exists; check a repealed provision has a history note recording the repeal, and the converse; check version dates are monotonic."
   },
   "classification": "synthetic",
+  "corpus": {
+    "index": null,
+    "loaded": 3,
+    "note": "no corpus index: the loaded instruments are the whole corpus"
+  },
   "dangling_refs": [
     {
       "document": null,
@@ -66,7 +71,11 @@
       "document": "DLM-NOT-IN-CORPUS",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
-      "reason": "target instrument not in loaded corpus",
+      "named_instrument": {
+        "evidence": "document-attribute",
+        "identifier": "DLM-NOT-IN-CORPUS"
+      },
+      "reason": "target id nowhere in the corpus",
       "ref_index": 12,
       "scope": "external",
       "site": "body:10",
@@ -162,11 +171,19 @@
     "duplicate_ids": 0,
     "duplicate_labels": 1,
     "expired_provision_refs": 0,
+    "external_unverified_by_reason": {
+      "target id in an unloaded corpus instrument": 0,
+      "target id is a host target of several instruments": 0,
+      "target id nowhere in the corpus": 1,
+      "web address, not a legislation id": 0
+    },
     "external_unverified_refs": 1,
+    "host_id_clashes": 0,
     "references_with_findings": 6,
     "repealed_instrument_refs": 1,
     "repealed_provision_refs": 2,
-    "type_mismatch_refs": 0
+    "type_mismatch_refs": 0,
+    "unresolved_external": 0
   },
   "synthetic_instruments": [
     "DLM-SYN-HOST",

@@ -33,13 +33,20 @@ from nzlaw.cite import fold, match_title
 PCO_ID = re.compile(r"^(?:DLM|LMS)[1-9][0-9]*$")
 WEB_ADDRESS = re.compile(r"^https?://", re.IGNORECASE)
 
-# Reasons for references the loaded corpus cannot check (AUDIT-1 A3).
-NOT_IN_CORPUS = "target id not in loaded corpus"
-INSTRUMENT_NOT_LOADED = "target instrument not in loaded corpus"
+# Reasons for references the loaded corpus cannot check (AUDIT-1 A3,
+# AUDIT-3 item 2a). None of them is a Lean claim.
+IN_UNLOADED_INSTRUMENT = "target id in an unloaded corpus instrument"
+NOWHERE = "target id nowhere in the corpus"
 WEB_LINK = "web address, not a legislation id"
+HOST_CLASH = "target id is a host target of several instruments"
+UNVERIFIED_REASONS = (IN_UNLOADED_INSTRUMENT, NOWHERE, WEB_LINK, HOST_CLASH)
 ABSENT = "absent"
 ABSENT_FROM_NAMED = "absent-from-named-instrument"
-IN_ANOTHER_INSTRUMENT = "intref target is in another loaded instrument"
+# An intref whose target is in another work: dangling, and a direction
+# mismatch (AUDIT-A2 addendum 3).
+IN_ANOTHER_INSTRUMENT = "direction mismatch: intref target is in another loaded instrument"
+IN_ANOTHER_CORPUS_INSTRUMENT = "direction mismatch: intref target is in another corpus instrument (not loaded)"
+INTREF_CLASH = "intref target is a host target of several other instruments"
 EXTREF_OWN_INSTRUMENT = "extref target is in its own instrument"
 QUOTED_TARGET = "target is quoted/amending text"
 # Blocks whose contents are another instrument's words (AUDIT-2 item 1).
@@ -187,27 +194,79 @@ def title_index(instruments: list[dict]) -> dict[str, str]:
     return titles
 
 
+HOST_COPY = "host"
+NON_HOST_COPY = "non-host"
+NON_TARGET_COPY = "non-target"
+UNPARSED_COPY = "unparsed"
+
+
+def _copies(instrument: dict) -> dict[str, dict]:
+    """Every id of a loaded instrument and what the element is there."""
+
+    found: dict[str, dict] = {}
+    for target in targets_of(instrument):
+        if target["id"] and target["id"] not in found:
+            found[target["id"]] = {
+                "instrument": instrument["id"],
+                "kind": target["kind"],
+                "block": target.get("block", "operative"),
+                "class": HOST_COPY if target.get("host", True) else NON_HOST_COPY,
+                "status": target["status"],
+                "loaded": True,
+            }
+    for item in instrument.get("non_targets", []):
+        if item["id"] and item["id"] not in found:
+            found[item["id"]] = {
+                "instrument": instrument["id"],
+                "kind": item["kind"],
+                "block": item["block"],
+                "class": NON_TARGET_COPY,
+                "status": item.get("status", "live"),
+                "loaded": True,
+            }
+    return found
+
+
 class CorpusIndex:
     """Per-instrument views of the loaded corpus, built once.
 
     ``status`` maps each instrument id to its status, ``hosts`` to its host
     targets (the Lean ``provs`` rows, in document order) and ``positions``
-    to the first position of each id in those rows. ``owner`` maps each
-    host-target id to the instrument that holds it. ``others`` maps every
-    other id of a loaded instrument (non-host targets and non-target
-    elements) to what it is, for ids no host target carries. ``clashes``
-    lists ids that two loaded instruments both carry; such an id resolves
-    to the first instrument in id order.
+    to the first position of each id in those rows.
+
+    Which instrument an id belongs to (AUDIT-3 item 3, AUDIT-A2 addendum 1).
+    The same id can sit in several files: an amending instrument carries a
+    copy of the provision it inserts, inside ``<amend>``. The rule is the
+    same for loaded instruments and, when ``corpus`` (a full-corpus
+    ``nzlaw.corpus.CorpusIds``) is given, for corpus files that are not
+    loaded:
+
+    * one host copy: the id belongs to that instrument, whatever non-host
+      or non-target copies other files hold (``owner`` if it is loaded,
+      ``lookup`` basis ``unloaded`` if not);
+    * two or more host copies: a clash (``host_clashes``). It is reported
+      and no instrument is picked: a reference to it is not a Lean claim;
+    * no host copy: if a refused (unparsed) corpus file carries it, its
+      class there is unknown and it is not loaded (basis ``unloaded``);
+      otherwise the first loaded non-host or non-target copy in id order
+      (``others``), which makes a link to it a finding; otherwise the first
+      unloaded copy (basis ``unloaded``).
+
+    ``clashes`` lists every id two or more loaded instruments carry, in
+    any class, with how it was decided.
     """
 
-    def __init__(self, instruments: list[dict]):
+    def __init__(self, instruments: list[dict], corpus=None):
         ordered = sorted(instruments, key=lambda item: item["id"])
+        self.corpus = corpus
         self.status: dict[str, str] = {}
         self.hosts: dict[str, list[dict]] = {}
         self.positions: dict[str, dict[str, int]] = {}
         self.owner: dict[str, str] = {}
-        others: dict[str, dict] = {}
-        holders: dict[str, list[str]] = {}
+        self.others: dict[str, dict] = {}
+        self.unloaded: dict[str, dict] = {}
+        self.host_clashes: dict[str, list[dict]] = {}
+        loaded: dict[str, list[dict]] = {}
         for item in ordered:
             ident = item["id"]
             if ident in self.status:
@@ -216,21 +275,92 @@ class CorpusIndex:
             self.status[ident] = item["status"]
             self.hosts[ident] = rows
             self.positions[ident] = first_positions(rows, "id")
-            for row in rows:
-                if row["id"]:
-                    self.owner.setdefault(row["id"], ident)
-            mine = {target["id"] for target in targets_of(item) if target["id"]}
-            mine.update(entry["id"] for entry in item.get("non_targets", []) if entry["id"])
-            for value in mine:
-                holders.setdefault(value, []).append(ident)
-            for value, entry in other_ids(item).items():
-                others.setdefault(value, entry)
-        self.others = {value: entry for value, entry in others.items() if value not in self.owner}
-        self.clashes = {value: found for value, found in holders.items() if len(found) > 1}
+            for value, copy in _copies(item).items():
+                loaded.setdefault(value, []).append(copy)
+        self._loaded = loaded
+        self._decided: dict[str, tuple[str, dict | None, list[dict]]] = {}
+        for value in loaded:
+            basis, holder, copies = self.lookup(value)
+            if basis == "owner":
+                self.owner[value] = holder["instrument"]
+            elif basis == "other":
+                self.others[value] = {
+                    "instrument": holder["instrument"],
+                    "kind": holder["kind"],
+                    "block": holder["block"],
+                    "target": holder["class"] == NON_HOST_COPY,
+                }
+        self.clashes = {
+            value: [copy["instrument"] for copy in copies] for value, copies in loaded.items() if len(copies) > 1
+        }
 
     @classmethod
-    def build(cls, instruments: list[dict]) -> "CorpusIndex":
-        return cls(instruments)
+    def build(cls, instruments: list[dict], corpus=None) -> "CorpusIndex":
+        return cls(instruments, corpus)
+
+    def copies(self, value: str) -> list[dict]:
+        """Every copy of ``value``: loaded instruments first (id order), then
+        corpus files that are not loaded."""
+
+        found = list(self._loaded.get(value, []))
+        if self.corpus is not None:
+            found.extend(copy for copy in self.corpus.holders(value) if copy["instrument"] not in self.status)
+        return found
+
+    def lookup(self, value: str) -> tuple[str, dict | None, list[dict]]:
+        """``(basis, holder, copies)`` for an id, by the rule above. ``basis``
+        is ``owner``, ``other``, ``unloaded``, ``clash`` or ``none``."""
+
+        if value in self._decided:
+            return self._decided[value]
+        copies = self.copies(value) if value else []
+        hosts = [copy for copy in copies if copy["class"] == HOST_COPY]
+        if len(hosts) == 1:
+            decided = ("owner" if hosts[0]["loaded"] else "unloaded", hosts[0], copies)
+        elif len(hosts) > 1:
+            decided = ("clash", None, copies)
+            self.host_clashes[value] = copies
+        elif any(copy["class"] == UNPARSED_COPY for copy in copies):
+            decided = ("unloaded", next(copy for copy in copies if copy["class"] == UNPARSED_COPY), copies)
+        elif any(copy["loaded"] for copy in copies):
+            decided = ("other", next(copy for copy in copies if copy["loaded"]), copies)
+        elif copies:
+            decided = ("unloaded", copies[0], copies)
+        else:
+            decided = ("none", None, [])
+        self._decided[value] = decided
+        return decided
+
+    def shared_ids(self) -> list[dict]:
+        """Ids several loaded instruments carry, or one loaded instrument and
+        a corpus file that is not loaded, with how each was decided."""
+
+        rows = []
+        candidates = set(self.clashes)
+        if self.corpus is not None:
+            candidates.update(value for value in self._loaded if len(self.copies(value)) > 1)
+        for value in sorted(candidates):
+            basis, holder, copies = self.lookup(value)
+            if basis == "clash":
+                decision = "clash: several host copies; no instrument picked"
+            elif basis == "owner":
+                decision = f"host copy in {holder['instrument']}"
+            elif basis == "unloaded":
+                decision = f"belongs to {holder['instrument']} ({holder['class']} copy, not loaded)"
+            else:
+                decision = f"no host copy; first loaded copy in {holder['instrument']}"
+            rows.append(
+                {
+                    "id": value,
+                    "instruments": [copy["instrument"] for copy in copies],
+                    "copies": [
+                        {key: copy.get(key) for key in ("instrument", "class", "kind", "status", "loaded")}
+                        for copy in copies
+                    ],
+                    "decision": decision,
+                }
+            )
+        return rows
 
 
 def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> dict:
@@ -258,13 +388,10 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
             miss = None
             if status == "absent" and href:
                 # Not a host target here. Say what the id is, if anything
-                # loaded carries it; the claim stays ``absent``.
+                # in the corpus carries it; the claim stays ``absent``.
                 miss = own_other.get(href)
-                if miss is None and href in index.owner:
-                    miss = {"instrument": index.owner[href], "kind": None, "block": "operative", "target": True,
-                            "host": True}
                 if miss is None:
-                    miss = index.others.get(href)
+                    miss = _intref_miss(index, href)
             internal.append(
                 {
                     "ref_index": ref_index,
@@ -287,6 +414,25 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
     return {"int_refs": internal, "ext_refs": external}
 
 
+def _intref_miss(index: CorpusIndex, href: str) -> dict | None:
+    """What another instrument's copy of an intref's missing target is."""
+
+    basis, holder, copies = index.lookup(href)
+    if basis == "owner":
+        return {"instrument": holder["instrument"], "kind": holder["kind"], "block": "operative", "target": True,
+                "host": True, "loaded": True}
+    if basis == "other":
+        return index.others[href]
+    if basis == "unloaded":
+        return {"instrument": holder["instrument"], "kind": holder["kind"], "block": None,
+                "target": holder["class"] in {HOST_COPY, NON_HOST_COPY}, "host": holder["class"] == HOST_COPY,
+                "loaded": False, "class": holder["class"], "work_id": holder.get("work_id")}
+    if basis == "clash":
+        return {"instrument": copies[0]["instrument"], "kind": None, "block": None, "target": True, "host": True,
+                "loaded": copies[0]["loaded"], "clash": [copy["instrument"] for copy in copies]}
+    return None
+
+
 def _find_prov(provs: list[dict], target: str, positions: dict[str, int] | None = None) -> tuple[int, str]:
     # An empty target names nothing. It must not match an element that has
     # no id, so it is absent (and the Lean lookup agrees).
@@ -302,14 +448,17 @@ def _find_prov(provs: list[dict], target: str, positions: dict[str, int] | None 
 def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     """Resolve an extref by its id.
 
-    The instrument checked is, in order: the loaded instrument whose host
-    targets include the id (``basis`` ``id``); the loaded instrument that
-    carries the id on some other element (``basis`` ``id``, and the target
-    is then absent from its host targets); the ``document`` attribute
-    (synthetic fixtures only; real PCO extrefs have none). With none of
-    these, or when the named instrument is not loaded, the target cannot be
-    checked: ``instr_status`` is ``absent``, the reference is unverified,
-    and it is not a Lean claim. A web address is never looked up as an id.
+    The id decides first (``CorpusIndex.lookup``): the loaded instrument
+    that holds its one host copy (``basis`` ``id``); else, with no host copy
+    anywhere, the loaded instrument that carries it on another element
+    (``basis`` ``id``; the target is then absent from that instrument's host
+    targets, a finding); else a corpus instrument that is not loaded
+    (``basis`` ``corpus``); else several host copies (``basis`` ``clash``,
+    no instrument picked). With none of these, the ``document`` attribute
+    (synthetic fixtures only; real PCO extrefs have none). Otherwise the id
+    is nowhere (``basis`` ``none``). Only a reference attributed to a loaded
+    instrument is checked: the rest have ``instr_status`` ``absent``, are
+    unverified, and are not Lean claims. A web address is never looked up.
 
     ``position`` indexes the attributed instrument's host targets, the rows
     its Lean ``provs`` hold.
@@ -318,18 +467,26 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     document = ref.get("document") or ""
     href = ref["href"] or ""
     shape = href_shape(href)
-    holder = index.owner.get(href) if href else None
-    other = index.others.get(href) if href and holder is None else None
+    other = None
+    found = None
+    copies: list[dict] = []
     if shape == "web-address":
         attributed, basis = "", "web-address"
-    elif holder:
-        attributed, basis = holder, "id"
-    elif other:
-        attributed, basis = other["instrument"], "id"
-    elif document:
-        attributed, basis = document, "document-attribute"
     else:
-        attributed, basis = "", "none"
+        decided, found, copies = index.lookup(href) if href else ("none", None, [])
+        if decided == "owner":
+            attributed, basis = found["instrument"], "id"
+        elif decided == "other":
+            other = index.others[href]
+            attributed, basis = other["instrument"], "id"
+        elif decided == "unloaded":
+            attributed, basis = found["instrument"], "corpus"
+        elif decided == "clash":
+            attributed, basis = "", "clash"
+        elif document:
+            attributed, basis = document, "document-attribute"
+        else:
+            attributed, basis = "", "none"
     instr_status = "absent"
     prov_status = "absent"
     position = 0
@@ -346,6 +503,8 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
         "document": document or None,
         "basis": basis,
         "miss": other if prov_status == "absent" else None,
+        "corpus_copy": found if basis == "corpus" else None,
+        "copies": [copy["instrument"] for copy in copies] if basis == "clash" else None,
         "shape": shape,
         "text": ref.get("text", ""),
     }
@@ -451,25 +610,33 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
     return found
 
 
-def defect_lists(instruments: list[dict]) -> dict:
+def defect_lists(instruments: list[dict], corpus=None) -> dict:
     """Human-facing fault lists. One row per reference and list.
+
+    ``corpus`` is an optional full-corpus id index (``nzlaw.corpus.CorpusIds``).
+    Without one, the loaded instruments are the whole corpus.
 
     ``dangling_refs``: a host reference that resolves to no host target.
     For an intref that is any id its own instrument's host targets lack,
     which is exactly the kernel's ``intDangling``; the ``reason`` says
-    what the id is: ``absent`` (nothing loaded carries it), a structural
-    target in quoted or amending text, a non-target element (a history
-    note, another reference, a defined term), or a host target of another
-    loaded instrument (an element type mismatch, AUDIT-1 A8; the row also
-    names the ``holder``). One rule, whatever is loaded: an intref is
-    checked against its own instrument (AUDIT-2 item 3c). For an extref it
-    is an id that the loaded instrument it belongs to carries only on a
-    non-target or non-host element, or that is missing from the instrument
-    a ``document`` attribute names; and a missing or malformed id.
+    what the id is: ``absent`` (nothing in the corpus carries it), a
+    structural target in quoted or amending text, a non-target element (a
+    history note, another reference, a defined term), or a host target of
+    another instrument, loaded or not (a direction mismatch, AUDIT-1 A8,
+    AUDIT-A2 addendum 3; the row also names the ``holder``). One rule,
+    whatever is loaded: an intref is checked against its own instrument
+    (AUDIT-2 item 3c). For an extref it is an id that the loaded instrument
+    it belongs to carries only on a non-target or non-host element, or that
+    is missing from the loaded instrument a ``document`` attribute names;
+    and a missing or malformed id.
 
-    ``external_unverified_refs``: an extref the loaded corpus cannot check
-    (its id is not in the corpus, the named instrument is not loaded, or it
-    is a web address). These are not dangling.
+    ``external_unverified_refs``: an extref no loaded instrument can check
+    (AUDIT-3 item 2a). The ``reason`` is one of: the target id is in a
+    corpus instrument that is not loaded (the row names it, and what the
+    element is there); the id is nowhere in the corpus (the row names the
+    instrument when structure does, else it is ``unresolved``); a web
+    address; or the id is a host target of several instruments (a clash).
+    These are not dangling and are not Lean claims.
 
     ``type_mismatch_refs``: an extref whose target is a host target of its
     own instrument. It resolves; the element type is the finding.
@@ -478,7 +645,7 @@ def defect_lists(instruments: list[dict]) -> dict:
     instrument, so ``summary`` counts each reference once.
     """
 
-    index = CorpusIndex.build(instruments)
+    index = CorpusIndex.build(instruments, corpus)
     dangling = []
     unverified = []
     repealed_provs = []
@@ -498,13 +665,17 @@ def defect_lists(instruments: list[dict]) -> dict:
                     reason = "empty-href"
                 elif pco and ref["shape"] != "pco-id":
                     reason = "malformed-href"
+                elif miss is not None and miss.get("clash"):
+                    reason = INTREF_CLASH
                 elif miss is not None and miss["target"] and miss.get("host"):
-                    reason = IN_ANOTHER_INSTRUMENT
+                    reason = IN_ANOTHER_INSTRUMENT if miss.get("loaded", True) else IN_ANOTHER_CORPUS_INSTRUMENT
                 else:
                     reason = miss_reason(miss)
                 row = {**base, "reason": reason}
                 if miss is not None and miss["instrument"] != ident:
                     row["holder"] = miss["instrument"]
+                    if miss.get("work_id"):
+                        row["holder_work_id"] = miss["work_id"]
                 dangling.append(row)
                 continue
             if ref["status"] == "repealed":
@@ -519,14 +690,39 @@ def defect_lists(instruments: list[dict]) -> dict:
             if ref["basis"] == "web-address":
                 unverified.append({**base, "reason": WEB_LINK})
                 continue
-            if ref["basis"] == "none":
-                if pco and ref["shape"] != "pco-id":
-                    dangling.append({**base, "reason": "malformed-href"})
-                else:
-                    unverified.append({**base, "reason": NOT_IN_CORPUS})
+            if ref["basis"] == "clash":
+                unverified.append({**base, "reason": HOST_CLASH, "holders": ref["copies"]})
                 continue
-            if ref["instr_status"] == "absent":
-                unverified.append({**base, "reason": INSTRUMENT_NOT_LOADED})
+            if ref["basis"] == "corpus":
+                copy = ref["corpus_copy"]
+                unverified.append(
+                    {
+                        **base,
+                        "reason": IN_UNLOADED_INSTRUMENT,
+                        "holder": copy["instrument"],
+                        "holder_work_id": copy.get("work_id"),
+                        "holder_title": copy.get("title"),
+                        "holder_element": {key: copy.get(key) for key in ("kind", "class", "status")},
+                    }
+                )
+                continue
+            if ref["basis"] == "none" and pco and ref["shape"] != "pco-id":
+                dangling.append({**base, "reason": "malformed-href"})
+                continue
+            if ref["basis"] in {"none", "document-attribute"} and ref["instr_status"] == "absent":
+                # The id is nowhere in the corpus. Name its instrument from
+                # structure only (AUDIT-3 item 2b): a document attribute, or
+                # a history note that links the id with one instrument
+                # identifier. Otherwise it stays unresolved, listed and counted.
+                named = None
+                if ref["basis"] == "document-attribute":
+                    named = {"identifier": ref["document"], "evidence": "document-attribute"}
+                elif corpus is not None:
+                    named = corpus.named_by_history(ref["href"])
+                row = {**base, "reason": NOWHERE, "named_instrument": named}
+                if named is None:
+                    row["unresolved"] = True
+                unverified.append(row)
                 continue
             if ref["prov_status"] == "absent":
                 reason = miss_reason(ref["miss"]) if ref["miss"] else ABSENT_FROM_NAMED
@@ -549,12 +745,16 @@ def defect_lists(instruments: list[dict]) -> dict:
         "type_mismatch_refs": mismatches,
         "duplicate_labels": duplicate_labels(instruments),
         "duplicate_ids": duplicate_ids(instruments),
-        "shared_ids": [
-            {"id": ident, "instruments": holders} for ident, holders in sorted(index.clashes.items())
-        ],
+        "shared_ids": index.shared_ids(),
     }
     lists["summary"] = summary(lists)
     lists["reference_counts"] = reference_counts(instruments)
+    lists["corpus"] = (
+        {"index": corpus.stats(), "loaded": len(index.status)}
+        if corpus is not None
+        else {"index": None, "loaded": len(index.status),
+              "note": "no corpus index: the loaded instruments are the whole corpus"}
+    )
     return lists
 
 
@@ -631,6 +831,14 @@ def summary(lists: dict) -> dict:
     counts["references_with_findings"] = len(seen)
     # Rows per list by the status of the citing site (AUDIT-A2 addendum 2).
     counts["by_site_status"] = by_site
+    # Unverified references by reason, and the nowhere rows no structure
+    # names an instrument for (AUDIT-3 item 2).
+    reasons = {reason: 0 for reason in UNVERIFIED_REASONS}
+    for row in lists["external_unverified_refs"]:
+        reasons[row["reason"]] = reasons.get(row["reason"], 0) + 1
+    counts["external_unverified_by_reason"] = reasons
+    counts["unresolved_external"] = sum(1 for row in lists["external_unverified_refs"] if row.get("unresolved"))
+    counts["host_id_clashes"] = sum(1 for row in lists.get("shared_ids", []) if row["decision"].startswith("clash"))
     counts["duplicate_labels"] = len(lists["duplicate_labels"])
     counts["duplicate_ids"] = len(lists["duplicate_ids"])
     return counts

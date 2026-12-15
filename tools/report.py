@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.generate import load_instruments  # noqa: E402
 from nzlaw.report import write_diagnostics, write_report  # noqa: E402
 
@@ -18,13 +19,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("source", type=Path, help="directory of instrument JSON")
     parser.add_argument("-o", "--out", type=Path, required=True, help="directory for the report")
     parser.add_argument(
+        "--corpus-index",
+        type=Path,
+        help="full-corpus id index from tools/corpus_index.py; splits unverified references",
+    )
+    parser.add_argument(
         "--diagnostics",
         type=Path,
         help="also write internal diagnostics (not findings) to this directory",
     )
     args = parser.parse_args(argv)
     instruments = load_instruments(args.source)
-    json_path, md_path = write_report(instruments, args.out)
+    corpus = CorpusIds.load(args.corpus_index) if args.corpus_index else None
+    json_path, md_path = write_report(instruments, args.out, corpus)
     print(json_path)
     print(md_path)
     if args.diagnostics:
