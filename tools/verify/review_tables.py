@@ -85,4 +85,48 @@ def render(data):
             rows.append([title, k, *counts, d["diagnosis"] + " · " + reason, evidence])
         out.extend(table(["Act", "Metric", "Claude all / live", "Front all / live", "Astra all / live", "Diagnosis", "IDs and source windows"], rows))
         out.extend(["</details>", ""])
+    if "duplicates" in data:
+        out = numbering(data) + out
     return "\n".join(out)
+
+
+def numbering(data):
+    d = data["duplicates"]
+    out = ["## Pinned input trees", ""]
+    out.extend(table(["Original commit", "Verified tree", "Python tests", "Lake build"], (
+        [f"`{rev}`", f"`{tree}`", data["tests"][rev[:7]]["tests"], data["tests"][rev[:7]]["lake_build"]]
+        for rev, tree in data["trees"].items())))
+    out.extend(["## Duplicate groups", "",
+                "Counts are groups of repeated numbers. Reference-site filters apply to the pilot reference tables below.", ""])
+    kinds = ["live", "reused-after-repeal", "all-repealed", "parallel-text"]
+    out.extend(table(["Scope", "All", *kinds], (
+        [key, sum(d[key].values()), *(d[key][k] for k in kinds)] for key in ("pilot", "corpus"))))
+    out.extend(["### Classification of live rows", "",
+                "Assign one category per row, in table order. A note mark is a label beginning with an asterisk or dagger, "
+                "or a checkbox, bullet or dash used alone. For forms, explanatory notes and schedules, "
+                "any member with that ancestor qualifies. Body requires all members there. "
+                "File counts can overlap. The category locates a pattern and does not decide whether a number is erroneous.", ""])
+    out.extend(table(["First matching XML feature", "Rows", "Files"], (
+        [k, d["causes"][k], d["files_by_cause"][k]]
+        for k in ("note-mark", "form", "explnote", "schedule", "body", "other"))))
+    out.extend(["### Reconciliation with Astra C4", "",
+                "C4 compares nonempty direct provision numbers within language. "
+                "This partition uses element positions to match each retained C4 group to a complete Claude row.", ""])
+    out.extend(table(["Membership or exclusion", "Rows"], sorted(d["c4_bridge"].items(), key=lambda x: -x[1])))
+    out.extend(["### Twenty XML checks", "",
+                "The sample deliberately includes all three C4 matches and examples across all six categories. "
+                "True duplicate means the same number occurs twice in one structural list. "
+                "Tool error means the grouping conflates separate numbering spaces or treats a marker as a number. "
+                "Undetermined means the markup leaves both readings open. This selection cannot estimate a corpus error rate.", "",
+                "Positions are one-based XML element numbers. Each pair of fragments shows the opening text of "
+                "the first two members, with spacing normalized and a limit of 125 characters each. "
+                "The JSON retains every member position, including larger groups.", ""])
+    checked = []
+    for record in d["live"]:
+        if "assessment" in record:
+            fragments = "<br>".join(f"#{pos} {escape(words)}" for pos, words in
+                                   zip(record["positions"], record["excerpts"]))
+            checked.append([record["title"], record["path"] or "(empty)", record["cause"],
+                            record["assessment"], record["basis"], fragments])
+    out.extend(table(["Instrument", "Path", "Category", "Assessment", "Reason", "Source"], checked))
+    return out

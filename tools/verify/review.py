@@ -40,6 +40,23 @@ def python(cwd, *args, **options):
     return execute(cwd, sys.executable, "-B", *args, **options)
 
 
+def run_suite(d, wip=False):
+    tests = python(d, "-m", "unittest", "discover", "-s", "tests", success=not wip)
+    failures = re.findall(r"^(?:FAIL|ERROR): (\w+)", tests, re.M)
+    result = dict(tests=int(re.search(r"Ran (\d+) tests", tests)[1]), failures=failures)
+    if wip:
+        assert len(failures) == 2
+        return result
+    assert tests.strip().endswith("OK")
+    toolchain = (d / "lean-toolchain").read_text().strip().replace("/", "--").replace(":", "---")
+    lake = Path.home() / ".elan/toolchains" / toolchain / "bin/lake"
+    if not lake.is_file() or read(d / "lake-manifest.json")["packages"]:
+        raise RuntimeError("Offline, dependency-free Lean toolchain required for build replay")
+    execute(d, lake, "build")
+    result["lake_build"] = "passed"
+    return result
+
+
 def replay(folder, corpus, pilot, archives=None):
     revisions = list(PINS)[:list(PINS).index(TIP) + 1]
     history = revisions[1:]
@@ -61,19 +78,7 @@ def replay(folder, corpus, pilot, archives=None):
         python(d, "tools/report.py", "norm", "-o", "report")
         if rev == BASE[:7]:
             continue
-        tests = python(d, "-m", "unittest", "discover", "-s", "tests", success=rev != WIP)
-        failures = re.findall(r"^(?:FAIL|ERROR): (\w+)", tests, re.M)
-        by_revision[rev] = dict(tests=int(re.search(r"Ran (\d+) tests", tests)[1]), failures=failures)
-        if rev == WIP:
-            assert len(failures) == 2
-            continue
-        assert tests.strip().endswith("OK")
-        toolchain = (d / "lean-toolchain").read_text().strip().replace("/", "--").replace(":", "---")
-        lake = Path.home() / ".elan/toolchains" / toolchain / "bin/lake"
-        if not lake.is_file() or read(d / "lake-manifest.json")["packages"]:
-            raise RuntimeError("Offline, dependency-free Lean toolchain required for build replay")
-        execute(d, lake, "build")
-        by_revision[rev]["lake_build"] = "passed"
+        by_revision[rev] = run_suite(d, wip=rev == WIP)
     python(tip, "tools/report.py", "norm", "-o", "indexed", "--corpus-index", index)
     for name, args in [("plain-gen", []), ("indexed-gen", ["--corpus-index", index])]:
         python(tip, "tools/generate.py", "norm", "-o", name, *args)
@@ -187,11 +192,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus", type=Path)
     parser.add_argument("pilot_xml", type=Path)
+    parser.add_argument("--revision", choices=[END, "fcf050a"], default=END,
+                        help="pinned review to rebuild")
     parser.add_argument("--archives", type=Path, help="directory of <short>/ trees and <short>.tree SHA files")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if args.revision == END:
+        rebuild = replay
+    else:
+        from verify.round4 import replay as rebuild
+        REPORT = ROOT / f"results/astra/review-claude-{args.revision}.json"
+        DOC = ROOT / f"docs/astra/REVIEW-CLAUDE-{args.revision}.md"
     with tempfile.TemporaryDirectory() as tmp:
-        data = replay(Path(tmp), args.corpus.resolve(), args.pilot_xml.resolve(), args.archives)
+        data = rebuild(Path(tmp), args.corpus.resolve(), args.pilot_xml.resolve(), args.archives)
     from verify.review_tables import render
     payload = (json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
     assert len(payload) < 1_000_000

@@ -54,7 +54,7 @@ def history_vote(note):
     return next(iter(names)) if len(names) == 1 else None
 
 
-def scan(corpus, pilot, history_map):
+def scan(corpus, pilot, history_map, numbering=False):
     """Count all ids. Retain typed copies for pilot targets and all ids on pilot files."""
     desired = set()
     for path in pilot:
@@ -86,7 +86,7 @@ def scan(corpus, pilot, history_map):
             counts[ident] += 1
             if ident in desired:
                 cls = "non-target"
-                if not stack or n.tag in KINDS:
+                if not stack or n.tag in KINDS or (numbering and n.tag == "head6"):
                     cls = "host" if host(stack + [n], n.tag in AMEND_GROUPS) else "non-host"
                 copies[ident].append((key, n.tag, cls, status(deleted)))
     links = {k: next(iter(v)) for k, v in votes.items() if len(v) == 1 and None not in v}
@@ -100,10 +100,14 @@ def scan(corpus, pilot, history_map):
     return copies, roots, links, hits, summary
 
 
-def duplicate_groups(root):
+def duplicate_groups(root, numbering=False):
     """Derive scopes from source order and parent type, before reading any normalized rows."""
     groups = defaultdict(list)
     counters = Counter()
+    containers = {"entry", "form", "variable-def"}
+    if numbering:
+        containers.update({"preamble", "preamble-block"})
+    levels = "head[1-6]" if numbering else "head[1-5]"
 
     def visit(node, context, scope):
         tag = node.tag
@@ -118,21 +122,57 @@ def duplicate_groups(root):
         elif tag == "def-para":
             counters["definitions"] += 1
             scope += ("def:" + (ident or "#" + str(counters["definitions"])),)
-        elif tag in ("entry", "form", "variable-def"):
+        elif tag in containers:
             counters["containers"] += 1
             scope += (tag + ":" + (ident or str(counters["containers"])),)
         elif tag in ("prov", "subprov", "label-para") and (number or (tag == "prov" and ident)):
             if number:
                 scope += (number,)
             groups[context, scope].append(node)
+        definition = run = ()
+        seen_list = False
         for child in node:
-            if re.fullmatch("head[1-5]", child.tag):
-                scope = tuple(k for k in scope if not (re.match("head[1-5]:", k) and k[4] >= child.tag[4]))
-                scope += (child.tag + ":" + (child.get("id") or str(counters["containers"])),)
-            visit(child, context, scope)
+            if re.fullmatch(levels, child.tag):
+                scope = tuple(k for k in scope if not (re.match(levels + ":", k) and k[4] >= child.tag[4]))
+                name = child.get("id")
+                if numbering and not name:
+                    counters["containers"] += 1
+                    name = "#" + str(counters["containers"])
+                scope += (child.tag + ":" + (name or str(counters["containers"])),)
+                definition = run = ()
+                seen_list = False
+            extra = () if child.tag == "def-para" else definition
+            if (numbering and child.tag not in {"prov", "subprov", "label-para", "def-para"}
+                    and child.find("label-para") is not None):
+                before = list(child)[:list(child).index(child.find("label-para"))]
+                prefix = (child.text or "") + "".join("".join(c.itertext()) + (c.tail or "") for c in before)
+                if seen_list and prefix.replace("\ufeff", "").strip():
+                    counters["containers"] += 1
+                    run = ("list:" + str(counters["containers"]),)
+                extra += run
+                seen_list = True
+            visit(child, context, scope + extra)
+            if numbering and child.tag == "def-para":
+                definition = ("def:" + (child.get("id") or "#" + str(counters["definitions"])),)
 
     visit(root, "body", ())
     return groups
+
+
+def root_groups(root, labels, numbering):
+    grouped = defaultdict(list)
+    for (ctx, scope), nodes in duplicate_groups(root, numbering).items():
+        for node in nodes:
+            included, lang, _ = labels[node]
+            if included:
+                grouped[ctx, lang if numbering else "", scope].append(node)
+    for (ctx, lang, scope), nodes in grouped.items():
+        if len(nodes) < 2:
+            continue
+        if numbering and any(len(grouped.get((ctx, lang, scope[:i]), ())) > 1
+                             for i in range(1, len(scope))):
+            continue
+        yield ctx, scope, nodes
 
 
 def raw_windows(path, positions):
@@ -212,7 +252,7 @@ def cause(stack, block, deleted):
     return block or deleted
 
 
-def count_act(path, loaded, copies, links, report, norm, observed, checks):
+def count_act(path, loaded, copies, links, report, norm, observed, checks, numbering=False):
     root = ET.parse(path).getroot()
     ident = root.get("id")
     source = work(path)
@@ -295,10 +335,7 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
     expected_groups, live_groups = [], []
     excluded = []
     lang_totals = Counter()
-    for (ctx, scope), group in duplicate_groups(root).items():
-        nodes = [n for n in group if labels[n][0]]
-        if len(nodes) < 2:
-            continue
+    for ctx, scope, nodes in root_groups(root, labels, numbering):
         expected_groups.append((ctx, "/".join(scope), tuple(n.get("id", "") for n in nodes)))
         live = defaultdict(list)
         all_lang = Counter()
@@ -383,20 +420,20 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
                 differences=diffs, examples=examples)
 
 
-def review(corpus, pilot_dir, norm_dir, report, history_map=None):
+def review(corpus, pilot_dir, norm_dir, report, history_map=None, numbering=False):
     pilot = sorted(pilot_dir.glob("*.xml"))
     loaded = {work(path) for path in pilot}
     assert len(loaded) == len(pilot) == 25
     for p in pilot:
         assert (corpus / "xml/act-public" / p.name).read_bytes() == p.read_bytes()
-    copies, roots, links, hits, summary = scan(corpus, pilot, history_map)
+    copies, roots, links, hits, summary = scan(corpus, pilot, history_map, numbering)
     observed = measured(report)
     checks = dict(nowhere=set(), named={}, direction={}, title_sibling=0)
     acts = {}
     for path in pilot:
         ident = roots[work(path)]
         norm = json.loads((norm_dir / (ident + ".json")).read_bytes())
-        acts[work(path)] = count_act(path, loaded, copies, links, report, norm, observed[ident], checks)
+        acts[work(path)] = count_act(path, loaded, copies, links, report, norm, observed[ident], checks, numbering)
     named = {v["name"]["work_id"]: v["name"] for v in checks["named"].values()}
     for row in records(corpus):
         if row["work_id"] in named:
