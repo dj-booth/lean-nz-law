@@ -719,6 +719,35 @@ class ParseTests(unittest.TestCase):
         )
         self.assertEqual(lists["summary"]["duplicate_labels_by_kind"]["parallel-text"], 2)
 
+    def test_parallel_text_needs_two_containers_of_one_status(self):
+        # Queue 09 item 2 (cross-review of Astra 35b8fd4, bug 6). Two
+        # containers that hold sections with the same run of labels are
+        # possible parallel text only when their statuses are equal. Fisheries
+        # Act 1996 Part 9A has a repealed subpart 1A beside a later live one,
+        # with sections 186JA to 186JI in each: a repealed section beside a
+        # later live section with the same label, so reused-after-repeal.
+        # Controls: two live containers with one run (Mokomoko Act 2013 ss
+        # 3-7) stay parallel text, and so do two repealed ones.
+        def kinds(first: str, second: str) -> list[tuple[str, list[str], str]]:
+            parts = []
+            for number, status in enumerate((first, second)):
+                attribute = f' deletion-status="{status}"' if status else ""
+                sections = "".join(
+                    f'<prov id="DLM{number}{label}"><label>186J{label}</label><prov.body><para><text>'
+                    f"Text.</text></para></prov.body></prov>" for label in "AB")
+                parts.append(f'<subpart id="DLM9{number}"{attribute}><label>1A</label>{sections}</subpart>')
+            document = parse_instrument(f'<act id="DLM4"><body><part id="DLM8"><label>9A</label>{"".join(parts)}'
+                                        "</part></body></act>", "4.xml", classification="pco")
+            return [(row["path"], row["ids"], row["kind"]) for row in defect_lists([document])["duplicate_labels"]]
+
+        def rows(kind: str) -> list[tuple[str, list[str], str]]:
+            return [("186JA", ["DLM0A", "DLM1A"], kind), ("186JB", ["DLM0B", "DLM1B"], kind)]
+
+        self.assertEqual(kinds("repealed", ""), rows("reused-after-repeal"))
+        self.assertEqual(kinds("", "repealed"), rows("reused-after-repeal"))
+        self.assertEqual(kinds("", ""), rows("parallel-text"))
+        self.assertEqual(kinds("repealed", "repealed"), rows("parallel-text"))
+
     def test_two_versions_of_a_clause_with_or_between_are_alternatives(self):
         # Cross-review of Astra 9a9b678: Public Bodies Leases Act 1969 Sch 1
         # cl 17 is given twice, with a line reading only "or" between the

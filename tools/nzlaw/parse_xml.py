@@ -1645,9 +1645,14 @@ def parse_instrument(
         #   (Ngāti Awa Claims Settlement Act 2005 preamble, recitals 1-53
         #   twice; Ngati Porou Claims Settlement Act 2012 s 7; Mokomoko Act
         #   2013 ss 1-2);
-        # - two containers hold sections with the same run of labels
-        #   (Mokomoko Act 2013: ss 3-7 in one Part, ss 3-7 in the next).
-        #   Only sections: a repeated (a), (b) list stays a duplicate.
+        # - two containers of one status hold sections with the same run of
+        #   labels (Mokomoko Act 2013: ss 3-7 in one Part, ss 3-7 in the
+        #   next). Only sections: a repeated (a), (b) list stays a duplicate.
+        #   A repealed container beside a live one with the same run is not
+        #   two texts, but a number used again after a repeal (Fisheries Act
+        #   1996 Part 9A, a repealed subpart 1A and a later live one, each
+        #   with ss 186JA-186JI): the container's status is part of the run
+        #   (queue 09 item 2, bug 6 of the cross-review of Astra 35b8fd4).
         # The copies are marked after the walk, and the duplicate check
         # reports them as possible parallel text, not as live duplicates.
         labelled = [child for child in el if local(child.tag) in LABELLED and direct_text(child, "label")]
@@ -1657,7 +1662,7 @@ def parse_instrument(
             label_runs.append((("halves",) + labels[:half], labelled[:half]))
             label_runs.append((("halves",) + labels[half:], labelled[half:]))
         elif len(labels) >= 2 and all(local(child.tag) == "prov" for child in labelled):
-            label_runs.append((("sections",) + labels, labelled))
+            label_runs.append((("sections", child_state.status) + labels, labelled))
         # Alternatives (cross-review of Astra 9a9b678): a form clause can be
         # given in two versions, with a line that reads only "or" between
         # them, and both carry one number (Public Bodies Leases Act 1969

@@ -3360,11 +3360,18 @@ with the same kind.
 | 1b280c2 | 1,091 | nothing |
 | 82bed04 | 1,047 | 44 live rows no longer duplicates: Astra's 44 explanatory-note rows, once `explnote` is not a host |
 | 40f0660 | 1,047 | nothing |
+| 2078856 | 1,057 | 10 new rows, all in SR 2016/225 (High Court Rules 2016), now read: 7 reused-after-repeal (rr 5.6, 29.1 to 29.6), 2 live and 1 note-mark (in Schedule 1 forms) |
+| 11eefe3 | 1,057 | nothing |
+| 39efc2b | 1,052 | 5 rows no longer duplicates: their copies are in a treaty's convention end, now non-operative matter and not host (International Energy Agreement Act 1976, 3 note-mark rows; Double Taxation Relief (Spain) Order 2006, 2 live rows) |
+| 717b9d5 | 1,052 | nothing |
+| queue 09 item 2 | 1,052 | 11 parallel-text → reused-after-repeal, the same groups (below) |
 
 Each row covers the commits since the row above. "Nothing" means no row
-moved over those commits, not that no code changed. The commits after
-40f0660 (this queue's items 1 to 3) change nothing under `tools/`, so
-HEAD's rows are 40f0660's: 1,047 rows, 141 live.
+moved over those commits, not that no code changed. When this item was
+done, the commits after 40f0660 (this queue's items 1 to 3) changed
+nothing under `tools/`, so HEAD's rows were 40f0660's: 1,047 rows, 141
+live. Queue 09 item 2 added the rows after 40f0660, over the same 8,890
+files (`results/review/dup-map-steps-09.json`).
 
 Outputs: `results/review/dup-map-c88297e-3a6ed75.json` (the table, the
 moves, every row of pass 2 and the class table) and
@@ -3684,7 +3691,7 @@ That part is not repeated. Two pieces were not done, and are now section
     member with a repealed one: exactly those 11. Requiring equal statuses
     would make parallel-text 202 and reused-after-repeal 470. Not changed
     here: the brief asks for the verdicts, and duplicate rows are
-    report-only.
+    report-only. Fixed in queue 09 item 2 (below), at 8,890 files.
 - **The pilot's 276 repealed and 7 expired references against E5.** The
   rows of Claude's pilot report at live citing sites are exactly E5's
   pilot rows whose target is in the 25 Acts: 261 and 6. The rest is scope.
@@ -4661,3 +4668,167 @@ chain findings, which are 1,525 → 1,513 by bugs 3 and 4:
 - `quote.in` 1.
 
 Item 5 below takes these up again.
+
+## Queue 09 (AUDIT-7) item 2: parallel text only between containers of one status
+
+This is bug 6 of the cross-review of Astra 35b8fd4
+(`docs/review/ASTRA-35b8fd4.md`, section 12.1; queue 06 item 6 above).
+
+The parser's "sections" rule (`tools/nzlaw/parse_xml.py`, in
+`walk_children`, and the marking after the walk) gave a parallel run to any
+two containers holding the same run of section labels, whatever their
+status. `duplicate_kind` (`tools/nzlaw/faults.py`) lets parallel-text win
+before the status rules. So a repealed section beside a later live section
+with the same label was called parallel text. 11 groups were affected:
+
+- **Fisheries Act 1996, ss 186JA to 186JI (9 groups).** Part 9A has a
+  repealed subpart 1A (LMS894292) beside a later live one (LMS1691521).
+- **Local Government (Auckland Council) Act 2009, ss 79 and 80
+  (2 groups).** There is a repealed Part 6 (DLM3338659) beside a live one
+  (LMS933006).
+
+**The rule now.**
+
+- A run of the "sections" shape carries its container's status. Two runs
+  pair only when their labels and their containers' statuses are both
+  equal.
+- A repealed container beside a live one with the same run is a number
+  used again after a repeal. `duplicate_kind`'s status rules then decide,
+  as for any other copies.
+- The "halves" shape (one container whose labels run S and then S again)
+  is a single container, so it is unchanged.
+- A copy repealed on its own inside a parallel run is not changed. The
+  corpus has no such group: all 202 parallel-text groups left have every
+  member live.
+
+**Corpus counts, 8,890 files.** `docs/review/dup_corpus.py` was run at
+`717b9d5` (before) and with this tree (after), and `docs/review/dup_map.py`
+joined the two:
+
+| Kind | Before | After |
+|---|---:|---:|
+| live | 141 | 141 |
+| reused-after-repeal | 466 | **477** |
+| all-repealed | 49 | 49 |
+| parallel-text | 213 | **202** |
+| alternatives | 2 | 2 |
+| note-mark | 146 | 146 |
+| unlabelled | 35 | 35 |
+| **rows** | **1,052** | **1,052** |
+
+- 11 rows go from parallel-text to reused-after-repeal, each in the same
+  group as before. The cross-review projected 459 → 470 over the 8,889
+  files read then. SR 2016/225's 7 reused-after-repeal rows make the
+  difference (queue 10's 466 → 477).
+- Every other row is the same group, with the same kind.
+- No group is merged or split.
+- Joined by file and id list, no key is on one side only.
+
+The corpus report agrees (`summary_diff.py`). Only
+`duplicate_labels_by_kind` parallel-text (213 → 202) and
+reused-after-repeal (466 → 477) change. The chain rows, the references and
+every other count are unchanged.
+
+**The records.** 98 records in 9 instruments lose their `parallel_run`.
+`norm_fields_diff.py … parallel_run` finds nothing else different.
+
+- 22 of the 98 are the members of the 11 groups.
+- The other 76 had been paired across different schedules or contexts,
+  where their labels never share a numbering scope. Examples:
+  - Customs and Excise Act 2018 Sch 5 and the repealed Sch 5A, cls 1 to 9;
+  - Education and Training Act 2020 Sch 1 and the repealed Schs 14, 21 and
+    25.
+
+  So they were in no duplicate row before, and are in none now.
+- The 9 instruments are:
+  - Education and Training Act 2020 (34);
+  - Fisheries Act 1996 (18);
+  - Customs and Excise Act 2018 (18);
+  - Companies Act 1993 (8);
+  - Animal Welfare (Cost Recovery) Regulations 2015 (6);
+  - Local Government (Auckland Council) Act 2009 (4);
+  - Marine and Coastal Area (Takutai Moana) Act 2011 (4);
+  - Criminal Procedure Act 2011 (4);
+  - Greater Christchurch Regeneration Act 2016 (2).
+
+**Astra's E4.** `docs/review/parallel_status.py` (new) joins E4's saved
+verdicts to the new parallel-text rows by work and label path. The verdicts
+are in `results/astra/alignment.json`, `claude_groups`: E4's member-by-member
+check of Claude's 213 groups.
+
+- 11 of E4's 213 groups are no longer parallel text: the 11 above, where
+  E4 found the members different.
+- Of the 202 left, E4 agrees with 201.
+- E4 finds 1 different (counts only): Maniapoto Claims Settlement Act 2022
+  s 10(g). This is the Māori text and its English text, and Claude's
+  parallel-text is right there (section 12.1).
+
+So E4 should now disagree in 1 group, not 12. This is a projection from
+Astra's saved verdicts; the rerun is Astra's to make. Before the fix, the
+groups' members' statuses were 202 live and 11 "live + repealed"; after it,
+202 live.
+
+**Test.** `test_parallel_text_needs_two_containers_of_one_status` in
+`tests/test_parse.py` is the probe. It uses Part 9A with two subparts 1A,
+each holding ss 186JA and 186JB:
+
+- a repealed subpart then a live one, and a live one then a repealed one:
+  both give reused-after-repeal;
+- the controls, two live subparts and two repealed ones: both give
+  parallel-text.
+
+The test fails on `717b9d5`, where the mixed pairs are parallel-text. The
+controls pass on both.
+
+**Outputs.**
+
+- `results/review/dup-map-queue09-item2.json`: the `dup_map.py` table and
+  moves.
+- `results/review/parallel-status.json`: the rows that left parallel-text,
+  the members' statuses, and the E4 projection.
+- `results/review/dup-map-steps-09.json`: the steps from 40f0660 to this
+  item, added to the "Which commit made each change" table of queue 06
+  item 4. From 40f0660 (1,047 rows, SR 2016/225 refused) to 717b9d5 (1,052
+  rows):
+  - 2078856 adds 10 rows in SR 2016/225;
+  - 39efc2b removes 5 rows in two treaties' convention ends, now
+    non-operative matter.
+
+All three hold names, labels, ids and statuses, no XML. In them, "working
+tree" is this commit's tools. To reproduce (`C` is the corpus XML, `S` a
+scratch folder outside the repository):
+
+```
+python3 docs/review/dup_corpus.py C S/dup-SHA.json --commit SHA   # 40f0660, 2078856, 11eefe3, 39efc2b, 717b9d5
+python3 docs/review/dup_corpus.py C S/dup-item2.json
+python3 docs/review/dup_map.py S/dup-717b9d5.json S/dup-item2.json --out results/review/dup-map-queue09-item2.json
+python3 docs/review/dup_map.py S/dup-40f0660.json S/dup-2078856.json S/dup-11eefe3.json S/dup-39efc2b.json \
+    S/dup-717b9d5.json S/dup-item2.json --no-details --out results/review/dup-map-steps-09.json
+python3 docs/review/parallel_status.py S/dup-717b9d5.json S/dup-item2.json results/astra/alignment.json \
+    --out results/review/parallel-status.json
+```
+
+Each `dup_corpus.py` run takes about 2 minutes.
+
+**Gates** (this run):
+
+- Fresh ingest: 8,890 read, 8,890 normalized, 0 refused; 130 s, peak
+  1,123 MB.
+- Index: content identical to bug 4's (decompressed sha256 equal); 134 s,
+  peak 773 MB.
+- Report: rc 0, 38 s, peak 7,220 MB.
+- `results/corpus/report-summary.json`: regenerated; the two counts above.
+- Extract:
+  - Against the committed manifest, only the header's `parser_revision`
+    and so shard 0 differ. No extract row changed (`parallel_run` is not
+    in the extract).
+  - `results/extract/manifest.json` and `totals.json` carry the new
+    revision.
+  - `extract_check.py --expect` finds 0 problems.
+- Tests: 413 pass (412 before, 1 new).
+- `bench_pilot.py --limit-mb 6144`: 56 modules, all rc 0, none killed, 25
+  of 25 Acts. 25,952 target rows, 29,645 internal and 2,085 external
+  claims, 1 hint miss. The largest `lean` process is 1,612 MB (Income Tax
+  Act 2007); the whole bench peaks at 1,644 MB, in 180 s. The generated Lean
+  is byte-identical to bug 4's bench: `parallel_run` is read only by the
+  duplicate check.
