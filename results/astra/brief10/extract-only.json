@@ -1,0 +1,109 @@
+{
+  "distinct_ids": 1471522,
+  "extract": {
+    "host": {
+      "cross_references": {
+        "act-citation": 35103,
+        "external": 170471,
+        "internal": 208621
+      },
+      "dangling": {
+        "act-citation": 12,
+        "external": 53,
+        "internal": 231
+      },
+      "expired": {
+        "external": 34,
+        "internal": 57
+      },
+      "live_sites": {
+        "act-citation": 35095,
+        "external": 170397,
+        "internal": 207841
+      },
+      "repealed": {
+        "act-citation": 3,
+        "external": 5823,
+        "internal": 1882
+      },
+      "type_mismatch": {
+        "act-citation": 45,
+        "external": 249
+      },
+      "unverified": {
+        "act-citation": 3343,
+        "external": 10270
+      }
+    },
+    "non_operative": {
+      "cross_references": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "dangling": {},
+      "expired": {},
+      "live_sites": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "repealed": {
+        "external": 2
+      },
+      "type_mismatch": {},
+      "unverified": {
+        "act-citation": 2
+      }
+    },
+    "nonhost": {
+      "cross_references": {
+        "act-citation": 24097,
+        "external": 124357,
+        "internal": 5316
+      },
+      "dangling": {
+        "act-citation": 6,
+        "external": 137,
+        "internal": 303
+      },
+      "expired": {
+        "external": 14,
+        "internal": 19
+      },
+      "live_sites": {
+        "act-citation": 23296,
+        "external": 124128,
+        "internal": 5278
+      },
+      "repealed": {
+        "act-citation": 21,
+        "external": 4212,
+        "internal": 231
+      },
+      "type_mismatch": {
+        "act-citation": 86,
+        "external": 112
+      },
+      "unverified": {
+        "act-citation": 4049,
+        "external": 39943
+      }
+    }
+  },
+  "notice": "Structural checks only, never legal advice.",
+  "references_to_targets_without_scope_or_status": {
+    "host": 83574,
+    "non_operative": 167,
+    "nonhost": 35153
+  },
+  "rows": {
+    "file": 8890,
+    "header": 1,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822473
+  }
+}
