@@ -1,0 +1,6908 @@
+{
+ "kind": "te-reo-parity",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "notice": "Structural checks only, never legal advice. Labels are compared, never text: the Māori and English texts may differ in meaning. Pairs are Astra's (tools/verify/parallels.py at 8600dd4); untagged parallel texts are Astra's E4 and not looked for here.",
+ "astra_commit": "8600dd4cdfd788a252f3afd573c1480e14389afe",
+ "rule": "Every element with a non-empty label child, in document order, with its depth (labelled ancestors in the run), tag and label (NFC, spaces collapsed). Compared: depth, tag and number. The number is the label, less a container word (Te Wāhanga, Wāhanga, Te Āpitihanga, Āpitihanga, Part, Schedule); a language label (Whakaritenga ki te reo Māori, Provisions in English) is one shared number; and a subsection or paragraph label shown as written (denominator=\"no\") with its brackets, \"(b)\", is the bare \"b\" the stylesheet brackets. Labels inside a definition (def-para) are compared per definition, in any order. Notes, history, contents, footnotes and editorial notes are skipped.",
+ "summary": {
+  "instruments": 38,
+  "pairs": 115,
+  "pairs_by_astra_group": {
+   "same structure": 67,
+   "differences in other classes only": 44,
+   "numbered-structure differences": 4
+  },
+  "labels_by_astra_group": {
+   "same structure": {
+    "labels match": 49,
+    "labels match; definitions in another order": 2,
+    "no labels on either side": 16
+   },
+   "differences in other classes only": {
+    "labels match": 44
+   },
+   "numbered-structure differences": {
+    "labels differ": 4
+   }
+  },
+  "labels_by_number_rule": {
+   "brackets written": 5,
+   "container word": 40,
+   "language label": 4
+  },
+  "lean_claims": {
+   "same structure": 51,
+   "differences in other classes only": 44,
+   "numbered-structure differences": 0,
+   "total": 95
+  },
+  "lean_modules": 35,
+  "astra_classes": {
+   "numbered_structure": {
+    "instruments": 3,
+    "records": 6
+   },
+   "paragraph_breaks": {
+    "instruments": 5,
+    "records": 5
+   },
+   "headings": {
+    "instruments": 17,
+    "records": 35
+   },
+   "empty_elements": {
+    "instruments": 5,
+    "records": 8
+   }
+  },
+  "label_findings": 4,
+  "undetermined_instruments": [
+   {
+    "work_id": "act_public_2001_10",
+    "title": "Public Audit Act 2001",
+    "unpaired_marked_elements": 1
+   },
+   {
+    "work_id": "act_public_2017_7",
+    "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+    "unpaired_marked_elements": 5
+   }
+  ]
+ },
+ "lean_modules": [
+  {
+   "module": "Gen.TeReo.ActPublic200584",
+   "work_id": "act_public_2005_84",
+   "theorems": 3,
+   "sha256": "f9fbee1883d7ac2f821190d4f19b75e13f3c2b9ce812a49d9f1632ee888dcd21"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic200661",
+   "work_id": "act_public_2006_61",
+   "theorems": 3,
+   "sha256": "4867c45b5b25257269f0e55df0ac99bd318037a2673d040d77128d94e7d314d4"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201575",
+   "work_id": "act_public_2015_75",
+   "theorems": 2,
+   "sha256": "692b3fa21eadb6f8f59b1f643a1be9897536993d37a065e5ffb6f75e1cf43985"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201576",
+   "work_id": "act_public_2015_76",
+   "theorems": 3,
+   "sha256": "96e5a82209bec0418fad7e7b22b9e0dcd3b619508f2a5d9f78c180b13c846f0d"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201577",
+   "work_id": "act_public_2015_77",
+   "theorems": 1,
+   "sha256": "70eab6ec1092c2d259fb687a3d82ad0ce7e3e78c913bb17c8919126806bbff7c"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201579",
+   "work_id": "act_public_2015_79",
+   "theorems": 1,
+   "sha256": "1cba908d6f2487a9df12855a6052185790bf5273b1443b93ad38a6f1c7b11040"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201617",
+   "work_id": "act_public_2016_17",
+   "theorems": 2,
+   "sha256": "401986996b199c797c95ed8da275b49cb0e3eed960b6615b303eac9913e64c29"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201633",
+   "work_id": "act_public_2016_33",
+   "theorems": 1,
+   "sha256": "6926bec3335cf5b19317f9650a98c3f4d6fabc1df2b5ece9773e8551fd970e69"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201738",
+   "work_id": "act_public_2017_38",
+   "theorems": 3,
+   "sha256": "58efdd9c2c37fffb34681d495d363652b20052c86924741a20364f560c4e904b"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201814",
+   "work_id": "act_public_2018_14",
+   "theorems": 3,
+   "sha256": "3edb8756d83589a371e1785447d653073a426d87224f94199396e636d2c1c648"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201818",
+   "work_id": "act_public_2018_18",
+   "theorems": 3,
+   "sha256": "d9c1301f864073f613ac24991aa0bacf08ff5cfa195288a617b77e345bbe0894"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201819",
+   "work_id": "act_public_2018_19",
+   "theorems": 3,
+   "sha256": "c5527f4fdf8e1371845e91d320b87001f16dade89ccbc5897f97919ed8970fef"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201855",
+   "work_id": "act_public_2018_55",
+   "theorems": 2,
+   "sha256": "b4cb46bc8a1b12d29860ecd5ff17348c29115d51be8c85ef0b923ace276a13c2"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201940",
+   "work_id": "act_public_2019_40",
+   "theorems": 3,
+   "sha256": "a13880e5b3354f51b1f2df8a98cddf98db27fff9f7b5a30d3b32fa6ca42213e4"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201960",
+   "work_id": "act_public_2019_60",
+   "theorems": 6,
+   "sha256": "2d008410f6b5fcb7afed7aff36ca36bec4ea579c6d3f8f369caf6e7b6de01846"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic201984",
+   "work_id": "act_public_2019_84",
+   "theorems": 2,
+   "sha256": "18d18fd8510604259f2f1f9c05813c1cedd8377ff373e36591b0288f91a60b38"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202154",
+   "work_id": "act_public_2021_54",
+   "theorems": 3,
+   "sha256": "c989a6f7b3149b7a6b7c3597a7f98ee6bf0dbe2cc0fb521394b14c54a2867ddb"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202214",
+   "work_id": "act_public_2022_14",
+   "theorems": 2,
+   "sha256": "ea2372f109197cc0c76241d80a78261bc9e620e45e25199c186f52b7dffbfe89"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202250",
+   "work_id": "act_public_2022_50",
+   "theorems": 3,
+   "sha256": "06f1223a4122948635043f5d9e4cec4d014a2b7a606978a77a94e3f71a3fa00f"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20227",
+   "work_id": "act_public_2022_7",
+   "theorems": 3,
+   "sha256": "e687d574508f079cf3bac345068c92211cf236bb36cb5acd3d024b2a692f93a0"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202278",
+   "work_id": "act_public_2022_78",
+   "theorems": 3,
+   "sha256": "df452104558a9f2cdc5bb55d2311f5562bddefb45269b00445abb258494dbd1a"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20229",
+   "work_id": "act_public_2022_9",
+   "theorems": 3,
+   "sha256": "f1464ae5ed3647ffc42681d267e6b2d69930cddf3859f2956192ffe527d300c7"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202415",
+   "work_id": "act_public_2024_15",
+   "theorems": 3,
+   "sha256": "151dc6ede203ce6a43892102d1fb0f7cbf6ff565bbe9c71828361b2238c90310"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20251",
+   "work_id": "act_public_2025_1",
+   "theorems": 3,
+   "sha256": "4732d5e21a971f1582c40ce3738038f690e4e1f54f6078743ef2b7eeffd8a8fa"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20253",
+   "work_id": "act_public_2025_3",
+   "theorems": 2,
+   "sha256": "c2e85f2c16e9cfd84cf881b0a6ac38d038cfe6c1e653fa88801425eb8787cc21"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20255",
+   "work_id": "act_public_2025_5",
+   "theorems": 3,
+   "sha256": "599118ea9462c60e66503d790b4c749a01ed7593b74f3dce4d4e9a722715cbaf"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202561",
+   "work_id": "act_public_2025_61",
+   "theorems": 3,
+   "sha256": "65081261a8580d76a1d2e15329d08ce6d9eb5d19c2d713cab97d0fa273eaed66"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202583",
+   "work_id": "act_public_2025_83",
+   "theorems": 1,
+   "sha256": "2aa5fbae1a399e2932c3be311ae4f6dc8d9b989eeef0585246a130ed930f3880"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202618",
+   "work_id": "act_public_2026_18",
+   "theorems": 3,
+   "sha256": "0549b45f77a96e803034888da330bdd1dd848a77c745e759431ad1a4d82f19c6"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202619",
+   "work_id": "act_public_2026_19",
+   "theorems": 3,
+   "sha256": "544aa0028c58180d97ada66081e9570342372dd424c632ccf5da5bf328e98cb5"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic20262",
+   "work_id": "act_public_2026_2",
+   "theorems": 4,
+   "sha256": "d8ccf321bf46435244fe730281c223dc61032ba0ee8d116eaa0b26a14328edee"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202620",
+   "work_id": "act_public_2026_20",
+   "theorems": 3,
+   "sha256": "0007166a67b39e0acf80f81b38fdf565fc89df3b67b73d7cbe93ea14ef3473c0"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202658",
+   "work_id": "act_public_2026_58",
+   "theorems": 3,
+   "sha256": "0145dc6a026030cc064056dab0b345bc0bea629845259429eb244b50b3f1bd00"
+  },
+  {
+   "module": "Gen.TeReo.ActPublic202659",
+   "work_id": "act_public_2026_59",
+   "theorems": 3,
+   "sha256": "6a6729d3cf79a4882d22766ff5ce397bbfb509995058e2b995c64ce6242a1a96"
+  },
+  {
+   "module": "Gen.TeReo.SecondaryLegislationPcoDrafted2023210",
+   "work_id": "secondary-legislation_pco-drafted_2023_210",
+   "theorems": 3,
+   "sha256": "7d03cffc2896b0c53c25730591557ba7365fb25761ff71e66fc070c368efb9af"
+  }
+ ],
+ "findings": [
+  {
+   "work_id": "act_public_2006_61",
+   "title": "Ngāti Mutunga Claims Settlement Act 2006",
+   "root_id": "DLM391105",
+   "pair": 1,
+   "site": "DLM391108",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading"
+    ],
+    [
+     2,
+     "preamble.headlev2"
+    ],
+    [
+     4,
+     "preamble.headlev2"
+    ],
+    [
+     5,
+     "preamble.headlev2"
+    ],
+    [
+     6,
+     "preamble.headlev2"
+    ],
+    [
+     7,
+     "preamble.headlev2"
+    ],
+    [
+     10,
+     "preamble.headlev2"
+    ],
+    [
+     14,
+     "preamble.headlev2"
+    ],
+    [
+     15,
+     "preamble.headlev2"
+    ],
+    [
+     16,
+     "preamble.headlev2"
+    ],
+    [
+     18,
+     "preamble.headlev2"
+    ],
+    [
+     21,
+     "preamble.headlev2"
+    ],
+    [
+     23,
+     "preamble.headlev2"
+    ],
+    [
+     24,
+     "preamble.headlev2"
+    ],
+    [
+     27,
+     "preamble.headlev2"
+    ]
+   ],
+   "en": [
+    [
+     0,
+     "preamble.headlev2"
+    ],
+    [
+     2,
+     "preamble.headlev2"
+    ],
+    [
+     4,
+     "preamble.headlev2"
+    ],
+    [
+     5,
+     "preamble.headlev2"
+    ],
+    [
+     6,
+     "preamble.headlev2"
+    ],
+    [
+     7,
+     "preamble.headlev2"
+    ],
+    [
+     10,
+     "preamble.headlev2"
+    ],
+    [
+     14,
+     "preamble.headlev2"
+    ],
+    [
+     15,
+     "preamble.headlev2"
+    ],
+    [
+     16,
+     "preamble.headlev2"
+    ],
+    [
+     18,
+     "preamble.headlev2"
+    ],
+    [
+     21,
+     "preamble.headlev2"
+    ],
+    [
+     23,
+     "preamble.headlev2"
+    ],
+    [
+     24,
+     "preamble.headlev2"
+    ],
+    [
+     27,
+     "preamble.headlev2"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2015_75",
+   "title": "Te Kawerau ā Maki Claims Settlement Act 2015",
+   "root_id": "DLM6055201",
+   "pair": 1,
+   "site": "DLM6055225",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2015_75",
+   "title": "Te Kawerau ā Maki Claims Settlement Act 2015",
+   "root_id": "DLM6055201",
+   "pair": 2,
+   "site": "DLM6055226",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2015_76",
+   "title": "Ngāti Kuri Claims Settlement Act 2015",
+   "root_id": "DLM6055801",
+   "pair": 2,
+   "site": "DLM6055892",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ],
+    [
+     13,
+     "subprov.crosshead"
+    ],
+    [
+     17,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ],
+    [
+     13,
+     "subprov.crosshead"
+    ],
+    [
+     17,
+     "subprov.crosshead"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2015_76",
+   "title": "Ngāti Kuri Claims Settlement Act 2015",
+   "root_id": "DLM6055801",
+   "pair": 3,
+   "site": "DLM6055893",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2015_77",
+   "title": "Te Aupouri Claims Settlement Act 2015",
+   "root_id": "DLM6576302",
+   "pair": 1,
+   "site": "DLM6576313",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2015_77",
+   "title": "Te Aupouri Claims Settlement Act 2015",
+   "root_id": "DLM6576302",
+   "pair": 1,
+   "site": "DLM6576313",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "paragraph_breaks",
+   "path": "/",
+   "mi": [],
+   "en": [
+    0
+   ]
+  },
+  {
+   "work_id": "act_public_2015_79",
+   "title": "Te Rarawa Claims Settlement Act 2015",
+   "root_id": "DLM6577202",
+   "pair": 1,
+   "site": "DLM6577214",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2016_17",
+   "title": "Te Ture mō Te Reo Māori 2016",
+   "root_id": "DLM6174502",
+   "pair": 2,
+   "site": "schedule.group#4014",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/schedule 2#1/head1 A#1",
+   "mi": [],
+   "en": [
+    [
+     0,
+     "para"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2016_17",
+   "title": "Te Ture mō Te Reo Māori 2016",
+   "root_id": "DLM6174502",
+   "pair": 2,
+   "site": "schedule.group#4014",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "paragraph_breaks",
+   "path": "/schedule 7#1/part 2#1",
+   "mi": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "en": [
+    0,
+    1,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "work_id": "act_public_2016_33",
+   "title": "Hineuru Claims Settlement Act 2016",
+   "root_id": "DLM6491601",
+   "pair": 1,
+   "site": "DLM6491627",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/",
+   "reason": "numbering offset",
+   "mi": [
+    "subprov 1",
+    "subprov 2",
+    "subprov 3",
+    "subprov 4",
+    "subprov 5",
+    "subprov 6",
+    "subprov 7",
+    "subprov 8",
+    "subprov 9"
+   ],
+   "en": [
+    "subprov 10",
+    "subprov 11",
+    "subprov 12",
+    "subprov 13",
+    "subprov 14",
+    "subprov 15",
+    "subprov 16",
+    "subprov 17",
+    "subprov 18"
+   ]
+  },
+  {
+   "work_id": "act_public_2016_33",
+   "title": "Hineuru Claims Settlement Act 2016",
+   "root_id": "DLM6491601",
+   "pair": 1,
+   "site": "DLM6491627",
+   "basis": "language runs",
+   "source": "labels",
+   "category": "label sequence",
+   "astra_group": "numbered-structure differences",
+   "first_difference": {
+    "where": "outside definitions",
+    "position": 0,
+    "mi": [
+     0,
+     "subprov",
+     "1",
+     false,
+     "1"
+    ],
+    "en": [
+     0,
+     "subprov",
+     "10",
+     false,
+     "10"
+    ]
+   }
+  },
+  {
+   "work_id": "act_public_2016_33",
+   "title": "Hineuru Claims Settlement Act 2016",
+   "root_id": "DLM6491601",
+   "pair": 2,
+   "site": "DLM6491628",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/",
+   "reason": "numbering offset",
+   "mi": [
+    "subprov 1",
+    "subprov 2",
+    "subprov 3",
+    "subprov 4",
+    "subprov 5",
+    "subprov 6",
+    "subprov 7",
+    "subprov 8",
+    "subprov 9",
+    "subprov 10",
+    "subprov 11",
+    "subprov 12",
+    "subprov 13",
+    "subprov 14",
+    "subprov 15"
+   ],
+   "en": [
+    "subprov 16",
+    "subprov 17",
+    "subprov 18",
+    "subprov 19",
+    "subprov 20",
+    "subprov 21",
+    "subprov 22",
+    "subprov 23",
+    "subprov 24",
+    "subprov 25",
+    "subprov 26",
+    "subprov 27",
+    "subprov 28",
+    "subprov 29",
+    "subprov 30"
+   ]
+  },
+  {
+   "work_id": "act_public_2016_33",
+   "title": "Hineuru Claims Settlement Act 2016",
+   "root_id": "DLM6491601",
+   "pair": 2,
+   "site": "DLM6491628",
+   "basis": "language runs",
+   "source": "labels",
+   "category": "label sequence",
+   "astra_group": "numbered-structure differences",
+   "first_difference": {
+    "where": "outside definitions",
+    "position": 0,
+    "mi": [
+     0,
+     "subprov",
+     "1",
+     false,
+     "1"
+    ],
+    "en": [
+     0,
+     "subprov",
+     "16",
+     false,
+     "16"
+    ]
+   }
+  },
+  {
+   "work_id": "act_public_2018_14",
+   "title": "Heretaunga Tamatea Claims Settlement Act 2018",
+   "root_id": "DLM7317601",
+   "pair": 1,
+   "site": "DLM7317631",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_14",
+   "title": "Heretaunga Tamatea Claims Settlement Act 2018",
+   "root_id": "DLM7317601",
+   "pair": 2,
+   "site": "DLM7317632",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     12,
+     "subprov.crosshead"
+    ],
+    [
+     15,
+     "subprov.crosshead"
+    ],
+    [
+     16,
+     "subprov.crosshead"
+    ],
+    [
+     17,
+     "subprov.crosshead"
+    ],
+    [
+     18,
+     "subprov.crosshead"
+    ],
+    [
+     19,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     12,
+     "subprov.crosshead"
+    ],
+    [
+     15,
+     "subprov.crosshead"
+    ],
+    [
+     16,
+     "subprov.crosshead"
+    ],
+    [
+     17,
+     "subprov.crosshead"
+    ],
+    [
+     18,
+     "subprov.crosshead"
+    ],
+    [
+     19,
+     "subprov.crosshead"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2018_14",
+   "title": "Heretaunga Tamatea Claims Settlement Act 2018",
+   "root_id": "DLM7317601",
+   "pair": 3,
+   "site": "DLM7317633",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_19",
+   "title": "Ngāti Tamaoho Claims Settlement Act 2018",
+   "root_id": "DLM7311601",
+   "pair": 1,
+   "site": "DLM7311626",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_19",
+   "title": "Ngāti Tamaoho Claims Settlement Act 2018",
+   "root_id": "DLM7311601",
+   "pair": 2,
+   "site": "DLM7311627",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_19",
+   "title": "Ngāti Tamaoho Claims Settlement Act 2018",
+   "root_id": "DLM7311601",
+   "pair": 3,
+   "site": "para#558",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "label-para.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_55",
+   "title": "Ngāti Tūwharetoa Claims Settlement Act 2018",
+   "root_id": "DLM7381701",
+   "pair": 1,
+   "site": "DLM7381741",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2018_55",
+   "title": "Ngāti Tūwharetoa Claims Settlement Act 2018",
+   "root_id": "DLM7381701",
+   "pair": 2,
+   "site": "para#1025",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "label-para.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2021_54",
+   "title": "Ahuriri Hapū Claims Settlement Act 2021",
+   "root_id": "LMS300266",
+   "pair": 1,
+   "site": "LMS300299",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2021_54",
+   "title": "Ahuriri Hapū Claims Settlement Act 2021",
+   "root_id": "LMS300266",
+   "pair": 2,
+   "site": "LMS300300",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2021_54",
+   "title": "Ahuriri Hapū Claims Settlement Act 2021",
+   "root_id": "LMS300266",
+   "pair": 3,
+   "site": "LMS300301",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2022_14",
+   "title": "Te Ture mō te Hararei Tūmatanui o te Kāhui o Matariki 2022",
+   "root_id": "LMS557818",
+   "pair": 1,
+   "site": "LMS557850",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "paragraph_breaks",
+   "path": "/part 1#1/prov 3#1",
+   "mi": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "en": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "work_id": "act_public_2022_14",
+   "title": "Te Ture mō te Hararei Tūmatanui o te Kāhui o Matariki 2022",
+   "root_id": "LMS557818",
+   "pair": 2,
+   "site": "schedule.group#828",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/schedule 2#1",
+   "mi": [
+    [
+     0,
+     "heading"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2022_14",
+   "title": "Te Ture mō te Hararei Tūmatanui o te Kāhui o Matariki 2022",
+   "root_id": "LMS557818",
+   "pair": 2,
+   "site": "schedule.group#828",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/schedule 4#1",
+   "mi": [],
+   "en": [
+    [
+     0,
+     "heading"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2022_50",
+   "title": "Maniapoto Claims Settlement Act 2022",
+   "root_id": "LMS295653",
+   "pair": 2,
+   "site": "LMS295667",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     3,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     5,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     7,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ],
+    [
+     11,
+     "subprov.crosshead"
+    ],
+    [
+     13,
+     "subprov.crosshead"
+    ],
+    [
+     14,
+     "subprov.crosshead"
+    ],
+    [
+     15,
+     "subprov.crosshead"
+    ],
+    [
+     16,
+     "subprov.crosshead"
+    ],
+    [
+     18,
+     "subprov.crosshead"
+    ],
+    [
+     19,
+     "subprov.crosshead"
+    ],
+    [
+     21,
+     "subprov.crosshead"
+    ],
+    [
+     23,
+     "subprov.crosshead"
+    ],
+    [
+     24,
+     "subprov.crosshead"
+    ],
+    [
+     25,
+     "subprov.crosshead"
+    ],
+    [
+     26,
+     "subprov.crosshead"
+    ],
+    [
+     27,
+     "subprov.crosshead"
+    ],
+    [
+     28,
+     "subprov.crosshead"
+    ],
+    [
+     29,
+     "subprov.crosshead"
+    ],
+    [
+     30,
+     "subprov.crosshead"
+    ],
+    [
+     31,
+     "subprov.crosshead"
+    ],
+    [
+     32,
+     "subprov.crosshead"
+    ],
+    [
+     33,
+     "subprov.crosshead"
+    ],
+    [
+     34,
+     "subprov.crosshead"
+    ],
+    [
+     35,
+     "subprov.crosshead"
+    ],
+    [
+     36,
+     "subprov.crosshead"
+    ],
+    [
+     37,
+     "subprov.crosshead"
+    ],
+    [
+     38,
+     "subprov.crosshead"
+    ],
+    [
+     39,
+     "subprov.crosshead"
+    ],
+    [
+     40,
+     "subprov.crosshead"
+    ],
+    [
+     41,
+     "subprov.crosshead"
+    ],
+    [
+     42,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     3,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     5,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     7,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ],
+    [
+     11,
+     "subprov.crosshead"
+    ],
+    [
+     13,
+     "subprov.crosshead"
+    ],
+    [
+     14,
+     "subprov.crosshead"
+    ],
+    [
+     15,
+     "subprov.crosshead"
+    ],
+    [
+     16,
+     "subprov.crosshead"
+    ],
+    [
+     18,
+     "subprov.crosshead"
+    ],
+    [
+     19,
+     "subprov.crosshead"
+    ],
+    [
+     21,
+     "subprov.crosshead"
+    ],
+    [
+     23,
+     "subprov.crosshead"
+    ],
+    [
+     24,
+     "subprov.crosshead"
+    ],
+    [
+     25,
+     "subprov.crosshead"
+    ],
+    [
+     26,
+     "subprov.crosshead"
+    ],
+    [
+     27,
+     "subprov.crosshead"
+    ],
+    [
+     28,
+     "subprov.crosshead"
+    ],
+    [
+     29,
+     "subprov.crosshead"
+    ],
+    [
+     30,
+     "subprov.crosshead"
+    ],
+    [
+     31,
+     "subprov.crosshead"
+    ],
+    [
+     32,
+     "subprov.crosshead"
+    ],
+    [
+     33,
+     "subprov.crosshead"
+    ],
+    [
+     34,
+     "subprov.crosshead"
+    ],
+    [
+     35,
+     "subprov.crosshead"
+    ],
+    [
+     36,
+     "subprov.crosshead"
+    ],
+    [
+     37,
+     "subprov.crosshead"
+    ],
+    [
+     38,
+     "subprov.crosshead"
+    ],
+    [
+     39,
+     "subprov.crosshead"
+    ],
+    [
+     40,
+     "subprov.crosshead"
+    ],
+    [
+     41,
+     "subprov.crosshead"
+    ],
+    [
+     42,
+     "subprov.crosshead"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2022_50",
+   "title": "Maniapoto Claims Settlement Act 2022",
+   "root_id": "LMS295653",
+   "pair": 3,
+   "site": "para#1403",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "paragraph_breaks",
+   "path": "/label-para g#1",
+   "mi": [
+    0,
+    0
+   ],
+   "en": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "work_id": "act_public_2022_7",
+   "title": "Ngāti Rangitihi Claims Settlement Act 2022",
+   "root_id": "LMS466132",
+   "pair": 1,
+   "site": "LMS466159",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2022_7",
+   "title": "Ngāti Rangitihi Claims Settlement Act 2022",
+   "root_id": "LMS466132",
+   "pair": 2,
+   "site": "LMS466160",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     1,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     3,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     7,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     0,
+     "subprov.crosshead"
+    ],
+    [
+     1,
+     "subprov.crosshead"
+    ],
+    [
+     2,
+     "subprov.crosshead"
+    ],
+    [
+     3,
+     "subprov.crosshead"
+    ],
+    [
+     4,
+     "subprov.crosshead"
+    ],
+    [
+     6,
+     "subprov.crosshead"
+    ],
+    [
+     7,
+     "subprov.crosshead"
+    ],
+    [
+     8,
+     "subprov.crosshead"
+    ],
+    [
+     9,
+     "subprov.crosshead"
+    ],
+    [
+     10,
+     "subprov.crosshead"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2022_7",
+   "title": "Ngāti Rangitihi Claims Settlement Act 2022",
+   "root_id": "LMS466132",
+   "pair": 3,
+   "site": "para#572",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "label-para.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2022_9",
+   "title": "Ngāti Maru (Taranaki) Claims Settlement Act 2022",
+   "root_id": "LMS493495",
+   "pair": 1,
+   "site": "LMS493519",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2022_9",
+   "title": "Ngāti Maru (Taranaki) Claims Settlement Act 2022",
+   "root_id": "LMS493495",
+   "pair": 2,
+   "site": "LMS493520",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2024_15",
+   "title": "Whakatōhea Claims Settlement Act 2024",
+   "root_id": "LMS379245",
+   "pair": 2,
+   "site": "LMS379259",
+   "basis": "language headings",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/subprov 7#1",
+   "reason": "label sequence",
+   "mi": [
+    "label-para a",
+    "label-para b",
+    "label-para c",
+    "label-para d"
+   ],
+   "en": [
+    "label-para a",
+    "label-para b"
+   ]
+  },
+  {
+   "work_id": "act_public_2024_15",
+   "title": "Whakatōhea Claims Settlement Act 2024",
+   "root_id": "LMS379245",
+   "pair": 2,
+   "site": "LMS379259",
+   "basis": "language headings",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/subprov 7#1/label-para a#1",
+   "reason": "label sequence",
+   "mi": [],
+   "en": [
+    "label-para i",
+    "label-para ii",
+    "label-para iii"
+   ]
+  },
+  {
+   "work_id": "act_public_2024_15",
+   "title": "Whakatōhea Claims Settlement Act 2024",
+   "root_id": "LMS379245",
+   "pair": 2,
+   "site": "LMS379259",
+   "basis": "language headings",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/subprov 11#1",
+   "reason": "label sequence",
+   "mi": [
+    "label-para a",
+    "label-para b",
+    "label-para c"
+   ],
+   "en": [
+    "label-para a",
+    "label-para b"
+   ]
+  },
+  {
+   "work_id": "act_public_2024_15",
+   "title": "Whakatōhea Claims Settlement Act 2024",
+   "root_id": "LMS379245",
+   "pair": 2,
+   "site": "LMS379259",
+   "basis": "language headings",
+   "source": "labels",
+   "category": "label sequence",
+   "astra_group": "numbered-structure differences",
+   "first_difference": {
+    "where": "outside definitions",
+    "position": 13,
+    "mi": [
+     1,
+     "label-para",
+     "b",
+     false,
+     "b"
+    ],
+    "en": [
+     2,
+     "label-para",
+     "i",
+     false,
+     "i"
+    ]
+   }
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 1,
+   "site": "LMS899482",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/",
+   "mi": [
+    [
+     5,
+     "subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 1,
+   "site": "LMS899482",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "paragraph_breaks",
+   "path": "/",
+   "mi": [],
+   "en": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 2,
+   "site": "LMS899483",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/",
+   "mi": [
+    [
+     9,
+     "subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 3,
+   "site": "LMS899484",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/",
+   "mi": [],
+   "en": [
+    [
+     0,
+     "subprov"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 4,
+   "site": "para#68",
+   "basis": "alternating numbered and unnumbered paragraphs",
+   "source": "Astra 8600dd4",
+   "category": "numbered_structure",
+   "path": "/",
+   "reason": "label sequence",
+   "mi": [
+    "label-para a",
+    "label-para b",
+    "label-para c"
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "root_id": "LMS899445",
+   "pair": 4,
+   "site": "para#68",
+   "basis": "alternating numbered and unnumbered paragraphs",
+   "source": "labels",
+   "category": "label sequence",
+   "astra_group": "numbered-structure differences",
+   "first_difference": {
+    "where": "outside definitions",
+    "position": 0,
+    "mi": [
+     0,
+     "label-para",
+     "a",
+     false,
+     "a"
+    ],
+    "en": null
+   }
+  },
+  {
+   "work_id": "act_public_2025_5",
+   "title": "Te Korowai o Wainuiārua Claims Settlement Act 2025",
+   "root_id": "LMS890624",
+   "pair": 1,
+   "site": "LMS890659",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2025_61",
+   "title": "Ngāti Pāoa Claims Settlement Act 2025",
+   "root_id": "LMS797516",
+   "pair": 1,
+   "site": "LMS797545",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2025_61",
+   "title": "Ngāti Pāoa Claims Settlement Act 2025",
+   "root_id": "LMS797516",
+   "pair": 2,
+   "site": "LMS797546",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_18",
+   "title": "Ngāti Rāhiri Tumutumu Claims Settlement Act 2026",
+   "root_id": "LMS1536484",
+   "pair": 1,
+   "site": "LMS1536509",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_18",
+   "title": "Ngāti Rāhiri Tumutumu Claims Settlement Act 2026",
+   "root_id": "LMS1536484",
+   "pair": 2,
+   "site": "LMS1536510",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_19",
+   "title": "Ngāti Tara Tokanui Claims Settlement Act 2026",
+   "root_id": "LMS773394",
+   "pair": 1,
+   "site": "LMS773416",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_19",
+   "title": "Ngāti Tara Tokanui Claims Settlement Act 2026",
+   "root_id": "LMS773394",
+   "pair": 2,
+   "site": "LMS773417",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_19",
+   "title": "Ngāti Tara Tokanui Claims Settlement Act 2026",
+   "root_id": "LMS773394",
+   "pair": 3,
+   "site": "LMS773418",
+   "basis": "apology headings",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2026_2",
+   "title": "Ngāti Hāua Claims Settlement Act 2026",
+   "root_id": "LMS987702",
+   "pair": 2,
+   "site": "LMS987717",
+   "basis": "language headings",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/subprov 23#1",
+   "mi": [
+    [
+     0,
+     "para"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_20",
+   "title": "Ngāti Hei Claims Settlement Act 2026",
+   "root_id": "LMS798076",
+   "pair": 1,
+   "site": "LMS798105",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_20",
+   "title": "Ngāti Hei Claims Settlement Act 2026",
+   "root_id": "LMS798076",
+   "pair": 2,
+   "site": "LMS798106",
+   "basis": "number restart",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  },
+  {
+   "work_id": "act_public_2026_20",
+   "title": "Ngāti Hei Claims Settlement Act 2026",
+   "root_id": "LMS798076",
+   "pair": 3,
+   "site": "LMS798107",
+   "basis": "language runs",
+   "source": "Astra 8600dd4",
+   "category": "headings",
+   "path": "/",
+   "mi": [
+    [
+     0,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": [
+    [
+     0,
+     "heading-only subprov"
+    ]
+   ]
+  },
+  {
+   "work_id": "act_public_2026_59",
+   "title": "Ngāti Ruapani mai Waikaremoana Claims Settlement Act 2026",
+   "root_id": "LMS1035465",
+   "pair": 2,
+   "site": "LMS1035479",
+   "basis": "language headings",
+   "source": "Astra 8600dd4",
+   "category": "empty_elements",
+   "path": "/",
+   "mi": [
+    [
+     27,
+     "subprov.crosshead"
+    ]
+   ],
+   "en": []
+  }
+ ],
+ "per_instrument": [
+  {
+   "work_id": "act_public_2001_10",
+   "title": "Public Audit Act 2001",
+   "file": "xml/act-public/act_public_2001_10_en_2026-09-23.xml",
+   "outcome": "undetermined",
+   "undetermined": 1,
+   "root_id": "DLM88540",
+   "pairs": []
+  },
+  {
+   "work_id": "act_public_2005_84",
+   "title": "Ngaa Rauru Kiitahi Claims Settlement Act 2005",
+   "file": "xml/act-public/act_public_2005_84_en_2022-04-12B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "DLM359210",
+   "lean_module": "Gen.TeReo.ActPublic200584",
+   "lean_sha256": "f9fbee1883d7ac2f821190d4f19b75e13f3c2b9ce812a49d9f1632ee888dcd21",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM359213",
+     "basis": "language runs",
+     "starts": [
+      "DLM359214",
+      "DLM359226"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 34,
+     "en_labels": 34,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic200584.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM359245",
+     "basis": "matched language headings",
+     "starts": [
+      "prov.body#532",
+      "prov.body#695"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 34,
+     "en_labels": 34,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic200584.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "DLM359247",
+     "basis": "matched language headings",
+     "starts": [
+      "prov.body#858",
+      "prov.body#898"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic200584.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2006_43",
+   "title": "Te Arawa Lakes Settlement Act 2006",
+   "file": "xml/act-public/act_public_2006_43_en_2022-04-12B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 4,
+   "root_id": "DLM381397",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM381613",
+     "basis": "matched language headings",
+     "starts": [
+      "prov.body#488",
+      "prov.body#510"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2006_61",
+   "title": "Ngāti Mutunga Claims Settlement Act 2006",
+   "file": "xml/act-public/act_public_2006_61_en_2022-04-12.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM391105",
+   "lean_module": "Gen.TeReo.ActPublic200661",
+   "lean_sha256": "4867c45b5b25257269f0e55df0ac99bd318037a2673d040d77128d94e7d314d4",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM391108",
+     "basis": "language runs",
+     "starts": [
+      "DLM1480000",
+      "DLM391109"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading"
+        ],
+        [
+         2,
+         "preamble.headlev2"
+        ],
+        [
+         4,
+         "preamble.headlev2"
+        ],
+        [
+         5,
+         "preamble.headlev2"
+        ],
+        [
+         6,
+         "preamble.headlev2"
+        ],
+        [
+         7,
+         "preamble.headlev2"
+        ],
+        [
+         10,
+         "preamble.headlev2"
+        ],
+        [
+         14,
+         "preamble.headlev2"
+        ],
+        [
+         15,
+         "preamble.headlev2"
+        ],
+        [
+         16,
+         "preamble.headlev2"
+        ],
+        [
+         18,
+         "preamble.headlev2"
+        ],
+        [
+         21,
+         "preamble.headlev2"
+        ],
+        [
+         23,
+         "preamble.headlev2"
+        ],
+        [
+         24,
+         "preamble.headlev2"
+        ],
+        [
+         27,
+         "preamble.headlev2"
+        ]
+       ],
+       "en": [
+        [
+         0,
+         "preamble.headlev2"
+        ],
+        [
+         2,
+         "preamble.headlev2"
+        ],
+        [
+         4,
+         "preamble.headlev2"
+        ],
+        [
+         5,
+         "preamble.headlev2"
+        ],
+        [
+         6,
+         "preamble.headlev2"
+        ],
+        [
+         7,
+         "preamble.headlev2"
+        ],
+        [
+         10,
+         "preamble.headlev2"
+        ],
+        [
+         14,
+         "preamble.headlev2"
+        ],
+        [
+         15,
+         "preamble.headlev2"
+        ],
+        [
+         16,
+         "preamble.headlev2"
+        ],
+        [
+         18,
+         "preamble.headlev2"
+        ],
+        [
+         21,
+         "preamble.headlev2"
+        ],
+        [
+         23,
+         "preamble.headlev2"
+        ],
+        [
+         24,
+         "preamble.headlev2"
+        ],
+        [
+         27,
+         "preamble.headlev2"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 41,
+     "en_labels": 41,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic200661.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM391127",
+     "basis": "matched language headings",
+     "starts": [
+      "prov.body#767",
+      "prov.body#635"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 28,
+     "en_labels": 28,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic200661.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "DLM391129",
+     "basis": "matched language headings",
+     "starts": [
+      "prov.body#930",
+      "prov.body#888"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic200661.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2015_75",
+   "title": "Te Kawerau ā Maki Claims Settlement Act 2015",
+   "file": "xml/act-public/act_public_2015_75_en_2022-04-12B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6055201",
+   "lean_module": "Gen.TeReo.ActPublic201575",
+   "lean_sha256": "692b3fa21eadb6f8f59b1f643a1be9897536993d37a065e5ffb6f75e1cf43985",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6055225",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#403",
+      "subprov#271"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 16,
+     "en_nodes": 15,
+     "mi_labels": 29,
+     "en_labels": 29,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201575.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM6055226",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#558",
+      "subprov#542"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 4,
+     "en_nodes": 3,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201575.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2015_76",
+   "title": "Ngāti Kuri Claims Settlement Act 2015",
+   "file": "xml/act-public/act_public_2015_76_en_2022-04-12.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6055801",
+   "lean_module": "Gen.TeReo.ActPublic201576",
+   "lean_sha256": "96e5a82209bec0418fad7e7b22b9e0dcd3b619508f2a5d9f78c180b13c846f0d",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6055891",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#332",
+      "subprov.crosshead#305"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 7,
+     "en_nodes": 7,
+     "mi_labels": 6,
+     "en_labels": 6,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201576.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM6055892",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#602",
+      "subprov#361"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ],
+        [
+         13,
+         "subprov.crosshead"
+        ],
+        [
+         17,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ],
+        [
+         13,
+         "subprov.crosshead"
+        ],
+        [
+         17,
+         "subprov.crosshead"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 32,
+     "en_nodes": 31,
+     "mi_labels": 54,
+     "en_labels": 54,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201576.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "DLM6055893",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#858",
+      "subprov#830"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 7,
+     "en_nodes": 6,
+     "mi_labels": 5,
+     "en_labels": 5,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201576.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2015_77",
+   "title": "Te Aupouri Claims Settlement Act 2015",
+   "file": "xml/act-public/act_public_2015_77_en_2022-04-12B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6576302",
+   "lean_module": "Gen.TeReo.ActPublic201577",
+   "lean_sha256": "70eab6ec1092c2d259fb687a3d82ad0ce7e3e78c913bb17c8919126806bbff7c",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6576313",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#355",
+      "subprov#296"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1,
+      "paragraph_breaks": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      },
+      {
+       "category": "paragraph_breaks",
+       "path": "/",
+       "mi": [],
+       "en": [
+        0
+       ]
+      }
+     ],
+     "mi_nodes": 13,
+     "en_nodes": 13,
+     "mi_labels": 12,
+     "en_labels": 12,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201577.pair1_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2015_79",
+   "title": "Te Rarawa Claims Settlement Act 2015",
+   "file": "xml/act-public/act_public_2015_79_en_2022-04-12.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6577202",
+   "lean_module": "Gen.TeReo.ActPublic201579",
+   "lean_sha256": "1cba908d6f2487a9df12855a6052185790bf5273b1443b93ad38a6f1c7b11040",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6577214",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#371",
+      "subprov#323"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 12,
+     "en_nodes": 11,
+     "mi_labels": 11,
+     "en_labels": 11,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201579.pair1_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2016_17",
+   "title": "Te Ture mō Te Reo Māori 2016",
+   "file": "xml/act-public/act_public_2016_17_en_2023-04-05.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6174502",
+   "lean_module": "Gen.TeReo.ActPublic201617",
+   "lean_sha256": "401986996b199c797c95ed8da275b49cb0e3eed960b6615b303eac9913e64c29",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6174511",
+     "basis": "number restart",
+     "starts": [
+      "DLM6747100",
+      "DLM6747228"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 5,
+     "en_nodes": 5,
+     "mi_labels": 359,
+     "en_labels": 359,
+     "mi_definitions": 24,
+     "en_definitions": 24,
+     "mi_rules": {
+      "container word": 5
+     },
+     "en_rules": {
+      "container word": 1
+     },
+     "status": "labels match; definitions in another order",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201617.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "schedule.group#4014",
+     "basis": "number restart",
+     "starts": [
+      "DLM6747276",
+      "DLM6174614"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1,
+      "paragraph_breaks": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/schedule 2#1/head1 A#1",
+       "mi": [],
+       "en": [
+        [
+         0,
+         "para"
+        ]
+       ]
+      },
+      {
+       "category": "paragraph_breaks",
+       "path": "/schedule 7#1/part 2#1",
+       "mi": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+       ],
+       "en": [
+        0,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+       ]
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 8,
+     "mi_labels": 292,
+     "en_labels": 292,
+     "mi_definitions": 5,
+     "en_definitions": 5,
+     "mi_rules": {
+      "container word": 14
+     },
+     "en_rules": {
+      "container word": 4
+     },
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201617.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2016_33",
+   "title": "Hineuru Claims Settlement Act 2016",
+   "file": "xml/act-public/act_public_2016_33_en_2022-04-12.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM6491601",
+   "lean_module": "Gen.TeReo.ActPublic201633",
+   "lean_sha256": "6926bec3335cf5b19317f9650a98c3f4d6fabc1df2b5ece9773e8551fd970e69",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6491627",
+     "basis": "language runs",
+     "starts": [
+      "subprov.crosshead#294",
+      "subprov.crosshead#331"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "numbered_structure": 1
+     },
+     "astra_differences": [
+      {
+       "category": "numbered_structure",
+       "path": "/",
+       "reason": "numbering offset",
+       "mi": [
+        "subprov 1",
+        "subprov 2",
+        "subprov 3",
+        "subprov 4",
+        "subprov 5",
+        "subprov 6",
+        "subprov 7",
+        "subprov 8",
+        "subprov 9"
+       ],
+       "en": [
+        "subprov 10",
+        "subprov 11",
+        "subprov 12",
+        "subprov 13",
+        "subprov 14",
+        "subprov 15",
+        "subprov 16",
+        "subprov 17",
+        "subprov 18"
+       ]
+      }
+     ],
+     "mi_nodes": 10,
+     "en_nodes": 10,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels differ",
+     "first_difference": {
+      "where": "outside definitions",
+      "position": 0,
+      "mi": [
+       0,
+       "subprov",
+       "1",
+       false,
+       "1"
+      ],
+      "en": [
+       0,
+       "subprov",
+       "10",
+       false,
+       "10"
+      ]
+     },
+     "group": "numbered-structure differences"
+    },
+    {
+     "number": 2,
+     "site": "DLM6491628",
+     "basis": "language runs",
+     "starts": [
+      "subprov.crosshead#372",
+      "subprov.crosshead#574"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "numbered_structure": 1
+     },
+     "astra_differences": [
+      {
+       "category": "numbered_structure",
+       "path": "/",
+       "reason": "numbering offset",
+       "mi": [
+        "subprov 1",
+        "subprov 2",
+        "subprov 3",
+        "subprov 4",
+        "subprov 5",
+        "subprov 6",
+        "subprov 7",
+        "subprov 8",
+        "subprov 9",
+        "subprov 10",
+        "subprov 11",
+        "subprov 12",
+        "subprov 13",
+        "subprov 14",
+        "subprov 15"
+       ],
+       "en": [
+        "subprov 16",
+        "subprov 17",
+        "subprov 18",
+        "subprov 19",
+        "subprov 20",
+        "subprov 21",
+        "subprov 22",
+        "subprov 23",
+        "subprov 24",
+        "subprov 25",
+        "subprov 26",
+        "subprov 27",
+        "subprov 28",
+        "subprov 29",
+        "subprov 30"
+       ]
+      }
+     ],
+     "mi_nodes": 16,
+     "en_nodes": 16,
+     "mi_labels": 44,
+     "en_labels": 44,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels differ",
+     "first_difference": {
+      "where": "outside definitions",
+      "position": 0,
+      "mi": [
+       0,
+       "subprov",
+       "1",
+       false,
+       "1"
+      ],
+      "en": [
+       0,
+       "subprov",
+       "16",
+       false,
+       "16"
+      ]
+     },
+     "group": "numbered-structure differences"
+    },
+    {
+     "number": 3,
+     "site": "para#782",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#784",
+      "label-para.crosshead#817"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 8,
+     "en_nodes": 8,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201633.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2017_38",
+   "title": "Rangitāne Tū Mai Rā (Wairarapa Tamaki nui-ā-Rua) Claims Settlement Act 2017",
+   "file": "xml/act-public/act_public_2017_38_en_2022-04-12B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "DLM6929701",
+   "lean_module": "Gen.TeReo.ActPublic201738",
+   "lean_sha256": "58efdd9c2c37fffb34681d495d363652b20052c86924741a20364f560c4e904b",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM6929730",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#263",
+      "subprov.crosshead#309"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 12,
+     "en_nodes": 12,
+     "mi_labels": 11,
+     "en_labels": 11,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201738.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM6929731",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#359",
+      "subprov.crosshead#591"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 28,
+     "en_nodes": 28,
+     "mi_labels": 51,
+     "en_labels": 51,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201738.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#845",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#847",
+      "label-para.crosshead#891"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 10,
+     "en_nodes": 10,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201738.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2017_7",
+   "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+   "file": "xml/act-public/act_public_2017_7_en_2026-10-01.xml",
+   "outcome": "undetermined",
+   "undetermined": 5,
+   "root_id": "DLM6830821",
+   "pairs": []
+  },
+  {
+   "work_id": "act_public_2018_14",
+   "title": "Heretaunga Tamatea Claims Settlement Act 2018",
+   "file": "xml/act-public/act_public_2018_14_en_2025-11-27.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM7317601",
+   "lean_module": "Gen.TeReo.ActPublic201814",
+   "lean_sha256": "3edb8756d83589a371e1785447d653073a426d87224f94199396e636d2c1c648",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM7317631",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#321",
+      "subprov#287"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 9,
+     "en_nodes": 8,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201814.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM7317632",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#604",
+      "subprov#360"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         12,
+         "subprov.crosshead"
+        ],
+        [
+         15,
+         "subprov.crosshead"
+        ],
+        [
+         16,
+         "subprov.crosshead"
+        ],
+        [
+         17,
+         "subprov.crosshead"
+        ],
+        [
+         18,
+         "subprov.crosshead"
+        ],
+        [
+         19,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         12,
+         "subprov.crosshead"
+        ],
+        [
+         15,
+         "subprov.crosshead"
+        ],
+        [
+         16,
+         "subprov.crosshead"
+        ],
+        [
+         17,
+         "subprov.crosshead"
+        ],
+        [
+         18,
+         "subprov.crosshead"
+        ],
+        [
+         19,
+         "subprov.crosshead"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 31,
+     "en_nodes": 30,
+     "mi_labels": 54,
+     "en_labels": 54,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201814.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "DLM7317633",
+     "basis": "language runs",
+     "starts": [
+      "subprov.crosshead#890",
+      "subprov#851"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 2,
+     "en_nodes": 1,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201814.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2018_18",
+   "title": "Ngāi Tai ki Tāmaki Claims Settlement Act 2018",
+   "file": "xml/act-public/act_public_2018_18_en_2022-04-12.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "DLM7396001",
+   "lean_module": "Gen.TeReo.ActPublic201818",
+   "lean_sha256": "d9c1301f864073f613ac24991aa0bacf08ff5cfa195288a617b77e345bbe0894",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM7396026",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#305",
+      "subprov.crosshead#259"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 11,
+     "en_nodes": 11,
+     "mi_labels": 10,
+     "en_labels": 10,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201818.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM7396027",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#487",
+      "subprov.crosshead#353"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 13,
+     "en_nodes": 13,
+     "mi_labels": 29,
+     "en_labels": 29,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201818.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "DLM7396028",
+     "basis": "apology headings",
+     "starts": [
+      "subprov.crosshead#632",
+      "subprov.crosshead#611"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201818.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2018_19",
+   "title": "Ngāti Tamaoho Claims Settlement Act 2018",
+   "file": "xml/act-public/act_public_2018_19_en_2022-04-12.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM7311601",
+   "lean_module": "Gen.TeReo.ActPublic201819",
+   "lean_sha256": "c5527f4fdf8e1371845e91d320b87001f16dade89ccbc5897f97919ed8970fef",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM7311626",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#269",
+      "subprov#235"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 7,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201819.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "DLM7311627",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#429",
+      "subprov#309"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 16,
+     "en_nodes": 15,
+     "mi_labels": 22,
+     "en_labels": 22,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201819.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#558",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#592",
+      "label-para#560"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "label-para.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 7,
+     "en_nodes": 6,
+     "mi_labels": 6,
+     "en_labels": 6,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {
+      "brackets written": 5
+     },
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201819.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2018_55",
+   "title": "Ngāti Tūwharetoa Claims Settlement Act 2018",
+   "file": "xml/act-public/act_public_2018_55_en_2022-04-12B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "DLM7381701",
+   "lean_module": "Gen.TeReo.ActPublic201855",
+   "lean_sha256": "b4cb46bc8a1b12d29860ecd5ff17348c29115d51be8c85ef0b923ace276a13c2",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM7381741",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#443",
+      "subprov#415"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 7,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201855.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "para#1025",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1062",
+      "label-para#1027"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "label-para.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 7,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic201855.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2019_40",
+   "title": "Ngāti Rangi Claims Settlement Act 2019",
+   "file": "xml/act-public/act_public_2019_40_en_2026-10-01.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS47924",
+   "lean_module": "Gen.TeReo.ActPublic201940",
+   "lean_sha256": "a13880e5b3354f51b1f2df8a98cddf98db27fff9f7b5a30d3b32fa6ca42213e4",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS47965",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#336",
+      "subprov.crosshead#359"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 6,
+     "en_nodes": 6,
+     "mi_labels": 5,
+     "en_labels": 5,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201940.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS47966",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#386",
+      "subprov.crosshead#696"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 58,
+     "en_nodes": 58,
+     "mi_labels": 63,
+     "en_labels": 63,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201940.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#1038",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1040",
+      "label-para.crosshead#1067"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 6,
+     "en_nodes": 6,
+     "mi_labels": 5,
+     "en_labels": 5,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201940.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2019_60",
+   "title": "Te Ture Haeata ki Parihaka 2019",
+   "file": "xml/act-public/act_public_2019_60_en_2019-10-30.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "DLM7397102",
+   "lean_module": "Gen.TeReo.ActPublic201960",
+   "lean_sha256": "2d008410f6b5fcb7afed7aff36ca36bec4ea579c6d3f8f369caf6e7b6de01846",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "DLM7397107",
+     "basis": "language runs",
+     "starts": [
+      "subprov#17",
+      "subprov#21"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 2,
+     "site": "DLM7397108",
+     "basis": "language runs",
+     "starts": [
+      "subprov#29",
+      "subprov#33"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 3,
+     "site": "LMS155398",
+     "basis": "language runs",
+     "starts": [
+      "subprov#41",
+      "subprov#65"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 2,
+     "en_labels": 2,
+     "mi_definitions": 3,
+     "en_definitions": 3,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair3_labels_match"
+    },
+    {
+     "number": 4,
+     "site": "DLM7397109",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#93",
+      "subprov.crosshead#126"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 4,
+     "en_nodes": 4,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair4_labels_match"
+    },
+    {
+     "number": 5,
+     "site": "LMS158875",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#163",
+      "subprov.crosshead#224"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 4,
+     "en_nodes": 4,
+     "mi_labels": 14,
+     "en_labels": 14,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair5_labels_match"
+    },
+    {
+     "number": 6,
+     "site": "LMS155407",
+     "basis": "number restart",
+     "starts": [
+      "subprov#290",
+      "subprov#389"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 7,
+     "en_nodes": 7,
+     "mi_labels": 22,
+     "en_labels": 22,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair6_labels_match"
+    },
+    {
+     "number": 7,
+     "site": "DLM7397110",
+     "basis": "language runs",
+     "starts": [
+      "subprov#492",
+      "subprov#498"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 8,
+     "site": "DLM7397111",
+     "basis": "language runs",
+     "starts": [
+      "subprov#508",
+      "subprov#512"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 9,
+     "site": "DLM7397113",
+     "basis": "number restart",
+     "starts": [
+      "subprov#522",
+      "subprov#537"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 3,
+     "en_nodes": 3,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair9_labels_match"
+    },
+    {
+     "number": 10,
+     "site": "DLM7397115",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#572",
+      "entry#579"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 16,
+     "en_nodes": 16,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201960.pair10_labels_match"
+    },
+    {
+     "number": 11,
+     "site": "LMS221547",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#767",
+      "entry#771"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 12,
+     "site": "DLM7397118",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#799",
+      "entry#804"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 13,
+     "site": "DLM7397120",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#843",
+      "entry#848"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 14,
+     "site": "DLM7397122",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#890",
+      "entry#895"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 15,
+     "site": "DLM7397124",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#937",
+      "entry#942"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 16,
+     "site": "DLM7397126",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#982",
+      "entry#987"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 17,
+     "site": "DLM7397128",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#1032",
+      "entry#1037"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 18,
+     "site": "DLM7397130",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#1079",
+      "entry#1084"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 19,
+     "site": "DLM7397132",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#1125",
+      "entry#1130"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    },
+    {
+     "number": 20,
+     "site": "DLM7397134",
+     "basis": "parallel table columns",
+     "starts": [
+      "entry#1172",
+      "entry#1177"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2019_84",
+   "title": "Te Ture kia Unuhia te Hara kai Runga i a Rua Kēnana 2019",
+   "file": "xml/act-public/act_public_2019_84_en_2019-12-21.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS215366",
+   "lean_module": "Gen.TeReo.ActPublic201984",
+   "lean_sha256": "18d18fd8510604259f2f1f9c05813c1cedd8377ff373e36591b0288f91a60b38",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS215402",
+     "basis": "number restart",
+     "starts": [
+      "LMS215376",
+      "LMS215389"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 12,
+     "en_nodes": 12,
+     "mi_labels": 29,
+     "en_labels": 29,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201984.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS215374",
+     "basis": "language runs",
+     "starts": [
+      "LMS215370",
+      "LMS215373"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic201984.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2021_54",
+   "title": "Ahuriri Hapū Claims Settlement Act 2021",
+   "file": "xml/act-public/act_public_2021_54_en_2021-12-13.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS300266",
+   "lean_module": "Gen.TeReo.ActPublic202154",
+   "lean_sha256": "c989a6f7b3149b7a6b7c3597a7f98ee6bf0dbe2cc0fb521394b14c54a2867ddb",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS300299",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#305",
+      "subprov#268"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 10,
+     "en_nodes": 9,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202154.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS300300",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#527",
+      "subprov#347"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 16,
+     "en_nodes": 15,
+     "mi_labels": 41,
+     "en_labels": 41,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202154.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS300301",
+     "basis": "language runs",
+     "starts": [
+      "subprov.crosshead#740",
+      "subprov#712"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 2,
+     "en_nodes": 1,
+     "mi_labels": 5,
+     "en_labels": 5,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202154.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2022_14",
+   "title": "Te Ture mō te Hararei Tūmatanui o te Kāhui o Matariki 2022",
+   "file": "xml/act-public/act_public_2022_14_en_2022-04-11.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS557818",
+   "lean_module": "Gen.TeReo.ActPublic202214",
+   "lean_sha256": "ea2372f109197cc0c76241d80a78261bc9e620e45e25199c186f52b7dffbfe89",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS557850",
+     "basis": "number restart",
+     "starts": [
+      "LMS557832",
+      "LMS557842"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "paragraph_breaks": 1
+     },
+     "astra_differences": [
+      {
+       "category": "paragraph_breaks",
+       "path": "/part 1#1/prov 3#1",
+       "mi": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "en": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mi_nodes": 3,
+     "en_nodes": 3,
+     "mi_labels": 16,
+     "en_labels": 16,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {
+      "container word": 2,
+      "language label": 1
+     },
+     "en_rules": {
+      "language label": 1
+     },
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202214.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "schedule.group#828",
+     "basis": "number restart",
+     "starts": [
+      "LMS557851",
+      "LMS557893"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 2
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/schedule 2#1",
+       "mi": [
+        [
+         0,
+         "heading"
+        ]
+       ],
+       "en": []
+      },
+      {
+       "category": "empty_elements",
+       "path": "/schedule 4#1",
+       "mi": [],
+       "en": [
+        [
+         0,
+         "heading"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 4,
+     "en_nodes": 4,
+     "mi_labels": 19,
+     "en_labels": 19,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {
+      "container word": 6
+     },
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202214.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2022_50",
+   "title": "Maniapoto Claims Settlement Act 2022",
+   "file": "xml/act-public/act_public_2022_50_en_2026-07-10B.xml",
+   "outcome": "differences",
+   "undetermined": 1,
+   "root_id": "LMS295653",
+   "lean_module": "Gen.TeReo.ActPublic202250",
+   "lean_sha256": "06f1223a4122948635043f5d9e4cec4d014a2b7a606978a77a94e3f71a3fa00f",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS295666",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#382",
+      "subprov.crosshead#423"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 10,
+     "en_nodes": 10,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202250.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS295667",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#472",
+      "subprov.crosshead#911"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         3,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         5,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         7,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ],
+        [
+         11,
+         "subprov.crosshead"
+        ],
+        [
+         13,
+         "subprov.crosshead"
+        ],
+        [
+         14,
+         "subprov.crosshead"
+        ],
+        [
+         15,
+         "subprov.crosshead"
+        ],
+        [
+         16,
+         "subprov.crosshead"
+        ],
+        [
+         18,
+         "subprov.crosshead"
+        ],
+        [
+         19,
+         "subprov.crosshead"
+        ],
+        [
+         21,
+         "subprov.crosshead"
+        ],
+        [
+         23,
+         "subprov.crosshead"
+        ],
+        [
+         24,
+         "subprov.crosshead"
+        ],
+        [
+         25,
+         "subprov.crosshead"
+        ],
+        [
+         26,
+         "subprov.crosshead"
+        ],
+        [
+         27,
+         "subprov.crosshead"
+        ],
+        [
+         28,
+         "subprov.crosshead"
+        ],
+        [
+         29,
+         "subprov.crosshead"
+        ],
+        [
+         30,
+         "subprov.crosshead"
+        ],
+        [
+         31,
+         "subprov.crosshead"
+        ],
+        [
+         32,
+         "subprov.crosshead"
+        ],
+        [
+         33,
+         "subprov.crosshead"
+        ],
+        [
+         34,
+         "subprov.crosshead"
+        ],
+        [
+         35,
+         "subprov.crosshead"
+        ],
+        [
+         36,
+         "subprov.crosshead"
+        ],
+        [
+         37,
+         "subprov.crosshead"
+        ],
+        [
+         38,
+         "subprov.crosshead"
+        ],
+        [
+         39,
+         "subprov.crosshead"
+        ],
+        [
+         40,
+         "subprov.crosshead"
+        ],
+        [
+         41,
+         "subprov.crosshead"
+        ],
+        [
+         42,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         3,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         5,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         7,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ],
+        [
+         11,
+         "subprov.crosshead"
+        ],
+        [
+         13,
+         "subprov.crosshead"
+        ],
+        [
+         14,
+         "subprov.crosshead"
+        ],
+        [
+         15,
+         "subprov.crosshead"
+        ],
+        [
+         16,
+         "subprov.crosshead"
+        ],
+        [
+         18,
+         "subprov.crosshead"
+        ],
+        [
+         19,
+         "subprov.crosshead"
+        ],
+        [
+         21,
+         "subprov.crosshead"
+        ],
+        [
+         23,
+         "subprov.crosshead"
+        ],
+        [
+         24,
+         "subprov.crosshead"
+        ],
+        [
+         25,
+         "subprov.crosshead"
+        ],
+        [
+         26,
+         "subprov.crosshead"
+        ],
+        [
+         27,
+         "subprov.crosshead"
+        ],
+        [
+         28,
+         "subprov.crosshead"
+        ],
+        [
+         29,
+         "subprov.crosshead"
+        ],
+        [
+         30,
+         "subprov.crosshead"
+        ],
+        [
+         31,
+         "subprov.crosshead"
+        ],
+        [
+         32,
+         "subprov.crosshead"
+        ],
+        [
+         33,
+         "subprov.crosshead"
+        ],
+        [
+         34,
+         "subprov.crosshead"
+        ],
+        [
+         35,
+         "subprov.crosshead"
+        ],
+        [
+         36,
+         "subprov.crosshead"
+        ],
+        [
+         37,
+         "subprov.crosshead"
+        ],
+        [
+         38,
+         "subprov.crosshead"
+        ],
+        [
+         39,
+         "subprov.crosshead"
+        ],
+        [
+         40,
+         "subprov.crosshead"
+        ],
+        [
+         41,
+         "subprov.crosshead"
+        ],
+        [
+         42,
+         "subprov.crosshead"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 82,
+     "en_nodes": 81,
+     "mi_labels": 85,
+     "en_labels": 85,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202250.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#1403",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1405",
+      "label-para.crosshead#1441"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "paragraph_breaks": 1
+     },
+     "astra_differences": [
+      {
+       "category": "paragraph_breaks",
+       "path": "/label-para g#1",
+       "mi": [
+        0,
+        0
+       ],
+       "en": [
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 8,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202250.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2022_7",
+   "title": "Ngāti Rangitihi Claims Settlement Act 2022",
+   "file": "xml/act-public/act_public_2022_7_en_2022-03-18.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS466132",
+   "lean_module": "Gen.TeReo.ActPublic20227",
+   "lean_sha256": "e687d574508f079cf3bac345068c92211cf236bb36cb5acd3d024b2a692f93a0",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS466159",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#279",
+      "subprov#245"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 9,
+     "en_nodes": 8,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20227.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS466160",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#443",
+      "subprov.crosshead#320"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         1,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         3,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         7,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         0,
+         "subprov.crosshead"
+        ],
+        [
+         1,
+         "subprov.crosshead"
+        ],
+        [
+         2,
+         "subprov.crosshead"
+        ],
+        [
+         3,
+         "subprov.crosshead"
+        ],
+        [
+         4,
+         "subprov.crosshead"
+        ],
+        [
+         6,
+         "subprov.crosshead"
+        ],
+        [
+         7,
+         "subprov.crosshead"
+        ],
+        [
+         8,
+         "subprov.crosshead"
+        ],
+        [
+         9,
+         "subprov.crosshead"
+        ],
+        [
+         10,
+         "subprov.crosshead"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 21,
+     "en_nodes": 21,
+     "mi_labels": 24,
+     "en_labels": 24,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20227.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#572",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#607",
+      "label-para#574"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "label-para.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 8,
+     "en_nodes": 7,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20227.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2022_78",
+   "title": "Ngāti Kahungunu ki Wairarapa Tāmaki nui-a-Rua Claims Settlement Act 2022",
+   "file": "xml/act-public/act_public_2022_78_en_2022-12-16.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS14999",
+   "lean_module": "Gen.TeReo.ActPublic202278",
+   "lean_sha256": "df452104558a9f2cdc5bb55d2311f5562bddefb45269b00445abb258494dbd1a",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS15012",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#252",
+      "subprov.crosshead#312"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 14,
+     "en_nodes": 14,
+     "mi_labels": 13,
+     "en_labels": 13,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202278.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS15013",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#376",
+      "subprov.crosshead#712"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 52,
+     "en_nodes": 52,
+     "mi_labels": 72,
+     "en_labels": 72,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202278.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#1087",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1089",
+      "label-para.crosshead#1144"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 14,
+     "en_nodes": 14,
+     "mi_labels": 12,
+     "en_labels": 12,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202278.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2022_9",
+   "title": "Ngāti Maru (Taranaki) Claims Settlement Act 2022",
+   "file": "xml/act-public/act_public_2022_9_en_2022-03-30.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS493495",
+   "lean_module": "Gen.TeReo.ActPublic20229",
+   "lean_sha256": "f1464ae5ed3647ffc42681d267e6b2d69930cddf3859f2956192ffe527d300c7",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS493519",
+     "basis": "number restart",
+     "starts": [
+      "subprov#302",
+      "subprov#276"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 7,
+     "en_nodes": 6,
+     "mi_labels": 6,
+     "en_labels": 6,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20229.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS493520",
+     "basis": "number restart",
+     "starts": [
+      "subprov#542",
+      "subprov#337"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 17,
+     "en_nodes": 16,
+     "mi_labels": 51,
+     "en_labels": 51,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20229.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS493521",
+     "basis": "language runs",
+     "starts": [
+      "subprov#800",
+      "subprov#755"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 10,
+     "en_labels": 10,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20229.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2024_15",
+   "title": "Whakatōhea Claims Settlement Act 2024",
+   "file": "xml/act-public/act_public_2024_15_en_2024-06-04B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS379245",
+   "lean_module": "Gen.TeReo.ActPublic202415",
+   "lean_sha256": "151dc6ede203ce6a43892102d1fb0f7cbf6ff565bbe9c71828361b2238c90310",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS379258",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#276",
+      "subprov.crosshead#336"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 15,
+     "en_nodes": 15,
+     "mi_labels": 14,
+     "en_labels": 14,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202415.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS379259",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#402",
+      "subprov.crosshead#745"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "numbered_structure": 3
+     },
+     "astra_differences": [
+      {
+       "category": "numbered_structure",
+       "path": "/subprov 7#1",
+       "reason": "label sequence",
+       "mi": [
+        "label-para a",
+        "label-para b",
+        "label-para c",
+        "label-para d"
+       ],
+       "en": [
+        "label-para a",
+        "label-para b"
+       ]
+      },
+      {
+       "category": "numbered_structure",
+       "path": "/subprov 7#1/label-para a#1",
+       "reason": "label sequence",
+       "mi": [],
+       "en": [
+        "label-para i",
+        "label-para ii",
+        "label-para iii"
+       ]
+      },
+      {
+       "category": "numbered_structure",
+       "path": "/subprov 11#1",
+       "reason": "label sequence",
+       "mi": [
+        "label-para a",
+        "label-para b",
+        "label-para c"
+       ],
+       "en": [
+        "label-para a",
+        "label-para b"
+       ]
+      }
+     ],
+     "mi_nodes": 49,
+     "en_nodes": 49,
+     "mi_labels": 70,
+     "en_labels": 70,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels differ",
+     "first_difference": {
+      "where": "outside definitions",
+      "position": 13,
+      "mi": [
+       1,
+       "label-para",
+       "b",
+       false,
+       "b"
+      ],
+      "en": [
+       2,
+       "label-para",
+       "i",
+       false,
+       "i"
+      ]
+     },
+     "group": "numbered-structure differences"
+    },
+    {
+     "number": 3,
+     "site": "para#1132",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1134",
+      "label-para.crosshead#1157"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 5,
+     "en_nodes": 5,
+     "mi_labels": 4,
+     "en_labels": 4,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202415.pair3_labels_match"
+    },
+    {
+     "number": 4,
+     "site": "para#7938",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#7940",
+      "label-para.crosshead#7975"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 9,
+     "en_nodes": 9,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202415.pair4_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2025_1",
+   "title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "file": "xml/act-public/act_public_2025_1_en_2025-02-01B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS899445",
+   "lean_module": "Gen.TeReo.ActPublic20251",
+   "lean_sha256": "4732d5e21a971f1582c40ce3738038f690e4e1f54f6078743ef2b7eeffd8a8fa",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS899482",
+     "basis": "number restart",
+     "starts": [
+      "subprov#102",
+      "subprov#128"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1,
+      "paragraph_breaks": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/",
+       "mi": [
+        [
+         5,
+         "subprov"
+        ]
+       ],
+       "en": []
+      },
+      {
+       "category": "paragraph_breaks",
+       "path": "/",
+       "mi": [],
+       "en": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+       ]
+      }
+     ],
+     "mi_nodes": 6,
+     "en_nodes": 6,
+     "mi_labels": 5,
+     "en_labels": 5,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20251.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS899483",
+     "basis": "number restart",
+     "starts": [
+      "subprov#174",
+      "subprov#255"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/",
+       "mi": [
+        [
+         9,
+         "subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 10,
+     "en_nodes": 9,
+     "mi_labels": 16,
+     "en_labels": 16,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20251.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS899484",
+     "basis": "language runs",
+     "starts": [
+      "subprov#352",
+      "subprov#374"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/",
+       "mi": [],
+       "en": [
+        [
+         0,
+         "subprov"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 1,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20251.pair3_labels_match"
+    },
+    {
+     "number": 4,
+     "site": "para#68",
+     "basis": "alternating numbered and unnumbered paragraphs",
+     "starts": [
+      "label-para#71",
+      "label-para#75"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "numbered_structure": 1
+     },
+     "astra_differences": [
+      {
+       "category": "numbered_structure",
+       "path": "/",
+       "reason": "label sequence",
+       "mi": [
+        "label-para a",
+        "label-para b",
+        "label-para c"
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 3,
+     "en_nodes": 3,
+     "mi_labels": 3,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels differ",
+     "first_difference": {
+      "where": "outside definitions",
+      "position": 0,
+      "mi": [
+       0,
+       "label-para",
+       "a",
+       false,
+       "a"
+      ],
+      "en": null
+     },
+     "group": "numbered-structure differences"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2025_3",
+   "title": "Te Ture mō Ō-Rākau, Te Pae o Maumahara 2025/Ō-Rākau Remembrance Act 2025",
+   "file": "xml/act-public/act_public_2025_3_en_2025-02-24B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS837253",
+   "lean_module": "Gen.TeReo.ActPublic20253",
+   "lean_sha256": "c2e85f2c16e9cfd84cf881b0a6ac38d038cfe6c1e653fa88801425eb8787cc21",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS848982",
+     "basis": "language runs",
+     "starts": [
+      "subprov#274",
+      "subprov#288"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 2,
+     "en_labels": 2,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20253.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS837275",
+     "basis": "number restart",
+     "starts": [
+      "subprov#324",
+      "subprov#374"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 13,
+     "en_nodes": 13,
+     "mi_labels": 11,
+     "en_labels": 11,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20253.pair2_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2025_5",
+   "title": "Te Korowai o Wainuiārua Claims Settlement Act 2025",
+   "file": "xml/act-public/act_public_2025_5_en_2026-07-10.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS890624",
+   "lean_module": "Gen.TeReo.ActPublic20255",
+   "lean_sha256": "599118ea9462c60e66503d790b4c749a01ed7593b74f3dce4d4e9a722715cbaf",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS890659",
+     "basis": "number restart",
+     "starts": [
+      "subprov#377",
+      "subprov#341"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 9,
+     "en_nodes": 8,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20255.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS890660",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#824",
+      "subprov.crosshead#420"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 52,
+     "en_nodes": 52,
+     "mi_labels": 75,
+     "en_labels": 75,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20255.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS890661",
+     "basis": "language runs",
+     "starts": [
+      "subprov#1232",
+      "subprov#1192"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20255.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2025_61",
+   "title": "Ngāti Pāoa Claims Settlement Act 2025",
+   "file": "xml/act-public/act_public_2025_61_en_2025-11-12B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS797516",
+   "lean_module": "Gen.TeReo.ActPublic202561",
+   "lean_sha256": "65081261a8580d76a1d2e15329d08ce6d9eb5d19c2d713cab97d0fa273eaed66",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS797545",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#321",
+      "subprov#288"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 9,
+     "en_nodes": 8,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202561.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS797546",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#557",
+      "subprov#361"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 21,
+     "en_nodes": 20,
+     "mi_labels": 48,
+     "en_labels": 48,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202561.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS797547",
+     "basis": "apology headings",
+     "starts": [
+      "subprov#781",
+      "subprov#760"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202561.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2025_83",
+   "title": "Te Ture Whakahoki i a Kororipo Pā 2025/Kororipo Pā Vesting Act 2025",
+   "file": "xml/act-public/act_public_2025_83_en_2025-12-19B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS1469519",
+   "lean_module": "Gen.TeReo.ActPublic202583",
+   "lean_sha256": "2aa5fbae1a399e2932c3be311ae4f6dc8d9b989eeef0585246a130ed930f3880",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS1469533",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#60",
+      "subprov.crosshead#139"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 20,
+     "en_nodes": 20,
+     "mi_labels": 19,
+     "en_labels": 19,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202583.pair1_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_18",
+   "title": "Ngāti Rāhiri Tumutumu Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_18_en_2026-05-18B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS1536484",
+   "lean_module": "Gen.TeReo.ActPublic202618",
+   "lean_sha256": "0549b45f77a96e803034888da330bdd1dd848a77c745e759431ad1a4d82f19c6",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS1536509",
+     "basis": "number restart",
+     "starts": [
+      "subprov#288",
+      "subprov#252"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 10,
+     "en_nodes": 9,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202618.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS1536510",
+     "basis": "number restart",
+     "starts": [
+      "subprov#488",
+      "subprov#333"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 17,
+     "en_nodes": 16,
+     "mi_labels": 33,
+     "en_labels": 33,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202618.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS1536511",
+     "basis": "apology headings",
+     "starts": [
+      "subprov#674",
+      "subprov#645"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202618.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_19",
+   "title": "Ngāti Tara Tokanui Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_19_en_2026-05-18D.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS773394",
+   "lean_module": "Gen.TeReo.ActPublic202619",
+   "lean_sha256": "544aa0028c58180d97ada66081e9570342372dd424c632ccf5da5bf328e98cb5",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS773416",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#280",
+      "subprov#244"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 10,
+     "en_nodes": 9,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202619.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS773417",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#447",
+      "subprov#323"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 12,
+     "en_nodes": 11,
+     "mi_labels": 26,
+     "en_labels": 26,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202619.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS773418",
+     "basis": "apology headings",
+     "starts": [
+      "subprov.crosshead#600",
+      "subprov#566"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202619.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_2",
+   "title": "Ngāti Hāua Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_2_en_2026-07-10B.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS987702",
+   "lean_module": "Gen.TeReo.ActPublic20262",
+   "lean_sha256": "d8ccf321bf46435244fe730281c223dc61032ba0ee8d116eaa0b26a14328edee",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS987716",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#372",
+      "subprov.crosshead#410"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 9,
+     "en_nodes": 9,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20262.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS987717",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#454",
+      "subprov.crosshead#816"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/subprov 23#1",
+       "mi": [
+        [
+         0,
+         "para"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 61,
+     "en_nodes": 61,
+     "mi_labels": 69,
+     "en_labels": 69,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic20262.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#1236",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1238",
+      "label-para.crosshead#1283"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 8,
+     "en_nodes": 8,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20262.pair3_labels_match"
+    },
+    {
+     "number": 4,
+     "site": "LMS1014267",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#2564",
+      "subprov.crosshead#2617"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 9,
+     "en_nodes": 9,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic20262.pair4_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_20",
+   "title": "Ngāti Hei Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_20_en_2026-05-18D.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS798076",
+   "lean_module": "Gen.TeReo.ActPublic202620",
+   "lean_sha256": "0007166a67b39e0acf80f81b38fdf565fc89df3b67b73d7cbe93ea14ef3473c0",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS798105",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#306",
+      "subprov#274"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 9,
+     "en_nodes": 8,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202620.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS798106",
+     "basis": "number restart",
+     "starts": [
+      "subprov.crosshead#451",
+      "subprov#343"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 13,
+     "en_nodes": 12,
+     "mi_labels": 23,
+     "en_labels": 23,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202620.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "LMS798107",
+     "basis": "language runs",
+     "starts": [
+      "subprov.crosshead#585",
+      "subprov#556"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "headings": 1
+     },
+     "astra_differences": [
+      {
+       "category": "headings",
+       "path": "/",
+       "mi": [
+        [
+         0,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": [
+        [
+         0,
+         "heading-only subprov"
+        ]
+       ]
+      }
+     ],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 3,
+     "en_labels": 3,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202620.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_58",
+   "title": "Ngā Hapū o Te Iwi o Whanganui Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_58_en_2026-09-11B.xml",
+   "outcome": "compared groups match",
+   "undetermined": 1,
+   "root_id": "LMS1598790",
+   "lean_module": "Gen.TeReo.ActPublic202658",
+   "lean_sha256": "0145dc6a026030cc064056dab0b345bc0bea629845259429eb244b50b3f1bd00",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS1598826",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#444",
+      "subprov.crosshead#478"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 8,
+     "en_nodes": 8,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202658.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS1598827",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#518",
+      "subprov.crosshead#824"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 63,
+     "en_nodes": 63,
+     "mi_labels": 59,
+     "en_labels": 59,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202658.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "subprov#1174",
+     "basis": "language headings inside one subsection",
+     "starts": [
+      "para#1178",
+      "para#1210"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 7,
+     "en_labels": 7,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202658.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "act_public_2026_59",
+   "title": "Ngāti Ruapani mai Waikaremoana Claims Settlement Act 2026",
+   "file": "xml/act-public/act_public_2026_59_en_2026-09-11C.xml",
+   "outcome": "differences",
+   "undetermined": 0,
+   "root_id": "LMS1035465",
+   "lean_module": "Gen.TeReo.ActPublic202659",
+   "lean_sha256": "6a6729d3cf79a4882d22766ff5ce397bbfb509995058e2b995c64ce6242a1a96",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS1035478",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#236",
+      "subprov.crosshead#277"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 10,
+     "en_nodes": 10,
+     "mi_labels": 9,
+     "en_labels": 9,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202659.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "LMS1035479",
+     "basis": "language headings",
+     "starts": [
+      "subprov.crosshead#324",
+      "subprov.crosshead#761"
+     ],
+     "astra_same_structure": false,
+     "astra_classes": {
+      "empty_elements": 1
+     },
+     "astra_differences": [
+      {
+       "category": "empty_elements",
+       "path": "/",
+       "mi": [
+        [
+         27,
+         "subprov.crosshead"
+        ]
+       ],
+       "en": []
+      }
+     ],
+     "mi_nodes": 69,
+     "en_nodes": 68,
+     "mi_labels": 90,
+     "en_labels": 90,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "differences in other classes only",
+     "theorem": "Gen.TeReo.ActPublic202659.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "para#1242",
+     "basis": "number restart",
+     "starts": [
+      "label-para.crosshead#1244",
+      "label-para.crosshead#1274"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 7,
+     "en_nodes": 7,
+     "mi_labels": 6,
+     "en_labels": 6,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.ActPublic202659.pair3_labels_match"
+    }
+   ]
+  },
+  {
+   "work_id": "secondary-legislation_pco-drafted_2023_210",
+   "title": "Whakahau Mātauranga (Te Wānanga o Raukawa) 2023",
+   "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2023_210_en_2023-08-28.xml",
+   "outcome": "compared groups match",
+   "undetermined": 0,
+   "root_id": "LMS883402",
+   "lean_module": "Gen.TeReo.SecondaryLegislationPcoDrafted2023210",
+   "lean_sha256": "7d03cffc2896b0c53c25730591557ba7365fb25761ff71e66fc070c368efb9af",
+   "pairs": [
+    {
+     "number": 1,
+     "site": "LMS883608",
+     "basis": "number restart",
+     "starts": [
+      "LMS883409",
+      "LMS883509"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 7,
+     "en_nodes": 7,
+     "mi_labels": 523,
+     "en_labels": 523,
+     "mi_definitions": 14,
+     "en_definitions": 14,
+     "mi_rules": {
+      "container word": 6,
+      "language label": 1
+     },
+     "en_rules": {
+      "language label": 1
+     },
+     "status": "labels match; definitions in another order",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.SecondaryLegislationPcoDrafted2023210.pair1_labels_match"
+    },
+    {
+     "number": 2,
+     "site": "schedule.group#4843",
+     "basis": "number restart",
+     "starts": [
+      "LMS883612",
+      "LMS883616"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 1,
+     "en_nodes": 1,
+     "mi_labels": 16,
+     "en_labels": 16,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {
+      "container word": 2
+     },
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.SecondaryLegislationPcoDrafted2023210.pair2_labels_match"
+    },
+    {
+     "number": 3,
+     "site": "pursuant#12",
+     "basis": "language runs",
+     "starts": [
+      "para#13",
+      "para#85"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 12,
+     "en_nodes": 12,
+     "mi_labels": 8,
+     "en_labels": 8,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "labels match",
+     "group": "same structure",
+     "theorem": "Gen.TeReo.SecondaryLegislationPcoDrafted2023210.pair3_labels_match"
+    },
+    {
+     "number": 4,
+     "site": "LMS883617",
+     "basis": "language runs",
+     "starts": [
+      "explnote.subhead2#4998",
+      "explnote.subhead2#5003"
+     ],
+     "astra_same_structure": true,
+     "astra_classes": {},
+     "astra_differences": [],
+     "mi_nodes": 2,
+     "en_nodes": 2,
+     "mi_labels": 0,
+     "en_labels": 0,
+     "mi_definitions": 0,
+     "en_definitions": 0,
+     "mi_rules": {},
+     "en_rules": {},
+     "status": "no labels on either side",
+     "group": "same structure"
+    }
+   ]
+  }
+ ]
+}

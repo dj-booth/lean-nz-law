@@ -78,13 +78,11 @@ Real, in the report only (not Lean claims):
 
 - defined-term links (`term`): a link whose href is not a host definition of its own instrument, or whose definition is repealed or expired
 - amendment links: each history note's `amending-provision` link, resolved by id and compared with the one instrument identifier the note carries ("(2019 No 4)"). A fault is a link the note contradicts: the named instrument is loaded or in the corpus and lacks the id, or the id belongs to a different instrument
+- amendment chains (`nzlaw.chains`): note dates against the amending instrument's assent or signature and the version's as-at date, deleted provisions against the notes that record a deletion, and one provision's amendment dates in order
+
+Te reo parity: for Astra's pairs of a Māori run and its English run (38 instruments, 115 pairs, `results/corpus/tereo-runs.json`), `tools/tereo_parity.py` compares the labels of the two runs, never the text, and writes a `labelsMatch` Lean claim (`NzLaw/TeReo.lean`) for each pair whose labels match. Like the pilot, those modules are generated and kernel-checked outside the repository (`docs/review/tereo_lean.py`).
 
 An external reference or Act citation that no loaded instrument can check is not a dangling reference and not a Lean claim. The report lists it as unverified, with one of four reasons: the target id is in a corpus instrument that is not loaded (named, with what the element is there), the id is nowhere in the corpus (with the instrument named when a history note's structure names it, else "unresolved"), a web address, or an id that several instruments hold as a host target (a clash; no instrument is picked).
-
-Stubbed, with an explicit TODO in the report:
-
-- the rest of the amendment-chain checks (assent and commencement dates, repeal histories, version dates)
-- te reo parity (Māori spans are captured; structure is not compared)
 
 There is no plain-text citation finder, and citation words are never used to resolve a reference. `docs/DESIGN.md` lists the open questions, including the implicit subsection `(1)`, the `extref` document id, and how a full statute book should shard the corpus index.
 

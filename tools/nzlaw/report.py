@@ -7,7 +7,9 @@ links that miss or reach a repealed definition, history-note amendment
 links that contradict their note, the amendment-chain checks on history
 notes (dates, deletions, versions; ``nzlaw.chains``), and duplicate
 provision labels. Act citations (``leg-title``) are checked like external
-references. Te reo parity is a stub.
+references. Te reo parity comes from tools/tereo_parity.py's output when it
+is given (``parity``): the label claims for the loaded instruments' Māori and
+English runs, and the differences as findings.
 
 Every report starts with the disclaimer. A synthetic corpus says so in
 the same header, and its counts are counts of the fixtures.
@@ -39,12 +41,56 @@ AMENDMENT_TODO = (
     "has dates. Titles are never matched."
 )
 
-TE_REO_TODO = (
-    "TODO: for instruments that carry mi-NZ spans, compare structure "
-    "only (provision counts, order, and headings present in both languages). "
-    "Māori and English texts may differ in meaning. Nearly all New Zealand "
-    "legislation is English-only, so this check covers a small set."
+TE_REO_NOT_RUN = (
+    "Not run for this report. tools/tereo_parity.py checks te reo parity over the corpus "
+    "(results/corpus/tereo-parity.json); pass --parity with its output to include the loaded "
+    "instruments. Labels are compared, never text: Māori and English texts may differ in meaning."
 )
+TE_REO_NOTE = (
+    "Pairs of a Māori run and its English run, as Astra's pairing (tools/verify/parallels.py) finds "
+    "them. Labels are compared, never text: Māori and English texts may differ in meaning. Each pair "
+    "whose labels match has a Lean claim (`labelsMatch`, NzLaw/TeReo.lean) for the kernel. The findings "
+    "are Astra's difference records, with Astra's classes, and the pairs whose labels differ."
+)
+PARITY_GROUPS = ("same structure", "differences in other classes only", "numbered-structure differences")
+PARITY_STATUSES = ("labels match", "labels match; definitions in another order", "no labels on either side",
+                   "labels differ")
+
+
+def parity_section(parity: dict | None, instruments: list[dict]) -> dict:
+    """The te reo parity results for the loaded instruments (matched by root id)."""
+
+    if parity is None:
+        return {"status": "not run", "note": TE_REO_NOT_RUN}
+    loaded = {item["id"] for item in instruments}
+    entries = [entry for entry in parity["per_instrument"] if entry["root_id"] in loaded]
+    keep = {entry["work_id"] for entry in entries}
+    pairs = [pair for entry in entries for pair in entry["pairs"]]
+    findings = [row for row in parity["findings"] if row["work_id"] in keep]
+    classes = ("numbered_structure", "paragraph_breaks", "headings", "empty_elements")
+    return {
+        "status": "checked",
+        "note": TE_REO_NOTE,
+        "astra_commit": parity["astra_commit"],
+        "rule": parity["rule"],
+        "instruments": len(entries),
+        "instruments_in_parity_results": len(parity["per_instrument"]),
+        "pairs": len(pairs),
+        "labels_by_astra_group": {
+            group: {status: sum(p["group"] == group and p["status"] == status for p in pairs)
+                    for status in PARITY_STATUSES}
+            for group in PARITY_GROUPS
+        },
+        "lean_claims": {group: sum(p["group"] == group and "theorem" in p for p in pairs) for group in PARITY_GROUPS},
+        "astra_classes": {
+            name: {"instruments": len({r["work_id"] for r in findings if r.get("category") == name}),
+                   "records": sum(r.get("category") == name for r in findings)}
+            for name in classes
+        },
+        "undetermined": [{"work_id": e["work_id"], "title": e["title"]} for e in entries
+                         if e["outcome"] == "undetermined"],
+        "findings": findings,
+    }
 
 
 def classification_of(instruments: list[dict]) -> str:
@@ -65,12 +111,16 @@ def notice_for(classification: str, synthetic_ids: list[str]) -> str:
     return COPYRIGHT_NOTE
 
 
-def build_report(instruments: list[dict], corpus=None) -> dict:
-    """``corpus``: an optional full-corpus id index (``nzlaw.corpus.CorpusIds``)."""
+def build_report(instruments: list[dict], corpus=None, parity: dict | None = None) -> dict:
+    """``corpus``: an optional full-corpus id index (``nzlaw.corpus.CorpusIds``).
+    ``parity``: optional output of tools/tereo_parity.py."""
 
     classification = classification_of(instruments)
     faults = defect_lists(instruments, corpus)
     synthetic_ids = sorted(item["id"] for item in instruments if item["classification"] == "synthetic")
+    te_reo = parity_section(parity, instruments)
+    if te_reo["status"] == "checked":
+        faults["summary"]["te_reo_parity_findings"] = len(te_reo["findings"])
     return {
         "schema_version": SCHEMA_VERSION,
         "kind": "defect-report",
@@ -80,7 +130,7 @@ def build_report(instruments: list[dict], corpus=None) -> dict:
         "synthetic_instruments": synthetic_ids,
         **faults,
         "amendment_chains": {**faults["amendment_chains"], "todo": AMENDMENT_TODO},
-        "te_reo_parity": {"status": "stub", "todo": TE_REO_TODO},
+        "te_reo_parity": te_reo,
     }
 
 
@@ -238,13 +288,64 @@ def render_markdown(report: dict) -> str:
             *outcome_lines,
             chains["todo"],
             "",
-            "## Te reo parity",
-            "",
-            report["te_reo_parity"]["todo"],
-            "",
+            *_parity_lines(report["te_reo_parity"]),
         ]
     )
     return "\n".join(lines)
+
+
+def _parity_lines(section: dict) -> list[str]:
+    lines = ["## Te reo parity", "", section["note"], ""]
+    if section["status"] != "checked":
+        return lines
+    lines += [
+        f"Rule: {section['rule']}",
+        "",
+        f"Instruments: {section['instruments']} loaded, of the {section['instruments_in_parity_results']} with "
+        f"`mi-NZ` markup. Pairs: {section['pairs']} (Astra's pairing at {section['astra_commit'][:7]}).",
+        "",
+        "| Astra's outcome for the pair | " + " | ".join(PARITY_STATUSES) + " | Lean claims |",
+        "|---|" + "---|" * (len(PARITY_STATUSES) + 1),
+    ]
+    for group in PARITY_GROUPS:
+        row = section["labels_by_astra_group"][group]
+        lines.append(f"| {group} | " + " | ".join(str(row[status]) for status in PARITY_STATUSES)
+                     + f" | {section['lean_claims'][group]} |")
+    lines += ["", "| Astra's class | Instruments | Records |", "|---|---|---|"]
+    lines += [f"| {name.replace('_', ' ')} | {value['instruments']} | {value['records']} |"
+              for name, value in section["astra_classes"].items()]
+    lines.append("")
+    lines += [f"- Undetermined (Astra finds no pair): `{row['work_id']}` {row['title']}."
+              for row in section["undetermined"]]
+    if section["undetermined"]:
+        lines.append("")
+    lines += ["Findings:", ""]
+    lines += [f"- {_parity_line(row)}" for row in section["findings"]] or ["None."]
+    lines.append("")
+    return lines
+
+
+def _short(value) -> str:
+    if isinstance(value, list) and len(value) > 12:
+        return json.dumps(value[:12], ensure_ascii=False)[:-1] + ", …]"
+    return json.dumps(value, ensure_ascii=False)
+
+
+def _parity_line(row: dict) -> str:
+    where = f"`{row['work_id']}` {row['title']}, pair {row['pair']} ({row['basis']}, at `{row['site']}`)"
+    if row["source"] == "labels":
+        first = row["first_difference"]
+        if first["where"] == "definitions":
+            detail = f"the definitions differ ({first['mi_definitions']} Māori, {first['en_definitions']} English)"
+        else:
+            def show(label):
+                return "none" if label is None else f"{label[1]} “{label[2]}” at depth {label[0]}"
+            detail = (f"first difference at label {first['position'] + 1}: Māori {show(first['mi'])}, "
+                      f"English {show(first['en'])}")
+        return f"{where}: label sequence (Astra: {row['astra_group']}): {detail}"
+    reason = f", {row['reason']}" if row.get("reason") else ""
+    return (f"{where}: {row['category'].replace('_', ' ')} at `{row['path']}`{reason} "
+            f"(Astra): Māori {_short(row['mi'])}, English {_short(row['en'])}")
 
 
 SUMMARY_ROWS = (
@@ -260,6 +361,7 @@ SUMMARY_ROWS = (
     ("amendment_chain_findings", "Amendment-chain findings on history notes (descriptive)"),
     ("duplicate_labels", "Duplicate provision labels"),
     ("duplicate_ids", "Duplicate ids"),
+    ("te_reo_parity_findings", "Te reo parity findings (Astra's difference records and label differences)"),
 )
 
 
@@ -336,6 +438,8 @@ def _summary(counts: dict) -> list[str]:
         "|---|---|---|",
     ]
     for key, label in SUMMARY_ROWS:
+        if key not in counts:
+            continue
         lines.append(both(label, counts[key], live.get(key)))
         if key == "external_unverified_refs" and "external_unverified_by_reason" in counts:
             live_reasons = live.get("external_unverified_by_reason", {})
@@ -504,10 +608,10 @@ def _id_line(row: dict) -> str:
     return f"`{row['instrument_id']}` id `{row['id']}` at {sites}"
 
 
-def write_report(instruments: list[dict], out_dir: Path, corpus=None) -> tuple[Path, Path]:
+def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: dict | None = None) -> tuple[Path, Path]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    report = build_report(instruments, corpus)
+    report = build_report(instruments, corpus, parity)
     json_path = out_dir / "report.json"
     md_path = out_dir / "report.md"
     json_path.write_text(

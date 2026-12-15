@@ -296,8 +296,9 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
     provision has a note recording its deletion and the converse, and that
     one provision's amendment dates are monotone. Its findings are
     descriptive, report only, not Lean claims. Māori spans are the text whose
-    effective `xml:lang` is `mi-NZ`; parity is a stub, and when it exists it
-    should compare structure only.
+    effective `xml:lang` is `mi-NZ`. Parity (`nzlaw.tereo`) compares labels
+    only: for each of Astra's pairs of a Māori run and its English run, a
+    Lean `labelsMatch` claim where the labels of the two runs agree.
 
 11. **XML bytes from the website.** The API returns a format URL. In the
     documentation that URL is on `www.legislation.govt.nz`, which answers

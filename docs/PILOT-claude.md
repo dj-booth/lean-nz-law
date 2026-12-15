@@ -2807,4 +2807,236 @@ identifiers.
   Part3). The generated Lean files and `Checked.lean` are byte-identical to
   item 5's run. History notes are not Lean claims.
 
+## Queue 05 item 7: te reo parity as Lean claims
+
+### The pairs are Astra's, reproduced read-only
+
+Which nodes form a Māori run, and which its English run, is Astra's
+pairing: `tools/verify/parallels.py` at 8600dd4.
+`docs/review/tereo_runs.py` imports it unchanged from
+`git archive 8600dd4 tools`, as item 3 did with Astra's resolver. It wraps
+Astra's `compare` to record each pair's two node lists, then runs Astra's
+`analyse` on the 38 files.
+
+- Every instrument's pairs, undetermined list and outcome are identical to
+  Astra's committed `results/astra/parity.json`. The script stops if they
+  are not.
+- With `--all` it analyses all 8,890 files, as Astra's build does. That
+  gives the same 38 instruments, outcomes, pair count and tag count.
+- Each node is recorded as Astra names it: its id, or `tag#n` in document
+  order. The output is `results/corpus/tereo-runs.json`: one line per pair,
+  with Astra's difference records.
+
+The counts are the brief's:
+
+- 38 instruments and 115 pairs. In 67 pairs Astra finds no difference
+  ("same structure").
+- Astra's classes: numbered structure 3 instruments / 6 records; paragraph
+  breaks 5 / 5; headings 17 / 35; empty elements 5 / 8.
+- The Public Audit Act 2001 and Te Awa Tupua (Whanganui River Claims
+  Settlement) Act 2017 have no pair. They stay undetermined.
+- Untagged parallel texts are Astra's E4. They are not looked for here.
+
+### What is claimed
+
+`tools/tereo_parity.py` (with `nzlaw.tereo`) lists the labels of each run.
+That means every element with a non-empty `label` child, in document order.
+Each label is recorded with:
+
+- its depth (labelled ancestors inside the run);
+- its tag;
+- its text (NFC, spaces collapsed);
+- whether it is shown as written (`denominator="no"`);
+- the number compared.
+
+The number is the label, except in three cases:
+
+- a container word is removed: Te Wāhanga, Wāhanga, Te Āpitihanga,
+  Āpitihanga, Part or Schedule;
+- the language labels "Whakaritenga ki te reo Māori" and "Provisions in
+  English" become one shared number;
+- a subsection or paragraph label shown as written with its brackets,
+  "(b)", becomes the bare "b" (see the markup note below).
+
+Labels inside a definition (`def-para`) are kept per definition. Each
+language lists its definitions in its own alphabetical order, so
+definitions are compared in any order, each with its position. Notes,
+history, contents, footnotes and editorial notes are skipped.
+
+`NzLaw/TeReo.lean` defines `Label`, `Label.sound`, `Run` and `labelsMatch`.
+`labelsMatch` holds when:
+
+- both runs are sound: each compared number comes from its label by one of
+  the rules above, so the kernel checks the numbers too, not only Python;
+- the keys outside definitions (depth, tag, number) are equal, in order;
+- the definitions are a permutation of each other (`List.isPerm`).
+
+The file also has eight synthetic theorems:
+
+- container words, definitions in any order, and written brackets all
+  match;
+- brackets that are not written, or on a section, do not match;
+- a swapped order, a number that does not come from its label, and a moved
+  definition do not match.
+
+`NzLaw.lean` imports it, so `lake build` and CI check it: 12 jobs, 11 before.
+
+Each pair whose labels match gets one theorem,
+`labelsMatch pairN_mi pairN_en = true := by decide +kernel`, in a module per
+instrument. The modules carry labels from the corpus. Like the pilot's,
+they are written outside the repository (`tools/tereo_parity.py --lean
+DIR`) and built by `docs/review/tereo_lean.py`.
+
+### Results
+
+| Astra's outcome for the pair | Pairs | Labels match | Match, definitions in another order | No labels | Labels differ | Lean claims |
+|---|---:|---:|---:|---:|---:|---:|
+| same structure | 67 | 49 | 2 | 16 | 0 | 51 |
+| differences in other classes only | 44 | 44 | 0 | 0 | 0 | 44 |
+| numbered-structure differences | 4 | 0 | 0 | 0 | 4 | 0 |
+| **total** | **115** | **93** | **2** | **16** | **4** | **95** |
+
+- **Same structure.** Every one of the 51 same-structure pairs with labels
+  has a claim. The 16 without labels have nothing to claim, so they get no
+  theorem:
+  - 14 pairs in Te Ture Haeata ki Parihaka 2019 (4 language runs of one
+    unlabelled node each, 10 parallel table columns);
+  - Te Arawa Lakes Settlement Act 2006 pair 1;
+  - Whakahau Mātauranga (Te Wānanga o Raukawa) 2023 pair 4.
+- **Other classes.** The 44 pairs whose Astra differences are only in
+  headings, paragraph breaks or empty elements all have matching labels.
+  They get claims too: the claim is about labels only, and their Astra
+  records stay findings.
+- **Labels differ** in exactly Astra's four numbered-structure pairs:
+  - Hineuru Claims Settlement Act 2016, pairs 1 and 2: the English
+    subsections are numbered on from the Māori ones (10 and 16 against 1).
+    Astra calls this a numbering offset.
+  - Whakatōhea Claims Settlement Act 2024, pair 2. In subsection (7), Māori
+    paragraphs (a)–(d) against English (a)–(b), and the English (a) has
+    subparagraphs (i)–(iii). In subsection (11), (a)–(c) against (a)–(b).
+    Astra has 3 records.
+  - Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective
+    Redress Act 2025, pair 4: Māori (a)–(c) against English paragraphs
+    with no labels.
+- **Number rules used.** Container words on 40 labels in 6 pairs (Te Ture mō
+  Te Reo Māori 2016, Te Ture mō te Hararei Tūmatanui o te Kāhui o Matariki
+  2022 and Whakahau Mātauranga 2023, 2 pairs each). The language label on
+  4 labels in 2 pairs. Written brackets on 5 labels in 1 pair.
+- **Definitions in another order.** Te Ture mō Te Reo Māori 2016 pair 1
+  has 24 definitions a side, and Whakahau Mātauranga 2023 pair 1 has 14.
+
+The findings are Astra's 54 difference records, with Astra's classes, and
+the 4 label differences: 58 in all. Each label difference names its first
+differing label.
+
+**A markup note, not a finding.** In Ngāti Tamaoho Claims Settlement Act
+2018 pair 3, the English paragraph labels are written "(b)" to "(f)" with
+`denominator="no"`. The Māori ones are a bare "b" to "f" with
+`denominator="yes"`.
+
+- `docs/review/tereo_labels.py` (`results/review/tereo-labels.json`)
+  counts the labels of the 38 instruments' files and lists this pair's
+  labels as marked up.
+- `denominator="yes"` is on every kind of label: 24,713 paragraphs, 16,322
+  subsections, 4,935 sections, and parts and schedules. All 46,841 are bare
+  ("1", "a"); none is bracketed. The stylesheet supplies the brackets that subsections and
+  paragraphs are published with.
+- These 5 are the only bracketed labels written out with
+  `denominator="no"`. 46 more start with an opening quotation mark, "“(a)",
+  which the rule leaves as they are.
+- So the two runs render alike. The rule's first version had no bracket
+  rule and listed this pair as a label difference. The hand-check of the raw
+  XML showed it is markup only.
+- PCO's stylesheet is not in this repository, and legislation.govt.nz is
+  not fetched. The bracket rule is therefore read from the markup, and it is
+  narrow: written brackets, subsections and paragraphs only.
+
+### Lean build
+
+`docs/review/tereo_lean.py` (`results/corpus/tereo-lean-build.json`):
+
+- It generates the modules again and requires the result to equal the
+  committed `results/corpus/tereo-parity.json`, with every module's sha256.
+- It builds each module with the real `lean` binary and bench_pilot's
+  runner, one process at a time, under the 6,144 MB guard.
+- Result: 35 modules, all rc 0, 95 theorems; peak RSS 401 MB; 12.7 s wall,
+  1.05 s of kernel time. No `sorry`, `axiom` or `native_decide`. Lean
+  4.23.0.
+- Negative controls: the smallest module was compiled twice more with its
+  first English label changed. Once the label and number both changed;
+  once the number alone, so it no longer comes from its label. `decide`
+  refuted both (rc 1).
+
+### Report
+
+The stub is replaced:
+
+- `tools/report.py --parity results/corpus/tereo-parity.json` adds a "Te reo
+  parity" section for the loaded instruments, matched by root id. It has the
+  table above, Astra's classes, the undetermined instruments and the
+  findings, and the summary gains a row (`te_reo_parity_findings`).
+- Without `--parity`, the section says it was not run and where the corpus
+  results are. That is how the fixture report reads.
+
+The corpus summary was regenerated with `--parity`:
+
+- In `results/corpus/report-summary.json`, only the parity section and its
+  summary row differ from item 6's.
+- `report_summary.py` now keeps the parity findings as counts by source and
+  category. The rows are in `tereo-parity.json`.
+
+**Memory.** The corpus report peaks at 6.79 GiB RSS (6.80 GiB without
+`--parity`). Item 3 measured 4.63 GiB. The rise came with item 6's chain
+checks, whose run I did not measure. It is a Python process, not Lean, but
+it is above the 6 GB the Lean runs keep under. It is not fixed in this
+item.
+
+To reproduce (paths outside the repo are the corpus and scratch):
+
+```
+git archive --output=ASTRA.tar 8600dd4 tools    # unpack into ASTRA/
+git show 8600dd4:results/astra/parity.json > PARITY.json
+python3 docs/review/tereo_runs.py ASTRA/tools CORPUS PARITY.json results/corpus/tereo-runs.json --all
+python3 tools/tereo_parity.py results/corpus/tereo-runs.json CORPUS results/corpus/tereo-parity.json
+python3 docs/review/tereo_lean.py results/corpus/tereo-runs.json CORPUS results/corpus/tereo-parity.json WORK results/corpus/tereo-lean-build.json
+python3 tools/report.py CORPUS_NORM --corpus-index IDS.json.gz --parity results/corpus/tereo-parity.json -o REP
+python3 docs/review/report_summary.py REP/report.json results/corpus/report-summary.json
+```
+
+**What I read of Astra's.** I read and ran, unchanged, Astra's
+`tools/verify/parallels.py` and `tools/nzlaw/parity.py` at 8600dd4. I also
+read Astra's `results/astra/parity.json` at 8600dd4. I did not look at
+Astra's E4 (untagged parallel texts).
+
+### Tests
+
+`tests/test_tereo.py` has 10 tests over a synthetic bilingual Act. The
+Act has a Part pair with definitions in another order and a history note;
+a language-label pair with a written "(b)"; an unlabelled pair; a matching
+subsection pair; and a pair whose subsections are in another order. The
+tests cover:
+
+- anchors;
+- number rules;
+- run labels;
+- the four statuses;
+- the Python twin of `labelsMatch` against the Lean examples;
+- the generated Lean;
+- chunking;
+- the tool's summary and findings;
+- the report section, with only the loaded instruments.
+
+`test_pipeline` now expects "not run".
+
+### Gates
+
+- Tests: 189 pass (179 before, 10 new).
+- `lake build`: green, 12 jobs.
+- `bench_pilot.py`, on the final tree: 56 modules, all rc 0, none killed,
+  25 of 25 Acts. 29,645 internal and 2,085 external kernel claims; peak RSS
+  1,617 MB (ITA Part3). The generated Lean files and `Checked.lean` are
+  byte-identical to item 6's run.
+- `docs/review/tereo_lean.py`: 35 modules, 95 theorems, all rc 0; both
+  negative controls refuted.
+
 These are structural checks, not legal advice.

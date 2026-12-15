@@ -174,6 +174,7 @@
   "references_with_findings": 9285,
   "repealed_instrument_refs": 0,
   "repealed_provision_refs": 8548,
+  "te_reo_parity_findings": 58,
   "type_mismatch_refs": 294,
   "unresolved_external": 13269
  },
@@ -636,7 +637,73 @@
   }
  },
  "te_reo_parity": {
-  "status": "stub",
-  "todo": "TODO: for instruments that carry mi-NZ spans, compare structure only (provision counts, order, and headings present in both languages). Māori and English texts may differ in meaning. Nearly all New Zealand legislation is English-only, so this check covers a small set."
+  "astra_classes": {
+   "empty_elements": {
+    "instruments": 5,
+    "records": 8
+   },
+   "headings": {
+    "instruments": 17,
+    "records": 35
+   },
+   "numbered_structure": {
+    "instruments": 3,
+    "records": 6
+   },
+   "paragraph_breaks": {
+    "instruments": 5,
+    "records": 5
+   }
+  },
+  "astra_commit": "8600dd4cdfd788a252f3afd573c1480e14389afe",
+  "instruments": 38,
+  "instruments_in_parity_results": 38,
+  "labels_by_astra_group": {
+   "differences in other classes only": {
+    "labels differ": 0,
+    "labels match": 44,
+    "labels match; definitions in another order": 0,
+    "no labels on either side": 0
+   },
+   "numbered-structure differences": {
+    "labels differ": 4,
+    "labels match": 0,
+    "labels match; definitions in another order": 0,
+    "no labels on either side": 0
+   },
+   "same structure": {
+    "labels differ": 0,
+    "labels match": 49,
+    "labels match; definitions in another order": 2,
+    "no labels on either side": 16
+   }
+  },
+  "lean_claims": {
+   "differences in other classes only": 44,
+   "numbered-structure differences": 0,
+   "same structure": 51
+  },
+  "note": "Pairs of a Māori run and its English run, as Astra's pairing (tools/verify/parallels.py) finds them. Labels are compared, never text: Māori and English texts may differ in meaning. Each pair whose labels match has a Lean claim (`labelsMatch`, NzLaw/TeReo.lean) for the kernel. The findings are Astra's difference records, with Astra's classes, and the pairs whose labels differ.",
+  "pairs": 115,
+  "rule": "Every element with a non-empty label child, in document order, with its depth (labelled ancestors in the run), tag and label (NFC, spaces collapsed). Compared: depth, tag and number. The number is the label, less a container word (Te Wāhanga, Wāhanga, Te Āpitihanga, Āpitihanga, Part, Schedule); a language label (Whakaritenga ki te reo Māori, Provisions in English) is one shared number; and a subsection or paragraph label shown as written (denominator=\"no\") with its brackets, \"(b)\", is the bare \"b\" the stylesheet brackets. Labels inside a definition (def-para) are compared per definition, in any order. Notes, history, contents, footnotes and editorial notes are skipped.",
+  "status": "checked",
+  "undetermined": [
+   {
+    "title": "Public Audit Act 2001",
+    "work_id": "act_public_2001_10"
+   },
+   {
+    "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+    "work_id": "act_public_2017_7"
+   }
+  ],
+  "findings": 58,
+  "findings_by_source_and_category": {
+   "Astra 8600dd4: empty_elements": 8,
+   "Astra 8600dd4: headings": 35,
+   "Astra 8600dd4: numbered_structure": 6,
+   "Astra 8600dd4: paragraph_breaks": 5,
+   "labels: label sequence": 4
+  }
  }
 }

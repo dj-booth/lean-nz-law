@@ -185,4 +185,4 @@ Not checked: notes on a Part or schedule itself (the parser keeps the notes of p
 
 ## Te reo parity
 
-TODO: for instruments that carry mi-NZ spans, compare structure only (provision counts, order, and headings present in both languages). Māori and English texts may differ in meaning. Nearly all New Zealand legislation is English-only, so this check covers a small set.
+Not run for this report. tools/tereo_parity.py checks te reo parity over the corpus (results/corpus/tereo-parity.json); pass --parity with its output to include the loaded instruments. Labels are compared, never text: Māori and English texts may differ in meaning.

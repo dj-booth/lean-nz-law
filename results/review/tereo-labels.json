@@ -1,0 +1,165 @@
+{
+ "notice": "Structural checks only, never legal advice. Labels and counts only.",
+ "files": 38,
+ "census": [
+  {
+   "tag": "label-para",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 24713
+  },
+  {
+   "tag": "subprov",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 16322
+  },
+  {
+   "tag": "prov",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 4935
+  },
+  {
+   "tag": "prov",
+   "denominator": "no",
+   "shape": "bare",
+   "labels": 630
+  },
+  {
+   "tag": "subpart",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 361
+  },
+  {
+   "tag": "part",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 179
+  },
+  {
+   "tag": "schedule",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 170
+  },
+  {
+   "tag": "reprint.note",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 80
+  },
+  {
+   "tag": "head1",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 72
+  },
+  {
+   "tag": "label-para",
+   "denominator": "no",
+   "shape": "quote then bracket",
+   "labels": 46
+  },
+  {
+   "tag": "part",
+   "denominator": "no",
+   "shape": "bare",
+   "labels": 23
+  },
+  {
+   "tag": "schedule",
+   "denominator": "no",
+   "shape": "bare",
+   "labels": 15
+  },
+  {
+   "tag": "schedule.amendments.group1",
+   "denominator": "yes",
+   "shape": "bare",
+   "labels": 9
+  },
+  {
+   "tag": "label-para",
+   "denominator": "no",
+   "shape": "bracketed",
+   "labels": 5
+  }
+ ],
+ "denominator_yes_by_shape": {
+  "bare": 46841
+ },
+ "bracketed_with_denominator_no": 5,
+ "hand_checks": [
+  {
+   "work_id": "act_public_2018_19",
+   "title": "Ngāti Tamaoho Claims Settlement Act 2018",
+   "pair": 3,
+   "mi": [
+    [
+     "label-para",
+     "no",
+     "“(a)"
+    ],
+    [
+     "label-para",
+     "yes",
+     "b"
+    ],
+    [
+     "label-para",
+     "yes",
+     "c"
+    ],
+    [
+     "label-para",
+     "yes",
+     "d"
+    ],
+    [
+     "label-para",
+     "yes",
+     "e"
+    ],
+    [
+     "label-para",
+     "yes",
+     "f"
+    ]
+   ],
+   "en": [
+    [
+     "label-para",
+     "no",
+     "“(a)"
+    ],
+    [
+     "label-para",
+     "no",
+     "(b)"
+    ],
+    [
+     "label-para",
+     "no",
+     "(c)"
+    ],
+    [
+     "label-para",
+     "no",
+     "(d)"
+    ],
+    [
+     "label-para",
+     "no",
+     "(e)"
+    ],
+    [
+     "label-para",
+     "no",
+     "(f)"
+    ]
+   ]
+  }
+ ]
+}

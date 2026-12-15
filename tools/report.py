@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -28,10 +29,16 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="also write internal diagnostics (not findings) to this directory",
     )
+    parser.add_argument(
+        "--parity",
+        type=Path,
+        help="te reo parity results from tools/tereo_parity.py; adds the loaded instruments' pairs",
+    )
     args = parser.parse_args(argv)
     instruments = load_instruments(args.source)
     corpus = CorpusIds.load(args.corpus_index) if args.corpus_index else None
-    json_path, md_path = write_report(instruments, args.out, corpus)
+    parity = json.loads(args.parity.read_text(encoding="utf-8")) if args.parity else None
+    json_path, md_path = write_report(instruments, args.out, corpus, parity)
     print(json_path)
     print(md_path)
     if args.diagnostics:

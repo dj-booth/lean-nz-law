@@ -156,8 +156,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(report["amendment_chains"]["links"], 1)
         self.assertIn("Not checked: notes on a Part or schedule itself", report["amendment_chains"]["todo"])
         self.assertEqual(report["amendment_chains"]["chain_checks"]["notes"], 1)
-        self.assertEqual(report["te_reo_parity"]["status"], "stub")
-        self.assertIn("TODO", report["te_reo_parity"]["todo"])
+        # Te reo parity runs over the corpus (AUDIT-5 item 7); a report
+        # without its results says so.
+        self.assertEqual(report["te_reo_parity"]["status"], "not run")
+        self.assertIn("tools/tereo_parity.py", report["te_reo_parity"]["note"])
+        self.assertNotIn("te_reo_parity_findings", report["summary"])
         for other in documents:
             if other["id"] == "DLM-SYN-HOST":
                 continue
