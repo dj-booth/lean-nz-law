@@ -47,6 +47,25 @@ done
 python3 -B tools/verify/round5.py "$C" "$P" --archives "$T" --check
 ```
 
+## E2 · Per-Act Lean memory
+
+| Revision | ITA MiB | RMA MiB | Successful | ITA declarations | Internal / external |
+|---|---:|---:|---:|---:|---:|
+| [bb6f038](../../results/astra/memory-bb6f038.json) | 3,040 | 1,804 | 25/25 | 136 | 10,786 / 125 |
+| [c88297e](../../results/astra/memory-c88297e.json) | 3,169 | 1,892 | 25/25 | 136 | 10,786 / 125 |
+| [1edf99b](../../results/astra/memory-1edf99b.json) | 3,723 | 2,169 | 25/25 | 136 | 10,786 / 168 |
+
+The historical ITA/RMA measurements were 5,758/2,245 and 5,771/2,446 MB. This macOS arm64 replay reproduced the successful builds with lower RSS. All modules run serially with Lean 4.23.0, including data dependencies. On this machine `/usr/bin/time -l` cannot query kern.clockrate. A child inside the timed command measures the Lean process directly with wait4. The JSON stores its exit status and peak bytes. Linux uses `time -v` and converts KiB to bytes. Measurements vary between runs.
+
+The 6 GiB guard uses Lean’s 6,144 MiB allocation option and a measured RSS check. A peak over 4 GiB is reported before the split. Multiple imported ITA check modules activate enforcement automatically. Pass `--split-done` after a declaration to require the split too. No split exists at these revisions. Synthetic tests check that moving declarations among modules preserves the sorted digest and changing a claim breaks it. The measured builds compare every ITA declaration and reference count against unsplit c88297e or, after the Act citation change, 1177a5c. Cross-platform memory and a real split remain unverified.
+
+```sh
+for rev in bb6f038 c88297e 1edf99b
+do
+    python3 -B tools/verify/memory.py "$rev" "$P" --archives "$T"
+done
+```
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.

@@ -1,0 +1,186 @@
+"""Measure generated pilot modules in dependency order. Structural checks only, not legal advice."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from verify.archives import PINS, extract, revision
+from verify.corpus import NOTICE, dump
+from verify.review import python
+
+MIB = 1024 * 1024
+ITA = "Dlm1512300"
+GUARD, TARGET = 6144 * MIB, 4096 * MIB
+DARWIN = sys.platform == "darwin"
+TIME = ["/usr/bin/time", "-l" if DARWIN else "-v"]
+# When macOS denies time's sysctl, it exits 1 even after successful Lean.
+# Have its immediate child collect the direct Lean process's rusage.
+HELPER = """
+import os,subprocess,sys
+proc=subprocess.Popen(sys.argv[1:])
+_,status,rusage=os.wait4(proc.pid,0)
+proc.returncode=os.waitstatus_to_exitcode(status)
+print('lean-usage',proc.returncode,rusage.ru_maxrss,flush=True)
+"""
+
+
+def rss(output, darwin):
+    pattern = (r"(\d+)\s+maximum resident set size" if darwin else
+               r"Maximum resident set size \(kbytes\):\s*(\d+)")
+    m = re.search(pattern, output)
+    if not m:
+        raise ValueError("No peak RSS in time output")
+    return int(m[1]) * (1 if darwin else 1024)
+
+
+def time_lean(folder, lean, path, fallback):
+    args = [str(lean), "-M6144", "--root=.", "-o", str(path.with_suffix(".olean")), str(path)]
+    command = TIME + ([sys.executable, "-IB", "-c", HELPER] if fallback else []) + args
+    proc = subprocess.run(command, cwd=folder, capture_output=True, timeout=1800, text=True,
+                          env={"LEAN_PATH": ".", "LC_ALL": "C"})
+    if fallback:
+        rc, peak = map(int, re.findall(r"lean-usage (-?\d+) (\d+)", proc.stdout)[-1])
+    else:
+        rc, peak = proc.returncode, rss(proc.stderr, DARWIN)
+    if peak <= 0:
+        raise ValueError("Invalid RSS")
+    return dict(file=path.as_posix(), rc=rc, peak_rss_bytes=peak)
+
+
+def signature(sources):
+    # Reordering declaration blocks between files is harmless. Compare the
+    # actual declarations (including theorem statements and proof bodies).
+    declarations, counts = {}, {"IntRef": 0, "ExtRef": 0}
+    for text in sources:
+        current = None
+        for line in text.splitlines():
+            found = re.match(r"^(?:def|theorem|abbrev|lemma|opaque)\s+(\S+)", line)
+            if found:
+                current = found[1]
+                if current in declarations:
+                    raise ValueError("Duplicate declaration " + current)
+                declarations[current] = []
+            if current and line.strip() and not line.startswith(("--", "import ", "open ", "set_option ")):
+                declarations[current].append(line.rstrip())
+            match = re.match(r"\s*(IntRef|ExtRef)\.mk ", line)
+            if match:
+                counts[match[1]] += 1
+    if not declarations:
+        raise ValueError("No generated declarations")
+    digest = hashlib.sha256(json.dumps(declarations, sort_keys=True).encode()).hexdigest()
+    return dict(declarations=len(declarations), sha256=digest, references=counts)
+
+
+def generate(folder, pilot):
+    python(folder, "tools/ingest.py", pilot.resolve(), "--classification", "pco", "-o", "norm")
+    python(folder, "tools/generate.py", "norm", "-o", ".")
+    modules = {}
+    for path in sorted(pilot.glob("*.xml")):
+        root = ET.parse(path).getroot()
+        ident = root.attrib["id"]
+        module = "".join(x.capitalize() for x in re.findall("[a-zA-Z0-9]+", ident))
+        modules[module] = dict(id=ident, title=" ".join("".join(root.find("cover/title").itertext()).split()))
+    if len(modules) != 25 or ITA not in modules:
+        raise ValueError("Need the 25 pilot Acts")
+    return modules
+
+
+def dependencies(folder, module):
+    """Include all split check imports, in topological order, once per Act."""
+    paths = {}
+    def visit(name):
+        if name in paths:
+            if paths[name] is None:
+                raise ValueError("Check import cycle")
+            return
+        paths[name] = None
+        path = Path(*name.split(".")).with_suffix(".lean")
+        source = (folder / path).read_text()
+        for dep in re.findall(r"^import (Gen\.(?!Data\.)[\w.]+)", source, re.M):
+            visit(dep)
+        del paths[name]
+        paths[name] = path
+    visit("Gen.Check." + module)
+    return list(paths.values())
+
+
+def fingerprint(folder):
+    paths = [Path("Gen/Data") / (ITA + ".lean"), *dependencies(folder, ITA)]
+    return signature((folder / p).read_text() for p in paths)
+
+
+def passed(acts, split):
+    return all(row["rc"] == 0 and 0 < row["peak_rss_bytes"] <= (TARGET if split else GUARD)
+               for row in acts.values())
+
+
+def measure(rev, pilot, archives, ref, split):
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        trees = extract(ROOT, dest, list(dict.fromkeys((rev, ref))), archives)
+        folder, baseline = dest / rev[:7], dest / ref[:7]
+        acts = generate(folder, pilot)
+        if baseline != folder:
+            generate(baseline, pilot)
+        actual, control = fingerprint(folder), fingerprint(baseline)
+        if len(dependencies(baseline, ITA)) != 1 or actual != control:
+            raise ValueError(f"ITA comparison failed {actual} vs {control}")
+        split_count = len(dependencies(folder, ITA))
+        if split and split_count == 1:
+            raise ValueError("Declared split has no imported check shards")
+        split = split or split_count > 1
+        toolchain = (folder / "lean-toolchain").read_text().strip().replace("/", "--").replace(":", "---")
+        lean = Path.home() / ".elan/toolchains" / toolchain / "bin/lean"
+        probe = subprocess.run(TIME + ["/usr/bin/true"], capture_output=True, text=True)
+        fallback = DARWIN and "sysctl" in probe.stderr and probe.returncode != 0
+        if not fallback:
+            rss(probe.stderr, DARWIN)
+
+        def run(path):
+            return time_lean(folder, lean, path, fallback)
+        basic = run(Path("NzLaw/Basic.lean"))
+        if basic["rc"]:
+            raise ValueError("Could not compile NzLaw.Basic")
+        for module, row in acts.items():
+            row["data"] = run(Path("Gen/Data") / (module + ".lean"))
+        for module, row in acts.items():
+            row["checks"] = [run(p) for p in dependencies(folder, module)]
+            parts = [row["data"], *row["checks"]]
+            row["peak_rss_bytes"] = max(p["peak_rss_bytes"] for p in parts)
+            row["rc"] = next((p["rc"] for p in parts if p["rc"]), 0)
+            print(module, row["rc"], round(row["peak_rss_bytes"]/MIB), "MiB", flush=True)
+        return dict(trees=trees, revision=rev, unsplit=ref, split_done=split, ita_check_modules=split_count,
+                    ita_equivalent=True, ita=actual, guard_bytes=GUARD, target_bytes=TARGET,
+                    measurement="time -l with wait4 (sysctl denied)" if fallback else " ".join(TIME),
+                    basic=basic, acts=acts, successful=sum(r["rc"] == 0 for r in acts.values()),
+                    over_target=[m for m, r in acts.items() if r["peak_rss_bytes"] > TARGET])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("revision", type=revision)
+    ap.add_argument("pilot", type=Path)
+    ap.add_argument("--unsplit", type=revision, help="pinned control from the same generation of claims")
+    ap.add_argument("--archives", type=Path)
+    ap.add_argument("--split-done", action="store_true", help="require a split and enforce 4 GiB")
+    args = ap.parse_args()
+    earlier = list(PINS).index(args.revision) < list(PINS).index(revision("1177a5c"))
+    ref = args.unsplit or revision("c88297e" if earlier else "1177a5c")
+    report = measure(args.revision, args.pilot, args.archives, ref, args.split_done)
+    target = ROOT / f"results/astra/memory-{args.revision[:7]}.json"
+    dump(target, report)
+    print(NOTICE, report["successful"], "successful,", len(report["over_target"]), "over target")
+    if not passed(report["acts"], report["split_done"]):
+        raise SystemExit("Lean failed or exceeded the active guard")
+
+
+if __name__ == "__main__":
+    main()
