@@ -1167,16 +1167,32 @@ REFERENCE_KIND_NOTES = {
 CROSS_REFERENCE_KINDS = ("intref", "extref", "leg-title")
 
 
+# Counts are given two ways (AUDIT-4 item 7): over all host sites, and over
+# live sites only, leaving out a reference whose citing site is inside a
+# repealed or expired provision or schedule. A not-yet-in-force site counts
+# as live. Astra's pilot counts use the same split.
+INACTIVE_SITES = frozenset({"repealed", "expired"})
+
+
+def live_site(item: dict) -> bool:
+    """True unless the reference (or a row about one) cites from repealed or
+    expired text."""
+
+    return item.get("site_status", "live") not in INACTIVE_SITES
+
+
 def reference_counts(instruments: list[dict]) -> dict:
-    """References read, by element kind: host and all, and what each kind is."""
+    """References read, by element kind: host and all, host from live sites
+    only, and what each kind is."""
 
     by_kind: dict[str, dict] = {}
     for instrument in instruments:
         for ref in instrument["refs"]:
-            entry = by_kind.setdefault(ref["kind"], {"host": 0, "all": 0})
+            entry = by_kind.setdefault(ref["kind"], {"host": 0, "host_live_site": 0, "all": 0})
             entry["all"] += 1
             if ref["host"]:
                 entry["host"] += 1
+                entry["host_live_site"] += live_site(ref)
     for kind, entry in by_kind.items():
         role, checked = REFERENCE_KIND_NOTES.get(kind, ("unknown", "not checked"))
         entry["role"] = role
@@ -1184,6 +1200,9 @@ def reference_counts(instruments: list[dict]) -> dict:
     return {
         "by_kind": dict(sorted(by_kind.items())),
         "host_cross_references": sum(by_kind.get(kind, {}).get("host", 0) for kind in CROSS_REFERENCE_KINDS),
+        "host_cross_references_live_site": sum(
+            by_kind.get(kind, {}).get("host_live_site", 0) for kind in CROSS_REFERENCE_KINDS
+        ),
     }
 
 
@@ -1198,11 +1217,44 @@ REFERENCE_FINDINGS = (
 )
 
 
+SITE_COUNTED_LISTS = REFERENCE_FINDINGS + ("external_unverified_refs", "defined_term_faults", "amendment_faults")
+
+
+def _live_site_counts(lists: dict) -> dict:
+    """The summary's reference counts, over rows that cite from live sites
+    only (``live_site``): per list, each reference once, by reference
+    kind, unverified by reason, and unresolved."""
+
+    keep = {name: [row for row in lists.get(name, []) if live_site(row)] for name in SITE_COUNTED_LISTS}
+    counts: dict = {name: len(rows) for name, rows in keep.items()}
+    counts["references_with_findings"] = len(
+        {(row["instrument_id"], row["ref_index"]) for name in REFERENCE_FINDINGS for row in keep[name]}
+    )
+    by_scope: dict[str, dict[str, int]] = {}
+    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
+        scopes: dict[str, int] = {}
+        for row in keep[name]:
+            scopes[row["scope"]] = scopes.get(row["scope"], 0) + 1
+        by_scope[name] = dict(sorted(scopes.items()))
+    counts["by_reference_kind"] = by_scope
+    reasons = {reason: 0 for reason in UNVERIFIED_REASONS}
+    for row in keep["external_unverified_refs"]:
+        reasons[row["reason"]] = reasons.get(row["reason"], 0) + 1
+    counts["external_unverified_by_reason"] = reasons
+    counts["unresolved_external"] = sum(1 for row in keep["external_unverified_refs"] if row.get("unresolved"))
+    term_reasons: dict[str, int] = {}
+    for row in keep["defined_term_faults"]:
+        term_reasons[row["reason"]] = term_reasons.get(row["reason"], 0) + 1
+    counts["defined_term_faults_by_reason"] = dict(sorted(term_reasons.items()))
+    return counts
+
+
 def summary(lists: dict) -> dict:
     """Counts per list, and references counted once across the finding lists.
 
     A reference can be on two lists (an extref into its own instrument
     whose target is repealed). ``references_with_findings`` counts it once.
+    ``live_sites`` gives the same counts over live citing sites only.
     """
 
     counts = {name: len(lists[name]) for name in REFERENCE_FINDINGS + ("external_unverified_refs",)}
@@ -1245,6 +1297,8 @@ def summary(lists: dict) -> dict:
         reasons[row["reason"]] = reasons.get(row["reason"], 0) + 1
     counts["external_unverified_by_reason"] = reasons
     counts["unresolved_external"] = sum(1 for row in lists["external_unverified_refs"] if row.get("unresolved"))
+    # The same counts over live sites only (AUDIT-4 item 7).
+    counts["live_sites"] = _live_site_counts(lists)
     counts["host_id_clashes"] = sum(1 for row in lists.get("shared_ids", []) if row["decision"].startswith("clash"))
     counts["duplicate_labels"] = len(lists["duplicate_labels"])
     kinds = {kind: 0 for kind in DUPLICATE_KINDS}

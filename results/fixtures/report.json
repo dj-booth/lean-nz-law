@@ -115,22 +115,26 @@
         "all": 1,
         "checked": "in history notes, never host text; checked against the note's instrument identifier (report only)",
         "host": 0,
+        "host_live_site": 0,
         "role": "history link"
       },
       "extref": {
         "all": 5,
         "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
         "host": 5,
+        "host_live_site": 5,
         "role": "cross-reference"
       },
       "intref": {
         "all": 12,
         "checked": "checked against the citing instrument's host targets",
         "host": 7,
+        "host_live_site": 7,
         "role": "cross-reference"
       }
     },
-    "host_cross_references": 12
+    "host_cross_references": 12,
+    "host_cross_references_live_site": 12
   },
   "repealed_instrument_refs": [
     {
@@ -235,6 +239,43 @@
     },
     "external_unverified_refs": 1,
     "host_id_clashes": 0,
+    "live_sites": {
+      "amendment_faults": 0,
+      "by_reference_kind": {
+        "dangling_refs": {
+          "external": 1,
+          "internal": 2
+        },
+        "expired_provision_refs": {},
+        "external_unverified_refs": {
+          "external": 1
+        },
+        "repealed_instrument_refs": {
+          "external": 1
+        },
+        "repealed_provision_refs": {
+          "external": 1,
+          "internal": 1
+        },
+        "type_mismatch_refs": {}
+      },
+      "dangling_refs": 3,
+      "defined_term_faults": 0,
+      "defined_term_faults_by_reason": {},
+      "expired_provision_refs": 0,
+      "external_unverified_by_reason": {
+        "target id in an unloaded corpus instrument": 0,
+        "target id is a host target of several instruments": 0,
+        "target id nowhere in the corpus": 1,
+        "web address, not a legislation id": 0
+      },
+      "external_unverified_refs": 1,
+      "references_with_findings": 6,
+      "repealed_instrument_refs": 1,
+      "repealed_provision_refs": 2,
+      "type_mismatch_refs": 0,
+      "unresolved_external": 0
+    },
     "references_with_findings": 6,
     "repealed_instrument_refs": 1,
     "repealed_provision_refs": 2,

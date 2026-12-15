@@ -13,6 +13,10 @@ Sections are added as pieces land. Each section gives before/after counts,
 the commands that were run, their real output, what is verified and what is
 not, and open questions.
 
+Counts are over all host sites unless a table says otherwise. The current
+pilot counts both ways (all host sites, and live sites only), next to
+Astra's, are under "AUDIT-4 item 7" near the end.
+
 ## Item 2 (AUDIT-2 item 2): Lean scaling
 
 ### Result
@@ -1398,3 +1402,91 @@ three misses among them.
 
 Tests: 70/70. The fixture report gains the unverified site-status row and
 the shared-id sentence; nothing else changed.
+
+## AUDIT-4 item 7: every count two ways
+
+### What changed
+
+- **Report.** `summary.live_sites` repeats the summary's reference counts
+  over live sites only: a reference whose citing site is inside a
+  repealed or expired provision or schedule is left out (a
+  not-yet-in-force site counts as live). It covers the five finding
+  lists, the references on any of them (each once), the unverified list
+  with its reasons and unresolved rows, defined-term link faults (with
+  reasons) and amendment link faults, each also by reference kind.
+  `reference_counts.by_kind` has `host_live_site` next to `host` and
+  `all`, and `host_cross_references_live_site` sits next to
+  `host_cross_references`.
+- **report.md.** The summary table has two columns, "All host sites" and
+  "Live sites only". The by-kind table gives "all / live" in each cell,
+  and the references-read table has a "Host, live sites only" column.
+  Duplicate labels and duplicate ids are about provisions, not citing
+  sites, so they have no live-site column. Their kinds already say which
+  groups are live.
+- **`docs/review/counts_both_ways.py`** prints the table below from a
+  `report.json`. Given Astra's review JSON, it prints Astra's own counts
+  beside it.
+
+Earlier sections of this file count all host sites unless a table says
+otherwise. The table below is the current pilot, both ways.
+
+### 25 pilot Acts, both ways, with Astra
+
+```
+python3 docs/review/counts_both_ways.py <report.json> <astra results/astra/review-claude-fcf050a.json at 8600dd4>
+```
+
+The report is `tools/report.py` on the pilot's normalized JSON, with the
+full corpus index. Astra's columns are its own counts at 8600dd4
+(`totals.astra_all` and `totals.astra`). "—" means that Astra does not
+count it.
+
+| Count | Claude, all host sites | Claude, live sites only | Astra, all | Astra, live |
+|---|---:|---:|---:|---:|
+| host `intref` | 29,645 | 29,598 | 29,645 | 29,598 |
+| host `extref` | 6,642 | 6,595 | 6,640 | 6,593 |
+| host `leg-title` (Act citations) | 2,914 | 2,912 | 2,914 | 2,912 |
+| host `pageref` (navigation) | 101 | 101 | 101 | 101 |
+| dangling | 1 | 1 | 1 | 1 |
+| repealed provision | 276 | 261 | 276 | 261 |
+| expired provision | 7 | 6 | 7 | 6 |
+| repealed instrument | 0 | 0 | — | — |
+| type mismatch | 8 | 8 | 8 | 8 |
+| references on any finding list, once | 292 | 276 | — | — |
+| unverified `extref` | 5,190 | 5,148 | 5,190 | 5,148 |
+| … in a corpus instrument not loaded | 4,425 | 4,384 | 4,425 | 4,384 |
+| … … whose element there is repealed | 151 | 150 | 158 | 157 |
+| … … whose element there is expired | 1 | 1 | 1 | 1 |
+| … nowhere in the corpus | 736 | 735 | 736 | 735 |
+| … … named by a history link | 4 | 4 | 4 | 4 |
+| … … unresolved | 732 | 731 | 732 | 731 |
+| … web address | 29 | 29 | 29 | 29 |
+| … clash | 0 | 0 | 0 | 0 |
+| unverified Act citations | 2,281 | 2,279 | — | — |
+| defined-term link faults | 63 | 63 | — | — |
+| amendment link faults | 7 | 7 | — | — |
+
+Two differences, both explained:
+
+- **`extref` 6,642 against 6,640.** Astra leaves out the two front-matter
+  extrefs that Claude counts as host references (Astra's `front` total
+  is 2, both live).
+- **Unloaded and repealed, 151 against 158.** For 74 of the 4,425
+  unloaded rows, the holder's copy is in markup Claude's parser refuses
+  (class `unparsed`, fail-closed under AUDIT-3 item 7), so Claude does
+  not read its status. A plain scan of those 74 elements (scratch script,
+  own or inherited `deletion-status`) finds 67 live, 6 repealed and 1
+  revoked. 151 + 7 = 158, Astra's count; the 7 are Resource Management
+  Act and Property Law Act references into the 1959, 1969 and 1970
+  Acts, and an Inland Revenue (2021/246) Part.
+
+Every other count agrees exactly, both ways.
+
+### Tests
+
+`test_references_outside_labelled_provisions_are_host_at_their_container`
+now also checks both ways. Schedule 2 is repealed, so its intref drops
+out of the live-site host count (3 of 4) and of the live-site
+repealed-provision count (1 of 2). The fixture report gains the new
+columns; its counts are the same both ways, since no fixture reference
+cites from repealed text. Tests: 70/70.

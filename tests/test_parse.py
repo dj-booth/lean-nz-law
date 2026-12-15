@@ -886,6 +886,15 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(counts["by_kind"]["pageref"]["host"], 1)
         self.assertEqual(counts["by_kind"]["pageref"]["role"], "navigation")
         self.assertEqual(counts["host_cross_references"], 4)
+        # AUDIT-4 item 7: every count also over live sites only. Schedule 2
+        # is repealed, so its empowering provision's intref is left out.
+        self.assertEqual(counts["by_kind"]["intref"]["host_live_site"], 3)
+        self.assertEqual(counts["host_cross_references_live_site"], 3)
+        live = faults["summary"]["live_sites"]
+        self.assertEqual((live["repealed_provision_refs"], faults["summary"]["repealed_provision_refs"]), (1, 2))
+        self.assertEqual(live["dangling_refs"], 1)
+        self.assertEqual(live["references_with_findings"], 2)
+        self.assertEqual(live["by_reference_kind"]["repealed_provision_refs"], {"internal": 1})
 
 
 if __name__ == "__main__":

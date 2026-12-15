@@ -9,42 +9,46 @@ modules ask the kernel to check. An empty list is a pass for that check.
 
 ## Summary
 
-| List | Count |
-|---|---|
-| Dangling references | 3 |
-| References to repealed provisions | 2 |
-| References to expired provisions | 0 |
-| References to repealed instruments | 1 |
-| Reference element type mismatches | 0 |
-| References on any list above, each counted once | 6 |
-| References the loaded corpus cannot check (not findings) | 1 |
-| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 |
-| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 |
-| &nbsp;&nbsp;of which: web address, not a legislation id | 0 |
-| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 |
-| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 |
-| Defined-term links that miss or reach a repealed or expired definition | 0 |
-| Amendment links that contradict their history note | 0 |
-| Duplicate provision labels | 1 |
-| &nbsp;&nbsp;of which: live | 1 |
-| &nbsp;&nbsp;of which: reused-after-repeal | 0 |
-| &nbsp;&nbsp;of which: all-repealed | 0 |
-| &nbsp;&nbsp;of which: parallel-text | 0 |
-| &nbsp;&nbsp;of which: alternatives | 0 |
-| &nbsp;&nbsp;of which: note-mark | 0 |
-| &nbsp;&nbsp;of which: unlabelled | 0 |
-| Duplicate ids | 0 |
+Each count is given over all host sites, and over live sites only: without the references
+that cite from inside a repealed or expired provision or schedule.
+
+| List | All host sites | Live sites only |
+|---|---|---|
+| Dangling references | 3 | 3 |
+| References to repealed provisions | 2 | 2 |
+| References to expired provisions | 0 | 0 |
+| References to repealed instruments | 1 | 1 |
+| Reference element type mismatches | 0 | 0 |
+| References on any list above, each counted once | 6 | 6 |
+| References the loaded corpus cannot check (not findings) | 1 | 1 |
+| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 | 0 |
+| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 | 1 |
+| &nbsp;&nbsp;of which: web address, not a legislation id | 0 | 0 |
+| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |
+| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |
+| Defined-term links that miss or reach a repealed or expired definition | 0 | 0 |
+| Amendment links that contradict their history note | 0 | 0 |
+| Duplicate provision labels | 1 | — |
+| &nbsp;&nbsp;of which: live | 1 | — |
+| &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |
+| &nbsp;&nbsp;of which: all-repealed | 0 | — |
+| &nbsp;&nbsp;of which: parallel-text | 0 | — |
+| &nbsp;&nbsp;of which: alternatives | 0 | — |
+| &nbsp;&nbsp;of which: note-mark | 0 | — |
+| &nbsp;&nbsp;of which: unlabelled | 0 | — |
+| Duplicate ids | 0 | — |
 
 Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).
+Each cell: all host sites / live sites only.
 
 | List | external | internal |
 |---|---|---|
-| Dangling references | 1 | 2 |
-| References to repealed provisions | 1 | 1 |
-| References to expired provisions | 0 | 0 |
-| References to repealed instruments | 1 | 0 |
-| Reference element type mismatches | 0 | 0 |
-| References the loaded corpus cannot check (not findings) | 1 | 0 |
+| Dangling references | 1 / 1 | 2 / 2 |
+| References to repealed provisions | 1 / 1 | 1 / 1 |
+| References to expired provisions | 0 / 0 | 0 / 0 |
+| References to repealed instruments | 1 / 1 | 0 / 0 |
+| Reference element type mismatches | 0 / 0 | 0 / 0 |
+| References the loaded corpus cannot check (not findings) | 1 / 1 | 0 / 0 |
 
 Rows by the status of the citing site. A reference from inside a repealed or
 expired provision or schedule is an artefact of that repeal more often than a
@@ -64,13 +68,13 @@ drafting slip.
 Finding counts depend on which references are host text, so they are
 stated with these counts.
 
-| Element | Host | All | What it is | Checked |
-|---|---|---|---|---|
-| `amending-provision` | 0 | 1 | history link | in history notes, never host text; checked against the note's instrument identifier (report only) |
-| `extref` | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
-| `intref` | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
+| Element | Host | Host, live sites only | All | What it is | Checked |
+|---|---|---|---|---|---|
+| `amending-provision` | 0 | 0 | 1 | history link | in history notes, never host text; checked against the note's instrument identifier (report only) |
+| `extref` | 5 | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
+| `intref` | 7 | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
 
-Host cross-references (`intref`, `extref`, `leg-title`): 12.
+Host cross-references (`intref`, `extref`, `leg-title`): 12 (12 from live sites).
 
 ## Dangling references
 

@@ -283,29 +283,49 @@ def _corpus_scope(corpus: dict | None, shared: list[dict] | None = None, clashes
 
 
 def _summary(counts: dict) -> list[str]:
-    lines = ["## Summary", "", "| List | Count |", "|---|---|"]
+    # Every count two ways (AUDIT-4 item 7): all host sites, and live sites
+    # only. Duplicate labels and ids are about provisions, not citing sites:
+    # their kinds say which are live.
+    live = counts.get("live_sites", {})
+
+    def both(label: str, number: int, live_number) -> str:
+        return f"| {label} | {number} | {'—' if live_number is None else live_number} |"
+
+    lines = [
+        "## Summary",
+        "",
+        "Each count is given over all host sites, and over live sites only: without the references",
+        "that cite from inside a repealed or expired provision or schedule.",
+        "",
+        "| List | All host sites | Live sites only |",
+        "|---|---|---|",
+    ]
     for key, label in SUMMARY_ROWS:
-        lines.append(f"| {label} | {counts[key]} |")
+        lines.append(both(label, counts[key], live.get(key)))
         if key == "external_unverified_refs" and "external_unverified_by_reason" in counts:
+            live_reasons = live.get("external_unverified_by_reason", {})
             for reason, number in counts["external_unverified_by_reason"].items():
-                lines.append(f"| &nbsp;&nbsp;of which: {reason} | {number} |")
-            lines.append(
-                f"| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) "
-                f"| {counts['unresolved_external']} |"
-            )
+                lines.append(both(f"&nbsp;&nbsp;of which: {reason}", number,
+                                  live_reasons.get(reason) if live else None))
+            lines.append(both("&nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved)",
+                              counts["unresolved_external"], live.get("unresolved_external")))
         if key == "defined_term_faults" and counts.get("defined_term_faults_by_reason"):
+            live_reasons = live.get("defined_term_faults_by_reason", {})
             for reason, number in counts["defined_term_faults_by_reason"].items():
-                lines.append(f"| &nbsp;&nbsp;of which: {reason} | {number} |")
+                lines.append(both(f"&nbsp;&nbsp;of which: {reason}", number,
+                                  live_reasons.get(reason, 0) if live else None))
         if key == "duplicate_labels" and "duplicate_labels_by_kind" in counts:
             for kind, number in counts["duplicate_labels_by_kind"].items():
-                lines.append(f"| &nbsp;&nbsp;of which: {kind} | {number} |")
+                lines.append(both(f"&nbsp;&nbsp;of which: {kind}", number, None))
     lines.append("")
     by_kind = counts.get("by_reference_kind")
     if by_kind and any(by_kind.values()):
+        live_kind = live.get("by_reference_kind", {})
         scopes = sorted({scope for rows in by_kind.values() for scope in rows})
         lines.extend(
             [
                 "Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).",
+                "Each cell: all host sites / live sites only.",
                 "",
                 "| List | " + " | ".join(scopes) + " |",
                 "|---|" + "---|" * len(scopes),
@@ -313,7 +333,12 @@ def _summary(counts: dict) -> list[str]:
         )
         for key, label in SUMMARY_ROWS:
             if key in by_kind:
-                lines.append(f"| {label} | " + " | ".join(str(by_kind[key].get(scope, 0)) for scope in scopes) + " |")
+                cells = [
+                    f"{by_kind[key].get(scope, 0)} / {live_kind[key].get(scope, 0)}" if key in live_kind
+                    else str(by_kind[key].get(scope, 0))
+                    for scope in scopes
+                ]
+                lines.append(f"| {label} | " + " | ".join(cells) + " |")
         lines.append("")
     by_site = counts.get("by_site_status")
     if by_site:
@@ -344,15 +369,20 @@ def _reference_counts(counts: dict) -> list[str]:
         "Finding counts depend on which references are host text, so they are",
         "stated with these counts.",
         "",
-        "| Element | Host | All | What it is | Checked |",
-        "|---|---|---|---|---|",
+        "| Element | Host | Host, live sites only | All | What it is | Checked |",
+        "|---|---|---|---|---|---|",
     ]
     for kind, entry in counts["by_kind"].items():
-        lines.append(f"| `{kind}` | {entry['host']} | {entry['all']} | {entry['role']} | {entry['checked']} |")
+        lines.append(
+            f"| `{kind}` | {entry['host']} | {entry.get('host_live_site', '—')} | {entry['all']} | {entry['role']} "
+            f"| {entry['checked']} |"
+        )
+    live = counts.get("host_cross_references_live_site")
     lines.extend(
         [
             "",
-            f"Host cross-references (`intref`, `extref`, `leg-title`): {counts['host_cross_references']}.",
+            f"Host cross-references (`intref`, `extref`, `leg-title`): {counts['host_cross_references']}"
+            + (f" ({live} from live sites)." if live is not None else "."),
             "",
         ]
     )
