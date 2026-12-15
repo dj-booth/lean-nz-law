@@ -9,7 +9,7 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify.corpus import NOTICE
-from verify.extract_compare import ACCEPTANCE, CLASSES, DISAGREEMENT, UNKNOWN, cause_counts, compare
+from verify.extract_compare import ACCEPTANCE, DISAGREEMENT, UNKNOWN, cause_counts, classes, compare
 from verify.extract_io import Shards, metadata, read_rows
 
 
@@ -29,7 +29,11 @@ def inject(rows):
     drop = {"id", "note", "ref", "provision"}
     extra = drop.copy()
     first = None
-    yield next(rows)
+    header = next(rows)
+    if header["version"] == 2:
+        for kind in ("ref", "provision"):
+            edits[kind].append(("non_operative", None))
+    yield header
     for (filename, kind), group in groupby(rows, lambda r: (r["file"], r["type"])):
         if first is None:
             first = filename
@@ -42,8 +46,15 @@ def inject(rows):
                 drop.remove(kind)
                 continue
             if edits[kind]:
-                key, value = edits[kind].pop(0)
-                yield dict(row, **{key: not row[key] if key == "host" else value})
+                key, value = edits[kind][0]
+                if key in ("host", "non_operative"):
+                    other = "non_operative" if key == "host" else "host"
+                    if row.get(other):
+                        yield row
+                        continue
+                    value = not row[key]
+                edits[kind].pop(0)
+                yield dict(row, **{key: value})
             else:
                 yield row
         if kind in extra:
@@ -64,7 +75,7 @@ def control(source):
             writer.add(row)
         writer.finish({})
         result = compare(folder / "copy", source, folder / "diff")
-    expected = Counter(dict.fromkeys(CLASSES, 1))
+    expected = Counter(dict.fromkeys(classes(result["astra"]["version"]), 1))
     expected[UNKNOWN] = 0
     if result["counts_all"] != expected:
         raise ValueError("Injected changes were not isolated")
@@ -85,7 +96,7 @@ def control(source):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("extract", type=Path)
-    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct"))
+    ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-direct-v2"))
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     result = control(args.extract)

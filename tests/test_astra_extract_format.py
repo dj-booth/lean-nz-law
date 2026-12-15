@@ -1,4 +1,4 @@
-"""Check the v1 contract on each input before attributing any differences."""
+"""Check the versioned contract on each input before attributing any differences."""
 import json
 from pathlib import Path
 import sys
@@ -108,11 +108,50 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(result["cause_by_class"]["ref host differs"]["true-disagreement"], 2 - expected)
             self.assertEqual(compare(left, right, self.out)["cause"]["scope-choice"], 0)
 
+    def test_v2_contract_and_independent_flag_difference(self):
+        left, right = self.folder / "a", self.folder / "b"
+        ref = dict(type="ref", file="a.xml", ordinal=1, kind="intref", href=None,
+                   site_id=None, ref_id=None, site_status="live", host=False)
+        prefix = encode(dict(self.header, version=2)) + encode(self.file)
+        left.write_bytes(prefix + encode(dict(ref, non_operative=True)))
+        right.write_bytes(prefix + encode(dict(ref, non_operative=False)))
+        result = compare(left, right, self.out)
+        self.assertEqual(result["counts_all"]["ref non_operative differs"], 1)
+        self.assertEqual(result["cause"]["true-disagreement"], 1)
+        for bad in (ref, dict(ref, non_operative=1), dict(ref, non_operative=True, host=True)):
+            right.write_bytes(prefix + encode(bad))
+            with self.assertRaisesRegex(ValueError, "non_operative"):
+                compare(left, right, self.out)
+        with self.assertRaisesRegex(ValueError, "different extract versions"):
+            compare(self.path, left, self.out)
+        manifest = json.loads(self.path.read_bytes())
+        manifest["version"] = 2
+        self.path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "Header disagrees"):
+            list(read_rows(self.path))
+
+    def test_direct_v2_release(self):
+        release = ROOT / "results/astra"
+        data = json.loads((release / "extract/extract-summary.json").read_bytes())
+        report = json.loads((release / "extract-direct-v2/diff-summary.json").read_bytes())
+        injected = json.loads((release / "extract-direct-v2/control.json").read_bytes())
+        self.assertEqual(report["astra"], data["header"])
+        self.assertEqual(injected["source"], report["astra"])
+        self.assertEqual(report["claude"]["version"], 2)
+        self.assertEqual(report["agreement"]["representation"], 8890)
+        self.assertEqual(sum(report["counts_all"].values()), 0)
+        self.assertEqual(injected["cause"]["true-disagreement"], 29)
+        for record, total in (("provision", 2726), ("ref", 447)):
+            self.assertEqual(sum(data["non_operative_" + record].values()), total)
+            self.assertEqual(sum(sum(data[k + "_" + record].values())
+                                 for k in ("host", "non_operative", "nonhost")), data["rows"][record])
+            self.assertEqual(injected["counts_all"][record + " non_operative differs"], 1)
+
     def test_direct_release(self):
         release = ROOT / "results/astra"
         report = json.loads((release / "extract-direct/diff-summary.json").read_bytes())
         control = json.loads((release / "extract-direct/control.json").read_bytes())
-        astra = json.loads((release / "extract/extract-summary.json").read_bytes())
+        astra = json.loads((release / "extract-v1/extract-summary.json").read_bytes())
         self.assertEqual(report["astra"], astra["header"])
         self.assertEqual(control["source"], report["astra"])
         self.assertEqual(control["cause"]["true-disagreement"], 27)

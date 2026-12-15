@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Astra's independent v1 structural extract from an offline corpus snapshot."""
+"""Astra's independent v2 structural extract from an offline corpus snapshot."""
 import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -18,7 +18,7 @@ DLM = "{http://www.arbortext.com/namespace/atidlm}"
 TARGETS = set(KINDS) | {"head6"}
 PROVISIONS = {"prov", "subprov", "label-para"}
 NON_OPERATIVE = {"conv.end", "signature-block", "struckoutwords"}
-BLOCKS = ((CONTEXTS - {"front"}) | NON_OPERATIVE | {"pcnote", "skeleton.reg", "explnote", "promulgation"} |
+BLOCKS = ((CONTEXTS - {"front"}) | {"pcnote", "skeleton.reg", "explnote", "promulgation"} |
           {f"schedule.amendments.group{i}" for i in range(1, 4)})
 PAIRS = {"resourcepair", DLM + "resourcepair"}
 REFERENCE = set(REFS) | {DLM + "link"}
@@ -53,6 +53,23 @@ def reference(node):
     return node.get("href")
 
 
+def scope(node, eligible, block):
+    """Ordinary exclusions dominate in either order. Keep the outer special block."""
+    if (not eligible or node.tag in BLOCKS or node.get("quote", "").strip() not in ("", "0")
+            or node.get("in.amend", "").lower() in {"1", "yes", "true"}):
+        return False, None
+    if block is None:
+        if node.tag in NON_OPERATIVE:
+            block = node.tag
+        elif node.get("skeleton") == "yes":
+            block = "skeleton=yes"
+    return True, block
+
+
+def category(row):
+    return "host" if row["host"] else "non_operative" if row["non_operative"] else "nonhost"
+
+
 def document(raw, filename, work, stats):
     """Keep all occurrences, including duplicate IDs and references without hrefs."""
     groups = defaultdict(list)
@@ -71,20 +88,14 @@ def document(raw, filename, work, stats):
     add("file", work=work, root=qname(root.tag), root_id=root.get("id") or None, root_lang=root.get(LANG),
         lang=root.get(LANG, "en-NZ"), accepted=True, reasons=[])
 
-    def visit(node, path, site, provision, host, lang, status, area, non_operative, ancestor_id, in_link):
+    def visit(node, path, site, provision, eligible, lang, status, area, non_operative, ancestor_id, in_link):
         tag = node.tag
         ident = node.get("id") or None
         if tag == "schedule":
             path = []
         lang = node.get(LANG, lang)
-        if not non_operative:
-            if tag in NON_OPERATIVE:
-                non_operative = tag
-            elif node.get("skeleton") == "yes":
-                non_operative = "skeleton=yes"
-        host = (host and tag not in BLOCKS and node.get("quote", "").strip() in ("", "0")
-                and node.get("in.amend", "").lower() not in {"1", "yes", "true"}
-                and node.get("skeleton") != "yes")
+        eligible, non_operative = scope(node, eligible, non_operative)
+        host = eligible and non_operative is None
         deletion = node.get("deletion-status")
         if deletion and status not in DELETED:
             status = {"revoked": "repealed", "spent": "expired"}.get(deletion, deletion)
@@ -107,18 +118,18 @@ def document(raw, filename, work, stats):
             if tag == "prov" or label:
                 if label:
                     path = path + [label]
-                add("provision", kind=tag, id=ident, label=label, path=path, host=host,
+                add("provision", kind=tag, id=ident, label=label, path=path, host=host, non_operative=bool(non_operative),
                     status=status, lang=lang, **{"deletion-status": deletion})
                 if non_operative:
                     stats["non-operative"][non_operative + ".provision"] += 1
         if is_reference(node, in_link):
             stats["elements"][qname(tag)] += 1
-            add("ref", kind=qname(tag), ref_id=ident, href=reference(node) or None, host=host,
+            add("ref", kind=qname(tag), ref_id=ident, href=reference(node) or None, host=host, non_operative=bool(non_operative),
                 site_id=site, site_status=status)
             if non_operative:
                 stats["non-operative"][non_operative + ".ref"] += 1
             if area:
-                stats["ref_areas"][area + (".host" if host else ".nonhost")] += 1
+                stats["ref_areas"][area + "." + category(groups["ref"][-1])] += 1
         elif "href" in node.attrib:
             stats["other_href"][qname(tag)] += 1
         if tag == "history-note":
@@ -126,7 +137,7 @@ def document(raw, filename, work, stats):
                 titles=[text(n) for n in node.iter("amending-leg")],
                 dates=[text(n) for n in node.iter("amendment-date")])
         for child in node:
-            visit(child, path, site, provision, host, lang, status, area, non_operative,
+            visit(child, path, site, provision, eligible, lang, status, area, non_operative,
                   ancestor_id, in_link or tag == DLM + "link")
 
     visit(root, [], None, None, True, "en-NZ", "live", None, None, None, False)
@@ -138,7 +149,7 @@ def build(corpus, out, check=False, stream=None):
     paths = sorted(inputs(corpus), key=lambda p: p.name)
     if {p.stem for p in paths} != versions.keys():
         raise ValueError("Corpus and manifest file sets disagree")
-    header = dict(type="header", format="nzlaw-extract", version=1, parser="astra",
+    header = dict(type="header", format="nzlaw-extract", version=2, parser="astra",
                   parser_revision="sha256:" + digest(Path(__file__).read_bytes()), corpus_files=len(paths))
     writer = Shards(out, check=check, stream=stream)
     writer.add(header)
@@ -170,7 +181,7 @@ def build(corpus, out, check=False, stream=None):
                     stats["id_kinds"][row["kind"]] += 1
                     stats["id_classes"][row["class"]] += 1
                 if record in ("provision", "ref"):
-                    scope = "host" if row["host"] else "nonhost"
+                    scope = category(row)
                     stats[scope + "_" + record][row["kind"]] += 1
                     if record == "provision":
                         stats[scope + "_languages"][row["lang"]] += 1

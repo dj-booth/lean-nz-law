@@ -26,6 +26,8 @@ def sample():
                           f'<history-note id="n{i}"/></prov>' for i in range(8))
         data = ('<act xml:lang="mi-NZ">' + content + '</act>').encode()
         groups = document(data, filename, filename[:-4], defaultdict(Counter))
+        for row in groups["ref"] + groups["provision"]:
+            del row["non_operative"]  # historical adapter comparisons are v1
         for kind in sorted(groups):
             yield from groups[kind]
 

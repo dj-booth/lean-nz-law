@@ -11,8 +11,8 @@ from verify.corpus import NOTICE
 LIMIT = 1_000_000
 RELEASE = Path(__file__).resolve().parents[2] / "results/astra"
 TYPES = {"header", "file", "id", "lang", "note", "provision", "ref"}
-IDENTITY = ("parser", "parser_revision", "corpus_files")
-FORMAT = dict(format="nzlaw-extract-manifest", version=1, encoding="gzip, UTF-8 JSON Lines",
+IDENTITY = ("version", "parser", "parser_revision", "corpus_files")
+FORMAT = dict(format="nzlaw-extract-manifest", encoding="gzip, UTF-8 JSON Lines",
               shard_limit_bytes=LIMIT, notice=NOTICE)
 PAGE_FIELDS = {"path", "rows", "bytes", "sha256", "jsonl_sha256"}
 BOUNDS = {"first_file", "last_file", "jsonl_bytes"}
@@ -36,7 +36,8 @@ def load_manifest(path):
     validate_fields(manifest, keys, path)
     if not diff:
         validate_fields(manifest["rows_by_type"], TYPES, f"{path} rows_by_type")
-        if any(manifest[k] != value for k, value in FORMAT.items()):
+        if (type(manifest["version"]) is not int or manifest["version"] not in (1, 2)
+                or any(manifest[k] != value for k, value in FORMAT.items())):
             raise ValueError(f"Wrong extract manifest format in {path}")
     if not isinstance(manifest["shards"], list):
         raise ValueError(f"Expected a list of shards in {path}")
