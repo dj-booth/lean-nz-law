@@ -43,6 +43,15 @@ duplicate-label check compares scopes and language, not paths.
 Unknown values of ``deletion-status``, ``quote`` and ``in.amend``, and an
 ``href`` on an element this parser does not know, raise ``UnknownMarkup``
 instead of being guessed (review findings N01, N16, N24).
+
+The parser is fail-closed on vocabulary (AUDIT-3 item 7). A document that
+uses an element or attribute name outside ``KNOWN_ELEMENTS`` and
+``KNOWN_ATTRIBUTES`` is refused before it is read. Those sets hold every
+name in the 25 pilot Acts and the synthetic fixtures, plus the names the
+parser's own tables handle. Unseen markup can carry links the parser would
+drop (``atidlm:link`` holds a link with no ``href``) or text that is not the
+host's (``explnote``), so the file is refused rather than guessed at. The
+refusal names every unknown element and attribute in the file.
 """
 
 from __future__ import annotations
@@ -67,7 +76,25 @@ FOLLOW_LIMIT = 240
 
 
 class UnknownMarkup(ValueError):
-    """The document uses an attribute value or element this parser has not seen."""
+    """The document uses an attribute value or element this parser has not seen.
+
+    ``reason`` is ``unseen-value``, ``unread-href`` or ``unseen-markup``.
+    ``elements`` and ``attributes`` list the unknown names (for
+    ``unseen-markup``, every one in the file) and ``ident`` the id of the
+    first offending element or, failing that, the nearest id before it.
+    """
+
+    def __init__(self, message: str, *, reason: str = "unseen-value", elements=(), attributes=(),
+                 ident: str | None = None):
+        super().__init__(message)
+        self.reason = reason
+        self.elements = list(elements)
+        self.attributes = list(attributes)
+        self.ident = ident
+
+    def record(self) -> dict:
+        return {"reason": self.reason, "elements": self.elements, "attributes": self.attributes,
+                "id": self.ident, "message": str(self)}
 
 
 # deletion-status values. repealed, expired and not-in-force occur in the 25
@@ -301,7 +328,8 @@ def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
     if value not in values:
         raise UnknownMarkup(
             f"<{local(el.tag)} {attr}={raw!r}> (id {el.get('id')!r}): unseen value; "
-            "add it to the parser's table after checking what it means"
+            "add it to the parser's table after checking what it means",
+            elements=[local(el.tag)], attributes=[f"{attr}={raw}"], ident=el.get("id"),
         )
     return values[value]
 
@@ -336,7 +364,8 @@ def deletion_status_of(el: ET.Element) -> str | None:
         return None
     if raw not in DELETION_STATUS:
         raise UnknownMarkup(
-            f"<{local(el.tag)} deletion-status={raw!r}> (id {el.get('id')!r}): unseen value"
+            f"<{local(el.tag)} deletion-status={raw!r}> (id {el.get('id')!r}): unseen value",
+            elements=[local(el.tag)], attributes=[f"deletion-status={raw}"], ident=el.get("id"),
         )
     return raw
 
@@ -534,8 +563,113 @@ def _check_href_bearing(el: ET.Element) -> None:
         if "href" in local(name).lower():
             raise UnknownMarkup(
                 f"<{tag} {local(name)}=...> (id {el.get('id')!r}): an element this parser does not "
-                "read carries a link; it would be dropped silently"
+                "read carries a link; it would be dropped silently",
+                reason="unread-href", elements=[tag], attributes=[local(name)], ident=el.get("id"),
             )
+
+
+# Every element and attribute name in the 25 pilot Acts, the synthetic
+# fixtures and the golden excerpt (130 elements, 52 attributes; scratch
+# work2/run5/vocab.py). Names only, no text.
+PILOT_ELEMENTS = frozenset("""
+act admin-office amend amend.in amended-provision amending-instruction amending-leg amending-operation
+amending-provision amendment-date amends-affect amends-effective amends-note amends-text assent authority
+body brk cf citation colspec commencement contents contents-note conv conv.body conv.end cover
+cover.reprint-note crosshead date def-para def-term description editorial-note emphasis empowering-prov
+enactment end end.reprint-note entry eqn eqn-line event example extref field figure follow-text form
+form.body front graphic graphic.inline head1 head2 head3 head4 head5 heading history history-item
+history-note insertwords intref ird-crosshead ird.aids item label label-para label-para.crosshead
+leg-history leg-title legtable list long-title ministry notes pageref para part preamble preamble-block
+prov prov.body proviso quote quote.in readers-notes reprint-date reprint.amend reprint.index reprint.note
+reprint.notes row schedule schedule.amendments schedule.amendments.group1 schedule.amendments.group2
+schedule.amendments.group3 schedule.forms schedule.group schedule.misc schedule.provisions sig.para
+signature-block skeleton.act skeleton.act.body skeleton.act.cover skeleton.act.front skeletons
+struckoutwords subheading subpart subprov subprov.crosshead summary superscript table tbody term
+term.list text tgroup thead title title.alt toc variable variable-def
+""".split())
+PILOT_ATTRIBUTES = frozenset("""
+act.no act.type align alt-text border colname colnum cols colsep colwidth date.as.at date.assent
+date.first.valid date.terminated deletion-status denominator display document fileref fill fill-length
+fontsize frame href id increment indented irdnumbering jurisdiction leading morerows nameend namest
+orientation pgwide prov-type quote restart.at rowsep scaletofit schedule.heading.continue skeleton
+space-before stage style terminated toc type valign year year.imprint
+""".split()) | {XML_LANG}
+# Names the parser's tables handle although the pilot lacks them (head6,
+# footnote), and attributes it reads (in.amend, sr.no, bill.no).
+KNOWN_ELEMENTS = (
+    PILOT_ELEMENTS | set(NON_HOST_TAGS) | set(REFERENCE_KINDS) | LABELLED | AMEND_SCHEDULE_TAGS
+    | STRUCTURAL_TARGETS | SITE_CONTAINERS | OUTER_PARTS | set(HEAD_LEVELS) | INLINE_TAGS
+)
+KNOWN_ATTRIBUTES = PILOT_ATTRIBUTES | {"in.amend", "sr.no", "bill.no"}
+# Readable prefixes for namespaced names in a refusal.
+NAMESPACE_PREFIXES = {
+    "http://www.arbortext.com/namespace/atidlm": "atidlm",
+    "http://www.arbortext.com/namespace/atict": "atict",
+    "http://www.w3.org/XML/1998/namespace": "xml",
+}
+
+
+def readable_name(name: str) -> str:
+    """``{uri}local`` -> ``prefix:local`` for the namespaces above."""
+
+    if name.startswith("{"):
+        uri, local_name = name[1:].split("}", 1)
+        prefix = NAMESPACE_PREFIXES.get(uri)
+        return f"{prefix}:{local_name}" if prefix else name
+    return name
+
+
+def check_vocabulary(root: ET.Element) -> None:
+    """Refuse a document with element or attribute names outside the known
+    vocabulary, naming every unknown one (AUDIT-3 item 7)."""
+
+    elements: dict[str, int] = {}
+    attributes: dict[str, int] = {}
+    first_id = None
+    last_id = None
+    for el in root.iter():
+        if el.get("id"):
+            last_id = el.get("id")
+        bad = False
+        if el.tag not in KNOWN_ELEMENTS:
+            elements[readable_name(el.tag)] = elements.get(readable_name(el.tag), 0) + 1
+            bad = True
+        for name in el.attrib:
+            if name not in KNOWN_ATTRIBUTES:
+                attributes[readable_name(name)] = attributes.get(readable_name(name), 0) + 1
+                bad = True
+        if bad and first_id is None:
+            first_id = el.get("id") or last_id
+    if elements or attributes:
+        listed = ", ".join([f"<{name}> x{count}" for name, count in sorted(elements.items())]
+                           + [f"@{name} x{count}" for name, count in sorted(attributes.items())])
+        raise UnknownMarkup(
+            f"markup outside the checked vocabulary (near id {first_id!r}): {listed}",
+            reason="unseen-markup", elements=sorted(elements), attributes=sorted(attributes), ident=first_id,
+        )
+
+
+def unvetted_ids(root: ET.Element) -> set[str]:
+    """Ids of elements below the root that sit in, or are, markup outside the
+    vocabulary (the element's own or an ancestor's name or attribute).
+
+    What the parser makes of an element (host or non-host text, its status,
+    target or not) depends only on the element and its ancestors. For every
+    other id of a refused file that reading is the checked one. The root is
+    left out: its name and attributes say what the instrument is (a
+    ``regulation``, its gazette dates), not which text is the host's. The
+    corpus index uses this (``nzlaw.corpus``); ingest never does.
+    """
+
+    found: set[str] = set()
+    stack = [(child, False) for child in reversed(list(root))]
+    while stack:
+        el, outside = stack.pop()
+        outside = outside or el.tag not in KNOWN_ELEMENTS or any(name not in KNOWN_ATTRIBUTES for name in el.attrib)
+        if outside and el.get("id"):
+            found.add(el.get("id"))
+        stack.extend((child, outside) for child in reversed(list(el)))
+    return found
 
 
 def parse_instrument(
@@ -543,13 +677,20 @@ def parse_instrument(
     source_path: str,
     classification: str | None = None,
     api: dict | None = None,
+    vocabulary: bool = True,
 ) -> dict:
+    """Normalize one instrument. ``vocabulary=False`` skips the vocabulary
+    gate; only the corpus index uses it, and only together with
+    ``unvetted_ids``."""
+
     if isinstance(raw, bytes):
         text = raw.decode("utf-8")
     else:
         text = raw
     kind = classify_source(text, classification)
     root = ET.fromstring(text)
+    if vocabulary:
+        check_vocabulary(root)
     status, stage, terminated = instrument_status(root)
     title = ""
     for el in root.iter():

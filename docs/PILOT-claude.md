@@ -847,3 +847,187 @@ this run spent its budget on item 7 and the Astra cross-review. Whether
 memory falls in proportion to the chunks per module is undetermined: it
 was not measured. Every other Act stays at or under 2.2 GB on this Mac
 (2.4 GB on Linux).
+
+## AUDIT-3 item 7: the full corpus, fail-closed (and AUDIT-A2 addendum 4)
+
+### What changed
+
+- **Vocabulary gate.** `parse_xml.check_vocabulary` refuses a document
+  with any element or attribute name outside the vocabulary, before
+  reading it. The vocabulary is every name in the 25 pilot Acts, the
+  synthetic fixtures and the golden excerpt (130 elements, 52 attributes),
+  plus the names the parser handles by rule: `head6`, `footnote` and
+  `deletewords`, and the attributes `in.amend`, `sr.no` and `bill.no`. That
+  is 133 elements and 55 attributes. The refusal names every unknown name,
+  with its count and the nearest id. The value checks (`deletion-status`,
+  `quote`, `in.amend`) and the link check (an `href` on an element the
+  parser does not read) still refuse as before. They now also record the
+  element, the attribute and value, and the id.
+- **Ingest keeps going.** `tools/ingest.py` records every refusal and
+  carries on to the next file. It writes the refusals to
+  `<out>.refusals.json` (file, reason, element and attribute names, id,
+  message), with a summary, prints the counts, and exits 2 if any file was
+  refused. `--recursive` reads subdirectories: the corpus has one
+  subdirectory per kind. A file that is not well-formed, and a second file
+  with the same root id, are also refusals.
+- **The corpus id index** (`tools/corpus_index.py`) still indexes every id
+  of every file.
+  - A file refused for unseen names: the index still classifies the ids
+    outside the unseen markup with the checked rules. How the parser
+    reads an element depends only on the element and its ancestors. Ids in
+    or under the unseen markup get the class `unparsed`
+    (`parse_xml.unvetted_ids`).
+  - The root's own name and attributes do not count. They say what the
+    instrument is (a `regulation`, its gazette dates), not which text is
+    the host's.
+  - A file refused for any other reason gets a plain scan, and all its ids
+    are `unparsed`.
+- **Findings that rest on an unparsed copy say so.**
+  - An intref whose target is only in another instrument's unparsed markup
+    is dangling. Its reason says the target is "in markup the parser
+    refuses".
+  - An amendment link can have its id's only copy in another instrument's
+    unparsed markup while its note names a different instrument. Such a
+    link is listed as *undetermined*. It is not a fault.
+
+### Full corpus
+
+`python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive
+--classification pco -o work2/run5/corpus-norm --quiet` exits 2.
+
+| Files | Count |
+|---|---:|
+| Read | 8,890 |
+| Normalized | 1,281 (all public Acts) |
+| Refused | 7,609 |
+| … for unseen markup (an element or attribute name) | 7,609 |
+| … for an unseen value, a link on an unread element, not well-formed, or an id collision | 0 |
+
+**Refused files.**
+
+- 1,711 of the 2,992 Acts are refused.
+- All 5,898 PCO secondary instruments are refused. Their root element,
+  `regulation`, is not in the pilot.
+- Every refusal comes from the vocabulary check, which runs first. A file
+  can also hold an unseen value or link, which its refusal does not show.
+  The corpus index found one such file: secondary-legislation_pco-drafted_2016_225
+  has a `quote.in` with an `href`. It is the file Astra lists under
+  `quote_in_href`.
+
+The list of every refusal, grouped into 384 distinct sets of unknown
+names, with each file and its nearest id, is
+`results/corpus/refusals.json`. It holds names and file names only, no
+XML.
+
+| Element | Files | Attribute | Files |
+|---|---:|---|---:|
+| `regulation` | 5,898 | `gazette-only`, `imperial`, `sr.type` | 5,898 |
+| `promulgation` | 5,884 | `date.gazetted` | 5,896 |
+| `gazette-date` | 5,883 | `date.signed` | 5,422 |
+| `pursuant` | 5,882 | `rule-after`, `rule-before` | 4,709 |
+| `issue-authority` | 5,877 | `auto.number` | 4,389 |
+| `explnote` | 4,709 | `series` | 4,010 |
+| `gg` | 4,369 | 17 `atidlm:` attributes | 2,025 to 2,032 |
+| `made`, `made.at`, `made.present` | 4,289 to 4,330 | `prospective.consolidation` | 1,637 |
+| `atidlm:link`, `atidlm:linkcontent`, `atidlm:metadata`, `atidlm:resourcepair` | 2,025 | `hard.copy.reprint`, `sonz`, `description` | 683 to 684 |
+| `explnote.subhead2` | 1,984 | `instructing.office`, `date.instructed` | 554, 447 |
+
+139 files are refused for one name only: `title.former` 67,
+`preamble.headlev2` 18, `conv.front` 13, `sig.officer` 9, `auto.number` 8,
+`authorisation` 7, `subscript` 6, and 11 for six other names.
+
+### Against Astra's markup.json (AUDIT-A2 addendum 4)
+
+| | Astra | Refused here |
+|---|---:|---|
+| New elements | 54 | 52: Astra's list without `footnote` and `head6`. The parser has rules for both: footnotes are non-host text, and `head6` is a heading level. |
+| New attributes | 51 | 44: Astra's list without seven names, in three groups. `in.amend` is read on every element. `sr.no`, `stage` and `terminated` are read on the root, and the fixtures use them. `xmlns:atict`, `xmlns:atidlm` and `xmlns:dctm` are namespace declarations, which ElementTree does not report as attributes; the `atidlm:` and `atict:` names they declare are refused. |
+| Names refused here that Astra does not list | — | 0 |
+| New element/attribute pairs | 280 | 122 have a refused element and 56 a refused attribute. The other 102 pair two known names: `deletion-status` on `para`, `quote` on `subpart`, `id` on `head6`, `xml:lang` on `preamble`. The gate goes by name. The parser reads six attributes (`id`, `href`, `deletion-status`, `quote`, `in.amend`, `xml:lang`) the same way on every element, and reads none of the others (table layout, `toc`, `prov-type`). 50 of these pairs occur in 163 of the 1,281 normalized files. |
+| New values | 63 attributes | The normalized files have two new values of attributes the parser reads. `deletion-status="spent"` occurs in 3 Acts and is read as expired; for example act_public_2010_37 s 15, whose note says "spent, on 1 November 2010". `act.type="private"` occurs in 1 Act and is not read. The other new values are layout (`cols`, `morerows`, `year.imprint`). |
+
+### The corpus index
+
+| | Before item 7 | Item 7 |
+|---|---:|---:|
+| Files | 8,890 | 8,890 |
+| Parsed (ingest normalizes them) | 8,889 | 1,281 |
+| Refused, classified outside the unseen markup | — | 7,608 |
+| Refused, plain scan | 1 | 1 (the `quote.in` file) |
+| Distinct ids | 1,471,522 | 1,471,522 |
+| Id copies with class `unparsed` | that file's | 242,949 |
+| Shared ids, history links | 146, 39,449 | 146, 39,449 |
+
+The unparsed copies, counted under the outermost unknown name:
+
+| Source of unparsed ids | Ids | Files |
+|---|---:|---:|
+| Regulations' instrument attributes, repeated below the root (`gazette-only`, `imperial`, `sr.type`, the gazette dates, `series`) | about 212,000 | 5,457 |
+| `prospective.consolidation` | 23,717 | 1,161 |
+| `explnote` | 17,837 | 4,709 |
+| Drafting-office attributes on Parts of Acts: `date.instructed`, `instructing.office` | 16,007 | 153 |
+| Drafting-office attributes on Parts of Acts: `hard.copy.reprint`, `description`, `sonz` | 9,388 | 529 |
+| End matter: `pursuant` | 7,797 | 2,562 |
+| End matter: `promulgation` | 2,570 | 2,564 |
+
+### 25 pilot Acts
+
+Ingest read 25 files, normalized 25 and refused none. The normalized JSON
+is byte-identical to item 5's. The report with the item 7 index differs
+from item 5's only where a holder copy is now unparsed:
+
+- **Amendment faults: 8 become 7.** The ITA s IQ 3 link to DLM2226641
+  (note: "(2009 No 34)") is now *undetermined*.
+  - The id's only copy is s 126 of act_public_2009_63, inside a Part that
+    carries `date.instructed` and `instructing.office`.
+  - Item 5's hand check found a real mismatch: 70 sibling notes say 2009
+    No 63.
+  - The fail-closed index cannot say whether that copy is the 2009 No 63
+    Act's own provision, so the link is listed in the report, not counted.
+- **Dangling: 1, the same row.** It is ERA Sch 1AA cl 2(4) →
+  DLM5160239. Its reason now says the target is in markup the parser
+  refuses, because the same Part attributes are on act_public_2014_61.
+- **Unverified: 7,471, the same rows.** 74 rows now have holder class
+  `unparsed` (85 in all).
+- **Shared ids: 74.** 30 decisions change, from "first loaded copy" (a
+  non-host copy in a loaded Act) to "unparsed copy, not loaded". No
+  reference points at those ids.
+- **Lean claims are the same set under both indexes:** 29,645 internal
+  references, and 2,045 distinct external claims
+  (`work2/run5/claims_compare.py`).
+
+### Mutations
+
+- `audit/mutate.py` on the Crimes Act gives M1 +5, M2 +3 (repealed −1),
+  M3 +10, M4 +1 and M5 +1. M6 gives 0 dangling without an index; the
+  citation is unverified.
+- Astra's `tools/mutation/run.py` catches 13 of 14, the same as at item 5.
+  M13 is missed because its note has no identifier.
+- Every mutated file passes the gate.
+
+### Not done
+
+- **The vocabulary is not extended.** A full-corpus Lean run would cover
+  only the 1,281 normalized Acts. To extend the vocabulary, decide name by
+  name what an element is (host text or not, a target or not) and what an
+  attribute means. The tables above give the order:
+  1. the regulations' front and end matter (`regulation`, `promulgation`,
+     `gazette-date`, `pursuant`, `issue-authority`, `made*`, `gg`);
+  2. `explnote` (non-host text: "not part of the regulations");
+  3. the instrument attributes repeated below the root;
+  4. the Arbortext link metadata (`atidlm:`, 2,025 files).
+- The 1,281 normalized Acts were not built in Lean in this run.
+
+### Tests
+
+`tests/test_ingest_gate.py` has 5 tests:
+
+- A refusal names every unknown element and attribute.
+- The vocabulary holds the names handled by rule.
+- The CLI reads 5 files (good, unseen markup, unseen value, broken, id
+  collision), writes 1, lists 4 refusals and exits 2.
+- `unvetted_ids` returns only ids in or under unseen markup.
+- The corpus index classifies a refused file outside its unseen markup,
+  and a dangling reason says when the other copy is unparsed.
+
+Tests: 62/62.

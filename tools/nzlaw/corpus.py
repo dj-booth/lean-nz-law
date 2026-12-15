@@ -14,8 +14,13 @@ and its class:
 * ``non-host``: a structural target inside quoted or amending text (the
   copy of a provision an amending instrument inserts, for example);
 * ``non-target``: a history note, a reference, a defined term, a table;
-* ``unparsed``: the parser refused the file (``UnknownMarkup``), so its ids
-  were read by a plain scan and their class is unknown.
+* ``unparsed``: the class is unknown. Ingest refuses a file with markup
+  outside the parser's vocabulary (``UnknownMarkup``, AUDIT-3 item 7). The
+  index still classifies such a file's ids by the checked rules, except the
+  ids in or under the unseen markup (``parse_xml.unvetted_ids``): those are
+  unparsed. A file refused for another reason (an unseen attribute value, a
+  link on an element the parser does not read) is read by a plain scan, and
+  all its ids are unparsed.
 
 History links (AUDIT-3 item 2b). Every history note's ``amending-provision``
 href is recorded with the one "(YYYY No N)", "(SR YYYY/N)" or "(LI YYYY/N)"
@@ -39,7 +44,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from nzlaw import SCHEMA_VERSION
-from nzlaw.parse_xml import UnknownMarkup, local, note_identifiers, parse_instrument
+from nzlaw.parse_xml import UnknownMarkup, local, note_identifiers, parse_instrument, unvetted_ids
 
 HOST = "host"
 NON_HOST = "non-host"
@@ -149,11 +154,17 @@ class CorpusIds:
 
     def stats(self) -> dict:
         refused = [entry for entry in self.files if not entry["parsed"]]
+        unparsed = 0
+        for packed in self.ids.values():
+            for item in [packed] if isinstance(packed, str) else packed:
+                unparsed += item.split("\t")[2] == UNPARSED
         return {
             "source": self.source,
             "files": len(self.files),
             "parsed": len(self.files) - len(refused),
             "refused": len(refused),
+            "refused_but_classified": sum(1 for entry in refused if entry.get("classified")),
+            "unparsed_copies": unparsed,
             "ids": len(self.ids),
             "shared_ids": sum(1 for packed in self.ids.values() if not isinstance(packed, str)),
             "history_links": len(self.history),
@@ -199,21 +210,39 @@ class CorpusIds:
             relative = path.relative_to(root).as_posix() if root else path.name
             entry = {"path": relative, "work_id": work_id_of(path), "root_id": "", "title": "",
                      "kind": "", "status": "", "parsed": True, "refusal": None}
+            tree = ET.fromstring(text)
+            unvetted: set[str] = set()
             try:
                 document = parse_instrument(text, relative, "pco")
             except UnknownMarkup as error:
                 entry["parsed"] = False
                 entry["refusal"] = str(error)
                 document = None
-            tree = ET.fromstring(text)
+                if error.reason == "unseen-markup":
+                    # Ingest refuses the file. The index still classifies the
+                    # ids outside the unseen markup by the checked rules.
+                    try:
+                        document = parse_instrument(text, relative, "pco", vocabulary=False)
+                        unvetted = unvetted_ids(tree)
+                        entry["classified"] = "outside-unseen-markup"
+                    except UnknownMarkup:
+                        document = None
             if document is not None:
                 entry.update(root_id=document["id"], title=document["title"], kind=document["kind"],
                              status=document["status"])
                 for target in document["targets"]:
-                    _add(ids, target["id"], _pack(number, target["kind"], HOST if target.get("host", True)
-                                                  else NON_HOST, target["status"]))
+                    if target["id"] in unvetted:
+                        packed = _pack(number, target["kind"], UNPARSED, "unknown")
+                    else:
+                        packed = _pack(number, target["kind"], HOST if target.get("host", True) else NON_HOST,
+                                       target["status"])
+                    _add(ids, target["id"], packed)
                 for item in document["non_targets"]:
-                    _add(ids, item["id"], _pack(number, item["kind"], NON_TARGET, item.get("status", "live")))
+                    if item["id"] in unvetted:
+                        packed = _pack(number, item["kind"], UNPARSED, "unknown")
+                    else:
+                        packed = _pack(number, item["kind"], NON_TARGET, item.get("status", "live"))
+                    _add(ids, item["id"], packed)
             else:
                 entry.update(root_id=tree.get("id") or "", kind=local(tree.tag))
                 for el in tree.iter():

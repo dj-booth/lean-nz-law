@@ -49,6 +49,12 @@ python3 tools/corpus_index.py <corpus xml dir> --manifest <manifest.jsonl> -o <o
 python3 tools/report.py <normalized dir> -o <report dir> --corpus-index <outside the repo>/corpus-ids.json.gz
 ```
 
+A corpus run is fail-closed. A file with markup the parser has not been checked against (an element or attribute name outside its vocabulary, an unseen value of an attribute it reads, a link on an element it does not read) is refused, not guessed at. The run keeps going, writes every refusal (file, reason, element and attribute names, nearest id) to a refusal list beside the output directory, and exits 2 if any file was refused:
+
+```sh
+python3 tools/ingest.py <corpus xml dir> --recursive --classification pco -o <outside the repo>/normalized
+```
+
 The official API needs a key this repository does not have:
 
 ```sh

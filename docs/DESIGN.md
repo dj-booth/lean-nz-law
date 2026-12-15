@@ -60,6 +60,30 @@ shape in the PCO guide) is the host's text. A schedule that reprints another
 Act in that same element would be charged to the host. Real files have to show
 how reprints are marked before that rule should change.
 
+## Markup the parser has not seen
+
+The rules above were written against the 25 pilot Acts and the synthetic
+fixtures. A file with markup outside them is refused (`UnknownMarkup`), not
+guessed at. An unknown element might be non-host text: a regulation's
+`explnote` is "not part of the regulations", and read as host text it would
+add references and labels that are not the instrument's. A file is refused for:
+
+- an element or attribute name outside the vocabulary: every name in the
+  pilot Acts and fixtures, plus names the parser handles by rule (`head6`,
+  `footnote`, `deletewords`, `in.amend`, `sr.no`, `bill.no`)
+- an unseen value of an attribute the parser reads (`deletion-status`,
+  `quote`, `in.amend`)
+- a link attribute on an element the parser does not read as a reference
+
+The check is by name. The attributes the parser reads (`id`, `href`,
+`deletion-status`, `quote`, `in.amend`, `xml:lang`) are read the same way on
+every element, so a known name on a new element is not refused. A corpus run
+keeps going after a refusal, writes every refused file with its reason, names
+and nearest id to a refusal list, and exits non-zero. The corpus id index
+records a refused file's ids by a plain scan, with class `unparsed`. Adding a
+name to the vocabulary means first deciding what the element is: host or
+non-host text, a target or not.
+
 ## Open questions
 
 1. **Implicit subsection (1).** The PCO guide says a provision with a single
@@ -69,10 +93,11 @@ how reprints are marked before that rule should change.
 
 2. **`deletion-status`.** The guide says the attribute's presence means the
    structure was deleted, and the value table also includes `not-in-force`.
-   This code treats `repealed`, `revoked`, `expired`, `spent`, and any other
-   value as repealed, and treats `not-in-force` as its own status. Whether
-   `expired` and `spent` should be a separate fault from repealed is undecided.
-   A not-in-force target is not currently a fault.
+   This code reads `repealed` and `revoked` as repealed, `expired` and
+   `spent` as expired (a list of its own), and `not-in-force` as its own
+   status. Any other value is refused (see below). Whether an expired or
+   spent target is a fault at all is undecided. A not-in-force target is not
+   currently a fault.
 
 3. **Legitimate references to repealed provisions.** Transitional text and
    "as it read before" citations will show up as repealed-target faults. The

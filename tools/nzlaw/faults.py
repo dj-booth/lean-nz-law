@@ -48,6 +48,11 @@ ABSENT_FROM_NAMED = "absent-from-named-instrument"
 # mismatch (AUDIT-A2 addendum 3).
 IN_ANOTHER_INSTRUMENT = "direction mismatch: intref target is in another loaded instrument"
 IN_ANOTHER_CORPUS_INSTRUMENT = "direction mismatch: intref target is in another corpus instrument (not loaded)"
+# The same, when the other instrument's copy sits in markup the parser
+# refuses, so what the element is there is unknown (AUDIT-3 item 7).
+IN_ANOTHER_UNPARSED_COPY = (
+    "direction mismatch: intref target is in another corpus instrument (not loaded), in markup the parser refuses"
+)
 INTREF_CLASH = "intref target is a host target of several other instruments"
 EXTREF_OWN_INSTRUMENT = "extref target is in its own instrument"
 ACT_CITATION_NOT_ROOT = "act citation points at a {kind} element, not an instrument"
@@ -249,8 +254,9 @@ class CorpusIndex:
       ``lookup`` basis ``unloaded`` if not);
     * two or more host copies: a clash (``host_clashes``). It is reported
       and no instrument is picked: a reference to it is not a Lean claim;
-    * no host copy: if a refused (unparsed) corpus file carries it, its
-      class there is unknown and it is not loaded (basis ``unloaded``);
+    * no host copy: if a corpus file carries it in markup the parser
+      refuses (class ``unparsed``), its class there is unknown and it is
+      not loaded (basis ``unloaded``);
       otherwise the first loaded non-host or non-target copy in id order
       (``others``), which makes a link to it a finding; otherwise the first
       unloaded copy (basis ``unloaded``).
@@ -809,6 +815,8 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                     reason = "malformed-href"
                 elif miss is not None and miss.get("clash"):
                     reason = INTREF_CLASH
+                elif miss is not None and miss.get("class") == UNPARSED_COPY:
+                    reason = IN_ANOTHER_UNPARSED_COPY
                 elif miss is not None and miss["target"] and miss.get("host"):
                     reason = IN_ANOTHER_INSTRUMENT if miss.get("loaded", True) else IN_ANOTHER_CORPUS_INSTRUMENT
                 else:
@@ -940,9 +948,13 @@ AMEND_NON_HOST = "on a non-host or non-target copy only"
 AMEND_CLASH = "host target of several instruments"
 AMEND_NAMED_OUTSIDE = "nowhere; the note names an instrument that is not in the corpus"
 AMEND_UNNAMED = "nowhere; the note names no single instrument"
+# The note names one instrument and the only copy of the id is in another,
+# but in markup the parser refuses, so whether that copy is the other
+# instrument's own provision is unknown (AUDIT-3 item 7). Listed, not a fault.
+AMEND_UNDETERMINED = "undetermined: the note names another instrument; the copy is in markup the parser refuses"
 AMEND_FAULT = "fault"
 AMENDMENT_OUTCOMES = (AMEND_RESOLVED, AMEND_UNLOADED, AMEND_NON_HOST, AMEND_CLASH, AMEND_NAMED_OUTSIDE,
-                      AMEND_UNNAMED, AMEND_FAULT)
+                      AMEND_UNNAMED, AMEND_UNDETERMINED, AMEND_FAULT)
 AMEND_NAMED_LACKS_ID = "dangling: the instrument the note names is {where} and carries no element with this id"
 AMEND_IDENTIFIER_MISMATCH = "the note names {named}, but its link's target is in {holder}"
 
@@ -977,6 +989,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
     loaded_works = set(work_of.values())
     faults: list[dict] = []
+    undetermined: list[dict] = []
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
     links = 0
     for instrument in sorted(instruments, key=lambda item: item["id"]):
@@ -1006,6 +1019,15 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                         reason = AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work)
                     else:
                         outcomes[AMEND_RESOLVED if basis == "owner" else AMEND_UNLOADED] += 1
+                elif basis == "unloaded" and holder.get("class") == UNPARSED_COPY and named and \
+                        normal_work_id(holder.get("work_id") or "") not in {"", named}:
+                    outcomes[AMEND_UNDETERMINED] += 1
+                    undetermined.append({
+                        "instrument_id": ident, "ref_index": ref_index, "site": ref["site"], "target_id": href,
+                        "note_identifier": identifier, "named_work_id": named,
+                        "holder_work_id": normal_work_id(holder.get("work_id") or ""),
+                        "holder_kind": holder.get("kind"),
+                    })
                 elif basis in {"other", "unloaded"}:
                     outcomes[AMEND_NON_HOST if basis == "other" else AMEND_UNLOADED] += 1
                 elif basis == "clash":
@@ -1030,6 +1052,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         "links": links,
         "findings": len(faults),
         "outcomes": outcomes,
+        "undetermined": undetermined,
         "note": (
             "History-note amending-provision links, resolved by id and compared with the one "
             "instrument identifier the note carries. Not Lean claims."

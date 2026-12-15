@@ -11,13 +11,14 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 from nzlaw.fetch import (
     LegislationClient,
     choose_latest_version,
     xml_format_url,
 )
-from nzlaw.parse_xml import parse_instrument
+from nzlaw.parse_xml import UnknownMarkup, parse_instrument
 
 
 class IngestError(Exception):
@@ -39,11 +40,12 @@ def dump_instrument(document: dict, out_dir: Path) -> Path:
     return path
 
 
-def iter_xml_files(inputs: list[Path]) -> list[Path]:
+def iter_xml_files(inputs: list[Path], recursive: bool = False) -> list[Path]:
     files: list[Path] = []
     for item in inputs:
         if item.is_dir():
-            files.extend(sorted(path for path in item.glob("*.xml") if path.is_file()))
+            pattern = "**/*.xml" if recursive else "*.xml"
+            files.extend(sorted(path for path in item.glob(pattern) if path.is_file()))
         else:
             files.append(item)
     return files
@@ -62,28 +64,83 @@ def _portable_path(path: Path) -> str:
     return path.name
 
 
+def _refusal(path: Path, reason: str, message: str, ident: str | None = None) -> dict:
+    return {"file": _portable_path(path), "reason": reason, "elements": [], "attributes": [], "id": ident,
+            "message": message}
+
+
 def ingest_files(
     inputs: list[Path],
     out_dir: Path,
     classification: str | None = None,
+    refusals: list[dict] | None = None,
+    recursive: bool = False,
 ) -> list[Path]:
+    """Normalize every XML file in ``inputs``.
+
+    With ``refusals`` (a list), every file is read: a file the parser
+    refuses (``UnknownMarkup``), XML that is not well formed, and a file
+    that would overwrite another's JSON are each recorded there as ``file``,
+    ``reason``, ``elements``, ``attributes``, ``id`` and ``message``, and
+    the run goes on (AUDIT-3 item 7). Without it, the first such file
+    raises, as before.
+    """
+
     written = []
     sources: dict[Path, Path] = {}
-    for path in iter_xml_files(inputs):
-        text = path.read_text(encoding="utf-8")
-        document = parse_instrument(text, _portable_path(path), classification)
+    for path in iter_xml_files(inputs, recursive):
+        try:
+            text = path.read_text(encoding="utf-8")
+            document = parse_instrument(text, _portable_path(path), classification)
+        except UnknownMarkup as error:
+            if refusals is None:
+                raise
+            refusals.append({"file": _portable_path(path), **error.record()})
+            continue
+        except (ET.ParseError, UnicodeDecodeError) as error:
+            if refusals is None:
+                raise
+            refusals.append(_refusal(path, "not-well-formed", str(error)))
+            continue
         target = instrument_path(document, out_dir)
         if target in sources:
             # Two inputs would write the same JSON file (the same root id,
             # an empty id, or ids that differ only in punctuation). The
             # second would silently replace the first.
-            raise IngestError(
+            message = (
                 f"{path} and {sources[target]} both normalize to {target.name} "
                 f"(root id {document['id']!r}); refusing to overwrite one instrument with another"
             )
+            if refusals is None:
+                raise IngestError(message)
+            refusals.append(_refusal(path, "collision", message, document["id"]))
+            continue
         sources[target] = path
         written.append(dump_instrument(document, out_dir))
     return written
+
+
+def refusal_summary(files_read: int, written: int, refusals: list[dict]) -> dict:
+    """Counts for a corpus run: files read, normalized, refused, and how
+    many refused files name each reason, element and attribute."""
+
+    by_reason: dict[str, int] = {}
+    by_element: dict[str, int] = {}
+    by_attribute: dict[str, int] = {}
+    for row in refusals:
+        by_reason[row["reason"]] = by_reason.get(row["reason"], 0) + 1
+        for name in row["elements"]:
+            by_element[name] = by_element.get(name, 0) + 1
+        for name in row["attributes"]:
+            by_attribute[name] = by_attribute.get(name, 0) + 1
+    return {
+        "files_read": files_read,
+        "normalized": written,
+        "refused": len(refusals),
+        "refused_by_reason": dict(sorted(by_reason.items())),
+        "refused_files_by_element": dict(sorted(by_element.items(), key=lambda item: (-item[1], item[0]))),
+        "refused_files_by_attribute": dict(sorted(by_attribute.items(), key=lambda item: (-item[1], item[0]))),
+    }
 
 
 def ingest_api_work(

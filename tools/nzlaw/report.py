@@ -188,6 +188,14 @@ def render_markdown(report: dict) -> str:
         outcome_lines = [f"Amendment links read: {chains['links']}.", "", "| Outcome | Links |", "|---|---|"]
         outcome_lines += [f"| {name} | {number} |" for name, number in chains["outcomes"].items()]
         outcome_lines.append("")
+        for row in chains.get("undetermined", []):
+            outcome_lines.append(
+                f"- Undetermined: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: the note names "
+                f"{row['note_identifier']}; the id's copy ({row['holder_kind']}) is in {row['holder_work_id']}, "
+                "in markup the parser refuses."
+            )
+        if chains.get("undetermined"):
+            outcome_lines.append("")
     lines.extend(
         [
             "## Amendment chains",

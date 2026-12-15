@@ -151,6 +151,7 @@ Amendment links read: 1.
 | host target of several instruments | 0 |
 | nowhere; the note names an instrument that is not in the corpus | 1 |
 | nowhere; the note names no single instrument | 0 |
+| undetermined: the note names another instrument; the copy is in markup the parser refuses | 0 |
 | fault | 0 |
 
 Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched.
