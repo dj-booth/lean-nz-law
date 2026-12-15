@@ -60,6 +60,34 @@ done
 python3 -B tools/verify/round5.py "$C" "$P" --archives "$T" --check
 ```
 
+### Queue archive replay
+
+The addendum covers the ten pinned trees from 1edf99b through 79fb26a. The earlier unindexed review of 1edf99b remains reproducible separately. The new comparison uses the indexed pilot and the same plain Lean generation as the memory verifier.
+
+| Commit | What was checked | Tests passed | Main probes | Numbering |
+|---|---|---:|---:|---:|
+| [1edf99b](REVIEW-CLAUDE-1edf99b.md) | Indexed pilot and mutation replay | 63 | 30/34 | 16/16 |
+| [4e3f1b3](REVIEW-CLAUDE-4e3f1b3.md) | Note marks and empty labels | 65 | 30/34 | 16/16 |
+| [9e566ed](REVIEW-CLAUDE-9e566ed.md) | Consolidated insertions | 66 | 30/34 | 16/16 |
+| [fdaadd5](REVIEW-CLAUDE-fdaadd5.md) | Split Lean check modules | 67 | 30/34 | 16/16 |
+| [3a17c73](REVIEW-CLAUDE-3a17c73.md) | Pilot benchmark evidence | 67 | 30/34 | 16/16 |
+| [6a4e16a](REVIEW-CLAUDE-6a4e16a.md) | Clashes and unverified site counts | 70 | 33/34 | 16/16 |
+| [280cdca](REVIEW-CLAUDE-280cdca.md) | Shared-ID correction | 70 | 33/34 | 16/16 |
+| [6ad420b](REVIEW-CLAUDE-6ad420b.md) | Counts by citing site | 70 | 33/34 | 16/16 |
+| [9f4b9ff](REVIEW-CLAUDE-9f4b9ff.md) | Seven unloaded citation sites | 70 | 33/34 | 16/16 |
+| [79fb26a](REVIEW-CLAUDE-79fb26a.md) | Lower-level duplicate controls | 71 | 33/34 | 16/16 |
+
+The verifier hashes every extracted Git tree before running its tests. It shares the pilot normalization and index after checking reader sources. Identical tools trees share reports and generated output. The generator-only change reuses the previous mutation results after checking report sources. The four mutation runs are 1edf99b, 4e3f1b3, 6a4e16a and 6ad420b. A probe counts once even when it injects several changes. The 412-group comparison follows the previous live groups into the new classifications, using source positions. It does not search for new groups elsewhere.
+
+M20, M21 and M33 changed from misses to detections at 6a4e16a. M13 remains a miss on a note with no annual identifier. Membership in all eight indexed pilot lists is stable. The 74 unparsed external citations include seven inactive occurrences pointing at five distinct targets.
+
+```sh
+python3 -B tools/verify/queue.py "$C" "$P" --check
+python3 -B -m unittest discover -s tests -p 'test_astra_queue.py'
+```
+
+The default uses local Git archives only. For pre-extracted archives supply `--archives DIRECTORY` in the layout above with the ten listed revisions. The optional `--index FILE` uses the same verified index as the timeline check.
+
 ## E2 · Per-Act Lean memory
 
 | Revision | ITA MiB | RMA MiB | Successful | ITA declarations | Internal / external |

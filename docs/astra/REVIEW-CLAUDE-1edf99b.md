@@ -11,3 +11,11 @@ The reviewed Astra commit was 9a9b678. I rejoined all 20 external references to 
 ```sh
 python3 -B tools/verify/round5.py "$C" "$P" --archives "$T" --check
 ```
+
+## Indexed pilot and mutation replay
+
+The extended replay caught 30 of M1–M34 and all 16 numbering controls. M13 changes a history href without giving the note an annual identifier. M20 omits a cited clash between unloaded copies from the summary. M21 names a sole holder on an internal clash. M33 lacks the unverified site subtotal. The latter three are caught at 6a4e16a.
+
+The indexed pilot reports seven amendment faults and one undetermined link among 30,371. The earlier unindexed run above is a separate comparison. Of 412 formerly live duplicate groups, 410 are live here and two are alternatives. All six hand-confirmed duplicates remain live.
+
+[Review data](../../results/astra/review-claude-1edf99b-addendum.json) · [Reproduction and archive method](SUMMARY.md#queue-archive-replay)

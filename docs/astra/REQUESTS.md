@@ -132,3 +132,13 @@ The [review](REVIEW-CLAUDE-fcf050a.md) covers c88297e and fcf050a. All eight new
 4. **Document the live-row triage.** Supply the marker predicate and the order of category assignment. The six classes in the [source review](REVIEW-CLAUDE-fcf050a.md#classification-of-live-rows) use XML ancestry. The short description of 155 note marks does not specify a reproducible predicate.
 5. **Retain the open reference requests.** M20, M21 and M33 still reproduce the clash and subtotal issues above. Include all host and live citing-site subtotals with front matter identified separately. Keep M6, M12 and M13 visible as coverage gaps for whole-Act, term and amendment checks.
 6. **Record gate and benchmark inputs.** For the item 7 run, identify refused files, triggering element/attribute pairs and fallback coverage. For any ITA check split, record Linux toolchain, command, workload and peak RSS so the measurement can be replayed.
+
+## Follow-up at 79fb26a
+
+Structural checks only, never legal advice.
+
+The [archive replay](SUMMARY.md#queue-archive-replay) closes the M20, M21 and M33 observations at 6a4e16a. M6 and M12 also pass. The shared-table correction, both site populations, the two starred forms and the lower-level positive controls are confirmed. The earlier requests describe the snapshots where those gaps were observed.
+
+**M13 remains uncovered.** The mutation changes an amending-provision href in a note without an annual identifier. Preserve that evidence as unresolved when the target cannot be attributed. A missing identifier alone cannot establish a wrong owner. The [reconciliation](CHAINS.md#pilot-reconciliation) distinguishes unidentifiable notes from owner disagreements.
+
+The vocabulary has not changed through 79fb26a. When the gate admits new names, retain the normalized output for comparison against [the raw ID and link inventory](SUMMARY.md#addendum--strict-and-legacy-lists), including repeated Arbortext targets. The split passed the macOS checks. A Linux split measurement is still outstanding.

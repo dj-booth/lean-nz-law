@@ -1,0 +1,222 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "79fb26acd2c19f167481a48dbd0c8081f7b1b65d",
+  "tree": "58ace3c6918706643f55725667f836efb0223c31",
+  "previous": "9f4b9ff42aad70d2d171297fca94ad1d557bf2c9",
+  "tests": 71,
+  "tools_tree": "6c09f7e79a68c08bf69b1a78871580266b4f5f78",
+  "pipeline": "6ad420b",
+  "normalized": "f3fbb0b96fe1e92a9ce726f1832b0cf708e4165eef0f3e5fcecb96f5392480f6",
+  "generated": "6ed96a8e4e95176d7f6763e936285e715748210c9f6c91bb14bcde469be195d9",
+  "claims": {
+    "declarations": 597,
+    "sha256": "ce1da96ccc21f94ca6ade1beffffdbbffcb719f4155f98e176053e737d7a475e",
+    "references": {
+      "IntRef": 29645,
+      "ExtRef": 2085
+    },
+    "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+    "theorems": 386,
+    "decide_kernel": 336
+  },
+  "indexed_membership_sha256": "cdb206af8882e33c44ddc9162a0cffa5fca70c1d798fc6427ae646e66d54a648",
+  "counts": {
+    "all": {
+      "dangling_refs": 1,
+      "repealed_provision_refs": 276,
+      "expired_provision_refs": 7,
+      "repealed_instrument_refs": 0,
+      "type_mismatch_refs": 8,
+      "external_unverified_refs": 7471,
+      "unverified_by_scope": {
+        "act-citation": 2281,
+        "external": 5190
+      },
+      "unresolved_external": 996,
+      "defined_term_faults": 63,
+      "amendment_faults": 7,
+      "references_with_findings": 292
+    },
+    "live": {
+      "dangling_refs": 1,
+      "repealed_provision_refs": 261,
+      "expired_provision_refs": 6,
+      "repealed_instrument_refs": 0,
+      "type_mismatch_refs": 8,
+      "external_unverified_refs": 7427,
+      "unverified_by_scope": {
+        "act-citation": 2279,
+        "external": 5148
+      },
+      "unresolved_external": 995,
+      "defined_term_faults": 63,
+      "amendment_faults": 7,
+      "references_with_findings": 276
+    }
+  },
+  "pilot_duplicate_kinds": {
+    "all-repealed": 11,
+    "alternatives": 0,
+    "live": 0,
+    "note-mark": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 61,
+    "unlabelled": 0
+  },
+  "probe_revision": "6ad420b",
+  "missed": [
+    "M13"
+  ],
+  "main_caught": 33,
+  "numbering_caught": 16,
+  "numbering": {
+    "previous_live": {
+      "live": 228,
+      "note-mark": 148,
+      "alternatives": 2,
+      "unlabelled": 34
+    },
+    "among_strict": {
+      "live": 31,
+      "note-mark": 2,
+      "alternatives": 1,
+      "unlabelled": 15
+    },
+    "hand_checked": {
+      "tool error": {
+        "live": 7,
+        "note-mark": 4,
+        "unlabelled": 1
+      },
+      "true duplicate": {
+        "live": 6
+      },
+      "undetermined": {
+        "alternatives": 1,
+        "live": 1
+      }
+    },
+    "examples": [
+      [
+        "act_public_1932_47",
+        678,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1936_31",
+        24,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1937_37",
+        996,
+        "tool error",
+        "note-mark"
+      ],
+      [
+        "act_public_1957_87",
+        532,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_1969_141",
+        1159,
+        "undetermined",
+        "alternatives"
+      ],
+      [
+        "act_public_1970_137",
+        632,
+        "tool error",
+        "unlabelled"
+      ],
+      [
+        "act_public_1980_161",
+        985,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_1981_118",
+        1637,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_2003_21",
+        25,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_2005_39",
+        2170,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_2006_25",
+        15,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1981_261",
+        6919,
+        "undetermined",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1989_295",
+        3429,
+        "tool error",
+        "note-mark"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1992_150",
+        531,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1992_305",
+        297,
+        "tool error",
+        "note-mark"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1993_34",
+        28,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1999_238",
+        1789,
+        "tool error",
+        "note-mark"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2000_250",
+        4218,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2010_36",
+        17057,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2018_154",
+        31,
+        "tool error",
+        "live"
+      ]
+    ]
+  }
+}
