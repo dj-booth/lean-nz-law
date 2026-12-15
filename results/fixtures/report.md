@@ -217,7 +217,7 @@ The same links by the series of the note's one identifier:
 |---|---|---|---|---|---|---|
 | Act | 0 | 0 | 0 | 0 | 1 | 0 |
 
-History notes read: 1. Chain checks, with what each could not check:
+History notes read: 1, of 1 in the instruments. 0 are outside every host provision and not read: the notes of Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of end-matter copies, of the front matter, and of non-host text. Chain checks, with what each could not check:
 
 - commencement: dated 1; undated 0; dated events 1; notes with several dates 0
 - assent: checked 0; before 0; checked against (assent 0, signature 0); before by date (assent 0, signature 0); found by (identifier 0, format variant 0, link holder 0); confirmed by (link 0, title 0); not checked (no corpus index) 1

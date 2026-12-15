@@ -282,7 +282,16 @@ def render_markdown(report: dict) -> str:
             outcome_lines.append("")
     checks = chains.get("chain_checks")
     if checks:
-        outcome_lines.append(f"History notes read: {checks['notes']}. Chain checks, with what each could not check:")
+        outside = checks.get("notes_outside_provisions")
+        if outside:
+            outcome_lines.append(
+                f"History notes read: {checks['notes']}, of {outside['history_notes']} in the instruments. "
+                f"{outside['outside_provisions']} are outside every host provision and not read: the notes of "
+                "Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of "
+                "end-matter copies, of the front matter, and of non-host text. Chain checks, with what each "
+                "could not check:")
+        else:
+            outcome_lines.append(f"History notes read: {checks['notes']}. Chain checks, with what each could not check:")
         outcome_lines.append("")
         for name, group in checks["checks"].items():
             parts = []

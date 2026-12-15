@@ -119,6 +119,13 @@ OLD_OPERATION = re.compile(r"\b(?:was|were|has been|have been)\s+((?:impliedly\s
 # "Repealed, as from 1 April 1987, by ...": a note naming nothing, on the provision it deletes.
 BARE_NOTE = re.compile(r"(?:Repealed|Revoked|Expired|Spent)\b")
 
+NOTES_OUTSIDE_PROVISIONS = (
+    "These checks read the history notes the parser keeps on a host provision record (on_provisions). "
+    "The rest (outside_provisions) are not read: the notes of Parts, subparts and schedules, of schedule "
+    "paragraphs and forms, of the body element, of end-matter copies of other instruments, of the front "
+    "matter (cover, long title, preamble), and of non-host text. history_notes counts every history note, "
+    "as the extract does.")
+
 CHECK_TEXT = {
     "commencement": "the note has no commencement date",
     "assent": "the note's commencement date is before the amending Act's assent",
@@ -787,11 +794,23 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                      "after_version_date": 0, "after_version_date_editorial": 0, "as_at_checked": 0},
     }
 
+    # Every history note of the instruments (their ``notes`` lists, as in the
+    # extract) against the notes these checks read: those on host provision
+    # records. The rest sit outside every host provision (queue 09 item 3).
+    outside = {"history_notes": 0, "on_provisions": 0, "outside_provisions": 0, "instruments_without_a_notes_list": 0}
+
     def skip(group: dict, reason: str) -> None:
         group["not_checked"][reason] = group["not_checked"].get(reason, 0) + 1
 
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         provisions = instrument.get("provisions") or []
+        if "notes" in instrument:
+            held = sum(len(record.get("history") or []) for record in provisions)
+            outside["history_notes"] += len(instrument["notes"])
+            outside["on_provisions"] += held
+            outside["outside_provisions"] += len(instrument["notes"]) - held
+        else:
+            outside["instruments_without_a_notes_list"] += 1
         base = {"instrument_id": instrument["id"], "instrument_title": instrument["title"]}
         citing_work = normal_work_id(work_id_of(Path(instrument.get("source_path") or instrument["id"])))
         as_at = iso_date(instrument.get("date_as_at"))
@@ -1104,6 +1123,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         by_check[item["check"]] = by_check.get(item["check"], 0) + 1
     summary = {
         "notes": counts["notes"],
+        "notes_outside_provisions": {**outside, "note": NOTES_OUTSIDE_PROVISIONS},
         "findings": len(rows),
         "findings_by_check": dict(sorted(by_check.items())),
         "checks": {key: value for key, value in counts.items() if key != "notes"},

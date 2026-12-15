@@ -118,7 +118,14 @@
         "deleted-unrecorded": 2
       },
       "note": "Descriptive structural findings, not defects: a note dated before the amending Act's assent is usually a retrospective provision, and PCO lists the note that made a provision's text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.",
-      "notes": 1
+      "notes": 1,
+      "notes_outside_provisions": {
+        "history_notes": 1,
+        "instruments_without_a_notes_list": 0,
+        "note": "These checks read the history notes the parser keeps on a host provision record (on_provisions). The rest (outside_provisions) are not read: the notes of Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of end-matter copies of other instruments, of the front matter (cover, long title, preamble), and of non-host text. history_notes counts every history note, as the extract does.",
+        "on_provisions": 1,
+        "outside_provisions": 0
+      }
     },
     "findings": 0,
     "format_variants": [],

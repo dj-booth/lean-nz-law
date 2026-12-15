@@ -2598,6 +2598,44 @@ provision. Its findings are descriptive. They are listed in the report
 (`amendment_chain_findings`, with the note's text as the excerpt). They
 are not Lean claims and not counted as faults.
 
+**Which notes are read** (added by queue 09 item 3, AUDIT-7 section 5).
+The parser files a note under the nearest enclosing provision record
+(`prov`, `subprov`, `label-para`; `nearest_host` in
+`tools/nzlaw/parse_xml.py`). The checks read only notes filed under a host
+provision. None of the three checks reads a note outside every host
+provision. These are:
+
+- the notes of Parts, subparts and schedules, and of schedule paragraphs
+  and forms, which make no provision record;
+- the notes of the body element itself;
+- the notes in end-matter copies of other instruments;
+- the notes in the front matter (cover, long title, preamble);
+- the notes in non-host text, including non-operative matter.
+
+The cross-review counted 19,752 such notes in the 8,889 files read then
+(`docs/review/ASTRA-35b8fd4.md`, section 4.1, with a table by holder):
+
+- 12,317 in schedules;
+- 6,395 on Parts, subparts and the body element;
+- 666 in end-matter copies;
+- 374 in the front matter.
+
+The report now gives the count, as
+`amendment_chains.chain_checks.notes_outside_provisions`. Over the 8,890
+files, 20,068 of 186,767 history notes (10.7%) are outside provisions, and
+166,699 are read:
+
+| | Notes outside provisions |
+|---|---:|
+| the cross-review's count, 8,889 files | 19,752 |
+| SR 2016/225, read since queue 07 item 0 (851 notes, 631 on provisions) | +220 |
+| notes of provisions that became non-operative matter, non-host since `39efc2b` | +96 |
+| **now, 8,890 files** | **20,068** |
+
+The extract has every one of the 186,767 notes as a `note` row (19,347 of
+them with no enclosing `prov`, so `provision_id` is null). The chain checks
+still read only the 166,699.
+
 1. **Dates.** A note's commencement date is the first date in its
    `amendment-date`, or with none, "on d Month yyyy" in its text. A "with
    effect on" date is retrospective and never used. Ten corpus notes mark
@@ -4832,3 +4870,47 @@ Each `dup_corpus.py` run takes about 2 minutes.
   Act 2007); the whole bench peaks at 1,644 MB, in 180 s. The generated Lean
   is byte-identical to bug 4's bench: `parallel_run` is read only by the
   duplicate check.
+
+## Queue 09 (AUDIT-7) item 3: notes outside provisions, and the amends-note links
+
+### The notes the chain checks do not read
+
+Queue 05 item 6 ("Which notes are read", above) now says which notes the
+chain checks skip, and how many.
+
+- `chain_checks` (`tools/nzlaw/chains.py`) counts every history note in
+  the instruments' `notes` lists, the same notes as the extract's `note`
+  rows. It sets them against the notes it reads, those on host provision
+  records.
+- The summary gains `notes_outside_provisions`:
+  - `history_notes`;
+  - `on_provisions`;
+  - `outside_provisions`;
+  - `instruments_without_a_notes_list`, for normalized JSON written before
+    the list existed (none now);
+  - a note saying what the outside notes are.
+- The Markdown report's "History notes read" line gives the same counts.
+
+Over the 8,890 files, the report at this commit gives 186,767 history
+notes: 166,699 on provisions and **20,068 outside them**.
+
+- The cross-review's 19,752 at 8,889 files, plus SR 2016/225's 220, plus
+  the 96 notes that moved out of the host list with their non-operative
+  provisions at `39efc2b`, gives 20,068.
+- Report: rc 0, 40 s, peak 6,789 MB.
+- `summary_diff.py` against the committed summary finds only the new
+  counts.
+
+**Test.** `NotesOutsideProvisionsTests` in `tests/test_chains.py` uses an
+Act with three notes:
+
+- one on a section, which is read;
+- one on a Part;
+- one on a schedule.
+
+The Part's and the schedule's notes are counted as outside provisions, and
+neither gives a row. A copy of the instrument without its notes list is
+counted under `instruments_without_a_notes_list`, not as having no notes
+outside provisions.
+
+`results/fixtures/report.json` and `report.md` gain the counts (1, 1, 0).

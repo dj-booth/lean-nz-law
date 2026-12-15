@@ -678,6 +678,43 @@ class BodyDeletionTests(unittest.TestCase):
         self.assertEqual(live, [("M2", "body:18"), ("M3", "body:19")])
 
 
+# Queue 09 item 3 (AUDIT-7 section 5, item 5): a Part's and a schedule's notes
+# make no provision record, so the chain checks do not read them. P1 is on
+# section 1 and is read; P2 is the Part's, P3 the schedule's.
+OUTSIDE = f"""<?xml version="1.0"?>
+<act id="DLM470" stage="in-force" act.no="5" year="2010" date.assent="2010-03-01" date.as.at="2020-06-30">
+<cover><title>Outside Act 2010</title></cover><body>
+<part id="DLM471"><label>1</label><heading>Part one</heading>
+{prov("1", [note("P1", "Section 1", "amended", "1 July 2015")])}
+<notes><history>{note("P2", "Part 1 heading", "replaced", "1 July 2015")}</history></notes></part>
+</body>
+<schedule.group><schedule id="DLM472"><label>1</label><heading>A list</heading><schedule.misc>
+<para><text>An item.</text></para></schedule.misc>
+<notes><history>{note("P3", "Schedule 1", "amended", "1 July 2016")}</history></notes></schedule></schedule.group>
+</act>
+"""
+
+
+class NotesOutsideProvisionsTests(unittest.TestCase):
+    def test_notes_outside_every_provision_are_counted_and_not_read(self):
+        act = parse_instrument(OUTSIDE, "act_public_2010_5_en_x.xml", "pco")
+        rows, summary = chain_checks([act])
+        self.assertEqual(summary["notes"], 1)
+        outside = summary["notes_outside_provisions"]
+        self.assertEqual({key: outside[key] for key in ("history_notes", "on_provisions", "outside_provisions",
+                                                         "instruments_without_a_notes_list")},
+                         {"history_notes": 3, "on_provisions": 1, "outside_provisions": 2,
+                          "instruments_without_a_notes_list": 0})
+        self.assertFalse({row.get("note_id") for row in rows} & {"P2", "P3"})
+        # Normalized JSON written before the notes list existed is counted
+        # apart, not read as having no notes outside provisions.
+        older = {key: value for key, value in act.items() if key != "notes"}
+        _, summary = chain_checks([older])
+        self.assertEqual({key: summary["notes_outside_provisions"][key]
+                          for key in ("history_notes", "instruments_without_a_notes_list")},
+                         {"history_notes": 0, "instruments_without_a_notes_list": 1})
+
+
 class NameAndDateTests(unittest.TestCase):
     def test_names_read_as_label_paths(self):
         self.assertEqual(named_path("Section 24(2)(ka)", "body", "24"), ("body", ("24", "2", "ka")))
