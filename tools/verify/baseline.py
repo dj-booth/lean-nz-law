@@ -67,13 +67,43 @@ def owner_bucket(outcome, evidence):
     return "no_owner"
 
 
+def hand_check(rows, corpus, size=10):
+    """Take up to size host occurrences per stratum, cycling over owners and statuses."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if row["outcome"].startswith("outside."):
+            stratum, key = "outside", row["outcome"]
+        elif row["owner"]:
+            stratum, key = "loaded_owner", row["owner"]
+        elif row["evidence"] != "url":
+            stratum, key = "no_owner", row["file"]
+        else:
+            continue
+        groups[stratum][key].append(row)
+    sample = []
+    for stratum, buckets in sorted(groups.items()):
+        for bucket in buckets.values():
+            bucket.sort(key=lambda r: hashlib.sha256(f'{r["file"]}:{r["ordinal"]}'.encode()).digest())
+        count = 0
+        while buckets and count < size:
+            for key in sorted(buckets, key=lambda k: hashlib.sha256(k.encode()).digest()):
+                row = buckets[key].pop()
+                sample.append(dict(stratum=stratum, **row, excerpt=excerpt(corpus / row["file"], row)))
+                count += 1
+                if not buckets[key]:
+                    del buckets[key]
+                if count == size:
+                    break
+    return sample
+
+
 def baseline(corpus, out, detail=None):
     index = Index(corpus)
     totals, results, reasons, kinds = Counter(), defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
     outside, absent, mismatch, sites = Counter(), [], Counter(), Counter()
     absent_id, preferred = defaultdict(Counter), defaultdict(Counter)
     moved = defaultdict(Counter)
-    per_work = []
+    per_work, missing_host = [], []
     for source, path in index.files.items():
         root = ET.parse(path).getroot()
         ordinal, by_work = Counter(), Counter()
@@ -108,7 +138,7 @@ def baseline(corpus, out, detail=None):
             if outcome.startswith("outside.") and owner:
                 outside[key, owner, outcome, why] += 1
             dangling = outcome in ("truly_absent", "truly_absent.loaded_owner")
-            if detail or dangling:
+            if detail or dangling or (missing and scope == "host"):
                 site = ("table" if any(x.tag == "entry" for x in stack) else
                         "schedule" if any(x.tag == "schedule" for x in stack) else
                         "provision" if any(x.tag == "prov" for x in stack) else "other")
@@ -123,17 +153,22 @@ def baseline(corpus, out, detail=None):
                     row["renumbering_hint"] = internal_hint(root, ref, stack)
                 if dangling:
                     absent.append(row)
+                if missing and scope == "host":
+                    missing_host.append(dict(outcome=outcome, **row))
                 if detail:
                     print(json.dumps(dict(notice=NOTICE, outcome=outcome, **row)), file=detail)
         per_work.append([source, [[k, o, n] for (k, o), n in sorted(by_work.items())]])
     sample = stratified(absent, corpus)
     dump(out / "absent-sample.json", dict(population="host truly_absent", rows=sample))
+    dump(out / "extref-sample.json", dict(population="host extref absent_from_corpus",
+                                         rows=hand_check(missing_host, corpus)))
     if sum(totals.values()) != sum(sites.values()):
         raise ValueError("unaccounted reference")
     data = dict(files=len(index.files), totals=totals, results=results, evidence=reasons, sites=sites,
                 absent_from_corpus={k: dict(total=sum(v.values()), by_owner=v)
                                     for k, v in absent_id.items()},
-                moved_from_host=moved, preferred_nonembedded=preferred, resolved_tags=kinds, direction_mismatches=mismatch, sample_size=len(sample),
+                moved_from_host=moved, preferred_nonembedded=preferred, resolved_tags=kinds,
+                direction_mismatches=mismatch, sample_size=len(sample),
                 absent_pages=pages(out, "absent", absent),
                 instrument_pages=pages(out, "resolution", per_work),
                 outside_pages=pages(out, "outside", (

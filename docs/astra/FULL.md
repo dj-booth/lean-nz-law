@@ -8,12 +8,12 @@ Run from the checkout with Python 3 and the standard library. Set the paths once
 C="$HOME/lean-nz-law-context/corpus"
 P="$HOME/lean-nz-law-context/pilot/xml"
 R=results/astra
-python3 tools/verify/scale.py "$C"
+python3 tools/verify/scale.py "$C" --pilot-xml "$P" --check
 ```
 
 The driver verifies every downloaded version and SHA-256, records every parse error with the file and innermost open element, and stops before reporting partial counts. The in-force Electoral Amendment Regulations 2001 have XML unavailable (HTTP 404). That is a coverage limit. The input is the downloaded snapshot and manifest only.
 
-[scale.json](../../results/astra/scale.json) records the original A5, A4 and A6 screens. For each fresh process the clock covers enumeration and analysis. Peak resident bytes use getrusage, with platform-specific units. Preflight runs separately. File-backed SQLite holds the large indexes. Each worker reads one instrument at a time. Timings vary by machine.
+[scale.json](../../results/astra/scale.json) records preflight, the original A5, A4 and A6 screens, the five full-corpus reports and validation. Omit `--check` to refresh the saved observations. The check rebuilds in temporary storage, compares the entire JSON file set and requires byte equality for each data report. For scale.json it compares the data fields and checks the recorded resource bounds independently of the machine, interpreter and live measurements. For each fresh process the clock covers enumeration and analysis. Peak resident bytes use getrusage, with platform-specific units. Preflight runs separately. File-backed SQLite holds the large indexes. Each worker reads one instrument at a time. Timings vary by machine.
 
 A5 retains the pilot host rules and vocabulary for comparison, including the historical key other-pilot-act for another loaded instrument. Its regex pass independently counts reference tags, href attributes on those tags and history notes. A5's first-owner lookup and A6's review rows are diagnostics. Ambiguous owners, historical versions, non-calendar as-at values and nonstandard repeal notes require separate interpretation. The A4 pilot screen is limited to its original pairing rules. See the dedicated checks below for full-corpus classifications.
 
@@ -22,12 +22,14 @@ A5 retains the pilot host rules and vocabulary for comparison, including the his
 ```sh
 python3 tools/verify/census.py "$C" "$P"
 jq '.totals' "$R/census.json" "$R/target-ids.json"
-jq '{new_elements,new_attributes,new_element_attributes,new_values,distinct_new_values,value_pages}' "$R/markup.json"
+jq '{new_elements,new_attributes,new_element_attributes,new_values,distinct_new_values,large_values}' "$R/markup.json"
 ```
 
 Each per_instrument key is a manifest work_id. Zip its vector with columns. census.json counts tag occurrences everywhere, including embedded and non-operative text. ids counts id attributes. leg-title@href counts linked titles. mi-NZ counts direct xml:lang attributes, including nested ones. target-ids.json restricts the requested kinds to elements with id.
 
-Expat reads source qualified names and attribute strings, including namespace declarations. markup.json compares the two sets of element names, attribute names, element/attribute pairs and distinct values per attribute name. Small value sets are inline. The value_pages rows hold the rest, including every novel id and href. A string represents itself. A tuple of prefix, width, first and last represents exactly the inclusive decimal range with zero padding. Use tools/verify/census.py decode to expand. This is a vocabulary difference. A new identifier or date by itself says nothing about parser support.
+Expat reads source qualified names and attribute strings, including namespace declarations. markup.json compares the two sets of element names, attribute names, element/attribute pairs and distinct values per attribute name. Sets of at most 100 values are inline. For larger sets, large_values gives the distinct count, total occurrences, ten most frequent additions with counts and a SHA-256 of all sorted value and count pairs. Ties use lexical order. The validator recounts the original attribute strings, checks the digest and checks the top ten. The full lists stay outside the checkout.
+
+For a complete UnknownMarkup inventory, add `--full-values "$C/../astra/value-pages"` to the census command and use an empty output directory for those pages. Combine the resulting values-*.json rows with new_values. Each row holds the attribute and a value or range. A string represents itself. A tuple of prefix, width, first and last represents exactly the inclusive decimal range with zero padding. Use tools/verify/census.py decode to expand. This is a vocabulary difference. A new identifier or date by itself says nothing about parser support.
 
 ## Independent reference baseline
 

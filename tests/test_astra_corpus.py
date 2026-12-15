@@ -230,3 +230,26 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(counts["prov.alternatives"], 1)
         self.assertEqual(counts["prov.possible_untagged_parallel"], 1)
         self.assertEqual(counts["prov.within_language"], 0)
+
+    def test_hand_check_strata_and_deterministic_windows(self):
+        from verify.baseline import baseline
+        self.add("B", '<act id="b"><prov id="p"><label>1</label></prov></act>')
+        with self.manifest.open("a") as manifest:
+            print(json.dumps(dict(group="act-public", work_id="past", title="Past", status="repealed",
+                                  xml_path=None, fetch_state="metadata_only")), file=manifest)
+        self.add("A", "<act>" + "".join(
+            f'<citation><extref href="m{i}">section 1</extref> of B</citation>'
+            f'<extref href="n{i}"/><citation><extref href="o{i}"/> of Past</citation>'
+            for i in range(12)) + '<end><extref href="excluded"/></end></act>')
+        baseline(self.root, self.root)
+        sample = self.root / "extref-sample.json"
+        first = sample.read_bytes()
+        data = json.loads(first)["rows"]
+        self.assertCountEqual([r["stratum"] for r in data], ["loaded_owner", "no_owner", "outside"] * 10)
+        self.assertEqual(len({r["ordinal"] for r in data}), 30)
+        for row in data:
+            self.assertEqual(len(row["excerpt"]), 3)
+            self.assertIn(row["href"], row["excerpt"][1])
+            self.assertEqual(row["scope"], "host")
+        baseline(self.root, self.root)
+        self.assertEqual(first, sample.read_bytes())

@@ -20,6 +20,13 @@
   "python": "3.9.6",
   "system": "Darwin",
   "checks": {
+    "preflight": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 8.515,
+      "peak_rss_bytes": 275218432
+    },
     "recount": {
       "totals": {
         "files": 8890,
@@ -493,8 +500,8 @@
         "shared_ids": 146
       },
       "mismatches": [],
-      "elapsed_seconds": 31.141,
-      "peak_rss_bytes": 354861056
+      "elapsed_seconds": 31.025,
+      "peak_rss_bytes": 356106240
     },
     "parity": {
       "totals": {
@@ -505,8 +512,8 @@
         "pairs": 25,
         "findings": 390
       },
-      "elapsed_seconds": 14.839,
-      "peak_rss_bytes": 161759232
+      "elapsed_seconds": 15.513,
+      "peak_rss_bytes": 162693120
     },
     "amend": {
       "totals": {
@@ -562,8 +569,50 @@
         "provision missing from named Act": 5,
         "repeal address missing": 3
       },
-      "elapsed_seconds": 34.563,
-      "peak_rss_bytes": 490864640
+      "elapsed_seconds": 35.333,
+      "peak_rss_bytes": 492126208
+    },
+    "census": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 16.586,
+      "peak_rss_bytes": 420446208
+    },
+    "baseline": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 35.894,
+      "peak_rss_bytes": 681082880
+    },
+    "duplicates": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 15.398,
+      "peak_rss_bytes": 252461056
+    },
+    "parallels": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 9.119,
+      "peak_rss_bytes": 219463680
+    },
+    "chains": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 34.13,
+      "peak_rss_bytes": 673136640
+    },
+    "validate": {
+      "totals": {
+        "files": 8890
+      },
+      "elapsed_seconds": 17.19,
+      "peak_rss_bytes": 557940736
     }
   }
 }

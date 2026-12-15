@@ -4,7 +4,7 @@ Structural checks only, never legal advice.
 
 ## Corpus support
 
-Use [the inventory](../../results/astra/markup.json) as the complete input to an UnknownMarkup regression test. It records source qualified names, new name pairs and an exact value dictionary against the pilot. The inventory is evidence for review. It does not determine which inputs a particular parser version rejects.
+Use [the inventory](../../results/astra/markup.json) for an UnknownMarkup regression test. It gives all source qualified names and new name pairs against the pilot. Small enumerations are complete. For large sets it gives counts, frequent examples and a digest. [Regenerate full value pages locally](FULL.md#census-and-vocabulary) for any exhaustive comparison. The inventory is evidence for review. It does not determine which inputs a particular parser version rejects.
 
 * Admit both act and regulation roots. Retain original work_id, version_id, source path, root ID, status, series and as-at data. Treat nulldate as unknown. Stage, terminated, date.terminated, deletion-status and manifest status describe different fields. Never treat the unavailable Electoral Amendment Regulations 2001 as a failed parse.
 * These are the new element names, grouped for review. Preserve namespaces to distinguish atidlm:metadata from metadata. Do not dereference locators.

@@ -1,0 +1,726 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "population": "host extref absent_from_corpus",
+  "rows": [
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_349_en_2005-12-23.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM705778",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM705778\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>.</text></para></subprov"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/act-public/act_public_2004_59_en_2023-06-15.xml",
+      "kind": "extref",
+      "ordinal": 7,
+      "id": "DLM678596",
+      "href": "DLM274481",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 59(1)",
+        "unit": "section",
+        "label": "59",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524247",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "ttorney-General to obtain the issue of a search warrant under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274481\" id=\"DLM678596\">",
+        "section 59(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, a"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent",
+      "file": "xml/act-public/act_public_1981_112_en_1996-06-24.xml",
+      "kind": "extref",
+      "ordinal": 5,
+      "id": null,
+      "href": "DLM202952",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1926_64",
+      "evidence": "cited_root",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "14(2)",
+        "unit": "section",
+        "label": "14",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM5389702",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "r=\"no\" denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Section ",
+        "<extref href=\"DLM202952\">",
+        "14(2)</extref> of the <leg-title href=\"DLM202921\">Maori Land Amendment and Maori Land Clai"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/act-public/act_public_2005_31_en_2007-09-03.xml",
+      "kind": "extref",
+      "ordinal": 1,
+      "id": null,
+      "href": "DLM297345",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2004_385",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "13",
+        "unit": "form",
+        "label": "13",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM1904117",
+            "tag": "form",
+            "scope": "schedule 2",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        " denominator=\"yes\">2</label><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Form ",
+        "<extref href=\"DLM297345\">",
+        "13</extref> in the Schedule of the <atidlm:link atidlm:key=\"293064\" atidlm:branchLabel=\"_N"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/act-public/act_public_2010_121_en_2010-11-01.xml",
+      "kind": "extref",
+      "ordinal": 7,
+      "id": null,
+      "href": "DLM314307",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1957_87",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1 of Schedule 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "LMS136061",
+            "tag": "part",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "241(c), or 247(c) (as the case may be) was not referred to in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM314307\">",
+        "Part 1 of Schedule 1</extref> of the Summary Proceedings Act 1957</citation>.</text></para"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2003_275_en_2003-10-03.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": null,
+      "href": "DLM174281",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_2002_84",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "clause 7",
+        "unit": "clause",
+        "label": "7",
+        "schedule": "3",
+        "matches": [
+          {
+            "id": "DLM4926398",
+            "tag": "prov",
+            "scope": "schedule 3",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "the Tauranga District Council meets the criteria specified in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM174281\">",
+        "clause 7</extref> of Schedule 3 of the Local Government Act 2002</citation>.</text></para"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/act-public/act_public_1982_133_en_1999-04-29.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": null,
+      "href": "DLM35015",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1979_69",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Section 3",
+        "unit": "section",
+        "label": "3",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "DLM2965958",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "ubprov><subprov><label denominator=\"yes\">2</label><para><text><citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM35015\">",
+        "Section 3</extref> of the Reserves and Other Lands Disposal Act 1979</citation> shall appl"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2005_15_en_2026-07-10.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "DLM635148",
+      "href": "DLM401197",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1996_88",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "DLM3209636",
+            "tag": "head1",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "management areas described by reference to the same number in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM401197\" id=\"DLM635148\">",
+        "Part 1</extref> of Schedule 1 of the Fisheries Act 1996</citation>, except as provided in "
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1993_92_en_2025-10-01.xml",
+      "kind": "extref",
+      "ordinal": 15,
+      "id": "DLM2342252",
+      "href": "DLM274481",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "act_public_1992_86",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "section 59(1)",
+        "unit": "section",
+        "label": "59",
+        "schedule": null,
+        "matches": [
+          {
+            "id": "LMS1524247",
+            "tag": "prov",
+            "scope": "body",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "uest from [<emphasis style=\"italic\">country</emphasis>] under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM274481\" id=\"DLM2342252\">",
+        "section 59(1)</extref> of the Mutual Assistance in Criminal Matters Act 1992</citation>, t"
+      ]
+    },
+    {
+      "stratum": "loaded_owner",
+      "outcome": "truly_absent.loaded_owner",
+      "file": "xml/act-public/act_public_2010_121_en_2010-11-01.xml",
+      "kind": "extref",
+      "ordinal": 14,
+      "id": null,
+      "href": "DLM314307",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1957_87",
+      "evidence": "loaded_title_only",
+      "absent_from_corpus": true,
+      "label_hint": {
+        "text": "Part 1 of Schedule 1",
+        "unit": "part",
+        "label": "1",
+        "schedule": "1",
+        "matches": [
+          {
+            "id": "LMS136061",
+            "tag": "part",
+            "scope": "schedule 1",
+            "deleted": false,
+            "deletion_status": null
+          }
+        ]
+      },
+      "excerpt": [
+        "ion> on the ground that that provision was not referred to in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM314307\">",
+        "Part 1 of Schedule 1</extref> of the Summary Proceedings Act 1957</citation> at the date o"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2010_456_en_2010-12-13.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": null,
+      "href": "DLM269031",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "es\">a</label><para><text>to register the agreements under the <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM269031\">",
+        "Land Transfer Act 1952</extref></citation>:</text></para></label-para><label-para skeleton"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_2009_63_en_2009-12-07.xml",
+      "kind": "extref",
+      "ordinal": 249,
+      "id": null,
+      "href": "DLM250845",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "on=\"no\"><label auto.number=\"no\" denominator=\"no\"/><para><text><citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM250845\">",
+        "Section DB 32(3)</extref></citation>, other than the heading, is replaced by the followin"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_1997_2_en_2007-09-03.xml",
+      "kind": "extref",
+      "ordinal": 1,
+      "id": null,
+      "href": "DLM92133",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "></label><para xml:lang=\"en-NZ\"><text>This section inserted <citation jurisdiction=\"nz\">s ",
+        "<extref href=\"DLM92133\">",
+        "51A(8)</extref> of the principal Act</citation>.</text></para></subprov></prov.body></prov"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_2023_7_en_2023-04-04.xml",
+      "kind": "extref",
+      "ordinal": 4,
+      "id": "LMS828354",
+      "href": "LMS440344",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "><prov.body><subprov><label denominator=\"yes\"/><para><text>In <citation jurisdiction=\"nz\">",
+        "<extref href=\"LMS440344\" id=\"LMS828354\">",
+        "section 22H(a)﻿(iii)</extref></citation>, replace <amend.in>or 306</amend.in> with <amen"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_1949_35_en_2003-07-01.xml",
+      "kind": "extref",
+      "ordinal": 8,
+      "id": null,
+      "href": "DLM51481",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "emphasis style=\"bold\">Board</emphasis>) constituted under the <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM51481\">",
+        "Hawke's Bay Crematorium Act 1944</extref></citation>:</text></para><para><text>And whereas"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2016_272_en_2016-11-21.xml",
+      "kind": "extref",
+      "ordinal": 28,
+      "id": null,
+      "href": "DLM24206",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "<prov.body><subprov><label denominator=\"yes\"/><para><text>The <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM24206\">",
+        "Health (Infectious and Notifiable Diseases) Regulations 1966</extref></citation> (SR 1966/"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_1971_152_en_2014-07-28.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": null,
+      "href": "DLM271030",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "lied in the lease shall be effected in the manner provided by <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM271030\">",
+        "section 116</extref></citation> of the Land Transfer Act 1952 and in any such case all the"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2014_398_en_2014-12-12.xml",
+      "kind": "extref",
+      "ordinal": 2,
+      "id": null,
+      "href": "DLM197793",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "o\"><label auto.number=\"no\" denominator=\"yes\"/><para><text>The <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM197793\">",
+        "Penal Institutions (Fenton Street (Rotorua) Police Jail) Notice 2003</extref></citation> ("
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_1988_4_en_2026-04-01.xml",
+      "kind": "extref",
+      "ordinal": 25,
+      "id": "DLM1085308",
+      "href": "DLM11588",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "abel denominator=\"yes\">ii</label><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM11588\" id=\"DLM1085308\">",
+        "sections 9</extref> and <extref href=\"DLM11589\" id=\"DLM1085309\">10</extref> of the Wills A"
+      ]
+    },
+    {
+      "stratum": "no_owner",
+      "outcome": "undetermined",
+      "file": "xml/act-public/act_public_1958_37_en_2007-11-01.xml",
+      "kind": "extref",
+      "ordinal": 5,
+      "id": null,
+      "href": "DLM267369",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "undetermined",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "<text><emphasis style=\"italic\">Amendments incorporated in the <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM267369\">",
+        "Act(s)</extref></citation></emphasis>.</text></para></subprov></prov.body></prov></body><e"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.revoked",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2001_282_en_2005-08-25.xml",
+      "kind": "extref",
+      "ordinal": 92,
+      "id": null,
+      "href": "DLM64892",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_190",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        " powers in <citation jurisdiction=\"nz\"><extref href=\"DLM64891\">regulations 8</extref> and ",
+        "<extref href=\"DLM64892\">",
+        "9</extref> of the Fisheries (Transitional Provisions) Regulations (No 2) 2001</citation>."
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.absent",
+      "file": "xml/act-public/act_public_1992_42_en_2010-11-01.xml",
+      "kind": "extref",
+      "ordinal": 85,
+      "id": null,
+      "href": "DLM62412",
+      "scope": "host",
+      "site": "schedule",
+      "owner": null,
+      "evidence": "no_manifest_title",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "2\">36</extref>, <extref href=\"DLM62404\">37</extref>, <extref href=\"DLM62409\">38</extref>, ",
+        "<extref href=\"DLM62412\">",
+        "39</extref>, <extref href=\"DLM62434\">44</extref>, <extref href=\"DLM62453\">46 to 48</extref"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.repealed",
+      "file": "xml/act-public/act_public_2009_51_en_2026-11-27.xml",
+      "kind": "extref",
+      "ordinal": 286,
+      "id": "LMS431725",
+      "href": "DLM297914",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1993_28",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "ra><text>an information matching agreement entered into under <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM297914\" id=\"LMS431725\">",
+        "Part 10</extref> of the Privacy Act 1993</citation> and continued by <citation jurisdictio"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.not_yet_in_force",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_196_en_2026-10-08.xml",
+      "kind": "extref",
+      "ordinal": 5,
+      "id": "LMS1510794",
+      "href": "LMS1510335",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2025_197",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "58657\">acceptable input</def-term> has the same meaning as in <citation jurisdiction=\"nz\">",
+        "<extref href=\"LMS1510335\" id=\"LMS1510794\">",
+        "regulation 3</extref> of the Organic Standards Regulations 2025</citation></text></para></"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.revoked",
+      "file": "xml/act-public/act_public_2013_69_en_2026-11-02B.xml",
+      "kind": "extref",
+      "ordinal": 856,
+      "id": "DLM5630835",
+      "href": "DLM2285689",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2009_230",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "33\">regulations 41</extref> and <extref href=\"DLM2291121\" id=\"DLM5630834\">42</extref> and ",
+        "<extref href=\"DLM2285689\" id=\"DLM5630835\">",
+        "Schedules 16</extref> and <extref href=\"DLM2285692\" id=\"DLM5630836\">17</extref> of the Sec"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.absent",
+      "file": "xml/act-public/act_public_1920_75_en_2026-06-06.xml",
+      "kind": "extref",
+      "ordinal": 3,
+      "id": "DLM675189",
+      "href": "DLM38783",
+      "scope": "host",
+      "site": "provision",
+      "owner": null,
+      "evidence": "no_manifest_title",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "bel denominator=\"no\"/><para xml:lang=\"en-NZ\"><text><citation jurisdiction=\"nz\">Subsection ",
+        "<extref href=\"DLM38783\" id=\"DLM675189\">",
+        "two</extref> of section three of the <leg-title href=\"DLM38776\" id=\"DLM675190\">Hamilton Hi"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.repealed",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2020_264_en_2026-01-01.xml",
+      "kind": "extref",
+      "ordinal": 15,
+      "id": "LMS409179",
+      "href": "DLM31803",
+      "scope": "host",
+      "site": "provision",
+      "owner": "act_public_1999_85",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "nominator=\"yes\">a</label><para><text>has the meaning given in <citation jurisdiction=\"nz\">",
+        "<extref href=\"DLM31803\" id=\"LMS409179\">",
+        "section 29</extref> of the Interpretation Act 1999</citation>; but</text></para></label-pa"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.not_yet_in_force",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2025_196_en_2026-10-08.xml",
+      "kind": "extref",
+      "ordinal": 15,
+      "id": "LMS1510801",
+      "href": "LMS1510343",
+      "scope": "host",
+      "site": "provision",
+      "owner": "secondary-legislation_pco-drafted_2025_197",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "58711\">split production</def-term> has the same meaning as in <citation jurisdiction=\"nz\">",
+        "<extref href=\"LMS1510343\" id=\"LMS1510801\">",
+        "regulation 5</extref> of the Organic Standards Regulations 2025</citation></text></para></"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.revoked",
+      "file": "xml/secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2006_177_en_2010-12-16.xml",
+      "kind": "extref",
+      "ordinal": 74,
+      "id": "DLM743123",
+      "href": "DLM61866",
+      "scope": "host",
+      "site": "schedule",
+      "owner": "secondary-legislation_pco-drafted_2001_188",
+      "evidence": "suffix",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "d=\"DLM743120\">15(1) and (2)</extref>, <extref href=\"DLM61862\" id=\"DLM743122\">16</extref>, ",
+        "<extref href=\"DLM61866\" id=\"DLM743123\">",
+        "18(2)﻿(b)</extref>, <extref href=\"DLM61867\" id=\"DLM743124\">19(1) and (2)</extref>, <extr"
+      ]
+    },
+    {
+      "stratum": "outside",
+      "outcome": "outside.absent",
+      "file": "xml/act-public/act_public_1992_42_en_2010-11-01.xml",
+      "kind": "extref",
+      "ordinal": 81,
+      "id": null,
+      "href": "DLM62141",
+      "scope": "host",
+      "site": "schedule",
+      "owner": null,
+      "evidence": "no_manifest_title",
+      "absent_from_corpus": true,
+      "excerpt": [
+        "67\">3</extref>, <extref href=\"DLM62077\">4</extref>, <extref href=\"DLM62120\">17B</extref>, ",
+        "<extref href=\"DLM62141\">",
+        "25 to 27</extref>, <extref href=\"DLM62402\">36</extref>, <extref href=\"DLM62404\">37</extref"
+      ]
+    }
+  ]
+}

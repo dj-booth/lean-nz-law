@@ -2062,27 +2062,1276 @@
     "year": 119,
     "year.imprint": 40
   },
-  "value_pages": [
-    "values-001.json",
-    "values-002.json",
-    "values-003.json",
-    "values-004.json",
-    "values-005.json",
-    "values-006.json",
-    "values-007.json",
-    "values-008.json",
-    "values-009.json",
-    "values-010.json",
-    "values-011.json",
-    "values-012.json",
-    "values-013.json",
-    "values-014.json",
-    "values-015.json",
-    "values-016.json",
-    "values-017.json",
-    "values-018.json",
-    "values-019.json",
-    "values-020.json"
-  ],
-  "encoding": "Each page row is [attribute, literal string or [prefix, decimal width, first, last]]. Expand inclusive integers with zero padding. Union with new_values. Names are source QNames including xmlns declarations."
+  "large_values": {
+    "act.no": {
+      "distinct": 138,
+      "occurrences": 11084,
+      "sha256": "b39741d309221111d95d47d3206aa8815fa82b3575fed5b890538c7ef5d3bb89",
+      "top_10": [
+        [
+          "40",
+          311
+        ],
+        [
+          "35",
+          267
+        ],
+        [
+          "39",
+          247
+        ],
+        [
+          "56",
+          231
+        ],
+        [
+          "50",
+          224
+        ],
+        [
+          "10",
+          221
+        ],
+        [
+          "12",
+          221
+        ],
+        [
+          "1",
+          217
+        ],
+        [
+          "27",
+          213
+        ],
+        [
+          "42",
+          210
+        ]
+      ]
+    },
+    "alt-text": {
+      "distinct": 372,
+      "occurrences": 674,
+      "sha256": "147361f25db75db51de79b93cd94bb2c6a35c8ee7787a9bd0a2135913b02553f",
+      "top_10": [
+        [
+          "formula",
+          41
+        ],
+        [
+          "Major event emblems",
+          25
+        ],
+        [
+          "Formula",
+          19
+        ],
+        [
+          "Bracket",
+          12
+        ],
+        [
+          "Maps of areas of exempt land",
+          12
+        ],
+        [
+          "Symbols for survey marks",
+          12
+        ],
+        [
+          "Labels for water-using equipment with star rating of 1 or more stars",
+          10
+        ],
+        [
+          "curly bracket",
+          10
+        ],
+        [
+          "Line styles and widths",
+          9
+        ],
+        [
+          "This graphic contains a formula",
+          8
+        ]
+      ]
+    },
+    "atidlm:key": {
+      "distinct": 51625,
+      "occurrences": 51625,
+      "sha256": "a9dfdef719bc3bbbab692211bfab2c84a579f8497bffe3b1eed6ead1d908740a",
+      "top_10": [
+        [
+          "100165",
+          1
+        ],
+        [
+          "100166",
+          1
+        ],
+        [
+          "100167",
+          1
+        ],
+        [
+          "100168",
+          1
+        ],
+        [
+          "100169",
+          1
+        ],
+        [
+          "100170",
+          1
+        ],
+        [
+          "100171",
+          1
+        ],
+        [
+          "100172",
+          1
+        ],
+        [
+          "100173",
+          1
+        ],
+        [
+          "100174",
+          1
+        ]
+      ]
+    },
+    "atidlm:name": {
+      "distinct": 8859,
+      "occurrences": 547114,
+      "sha256": "9e95747fcd1443a80cdbb8cd268dd1d0f1f742751dcf614748a6a2650e88c16b",
+      "top_10": [
+        [
+          "Amend",
+          44390
+        ],
+        [
+          "Element_Context",
+          44390
+        ],
+        [
+          "Element_Type",
+          44390
+        ],
+        [
+          "Heading",
+          44390
+        ],
+        [
+          "Label",
+          44390
+        ],
+        [
+          "Legislation_Id",
+          44390
+        ],
+        [
+          "Legislation_Number",
+          44390
+        ],
+        [
+          "Legislation_Title",
+          44390
+        ],
+        [
+          "Legislation_Year",
+          44390
+        ],
+        [
+          "Name",
+          44390
+        ]
+      ]
+    },
+    "atidlm:parentFolderId": {
+      "distinct": 1121,
+      "occurrences": 6810,
+      "sha256": "cf1e8bd5c6fffb7bb24423c7dcfece7b8f0efbbbf17ddaed728290d85a454e2b",
+      "top_10": [
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules 2004",
+          147
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules 1999",
+          94
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules (No 2) 2002",
+          88
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules 2003",
+          82
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules (No 2) 2001",
+          81
+        ],
+        [
+          "/NZ/NZAct/W/Wildlife (Penalties and Related Matters) Amendment Act 2000",
+          78
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules 2002",
+          78
+        ],
+        [
+          "/NZ/NZReg/C/Court of Appeal (Criminal) Amendment Rules 2005",
+          76
+        ],
+        [
+          "/NZ/NZAct/N/New Zealand Superannuation and Retirement Income Amendment Act 2005",
+          75
+        ],
+        [
+          "/NZ/NZReg/H/High Court Amendment Rules 2000",
+          75
+        ]
+      ]
+    },
+    "atidlm:seqNum": {
+      "distinct": 51610,
+      "occurrences": 51610,
+      "sha256": "e82f8fc6a928bb2591ed008353f8694d365ced2f7c51ea1912013a4b0373f027",
+      "top_10": [
+        [
+          "1002763",
+          1
+        ],
+        [
+          "1002771",
+          1
+        ],
+        [
+          "100334",
+          1
+        ],
+        [
+          "100335",
+          1
+        ],
+        [
+          "100336",
+          1
+        ],
+        [
+          "100337",
+          1
+        ],
+        [
+          "100338",
+          1
+        ],
+        [
+          "100339",
+          1
+        ],
+        [
+          "100340",
+          1
+        ],
+        [
+          "100341",
+          1
+        ]
+      ]
+    },
+    "atidlm:sourceLocator": {
+      "distinct": 4236,
+      "occurrences": 51610,
+      "sha256": "9fc4adabe080e5bb5171e48d69dd42f4c424fbd6e8eccd6f3489524165f69f76",
+      "top_10": [
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM368809.xml",
+          620
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM398975.xml",
+          569
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM336395.xml",
+          314
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM326473.xml",
+          285
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM398969.xml",
+          284
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM335554.xml",
+          275
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM195725.xml",
+          273
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM368803.xml",
+          256
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM186583.xml",
+          233
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM310550.xml",
+          230
+        ]
+      ]
+    },
+    "atidlm:sourceName": {
+      "distinct": 51610,
+      "occurrences": 51610,
+      "sha256": "f195a1a63a142bff31989343c64d9dd884b7ac32e2fefcce69422115ee4d6b53",
+      "top_10": [
+        [
+          "DLM1001402",
+          1
+        ],
+        [
+          "DLM1001700",
+          1
+        ],
+        [
+          "DLM1001702",
+          1
+        ],
+        [
+          "DLM1001703",
+          1
+        ],
+        [
+          "DLM1001704",
+          1
+        ],
+        [
+          "DLM1001705",
+          1
+        ],
+        [
+          "DLM1001706",
+          1
+        ],
+        [
+          "DLM1001707",
+          1
+        ],
+        [
+          "DLM1001708",
+          1
+        ],
+        [
+          "DLM1001709",
+          1
+        ]
+      ]
+    },
+    "atidlm:sourceXmlId": {
+      "distinct": 51610,
+      "occurrences": 51610,
+      "sha256": "f195a1a63a142bff31989343c64d9dd884b7ac32e2fefcce69422115ee4d6b53",
+      "top_10": [
+        [
+          "DLM1001402",
+          1
+        ],
+        [
+          "DLM1001700",
+          1
+        ],
+        [
+          "DLM1001702",
+          1
+        ],
+        [
+          "DLM1001703",
+          1
+        ],
+        [
+          "DLM1001704",
+          1
+        ],
+        [
+          "DLM1001705",
+          1
+        ],
+        [
+          "DLM1001706",
+          1
+        ],
+        [
+          "DLM1001707",
+          1
+        ],
+        [
+          "DLM1001708",
+          1
+        ],
+        [
+          "DLM1001709",
+          1
+        ]
+      ]
+    },
+    "atidlm:targetKey": {
+      "distinct": 18246,
+      "occurrences": 51610,
+      "sha256": "5e3884dae0439eb78df5e58882d4ce5fa56f0d1751ad37b5681e9b5011efd3b2",
+      "top_10": [
+        [
+          "1045212",
+          964
+        ],
+        [
+          "1648402",
+          948
+        ],
+        [
+          "1048414",
+          382
+        ],
+        [
+          "2274803",
+          381
+        ],
+        [
+          "2111006",
+          299
+        ],
+        [
+          "2138020",
+          150
+        ],
+        [
+          "1714264",
+          148
+        ],
+        [
+          "1205614",
+          134
+        ],
+        [
+          "1725852",
+          129
+        ],
+        [
+          "996451",
+          117
+        ]
+      ]
+    },
+    "atidlm:targetLocator": {
+      "distinct": 5795,
+      "occurrences": 51610,
+      "sha256": "17fd320c61e3005445bf65a2bd8d109a956be3dacae8e31e91b7aeb5a4cd2f0a",
+      "top_10": [
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM195097.xml",
+          964
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM277144.xml",
+          948
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM195452.xml",
+          512
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM398975.xml",
+          447
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM368809.xml",
+          431
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM351262.xml",
+          383
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM395527.xml",
+          362
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM147655.xml",
+          352
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM350180.xml",
+          345
+        ],
+        [
+          "file:///C:/epicuser/Doctypes/NZAct/fragxyxz_DLM394191.xml",
+          304
+        ]
+      ]
+    },
+    "atidlm:targetName": {
+      "distinct": 5525,
+      "occurrences": 51610,
+      "sha256": "231408ea354847e57691627d7f25a9f0cc4d78bbbbdf66dab0065c2ef3a32bee",
+      "top_10": [
+        [
+          "prov 2",
+          1654
+        ],
+        [
+          "prov 3",
+          1152
+        ],
+        [
+          "prov 4",
+          1023
+        ],
+        [
+          "Acts and Regulations Publication Act 1989",
+          964
+        ],
+        [
+          "prov 7",
+          955
+        ],
+        [
+          "prov YA 2",
+          948
+        ],
+        [
+          "prov 5",
+          789
+        ],
+        [
+          "prov 6",
+          774
+        ],
+        [
+          "prov 9",
+          556
+        ],
+        [
+          "prov 8",
+          521
+        ]
+      ]
+    },
+    "atidlm:targetXmlId": {
+      "distinct": 18246,
+      "occurrences": 51610,
+      "sha256": "4afb510be8d61470fe836eb11430775f5d8c9fcbf08c0bc16fa1aa94b404a3aa",
+      "top_10": [
+        [
+          "DLM195097",
+          964
+        ],
+        [
+          "DLM277147",
+          948
+        ],
+        [
+          "DLM195466",
+          382
+        ],
+        [
+          "DLM351265",
+          381
+        ],
+        [
+          "DLM394191",
+          299
+        ],
+        [
+          "DLM399599",
+          150
+        ],
+        [
+          "DLM250585",
+          148
+        ],
+        [
+          "DLM147655",
+          134
+        ],
+        [
+          "DLM253252",
+          129
+        ],
+        [
+          "DLM174092",
+          117
+        ]
+      ]
+    },
+    "atidlm:value": {
+      "distinct": 18738,
+      "occurrences": 489854,
+      "sha256": "0a068cc7f832c4c3553cd933f315087690dac763a01e45d24c48ed71b02cd485",
+      "top_10": [
+        [
+          "prov",
+          59612
+        ],
+        [
+          "",
+          50394
+        ],
+        [
+          "false",
+          44383
+        ],
+        [
+          "explnote",
+          12735
+        ],
+        [
+          "history-note",
+          7713
+        ],
+        [
+          "front",
+          5367
+        ],
+        [
+          "2006",
+          5160
+        ],
+        [
+          "2004",
+          5140
+        ],
+        [
+          "/regulation[1]/end[1]/explnote[1]",
+          4245
+        ],
+        [
+          "2003",
+          4186
+        ]
+      ]
+    },
+    "atidlm:xmlId": {
+      "distinct": 51609,
+      "occurrences": 51609,
+      "sha256": "26c4bbbc166f45114a1ee1b1a33f89767f322a780db76fcbc088f538e8dac7ba",
+      "top_10": [
+        [
+          "DLM1001402",
+          1
+        ],
+        [
+          "DLM1001700",
+          1
+        ],
+        [
+          "DLM1001702",
+          1
+        ],
+        [
+          "DLM1001703",
+          1
+        ],
+        [
+          "DLM1001704",
+          1
+        ],
+        [
+          "DLM1001705",
+          1
+        ],
+        [
+          "DLM1001706",
+          1
+        ],
+        [
+          "DLM1001707",
+          1
+        ],
+        [
+          "DLM1001708",
+          1
+        ],
+        [
+          "DLM1001709",
+          1
+        ]
+      ]
+    },
+    "colwidth": {
+      "distinct": 3491,
+      "occurrences": 25169,
+      "sha256": "ed0b6380a18b4933c9efecf560b8111a313642d50d51a3ec015bca1eb0ea1552",
+      "top_10": [
+        [
+          "0.83*",
+          624
+        ],
+        [
+          "2.17*",
+          611
+        ],
+        [
+          "14.00pt",
+          487
+        ],
+        [
+          "2.00*",
+          476
+        ],
+        [
+          "35pt",
+          458
+        ],
+        [
+          "48.00*",
+          445
+        ],
+        [
+          "45.00pt",
+          346
+        ],
+        [
+          "14.05pt",
+          328
+        ],
+        [
+          "1.55*",
+          279
+        ],
+        [
+          "11.94pt",
+          278
+        ]
+      ]
+    },
+    "date.as.at": {
+      "distinct": 2055,
+      "occurrences": 27370,
+      "sha256": "1f36c2e2be96b9426ac82dbea3dfccb4ce9fcc922d561c12dfee363d107b372c",
+      "top_10": [
+        [
+          "2007-09-03",
+          2718
+        ],
+        [
+          "nulldate",
+          1100
+        ],
+        [
+          "2022-04-12",
+          1056
+        ],
+        [
+          "2021-10-28",
+          844
+        ],
+        [
+          "2007-09-04",
+          758
+        ],
+        [
+          "2026-07-01",
+          381
+        ],
+        [
+          "2025-03-30",
+          250
+        ],
+        [
+          "2026-06-06",
+          218
+        ],
+        [
+          "2023-12-23",
+          181
+        ],
+        [
+          "2013-07-01",
+          156
+        ]
+      ]
+    },
+    "date.assent": {
+      "distinct": 1169,
+      "occurrences": 15387,
+      "sha256": "2016907ce52b329b9c20566db06450a427daa32c0517b1cd170cdd94fa6014ff",
+      "top_10": [
+        [
+          "2020-08-06",
+          154
+        ],
+        [
+          "1998-10-01",
+          135
+        ],
+        [
+          "2013-09-13",
+          121
+        ],
+        [
+          "2025-03-29",
+          121
+        ],
+        [
+          "2023-04-05",
+          115
+        ],
+        [
+          "2012-04-05",
+          114
+        ],
+        [
+          "1974-11-08",
+          112
+        ],
+        [
+          "2026-07-09",
+          112
+        ],
+        [
+          "2008-09-29",
+          101
+        ],
+        [
+          "2018-09-28",
+          101
+        ]
+      ]
+    },
+    "date.first.valid": {
+      "distinct": 2199,
+      "occurrences": 27114,
+      "sha256": "d903be557def9c33dc0eafb8bf37f8166e70dbde57778160006b53326c698e6b",
+      "top_10": [
+        [
+          "2007-09-03",
+          3608
+        ],
+        [
+          "2007-09-04",
+          1287
+        ],
+        [
+          "2016-10-18",
+          223
+        ],
+        [
+          "2013-07-01",
+          188
+        ],
+        [
+          "2026-07-01",
+          186
+        ],
+        [
+          "2024-07-01",
+          185
+        ],
+        [
+          "2014-07-01",
+          181
+        ],
+        [
+          "2019-07-01",
+          171
+        ],
+        [
+          "2025-07-01",
+          137
+        ],
+        [
+          "2016-04-04",
+          133
+        ]
+      ]
+    },
+    "date.gazetted": {
+      "distinct": 1701,
+      "occurrences": 16931,
+      "sha256": "187704173f2f4666987e5e0bf77aee8c224061e14fe5ec80d7f157360e3fad6a",
+      "top_10": [
+        [
+          "nulldate",
+          198
+        ],
+        [
+          "2017-06-29",
+          151
+        ],
+        [
+          "2014-05-29",
+          139
+        ],
+        [
+          "2013-05-23",
+          135
+        ],
+        [
+          "2016-02-18",
+          133
+        ],
+        [
+          "2021-12-02",
+          122
+        ],
+        [
+          "2024-05-30",
+          119
+        ],
+        [
+          "2014-11-04",
+          97
+        ],
+        [
+          "2013-12-12",
+          94
+        ],
+        [
+          "2026-05-21",
+          82
+        ]
+      ]
+    },
+    "date.instructed": {
+      "distinct": 191,
+      "occurrences": 876,
+      "sha256": "ef7f45ca6cd76b399727faa87688b99b409f3ff84ed18335eea2cbc24ca276f6",
+      "top_10": [
+        [
+          "2008-03-17",
+          38
+        ],
+        [
+          "2013-05-15",
+          32
+        ],
+        [
+          "2012-05-04",
+          29
+        ],
+        [
+          "2008-01-01",
+          22
+        ],
+        [
+          "2010-05-14",
+          17
+        ],
+        [
+          "2012-09-17",
+          16
+        ],
+        [
+          "2009-05-29",
+          14
+        ],
+        [
+          "2010-05-17",
+          14
+        ],
+        [
+          "2010-07-16",
+          14
+        ],
+        [
+          "2011-05-16",
+          14
+        ]
+      ]
+    },
+    "date.signed": {
+      "distinct": 1747,
+      "occurrences": 15776,
+      "sha256": "5ff27b0ba4adbc686561a2f89878c1524e2a5081ca3bb7126418b37987e6e088",
+      "top_10": [
+        [
+          "2016-10-18",
+          196
+        ],
+        [
+          "2017-06-26",
+          143
+        ],
+        [
+          "2013-05-20",
+          139
+        ],
+        [
+          "2014-05-26",
+          139
+        ],
+        [
+          "2016-02-15",
+          133
+        ],
+        [
+          "2021-11-29",
+          122
+        ],
+        [
+          "2024-05-27",
+          119
+        ],
+        [
+          "2014-11-03",
+          99
+        ],
+        [
+          "2026-05-18",
+          80
+        ],
+        [
+          "2018-10-15",
+          78
+        ]
+      ]
+    },
+    "fileref": {
+      "distinct": 1431,
+      "occurrences": 1582,
+      "sha256": "7c27b3e77553aa44eeabe954da5647b1bbdd9bcfecd94c380164695c12887aed",
+      "top_10": [
+        [
+          "images/circle.svg",
+          11
+        ],
+        [
+          "images/RadiocommunicationsSch7.svg",
+          8
+        ],
+        [
+          "images/EneEffg1v1.svg",
+          6
+        ],
+        [
+          "images/ACT_NZL_PUB.2004_111_BDY_PT.1_S.59_SS.2_GPH.13_V1.svg",
+          4
+        ],
+        [
+          "images/brackettimes24.svg",
+          4
+        ],
+        [
+          "images/marinesch2map1v1.svg",
+          4
+        ],
+        [
+          "images/CadastralSch7Table9g1.v1.svg",
+          3
+        ],
+        [
+          "images/Drawing1.svg",
+          3
+        ],
+        [
+          "images/WeightsR30ag1.svg",
+          3
+        ],
+        [
+          "images/WeightsR30ag2.svg",
+          3
+        ]
+      ]
+    },
+    "href": {
+      "distinct": 136915,
+      "occurrences": 469806,
+      "sha256": "db7864122487842f6b64688cbdab4420cb74ad47949e942567e2f19392791d78",
+      "top_10": [
+        [
+          "DLM195466",
+          4897
+        ],
+        [
+          "DLM195097",
+          1427
+        ],
+        [
+          "LMS659645",
+          1182
+        ],
+        [
+          "LMS659640",
+          1173
+        ],
+        [
+          "LMS659634",
+          1170
+        ],
+        [
+          "LMS681154",
+          1169
+        ],
+        [
+          "LMS659636",
+          1163
+        ],
+        [
+          "DLM195468",
+          977
+        ],
+        [
+          "DLM195470",
+          977
+        ],
+        [
+          "LMS659631",
+          803
+        ]
+      ]
+    },
+    "id": {
+      "distinct": 1287853,
+      "occurrences": 1287925,
+      "sha256": "805d1e46c75aaab94da82c8686aa57391278b089fea6f7a429a7b99cd5d66bc0",
+      "top_10": [
+        [
+          "DLM10132",
+          2
+        ],
+        [
+          "DLM1213404",
+          2
+        ],
+        [
+          "DLM1213406",
+          2
+        ],
+        [
+          "DLM2486551",
+          2
+        ],
+        [
+          "DLM2552003",
+          2
+        ],
+        [
+          "DLM2552004",
+          2
+        ],
+        [
+          "DLM2765116",
+          2
+        ],
+        [
+          "DLM3134135",
+          2
+        ],
+        [
+          "DLM3134136",
+          2
+        ],
+        [
+          "DLM3134137",
+          2
+        ]
+      ]
+    },
+    "sr.no": {
+      "distinct": 488,
+      "occurrences": 17507,
+      "sha256": "b7ce8a32a57f857d3ca3e29b235326ea6235dc66757851818d34a43673a77c20",
+      "top_10": [
+        [
+          "225",
+          251
+        ],
+        [
+          "131",
+          153
+        ],
+        [
+          "179",
+          145
+        ],
+        [
+          "326",
+          105
+        ],
+        [
+          "204",
+          102
+        ],
+        [
+          "202",
+          98
+        ],
+        [
+          "211",
+          96
+        ],
+        [
+          "220",
+          95
+        ],
+        [
+          "95",
+          88
+        ],
+        [
+          "174",
+          83
+        ]
+      ]
+    },
+    "year": {
+      "distinct": 119,
+      "occurrences": 14325,
+      "sha256": "ff627a3192786c4a8af4b2d18c521346bcc1ae03ba91a0d49385c7d658adf7fa",
+      "top_10": [
+        [
+          "2025",
+          1554
+        ],
+        [
+          "2013",
+          1279
+        ],
+        [
+          "2022",
+          1256
+        ],
+        [
+          "2021",
+          1203
+        ],
+        [
+          "2023",
+          1145
+        ],
+        [
+          "2018",
+          1034
+        ],
+        [
+          "2024",
+          899
+        ],
+        [
+          "1998",
+          598
+        ],
+        [
+          "1999",
+          597
+        ],
+        [
+          "1996",
+          386
+        ]
+      ]
+    }
+  },
+  "encoding": "Large sets have the ten most frequent new values, ties in lexical order. SHA-256 covers all [value, count] JSON lines in value order. Use --full-values outside the checkout for complete value pages."
 }

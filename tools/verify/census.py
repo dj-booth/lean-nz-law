@@ -1,5 +1,8 @@
 """Exact raw XML counts and pilot vocabulary delta. Structural checks only, never legal advice."""
 import argparse
+import hashlib
+import heapq
+import json
 import re
 import sys
 from collections import Counter, defaultdict
@@ -21,7 +24,7 @@ NUMBER = re.compile(r"([A-Za-z]*)([0-9]+)$")
 class Vocabulary:
     def __init__(self):
         self.tags = Counter()
-        self.attributes = defaultdict(set)
+        self.attributes = defaultdict(Counter)
         self.pairs = set()
 
     def count(self, path):
@@ -38,7 +41,7 @@ class Vocabulary:
             if attrs.get("xml:lang") == "mi-NZ":
                 row["xml:lang=mi-NZ"] += 1
             for key, value in attrs.items():
-                self.attributes[key].add(value)
+                self.attributes[key][value] += 1
                 self.pairs.add((tag, key))
                 if key in FLAGS:
                     row[key + "=" + value] += 1
@@ -84,30 +87,41 @@ def decode(entry):
             yield prefix + str(number).zfill(width)
 
 
-def difference(pilot, full, out):
+def summary(counts):
+    digest = hashlib.sha256()
+    for value in sorted(counts):
+        digest.update((json.dumps([value, counts[value]], ensure_ascii=False) + "\n").encode())
+    return dict(distinct=len(counts), occurrences=sum(counts.values()), sha256=digest.hexdigest(),
+                top_10=[list(t) for t in heapq.nsmallest(10, counts.items(), key=lambda pair: (-pair[1], pair[0]))])
+
+
+def difference(pilot, full, full_values=None):
     delta = dict(new_elements=sorted(full.tags.keys() - pilot.tags.keys()),
                  new_attributes=sorted(full.attributes.keys() - pilot.attributes.keys()),
                  new_element_attributes=sorted(full.pairs - pilot.pairs),
-                 new_values={}, distinct_new_values={})
-    def large():
-        for attr in sorted(full.attributes):
-            additions = full.attributes[attr] - pilot.attributes.get(attr, set())
-            if not additions:
-                continue
-            delta["distinct_new_values"][attr] = len(additions)
-            if len(additions) <= 100:
-                delta["new_values"][attr] = sorted(additions)
-                continue
-            for entry in encode(additions):
-                yield [attr, entry]
-    delta["value_pages"] = pages(out, "values", large())
-    delta["encoding"] = ("Each page row is [attribute, literal string or [prefix, decimal width, "
-                         "first, last]]. Expand inclusive integers with zero padding. "
-                         "Union with new_values. Names are source QNames including xmlns declarations.")
+                 new_values={}, distinct_new_values={}, large_values={})
+    def additions(attr):
+        known = pilot.attributes.get(attr, {})
+        return {v: count for v, count in full.attributes[attr].items() if v not in known}
+
+    for attr in sorted(full.attributes):
+        counts = additions(attr)
+        if counts:
+            delta["distinct_new_values"][attr] = len(counts)
+            if len(counts) <= 100:
+                delta["new_values"][attr] = sorted(counts)
+            else:
+                delta["large_values"][attr] = summary(counts)
+    if full_values is not None:
+        pages(full_values, "values", ([attr, entry] for attr in delta["large_values"]
+                                      for entry in encode(additions(attr))))
+    delta["encoding"] = ("Large sets have the ten most frequent new values, ties in lexical order. "
+                         "SHA-256 covers all [value, count] JSON lines in value order. "
+                         "Use --full-values outside the checkout for complete value pages.")
     return delta
 
 
-def build(corpus, pilot_dir, out):
+def build(corpus, pilot_dir, out, full_values=None):
     pilot, full = Vocabulary(), Vocabulary()
     pilot_files = sorted(pilot_dir.rglob("*.xml"))
     if not pilot_files:
@@ -130,7 +144,7 @@ def build(corpus, pilot_dir, out):
     vectors = {key: [row.get(k, 0) for k in columns] for key, row in rows.items()}
     assert len(set(columns)) == len(columns)
     assert list(map(sum, zip(*vectors.values()))) == [total[k] for k in columns]
-    delta = difference(pilot, full, out)
+    delta = difference(pilot, full, full_values)
     dump(out / "markup.json", dict(pilot_files=len(pilot_files), elements=full.tags, **delta))
     dump(out / "target-ids.json", dict(columns=KINDS,
          totals={k: total["id." + k] for k in KINDS}, per_instrument=anchors), compact=True)
@@ -145,5 +159,8 @@ if __name__ == "__main__":
     ap.add_argument("corpus", type=Path)
     ap.add_argument("pilot_xml", type=Path)
     ap.add_argument("--out", type=Path, default=Path("results/astra"))
+    ap.add_argument("--full-values", type=Path, help="optional local pages for large value sets")
     args = ap.parse_args()
-    build(args.corpus, args.pilot_xml, args.out)
+    if args.full_values and args.full_values.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
+        ap.error("full value pages must stay outside the checkout")
+    build(args.corpus, args.pilot_xml, args.out, args.full_values)

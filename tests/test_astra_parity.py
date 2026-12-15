@@ -49,7 +49,7 @@ class ParityTests(unittest.TestCase):
         doc[1].find("label").text = "2"
         self.assertIn("schedule numbering/order or count", analyse(doc)["findings"])
 
-    @unittest.skipUnless(TE_REO, "Te Reo Māori pilot unavailable")
+    @unittest.skipUnless(TE_REO, "Te Reo Māori pilot unavailable. Set NZW_PILOT_DIR to the directory containing xml/")
     def test_real_mutations(self):
         result = scan(TE_REO)
         self.assertEqual(result["schedule_tags"]["schedule 5"], {"mi-NZ": 11, "unmarked": 22})
@@ -58,7 +58,7 @@ class ParityTests(unittest.TestCase):
             diff = set(mutate(ET.parse(TE_REO).getroot(), change)) - set(result["findings"])
             self.assertTrue(any(("heading" if change == "heading" else "numbering") in f for f in diff))
 
-    @unittest.skipUnless(TREATY and AWA, "Treaty or Te Awa Tupua pilot unavailable")
+    @unittest.skipUnless(TREATY and AWA, "Treaty or Te Awa Tupua pilot unavailable. Set NZW_PILOT_DIR to the directory containing xml/")
     def test_real_passages(self):
         self.assertIn("schedule 1", scan(TREATY)["hits"])
         self.assertEqual(scan(AWA)["layout"], ["local passages only"])

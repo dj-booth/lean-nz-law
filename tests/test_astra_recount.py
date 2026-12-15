@@ -35,7 +35,7 @@ class RecountTests(unittest.TestCase):
         self.assertEqual(len(checked), 3)
         self.assertEqual(len(diff), 4)
 
-    @unittest.skipUnless(list(PILOT.glob("act_public_1961_43_*.xml")), "pilot absent")
+    @unittest.skipUnless(list(PILOT.glob("act_public_1961_43_*.xml")), "pilot absent. Set NZW_PILOT_DIR to the directory containing xml/")
     def test_crimes_recount(self):
         result, issues = recount(sorted(PILOT.glob("act_public_1961_43_*.xml")))
         self.assertFalse(issues)

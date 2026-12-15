@@ -51,7 +51,7 @@ class AmendTests(unittest.TestCase):
     def test_mutations(self):
         self.verify(FIX / "original.xml", FIX / "other.xml")
 
-    @unittest.skipUnless(CRIMES and CONSTITUTION, "pilot unavailable")
+    @unittest.skipUnless(CRIMES and CONSTITUTION, "pilot unavailable. Set NZW_PILOT_DIR to the directory containing xml/")
     def test_real_mutations(self):
         self.verify(CRIMES, CONSTITUTION)
 

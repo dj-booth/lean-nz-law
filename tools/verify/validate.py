@@ -9,7 +9,7 @@ from xml.parsers import expat
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify.baseline import excerpt
-from verify.census import KINDS, decode
+from verify.census import KINDS, summary
 from verify.corpus import NOTICE, inputs, records
 
 
@@ -18,7 +18,7 @@ def equal(actual, expected, where):
         raise ValueError(f"{where}: {str(actual)[:350]} != {str(expected)[:350]}")
 
 
-def validate(corpus, pilot, directory):
+def validate(corpus, pilot, directory, scale_name="scale.json"):
     def read(name):
         data = json.loads((directory / name).read_bytes())
         equal(data.pop("notice"), NOTICE, name)
@@ -28,7 +28,7 @@ def validate(corpus, pilot, directory):
         for name in names:
             yield from read(name)["rows"]
 
-    scale = read("scale.json")
+    scale = read(scale_name)
     census, anchors = read("census.json"), read("target-ids.json")
     markup, links = read("markup.json"), read("dangling-baseline.json")
     duplicates, parity, chains = map(read, ("duplicates.json", "parity.json", "chains.json"))
@@ -72,7 +72,36 @@ def validate(corpus, pilot, directory):
         equal(r in absent and r["scope"] == "host", True, "sample population")
         equal(lines, excerpt(corpus / r["file"], r), r["file"])
 
-    base, actual = defaultdict(set), defaultdict(set)
+    ext = list(rows(["extref-sample.json"]))
+    equal(len({(r["file"], r["ordinal"]) for r in ext}), len(ext), "distinct extrefs")
+    population = links["absent_from_corpus"].get("host.extref", {}).get("by_owner", {})
+    sizes = {"loaded_owner": population.get("cited_root", 0) + population.get("loaded_title_only", 0),
+             "no_owner": population.get("no_owner", 0),
+             "outside": sum(v for k, v in population.items() if " -> outside." in k)}
+    equal(Counter(r["stratum"] for r in ext), {k: min(v, 10) for k, v in sizes.items() if v}, "strata")
+    for r in ext:
+        equal((r["scope"], r["kind"], r["absent_from_corpus"]), ("host", "extref", True), "hand-check")
+        equal(r["excerpt"], excerpt(corpus / r["file"], r), r["file"])
+        if r["stratum"] == "loaded_owner":
+            equal(bool(manifest[r["owner"]]["xml_path"]), True, r["owner"])
+        elif r["stratum"] == "outside":
+            equal(r["outcome"].startswith("outside."), True, r["file"])
+        else:
+            equal((r["outcome"], r["owner"]), ("undetermined", None), r["file"])
+        missing.add(r["href"])
+    for key, counts in links["absent_from_corpus"].items():
+        equal(sum(counts["by_owner"].values()), counts["total"], key)
+        evidence = links["evidence"][key]
+        resolved = sum(evidence.get(k, 0) for k in ("id", "unique_nonembedded", "multiple_targets", "missing_href"))
+        equal(links["totals"][key] - resolved, counts["total"], key)
+    hrefs, ids = Counter(), set()
+    candidates = defaultdict(set)
+    for r in absent:
+        field = "label_hint" if r["kind"] == "extref" else "renumbering_hint"
+        for t in r[field]["matches"]:
+            if t["id"]:
+                candidates[r["owner"]].add((t["tag"], t["id"]))
+    base, actual = defaultdict(set), defaultdict(Counter)
     seen, pairs, pilot_tags, pilot_pairs = Counter(), set(), set(), set()
 
     def scan_base(tag, attrs):
@@ -87,14 +116,19 @@ def validate(corpus, pilot, directory):
         if "id" in attrs:
             counts["ids"] += 1
             tagged[tag] += 1
+            ids.add(attrs["id"])
+            if work in candidates:
+                candidates[work].discard((tag, attrs["id"]))
             if attrs["id"] in missing:
                 raise ValueError(f"claimed absent id present in {path}")
+        if tag == "extref" and attrs.get("href"):
+            hrefs[attrs["href"]] += 1
         if tag == "leg-title" and "href" in attrs:
             counts["leg-title@href"] += 1
         for key, value in attrs.items():
             pairs.add((tag, key))
             if value not in base.get(key, ()):
-                actual[key].add(value)
+                actual[key][value] += 1
             if key in ("xml:lang", "deletion-status", "quote", "in.amend"):
                 counts[key + "=" + value] += 1
 
@@ -118,22 +152,27 @@ def validate(corpus, pilot, directory):
         for kind in ("intref", "extref"):
             equal(by_work[work][kind], counts[kind], (work, kind))
         equal(parity["per_instrument"].get(work, {}).get("explicit", 0), counts["xml:lang=mi-NZ"], work)
+    equal(sum(map(len, candidates.values())), 0, "missing candidate in claimed owner")
+    equal(sum(n for href, n in hrefs.items() if href not in ids),
+          sum(c["total"] for c in links["absent_from_corpus"].values()), "corpus-wide absence")
     equal(dict(seen), markup["elements"], "elements")
     equal(sorted(set(seen) - pilot_tags), markup["new_elements"], "new elements")
     equal(sorted(set(actual) - set(base)), markup["new_attributes"], "new attributes")
     equal(sorted(pairs - pilot_pairs), list(map(tuple, markup["new_element_attributes"])), "pairs")
     equal({k: len(v) for k, v in actual.items()}, markup["distinct_new_values"], "value cardinalities")
     for key, vals in markup["new_values"].items():
-        for val in vals:
-            actual[key].remove(val)
-    for key, entry in rows(markup["value_pages"]):
-        for val in decode(entry):
-            actual[key].remove(val)
-    equal(sum(map(len, actual.values())), 0, "missing values")
+        equal(sorted(actual.pop(key)), vals, key)
+    for key, data in markup["large_values"].items():
+        equal(summary(actual.pop(key)), data, key)
+    equal(len(actual), 0, "missing attributes")
     equal(duplicates["totals"]["ids"], census["totals"]["ids"], "duplicate ID coverage")
     equal(sum(v for k, v in duplicates["totals"].items() if k.endswith((".labelled", ".unlabelled"))),
           seen["prov"], "provision coverage")
     equal(sum(len(v["pairs"]) for v in parity["per_instrument"].values()), parity["pairs"], "pairs")
+    for category, counts in parity["classes"].items():
+        per_work = [sum(d["category"] == category for pair in record["pairs"]
+                        for d in pair["differences"]) for record in parity["per_instrument"].values()]
+        equal(counts, dict(instruments=sum(bool(v) for v in per_work), differences=sum(per_work)), category)
     for key, total in chains["totals"].items():
         equal(sum(chains["status"][key].values()), total, key)
     equal(chains["history"]["notes"], seen["history-note"], "history notes")

@@ -30,7 +30,7 @@ class MutationTests(unittest.TestCase):
                                      {"non_target_refs": [1, 2]}, 3)[3:5], [2, 1])
 
     @unittest.skipUnless(list((run.PILOT / "xml").glob("act_public_1961_43_*.xml")),
-                         "Crimes Act pilot unavailable")
+                         "Crimes Act pilot unavailable. Set NZW_PILOT_DIR to the directory containing xml/")
     def test_crimes_sites_and_inheritance(self):
         root = ET.parse(run.default_xml()).getroot()
         companion, cases = run.prepare(root)
