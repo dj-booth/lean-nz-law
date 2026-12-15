@@ -649,3 +649,15 @@ sibling rules, and an (a) repeated in a lead-in-less block is still found),
 parallel text, while one subsection number used twice stays live), and
 `test_m4_a_duplicated_section_number_is_one_finding` on the golden excerpt.
 Tests: 52/52.
+
+### Re-checked by the next run
+
+This item's code went in with the watchdog's WIP save c88297e, when run 4
+hit its usage limit. Run 5 re-ran it before building on it: tests 52/52,
+`lake build` green (11 jobs), and the pilot report reproduces every count
+above (duplicate labels 72: 61 reused after repeal, 11 all repealed, 0 live,
+0 parallel text; dangling 1, repealed 276, expired 7, type mismatch 8,
+unverified 5,190 = 4,425 + 736 + 29). The corpus index was rebuilt with this
+parser (`head6` is now a target): 8,890 files, 1,471,522 ids, 146 shared,
+39,449 history links, as before. `audit/mutate.py` on the Crimes Act: M1 +5,
+M2 +3, M3 +10, M4 +1, M5 +1, M6 0.
