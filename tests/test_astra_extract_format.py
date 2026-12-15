@@ -106,7 +106,22 @@ class ContractTests(unittest.TestCase):
             result = compare(left, right, self.out, corpus=self.folder)
             self.assertEqual(result["cause"]["scope-choice"], expected)
             self.assertEqual(result["cause_by_class"]["ref host differs"]["true-disagreement"], 2 - expected)
+            if expected:
+                self.assertEqual(result["non-operative"], {"signature-block": {"ref": 1}})
+            else:
+                self.assertNotIn("non-operative", result)
             self.assertEqual(compare(left, right, self.out)["cause"]["scope-choice"], 0)
+
+    def test_v2_corpus_replays_same_saved_summary(self):
+        xml = self.folder / "xml"
+        xml.mkdir()
+        (xml / "a.xml").write_text("<act/>")
+        source = self.folder / "v2.jsonl"
+        source.write_bytes(encode(dict(self.header, version=2)) + encode(self.file))
+        saved = compare(source, source, self.out)
+        replay = compare(source, source, self.out, check=True, corpus=self.folder)
+        self.assertNotIn("non-operative", replay)
+        self.assertEqual(saved, replay)
 
     def test_v2_contract_and_independent_flag_difference(self):
         left, right = self.folder / "a", self.folder / "b"

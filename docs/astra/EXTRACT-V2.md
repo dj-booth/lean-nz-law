@@ -31,6 +31,8 @@ python3 -B "$D/tools/ingest.py" "$C/xml" --recursive --classification pco --quie
 python3 -B "$D/tools/extract.py" "$T/norm" --manifest "$C/manifest.jsonl" -o "$T/claude"
 python3 -B "$D/tools/extract_check.py" "$T/claude" --expect "$D/results/extract/manifest.json"
 python3 -B "$D/tools/extract_check.py" "$T/astra.jsonl"
-python3 -B tools/verify/extract_compare.py "$T/claude" "$T/astra.jsonl" --check
+python3 -B tools/verify/extract_compare.py "$T/claude" "$T/astra.jsonl" --corpus "$C" --check
 python3 -B tools/verify/extract_control.py "$T/astra.jsonl" --check
 ```
+
+Run the comparison from the Astra checkout root. It checks the saved `results/astra/extract-direct-v2/diff-manifest.json` and `diff-summary.json`. The `--corpus` option supplies XML evidence for v1 host differences. The comparator omits `non-operative` when that evidence table is empty, so the v2 command above and the same command without `--corpus "$C"` check the same bytes.

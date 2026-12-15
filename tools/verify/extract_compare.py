@@ -345,7 +345,7 @@ def compare(claude, astra, out, previous=None, check=False, stream=None, corpus=
                    both_matched_keys=compared, fields_changed=fields_changed,
                    by_kind=kinds, refused=refused,
                    direction="Missing from Claude / extra in Claude. Each class counts once per key.")
-    if corpus:
+    if contexts:
         summary["non-operative"] = contexts
     writer.finish(summary)
     if totals[UNKNOWN]:
