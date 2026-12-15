@@ -219,7 +219,7 @@ The same links by the series of the note's one identifier:
 
 History notes read: 1. Chain checks, with what each could not check:
 
-- commencement: dated 1; undated 0
+- commencement: dated 1; undated 0; dated events 1; notes with several dates 0
 - assent: checked 0; before 0; checked against (assent 0, signature 0); before by date (assent 0, signature 0); found by (identifier 0, format variant 0, link holder 0); confirmed by (link 0, title 0); not checked (no corpus index) 1
 - deletions: deleted provisions 2; recorded 0; recorded on it or above 0; recorded elsewhere 0; not checked inside a deleted part or schedule 0; unrecorded 2; unrecorded with no note above 2; unrecorded with a deletion note not read 0
 - deletion_notes: notes 0; deleted in text 0; missing in a deleted provision 0; restored later 0; live 0; not in text 0

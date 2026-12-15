@@ -8,7 +8,13 @@ structured fields PCO marks up (``amended-provision``,
 1. **Dates.** Every note has a commencement date: its ``amendment-date``
    (the first "d Month yyyy" in it) or, without one, "on d Month yyyy" in
    its text. A retrospective "with effect on" date is not the commencement
-   date and is never used. With a corpus index whose entries carry root
+   date and is never used. A note can record several events, each with its
+   own operation, dates and amending instrument ("inserted, as from 17
+   October 1960, by ... (1960 No 32) and repealed, as from 1 January 1967,
+   by ... (1966 No 39)"): every ``amendment-date`` of every event is read
+   (``note_events``, ``event_dates``), and each event is checked on its own
+   below. The note's commencement date is its first event's first date; a
+   version check reads its latest date. With a corpus index whose entries carry root
    dates (``tools/corpus_index.py``), that date is compared with the
    amending instrument's assent (an Act's ``date.assent``) or signature (a
    secondary instrument's ``date.signed``). The amending instrument is the
@@ -22,8 +28,8 @@ structured fields PCO marks up (``amended-provision``,
    amending-provision link. An earlier note date is listed, but it is
    usually a retrospective provision, not a defect.
 2. **Deletions.** A provision marked repealed, revoked, expired or spent
-   (its own ``deletion-status``) has a note whose operation records a
-   deletion and whose name covers it: the provision, one containing it, a
+   (its own ``deletion-status``) has a note one of whose operations records
+   a deletion and whose name covers it: the provision, one containing it, a
    range or list holding it ("Sections 26 to 28", "Subsections (1)-(4)")
    or a Part with the sections it comprises ("Part 1 (sections 2 to
    60)"). The note is looked for on the provision and those above it, then
@@ -41,8 +47,8 @@ structured fields PCO marks up (``amended-provision``,
    or all falling. PCO lists the note that made the provision's text
    ("inserted", "replaced") first, then the amendments, newest first in
    recent versions and oldest first in older ones, so notes that insert,
-   replace or delete are left out of the sequence. And no note is dated
-   after the version's as-at date (``date.as.at``).
+   replace or delete are left out of the sequence. And no date in a note
+   (its latest) is after the version's as-at date (``date.as.at``).
 
 Each finding is a row with the note's text as its excerpt. Report only:
 history notes are not Lean claims. Structural checks only, not legal
@@ -129,25 +135,91 @@ def _date(day: str, month: str, year: str) -> datetime.date | None:
         return None
 
 
-def note_date(note: dict) -> datetime.date | None:
-    """The note's commencement date: the first date in its amendment-date,
-    or, without one, "on <date>" in its text (never "with effect on")."""
+def note_events(note: dict) -> list[dict]:
+    """The events the note records (queue 09 item 1, bug 2): the parser's
+    ``events`` for a note with more than one ``amending-operation`` or
+    ``amendment-date``, or else the note as its one event."""
 
-    element = note.get("amendment_date")
-    raw = " ".join((note.get("raw") or "").split())
-    if element:
+    if note.get("events"):
+        return note["events"]
+    return [{"amending_operation": note.get("amending_operation"),
+             "amendment_dates": [note["amendment_date"]] if note.get("amendment_date") else [],
+             "amending_provision_href": note.get("amending_provision_href"),
+             "amending_leg": note.get("amending_leg"), "raw": note.get("raw") or ""}]
+
+
+def event_dates(event: dict) -> list[datetime.date]:
+    """The event's dates: the first date in each of its ``amendment-date``
+    elements, in order, or, when none holds one, "on <date>" in its text
+    (never "with effect on")."""
+
+    raw = " ".join((event.get("raw") or "").split())
+    out = []
+    for element in event.get("amendment_dates") or []:
         match = DATE.search(element)
         if match is None:
-            return None
+            continue
+        day = _date(*match.groups())
         # Ten notes mark the retrospective date instead: "inserted (with
         # effect on 25 October 1989), on 19 December 1995".
         if re.search(r"with effect (?:on|from) " + re.escape(match.group(0)), raw):
             other = ON_DATE.search(raw)
             if other:
-                return _date(*other.groups())
-        return _date(*match.groups())
+                day = _date(*other.groups())
+        if day is not None:
+            out.append(day)
+    if out or event.get("amendment_dates"):
+        return out
     match = ON_DATE.search(raw)
-    return _date(*match.groups()) if match else None
+    day = _date(*match.groups()) if match else None
+    return [day] if day else []
+
+
+JOINED = re.compile(r"(?:^|[\s,])and$")
+# The subject of a later event: the words between the last sentence break and
+# its verb, "... (SR 1965/128). Section 84A was <repealed>".
+SUBJECT = re.compile(r"(?:^|[.;:]\s)\s*([^.;:]*?)\s*\b(?:was|were|has been|have been)(?:\s+(?:further|in turn|also))?$")
+SELF = re.compile(r"(?i:it|this (?:section|subsection|paragraph|subparagraph|clause|subclause|regulation|"
+                  r"subregulation|rule|subrule|item|definition|provision|schedule|part|form|proviso))")
+
+
+def subject_events(note: dict) -> list[dict]:
+    """The events about the provision the note names (queue 09 item 1, bug
+    2): its first; each later one joined to the one before by "and" alone
+    ("Section 85B was inserted, as from ..., by ... (1960 No 32) and
+    repealed, as from ...") and about it too; and each whose own subject is
+    the note's provision ("... Section 84A was repealed", "This section was
+    repealed", "It was further amended"). A later event with another subject
+    ("..., and paragraph (d) was repealed", "That Act was in turn repealed")
+    is about something else."""
+
+    events = note_events(note)
+    name = name_key(designation(note)) if designation(note) else None
+    about = [True]
+    for before, event in zip(events, events[1:]):
+        tail = " ".join((before.get("raw") or "").split())
+        if JOINED.search(tail):
+            about.append(about[-1])
+            continue
+        match = SUBJECT.search(tail)
+        subject = match.group(1).strip() if match else ""
+        about.append(bool(SELF.fullmatch(subject)) or (name is not None and bool(subject)
+                                                      and name_key(subject) == name))
+    return [event for event, flag in zip(events, about) if flag]
+
+
+def note_dates(note: dict) -> list[tuple[dict, list[datetime.date]]]:
+    """(event, its dates) for each of the note's events that has a date."""
+
+    return [(event, days) for event in note_events(note) for days in [event_dates(event)] if days]
+
+
+def note_date(note: dict) -> datetime.date | None:
+    """The note's commencement date: the first date of its first dated
+    event (``event_dates``)."""
+
+    dated = note_dates(note)
+    return dated[0][1][0] if dated else None
 
 
 def iso_date(value: str | None) -> datetime.date | None:
@@ -483,22 +555,31 @@ def _operation(note: dict) -> str:
     return " ".join(operation.lower().split())
 
 
+def _deletes(item: dict) -> bool:
+    """Whether a note or event's operation records a deletion."""
+
+    return _operation(item).startswith(DELETING)
+
+
 def deleting(note: dict) -> bool:
-    return _operation(note).startswith(DELETING)
+    """Whether an event about the note's own provision records a deletion
+    ("inserted ... and repealed ..." does; ``subject_events``)."""
+
+    return any(_deletes(event) for event in subject_events(note))
 
 
-def restoring(note: dict) -> bool:
-    return _operation(note).startswith(RESTORING)
+def restoring(item: dict) -> bool:
+    return _operation(item).startswith(RESTORING)
 
 
-def amendment(note: dict) -> bool:
-    """A note in a provision's sequence of amendments: not the note that
-    made its text ("inserted", "replaced", "renumbered"), not a deletion,
-    and not PCO's editorial changes or a commencement ("sections 3 to 6
-    brought into force")."""
+def amendment(item: dict) -> bool:
+    """A note or event in a provision's sequence of amendments: not the one
+    that made its text ("inserted", "replaced", "renumbered"), not a
+    deletion, and not PCO's editorial changes or a commencement ("sections 3
+    to 6 brought into force")."""
 
-    operation = _operation(note)
-    return not (restoring(note) or deleting(note) or operation.startswith(("renumbered", "editorial"))
+    operation = _operation(item)
+    return not (restoring(item) or _deletes(item) or operation.startswith(("renumbered", "editorial"))
                 or "brought into force" in operation)
 
 
@@ -529,6 +610,11 @@ def names_title(note: dict, title: str | None) -> bool:
 IDENTIFIER_MISMATCH = ("identifier-mismatch: the note's identifier names a corpus instrument that neither its link "
                        "nor its text names")
 VARIANT_OUTSIDE = ("format variant: the secondary legislation of the note's Act-form number is outside the corpus")
+# Queue 09 item 1, bug 2: a later event of a note with the amending
+# instrument of an earlier one ("The first proviso was amended, as from 15
+# April 1976, by ... (1976 No 30). The second proviso was amended, as from 15
+# April 1976, by ... (1976 No 30)").
+SAME_INSTRUMENT = "an earlier event of the note has the same amending instrument (compared once)"
 
 
 class _Dates:
@@ -618,7 +704,9 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
     rows: list[dict] = []
     counts = {
         "notes": 0,
-        "commencement": {"dated": 0, "undated": 0},
+        # Notes; with the events of the dated ones (queue 09 item 1, bug 2):
+        # each event is compared with its own amending instrument.
+        "commencement": {"dated": 0, "undated": 0, "dated_events": 0, "notes_with_several_dates": 0},
         "assent": {"checked": 0, "before": 0, "checked_against": {"assent": 0, "signature": 0},
                    "before_by_date": {"assent": 0, "signature": 0},
                    "found_by": {"identifier": 0, "format variant": 0, "link holder": 0},
@@ -689,14 +777,26 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
             return any(deleted_in_text(other) for size in range(len(labels) - 1, 0, -1)
                        for other in lookup(ctx, labels[:size]))
 
-        def restored_after(target: dict, note: dict, when: datetime.date | None) -> bool:
-            """A later note (by date) that inserts or replaces the provision or one containing it."""
+        def restores(other: dict, note: dict, when: datetime.date | None) -> bool:
+            """Whether ``other`` puts back what ``note`` deleted on ``when``:
+            an event of another note, about its own provision, that inserts
+            or replaces and is dated later; or, in the deleting note itself,
+            such an event after its deletion ("repealed ... and re-enacted")."""
 
-            if when is None:
-                return False
+            events = subject_events(other)
+            if other is note:
+                last = max(number for number, event in enumerate(events) if _deletes(event))
+                return any(restoring(event) for event in events[last + 1:])
+            return when is not None and any(restoring(event) and days and days[0] > when
+                                            for event in events for days in [event_dates(event)])
+
+        def restored_after(target: dict, note: dict, when: datetime.date | None) -> bool:
+            """A later event that inserts or replaces the provision or one
+            containing it (``restores``)."""
+
             path = path_of(target)
             for holder, other in notes_over(target):
-                if other is note or not restoring(other) or (note_date(other) or datetime.date.min) <= when:
+                if not restores(other, note, when):
                     continue
                 if any(covers(item, target["ctx"], path)
                        for item in note_targets(other, holder["ctx"], top(holder)) or []):
@@ -726,55 +826,82 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
 
         for record in provisions:
             history = record.get("history") or []
-            # 1. Dates.
+            # 1. Dates, read from every event of the note (bug 2).
             for note in history:
                 counts["notes"] += 1
-                when = note_date(note)
-                if when is None:
+                dated = note_dates(note)
+                if not dated:
                     counts["commencement"]["undated"] += 1
                     rows.append(row("commencement", record, note))
                     continue
                 counts["commencement"]["dated"] += 1
+                counts["commencement"]["dated_events"] += len(dated)
+                # A note with more than one date lists them in its rows.
+                several = {}
+                if len(dated) > 1 or len(dated[0][1]) > 1:
+                    several = {"events": [{"operation": _operation(event) or None,
+                                           "dates": [day.isoformat() for day in days]} for event, days in dated]}
+                    counts["commencement"]["notes_with_several_dates"] += 1
                 if as_at is not None:
                     counts["versions"]["as_at_checked"] += 1
-                    if when > as_at:
+                    latest, last = max((day, number) for number, (_, days) in enumerate(dated) for day in days)
+                    if latest > as_at:
+                        operation = _operation(dated[last][0])
                         counts["versions"]["after_version_date"] += 1
-                        editorial = _operation(note).startswith("editorial")
-                        counts["versions"]["after_version_date_editorial"] += editorial
+                        counts["versions"]["after_version_date_editorial"] += operation.startswith("editorial")
                         rows.append(row("after-version", record, note, version_as_at=as_at.isoformat(),
-                                        operation=_operation(note) or None))
-                if corpus is None:
-                    skip(counts["assent"], "no corpus index")
-                    continue
-                if not dates.dated:
-                    skip(counts["assent"], "the corpus index has no dates")
-                    continue
-                found = dates.amending(note, citing_work)
-                entry, how = found["entry"], found["how"]
-                if entry is None:
-                    skip(counts["assent"], how)
-                    if "mismatch" in found:
-                        rows.append(row("identifier-mismatch", record, note, **found["mismatch"]))
-                    continue
-                kind = "assent" if entry["kind"] == "act" else "signature"
-                made = iso_date((entry.get("dates") or {}).get("assent" if kind == "assent" else "signed"))
-                if made is None:
-                    skip(counts["assent"], f"the amending instrument has no {kind} date")
-                    continue
-                counts["assent"]["checked"] += 1
-                counts["assent"]["checked_against"][kind] += 1
-                counts["assent"]["found_by"][how] += 1
-                confirmed = found.get("confirmed_by")
-                if confirmed:
-                    counts["assent"]["confirmed_by"][confirmed] += 1
-                if when < made:
-                    counts["assent"]["before"] += 1
-                    counts["assent"]["before_by_date"][kind] += 1
-                    extra = {"amending_confirmed_by": confirmed} if confirmed else {}
-                    rows.append(row(kind, record, note, amending_work_id=entry["work_id"],
-                                    amending_title=entry.get("title"), amending_found_by=how, **extra,
-                                    **{f"amending_{kind}_date": made.isoformat()}))
+                                        operation=operation or None, **several))
+                # Each event is bound to its own amending instrument. Events
+                # of one note bound to the same instrument are compared once,
+                # at their earliest date.
+                compared: dict[str, dict] = {}
+                for number, (event, days) in enumerate(dated, 1):
+                    which = {"event": number} if len(dated) > 1 else {}
+                    if corpus is None:
+                        skip(counts["assent"], "no corpus index")
+                        continue
+                    if not dates.dated:
+                        skip(counts["assent"], "the corpus index has no dates")
+                        continue
+                    found = dates.amending(event, citing_work)
+                    entry, how = found["entry"], found["how"]
+                    if entry is None:
+                        skip(counts["assent"], how)
+                        if "mismatch" in found:
+                            rows.append(row("identifier-mismatch", record, note, **which, **found["mismatch"],
+                                            **several))
+                        continue
+                    if entry["work_id"] in compared:
+                        skip(counts["assent"], SAME_INSTRUMENT)
+                        earlier = compared[entry["work_id"]]
+                        earlier["day"] = min(earlier["day"], min(days))
+                        continue
+                    compared[entry["work_id"]] = {"entry": entry, "how": how, "confirmed": found.get("confirmed_by"),
+                                                  "day": min(days), "which": which}
+                for item in compared.values():
+                    entry, how, confirmed = item["entry"], item["how"], item["confirmed"]
+                    kind = "assent" if entry["kind"] == "act" else "signature"
+                    made = iso_date((entry.get("dates") or {}).get("assent" if kind == "assent" else "signed"))
+                    if made is None:
+                        skip(counts["assent"], f"the amending instrument has no {kind} date")
+                        continue
+                    counts["assent"]["checked"] += 1
+                    counts["assent"]["checked_against"][kind] += 1
+                    counts["assent"]["found_by"][how] += 1
+                    if confirmed:
+                        counts["assent"]["confirmed_by"][confirmed] += 1
+                    if item["day"] < made:
+                        counts["assent"]["before"] += 1
+                        counts["assent"]["before_by_date"][kind] += 1
+                        extra = {"amending_confirmed_by": confirmed} if confirmed else {}
+                        rows.append(row(kind, record, note, **item["which"], amending_work_id=entry["work_id"],
+                                        amending_title=entry.get("title"), amending_found_by=how, **extra,
+                                        **{f"amending_{kind}_date": made.isoformat()}, **several))
             # 3. Versions: one amended provision's dates, in document order.
+            # A note stands at its commencement date: the later events of one
+            # note ("amended, as from 18 November 1964, ... further amended,
+            # as from 23 November 1967") continue it, and PCO places the note
+            # by its first.
             series: dict[str, list[tuple[datetime.date, dict]]] = {}
             for note in history:
                 when = note_date(note)
@@ -884,7 +1011,9 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                     group["not_in_text"] += 1
                     rows.append(row("deletion-missing", record, note, named_path=f"{ctx}:{'/'.join(missing[0])}"))
                     continue
-                when = note_date(note)
+                # The date of the note's (last) deleting event.
+                when = max((days[0] for event in subject_events(note) if _deletes(event)
+                            for days in [event_dates(event)] if days), default=None)
                 live = [lookup(ctx, labels)[0] for labels in named_paths
                         if not deleted_in_text(lookup(ctx, labels)[0])]
                 if not live:

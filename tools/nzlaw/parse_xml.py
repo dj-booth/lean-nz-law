@@ -614,7 +614,68 @@ def maori_tags(root: ET.Element, position: dict) -> list[dict]:
     return found
 
 
+OPERATION_DATE = re.compile(r"\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|"
+                            r"November|December) \d{4}")
+
+
+def history_events(el: ET.Element) -> list[dict]:
+    """The events a history note records, in document order (queue 09 item
+    1, bug 2). One note can record several, each with its own operation,
+    dates, link and amending instrument: "Section 85B was inserted, as from
+    17 October 1960, by section 29 Cook Islands Amendment Act 1960 (1960 No
+    32) and repealed, as from 1 January 1967, by section 2(2) Cook Islands
+    Amendment Act 1966 (1966 No 39)". A new event begins at each
+    ``amending-operation`` after the first; the first event also holds the
+    text before its operation. Each event has its operation, the text of
+    every ``amendment-date`` in it, its first ``amending-provision`` link and
+    ``amending-leg``, and its own text (``raw``). Five corpus notes mark
+    their date as an operation ("inserted, on <amending-operation>5 December
+    1951</amending-operation>"): such an element is read as a date of the
+    event, not a new one."""
+
+    def fresh() -> dict:
+        return {"amending_operation": None, "amendment_dates": [], "amending_provision_href": None,
+                "amending_leg": None}
+
+    events: list[dict] = []
+    current, texts, operated = fresh(), [], False
+
+    def visit(node: ET.Element, root: bool = False) -> None:
+        nonlocal current, texts, operated
+        tag = local(node.tag)
+        if tag == "amending-operation" and OPERATION_DATE.fullmatch(collapse("".join(node.itertext()))):
+            tag = "amendment-date"
+        if not root:
+            if tag == "amending-operation":
+                if operated:
+                    events.append({**current, "raw": collapse("".join(texts))})
+                    current, texts = fresh(), []
+                operated = True
+                current["amending_operation"] = collapse("".join(node.itertext())) or None
+            elif tag == "amendment-date":
+                current["amendment_dates"].append(collapse("".join(node.itertext())))
+            elif tag == "amending-provision" and current["amending_provision_href"] is None:
+                current["amending_provision_href"] = node.get("href")
+            elif tag == "amending-leg" and current["amending_leg"] is None:
+                current["amending_leg"] = collapse("".join(node.itertext())) or None
+        if node.text:
+            texts.append(node.text)
+        for child in node:
+            visit(child)
+            if child.tail:
+                texts.append(child.tail)
+
+    visit(el, root=True)
+    events.append({**current, "raw": collapse("".join(texts))})
+    return events
+
+
 def parse_history_note(el: ET.Element) -> dict:
+    """A history note's fields: its text, and the first of each element PCO
+    marks up in it. A note with more than one ``amending-operation`` or
+    ``amendment-date`` also has ``events`` (``history_events``); the others
+    are their own single event."""
+
     raw = collapse("".join(el.itertext()))
 
     def first(tag: str) -> ET.Element | None:
@@ -632,7 +693,7 @@ def parse_history_note(el: ET.Element) -> dict:
 
     provision = first("amending-provision")
     match = YEAR_NUMBER.search(raw)
-    return {
+    note = {
         "id": el.get("id"),
         "raw": raw,
         "amended_provision": text_of("amended-provision"),
@@ -645,6 +706,10 @@ def parse_history_note(el: ET.Element) -> dict:
         "year": None if match is None else match.group(1),
         "number": None if match is None else match.group(2),
     }
+    events = history_events(el)
+    if len(events) > 1 or len(events[0]["amendment_dates"]) > 1:
+        note["events"] = events
+    return note
 
 
 def following_text(el: ET.Element, parents: dict) -> str:

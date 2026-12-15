@@ -16,8 +16,8 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.chains import (chain_checks, designation, in_range, named_path, note_date, note_path,  # noqa: E402
-                          note_targets)
+from nzlaw.chains import (chain_checks, designation, in_range, named_path, note_date, note_dates,  # noqa: E402
+                          note_path, note_targets)
 from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.faults import defect_lists  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
@@ -321,6 +321,136 @@ class IdentifierBindingTests(unittest.TestCase):
                          (5, {"identifier": 4, "format variant": 1, "link holder": 0}, {"link": 1, "title": 4}))
         self.assertEqual(self.summary["findings_by_check"],
                          {"assent": 4, "identifier-mismatch": 1, "signature": 1})
+
+
+# Queue 09 item 1, bug 2: every amendment date of a note is read, event by
+# event. C1 is the Cook Islands Act 1957 note DLM316987 (inserted in 1960 and
+# repealed in 1967, each by its own Act). U1 is shaped like the University of
+# Otago Amendment Act 1961 note DLM334259: the inserting Act has no number,
+# so the note's one identifier is the repealing Act's. G1 is the Geneva
+# Conventions Act 1958 note DLM318067, whose first amendment-date holds
+# "Section 9".
+EVENTS = f"""<?xml version="1.0"?>
+<act id="DLM310" stage="in-force" act.no="103" year="1957" date.assent="1957-10-25" date.as.at="2007-09-20">
+<cover><title>Cook Islands Amendment Act 1957</title></cover><body>
+{prov("85B", ['<history-note id="C1">Section <amended-provision>85B</amended-provision> was '
+              '<amending-operation>inserted</amending-operation>, as from <amendment-date>17 October 1960'
+              '</amendment-date>, by section 29 <amending-leg>Cook Islands Amendment Act 1960</amending-leg> '
+              '(1960 No 32) and <amending-operation>repealed</amending-operation>, as from <amendment-date>1 '
+              'January 1967</amendment-date>, by section 2(2) <amending-leg>Cook Islands Amendment Act 1966'
+              '</amending-leg> (1966 No 39).</history-note>'], deleted="repealed")}
+{prov("17A", ['<history-note id="U1">Section <amended-provision>17A</amended-provision> was '
+              '<amending-operation>inserted</amending-operation>, as from <amendment-date>12 October 1977'
+              '</amendment-date>, by section 7 <amending-leg>University of Otago Amendment Act 1977</amending-leg>, '
+              'and <amending-operation>repealed</amending-operation>, as from <amendment-date>1 January 1991'
+              '</amendment-date>, by section <amending-provision href="DLM2121">50(4)</amending-provision> '
+              '<amending-leg>Education Amendment Act 1990</amending-leg> (1990 No 60).</history-note>'],
+      deleted="repealed")}
+{prov("9", ['<history-note id="G1"><amendment-date>Section 9</amendment-date>: <amending-operation>replaced'
+            '</amending-operation>, on <amendment-date>10 July 1987</amendment-date>, by section 6 of the '
+            '<amending-leg>Geneva Conventions Amendment Act 1987</amending-leg> (1987 No 144).</history-note>'])}
+{prov("20", ['<history-note id="P1">Paragraphs <amended-provision>(a), (b), (c)</amended-provision> were '
+             '<amending-operation>substituted</amending-operation>, and paragraph (d) was <amending-operation>repealed'
+             '</amending-operation>, as from <amendment-date>30 November 1927</amendment-date>, by section 4(1) '
+             '<amending-leg>Ashley River Improvement Amendment Act 1927</amending-leg> (1927 No 59).</history-note>'],
+      subprov("a") + subprov("b") + subprov("c"))}
+{prov("21", ['<history-note id="S1">Subsection <amended-provision>(1)</amended-provision> was <amending-operation>'
+             'amended</amending-operation>, as from <amendment-date>1 January 1967</amendment-date>, by section 3 '
+             '<amending-leg>Cook Islands Amendment Act 1966</amending-leg> (1966 No 39). Subsection (2) was '
+             '<amending-operation>amended</amending-operation>, as from <amendment-date>1 January 1967'
+             '</amendment-date>, by section 4 <amending-leg>Cook Islands Amendment Act 1966</amending-leg> (1966 No '
+             '39).</history-note>'], subprov("1") + subprov("2"))}
+{prov("84A", ['<history-note id="K1">Section <amended-provision>84A</amended-provision> was '
+              '<amending-operation>inserted</amending-operation>, as from <amendment-date>4 August 1965'
+              '</amendment-date>, by section 55 <amending-leg>Cook Islands Amendment Act 1964</amending-leg>. See '
+              'regulation 2 Cook Islands Constitution Act Commencement Order 1965 (SR 1965/128). Section 84A was '
+              '<amending-operation>repealed</amending-operation>, as from <amendment-date>1 January 1967'
+              '</amendment-date>, by section 3(2)(a) <amending-leg>Cook Islands Amendment Act 1966</amending-leg> '
+              '(1966 No 39).</history-note>'], deleted="repealed")}
+{prov("30", ['<history-note id="D1"><amended-provision>Section 30</amended-provision>: <amending-operation>inserted'
+             '</amending-operation>, on <amending-operation>5 December 1951</amending-operation>, by section 11 of '
+             'the <amending-leg>Land Amendment Act 1951</amending-leg> (1951 No 60).</history-note>'])}
+</body></act>
+"""
+
+EVENTS_CORPUS = (
+    ("act_public_1957_103_en_x.xml", EVENTS),
+    ("act_public_1960_32_en_x.xml", small_act("DLM311", "32", "1960", "Cook Islands Amendment Act 1960",
+                                              "1960-10-14")),
+    ("act_public_1966_39_en_x.xml", small_act("DLM312", "39", "1966", "Cook Islands Amendment Act 1966",
+                                              "1966-10-28")),
+    ("act_public_1990_60_en_x.xml", small_act("DLM212", "60", "1990", "Education Amendment Act 1990",
+                                              "1990-07-25")),
+    ("act_public_1987_144_en_x.xml", small_act("DLM313", "144", "1987", "Geneva Conventions Amendment Act 1987",
+                                               "1987-07-09")),
+)
+
+
+class EveryEventTests(unittest.TestCase):
+    """Bug 2: a note's every amendment-date is read, and each event (its
+    operation, dates and amending instrument) is checked on its own."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.corpus = corpus_of(*EVENTS_CORPUS)
+        cls.act = parse_instrument(EVENTS, "act_public_1957_103_en_x.xml", "pco")
+        cls.rows, cls.summary = chain_checks([cls.act], cls.corpus)
+        cls.notes = {note["id"]: note for record in cls.act["provisions"] for note in record["history"]}
+
+    def test_a_note_with_two_events_is_read_event_by_event(self):
+        # C1: before the fix only "inserted, as from 17 October 1960" was
+        # read. Section 85B's repeal went unrecorded (a deleted-unrecorded
+        # row), and the note's two identifiers kept it from any comparison.
+        # K1 (Cook Islands Act 1957 s 84A, DLM316965) names its section again
+        # for the repeal: "... (SR 1965/128). Section 84A was repealed".
+        self.assertEqual([row for row in self.rows if row["check"] == "deleted-unrecorded"], [])
+        deletions = self.summary["checks"]["deletions"]
+        self.assertEqual((deletions["deleted_provisions"], deletions["recorded_on_it_or_above"]), (3, 3))
+        days = [[day.isoformat() for day in event_days] for _, event_days in note_dates(self.notes["C1"])]
+        self.assertEqual(days, [["1960-10-17"], ["1967-01-01"]])
+        self.assertEqual([event["amending_operation"] for event in self.notes["C1"]["events"]],
+                         ["inserted", "repealed"])
+        self.assertEqual(note_date(self.notes["C1"]), datetime.date(1960, 10, 17))
+
+    def test_each_event_is_compared_with_its_own_amending_act(self):
+        # C1's events: 1960 No 32 (assent 14 October 1960) and 1966 No 39
+        # (assent 28 October 1966), each borne out by its title. U1: the
+        # insertion names no number and has no link, so only the repeal is
+        # compared, with the Education Amendment Act 1990. Before the fix U1's
+        # first date (1977) was compared with that Act's assent (1990): an
+        # "assent" row.
+        # S1's two events are both by 1966 No 39: compared once. P1's and
+        # D1's Acts, and the order K1's first event cites, are outside this
+        # corpus; K1's repeal is compared with 1966 No 39.
+        assent = self.summary["checks"]["assent"]
+        self.assertEqual([row for row in self.rows if row["check"] in {"assent", "signature"}], [])
+        self.assertEqual((assent["checked"], assent["found_by"]["identifier"], assent["confirmed_by"]),
+                         (6, 6, {"link": 1, "title": 5}))
+        self.assertEqual(assent["not_checked"],
+                         {"no identifier and no link": 1, "identifier outside the corpus": 3,
+                          "an earlier event of the note has the same amending instrument (compared once)": 1})
+        self.assertEqual(self.summary["checks"]["commencement"],
+                         {"dated": 7, "undated": 0, "dated_events": 11, "notes_with_several_dates": 4})
+
+    def test_a_first_date_element_without_a_date_does_not_hide_the_next(self):
+        # G1: "Section 9" is marked as an amendment-date; 10 July 1987 is the
+        # note's date. Before the fix the note was undated (a commencement row).
+        self.assertEqual(note_date(self.notes["G1"]), datetime.date(1987, 7, 10))
+        self.assertEqual([row for row in self.rows if row["check"] == "commencement"], [])
+
+    def test_a_later_event_with_a_subject_of_its_own_is_not_about_the_note(self):
+        # P1: "Paragraphs (a), (b), (c) were substituted, and paragraph (d)
+        # was repealed": the repeal is (d)'s, not that of the paragraphs the
+        # note names, which stay in force. Read as the note's own, it would
+        # give a deletion-live row.
+        self.assertEqual([row for row in self.rows if row["check"] in {"deletion-live", "deletion-missing"}], [])
+        self.assertEqual(self.summary["checks"]["deletion_notes"]["notes"], 3)
+
+    def test_a_date_marked_as_an_operation_is_the_events_date(self):
+        # D1: "inserted, on <amending-operation>5 December 1951
+        # </amending-operation>" is one event, dated from its text.
+        self.assertNotIn("events", self.notes["D1"])
+        self.assertEqual(note_date(self.notes["D1"]), datetime.date(1951, 12, 5))
 
 
 def old_note(ident: str, text: str) -> str:

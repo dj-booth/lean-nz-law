@@ -77,6 +77,8 @@
         },
         "commencement": {
           "dated": 1,
+          "dated_events": 1,
+          "notes_with_several_dates": 0,
           "undated": 0
         },
         "deletion_notes": {
