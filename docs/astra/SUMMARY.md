@@ -15,6 +15,7 @@ C=../lean-nz-law-context/corpus
 P=../lean-nz-law-context/pilot/xml
 R=results/astra
 python3 -B tools/verify/scale.py "$C" --pilot-xml "$P" --check
+python3 -B tools/verify/review.py "$C" "$P" --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
@@ -47,7 +48,21 @@ jq '.rows[]|select(.file|contains("_1980_215_"))' "$R/absent-001.json"
 git show 9a9b678:results/astra/dangling-baseline.json | jq '.totals,.results,.absent_from_corpus'
 ```
 
-### Label evidence
+## D4 · Pilot reference definitions
+
+The [25-Act replay](REVIEW-CLAUDE-bb6f038.md#per-act-counts) now gives all host sites and live citing sites separately. Front matter is a subset of Claude’s host count. Astra excludes it. The last two columns show how much the old difference fell, first for all sites and then for live citing sites. These are source definitions, independent of target status.
+
+| Metric | Claude all / live | Front all / live | Astra all / live | Insertions restored, all | Restored, live |
+|---|---:|---:|---:|---:|---:|
+| intref | 29,645 / 29,598 | 0 / 0 | 29,645 / 29,598 | 1,679 | 1,679 |
+| extref | 6,642 / 6,595 | 2 / 2 | 6,640 / 6,593 | 553 | 543 |
+| leg-title | 2,914 / 2,912 | 0 / 0 | 2,914 / 2,912 | 392 | 391 |
+| Repealed target | 276 / 261 | 0 / 0 | 276 / 261 | 7 | 7 |
+| Unverified | 5,190 / 5,148 | 0 / 0 | 5,190 / 5,148 | 402 | 395 |
+
+The insertion and deletion filters overlap at ten external references and one leg-title under repealed DLM7298609 in the Legislation Act 2019. Seven of the ten are unverified. The live-only totals retain those exclusions.
+
+## Label evidence
 
 The [complete absence rows](../../results/astra/absent-001.json) now include the cited text, label, candidate IDs, numbering scope and inherited deletion status. All 34 host extrefs had exactly one candidate, giving 11 distinct IDs. None carries a deletion marker. In the Maori Purposes Act 1981, section 10 cites section 14(2) of the 1926 Act. The missing href is `DLM202952`. The current section 14 is `DLM5389702`. Two references to Part 1 of Schedule 1 of the Summary Proceedings Act have a single matching Part, but the owner contains two schedules numbered 1, one repealed. Label reuse is possible.
 

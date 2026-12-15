@@ -21,6 +21,8 @@ FINDINGS = {"dangling": "dangling_refs", "repealed": "repealed_provision_refs",
 SUBTYPES = {"corpus": "unloaded", "none": "nowhere", "web-address": "web", "clash": "clash"}
 METRICS = (*KINDS_CHECKED, *FINDINGS, *SUBTYPES.values(), "named", "unresolved",
            "unloaded_repealed", "unloaded_expired", "duplicate_labels", "duplicate_ids")
+SITE_METRICS = METRICS[:-2]
+SITE_FIELDS = ("live", "front", "front_live", "astra_all")
 IDENTIFIER = re.compile(r"\((?:(SR|LI)\s+([0-9]{4})/|([0-9]{4})\s+No\.?\s+)([0-9]+[a-zA-Z]*)\)")
 HAND_IDS = {"DLM328327", "DLM2998633", "DLM367228", "LMS245981"}
 
@@ -206,7 +208,7 @@ def measured(report):
 
 def cause(stack, block, deleted):
     if block == "embedded":
-        return next((n.tag for n in stack if n.tag in ("insertwords", "struckoutwords")), block)
+        return next((n.tag for n in stack if n.tag == "struckoutwords"), block)
     return block or deleted
 
 
@@ -219,6 +221,7 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
     raw, tight, reasons = defaultdict(set), defaultdict(set), {}
     refs, labels, seen_ids = [], {}, Counter()
     citation_status = Counter()
+    inactive, front, blocked = set(), set(), set()
     by_index = {row["ref_index"]: row for key in FINDINGS.values()
                 for row in report[key] if row["instrument_id"] == ident}
     for n, stack, lang, _, deleted, block in walk(root, set(REFS) | {"prov", "subprov", "label-para"}, ids=True):
@@ -233,7 +236,13 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
         if not host(stack + [n]) or n.tag not in KINDS_CHECKED:
             continue
         raw[n.tag].add(i)
-        why = cause(stack, block, deleted)
+        if status(deleted) in ("repealed", "expired"):
+            inactive.add(i)
+        if any(a.tag == "front" for a in stack):
+            front.add(i)
+        if block:
+            blocked.add(i)
+        why = cause(stack, block, deleted if i in inactive else "")
         if why:
             reasons[i] = why
         else:
@@ -277,6 +286,7 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
         assert (n.tag, n.get("href", "")) == (other["kind"], other["href"])
         if other["host"] and n.tag in KINDS_CHECKED:
             observed[n.tag].add(i)
+            assert (other["site_status"] in ("repealed", "expired")) == (i in inactive)
     for key in (*KINDS_CHECKED, *FINDINGS, *SUBTYPES.values(), "named", "unresolved",
                 "unloaded_repealed", "unloaded_expired"):
         if raw[key] != observed[key]:
@@ -358,7 +368,14 @@ def count_act(path, loaded, copies, links, report, norm, observed, checks):
     claude = {k: len(observed[k]) for k in METRICS}
     claude["duplicate_labels"] = len(actual_groups)
     claude["duplicate_ids"] = sum(r["instrument_id"] == ident for r in report["duplicate_ids"])
-    return dict(claude=claude, title=" ".join("".join(root.find("cover/title").itertext()).split()), file=path.name,
+    sites = {k: {} for k in SITE_FIELDS}
+    for k in SITE_METRICS:
+        sites["live"][k] = len(raw[k] - inactive)
+        sites["front"][k] = len(raw[k] & front)
+        sites["front_live"][k] = len((raw[k] & front) - inactive)
+        sites["astra_all"][k] = len(raw[k] - blocked)
+        assert tight[k] == raw[k] - blocked - inactive
+    return dict(claude=claude, **sites, title=" ".join("".join(root.find("cover/title").itertext()).split()), file=path.name,
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(), root_id=ident,
                 reproduced=metrics, astra=astra, site_status=citation_status,
                 duplicates_by_language=lang_totals, live_groups=live_groups,
@@ -398,6 +415,8 @@ def review(corpus, pilot_dir, norm_dir, report, history_map=None):
     checks["site_status"] = sum((r["site_status"] for r in acts.values()), Counter())
     totals = {field: {k: sum(r[field][k] for r in acts.values()) for k in METRICS}
               for field in ("claude", "reproduced", "astra")}
+    for field in SITE_FIELDS:
+        totals[field] = {k: sum(r[field][k] for r in acts.values()) for k in SITE_METRICS}
     for key in KINDS_CHECKED:
         assert totals["reproduced"][key] == report["reference_counts"]["by_kind"][key]["host"]
     for key, field in FINDINGS.items():

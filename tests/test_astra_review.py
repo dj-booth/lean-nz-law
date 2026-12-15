@@ -117,3 +117,17 @@ class PilotReviewTests(unittest.TestCase):
                 same_parent.append(group["scope"])
         self.assertEqual(different_parents, 19)
         self.assertEqual(same_parent, [["YA 1", "a"], ["YA 1", "b"]])
+
+    def test_all_live_and_front_are_comparable(self):
+        from verify.pilot_review import SITE_METRICS
+        data = json.loads(REPORT.read_bytes())
+        for a in [*data["acts"].values(), data["totals"]]:
+            for key in SITE_METRICS:
+                self.assertEqual(a["claude"][key], a["astra_all"][key] + a["front"][key])
+                self.assertEqual(a["live"][key], a["astra"][key] + a["front_live"][key])
+                self.assertLessEqual(a["front_live"][key], a["front"][key])
+                self.assertLessEqual(a["live"][key], a["claude"][key])
+        counts = data["totals"]
+        self.assertEqual([counts[k]["unverified"] for k in ("claude", "live")], [5190, 5148])
+        self.assertEqual(counts["front"]["extref"], 2)
+        self.assertEqual(counts["astra"]["repealed"], 261)

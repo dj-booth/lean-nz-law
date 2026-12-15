@@ -10,9 +10,9 @@ def table(header, rows):
     yield ""
 
 
-def cell(act, k):
-    a, b = act["claude"][k], act["astra"][k]
-    return str(a) if a == b else f"{a} / {b}"
+def cell(act, k, scope="claude"):
+    second = {"claude": "live", "front": "front_live", "astra_all": "astra"}[scope]
+    return f"{act[scope][k]} / {act[second][k]}"
 
 
 def example(row, pos):
@@ -31,24 +31,33 @@ def example(row, pos):
 
 def render(data):
     acts = list(data["acts"].values())
+    from verify.pilot_review import SITE_METRICS
     out = ["## Per-Act counts", "",
-           "A single number means both counts agree. A pair gives Claude first and Astra second. "
-           "The independent replay under Claude’s rules equals the first number in every cell. "
-           "The second applies Astra’s live source and language filters to the same target universe. "
-           "All 25 Acts have zero duplicate XML ID groups and zero external host clashes.", ""]
-    for heading, keys in [
-        ("Host references and findings",
-         ["intref", "extref", "leg-title", "pageref", "dangling", "repealed", "expired", "mismatch", "unverified", "duplicate_labels"]),
-        ("Unverified external references",
-         ["unloaded", "nowhere", "web", "clash", "named", "unresolved", "unloaded_repealed", "unloaded_expired"]),
-    ]:
-        out.extend(["### " + heading, ""])
-        out.extend(table(["Act", *(key.replace("_", " ") for key in keys)],
-                         [[a["title"], *(cell(a, k) for k in keys)] for a in acts] +
-                         [["**Total**", *(cell(data["totals"], k) for k in keys)]]))
+           "Every reference pair gives **all host sites / live citing sites**. A repealed or expired source "
+           "drops out of the second count even when its target is live. Front matter is a subset of the first "
+           "scope, counted separately below. The independent XML replay agrees with Claude on the first scope. "
+           "Astra excludes front matter. These are differences in definition. Findings can overlap.", ""]
+    totals = data["totals"]
+    out.extend(table(["Metric", "Claude and replay, all / live", "Front, all / live", "Astra, all / live"],
+                     [[k.replace("_", " "), cell(totals, k), cell(totals, k, "front"),
+                       cell(totals, k, "astra_all")] for k in SITE_METRICS]))
+    for heading, keys in [("Host references", SITE_METRICS[:4]), ("Findings", SITE_METRICS[4:9]),
+                          ("Unverified external references", SITE_METRICS[9:])]:
+        out.extend(["### " + heading, "",
+                    "Counts include front matter. The last column lists its nonzero contributions by metric.", ""])
+        rows = []
+        for a in acts + [totals]:
+            front = ", ".join(k + " " + cell(a, k, "front") for k in keys if a["front"][k])
+            rows.append([a.get("title", "**Total**"), *(cell(a, k) for k in keys), front or "0 / 0"])
+        out.extend(table(["Act", *(k.replace("_", " ") for k in keys), "Front, all / live"], rows))
+    out.extend(["### Duplicate groups", "",
+                "Groups count repeated numbers independently of reference sites. All pilot XML IDs are unique within each Act.", ""])
+    out.extend(table(["Act", "All groups", "Live within language"], (
+        [a.get("title", "**Total**"), a["claude"]["duplicate_labels"], a["astra"]["duplicate_labels"]]
+        for a in acts + [totals] if a["claude"]["duplicate_labels"])))
     out.extend(["## Mutations", "",
                 "Caught means the expected change or control behaviour occurred. M1–M14 measure list deltas against the same Crimes Act control. "
-                "M15–M34 check specific fields in small synthetic cases. A miss on a negative control is a false positive. "
+                "The remaining probes check specific fields in small synthetic cases. A miss on a negative control is a false positive. "
                 "The observations preserve the actual values, including absent fields.", ""])
     out.extend(table(["Case", "Probe", "Result", "Caught / tested", "Observation"], (
         [r["id"], r["mutation"], "missed" if r["missed"] else "caught",
@@ -70,7 +79,10 @@ def render(data):
         for d in a["differences"]:
             reason = ", ".join(f"{v} {k}" for k, v in d["reasons"].items())
             evidence = "<br><br>".join(example(a, pos) for pos in d["examples"])
-            rows.append([title, d["metric"], d["claude"], d["astra"], d["diagnosis"] + " · " + reason, evidence])
-        out.extend(table(["Act", "Metric", "Claude", "Astra", "Diagnosis", "IDs and source windows"], rows))
+            k = d["metric"]
+            counts = ([cell(a, k), cell(a, k, "front"), cell(a, k, "astra_all")] if k in SITE_METRICS
+                      else [d["claude"], "—", d["astra"]])
+            rows.append([title, k, *counts, d["diagnosis"] + " · " + reason, evidence])
+        out.extend(table(["Act", "Metric", "Claude all / live", "Front all / live", "Astra all / live", "Diagnosis", "IDs and source windows"], rows))
         out.extend(["</details>", ""])
     return "\n".join(out)
