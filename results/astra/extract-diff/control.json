@@ -68,7 +68,7 @@
     "corpus_files": 8890,
     "format": "nzlaw-extract",
     "parser": "astra",
-    "parser_revision": "sha256:c25b95cc0e4c6d8e283a8d7e9da35c1e9c7cf5711edacc52503c3e834ed4ffdc",
+    "parser_revision": "sha256:7edad01f83a57a1f487f073afe033d2ba60123dfdbe0a002cd26c1eb0b9d5bef",
     "type": "header",
     "version": 1
   }

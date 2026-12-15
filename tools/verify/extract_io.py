@@ -9,6 +9,7 @@ from pathlib import Path
 from verify.corpus import NOTICE
 
 LIMIT = 990_000
+RELEASE = Path(__file__).resolve().parents[2] / "results/astra"
 
 
 def digest(data):
@@ -31,10 +32,14 @@ def unpack(path, info):
     if len(raw) != info["bytes"] or len(raw) >= 1_000_000 or digest(raw) != info["sha256"]:
         raise ValueError("Bad shard checksum or size " + path.name)
     data = gzip.decompress(raw)
+    verify_page(data, info)
+    return data
+
+
+def verify_page(data, info):
     if (digest(data) != info["jsonl_sha256"] or len(data) > LIMIT or not data.endswith(b"\n")
             or data.count(b"\n") != info["rows"]):
-        raise ValueError("Bad JSONL bytes or row count " + path.name)
-    return data
+        raise ValueError("Bad JSONL bytes or row count " + info["path"])
 
 
 def metadata(directory, name, value, check):
@@ -51,8 +56,10 @@ def metadata(directory, name, value, check):
 
 class Shards:
     """Cut at line boundaries, also starting a fresh shard for each file family."""
-    def __init__(self, directory, name="extract", check=False):
+    def __init__(self, directory, name="extract", check=False, stream=None):
         self.directory, self.name, self.check = directory, name, check
+        self.stream = stream
+        self.store = not directory.resolve().is_relative_to(RELEASE)
         self.manifest = name + "-manifest.json"
         self.counts = Counter()
         self.pages = []
@@ -83,20 +90,24 @@ class Shards:
         name = f"{self.name}-{index:05}.jsonl.gz"
         path = self.directory / name
         if self.check:
-            # zlib implementations may differ. Check the saved compressed hash
-            # and require exact equality of every regenerated UTF-8 byte.
+            # The portable contract is the uncompressed hash and line count.
+            # If a complete gzip copy is present, also verify its stored bytes.
             if index >= len(self.saved):
                 raise ValueError("Missing shard " + name)
             info = self.saved[index]
-            if info["path"] != name or unpack(path, info) != self.buffer:
+            verify_page(self.buffer, info)
+            if info["path"] != name or (path.exists() and unpack(path, info) != self.buffer):
                 raise ValueError("Changed shard " + name)
         else:
             raw = compress(self.buffer)
             if len(raw) >= 1_000_000:
                 raise ValueError("Oversized shard " + name)
-            path.write_bytes(raw)
+            if self.store:
+                path.write_bytes(raw)
             info = dict(path=name, rows=self.rows, bytes=len(raw), sha256=digest(raw),
                         jsonl_sha256=digest(self.buffer))
+        if self.stream is not None:
+            self.stream.write(self.buffer)
         self.pages.append(info)
         self.buffer.clear()
         self.rows = 0
@@ -104,7 +115,10 @@ class Shards:
     def finish(self, summary):
         self.flush()
         names = {p["path"] for p in self.pages}
-        if names != {p.name for p in self.directory.glob(self.name + "-*.jsonl.gz")}:
+        stored = {p.name for p in self.directory.glob(self.name + "-*.jsonl.gz")}
+        with_pages = bool(stored) if self.check else self.store
+        expected = names if with_pages else set()
+        if expected != stored:
             raise ValueError("Unexpected shards in " + str(self.directory))
         manifest = dict(notice=NOTICE, encoding="gzip / UTF-8 JSON Lines",
                         rows=sum(self.counts.values()), shards=self.pages)
@@ -113,8 +127,8 @@ class Shards:
                  dict(notice=NOTICE, rows=self.counts, **summary), self.check)
 
 
-def read_rows(source):
-    """Read a plain or gzipped stream, a shard directory or its manifest."""
+def read_rows(source, stream=None):
+    """Read JSONL or a manifest, optionally verifying a regenerated stream against it."""
     if source.is_dir():
         source = source / "extract-manifest.json"
     if source.name.endswith("-manifest.json"):
@@ -126,11 +140,20 @@ def read_rows(source):
             if Path(name).name != name or name in seen:
                 raise ValueError("Invalid or repeated shard name")
             seen.add(name)
-            data = unpack(source.parent / name, info)
+            if stream is None:
+                data = unpack(source.parent / name, info)
+            else:
+                data = bytearray()
+                for _ in range(info["rows"]):
+                    line = stream.readline(LIMIT + 1 - len(data))
+                    if not line or len(data) + len(line) > LIMIT:
+                        raise ValueError("Truncated or oversized JSONL page " + name)
+                    data.extend(line)
+                verify_page(data, info)
             rows += info["rows"]
             for line in io.BytesIO(data):
                 yield json.loads(line)
-        if rows != manifest["rows"]:
+        if rows != manifest["rows"] or (stream is not None and stream.read(1)):
             raise ValueError("Wrong manifest row count")
     else:
         with (gzip.open if source.suffix == ".gz" else open)(source, "rb") as stream:

@@ -1,10 +1,12 @@
 """The independent reader and its release format, including negative controls."""
+import io
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -61,6 +63,18 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(notes[0]["dates"], ["1 June 2000"])
         self.assertEqual([n["provision_id"] for n in notes], ["p", None])
 
+    def test_non_operative_context_inherits_and_counts_once(self):
+        stats = defaultdict(Counter)
+        data = document(b'''<act><conv.end><signature-block><prov/><intref/></signature-block></conv.end>
+            <signature-block><extref/></signature-block><prov skeleton="yes"><term/></prov>
+            <struckoutwords><intref/></struckoutwords><insertwords><intref/></insertwords></act>''',
+                        "x.xml", "x", stats)
+        self.assertEqual([p["host"] for p in data["provision"]], [False, False])
+        self.assertEqual([r["host"] for r in data["ref"]], [False] * 4 + [True])
+        self.assertEqual(stats["non-operative"], {"conv.end.provision": 1, "conv.end.ref": 1,
+                         "signature-block.ref": 1, "skeleton=yes.provision": 1,
+                         "skeleton=yes.ref": 1, "struckoutwords.ref": 1})
+
     def test_manifest_check_and_refusal(self):
         with tempfile.TemporaryDirectory() as tmp:
             corpus = Path(tmp)
@@ -97,6 +111,39 @@ class ExtractTests(unittest.TestCase):
             self.assertEqual(len(writer.pages), 2)
             self.assertEqual(list(read_rows(out)), [row, row])
             self.assertEqual(writer.pages[0]["sha256"], writer.pages[1]["sha256"])
+            next(out.glob("*.gz")).unlink()
+            check = Shards(out, check=True)
+            check.add(row)
+            check.add(row)
+            with self.assertRaisesRegex(ValueError, "Unexpected shards"):
+                check.finish({})
+
+    def test_manifest_only_check_and_stream(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("verify.extract_io.RELEASE", Path(tmp).resolve()):
+            out = Path(tmp) / "diff"
+            rows = [dict(type="ref", file=name) for name in ("a_1", "b_2")]
+            writer = Shards(out, "diff")
+            for row in rows:
+                writer.add(row)
+            writer.finish({})
+            saved = {p.name: p.read_bytes() for p in out.iterdir()}
+            self.assertEqual(set(saved), {"diff-manifest.json", "diff-summary.json"})
+            stream = io.BytesIO()
+            check = Shards(out, "diff", True, stream)
+            for row in rows:
+                check.add(row)
+            check.finish({})
+            self.assertEqual(saved, {p.name: p.read_bytes() for p in out.iterdir()})
+            manifest = out / "diff-manifest.json"
+            data = stream.getvalue()
+            self.assertEqual(list(read_rows(manifest, io.BytesIO(data))), rows)
+            for bad in (data[:-1], data + b"\n", data.replace(b"b_2", b"b_3"), b""):
+                with self.assertRaisesRegex(ValueError, "JSONL|row count"):
+                    list(read_rows(manifest, io.BytesIO(bad)))
+            changed = Shards(out, "diff", True)
+            changed.add(dict(rows[0], file="a_3"))
+            with self.assertRaisesRegex(ValueError, "JSONL"):
+                changed.finish({})
 
     def test_corpus_release(self):
         directory = ROOT / "results/astra/extract"
@@ -111,6 +158,13 @@ class ExtractTests(unittest.TestCase):
             self.assertEqual((data["elements"][name], data["id_kinds"][name]), (total, with_id))
         self.assertEqual(data["elements"]["atidlm:link"], 51609)
         self.assertEqual(data["other_href"], {"quote.in": 1})
+        self.assertEqual(data["files"]["mi_provision"], 36)
+        self.assertEqual(data["non-operative"], {
+            "conv.end.provision": 3056, "conv.end.ref": 567, "signature-block.provision": 27,
+            "signature-block.ref": 75, "skeleton=yes.provision": 142, "skeleton=yes.ref": 15,
+            "struckoutwords.ref": 1})
+        self.assertEqual((data["host_languages"]["mi-NZ"], data["nonhost_languages"]["mi-NZ"]),
+                         (2960, 16))
         self.assertEqual(sum(data["rows"].values()), manifest["rows"])
         self.assertEqual(sum(p["rows"] for p in manifest["shards"]), manifest["rows"])
         self.assertTrue(all(p["bytes"] < 1_000_000 for p in manifest["shards"]))

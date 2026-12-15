@@ -43,6 +43,22 @@ Astra emits every prov, including 406 with empty labels across both contexts. It
 
 Astra treats enacting front matter as host. The [exclusions](../../tools/verify/extract.py) cover amendment and quotation contexts, history, examples, editorial matter, skeletons, struck words, cover, explanatory notes and end matter. Inserted words inherit their enclosing context. A reference site is the nearest emitted provision or structural site from the reader's SITES set. This can give a null site ID even with an identified outer provision. Site status follows the effective status at the reference.
 
+The 15 December host decision places four contexts in a separate **non-operative** class within non-host. The [extract summary](../../results/astra/extract/extract-summary.json) counts all occurrences, including material both readers exclude. The outermost of the four contexts wins. The last two columns count only rows where Claude marks the element host and Astra excludes it.
+
+| Non-operative context | All provisions | All references | Provision host differences | Reference host differences |
+|---|---:|---:|---:|---:|
+| Convention end matter (`conv.end`) | 3,056 | 567 | 2,696 | 394 |
+| Signature block | 27 | 75 | 27 | 52 |
+| `skeleton="yes"` | 142 | 15 | 3 | 0 |
+| Struck words | 0 | 1 | 0 | 1 |
+| **Total** | **3,225** | **658** | **2,726** | **447** |
+
+### Counting Māori language
+
+- In the 8,889 normalized files, select host rows in `provisions` with a nonempty `maori_spans` list. Sum the list lengths for **4,649 spans**, count each qualifying row once for **3,001 provisions** and count distinct source files for **37 files**. Of those provisions, 41 have effective language en-NZ.
+- Across all 8,890 Astra files, select `type == "provision"` and `lang == "mi-NZ"`, including inherited language. The result is **2,976 rows in 36 files**, comprising 2,960 host and 16 non-host. The same filter on the adapter's combined host and non-host rows gives the same counts.
+- Select `type == "lang"` for **3,425 elements in 38 files** with a direct mi-NZ declaration. These include elements outside provisions. Act 2001/10 has one such mark on a schedule paragraph outside the host provision spans.
+
 | Reference kind | Astra | Claude | Difference |
 |---|---:|---:|---:|
 | extref | 294,893 | 294,327 | 566 |
@@ -99,16 +115,18 @@ All 1,465,805 ID keys, 1,497,686 provision keys and 819,447 reference keys join 
 
 ### What the source shows
 
-- **Host scope.** All 3,173 host differences go in one direction. Claude includes the element and Astra excludes it. Convention end matter accounts for 2,696 provisions and 394 references, signature blocks for 27 and 52. Three paragraphs have skeleton=yes. One extref sits in struckoutwords. The [hand checks](ASTRA7-CHECKS.md) include a full schedule in conv.end, a form signature and the struck link. These are scope choices to settle before drawing conclusions about operative text.
+- **Host scope.** All 3,173 host differences fall in the non-operative class above. The [hand checks](ASTRA7-CHECKS.md) include a full schedule in conv.end, a form signature and the struck link.
 - **Sites.** The 155,831 site differences concern only site ID. Site status always agrees. Common Claude-to-Astra changes are null to schedule (32,084), end to end.reprint-note (31,793), and schedule to schedule.amendments.group2 (31,326). Both readers exclude all 22,058 references in explnote and 5,729 in promulgation. Of these, 21,829 and 5,729 respectively differ on site. Among Arbortext links 8,693 differ on site and 13 on host. The classes can overlap.
 - **Provision paths.** All 640 label-class differences concern paths inside schedules across six files. In Act 1998/115 an inserted Schedule M sits under 2(2). Claude restarts the label path at 1 and Astra records 2/2/1. No printed label differs.
-- **Language.** Claude reports en-NZ for 898 roots lacking an explicit attribute. Astra records null there. The auditor's 4,649 host Māori spans occur on **3,001 provisions in 37 files**. The file count of 3,001 in the brief is a unit mismatch. Direct mi-NZ tags occur on 3,425 elements in 38 files. Act 2001/10 has just one, on a schedule paragraph outside the host provision spans. The adapter cannot recover element identities from span text, so all direct marks appear as differences. All inherited provision languages match, including 16 mi-NZ non-host provisions.
+- **Language.** Claude reports en-NZ for 898 roots lacking an explicit attribute. Astra records null there. The adapter cannot recover element identities from span text, so all direct marks appear as differences. All effective provision languages match.
 - **Note coverage.** Astra records every history-note. It attaches the nearest enclosing prov ID, or null, without inferring the subject from prose. Among jointly accepted files, 19,752 notes lack an adapter row. Of these 19,077 have no enclosing prov ID and 675 have one. For the 145 attachment differences the adapter reports null in 99 and a different ID in 46. Check 18 illustrates an inserted section inside an amending section.
 - **Identifiers, titles and dates.** Astra preserves ordered annual citations, including repeats, (P), (L), SR, SL and LI, along with all tagged amending-leg titles and amendment-date strings. The adapter uses normalized note identifiers from a link only for a unique href and title match in both directions (23,645 notes). Otherwise it uses structured year and number (121,417) or an empty list (21,102). It avoids rereading note prose. Of the 20,106 differences, 6,763 are single SL citations, 6,546 SR, 6,059 LI, 168 local, 73 private and 497 multiple. The adapter projects only the structured single title and date. Multiple tags account for 442 title and 268 date differences. The remaining eight and four involve empty fields. These counts measure information available through the projection.
 
 ## Draft format and reproducibility
 
-The extract contains 3,998,342 lines including one header, split into 742 gzip shards. The diff uses 131. Both the stored and decompressed pages are below 1 MB. The manifests order the shards and give line counts, compressed SHA-256 and JSONL SHA-256. The check verifies stored hashes, regenerates the complete UTF-8 stream and compares each uncompressed byte, allowing platform-specific gzip encoders. It rejects stale pages. No provision prose, span text or raw note body is exported.
+The extract contains 3,998,342 lines including one header, split into 742 pages. The diff uses 131. Starting with ASTRA8, Git holds manifests, summaries, the control and the source review. The 873 gzip files from `0d10dbb` remain in history. The release directories under `results/astra` now omit regenerated pages.
+
+Each manifest records the page order, line counts and SHA-256 hashes for gzip and plain JSONL. Both sizes are below 1 MB per page. With `--check`, the reader and comparator regenerate each page and verify its line count and uncompressed SHA-256, so gzip encoder differences across platforms are harmless. If any gzip files are present, the check also requires a complete set with matching compressed sizes and hashes. The review accepts a fresh JSONL stream and verifies each page against the committed diff manifest before parsing it. Truncated, changed or trailing data fails the check. No provision prose, span text or raw note body is exported.
 
 The header gives format `nzlaw-extract`, version 1, parser, parser_revision and corpus_files. Astra's revision is the SHA-256 of its reader source. Version filenames are unique in this corpus. Rows sort by filename, type and one-based ordinal within type. The [classifier](../../tools/verify/extract_compare.py) accepts a directory, its manifest, or a plain or gzipped JSONL stream. A file has one key. ID and note keys use ID and occurrence, including null. Their ordinals preserve provenance across reordered lists. Provisions, references and direct language tags join by ordinal. A change in sequence can affect subsequent keys. The adapter restores provision order by following the normalized tree and checking the host and non-host lists against it. Separate classes cover remaining fields such as site, title and date. Unknown differences fail the run.
 
@@ -127,16 +145,16 @@ git show 1b280c259f95507f3afd1b1bba02737c6aa433dd:results/corpus/refusals.json >
 rc=0
 python3 -B "$T/claude/tools/ingest.py" "$C/xml" --recursive --classification pco --quiet -o "$T/norm" || rc=$?
 test "$rc" = 2
-python3 -B tools/verify/extract.py "$C" --check
+python3 -B tools/verify/extract.py "$C" --check --jsonl "$T/astra.jsonl"
 python3 -B tools/verify/extract_adapter.py "$T/norm" -o "$T/adapter"
 cmp "$T/adapter/extract-summary.json" "$R/extract-diff/adapter-summary.json"
-python3 -B tools/verify/extract_compare.py "$T/adapter" "$R/extract" -o "$R/extract-diff" --previous-refusals "$T/before.json" --check
-python3 -B tools/verify/extract_control.py "$R/extract" --check
-python3 -B tools/verify/extract_review.py "$C" --check
+python3 -B tools/verify/extract_compare.py "$T/adapter" "$T/astra.jsonl" --previous-refusals "$T/before.json" --check --jsonl "$T/diff.jsonl"
+python3 -B tools/verify/extract_control.py "$T/astra.jsonl" --check
+python3 -B tools/verify/extract_review.py "$C" --check --diff-stream "$T/diff.jsonl"
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
-To regenerate pages, omit `--check` and use fresh output directories. A comparison without `--previous-refusals` still reports all and jointly accepted counts. It omits the historical split. The source review is specific to this snapshot and adapter. For a future canonical input, first reconcile the draft schema and keys with the published specification, then run the classifier into a separate directory.
+The optional `--jsonl` output must be a new file. For local gzip pages omit `--check` and use fresh `-o` directories under the temporary directory. Review of a complete stored diff still works without `--diff-stream`. The original 29 checks passed on a fresh `git archive` of `0d10dbb` with its stored pages. A comparison without `--previous-refusals` omits the historical split. The source review is specific to this snapshot and adapter. For a future canonical input, first reconcile the draft schema and keys with the published specification, then run the classifier into a separate directory.
 
 ## PCO fallback record
 

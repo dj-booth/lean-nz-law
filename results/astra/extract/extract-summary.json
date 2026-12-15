@@ -24,13 +24,14 @@
   },
   "files": {
     "atidlm": 2025,
-    "direct_mi": 38
+    "direct_mi": 38,
+    "mi_provision": 36
   },
   "header": {
     "corpus_files": 8890,
     "format": "nzlaw-extract",
     "parser": "astra",
-    "parser_revision": "sha256:c25b95cc0e4c6d8e283a8d7e9da35c1e9c7cf5711edacc52503c3e834ed4ffdc",
+    "parser_revision": "sha256:7edad01f83a57a1f487f073afe033d2ba60123dfdbe0a002cd26c1eb0b9d5bef",
     "type": "header",
     "version": 1
   },
@@ -118,6 +119,15 @@
     "table": 10877,
     "term": 22915,
     "text": 1
+  },
+  "non-operative": {
+    "conv.end.provision": 3056,
+    "conv.end.ref": 567,
+    "signature-block.provision": 27,
+    "signature-block.ref": 75,
+    "skeleton=yes.provision": 142,
+    "skeleton=yes.ref": 15,
+    "struckoutwords.ref": 1
   },
   "nonhost_languages": {
     "en-NZ": 362597,

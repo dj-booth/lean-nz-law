@@ -140,11 +140,11 @@ def trace(path, rows, selected, stats, checked):
         raise ValueError("Unmatched differences or hand checks in " + path.name)
 
 
-def review(corpus, directory, table=TABLE):
+def review(corpus, directory, table=TABLE, stream=None):
     paths = {p.name: p for p in inputs(corpus)}
     summary = json.loads((directory / "diff-summary.json").read_bytes())
     cases, checked, stats = anchors(table), [], defaultdict(Counter)
-    rows = read_rows(directory / "diff-manifest.json")
+    rows = read_rows(directory / "diff-manifest.json", stream)
     for filename, group in groupby(rows, lambda row: row["file"]):
         trace(paths[filename], group, cases.pop(filename, {}), stats, checked)
     checked.sort(key=lambda case: case["number"])
@@ -160,8 +160,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("corpus", type=Path)
     ap.add_argument("--diff", type=Path, default=ROOT / "results/astra/extract-diff")
+    ap.add_argument("--diff-stream", type=argparse.FileType("rb"),
+                    help="read regenerated JSONL and verify each page against diff-manifest.json")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    result = review(args.corpus, args.diff)
+    result = review(args.corpus, args.diff, stream=args.diff_stream)
     metadata(args.diff, "review.json", result, args.check)
     print(NOTICE, len(result["hand_checks"]), "source positions verified")

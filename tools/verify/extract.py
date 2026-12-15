@@ -23,6 +23,7 @@ BLOCKS = (EXCLUDE | END_MATTER | EMBED | {"pcnote"} |
 SITES = TARGETS | {"cover", "long-title", "pursuant", "explnote", "promulgation",
                    "end", "end.reprint-note", "body", "front"}
 REFERENCE = set(REFS) | {DLM + "link", "resourcepair"}
+NON_OPERATIVE = {"conv.end", "signature-block", "struckoutwords"}
 
 
 def identifiers(note):
@@ -67,10 +68,15 @@ def document(raw, filename, work, stats):
     add("file", work=work, root=qname(root.tag), root_id=root.get("id"), root_lang=root.get(LANG),
         accepted=True, reasons=[])
 
-    def visit(node, path, site, provision, host, lang, status, area):
+    def visit(node, path, site, provision, host, lang, status, area, non_operative):
         tag = node.tag
         ident = node.get("id")
         lang = node.get(LANG, lang)
+        if not non_operative:
+            if tag in NON_OPERATIVE:
+                non_operative = tag
+            elif node.get("skeleton") == "yes":
+                non_operative = "skeleton=yes"
         host = (host and tag not in BLOCKS and node.get("quote", "").strip() in ("", "0")
                 and node.get("in.amend", "").lower() not in {"1", "yes", "true"}
                 and node.get("skeleton") != "yes")
@@ -95,12 +101,16 @@ def document(raw, filename, work, stats):
                 site = ident
                 add("provision", kind=tag, id=ident, label=label, path=path, host=host,
                     status=status, lang=lang, **{"deletion-status": deletion})
+                if non_operative:
+                    stats["non-operative"][non_operative + ".provision"] += 1
         elif node is root or tag in SITES:
             site = ident
         if tag in REFERENCE:
             stats["elements"][qname(tag)] += 1
             add("ref", kind=qname(tag), ref_id=ident, href=reference(node), host=host,
                 site_id=site, site_status=status)
+            if non_operative:
+                stats["non-operative"][non_operative + ".ref"] += 1
             if area:
                 stats["ref_areas"][area + (".host" if host else ".nonhost")] += 1
         elif "href" in node.attrib:
@@ -110,20 +120,20 @@ def document(raw, filename, work, stats):
                 titles=[text(n) for n in node.iter("amending-leg")],
                 dates=[text(n) for n in node.iter("amendment-date")])
         for child in node:
-            visit(child, path, site, provision, host, lang, status, area)
+            visit(child, path, site, provision, host, lang, status, area, non_operative)
 
-    visit(root, [], None, None, True, "en-NZ", "live", None)
+    visit(root, [], None, None, True, "en-NZ", "live", None, None)
     return groups
 
 
-def build(corpus, out, check=False):
+def build(corpus, out, check=False, stream=None):
     versions = {r["version_id"]: (r["work_id"], r["sha256"]) for r in records(corpus) if r["xml_path"]}
     paths = sorted(inputs(corpus), key=lambda p: p.name)
     if {p.stem for p in paths} != versions.keys():
         raise ValueError("Corpus and manifest file sets disagree")
     header = dict(type="header", format="nzlaw-extract", version=1, parser="astra",
                   parser_revision="sha256:" + digest(Path(__file__).read_bytes()), corpus_files=len(paths))
-    writer = Shards(out, check=check)
+    writer = Shards(out, check=check, stream=stream)
     writer.add(header)
     stats = defaultdict(Counter)
     unique = set()
@@ -138,6 +148,8 @@ def build(corpus, out, check=False):
             refused.append(groups["file"][0])
         if groups["lang"]:
             stats["files"]["direct_mi"] += 1
+        if any(r["lang"] == "mi-NZ" for r in groups["provision"]):
+            stats["files"]["mi_provision"] += 1
         if any(r["kind"] == "atidlm:link" for r in groups["ref"]):
             stats["files"]["atidlm"] += 1
         for record in sorted(groups):
@@ -166,9 +178,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("corpus", type=Path)
     ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract"))
-    ap.add_argument("--check", action="store_true", help="regenerate and compare, without writing")
+    ap.add_argument("--check", action="store_true", help="regenerate and compare without changing the release")
+    ap.add_argument("--jsonl", type=argparse.FileType("xb"), help="also emit a fresh temporary JSONL stream")
     args = ap.parse_args()
-    summary = build(args.corpus, args.out, args.check)
+    summary = build(args.corpus, args.out, args.check, args.jsonl)
     print(NOTICE, summary["accepted"], "accepted,", len(summary["refused"]), "refused")
 
 

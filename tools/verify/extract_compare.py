@@ -133,11 +133,11 @@ def baseline(path):
     return names
 
 
-def compare(claude, astra, out, previous=None, check=False):
+def compare(claude, astra, out, previous=None, check=False, stream=None):
     ch, left = open_extract(claude)
     ah, right = open_extract(astra)
     old = baseline(previous) if previous else None
-    writer = Shards(out, "diff", check)
+    writer = Shards(out, "diff", check, stream)
     populations, cohorts = Counter(), defaultdict(counts)
     totals, both = counts(), counts()
     rows = {side: Counter() for side in ("claude", "astra")}
@@ -203,8 +203,10 @@ def main():
     ap.add_argument("-o", "--out", type=Path, default=Path("results/astra/extract-diff"))
     ap.add_argument("--previous-refusals", type=Path, help="1b280c2 results/corpus/refusals.json")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--jsonl", type=argparse.FileType("xb"), help="also emit a fresh temporary JSONL stream")
     args = ap.parse_args()
-    result = compare(args.claude_extract, args.astra_extract, args.out, args.previous_refusals, args.check)
+    result = compare(args.claude_extract, args.astra_extract, args.out, args.previous_refusals, args.check,
+                     args.jsonl)
     print(NOTICE, result["populations"], result["counts_all"])
 
 
