@@ -5540,3 +5540,59 @@ mismatches too.
   the census are byte-identical to the item 6 bench.
 
 These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 7: addendum 08, where each point stands
+
+Item 7 asks for the status of each point of queue 06 addendum A6 (addendum
+08), without repeating finished work.
+
+- **Item 1, SR 2016/225: done** in 2078856. 8,890 of 8,890 files are read.
+- **Item 2, the canonical extract: done**, with two checks the brief asks
+  for.
+  - *`tools/compare_extracts.py`.* Queue 07 item 3 asked for the comparison
+    at `docs/review/compare_extracts.py A B -o OUT`, and it has been there
+    since ab92990. Addendum 08 asks only for the extract itself ("so Astra's
+    classifier can compare extract to extract"), and Astra compares with its
+    own classifier. So the addendum does not want a second copy under
+    `tools/`, and none is added.
+  - *The non-operative class* (parent decision, 2026-12-15) is a separate
+    field in the extract and in every count. The extract (version 2,
+    39efc2b) marks each provision and reference `non_operative`. The report
+    counts the class apart everywhere, here at 8,890 files:
+
+    | Where | Count |
+    |---|---|
+    | `provision_counts.non_operative` | 2,726: convention end matter 2,696, signature blocks 27, skeleton content 3, struck words 0 |
+    | `reference_counts`, `non_operative` by kind | 447: intref 307, extref 65, leg-title 11 (the 383 cross-references), pageref 51, atidlm:link 13 |
+    | `reference_counts.non_operative_by_block` | convention end 394, signature blocks 52, skeleton 0, struck words 1 |
+    | `non_operative.if_read_as_host` (what each check would give if the class were host) | duplicate labels 5, external unverified 2, repealed-provision references 2, every other check 0; 96 history notes on its provisions |
+
+    Every finding list leaves the class out, and these counts keep it
+    visible.
+- **Items 3 and 4: done.** Each point is a row of the Decisions section of
+  `docs/EXTRACT-FORMAT.md`, with its rule, what the extract holds, and its
+  test. The rows cover:
+  - multi-event notes;
+  - note citations after the `amending-leg`;
+  - notes outside provisions;
+  - site ids;
+  - per-element language;
+  - non-operative matter;
+  - label paths in inserted schedules;
+  - root language;
+  - "3,001 files".
+
+  Two cells named work that was still open, and now say where it was
+  done:
+  - The multi-event row said the check read only a note's first date
+    (queue 09 bug 2). That was fixed in 21a335e and f48ea59, and DLM316987
+    is a named test.
+  - The notes-outside-provisions row said the checks' skip was queue 09
+    bug 5. Since 007bad0 (queue 09 item 3) the report counts those notes.
+- **Item 5, the merge: done** in 88e0985. Astra's branch has moved since,
+  from 4de6617 to 0a66131: five commits, all inside Astra's owned paths.
+  As the brief's last step, it is merged again (section below).
+- **Item 6, "3,001 files": done.** No document says "3,001 files", as the
+  Decisions section records.
+
+These are structural checks, not legal advice.
