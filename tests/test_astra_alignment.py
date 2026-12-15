@@ -60,3 +60,16 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(treaty["opening_paragraphs"], [3, 1])
         self.assertEqual(treaty["order"], "same")
         self.assertEqual([row[2] for row in treaty["mi"]["labels"]], ["1", "2", "3"])
+
+    def test_hand_checks_cover_all_unequal_members(self):
+        groups = json.loads((ROOT / "results/astra/alignment.json").read_bytes())["claude_groups"]
+        manual = (ROOT / "docs/astra/ALIGNMENT-CHECKS.md").read_text()
+        differences = [g for g in groups if not g["same_counts"] or not g["same_order"]]
+        self.assertEqual(len(differences), 12)
+        self.assertEqual(sum(g["same_order"] for g in differences), 3)
+        for g in differences:
+            a, b = g["members"]
+            positions = " / ".join(str(m["id"] or m["position"]) for m in [a, b])
+            counts = " / ".join(str(a["counts"].get(k, 0)) for k in ("subprov", "label-para", "para"))
+            kind = "Count only" if g["same_order"] else "Count and order"
+            self.assertIn(f"| {positions} | {counts} | {kind} |", manual)

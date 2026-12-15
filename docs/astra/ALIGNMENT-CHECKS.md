@@ -2,7 +2,7 @@
 
 Structural comparisons only. No assessment of translation or legal effect.
 
-I reopened the two XML members of every [fcf050a group](../../results/astra/alignment.json) with unequal counts. I checked their labels, status attributes, numbered children and paragraphs. Claude's `parallel-text` rule detects a repeated run of labels. It makes no assertion that the descendants have identical counts or order. The numbers below compare the two members in source order. They are not two competing parser counts.
+I reopened the two XML members of every [fcf050a group](../../results/astra/alignment.json) with unequal counts. I checked their labels, status attributes, numbered children and paragraphs. Claude's `parallel-text` rule detects a repeated run of labels. It makes no assertion that the descendants have identical counts or order. The table compares the two XML members in source order.
 
 | Instrument | Label | First and second XML IDs or positions | First member, subprovisions / list items / paragraphs | Difference | Which reading matches the XML |
 |---|---|---|---|---|---|
@@ -17,9 +17,9 @@ I reopened the two XML members of every [fcf050a group](../../results/astra/alig
 | Fisheries Act 1996 | 186JI | LMS1691520 / LMS894291 | 1 / 0 / 1 | Count only | Astra. The first subprovision has an empty label. Second repealed, no body text. |
 | Local Government (Auckland Council) Act 2009 | 79 | LMS933004 / DLM3338660 | 4 / 16 / 20 | Count and order | Astra. First has nested lists, second repealed with no subdivisions. |
 | Local Government (Auckland Council) Act 2009 | 80 | LMS933005 / DLM3338661 | 5 / 7 / 12 | Count and order | Astra. First has (1)–(5), second repealed with no subdivisions. |
-| Maniapoto Claims Settlement Act 2022 | 10(g) | Elements 1433 / 1470 | 0 / 1 / 2 | Count only | Both. The Māori (g) has two paragraphs. The English (g) has three, including an English rendering after the quotation. |
+| Maniapoto Claims Settlement Act 2022 | 10(g) | 1433 / 1470 | 0 / 1 / 2 | Count only | Both. The Māori (g) has two paragraphs. The English (g) has three, including an English rendering after the quotation. |
 
-The first eleven second members have zero subprovisions, list items and paragraphs. Claude's repeated labels are present throughout, but interpreting those eleven groups as bilingual would misidentify repeal history. The last pair really is parallel text. Its two list items have no IDs, so positions count elements from one including the document root. The count includes the item itself. “Order” compares complete ordered label sequences, including omitted labels.
+In the first eleven pairs the second member has zero subprovisions, list items and paragraphs. Claude's repeated labels are present throughout, but interpreting those eleven groups as bilingual would misidentify repeal history. The last pair really is parallel text. Its two list items have no IDs, so positions count elements from one including the document root. The count includes the item itself. “Order” compares complete ordered label sequences, including omitted labels.
 
 ## Treaty headings
 
