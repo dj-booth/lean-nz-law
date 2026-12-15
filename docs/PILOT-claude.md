@@ -809,3 +809,41 @@ def-term and via def-para; repealed; absent; not a definition; another
 instrument's. Amendment links: resolved, dangling with the named Act
 loaded, identifier mismatch, named outside the corpus, unnamed; and with
 the named Act not loaded nothing is a fault. Tests: 57/57.
+
+## AUDIT-3 item 6: Lean memory headroom (recorded, not split)
+
+Re-measured at 1177a5c, after items 1, 2 and 5, with the same script and
+the same 6 GB guard, one `lean` process per module. Raw results:
+`results/pilot/lean-build-1177a5c.json`. The e34f0e0 file is kept for
+comparison.
+
+| Measure | e34f0e0 (this Mac) | 1177a5c (this Mac) | AUDIT-3 (Linux x86, 8 CPUs) |
+|---|---:|---:|---:|
+| Acts kernel-checked | 25 / 25 | 25 / 25 | 25 / 25 |
+| Internal claims | 28,622 | 29,645 | 29,645 (at 5f12e50) |
+| External claims | 1,432 | 2,085 (+633 Act citations) | 1,452 |
+| ITA check module, peak RSS | 3,595 MB (3,864 MB second run) | 3,770 MB | 5,281 MB (58412a1), 5,636 MB (5f12e50) |
+| ITA check module, wall | 34.0 s | 52.2 s | 97.7 s, 99.0 s |
+| Largest other check module | 2,221 MB (RMA) | 2,166 MB (RMA) | 2,433 MB (RMA) |
+| All check modules, sequential wall | 95.3 s | 164.7 s | 265 s |
+
+The machine is shared, so wall times vary between runs. Peak RSS is more
+stable.
+
+**Platform difference.** The same module needs about 1.4 to 1.5 times the
+memory on the audit's Linux x86 box (5,281 / 3,595 = 1.47). On this
+macOS arm64 machine, ITA uses 61% of the guard (3,770 of 6,144 MB). Scaled
+by that ratio, it would be about 5.5 to 5.7 GB on the Linux box, 90 to 93%
+of the guard. That is an estimate, not a measurement: this run had no
+Linux machine. Item 5 added 43 external claims to ITA (125 to 168), a 0.4%
+increase in its claims.
+
+**Not split.** Splitting ITA's check module into several modules (groups
+of reference chunks, each in its own process, with a final module that
+imports them and derives the whole-instrument theorems by rewriting) is
+the fix if Linux runs must stay under 6 GB. It was not done in this run.
+AUDIT-3 item 6 allows either a split or recording the difference, and
+this run spent its budget on item 7 and the Astra cross-review. Whether
+memory falls in proportion to the chunks per module is undetermined: it
+was not measured. Every other Act stays at or under 2.2 GB on this Mac
+(2.4 GB on Linux).
