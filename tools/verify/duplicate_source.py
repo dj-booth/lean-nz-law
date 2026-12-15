@@ -5,18 +5,19 @@ from collections import defaultdict
 from pathlib import Path
 
 
-def collect(pipeline, corpus, output):
+def collect(pipeline, corpus, output, ungated=False):
     # Keep Claude's nzlaw modules out of the independent XML review process.
     sys.path.insert(0, str(pipeline / "tools"))
     from nzlaw.parse_xml import UnknownMarkup, parse_instrument
     from nzlaw.faults import duplicate_labels
 
+    options = {"vocabulary": False} if ungated else {}
     files = sorted((corpus / "xml").rglob("*.xml"))
     refusals, affected = [], {}
     for path in files:
         name = path.relative_to(corpus).as_posix()
         try:
-            doc = parse_instrument(path.read_bytes(), name, "pco")
+            doc = parse_instrument(path.read_bytes(), name, "pco", **options)
         except UnknownMarkup as exc:
             refusals.append([name, str(exc)])
             continue
@@ -37,4 +38,9 @@ def collect(pipeline, corpus, output):
 
 
 if __name__ == "__main__":
-    collect(*map(Path, sys.argv[1:]))
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("pipeline", "corpus", "output"):
+        parser.add_argument(name, type=Path)
+    parser.add_argument("--ungated", action="store_true", help="compare a newer tree to the pre-gate corpus")
+    collect(**vars(parser.parse_args()))
