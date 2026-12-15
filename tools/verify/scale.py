@@ -2,6 +2,7 @@
 import argparse
 import json
 import platform
+import re
 import subprocess
 import sys
 import tempfile
@@ -91,6 +92,12 @@ def stable_scale(path):
     return report
 
 
+def corpus_reports(directory):
+    """Pinned reviews have their own reproduction command and input revision."""
+    return {p.name for p in directory.glob("*.json")
+            if not re.fullmatch(r"review-claude-[0-9a-f]{7,40}\.json", p.name)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("corpus", type=Path)
@@ -116,8 +123,8 @@ def main():
         measure(args.corpus, pilot, fresh, quiet=True)
         if stable_scale(fresh) != stable_scale(args.out):
             raise SystemExit("Scale results changed")
-        generated = {p.name for p in fresh.parent.glob("*.json")}
-        saved = {p.name for p in args.out.parent.glob("*.json")}
+        generated = corpus_reports(fresh.parent)
+        saved = corpus_reports(args.out.parent)
         if generated != saved:
             raise SystemExit(f"Report set changed {sorted(generated ^ saved)}")
         for path in sorted(fresh.parent.glob("*.json")):

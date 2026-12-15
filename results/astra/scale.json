@@ -24,8 +24,8 @@
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 8.515,
-      "peak_rss_bytes": 275218432
+      "elapsed_seconds": 8.678,
+      "peak_rss_bytes": 275005440
     },
     "recount": {
       "totals": {
@@ -500,8 +500,8 @@
         "shared_ids": 146
       },
       "mismatches": [],
-      "elapsed_seconds": 31.025,
-      "peak_rss_bytes": 356106240
+      "elapsed_seconds": 33.686,
+      "peak_rss_bytes": 369393664
     },
     "parity": {
       "totals": {
@@ -512,8 +512,8 @@
         "pairs": 25,
         "findings": 390
       },
-      "elapsed_seconds": 15.513,
-      "peak_rss_bytes": 162693120
+      "elapsed_seconds": 15.587,
+      "peak_rss_bytes": 162480128
     },
     "amend": {
       "totals": {
@@ -569,50 +569,50 @@
         "provision missing from named Act": 5,
         "repeal address missing": 3
       },
-      "elapsed_seconds": 35.333,
-      "peak_rss_bytes": 492126208
+      "elapsed_seconds": 38.549,
+      "peak_rss_bytes": 538902528
     },
     "census": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 16.586,
-      "peak_rss_bytes": 420446208
+      "elapsed_seconds": 17.095,
+      "peak_rss_bytes": 436125696
     },
     "baseline": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 35.894,
-      "peak_rss_bytes": 681082880
+      "elapsed_seconds": 35.257,
+      "peak_rss_bytes": 741097472
     },
     "duplicates": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 15.398,
-      "peak_rss_bytes": 252461056
+      "elapsed_seconds": 15.723,
+      "peak_rss_bytes": 252248064
     },
     "parallels": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 9.119,
-      "peak_rss_bytes": 219463680
+      "elapsed_seconds": 9.201,
+      "peak_rss_bytes": 219299840
     },
     "chains": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 34.13,
-      "peak_rss_bytes": 673136640
+      "elapsed_seconds": 34.388,
+      "peak_rss_bytes": 754204672
     },
     "validate": {
       "totals": {
         "files": 8890
       },
-      "elapsed_seconds": 17.19,
-      "peak_rss_bytes": 557940736
+      "elapsed_seconds": 15.986,
+      "peak_rss_bytes": 620625920
     }
   }
 }

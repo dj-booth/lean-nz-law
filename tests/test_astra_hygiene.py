@@ -45,3 +45,21 @@ class HygieneTests(unittest.TestCase):
             self.assertEqual(report, difference(pilot, full, Path(folder)))
             rows = json.loads((Path(folder) / "values-001.json").read_bytes())["rows"]
             self.assertEqual({x for _, entry in rows for x in decode(entry)}, set(changes))
+
+    def test_review_file_is_separate_from_corpus_reports(self):
+        from verify.scale import corpus_reports
+        with tempfile.TemporaryDirectory() as folder:
+            files = {"scale.json", "review-claude-bad.json", "stale.json"}
+            for name in files | {"review-claude-bb6f038.json"}:
+                (Path(folder) / name).touch()
+            self.assertEqual(corpus_reports(Path(folder)), files)
+
+    def test_summary_reproduces_hand_check_windows(self):
+        from html import escape
+        rows = json.loads((ROOT / "results/astra/extref-sample.json").read_bytes())["rows"]
+        summary = (ROOT / "docs/astra/SUMMARY.md").read_text(encoding="utf-8")
+        self.assertEqual(len(rows), 30)
+        for i, row in enumerate(rows, 1):
+            lines = "<br>".join(escape(s, quote=False) for s in row["excerpt"])
+            self.assertIn(f'| {i} | `{row["file"]}` | {row["ordinal"]} | `{row["href"]}` | '
+                          f'<code>{lines}</code> |', summary)
