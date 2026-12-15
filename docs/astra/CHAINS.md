@@ -44,3 +44,58 @@ I selected five examples across the initial date screen, five provision misses, 
 | DLM69582 | No number or title match for Medicines Amendment Regulations SR 2002/134. |
 
 See [reproduction and counts](SUMMARY.md).
+
+## Addendum · Dates and deletion evidence
+
+Structural checks only, never legal advice.
+
+The [timeline](../../results/astra/timeline.json) reads all 8,890 works. Its tables contain **187,952 bindings** across 186,767 notes. Each of the 176,390 amending-provision occurrences inside notes gets a row. A name without a bound reference gets its own row. A note without either gets one null binding. The 228 amending-provision occurrences outside history remain in the original census.
+
+### Looking up a row
+
+The manifest gives each table’s columns and ordered pages. Start with the [first page](../../results/astra/timeline-rows-001.json) or use the lookup below. Join on source work, history-note ID and href. One note has no ID and uses its one-based document ordinal prefixed with `#`. Some triples repeat, so retain the one-based binding number within the note. The target index is zero-based across the concatenated [date rows](../../results/astra/timeline-dates-001.json). Null means there was no unique loaded work to check. The [examples](../../results/astra/timeline-examples-001.json) preserve excerpts for early dates other than first-valid alone and for direct deletion discrepancies. The [reverse check](../../results/astra/timeline-missing-001.json) uses the marked element’s own ID or ordinal because there may be no note.
+
+```sh
+jq -c '.rows[] | select(.[0]=="act_public_2007_97" and .[1]=="DLM4985808" and .[2]=="DLM2226641")' results/astra/timeline-rows-*.json
+jq '.pilot.exceptions' results/astra/timeline.json
+```
+
+### What the dates support
+
+The date table records assent for 2,992 Acts, signature for 5,422 instruments and first-valid metadata for all works. A single explicit cover date, an unqualified whole-work commencement clause or a supported same-day or next-day assent formula supplies a commencement date for 4,810 works. A nested quotation cannot set that date. In SR 2012/100 the operative clause gives 1 January 2013 and a quoted amendment gives 1 January 2009. Conditional dates, staged dates and unsupported wording remain undetermined. Commencement differs from first-valid in 1,087 works. Many first-valid dates concern the available electronic version.
+
+| Evidence for amending work | Comparable bindings | Note earlier | Same day | Later |
+|---|---:|---:|---:|---:|
+| Assent | 141,497 | 330 | 17,057 | 124,110 |
+| Signature | 27,771 | 12 | 56 | 27,703 |
+| Commencement | 51,577 | 117 | 51,075 | 385 |
+| First-valid metadata | 172,093 | 30,323 | 88,543 | 53,227 |
+
+These counts overlap. A further 15,517 bindings have no unique loaded work and 342 with a work have no single usable note date. Retrospective wording can explain earlier dates. The checks do not decide the legal date of effect. Source-order chains use the earlier E3 address and anchor rule. Equal days are neutral. The 934 mixed chains still have 1,254 direction changes. Each event that changes direction has a turn flag on all its bindings. Count turns once per note.
+
+### Deletion evidence
+
+The checker reads the first operation and looks for an exact enclosing provision, part, subpart, item or schedule, then follows individually numbered children when present. It accepts a simple legacy “Section 6 was repealed” form and leaves ranges, headings, qualified addresses and nonunique paths unresolved. Of 32,784 deletion operations, 22,334 have the same direct status, 10,368 lack a unique address, 71 are unmarked, six have a different direct status, three inherit status and two have possible reuse. A direct-status difference can coexist with a deleted ancestor.
+
+In the reverse direction, 25,154 directly marked host elements in those numbered classes include 2,882 without a matched note. Of these, 1,663 have a direct deletion note at another or unresolved address, 41 have other direct history and 1,178 lack direct history. Group or parent notes can cover several children. This is a coverage screen, including where the direct note is absent.
+
+### Pilot reconciliation
+
+The join matches raw occurrences in source order to archived reference IDs and hrefs, then consumes the corresponding source keys with multiplicity. All 30,371 history-block links at 79fb26a rejoin. The separate provision audit takes the first link in each normalized provision note and requires one identifier occurrence. Its 28,206 rows yield 27,732 matches, seven mismatches, 292 nowhere and 175 without exactly one identifier. The latter include LMS1588717, where the same identifier occurs twice.
+
+Six mismatches are common to both lists. The seventh provision mismatch is ITA s IQ 3, DLM4985808 → DLM2226641. The note names 2009/34 and the raw holder is 2009/63. Claude's strict index leaves that copy unparsed. Conversely, Claude’s seventh fault, LMS599194 → LMS265638 in 2002/84, belongs to a subpart. The eight keys, Claude reference positions, named works and holders are in `pilot.exceptions`.
+
+### Twenty source checks for the addendum
+
+I selected the first three contrasting cases for each date source and deletion outcome below and both reuse candidates. I read each note in the source, compared dates with the target work’s XML or checked the subject’s direct and enclosing deletion attributes. The sample is purposive.
+
+| Notes | Observation |
+|---|---|
+| DLM6510829, DLM142134 | Both give 1 July 1989. The Public Finance Act records assent on 26 July. |
+| DLM188784 | The note gives 7 August 1916 and cites a 1917 Act with assent on 30 October 1917. |
+| DLM205675, DLM205678, DLM205697 | Two subsections and Schedule 3 use “as from” 1 January 1971. The cited Act records 9 December 1971 for both assent and commencement. |
+| DLM1947600, DLM1697501, DLM4675400 | The note dates are 1 March 1955, 1 January 1983 and 20 June 1960. The instruments record signatures on 4 April 1955, 5 March 1984 and 18 December 1969. |
+| DLM338248, DLM4430297, DLM317100 | Section 24 says expired and is marked repealed. Section 312L has a not-in-force marker under a repealed parent. Section 182 expressly describes repeal after expiry. |
+| DLM1015073, DLM1015234, DLM4185025 | Sections 416, 563 and 14 each have an unmarked provision under a repealed parent. |
+| LMS1624781, DLM216419, DLM216421 | Section 56 and Schedules 1 and 2 have repeal notes and lack their own deletion attribute. |
+| LMS1564263, DLM7225562 | Section 2(2) has a 2021 repeal and 2025 insertion. Section MB 14 has insertion and repeal notes dated the same day in 2017. |

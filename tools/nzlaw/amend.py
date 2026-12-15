@@ -535,3 +535,110 @@ def monotonicity(events):
             turns.append(i)
         direction = step
     return ("mixed" if turns else {0: "constant", 1: "ascending", -1: "descending"}[direction]), turns
+
+
+def work_dates(root):
+    """Keep first-valid metadata independent of unqualified commencement evidence."""
+    from datetime import timedelta
+    fields = {k: iso(root.get("date." + k)) for k in ("assent", "signed", "first.valid")}
+    dates = defaultdict(set)
+    cover = root.find("cover/commencement")
+    day, mode = parse_day(text(cover))
+    if day and mode in {"standard", "ISO"}:
+        dates[day].add("cover")
+    def provisions(node):
+        for child in node:
+            if child.tag == "prov":
+                if child.get("quote", "0") == "0" and child.get("in.amend", "0") not in {"1", "true", "yes"}:
+                    yield child
+            elif child.tag in {"body", "part", "subpart", "head1", "head2"} and not child.get("deletion-status"):
+                yield from provisions(child)
+
+    for prov in provisions(root):
+        if folded(text(prov.find("heading"))) != "commencement" or prov.get("deletion-status"):
+            continue
+        body = text(prov.find("prov.body"))
+        match = re.fullmatch(r"(?:This (?:Act|order|notice|rule|determination) (?:comes into force on|takes effect from)"
+                             r"|These (?:regulations|rules|bylaws) come into force on) (.+?)\.?", body, re.I)
+        if not match:
+            continue
+        phrase = match[1]
+        day, mode = parse_day(phrase)
+        if day and mode == "standard":
+            dates[day].add("clause")
+            continue
+        rel = re.fullmatch(r"the day (after (?:the date on which it receives the |the date of )?"
+                           r"|on which it receives the )royal assent", phrase, re.I)
+        if rel and fields["assent"]:
+            day = fields["assent"] + timedelta(days=int(rel[1].lower().startswith("after")))
+            dates[day].add("assent clause")
+    fields["commencement"] = next(iter(dates)) if len(dates) == 1 else None
+    return {k: str(v) if v else None for k, v in fields.items()}, {
+        str(day): sorted(sources) for day, sources in sorted(dates.items())}
+
+
+def deletion_subject(note, stack):
+    """Return only the enclosing numbered subject or its exact numbered descendant."""
+    address = whole_address(note)
+    if not address:
+        # Legacy notes keep "Section" and "was" outside amended-provision.
+        pins = note.findall("amended-provision")
+        prefix = folded(note.text)
+        if (len(pins) != 1 or len(note) < 2 or note[0] is not pins[0] or note[1].tag != "amending-operation"
+                or folded(pins[0].tail) != "was" or prefix not in
+                {"", "section", "rule", "regulation", "clause", "schedule", "part", "subpart"}):
+            return None
+        address = folded(prefix + " " + text(pins[0]))
+    anchor = next((n for n in reversed(stack) if n.tag in {"prov", "item", "schedule", "part", "subpart"}), None)
+    if anchor is None:
+        return None
+    label = folded(text_parent(anchor))
+    if not label:
+        return None
+    if anchor.tag in {"part", "subpart", "schedule"}:
+        if address in {anchor.tag + " " + label, label if label.startswith(anchor.tag + " ") else None}:
+            return anchor
+        return None
+    # Anchor in the same schedule, never borrow an identically numbered clause elsewhere.
+    if address.startswith("schedule "):
+        schedule = next((n for n in reversed(stack) if n.tag == "schedule"), None)
+        schedule_label = folded(text_parent(schedule))
+        if not schedule_label or not address.startswith("schedule " + schedule_label + " "):
+            return None
+        address = address[len("schedule " + schedule_label + " "):]
+        if address.startswith("part "):
+            part = next((n for n in reversed(stack) if n.tag == "part"), None)
+            prefix = "part " + re.sub("^part ", "", folded(text_parent(part))) + " "
+            if not address.startswith(prefix):
+                return None
+            address = address[len(prefix):]
+    address = re.sub(r"^(?:section|clause|regulation|rule|bylaw|item) ", "", address)
+    match = re.fullmatch(re.escape(label) + r"((?:\([a-z0-9]+\))*)", address)
+    if not match:
+        return None
+    node = anchor
+    for token in re.findall(r"\((\w+)\)", match[1]):
+        hits = [c for c in children_by_label(node) if folded(text_parent(c)) == token]
+        if len(hits) != 1:
+            return None
+        node, = hits
+    return node
+
+
+def deletion_result(operation, node, inherited, day, as_at, replacements):
+    """A date or label conflict is evidence for review, never an inference of legal effect."""
+    verb = operation.split(" ", 1)[0]
+    if verb not in {"repealed", "revoked", "expired", "spent"}:
+        return None
+    if node is None:
+        return "unresolved address"
+    status = node.get("deletion-status")
+    if status:
+        return "same status" if verb == status else "different status"
+    if inherited:
+        return "inherited"
+    if day and as_at and day > as_at:
+        return "after as-at"
+    if day and any(d >= day for d in replacements):
+        return "possible reuse"
+    return "unmarked"

@@ -1,0 +1,275 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "totals": {
+    "notes": 186767,
+    "marked": 25154,
+    "no_matched_note": 2882,
+    "turns": 1254,
+    "no_note_id": 1,
+    "history_refs": 176390
+  },
+  "calendar": {
+    "assent": 2992,
+    "first.valid": 8890,
+    "conflicting commencement": 0,
+    "commencement": 4810,
+    "commencement differs from first.valid": 1087,
+    "signed": 5422
+  },
+  "chronology": {
+    "singleton": 149799,
+    "constant": 2208,
+    "descending": 6133,
+    "mixed": 934,
+    "ascending": 4163
+  },
+  "deletions": {
+    "same status": 22334,
+    "unresolved address": 10368,
+    "unmarked": 71,
+    "inherited": 3,
+    "different status": 6,
+    "possible reuse": 2
+  },
+  "missing_by_kind": {
+    "prov": 1984,
+    "label-para": 402,
+    "subprov": 358,
+    "schedule": 44,
+    "part": 72,
+    "item": 5,
+    "subpart": 17
+  },
+  "missing_reasons": {
+    "other deletion address": 1663,
+    "no direct history": 1178,
+    "other history": 41
+  },
+  "rows": 187952,
+  "coverage": {
+    "compared": 172093,
+    "no work": 15517,
+    "no single date": 342
+  },
+  "comparisons": {
+    "assent": {
+      "after": 124110,
+      "same": 17057,
+      "before": 330,
+      "unknown": 30596
+    },
+    "signed": {
+      "unknown": 144322,
+      "after": 27703,
+      "before": 12,
+      "same": 56
+    },
+    "first.valid": {
+      "before": 30323,
+      "after": 53227,
+      "same": 88543
+    },
+    "commencement": {
+      "unknown": 120516,
+      "same": 51075,
+      "after": 385,
+      "before": 117
+    }
+  },
+  "earlier_than": {
+    "first.valid": 30323,
+    "assent": 330,
+    "commencement": 117,
+    "signed": 12
+  },
+  "pilot": {
+    "revision": "79fb26acd2c19f167481a48dbd0c8081f7b1b65d",
+    "index_sha256": "217e8e4165546d26af9d9eb79cfff653dbea01a7f64c317c5d8a98ac559ae49d",
+    "links": 30371,
+    "join_sha256": "feb3c1352ff33c9e4cea6f7b5fa3792fb8fb270e2d659264264c5c0b0469c11c",
+    "faults": 7,
+    "undetermined": 1,
+    "provision_links": 28206,
+    "by_identifier": {
+      "match": 27732,
+      "nowhere": 292,
+      "without exactly one identifier": 175,
+      "mismatch": 7
+    },
+    "exceptions": [
+      {
+        "work": "act_public_2002_84",
+        "note_id": "LMS599194",
+        "href": "LMS265638",
+        "ref_index": 1322,
+        "site": "body#subpart:1A",
+        "claude": "fault",
+        "provision_check": null,
+        "named": "secondary-legislation_pco-drafted_2021_247",
+        "holder": "act_public_2019_59"
+      },
+      {
+        "work": "act_public_2002_84",
+        "note_id": "LMS599197",
+        "href": "LMS265638",
+        "ref_index": 1329,
+        "site": "body:161A",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "secondary-legislation_pco-drafted_2021_247",
+        "holder": "act_public_2019_59"
+      },
+      {
+        "work": "act_public_2002_84",
+        "note_id": "LMS599199",
+        "href": "LMS265638",
+        "ref_index": 1330,
+        "site": "body:161B",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "secondary-legislation_pco-drafted_2021_247",
+        "holder": "act_public_2019_59"
+      },
+      {
+        "work": "act_public_2002_84",
+        "note_id": "LMS599201",
+        "href": "LMS265638",
+        "ref_index": 1331,
+        "site": "body:161C",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "secondary-legislation_pco-drafted_2021_247",
+        "holder": "act_public_2019_59"
+      },
+      {
+        "work": "act_public_2007_97",
+        "note_id": "DLM4985808",
+        "href": "DLM2226641",
+        "ref_index": 33952,
+        "site": "body:IQ 3",
+        "claude": "undetermined",
+        "provision_check": "mismatch",
+        "named": "act_public_2009_34",
+        "holder": "act_public_2009_63"
+      },
+      {
+        "work": "act_public_2020_38",
+        "note_id": "LMS895618",
+        "href": "LMS823959",
+        "ref_index": 3312,
+        "site": "body:540",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "act_public_2020_45",
+        "holder": "act_public_2023_45"
+      },
+      {
+        "work": "act_public_2020_38",
+        "note_id": "LMS895617",
+        "href": "LMS823959",
+        "ref_index": 3313,
+        "site": "body:540",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "act_public_2020_45",
+        "holder": "act_public_2023_45"
+      },
+      {
+        "work": "act_public_2020_38",
+        "note_id": "LMS895259",
+        "href": "LMS823959",
+        "ref_index": 3314,
+        "site": "body:540",
+        "claude": "fault",
+        "provision_check": "mismatch",
+        "named": "act_public_2020_45",
+        "holder": "act_public_2023_45"
+      }
+    ],
+    "tree": "58ace3c6918706643f55725667f836efb0223c31"
+  },
+  "dates_table": {
+    "columns": [
+      "work",
+      "assent",
+      "signed",
+      "first.valid",
+      "commencement",
+      "commencement_evidence"
+    ],
+    "count": 8890,
+    "pages": [
+      "timeline-dates-001.json"
+    ]
+  },
+  "rows_table": {
+    "columns": [
+      "work",
+      "note_id",
+      "href",
+      "binding",
+      "day",
+      "target_date_row_zero_based",
+      "order",
+      "turn",
+      "deletion",
+      "before"
+    ],
+    "count": 187952,
+    "pages": [
+      "timeline-rows-001.json",
+      "timeline-rows-002.json",
+      "timeline-rows-003.json",
+      "timeline-rows-004.json",
+      "timeline-rows-005.json",
+      "timeline-rows-006.json",
+      "timeline-rows-007.json",
+      "timeline-rows-008.json",
+      "timeline-rows-009.json",
+      "timeline-rows-010.json",
+      "timeline-rows-011.json",
+      "timeline-rows-012.json",
+      "timeline-rows-013.json",
+      "timeline-rows-014.json",
+      "timeline-rows-015.json",
+      "timeline-rows-016.json",
+      "timeline-rows-017.json",
+      "timeline-rows-018.json",
+      "timeline-rows-019.json",
+      "timeline-rows-020.json",
+      "timeline-rows-021.json"
+    ]
+  },
+  "missing_table": {
+    "columns": [
+      "work",
+      "id",
+      "kind",
+      "label",
+      "status",
+      "marked_ordinal",
+      "reason",
+      "related_note"
+    ],
+    "count": 2882,
+    "pages": [
+      "timeline-missing-001.json"
+    ]
+  },
+  "examples_table": {
+    "columns": [
+      "work",
+      "note_id",
+      "href",
+      "binding",
+      "target_or_reason",
+      "excerpt",
+      "subject_id"
+    ],
+    "count": 510,
+    "pages": [
+      "timeline-examples-001.json"
+    ]
+  }
+}

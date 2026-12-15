@@ -104,6 +104,19 @@ python3 -B tools/verify/amendments.py "$C" --archives "$T" --check
 
 The comparison rebuilds the 1177a5c index in temporary storage. A cached gzip index can be passed with `--index` and must match the pinned history digest. Add `--ledger /tmp/astra-history.jsonl` for all work decisions.
 
+### Addendum · History dates and deletion consistency
+
+[Timeline and keyed tables](../../results/astra/timeline.json) · [Method, lookup and twenty source checks](CHAINS.md#addendum--dates-and-deletion-evidence)
+
+All 30,371 indexed pilot links rejoin to Astra rows. The seven faults and one undetermined link overlap the independent provision audit in six faults plus the undetermined ITA link. The additional fault belongs to a subpart. Across the corpus, 330 bindings predate assent, 12 predate signature and 117 predate an extracted commencement date. These sets overlap. There are 71 unmarked deletion subjects and six differing direct statuses. The reverse screen leaves 2,882 marked elements without an exact note match, including 1,663 with a deletion note at another or unresolved address. The 934 mixed chains and 1,254 turns agree with E3.
+
+```sh
+python3 -B tools/verify/timeline.py "$C" --pilot-xml "$P" --check
+python3 -B -m unittest discover -s tests -p 'test_astra_timeline.py'
+```
+
+An optional `--index FILE` reuses a verified 79fb26a gzip index. Without it, the tool builds the index from the archive in temporary storage.
+
 ## E4 · Te reo Māori and English structure
 
 The [ordered comparisons](../../results/astra/alignment.json) cover 3,425 explicit tags across 38 instruments, with 115 paired passages. The [tagged replay](../../results/astra/parity.json) retains six numbering differences in three instruments, five paragraph differences in five, 35 heading differences in 17, and eight empty-element differences in five. The Public Audit Act and Te Awa Tupua remain undetermined.
