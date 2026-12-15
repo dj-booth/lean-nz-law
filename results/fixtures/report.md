@@ -28,6 +28,8 @@ that cite from inside a repealed or expired provision or schedule.
 | &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |
 | Defined-term links that miss or reach a repealed or expired definition | 0 | 0 |
 | Amendment links that contradict their history note | 0 | 0 |
+| Amendment-chain findings on history notes (descriptive) | 2 | — |
+| &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |
 | Duplicate provision labels | 1 | — |
 | &nbsp;&nbsp;of which: live | 1 | — |
 | &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |
@@ -145,6 +147,13 @@ History-note `amending-provision` links that contradict their note: the instrume
 
 None.
 
+## Amendment-chain findings
+
+History notes checked for dates (a commencement date, not before the amending instrument's assent or signature), deletions (a deleted provision has a note recording it, and the converse) and versions (one provision's amendment dates are monotone, and none is after the version's as-at date). Descriptive: a date before assent is usually a retrospective provision. Report only: not Lean claims.
+
+- `DLM-SYN-HOST` `body:7` deleted-unrecorded (deletion status repealed, notes above 0)
+- `DLM-SYN-OTHER` `body:4` deleted-unrecorded (deletion status repealed, notes above 0)
+
 ## Duplicate provision labels
 
 - `DLM-SYN-HOST` context `body`, `en-NZ` path `8`: `DLM-H-8`, `DLM-H-8-DUP` — live
@@ -164,7 +173,15 @@ Amendment links read: 1.
 | undetermined: the note names another instrument; the copy is in markup the parser refuses | 0 |
 | fault | 0 |
 
-Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched.
+History notes read: 1. Chain checks, with what each could not check:
+
+- commencement: dated 1; undated 0
+- assent: checked 0; before 0; checked against (assent 0, signature 0); before by date (assent 0, signature 0); found by (identifier 0, link holder 0); not checked (no corpus index) 1
+- deletions: deleted provisions 2; recorded 0; recorded on it or above 0; recorded elsewhere 0; not checked inside a deleted part or schedule 0; unrecorded 2; unrecorded with no note above 2; unrecorded with a deletion note not read 0
+- deletion_notes: notes 0; deleted in text 0; missing in a deleted provision 0; restored later 0; live 0; not in text 0
+- versions: sequences 0; rising 0; falling 0; constant 0; not monotone 0; after version date 0; after version date editorial 0; as at checked 1
+
+Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, "This Act"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. Titles are never matched.
 
 ## Te reo parity
 

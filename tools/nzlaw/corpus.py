@@ -48,6 +48,8 @@ from nzlaw.parse_xml import UnknownMarkup, local, note_identifiers, parse_instru
 
 HOST = "host"
 NON_HOST = "non-host"
+ROOT_DATES = (("assent", "date.assent"), ("signed", "date.signed"), ("first_valid", "date.first.valid"),
+              ("as_at", "date.as.at"))
 NON_TARGET = "non-target"
 UNPARSED = "unparsed"
 
@@ -213,6 +215,10 @@ class CorpusIds:
             entry = {"path": relative, "work_id": work_id_of(path), "root_id": "", "title": "",
                      "kind": "", "status": "", "parsed": True, "refusal": None}
             tree = ET.fromstring(text)
+            # The root's dates: assent (Acts), signature (secondary
+            # legislation), first valid and as-at (AUDIT-5 item 6).
+            entry["dates"] = {key: tree.get(attr) for key, attr in ROOT_DATES
+                              if tree.get(attr) not in (None, "", "nulldate")}
             unvetted: set[str] = set()
             try:
                 document = parse_instrument(text, relative, "pco")

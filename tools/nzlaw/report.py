@@ -4,10 +4,10 @@ The report lists dangling references, references to instruments outside
 the corpus (unverified, and not counted as dangling), references to
 repealed provisions, references to repealed instruments, defined-term
 links that miss or reach a repealed definition, history-note amendment
-links that contradict their note, and duplicate provision labels. Act
-citations (``leg-title``) are checked like external references. The rest
-of the amendment-chain checks (dates, repeal histories) and te reo parity
-are stubs.
+links that contradict their note, the amendment-chain checks on history
+notes (dates, deletions, versions; ``nzlaw.chains``), and duplicate
+provision labels. Act citations (``leg-title``) are checked like external
+references. Te reo parity is a stub.
 
 Every report starts with the disclaimer. A synthetic corpus says so in
 the same header, and its counts are counts of the fixtures.
@@ -30,10 +30,13 @@ from nzlaw.faults import (
 from nzlaw.generate import load_instruments
 
 AMENDMENT_TODO = (
-    "Not yet checked: that the note date is on or after the amending "
-    "instrument's assent and that a commencement date exists; that a "
-    "repealed provision has a history note recording the repeal, and the "
-    "converse; that version dates are monotonic. Titles are never matched."
+    "Not checked: notes on a Part or schedule itself (the parser keeps the "
+    "notes of provisions), so a deleted provision in a deleted Part or "
+    "schedule with no note of its own is counted as not checked; deletion "
+    "notes whose name is not a label path, list, range or Part with its "
+    "sections (a definition, a heading, \"This Act\"); the date of an "
+    "amending instrument outside the corpus, or with no corpus index that "
+    "has dates. Titles are never matched."
 )
 
 TE_REO_TODO = (
@@ -181,6 +184,20 @@ def render_markdown(report: dict) -> str:
             ),
         )
     )
+    lines.extend(
+        _section(
+            "Amendment-chain findings",
+            report.get("amendment_chain_findings", []),
+            _chain_line,
+            note=(
+                "History notes checked for dates (a commencement date, not before the amending "
+                "instrument's assent or signature), deletions (a deleted provision has a note recording "
+                "it, and the converse) and versions (one provision's amendment dates are monotone, and "
+                "none is after the version's as-at date). Descriptive: a date before assent is usually a "
+                "retrospective provision. Report only: not Lean claims."
+            ),
+        )
+    )
     lines.extend(_section("Duplicate provision labels", report["duplicate_labels"], _dup_line))
     if report["duplicate_ids"]:
         lines.extend(_section("Duplicate provision ids", report["duplicate_ids"], _id_line))
@@ -197,6 +214,23 @@ def render_markdown(report: dict) -> str:
             )
         if chains.get("undetermined"):
             outcome_lines.append("")
+    checks = chains.get("chain_checks")
+    if checks:
+        outcome_lines.append(f"History notes read: {checks['notes']}. Chain checks, with what each could not check:")
+        outcome_lines.append("")
+        for name, group in checks["checks"].items():
+            parts = []
+            for key, value in group.items():
+                if key == "not_checked":
+                    continue
+                if isinstance(value, dict):
+                    inner = ", ".join(f"{item} {number}" for item, number in value.items())
+                    parts.append(f"{key.replace('_', ' ')} ({inner})")
+                else:
+                    parts.append(f"{key.replace('_', ' ')} {value}")
+            parts += [f"not checked ({reason}) {number}" for reason, number in group.get("not_checked", {}).items()]
+            outcome_lines.append(f"- {name}: " + "; ".join(parts))
+        outcome_lines.append("")
     lines.extend(
         [
             "## Amendment chains",
@@ -223,6 +257,7 @@ SUMMARY_ROWS = (
     ("external_unverified_refs", "References the loaded corpus cannot check (not findings)"),
     ("defined_term_faults", "Defined-term links that miss or reach a repealed or expired definition"),
     ("amendment_faults", "Amendment links that contradict their history note"),
+    ("amendment_chain_findings", "Amendment-chain findings on history notes (descriptive)"),
     ("duplicate_labels", "Duplicate provision labels"),
     ("duplicate_ids", "Duplicate ids"),
 )
@@ -314,6 +349,9 @@ def _summary(counts: dict) -> list[str]:
             for reason, number in counts["defined_term_faults_by_reason"].items():
                 lines.append(both(f"&nbsp;&nbsp;of which: {reason}", number,
                                   live_reasons.get(reason, 0) if live else None))
+        if key == "amendment_chain_findings" and counts.get("amendment_chain_findings_by_check"):
+            for check, number in counts["amendment_chain_findings_by_check"].items():
+                lines.append(both(f"&nbsp;&nbsp;of which: {check}", number, None))
         if key == "duplicate_labels" and "duplicate_labels_by_kind" in counts:
             for kind, number in counts["duplicate_labels_by_kind"].items():
                 lines.append(both(f"&nbsp;&nbsp;of which: {kind}", number, None))
@@ -425,6 +463,24 @@ def _ref_line(row: dict) -> str:
         f"`{row['instrument_id']}` `{row['site']}` → `{row['target_id']}`"
         f"{document} ({row['scope']}, {row['reason']}{holder})"
     )
+
+
+def _chain_line(row: dict) -> str:
+    where = f"`{row['instrument_id']}` `{row['holder_path']}`"
+    if row["check"] == "not-monotone":
+        dates = ", ".join(item["note_date"] for item in row["notes"])
+        return f"{where} {row['check']}: {row['amended_provision']}: {dates}"
+    bits = []
+    if row.get("note_id"):
+        bits.append(f"note `{row['note_id']}`")
+    if "note_date" in row:
+        bits.append(row["note_date"] or "no date")
+    for key in ("amending_assent_date", "amending_signature_date", "version_as_at", "named_path", "deletion_status",
+                "notes_above"):
+        if row.get(key) is not None:
+            bits.append(f"{key.replace('_', ' ')} {row[key]}")
+    text = f" — {row['excerpt'][:160]}" if row.get("excerpt") else ""
+    return f"{where} {row['check']} ({', '.join(bits)}){text}"
 
 
 def _dup_line(row: dict) -> str:

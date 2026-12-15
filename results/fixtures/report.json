@@ -1,5 +1,105 @@
 {
+  "amendment_chain_findings": [
+    {
+      "check": "deleted-unrecorded",
+      "deletion_notes_above": 0,
+      "deletion_notes_not_read": 0,
+      "deletion_status": "repealed",
+      "holder_id": "DLM-H-7",
+      "holder_path": "body:7",
+      "holder_status": "repealed",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "notes_above": 0,
+      "reason": "the provision is marked deleted, and no note records its deletion"
+    },
+    {
+      "check": "deleted-unrecorded",
+      "deletion_notes_above": 0,
+      "deletion_notes_not_read": 0,
+      "deletion_status": "repealed",
+      "holder_id": "DLM-C-4",
+      "holder_path": "body:4",
+      "holder_status": "repealed",
+      "instrument_id": "DLM-SYN-OTHER",
+      "instrument_title": "Synthetic Other Act 2010",
+      "notes_above": 0,
+      "reason": "the provision is marked deleted, and no note records its deletion"
+    }
+  ],
   "amendment_chains": {
+    "chain_checks": {
+      "check_text": {
+        "after-version": "the note's commencement date is after the version's as-at date",
+        "assent": "the note's commencement date is before the amending Act's assent",
+        "commencement": "the note has no commencement date",
+        "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
+        "deletion-live": "a note records the provision's deletion, and the text has it in force",
+        "deletion-missing": "a note records a deletion of a provision the text does not have",
+        "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
+        "signature": "the note's commencement date is before the amending instrument was signed"
+      },
+      "checks": {
+        "assent": {
+          "before": 0,
+          "before_by_date": {
+            "assent": 0,
+            "signature": 0
+          },
+          "checked": 0,
+          "checked_against": {
+            "assent": 0,
+            "signature": 0
+          },
+          "found_by": {
+            "identifier": 0,
+            "link holder": 0
+          },
+          "not_checked": {
+            "no corpus index": 1
+          }
+        },
+        "commencement": {
+          "dated": 1,
+          "undated": 0
+        },
+        "deletion_notes": {
+          "deleted_in_text": 0,
+          "live": 0,
+          "missing_in_a_deleted_provision": 0,
+          "not_checked": {},
+          "not_in_text": 0,
+          "notes": 0,
+          "restored_later": 0
+        },
+        "deletions": {
+          "deleted_provisions": 2,
+          "not_checked_inside_a_deleted_part_or_schedule": 0,
+          "recorded": 0,
+          "recorded_elsewhere": 0,
+          "recorded_on_it_or_above": 0,
+          "unrecorded": 2,
+          "unrecorded_with_a_deletion_note_not_read": 0,
+          "unrecorded_with_no_note_above": 2
+        },
+        "versions": {
+          "after_version_date": 0,
+          "after_version_date_editorial": 0,
+          "as_at_checked": 1,
+          "constant": 0,
+          "falling": 0,
+          "not_monotone": 0,
+          "rising": 0,
+          "sequences": 0
+        }
+      },
+      "findings": 2,
+      "findings_by_check": {
+        "deleted-unrecorded": 2
+      },
+      "note": "Descriptive structural findings, not defects: a note dated before the amending Act's assent is usually a retrospective provision, and PCO lists the note that made a provision's text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.",
+      "notes": 1
+    },
     "findings": 0,
     "links": 1,
     "named_by": {
@@ -19,7 +119,7 @@
       "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
     },
     "status": "checked",
-    "todo": "Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched.",
+    "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. Titles are never matched.",
     "undetermined": []
   },
   "amendment_faults": [],
@@ -186,6 +286,10 @@
   "schema_version": 1,
   "shared_ids": [],
   "summary": {
+    "amendment_chain_findings": 2,
+    "amendment_chain_findings_by_check": {
+      "deleted-unrecorded": 2
+    },
     "amendment_faults": 0,
     "by_reference_kind": {
       "dangling_refs": {

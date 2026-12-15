@@ -2558,3 +2558,253 @@ corpus and carries no element with this id".
   Part2).
 
 These are structural checks, not legal advice.
+
+## Queue 05 item 6: amendment chains (dates, deletions, versions)
+
+### What is checked
+
+`tools/nzlaw/chains.py` reads the history notes the parser keeps on each
+provision. Its findings are descriptive. They are listed in the report
+(`amendment_chain_findings`, with the note's text as the excerpt). They
+are not Lean claims and not counted as faults.
+
+1. **Dates.** A note's commencement date is the first date in its
+   `amendment-date`, or with none, "on d Month yyyy" in its text. A "with
+   effect on" date is retrospective and never used. Ten corpus notes mark
+   that retrospective date as their `amendment-date` ("inserted (with effect
+   on 25 October 1989), on 19 December 1995"). For those, the text's "on"
+   date is used.
+   - **commencement**: the note has no such date.
+   - **assent** / **signature**: the date is before the amending
+     instrument's assent (an Act's `date.assent`) or signature (secondary
+     legislation's `date.signed`). The amending instrument is the corpus
+     work of the note's single identifier, or with none, the one corpus file
+     holding its amending-provision link. The corpus index now records each
+     root's dates (`tools/corpus_index.py`, `dates`). Rebuilt, the index is
+     otherwise identical to item 5's: same ids, history, works and file
+     entries. All 2,992 Acts have an assent date. 5,422 of 5,898 secondary
+     instruments have a signed date.
+   - **after-version**: the date is after the version's `date.as.at`.
+2. **Deletions.**
+   - **deleted-unrecorded**: a provision marked repealed, revoked, expired
+     or spent has no note recording a deletion that names it. A name counts
+     if it names the provision, one containing it, a list or range holding
+     it ("Sections 26 to 28", "Subsections (1)-(4)"), or a Part with the
+     sections it comprises. PCO copies "Part 1 (sections 2 to 60) was
+     repealed" onto each of those sections, and the note's
+     `amended-provision` holds only "1". Notes on the provision and those
+     above it are read first, then every note in the instrument. The parser
+     keeps the notes of provisions, not those of Parts and schedules. So a
+     deleted provision inside a deleted Part or schedule with no note of its
+     own is counted as not checked, not as a finding.
+   - **deletion-live** / **deletion-missing**: conversely, a note recording
+     a deletion names provisions that the text marks deleted (themselves or
+     through a container). A later note (by date) that inserts or replaces
+     them also counts. Otherwise the provision is in force (live), or not
+     in the text (missing). A subsection missing from a repealed section is
+     not a finding: the section's repeal removed it.
+   - Names are read as label paths ("Section 24(2)(ka)", "DB 55(3)",
+     "Schedule 1 clause 3(2)", "Schedule clause 9" in an unlabelled schedule,
+     "This section"), lists, ranges, and Parts that list their sections.
+     Older forms are read too: "Subsection 2(1)" (absolute), "Subsection 6"
+     (the holder's), "Section 18(1) proviso paragraph (b)". A bare
+     "Repealed, as from …" names its holder, but only when the holder is
+     itself marked deleted. On a provision in force, such a note can be
+     about a subsection (Forests Amendment Act 1960 s 2). Definitions,
+     headings, "This Act" and "Second section 30A" are not read, and are
+     counted as such.
+3. **Versions.**
+   - **not-monotone**: the dates of one provision's amendment notes, in
+     document order, are neither all rising nor all falling. PCO lists the
+     note that made the current text first ("inserted", "replaced",
+     "renumbered"), then the amendments, newest first in recent versions and
+     oldest first in older ones. So the sequence leaves out notes that
+     insert, replace or delete, PCO's editorial changes and commencements
+     ("sections 8 to 21 brought into force").
+
+### Results
+
+From this item's code over item 5's normalized JSON (pilot and corpus),
+with the rebuilt index.
+
+| | Pilot (25 Acts) | Corpus (8,889 instruments) |
+|---|---:|---:|
+| history notes on provisions | 28,478 | 166,164 |
+| **commencement**: no date | 20 | 210 |
+| checked against the amending instrument's date | 27,927 | 150,251 |
+| &nbsp;&nbsp;assent / signature | 27,902 / 25 | 129,240 / 21,011 |
+| &nbsp;&nbsp;found by identifier / by link holder | 27,762 / 165 | 149,302 / 949 |
+| not checked: identifier outside the corpus | 490 | 12,151 |
+| not checked: amending instrument with no signed date | 0 | 2,333 |
+| not checked: no identifier and no link; several identifiers; no single link holder | 40; 0; 1 | 610; 501; 108 |
+| **assent**: before the Act's assent | 61 | 255 |
+| **signature**: before signature | 0 | 3 |
+| **after-version** (of which PCO editorial changes) | 6 (6) | 375 (281) |
+| deleted provisions | 2,700 | 24,086 |
+| &nbsp;&nbsp;recorded on it or above / elsewhere in the instrument | 2,687 / 0 | 23,509 / 2 |
+| &nbsp;&nbsp;not checked: in a deleted Part or schedule | 0 | 37 |
+| &nbsp;&nbsp;**deleted-unrecorded** | 13 | 538 |
+| &nbsp;&nbsp;&nbsp;&nbsp;no note at all on it or above | 11 | 434 |
+| &nbsp;&nbsp;&nbsp;&nbsp;a deletion note whose name is not read | 1 | 50 |
+| deletion notes | 4,165 | 28,189 |
+| &nbsp;&nbsp;naming deleted provisions | 2,524 | 22,596 |
+| &nbsp;&nbsp;restored by a later note | 0 | 2 |
+| &nbsp;&nbsp;**deletion-live** | 1 | 61 |
+| &nbsp;&nbsp;**deletion-missing** | 1 | 24 |
+| &nbsp;&nbsp;not checked (name not read; names another provision; schedule Part; two provisions on the path) | 1,639 | 5,506 |
+| amendment sequences (falling / rising / constant) | 1,049 (849 / 1 / 199) | 7,366 (5,832 / 88 / 1,437) |
+| **not-monotone** | 0 | 9 |
+| findings | 102 | 1,475 |
+
+The not-checked reasons are counted one by one in
+`amendment_chains.chain_checks` (report and `report-summary.json`).
+
+What the findings are, from the hand-check and the samples:
+
+- **assent**: mostly retrospective provisions, for example tax Acts that
+  apply "as from" a date before assent. They are listed, not called
+  defects.
+- **deleted-unrecorded**: 356 of the 434 with no note at all are in six
+  Statutes Amendment Acts (1936, 1940 and 1945–1948). Their sections are
+  marked repealed with an empty body, and no history note sits on them,
+  their Part or the Act. In the pilot, 11 of the 13 have no note at all:
+  ITA schedule 28 and 29 items and Companies Act schedule 4.
+- **deletion-live**: 37 of the 61 are Misuse of Drugs Amendment Act 2005
+  sections, each with "repealed, on 18 July 2013" and no `deletion-status`.
+
+Each fix made while building the check moved the corpus counts by a known
+amount.
+
+- Counting a deletion as recorded only when a note names the exact
+  provision gave 2,091 unrecorded. Reading Parts with their sections,
+  ranges, lists, "This section", unlabelled schedules and old notes
+  without a colon brought this to 604.
+- Not checking provisions in deleted Parts or schedules took it to 567.
+- Reading the further old forms took it to 538.
+- Leaving editorial, renumbering and commencement notes out of the
+  sequences took not-monotone from 13 to 9.
+
+### Hand-check of 20
+
+`docs/review/chain_handcheck.py` picks 20 corpus findings: evenly spaced
+within each check, in a fixed order. For each, it reads the instrument's
+PCO XML directly, without the parser. It records the note's text (found by
+id), the holder's and its ancestors' `deletion-status`, and what the check
+rests on:
+
+- for assent and signature, the amending instrument's root date, read from
+  that instrument's own XML file;
+- for after-version, the root `date.as.at`;
+- for deleted-unrecorded, every note on the holder and above it;
+- for the converse checks, the holder's labelled descendants.
+
+Output: `results/review/chain-handcheck-corpus.json`.
+
+| # | Check | Instrument, provision | What the XML shows | Verdict |
+|---|---|---|---|---|
+| 1 | assent | Conservation Act 1987 s 33 | "amended, on 1 July 1989" by the Public Finance Act 1989; its `date.assent` 1989-07-26 | as reported (retrospective) |
+| 2 | assent | Taxation (Maori Organisations, …) Act 2003 s 75 | "Subsection (24) was repealed, as from 26 March 2003" by 2003 No 122, assent 2003-11-25 | as reported (retrospective) |
+| 3 | assent | GST Amendment Act (No 2) 1995 s 3 | "substituted, as from 11 August 1995" by 1996 No 159, assent 1996-09-02 | as reported (retrospective) |
+| 4 | signature | Retirement Villages Act 2003 s 2(1) | in force 1 May 2007 by SR 2006/296; that order's `date.signed` is 2008-09-25 | as reported; a signed date after the order's own year and use looks like a metadata error |
+| 5 | signature | Court Martial Appeals Act 1953 s 1(2) | in force 1 March 1955 by SR 1955/41, `date.signed` 1955-04-04 | as reported |
+| 6 | commencement | Official Information Amendment Act 1987 s 7 | "Subsection (1) was repealed by section 57(2) of the … Act 1987": no date | as reported |
+| 7 | commencement | Statutes Amendment Act 1936 s 3 | "The words Her Majesty have been updated for the words His Majesty.": no date | as reported |
+| 8 | after-version | Fireguards Regulations 1958 r 7 | version as at 1970-12-31; "replaced, on 1 January 1971" | as reported |
+| 9 | after-version | Taxation (Relief, Refunds and Miscellaneous Provisions) Act 2002 s 52 | `date.as.at` 2002-10-17 on a file whose note repeals Part 1 "as from 1 April 2005" | as reported |
+| 10 | after-version | National Water Conservation (Rakaia River) Order 1988 cl 2 | as at 2023-12-23; PCO editorial change on 24 September 2025 | as reported (editorial) |
+| 11 | deleted-unrecorded | Lawyers and Conveyancers Act (Lawyers: Conduct and Client Care) Rules 2008, schedule | an unlabelled provision, revoked; no note on it or above | as reported |
+| 12 | deleted-unrecorded | Statutes Amendment Act 1946 s 33 | repealed, empty body; no note on it, its Part or the Act | as reported |
+| 13 | deleted-unrecorded | Dairy Industry Restructuring Act 2001 s 98(1)(b) | (b) repealed; the notes on s 98 say "(b): replaced, on 27 July 2012" and "does not apply on and from 30 November 2012" | as reported |
+| 14 | deleted-unrecorded | Te Ture Whenua Maori Act 1993 s 30A | "Second section 30A: repealed, on 26 September 2004" | **reader limit**: the note exists, and "Second section 30A" is not read (counted as a deletion note not read) |
+| 15 | deletion-live | Cadastral Survey Act 2002 s 50 | "Section 50: expired, on 2 June 2003, by section 51."; no `deletion-status` | as reported |
+| 16 | deletion-live | Misuse of Drugs Amendment Act 2005 s 45 | "Section 45: repealed, on 18 July 2013"; no `deletion-status`; as at 2013-07-18 | as reported |
+| 17 | deletion-missing | Income Tax Act 2007 s EX 20C | the note repeals EX 20C(9B); the section has (9) and no (9B) | as reported |
+| 18 | deletion-missing | Resource Management Amendment Act 1993 s 87 | "Section 87(b) was repealed"; s 87 has no labelled parts and is not marked deleted | as reported |
+| 19 | not-monotone | Fisheries (Challenger Area Commercial Fishing) Regulations 1986 r 12A(3)(c) | three "amended" notes dated 2020, 1992, 2008 in that order | as reported |
+| 20 | not-monotone | Forests Act 1949 s 64(5) | 1993, 1996, 1987 | as reported |
+
+19 of 20 are as reported, and 1 is a reader limit. Earlier rounds of the
+same script, on the code before the fixes above, found three problems:
+
+- Crown Forest Assets Act s 2(1): an `amendment-date` holding the
+  retrospective date. The fix is the date rule above; it removed 6 assent
+  findings.
+- Financial Service Providers Act sch 1AA cl 2: "ceased to apply" was
+  counted as a deletion, but the clause stays in the text. It is no longer
+  counted (1 note).
+- Auckland City Endowments and Reserves Act 1875 sch 2 cl 1: the deletion
+  is recorded on the repealed schedule, whose notes the parser drops. Such
+  provisions are now not checked.
+
+### Machine-readable output, for Astra's E3
+
+- `results/corpus/amendment-chain-findings.jsonl.gz` holds the 1,475
+  corpus rows, one JSON object per line. Each has a stable `key`:
+  instrument id, check, holder path, and note id or amended provision.
+  Rows are sorted by key, and the gzip is deterministic: two runs give the
+  same bytes. It is written by `docs/review/chain_rows.py`.
+- Row fields:
+  - every row: `instrument_id`, `instrument_title`, `check`, `reason`,
+    `holder_id`, `holder_path`, `holder_status`; and, for a single note,
+    `note_id`, `note_date`, `excerpt`;
+  - assent and signature: `amending_work_id`, `amending_title`,
+    `amending_found_by`, `amending_assent_date` or
+    `amending_signature_date`;
+  - after-version: `version_as_at`, `operation`;
+  - deleted-unrecorded: `deletion_status`, `notes_above`,
+    `deletion_notes_above`, `deletion_notes_not_read`;
+  - deletion-live and deletion-missing: `named_path`, and `named_status`
+    for deletion-live;
+  - not-monotone: `amended_provision`, and `notes` (each note's id, date and
+    excerpt).
+- `results/corpus/report-summary.json`, `amendment_chains.chain_checks`,
+  gives every count in the table above, including what was not checked
+  and why. Apart from the chain keys and the todo text, the summary is
+  identical to item 5's.
+
+To reproduce (paths outside the repo are the corpus and scratch):
+
+```
+python3 tools/corpus_index.py CORPUS_XML --manifest MANIFEST -o IDS.json.gz
+python3 tools/report.py CORPUS_NORM --corpus-index IDS.json.gz -o REP
+python3 docs/review/report_summary.py REP/report.json results/corpus/report-summary.json
+python3 docs/review/chain_rows.py REP/report.json results/corpus/amendment-chain-findings.jsonl.gz
+python3 docs/review/chain_handcheck.py REP/report.json CORPUS_XML IDS.json.gz -o results/review/chain-handcheck-corpus.json
+```
+
+**What I read of Astra's.** I did not read Astra's E3 code or outputs. While
+looking for the auditor's own numbers, I did read lines 62–76 of
+AUDIT-6.md. Lines 63 and 65 summarize Astra's E3 counts: for example 1,254
+"date inversion" rows, and 330 bindings before assent. The definitions here
+come from the corpus surveys and hand-checks above. They differ from
+Astra's: for one, the version check accepts either order and leaves out the
+note that made the text. Reconciling the two is item 8's job.
+
+**The auditor's numbers.** The AUDIT-5 pilot pass (27,732 identifier
+matches, 7 mismatches, 292 nowhere) is about amendment links: item 5's
+outcome counts, which this item does not change. AUDIT-6 withdraws its
+"175 without exactly one identifier", because its regex missed SL
+identifiers.
+
+### Tests
+
+`tests/test_chains.py` has 14 tests, over three synthetic instruments:
+
+- a principal Act and its amending Act, with the corpus index built from
+  both;
+- an old Act with a Part note copied onto its sections, a range, "This
+  section", a subsection range, "Clause 11.2", a Part note without its
+  sections, a deleted Part, and an unlabelled schedule;
+- the name and date readers on their own.
+
+`test_pipeline` now expects the new todo text.
+
+### Gates
+
+- Tests: 179 pass (165 before, 14 new).
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts.
+  29,645 internal and 2,085 external kernel claims; peak RSS 1,644 MB (ITA
+  Part3). The generated Lean files and `Checked.lean` are byte-identical to
+  item 5's run. History notes are not Lean claims.
+
+These are structural checks, not legal advice.

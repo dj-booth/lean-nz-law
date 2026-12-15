@@ -28,6 +28,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
 from nzlaw.corpus import identifier_work_id, normal_work_id, work_id_of
 
@@ -1019,6 +1020,10 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
             if ref["instr_status"] == "repealed":
                 repealed_instrs.append({**base, "reason": "repealed-instrument"})
     amendment_faults, amendment_summary = amendment_links(instruments, index, corpus)
+    # The amendment-chain checks on history notes: dates, deletions and
+    # versions (AUDIT-5 item 6; ``nzlaw.chains``).
+    chain_findings, chain_summary = chain_checks(instruments, corpus)
+    amendment_summary["chain_checks"] = chain_summary
     lists = {
         "dangling_refs": dangling,
         "external_unverified_refs": unverified,
@@ -1029,6 +1034,7 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
         "defined_term_faults": term_faults,
         "amendment_faults": amendment_faults,
         "amendment_chains": amendment_summary,
+        "amendment_chain_findings": chain_findings,
         "duplicate_labels": duplicate_labels(instruments),
         "duplicate_ids": duplicate_ids(instruments),
         "shared_ids": index.shared_ids(),
@@ -1373,6 +1379,13 @@ def summary(lists: dict) -> dict:
         term_reasons[row["reason"]] = term_reasons.get(row["reason"], 0) + 1
     counts["defined_term_faults_by_reason"] = dict(sorted(term_reasons.items()))
     counts["amendment_faults"] = len(lists.get("amendment_faults", []))
+    # History-note chain findings (AUDIT-5 item 6): report only.
+    chain_rows = lists.get("amendment_chain_findings", [])
+    counts["amendment_chain_findings"] = len(chain_rows)
+    chain_checks_found: dict[str, int] = {}
+    for row in chain_rows:
+        chain_checks_found[row["check"]] = chain_checks_found.get(row["check"], 0) + 1
+    counts["amendment_chain_findings_by_check"] = dict(sorted(chain_checks_found.items()))
     # Unverified references by reason, and the nowhere rows no structure
     # names an instrument for (AUDIT-3 item 2).
     reasons = {reason: 0 for reason in UNVERIFIED_REASONS}

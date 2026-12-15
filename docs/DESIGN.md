@@ -290,8 +290,12 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
     by id and compared with the instrument the note names by structure: its
     one identifier or, with none, the one instrument whose root id a
     `leg-title` or `citation` in the note links. Titles are never matched.
-    Assent, commencement and version dates and repeal histories are not
-    checked yet. Māori spans are the text whose
+    `nzlaw.chains` also checks each note's commencement date (present; not
+    before the amending instrument's assent or signature, from the corpus
+    index's root dates; not after the version's as-at date), that a deleted
+    provision has a note recording its deletion and the converse, and that
+    one provision's amendment dates are monotone. Its findings are
+    descriptive, report only, not Lean claims. Māori spans are the text whose
     effective `xml:lang` is `mi-NZ`; parity is a stub, and when it exists it
     should compare structure only.
 

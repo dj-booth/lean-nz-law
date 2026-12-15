@@ -1,0 +1,820 @@
+"""Amendment-chain checks on history notes (AUDIT-5 item 6).
+
+The parser keeps each history note on the host provision whose ``history``
+element holds it (``provisions[].history``): its id, its text, and the
+structured fields PCO marks up (``amended-provision``,
+``amending-operation``, ``amendment-date``). Three checks read them:
+
+1. **Dates.** Every note has a commencement date: its ``amendment-date``
+   (the first "d Month yyyy" in it) or, without one, "on d Month yyyy" in
+   its text. A retrospective "with effect on" date is not the commencement
+   date and is never used. With a corpus index whose entries carry root
+   dates (``tools/corpus_index.py``), that date is compared with the
+   amending instrument's assent (an Act's ``date.assent``) or signature (a
+   secondary instrument's ``date.signed``). The amending instrument is the
+   one the note's single identifier names ("(2019 No 4)", "(SR 1999/238)")
+   or, with none, the corpus file that holds the note's amending-provision
+   link. An earlier note date is listed, but it is usually a retrospective
+   provision, not a defect.
+2. **Deletions.** A provision marked repealed, revoked, expired or spent
+   (its own ``deletion-status``) has a note whose operation records a
+   deletion and whose name covers it: the provision, one containing it, a
+   range or list holding it ("Sections 26 to 28", "Subsections (1)-(4)")
+   or a Part with the sections it comprises ("Part 1 (sections 2 to
+   60)"). The note is looked for on the provision and those above it, then
+   anywhere in the instrument. A provision inside a deleted Part or
+   schedule with no such note is counted as not checked: the parser keeps
+   the notes of provisions, not of Parts and schedules, where its deletion
+   may be recorded. Conversely, a note recording a deletion
+   names provisions that the text marks deleted, or that a later note (by
+   date) restores. Names are read as label paths ("Section 24(2)(ka)",
+   "Schedule 1 clause 3(2)", "This section"), lists, ranges and Parts that
+   list their sections. Definitions, headings and other names are counted
+   as not read.
+3. **Versions.** The commencement dates of the notes for one amended
+   provision (the same name), in document order, are monotone: all rising
+   or all falling. PCO lists the note that made the provision's text
+   ("inserted", "replaced") first, then the amendments, newest first in
+   recent versions and oldest first in older ones, so notes that insert,
+   replace or delete are left out of the sequence. And no note is dated
+   after the version's as-at date (``date.as.at``).
+
+Each finding is a row with the note's text as its excerpt. Report only:
+history notes are not Lean claims. Structural checks only, not legal
+advice.
+"""
+
+from __future__ import annotations
+
+import datetime
+import re
+
+from nzlaw.corpus import HOST, identifier_work_id, normal_work_id
+from nzlaw.parse_xml import note_identifiers
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+DATE = re.compile(r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b")
+ON_DATE = re.compile(r"(?<!effect )\bon (\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})\b")
+EXCERPT = 240
+
+DELETION_STATUSES = {"repealed", "revoked", "expired", "spent"}
+# Not "ceased to apply": the provision stays in the text.
+DELETING = ("repealed", "revoked", "expired", "spent", "omitted", "impliedly repealed")
+RESTORING = ("inserted", "replaced", "substituted", "added", "re-enacted", "reinstated")
+
+# A label: "24", "7A", "1.2", or the Income Tax Act's "CX 16".
+LABEL = r"(?:[A-Z]{2} )?[0-9A-Za-z][0-9A-Za-z.]*"
+GROUPS = r"((?:\([0-9A-Za-z.]+\))*)"
+TOP_KIND = r"(?i:Section|Regulation|Rule|Clause|Bylaw|Order|Article|Form)"
+SUB_KIND = r"(?i:Subsection|Subclause|Subregulation|Subrule|Paragraph|Subparagraph)"
+KIND = r"(?:" + TOP_KIND + "|" + SUB_KIND + ")"
+KINDS = (r"(?i:Sections|Regulations|Rules|Clauses|Bylaws|Articles|Subsections|Subclauses|Subregulations|Subrules|"
+         r"Paragraphs|Subparagraphs)")
+SCHEDULE_KIND = r"(?i:clause|item|rule|regulation|form|paragraph|section|order|article)"
+# "Section 24(2)(ka)", "DB 55(3)", and the old "Subsection 2(1)" (subsection (1) of section 2).
+MAIN_NAME = re.compile(r"(?:" + TOP_KIND + r" )?(" + LABEL + ")" + GROUPS)
+SUB_MAIN_NAME = re.compile(SUB_KIND + r" (" + LABEL + ")" + GROUPS)
+# "(2)(a)", "Subsection (2)", and "Regulation (2)(c)" (a slip for 10(2)(c) in regulation 10).
+RELATIVE_NAME = re.compile(r"(?:" + KIND + r" )?((?:\([0-9A-Za-z.]+\))+)")
+# "Section 18(1) proviso paragraph (b)": a proviso's paragraphs are on the subsection's path.
+PROVISO_NAME = re.compile(r"(.+?) proviso (?:sub)?paragraph ((?:\([0-9A-Za-z.]+\))+)")
+# "Schedule 1 clause 3(2)", "Schedule 1 part D clause 2", and in a schedule
+# with no label "Schedule clause 9".
+SCHEDULE_NAME = re.compile(r"Schedule(?: (?!(?i:part|clause|item|rule|regulation|form|paragraph|section|order|"
+                           r"article)\b)(" + LABEL + r"))?(?: (?i:part) (?:" + LABEL + r"))? " + SCHEDULE_KIND + " ("
+                           + LABEL + ")" + GROUPS)
+THIS_NAME = re.compile(r"(?i:This (?:section|regulation|clause|rule|article|bylaw))")
+# "Sections 26 to 28", "Sections 2-6 and 12", "Subsections (1)-(4)", and
+# the singular "Section 12 and 13".
+LIST_NAME = re.compile(r"(?:" + KINDS + "|" + KIND + r") (.+)")
+# "Part 1 (comprising sections 3 to 187)", "Part 2, comprising sections 15-29,".
+PART_NAME = re.compile(r"Parts? [0-9A-Za-z.]+(?: and [0-9A-Za-z.]+)?\s*[(,]\s*(?:comprising\s+)?(?:remaining\s+)?("
+                       + KINDS + r" [^()]+?)\s*\)?,?")
+RANGE = re.compile(r"(.+?)\s*(?:\bto\b|-|–|—)\s*(.+)")
+ITEM = re.compile(r"(" + LABEL + ")?" + GROUPS)
+# Where the name ends: "Section 2(1) colour of right: repealed", "Sections 3
+# and 4 were repealed", and, with neither, "Sections 2 to 3 repealed, as from".
+HEAD_END = re.compile(r":| (?:was|were|has been|have been) ")
+BARE_END = re.compile(r" (?=(?:repealed|revoked|expired|spent|omitted|amended|inserted|replaced|substituted|added)\b)")
+OLD_OPERATION = re.compile(r"\b(?:was|were|has been|have been)\s+((?:impliedly\s+)?[a-z-]+)")
+# "Repealed, as from 1 April 1987, by ...": a note naming nothing, on the provision it deletes.
+BARE_NOTE = re.compile(r"(?:Repealed|Revoked|Expired|Spent)\b")
+
+CHECK_TEXT = {
+    "commencement": "the note has no commencement date",
+    "assent": "the note's commencement date is before the amending Act's assent",
+    "signature": "the note's commencement date is before the amending instrument was signed",
+    "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
+    "deletion-live": "a note records the provision's deletion, and the text has it in force",
+    "deletion-missing": "a note records a deletion of a provision the text does not have",
+    "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
+    "after-version": "the note's commencement date is after the version's as-at date",
+}
+
+
+def _date(day: str, month: str, year: str) -> datetime.date | None:
+    try:
+        return datetime.date(int(year), MONTHS.index(month) + 1, int(day))
+    except ValueError:
+        return None
+
+
+def note_date(note: dict) -> datetime.date | None:
+    """The note's commencement date: the first date in its amendment-date,
+    or, without one, "on <date>" in its text (never "with effect on")."""
+
+    element = note.get("amendment_date")
+    raw = " ".join((note.get("raw") or "").split())
+    if element:
+        match = DATE.search(element)
+        if match is None:
+            return None
+        # Ten notes mark the retrospective date instead: "inserted (with
+        # effect on 25 October 1989), on 19 December 1995".
+        if re.search(r"with effect (?:on|from) " + re.escape(match.group(0)), raw):
+            other = ON_DATE.search(raw)
+            if other:
+                return _date(*other.groups())
+        return _date(*match.groups())
+    match = ON_DATE.search(raw)
+    return _date(*match.groups()) if match else None
+
+
+def iso_date(value: str | None) -> datetime.date | None:
+    if not value or value == "nulldate":
+        return None
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def plain(label: str) -> str:
+    """A label without its brackets: "(aa)" -> "aa"."""
+
+    return label[1:-1] if label.startswith("(") and label.endswith(")") else label
+
+
+def _groups(text: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"\(([^)]+)\)", text))
+
+
+def named_path(name: str | None, ctx: str, holder_label: str) -> tuple[str, tuple[str, ...]] | None:
+    """``(context, label path)`` that an amended-provision name gives, for a
+    note held in the provision labelled ``holder_label`` in ``ctx``:
+
+    * "Section 24(2)(ka)" or the Income Tax Act's "DB 55(3)" -> (ctx,
+      ("24", "2", "ka")), (ctx, ("DB 55", "3")); the old "Subsection 2(1)"
+      -> (ctx, ("2", "1"));
+    * "(2)(a)" or "Subsection (2)" -> (ctx, (holder_label, "2", "a"));
+    * "This section" -> (ctx, (holder_label,));
+    * "Schedule 1 clause 3(2)", "Schedule 1 part D clause 2" -> ("sch1",
+      ("3", "2")), ("sch1", ("2",)): a schedule's Parts are not on the path.
+      "Schedule clause 9", in a schedule with no label, is a clause of the
+      holder's schedule.
+
+    None for any other name (definitions, headings, Parts, forms by name)."""
+
+    if not name:
+        return None
+    name = " ".join(name.split())
+    if name.startswith("Schedule Schedule "):
+        name = name[len("Schedule "):]
+    match = MAIN_NAME.fullmatch(name)
+    if match:
+        label, groups = match.groups()
+        return ctx, (label, *_groups(groups))
+    match = SUB_MAIN_NAME.fullmatch(name)
+    if match:
+        # "Subsection 2(1)" is subsection (1) of section 2; "Subsection 6"
+        # is the holder's subsection 6.
+        label, groups = match.groups()
+        return ctx, (label, *_groups(groups)) if groups else (holder_label, label)
+    match = PROVISO_NAME.fullmatch(name)
+    if match:
+        head = named_path(match.group(1), ctx, holder_label)
+        return (head[0], (*head[1], *_groups(match.group(2)))) if head is not None else None
+    match = RELATIVE_NAME.fullmatch(name)
+    if match:
+        return ctx, (holder_label, *_groups(match.group(1)))
+    if THIS_NAME.fullmatch(name):
+        return ctx, (holder_label,)
+    match = SCHEDULE_NAME.fullmatch(name)
+    if match:
+        schedule, label, groups = match.groups()
+        if schedule is not None:
+            return "sch" + schedule.replace(" ", ""), (label, *_groups(groups))
+        if ctx.startswith("sch#"):
+            return ctx, (label, *_groups(groups))
+    return None
+
+
+def _items(text: str, ctx: str, holder_label: str, relative: bool) -> list[tuple] | None:
+    """The targets a list names: "26 to 28", "2-6 and 12", "(1)-(4)",
+    "2(3) and (4)". None when an item is not a label (it may name another
+    kind of provision, such as "Schedule 11")."""
+
+    out = []
+    previous: tuple[str, ...] = (holder_label,) if relative else ()
+    for item in re.split(r",\s*and\s+|,\s*|\s+and\s+", text.strip()):
+        if re.match(r"[A-Za-z]{3,} ", item):
+            # "Sections 14, 15, 48 and Schedule 11": another kind of
+            # provision ends the list.
+            break
+        bounds = RANGE.fullmatch(item)
+        ends = [bounds.group(1), bounds.group(2)] if bounds else [item]
+        paths = []
+        for end in ends:
+            match = ITEM.fullmatch(end.strip())
+            if match is None or not end.strip():
+                return None
+            label, groups = match.groups()
+            if label is not None:
+                path = (label, *_groups(groups))
+            elif previous:
+                # "(4)" after "2(3)" is 2(4); "(1)" in "Subsections (1)-(4)"
+                # is the holder's.
+                base = previous[:-1] if len(previous) > 1 or not relative else previous
+                path = (*base, *_groups(groups))
+            else:
+                return None
+            paths.append(path)
+        if len(paths) == 2:
+            low, high = paths
+            if len(low) != len(high) or low[:-1] != high[:-1]:
+                return None
+            out.append((ctx, low, high[-1]))
+        else:
+            out.append((ctx, paths[0], None))
+        previous = paths[-1]
+    return out or None
+
+
+def note_targets(note: dict, ctx: str, holder_label: str,
+                 holder_path: tuple[str, ...] | None = None) -> list[tuple] | None:
+    """What a note names, as targets ``(context, label path, upto)``:
+    ``upto`` None for one provision (and what it contains), or the last
+    label of a range at the path's depth ("Sections 26 to 28" -> ("body",
+    ("26",), "28")). Read from the note's designation: a label path
+    (``note_path``), a list or range of sections or subsections, or a Part
+    with the sections it comprises ("Part 1 (sections 2 to 60)"). A note
+    that names nothing and starts "Repealed, as from ..." names the
+    provision holding it, given as ``holder_path`` only when that provision
+    is itself marked deleted (``bare_path``). None when the name is none of
+    these (a definition, a heading, a Part alone)."""
+
+    found = note_path(note, ctx, holder_label)
+    if found is not None:
+        return [(found[0], found[1], None)]
+    name = designation(note)
+    if not name:
+        raw = " ".join((note.get("raw") or "").split())
+        if holder_path and BARE_NOTE.match(raw):
+            return [(ctx, tuple(holder_path), None)]
+        return None
+    name = " ".join(name.split())
+    match = PART_NAME.fullmatch(name)
+    if match:
+        name = match.group(1)
+    match = LIST_NAME.fullmatch(name)
+    if match is None:
+        return None
+    relative = name.lower().startswith(("sub", "paragraph"))
+    return _items(match.group(1), ctx, holder_label, relative)
+
+
+def label_key(label: str) -> tuple:
+    """An ordering key for labels in a range: "54A" after "54", "CX 16"
+    with "CX 17"; letters ("aa") in alphabetical order."""
+
+    match = re.fullmatch(r"(?:([A-Z]{2}) )?(\d+)([A-Za-z]*)(.*)", label)
+    if match:
+        return match.group(1) or "", 0, int(match.group(2)), match.group(3).lower(), match.group(4)
+    return "", 1, 0, label.lower(), ""
+
+
+def in_range(label: str, low: str, high: str) -> bool:
+    key, first, last = label_key(label), label_key(low), label_key(high)
+    return key[:2] == first[:2] == last[:2] and first <= key <= last
+
+
+def flat(path: tuple[str, ...]) -> tuple[str, ...]:
+    """The path as notes name it when labels repeat their parent's: clause
+    10's subclause "10.5" is "Clause 10.5", so ("10", "10.5") -> ("10.5",)."""
+
+    return tuple(label for index, label in enumerate(path)
+                 if not (index + 1 < len(path) and path[index + 1].startswith(label + ".")))
+
+
+def covers(target: tuple, ctx: str, path: tuple[str, ...]) -> bool:
+    """Whether a target names the provision at ``(ctx, path)`` or one containing it."""
+
+    target_ctx, labels, upto = target
+    if target_ctx != ctx or not labels:
+        return False
+    size = len(labels)
+    for candidate in {path, flat(path)}:
+        if len(candidate) < size:
+            continue
+        if upto is None and candidate[:size] == labels:
+            return True
+        if upto is not None and candidate[:size - 1] == labels[:-1] and in_range(candidate[size - 1], labels[-1], upto):
+            return True
+    return False
+
+
+def names_top(target: tuple, label: str) -> bool:
+    """Whether a target names the provision labelled ``label`` or something in it."""
+
+    _, labels, upto = target
+    if len(labels) == 1 and upto is not None:
+        return in_range(label, labels[0], upto)
+    # "Clause 10.5" names subclause 10.5 of clause 10.
+    return labels[0] == label or labels[0].startswith(label + ".")
+
+
+class _Named:
+    """The targets of an instrument's deletion notes, to ask whether any covers a provision."""
+
+    def __init__(self):
+        self.paths: set[tuple[str, tuple[str, ...]]] = set()
+        self.ranges: dict[tuple[str, tuple[str, ...]], list[tuple[str, str]]] = {}
+
+    def add(self, target: tuple) -> None:
+        ctx, labels, upto = target
+        if not labels:
+            return
+        if upto is None:
+            self.paths.add((ctx, labels))
+        else:
+            self.ranges.setdefault((ctx, labels[:-1]), []).append((labels[-1], upto))
+
+    def covers(self, ctx: str, path: tuple[str, ...]) -> bool:
+        for candidate in {path, flat(path)}:
+            for size in range(1, len(candidate) + 1):
+                if (ctx, candidate[:size]) in self.paths:
+                    return True
+                if any(in_range(candidate[size - 1], low, high)
+                       for low, high in self.ranges.get((ctx, candidate[:size - 1]), [])):
+                    return True
+        return False
+
+
+CONTAINERS = {"part", "subpart", "schedule"}
+
+
+def in_deleted_containers(instrument: dict) -> set[tuple[str, str]]:
+    """``(context, label)`` of each provision inside a deleted Part, subpart
+    or schedule, from the instrument's tree and the statuses of its
+    targets. The parser keeps the notes of provisions, not of Parts and
+    schedules, so a note recording such a container's deletion is not seen."""
+
+    targets = {target["id"]: target for target in instrument.get("targets") or [] if target.get("id")}
+    out: set[tuple[str, str]] = set()
+
+    def walk(nodes: list[dict], ctx: str, deleted: bool) -> None:
+        for node in nodes:
+            target = targets.get(node.get("id") or "")
+            here, gone = ctx, deleted
+            if node["kind"] in CONTAINERS and target is not None:
+                here = target["ctx"] if node["kind"] == "schedule" else ctx
+                gone = deleted or target.get("deletion_status") in DELETION_STATUSES
+            if node.get("label") and node["kind"] not in CONTAINERS:
+                if gone:
+                    out.add((here, plain(node["label"])))
+                continue
+            walk(node.get("children") or [], here, gone)
+
+    walk(instrument.get("tree") or [], "body", False)
+    return out
+
+
+def path_of(record: dict) -> tuple[str, ...]:
+    """A provision's label path without brackets, as notes name it."""
+
+    return tuple(plain(label) for label in record["path"])
+
+
+def bare_path(record: dict) -> tuple[str, ...] | None:
+    """The path a note naming nothing ("Repealed, as from ...") names when
+    this record holds it: the record's own, if it is itself marked deleted.
+    On a provision in force such a note may concern a subsection."""
+
+    return path_of(record) if record.get("deletion_status") in DELETION_STATUSES else None
+
+
+def top(record: dict) -> str:
+    """The label of the provision a record belongs to ("" if it has none)."""
+
+    path = path_of(record)
+    return path[0] if path else ""
+
+
+def designation(note: dict) -> str | None:
+    """What the note amends, as its text names it before the colon (or, in
+    older notes, before "was" or "were"): "Section 2(1) colour of right"
+    where the ``amended-provision`` element holds only "Section 2(1)" (a
+    definition in subsection (1)), and "Part 1 (sections 2 to 60)" where it
+    holds only "1". The element's text when the note's text does not hold
+    it; without an element, the text before the colon or verb."""
+
+    element = " ".join((note.get("amended_provision") or "").split()).rstrip(":,").strip()
+    raw = " ".join((note.get("raw") or "").split())
+    end = HEAD_END.search(raw) or BARE_END.search(raw)
+    head = raw[:end.start()].strip() if end else ""
+    # "Section 40, which amended section 84(f) of the principal Act, was repealed"
+    head = re.sub(r", which .*$", "", head)
+    if not element:
+        return head if head and len(head) <= 120 else None
+    if element in head and len(head) <= len(element) + 120:
+        return head
+    return element
+
+
+DEFINITION_PARAGRAPH = re.compile(r"(.+) (?:sub)?paragraph ((?:\([0-9A-Za-z.]+\))+)")
+
+
+def note_path(note: dict, ctx: str, holder_label: str) -> tuple[str, tuple[str, ...]] | None:
+    """The ``(context, label path)`` a note amends, read from its
+    designation (``named_path``). One more form: a paragraph of a
+    definition, "Section CF 1(2) accident compensation payment paragraph
+    (i)", is the element's path ("Section CF 1(2)") and the paragraph's
+    labels. The defined term in between is not matched: two definitions in
+    one subsection can both have a paragraph (i)."""
+
+    name = designation(note)
+    found = named_path(name, ctx, holder_label)
+    element = " ".join((note.get("amended_provision") or "").split())
+    if found is not None or not name or not element or name == element or not name.startswith(element):
+        return found
+    match = DEFINITION_PARAGRAPH.fullmatch(name[len(element):].strip())
+    head = named_path(element, ctx, holder_label)
+    if match is None or head is None:
+        return None
+    return head[0], (*head[1], *re.findall(r"\(([^)]+)\)", match.group(2)))
+
+
+def _operation(note: dict) -> str:
+    """The note's operation: its ``amending-operation``, or without one the
+    words after the colon ("inserted, on ..." -> "inserted")."""
+
+    operation = note.get("amending_operation")
+    if not operation:
+        raw = " ".join((note.get("raw") or "").split())
+        end = HEAD_END.search(raw)
+        if end is None:
+            operation = ""
+        elif end.group() == ":":
+            operation = re.split(r"[,(]", raw[end.end():], maxsplit=1)[0]
+        else:
+            # "Sections 6 to 14 were repealed, as from 1 July 2003, ..."
+            match = OLD_OPERATION.match(raw, end.start() + 1)
+            operation = match.group(1) if match else ""
+    return " ".join(operation.lower().split())
+
+
+def deleting(note: dict) -> bool:
+    return _operation(note).startswith(DELETING)
+
+
+def restoring(note: dict) -> bool:
+    return _operation(note).startswith(RESTORING)
+
+
+def amendment(note: dict) -> bool:
+    """A note in a provision's sequence of amendments: not the note that
+    made its text ("inserted", "replaced", "renumbered"), not a deletion,
+    and not PCO's editorial changes or a commencement ("sections 3 to 6
+    brought into force")."""
+
+    operation = _operation(note)
+    return not (restoring(note) or deleting(note) or operation.startswith(("renumbered", "editorial"))
+                or "brought into force" in operation)
+
+
+def _excerpt(note: dict) -> str:
+    return (note.get("raw") or "")[:EXCERPT]
+
+
+class _Dates:
+    """Assent and signature dates of corpus instruments, from the index."""
+
+    def __init__(self, corpus):
+        self.corpus = corpus
+        self.dated = corpus is not None and any("dates" in entry for entry in corpus.files)
+        self.by_work = {}
+        if corpus is not None:
+            for entry in corpus.files:
+                self.by_work.setdefault(normal_work_id(entry["work_id"]), entry)
+
+    def amending(self, note: dict) -> tuple[dict | None, str]:
+        """The corpus entry of the note's amending instrument, and how it was found."""
+
+        identifiers = note_identifiers(note.get("raw") or "")
+        if len(identifiers) > 1:
+            return None, "several identifiers"
+        if identifiers:
+            entry = self.by_work.get(identifier_work_id(identifiers[0]) or "")
+            return entry, "identifier" if entry else "identifier outside the corpus"
+        href = note.get("amending_provision_href")
+        if not href:
+            return None, "no identifier and no link"
+        files = {holder["work_id"] for holder in self.corpus.holders(href) if holder["class"] == HOST}
+        if len(files) == 1:
+            return self.by_work.get(normal_work_id(next(iter(files)))), "link holder"
+        return None, "no identifier, and the link has no single corpus holder"
+
+
+def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict]:
+    """Rows (one per finding) and a summary of the three checks."""
+
+    dates = _Dates(corpus)
+    rows: list[dict] = []
+    counts = {
+        "notes": 0,
+        "commencement": {"dated": 0, "undated": 0},
+        "assent": {"checked": 0, "before": 0, "checked_against": {"assent": 0, "signature": 0},
+                   "before_by_date": {"assent": 0, "signature": 0}, "found_by": {"identifier": 0, "link holder": 0},
+                   "not_checked": {}},
+        "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
+                      "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
+                      "unrecorded_with_no_note_above": 0, "unrecorded_with_a_deletion_note_not_read": 0},
+        "deletion_notes": {"notes": 0, "deleted_in_text": 0, "missing_in_a_deleted_provision": 0,
+                           "restored_later": 0, "live": 0, "not_in_text": 0, "not_checked": {}},
+        "versions": {"sequences": 0, "rising": 0, "falling": 0, "constant": 0, "not_monotone": 0,
+                     "after_version_date": 0, "after_version_date_editorial": 0, "as_at_checked": 0},
+    }
+
+    def skip(group: dict, reason: str) -> None:
+        group["not_checked"][reason] = group["not_checked"].get(reason, 0) + 1
+
+    for instrument in sorted(instruments, key=lambda item: item["id"]):
+        provisions = instrument.get("provisions") or []
+        base = {"instrument_id": instrument["id"], "instrument_title": instrument["title"]}
+        as_at = iso_date(instrument.get("date_as_at"))
+        by_path: dict[tuple[str, tuple[str, ...]], list[dict]] = {}
+        by_flat: dict[tuple[str, tuple[str, ...]], list[dict]] = {}
+        named = _Named()
+        containers_deleted = in_deleted_containers(instrument)
+        for record in provisions:
+            path = path_of(record)
+            by_path.setdefault((record["ctx"], path), []).append(record)
+            if flat(path) != path:
+                by_flat.setdefault((record["ctx"], flat(path)), []).append(record)
+            for note in record.get("history") or []:
+                if deleting(note):
+                    for target in note_targets(note, record["ctx"], top(record), bare_path(record)) or []:
+                        named.add(target)
+
+        def lookup(ctx: str, labels: tuple[str, ...]) -> list[dict]:
+            return by_path.get((ctx, labels)) or by_flat.get((ctx, labels)) or []
+
+        def in_text(target: tuple) -> list[tuple[str, ...]]:
+            """The label paths in the text that a range target holds, in document order."""
+
+            ctx, labels, _ = target
+            out = []
+            for record in provisions:
+                path = path_of(record)
+                if record["ctx"] != ctx or path in out:
+                    continue
+                if any(len(candidate) == len(labels) and covers(target, ctx, candidate)
+                       for candidate in {path, flat(path)}):
+                    out.append(path)
+            return out
+
+        def deleted_in_text(target: dict) -> bool:
+            """Deleted itself, through a provision above it, or through a
+            Part or schedule above it (its effective status)."""
+
+            path = path_of(target)
+            return target["status"] in DELETION_STATUSES or any(
+                other.get("deletion_status") in DELETION_STATUSES
+                for size in range(1, len(path) + 1)
+                for other in by_path.get((target["ctx"], path[:size]), []))
+
+        def container_deleted(ctx: str, labels: tuple[str, ...]) -> bool:
+            """Whether a provision that would contain ``labels`` is in the text and deleted."""
+
+            return any(deleted_in_text(other) for size in range(len(labels) - 1, 0, -1)
+                       for other in lookup(ctx, labels[:size]))
+
+        def restored_after(target: dict, note: dict, when: datetime.date | None) -> bool:
+            """A later note (by date) that inserts or replaces the provision or one containing it."""
+
+            if when is None:
+                return False
+            path = path_of(target)
+            for holder, other in notes_over(target):
+                if other is note or not restoring(other) or (note_date(other) or datetime.date.min) <= when:
+                    continue
+                if any(covers(item, target["ctx"], path)
+                       for item in note_targets(other, holder["ctx"], top(holder)) or []):
+                    return True
+            return False
+
+        def notes_over(record: dict) -> list[tuple[dict, dict]]:
+            """(holder, note) for the notes in this record's history and in
+            the histories of the records above it in its provision."""
+
+            out = []
+            path = path_of(record)
+            for size in range(1, len(path) + 1):
+                for holder in by_path.get((record["ctx"], path[:size]), []):
+                    out.extend((holder, note) for note in holder.get("history") or [])
+            return out
+
+        def row(check: str, holder: dict, note: dict | None, **extra) -> dict:
+            out = {**base, "check": check, "reason": CHECK_TEXT[check], "holder_id": holder.get("id") or None,
+                   "holder_path": f"{holder['ctx']}:{'/'.join(holder['path'])}", "holder_status": holder["status"]}
+            if note is not None:
+                out.update(note_id=note.get("id"), excerpt=_excerpt(note))
+                when = note_date(note)
+                out["note_date"] = when.isoformat() if when else None
+            out.update(extra)
+            return out
+
+        for record in provisions:
+            history = record.get("history") or []
+            # 1. Dates.
+            for note in history:
+                counts["notes"] += 1
+                when = note_date(note)
+                if when is None:
+                    counts["commencement"]["undated"] += 1
+                    rows.append(row("commencement", record, note))
+                    continue
+                counts["commencement"]["dated"] += 1
+                if as_at is not None:
+                    counts["versions"]["as_at_checked"] += 1
+                    if when > as_at:
+                        counts["versions"]["after_version_date"] += 1
+                        editorial = _operation(note).startswith("editorial")
+                        counts["versions"]["after_version_date_editorial"] += editorial
+                        rows.append(row("after-version", record, note, version_as_at=as_at.isoformat(),
+                                        operation=_operation(note) or None))
+                if corpus is None:
+                    skip(counts["assent"], "no corpus index")
+                    continue
+                if not dates.dated:
+                    skip(counts["assent"], "the corpus index has no dates")
+                    continue
+                entry, how = dates.amending(note)
+                if entry is None:
+                    skip(counts["assent"], how)
+                    continue
+                kind = "assent" if entry["kind"] == "act" else "signature"
+                made = iso_date((entry.get("dates") or {}).get("assent" if kind == "assent" else "signed"))
+                if made is None:
+                    skip(counts["assent"], f"the amending instrument has no {kind} date")
+                    continue
+                counts["assent"]["checked"] += 1
+                counts["assent"]["checked_against"][kind] += 1
+                counts["assent"]["found_by"][how] += 1
+                if when < made:
+                    counts["assent"]["before"] += 1
+                    counts["assent"]["before_by_date"][kind] += 1
+                    rows.append(row(kind, record, note, amending_work_id=entry["work_id"],
+                                    amending_title=entry.get("title"), amending_found_by=how,
+                                    **{f"amending_{kind}_date": made.isoformat()}))
+            # 3. Versions: one amended provision's dates, in document order.
+            series: dict[str, list[tuple[datetime.date, dict]]] = {}
+            for note in history:
+                when = note_date(note)
+                name = designation(note)
+                if when is not None and name:
+                    series.setdefault(name, []).append((when, note))
+            for name, items in series.items():
+                # PCO lists the note that made the current text first
+                # ("inserted", "replaced"), then the amendments, newest
+                # first in recent versions and oldest first in older ones.
+                # The amendments' dates are compared, in either direction.
+                items = [(when, note) for when, note in items if amendment(note)]
+                if len(items) < 2:
+                    continue
+                counts["versions"]["sequences"] += 1
+                days = [when for when, _ in items]
+                rising = all(a <= b for a, b in zip(days, days[1:]))
+                falling = all(a >= b for a, b in zip(days, days[1:]))
+                if rising and falling:
+                    counts["versions"]["constant"] += 1
+                elif rising:
+                    counts["versions"]["rising"] += 1
+                elif falling:
+                    counts["versions"]["falling"] += 1
+                else:
+                    counts["versions"]["not_monotone"] += 1
+                    rows.append(row("not-monotone", record, None, amended_provision=name,
+                                    notes=[{"note_id": note.get("id"), "note_date": when.isoformat(),
+                                            "excerpt": _excerpt(note)} for when, note in items]))
+            # 2a. A deleted provision has a note recording its deletion: a
+            # note on it or on a provision above it, or else anywhere in the
+            # instrument, that records a deletion and names it, a provision
+            # containing it, a range or list holding it, or a Part comprising it.
+            if record.get("deletion_status") in DELETION_STATUSES:
+                group = counts["deletions"]
+                group["deleted_provisions"] += 1
+                path = path_of(record)
+                above = notes_over(record)
+                deleting_above = [(holder, note) for holder, note in above if deleting(note)]
+                unread = 0
+                here = False
+                for holder, note in deleting_above:
+                    targets = note_targets(note, holder["ctx"], top(holder), bare_path(holder))
+                    if targets is None:
+                        unread += 1
+                    elif any(covers(target, record["ctx"], path) for target in targets):
+                        here = True
+                        break
+                if here:
+                    group["recorded"] += 1
+                    group["recorded_on_it_or_above"] += 1
+                elif named.covers(record["ctx"], path):
+                    group["recorded"] += 1
+                    group["recorded_elsewhere"] += 1
+                elif (record["ctx"], top(record)) in containers_deleted:
+                    group["not_checked_inside_a_deleted_part_or_schedule"] += 1
+                else:
+                    group["unrecorded"] += 1
+                    if not above:
+                        group["unrecorded_with_no_note_above"] += 1
+                    elif unread:
+                        group["unrecorded_with_a_deletion_note_not_read"] += 1
+                    rows.append(row("deleted-unrecorded", record, None, deletion_status=record["deletion_status"],
+                                    notes_above=len(above), deletion_notes_above=len(deleting_above),
+                                    deletion_notes_not_read=unread))
+            # 2b. A note recording a deletion names a deleted provision.
+            for note in history:
+                if not deleting(note):
+                    continue
+                group = counts["deletion_notes"]
+                group["notes"] += 1
+                targets = note_targets(note, record["ctx"], top(record), bare_path(record))
+                if targets is None:
+                    skip(group, "the amended provision is not a label path")
+                    continue
+                ctx = record["ctx"]
+                holder_tops = {top(record), (flat(path_of(record)) or ("",))[0]}
+                if any(target[0] != ctx for target in targets) or not any(
+                        names_top(target, label) for target in targets for label in holder_tops):
+                    skip(group, "the note names a provision other than its holder")
+                    continue
+                if ctx.startswith("sch") and " part " in f" {(designation(note) or '').lower()} ":
+                    skip(group, "the note names a schedule Part, which is not on the label path")
+                    continue
+                named_paths: list[tuple[str, ...]] = []
+                missing: list[tuple[str, ...]] = []
+                duplicate = False
+                for target in targets:
+                    # A range none of whose provisions is in the text stands
+                    # for its first label.
+                    for labels in [target[1]] if target[2] is None else in_text(target) or [target[1]]:
+                        found = lookup(ctx, labels)
+                        if len(found) > 1:
+                            duplicate = True
+                        elif not found:
+                            missing.append(labels)
+                        else:
+                            named_paths.append(labels)
+                if duplicate:
+                    skip(group, "two provisions have that label path")
+                    continue
+                # Subsections of a repealed section are not in the text: the
+                # repeal of the section removed them.
+                gone = [labels for labels in missing if container_deleted(ctx, labels)]
+                missing = [labels for labels in missing if labels not in gone]
+                if missing:
+                    group["not_in_text"] += 1
+                    rows.append(row("deletion-missing", record, note, named_path=f"{ctx}:{'/'.join(missing[0])}"))
+                    continue
+                when = note_date(note)
+                live = [lookup(ctx, labels)[0] for labels in named_paths
+                        if not deleted_in_text(lookup(ctx, labels)[0])]
+                if not live:
+                    group["deleted_in_text"] += 1
+                    group["missing_in_a_deleted_provision"] += bool(gone)
+                    continue
+                unrestored = [target for target in live if not restored_after(target, note, when)]
+                if not unrestored:
+                    group["restored_later"] += 1
+                    continue
+                group["live"] += 1
+                rows.append(row("deletion-live", record, note,
+                                named_path=f"{ctx}:{'/'.join(path_of(unrestored[0]))}",
+                                named_status=unrestored[0]["status"]))
+    by_check: dict[str, int] = {}
+    for item in rows:
+        by_check[item["check"]] = by_check.get(item["check"], 0) + 1
+    summary = {
+        "notes": counts["notes"],
+        "findings": len(rows),
+        "findings_by_check": dict(sorted(by_check.items())),
+        "checks": {key: value for key, value in counts.items() if key != "notes"},
+        "check_text": CHECK_TEXT,
+        "note": ("Descriptive structural findings, not defects: a note dated before the amending Act's assent "
+                 "is usually a retrospective provision, and PCO lists the note that made a provision's text first, "
+                 "then its amendments, newest first in recent versions and oldest first in older ones. Report "
+                 "only: not Lean claims."),
+    }
+    return rows, summary
