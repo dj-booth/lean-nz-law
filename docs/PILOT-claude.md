@@ -1215,3 +1215,25 @@ without touching numbers.
 
 Tests: 65/65 (63 before). The committed fixture report gains the two zero
 rows.
+
+## AUDIT-4 item 6 and the Astra note: `insertwords` stays host text
+
+No code changed. `insertwords` has always been inline text to this parser
+(host unless an amending or quoted block encloses it), and AUDIT-4 rules
+that this is right. Two things were added:
+
+- **Regression test** `test_insertwords_in_live_text_is_host_text`. A
+  reference inside `<insertwords>` in a provision body is host, resolves
+  and is a Lean claim; an extref there is listed as unverified. A
+  reference inside `<amend>…<insertwords>` is not host and is on no list.
+- **`docs/review/ASTRA-8600dd4.md`** (with `results/review/astra-8600dd4.json`)
+  records the Astra commit read (8600dd4, tree 6e087db) and confirms the
+  one finding: at 9a9b678 Astra left every reference inside `insertwords`
+  out of its host counts, and Astra fixed this in 6e30a4c. In the 25 pilot
+  Acts, 9,191 of the 9,204 `insertwords` elements are outside every
+  amending or quoted block. Claude's host references inside them are
+  1,679 intref, 553 extref and 392 Act citations, and 7 repealed-provision
+  rows and 402 unverified extref rows cite from them. These are the exact
+  amounts Astra's brief 4 predicted the fix would close.
+
+Tests: 66/66.

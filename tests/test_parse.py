@@ -778,6 +778,43 @@ class ParseTests(unittest.TestCase):
         # The wrappers are still reference targets.
         self.assertTrue({"W1", "W2"} <= {target["id"] for target in document["targets"]})
 
+    def test_insertwords_in_live_text_is_host_text(self):
+        # AUDIT-4 item 6. In a consolidation, <insertwords> marks words a past
+        # amendment inserted into live text: a reference in them is the
+        # host's, checked and a Lean claim (9,204 of the 9,217 insertwords in
+        # the 25 pilot Acts sit outside amend and quote). Astra's tooling at
+        # 9a9b678 left them out; that was its bug. Inside <amend> the same
+        # element is the amending text's words, not the host's.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1"><label>1</label><prov.body><para><text>
+                  See <insertwords><intref href="P2">section 2</intref> and
+                  <extref href="DLM999">section 9 of the Other Act</extref></insertwords>.
+                </text></para></prov.body></prov>
+                <prov id="P2"><label>2</label><prov.body><subprov><label>1</label><para>
+                  <text>Section 5 of the Other Act is amended by inserting:</text>
+                  <amend><para><text><insertwords><intref href="AMEND-ONLY">section 6</intref></insertwords></text></para></amend>
+                </para></subprov></prov.body></prov>
+              </body>
+            </act>
+            """
+        )
+        self.assertEqual(
+            [(ref["kind"], ref["href"], ref["site"], ref["host"]) for ref in document["refs"]],
+            [("intref", "P2", "body:1", True), ("extref", "DLM999", "body:1", True),
+             ("intref", "AMEND-ONLY", "body:2/1", False)],
+        )
+        resolved = resolve_instrument(document)
+        self.assertEqual([(ref["target"], ref["status"]) for ref in resolved["int_refs"]], [("P2", "live")])
+        faults = defect_lists([document])
+        self.assertEqual(faults["dangling_refs"], [])
+        self.assertEqual([row["target_id"] for row in faults["external_unverified_refs"]], ["DLM999"])
+        intrefs = faults["reference_counts"]["by_kind"]["intref"]
+        self.assertEqual((intrefs["host"], intrefs["all"]), (1, 2))
+
     def test_references_outside_labelled_provisions_are_host_at_their_container(self):
         # Review N02, AUDIT-1 A6, AUDIT-3 item 1: a reference in a schedule's
         # empowering provision, a table cell or a heading is host text, sited

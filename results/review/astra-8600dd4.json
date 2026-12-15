@@ -1,0 +1,38 @@
+{
+ "notice": "Structural checks only, never legal advice.",
+ "astra_branch": "origin/codex/astra-tooling",
+ "astra_commit": "8600dd4cdfd788a252f3afd573c1480e14389afe",
+ "astra_tree": "6e087dbaa9e29ea233683982a1d961bebb0f5b02",
+ "previous_review": "9a9b678dc0ea7d5192a4dd22491f181003862941",
+ "astra_fix_commit": "6e30a4c903a164e365f36640f720981ce2e73be4",
+ "finding": "At 9a9b678 Astra's tools/verify/links.py EMBED included insertwords, so references inside inserted words were left out of Astra's host counts. In a consolidation insertwords is the principal's live text: host unless an amending or quoted block encloses it (Claude's rule). Fixed by Astra in 6e30a4c.",
+ "verdict": "confirmed: Astra bug at 9a9b678; Claude correct",
+ "pilot": {
+  "insertwords_elements": 9204,
+  "insertwords_inside_amend_or_quote": 13,
+  "claude_host_refs_inside_insertwords": {
+   "intref": 1679,
+   "leg-title": 392,
+   "extref": 553
+  },
+  "claude_host_refs_inside_insertwords_live_site": {
+   "intref": 1679,
+   "leg-title": 391,
+   "extref": 543
+  },
+  "claude_finding_rows_citing_from_insertwords": {
+   "external_unverified_refs/act-citation": 221,
+   "external_unverified_refs/external": 402,
+   "repealed_provision_refs/internal": 7,
+   "type_mismatch_refs/external": 2
+  },
+  "astra_d1_expected_deltas": {
+   "intref": 1679,
+   "extref": 553,
+   "leg-title": 392,
+   "repealed": 7,
+   "unverified_extref": 402
+  }
+ },
+ "regression_test": "tests/test_parse.py::ParseTests::test_insertwords_in_live_text_is_host_text"
+}
