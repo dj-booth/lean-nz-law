@@ -4578,3 +4578,86 @@ Two older tests compare the whole `deletions` count and gain the new key
   Act 2007, Part 3 check); the whole bench peaks at 1,656 MB, in 164 s. The
   generated Lean is byte-identical to bug 3's bench: the new field is read
   only by the chain checks.
+
+### After the four fixes: the committed rows, regenerated
+
+The corpus report was rerun at `8989427`:
+
+- over the bug 4 ingest and index (8,890 files, 0 refused);
+- with `--parity results/corpus/tereo-parity.json`;
+- rc 0, 37 s, peak 7,279 MB.
+
+From it:
+
+- `docs/review/chain_rows.py` rewrote
+  `results/corpus/amendment-chain-findings.jsonl.gz`: 1,475 rows became
+  1,513.
+- `docs/review/report_summary.py` rewrote `results/corpus/report-summary.json`.
+
+**Which rows changed.** `docs/review/chain_diff.py` compared the
+committed rows of `6bdae76` (8,889 files) with the new ones: 32 rows leave,
+70 arrive and 248 change. Each change comes from exactly one step:
+
+| Step | Rows after | Leave | Arrive | Change |
+|---|---:|---|---|---|
+| Committed (`6bdae76`) | 1,475 | | | |
+| SR 2016/225 parsed (queue 07 item 0) | 1,485 | | 10 deleted-unrecorded, all in the High Court Rules 2016 | |
+| Bug 1 | 1,525 | 12 assent | 52 identifier-mismatch | 246 assent and signature rows gain `amending_confirmed_by` |
+| Bug 2 | 1,525 | 4 deleted-unrecorded, 4 commencement | 7 assent, 1 deletion-missing | 3 (below) |
+| Bug 3 | 1,524 | 1 deletion-live (DLM209573) | | |
+| Bug 4 | 1,513 | 11 deletion-live | | |
+
+Bug 2 changes three rows:
+
+- One assent row gains `events`: Local Government Act 2002 s 253, note
+  LMS1456084, which has two amendment dates.
+- Two deleted-unrecorded rows, Residential Tenancies Amendment Act 1992
+  ss 3 and 7, now count a deletion note above them that is not read.
+
+The assent row that gains `events` is one of bug 1's 246, so 248 rows
+change in all.
+
+The B0 report (`88e0985`) differs from the committed rows only by the 10
+High Court Rules rows (`chain_diff.py`). So no code between `6bdae76` and
+`88e0985` moved a chain row.
+
+| Check | Committed | Now |
+|---|---:|---:|
+| after-version | 375 | 375 |
+| assent | 255 | 250 |
+| commencement | 210 | 206 |
+| deleted-unrecorded | 538 | 544 |
+| deletion-live | 61 | 49 |
+| deletion-missing | 24 | 25 |
+| identifier-mismatch | | 52 |
+| not-monotone | 9 | 9 |
+| signature | 3 | 3 |
+| **total** | **1,475** | **1,513** |
+
+Of the 253 assent and signature rows now, 208 bind their amending instrument
+by link and 45 by title.
+
+**The rest of the summary** is now at 8,890 files:
+
+- loaded 8,889 → 8,890;
+- refused 1 → 0;
+- unparsed copies 5,863 → 0.
+
+The summary also gains counts committed since it was last cut: the
+non-operative counts and the `quote.in` kind. Every list length and
+reference count now equals queue 10's figure at `6094348`, except the
+chain findings, which are 1,525 → 1,513 by bugs 3 and 4:
+
+- duplicate labels 1,052;
+- dangling 342;
+- expired provision refs 109;
+- repealed provision refs 8,582;
+- unverified external 13,608;
+- type-mismatch 294;
+- amendment faults 91;
+- defined-term faults 63;
+- host cross-references 414,195 (413,333 at live sites);
+- non-operative cross-references 383;
+- `quote.in` 1.
+
+Item 5 below takes these up again.

@@ -9,39 +9,40 @@
    "files": 8890,
    "history_links": 43391,
    "ids": 1471522,
-   "parsed": 8889,
-   "refused": 1,
+   "parsed": 8890,
+   "refused": 0,
    "refused_but_classified": 0,
    "shared_ids": 146,
    "source": "xml",
-   "unparsed_copies": 5863
+   "unparsed_copies": 0
   },
-  "loaded": 8889
+  "loaded": 8890
  },
  "list_lengths": {
-  "amendment_chain_findings": 1475,
+  "amendment_chain_findings": 1513,
   "amendment_faults": 91,
   "dangling_refs": 342,
   "defined_term_faults": 63,
   "duplicate_ids": 0,
-  "duplicate_labels": 1047,
+  "duplicate_labels": 1052,
   "expired_provision_refs": 109,
-  "external_unverified_refs": 14035,
+  "external_unverified_refs": 13608,
   "repealed_instrument_refs": 0,
-  "repealed_provision_refs": 8548,
+  "repealed_provision_refs": 8582,
   "shared_ids": 146,
   "synthetic_instruments": 0,
   "type_mismatch_refs": 294
  },
  "summary": {
-  "amendment_chain_findings": 1475,
+  "amendment_chain_findings": 1513,
   "amendment_chain_findings_by_check": {
    "after-version": 375,
-   "assent": 255,
-   "commencement": 210,
-   "deleted-unrecorded": 538,
-   "deletion-live": 61,
-   "deletion-missing": 24,
+   "assent": 250,
+   "commencement": 206,
+   "deleted-unrecorded": 544,
+   "deletion-live": 49,
+   "deletion-missing": 25,
+   "identifier-mismatch": 52,
    "not-monotone": 9,
    "signature": 3
   },
@@ -57,14 +58,14 @@
     "internal": 74
    },
    "external_unverified_refs": {
-    "act-citation": 3458,
-    "external": 10577
+    "act-citation": 3343,
+    "external": 10265
    },
    "repealed_instrument_refs": {},
    "repealed_provision_refs": {
     "act-citation": 4,
-    "external": 6469,
-    "internal": 2075
+    "external": 6488,
+    "internal": 2090
    },
    "type_mismatch_refs": {
     "act-citation": 45,
@@ -81,14 +82,14 @@
     "live": 106
    },
    "external_unverified_refs": {
-    "live": 14033,
+    "live": 13606,
     "repealed": 2
    },
    "repealed_instrument_refs": {},
    "repealed_provision_refs": {
     "expired": 1,
-    "live": 8170,
-    "repealed": 377
+    "live": 8198,
+    "repealed": 383
    },
    "type_mismatch_refs": {
     "live": 294
@@ -103,24 +104,24 @@
    "repealed definition": 34
   },
   "duplicate_ids": 0,
-  "duplicate_labels": 1047,
+  "duplicate_labels": 1052,
   "duplicate_labels_by_kind": {
    "all-repealed": 49,
    "alternatives": 2,
    "live": 141,
-   "note-mark": 148,
+   "note-mark": 146,
    "parallel-text": 213,
-   "reused-after-repeal": 459,
+   "reused-after-repeal": 466,
    "unlabelled": 35
   },
   "expired_provision_refs": 109,
   "external_unverified_by_reason": {
-   "target id in an unloaded corpus instrument": 463,
+   "target id in an unloaded corpus instrument": 0,
    "target id is a host target of several instruments": 0,
-   "target id nowhere in the corpus": 13374,
+   "target id nowhere in the corpus": 13410,
    "web address, not a legislation id": 198
   },
-  "external_unverified_refs": 14035,
+  "external_unverified_refs": 13608,
   "host_id_clashes": 1,
   "live_sites": {
    "amendment_faults": 86,
@@ -135,14 +136,14 @@
      "internal": 71
     },
     "external_unverified_refs": {
-     "act-citation": 3457,
-     "external": 10576
+     "act-citation": 3342,
+     "external": 10264
     },
     "repealed_instrument_refs": {},
     "repealed_provision_refs": {
      "act-citation": 4,
-     "external": 6466,
-     "internal": 1700
+     "external": 6485,
+     "internal": 1709
     },
     "type_mismatch_refs": {
      "act-citation": 45,
@@ -159,74 +160,89 @@
    },
    "expired_provision_refs": 106,
    "external_unverified_by_reason": {
-    "target id in an unloaded corpus instrument": 463,
+    "target id in an unloaded corpus instrument": 0,
     "target id is a host target of several instruments": 0,
-    "target id nowhere in the corpus": 13372,
+    "target id nowhere in the corpus": 13408,
     "web address, not a legislation id": 198
    },
-   "external_unverified_refs": 14033,
-   "references_with_findings": 8903,
+   "external_unverified_refs": 13606,
+   "references_with_findings": 8931,
    "repealed_instrument_refs": 0,
-   "repealed_provision_refs": 8170,
+   "repealed_provision_refs": 8198,
    "type_mismatch_refs": 294,
-   "unresolved_external": 13266
+   "unresolved_external": 13302
   },
-  "references_with_findings": 9285,
+  "references_with_findings": 9319,
   "repealed_instrument_refs": 0,
-  "repealed_provision_refs": 8548,
+  "repealed_provision_refs": 8582,
   "te_reo_parity_findings": 58,
   "type_mismatch_refs": 294,
-  "unresolved_external": 13268
+  "unresolved_external": 13304
  },
  "reference_counts": {
   "by_kind": {
    "amending-provision": {
-    "all": 175765,
+    "all": 176618,
     "checked": "checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked",
     "host": 127,
     "host_live_site": 127,
+    "non_operative": 0,
     "role": "history link"
    },
    "atidlm:link": {
     "all": 51609,
     "checked": "Arbortext link metadata (link_kind, target id); not a cross-reference, not checked",
-    "host": 40757,
-    "host_live_site": 40677,
+    "host": 40744,
+    "host_live_site": 40664,
+    "non_operative": 13,
     "role": "link metadata"
    },
    "extref": {
-    "all": 294327,
+    "all": 294893,
     "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
-    "host": 170012,
-    "host_live_site": 169938,
+    "host": 170471,
+    "host_live_site": 170397,
+    "non_operative": 65,
     "role": "cross-reference"
    },
    "intref": {
-    "all": 212828,
+    "all": 214244,
     "checked": "checked against the citing instrument's host targets",
-    "host": 207512,
-    "host_live_site": 206739,
+    "host": 208621,
+    "host_live_site": 207841,
+    "non_operative": 307,
     "role": "cross-reference"
    },
    "leg-title": {
-    "all": 59021,
+    "all": 59211,
     "checked": "Act citation: checked like an extref; the href should be an instrument's root id",
-    "host": 34955,
-    "host_live_site": 34947,
+    "host": 35103,
+    "host_live_site": 35095,
+    "non_operative": 11,
     "role": "cross-reference"
    },
    "pageref": {
     "all": 340,
     "checked": "page link in a contents table; not a cross-reference",
-    "host": 329,
-    "host_live_site": 329,
+    "host": 278,
+    "host_live_site": 278,
+    "non_operative": 51,
     "role": "navigation"
+   },
+   "quote.in": {
+    "all": 1,
+    "checked": "a quoted title that links to an instrument; inside quoted text, so not the host's own reference; not checked",
+    "host": 0,
+    "host_live_site": 0,
+    "non_operative": 0,
+    "role": "quoted citation"
    },
    "resourcepair": {
     "all": 1,
     "checked": "Arbortext link metadata outside a link; not a cross-reference, not checked",
     "host": 1,
     "host_live_site": 0,
+    "non_operative": 0,
     "role": "link metadata"
    },
    "term": {
@@ -234,11 +250,19 @@
     "checked": "checked against the citing instrument's definitions (report only)",
     "host": 22915,
     "host_live_site": 22915,
+    "non_operative": 0,
     "role": "defined-term link"
    }
   },
-  "host_cross_references": 412479,
-  "host_cross_references_live_site": 411624
+  "host_cross_references": 414195,
+  "host_cross_references_live_site": 413333,
+  "non_operative_by_block": {
+   "convention-end": 394,
+   "signature-block": 52,
+   "skeletonised": 0,
+   "struck-out": 1
+  },
+  "non_operative_cross_references": 383
  },
  "amendment_chains": {
   "by_series": {
@@ -246,9 +270,9 @@
     "dangling": 9,
     "format variant": 3,
     "mismatch": 35,
-    "nowhere": 5356,
+    "nowhere": 5357,
     "other": 18,
-    "resolved": 137679
+    "resolved": 137784
    },
    "Act (L)": {
     "dangling": 0,
@@ -272,7 +296,7 @@
     "mismatch": 4,
     "nowhere": 193,
     "other": 0,
-    "resolved": 9586
+    "resolved": 9764
    },
    "SL": {
     "dangling": 1,
@@ -280,7 +304,7 @@
     "mismatch": 7,
     "nowhere": 20,
     "other": 2,
-    "resolved": 10917
+    "resolved": 11167
    },
    "SR": {
     "dangling": 3,
@@ -288,7 +312,7 @@
     "mismatch": 29,
     "nowhere": 261,
     "other": 6,
-    "resolved": 8827
+    "resolved": 9136
    },
    "nothing": {
     "dangling": 0,
@@ -296,7 +320,7 @@
     "mismatch": 0,
     "nowhere": 16,
     "other": 0,
-    "resolved": 1424
+    "resolved": 1434
    }
   },
   "chain_checks": {
@@ -307,104 +331,117 @@
     "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
     "deletion-live": "a note records the provision's deletion, and the text has it in force",
     "deletion-missing": "a note records a deletion of a provision the text does not have",
+    "identifier-mismatch": "the note's identifier names a corpus instrument that neither its link nor its text names, so no date is compared",
     "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
     "signature": "the note's commencement date is before the amending instrument was signed"
    },
    "checks": {
     "assent": {
-     "before": 258,
+     "before": 253,
      "before_by_date": {
-      "assent": 255,
+      "assent": 250,
       "signature": 3
      },
-     "checked": 150248,
+     "checked": 150939,
      "checked_against": {
-      "assent": 129237,
-      "signature": 21011
+      "assent": 129462,
+      "signature": 21477
+     },
+     "confirmed_by": {
+      "link": 147988,
+      "title": 2005
      },
      "found_by": {
       "format variant": 0,
-      "identifier": 149302,
+      "identifier": 149993,
       "link holder": 946
      },
      "not_checked": {
-      "identifier outside the corpus": 12392,
-      "no identifier and no link": 472,
-      "no identifier, and the link has no single corpus holder": 8,
-      "several identifiers": 501,
-      "the amending instrument has no signature date": 2333
+      "an earlier event of the note has the same amending instrument (compared once)": 5,
+      "format variant: the secondary legislation of the note's Act-form number is outside the corpus": 5,
+      "identifier outside the corpus": 12638,
+      "identifier-mismatch: the note's identifier names a corpus instrument that neither its link nor its text names": 52,
+      "no identifier and no link": 477,
+      "no identifier, and the link has no single corpus holder": 9,
+      "several identifiers": 408,
+      "the amending instrument has no signature date": 2319
      }
     },
     "commencement": {
-     "dated": 165954,
-     "undated": 210
+     "dated": 166493,
+     "dated_events": 166852,
+     "notes_with_several_dates": 260,
+     "undated": 206
     },
     "deletion_notes": {
-     "deleted_in_text": 22596,
-     "live": 61,
+     "deleted_in_text": 22720,
+     "live": 49,
      "missing_in_a_deleted_provision": 26,
      "not_checked": {
-      "the amended provision is not a label path": 4552,
+      "the amended provision is not a label path": 4548,
       "the note names a provision other than its holder": 49,
       "the note names a schedule Part, which is not on the label path": 119,
-      "two provisions have that label path": 786
+      "two provisions have that label path": 793
      },
-     "not_in_text": 24,
-     "notes": 28189,
-     "restored_later": 2
+     "not_in_text": 25,
+     "notes": 28307,
+     "partial_deletions_words_removed": 10,
+     "restored_later": 4
     },
     "deletions": {
-     "deleted_provisions": 24086,
+     "deleted_provisions": 24222,
+     "marked_on_its_body": 11,
      "not_checked_inside_a_deleted_part_or_schedule": 37,
-     "recorded": 23511,
-     "recorded_elsewhere": 2,
-     "recorded_on_it_or_above": 23509,
-     "unrecorded": 538,
-     "unrecorded_with_a_deletion_note_not_read": 50,
-     "unrecorded_with_no_note_above": 434
+     "recorded": 23641,
+     "recorded_elsewhere": 1,
+     "recorded_on_it_or_above": 23640,
+     "unrecorded": 544,
+     "unrecorded_with_a_deletion_note_not_read": 52,
+     "unrecorded_with_no_note_above": 444
     },
     "versions": {
      "after_version_date": 375,
      "after_version_date_editorial": 281,
-     "as_at_checked": 165954,
-     "constant": 1437,
-     "falling": 5832,
+     "as_at_checked": 166493,
+     "constant": 1436,
+     "falling": 5837,
      "not_monotone": 9,
      "rising": 88,
-     "sequences": 7366
+     "sequences": 7370
     }
    },
-   "findings": 1475,
+   "findings": 1513,
    "findings_by_check": {
     "after-version": 375,
-    "assent": 255,
-    "commencement": 210,
-    "deleted-unrecorded": 538,
-    "deletion-live": 61,
-    "deletion-missing": 24,
+    "assent": 250,
+    "commencement": 206,
+    "deleted-unrecorded": 544,
+    "deletion-live": 49,
+    "deletion-missing": 25,
+    "identifier-mismatch": 52,
     "not-monotone": 9,
     "signature": 3
    },
    "note": "Descriptive structural findings, not defects: a note dated before the amending Act's assent is usually a retrospective provision, and PCO lists the note that made a provision's text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.",
-   "notes": 166164
+   "notes": 166699
   },
   "findings": 91,
   "format_variants": 3,
-  "links": 174545,
+  "links": 175398,
   "named_by": {
    "cited root": 0,
-   "identifier": 173105,
-   "nothing": 1440
+   "identifier": 173948,
+   "nothing": 1450
   },
   "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
   "outcomes": {
    "fault": 91,
    "host target of several instruments": 0,
    "in a corpus instrument that is not loaded": 0,
-   "nowhere; the note names an instrument that is not in the corpus": 5976,
+   "nowhere; the note names an instrument that is not in the corpus": 5977,
    "nowhere; the note names no single instrument": 16,
    "on a non-host or non-target copy only": 26,
-   "resolved in a loaded instrument": 168436,
+   "resolved in a loaded instrument": 169288,
    "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
   },
   "status": "checked",
@@ -495,15 +532,15 @@
    },
    "external": {
     "repealed-provision": {
-     "live": 6466,
+     "live": 6485,
      "repealed": 2,
      "expired": 1
     }
    },
    "internal": {
     "repealed-provision": {
-     "live": 1700,
-     "repealed": 375
+     "live": 1709,
+     "repealed": 381
     }
    }
   },
@@ -548,20 +585,14 @@
   "external_unverified_refs": {
    "act-citation": {
     "target id nowhere in the corpus": {
-     "live": 3330,
+     "live": 3342,
      "repealed": 1
-    },
-    "target id in an unloaded corpus instrument": {
-     "live": 127
     }
    },
    "external": {
     "target id nowhere in the corpus": {
-     "live": 10042,
+     "live": 10066,
      "repealed": 1
-    },
-    "target id in an unloaded corpus instrument": {
-     "live": 336
     },
     "web address, not a legislation id": {
      "live": 198
