@@ -4,7 +4,7 @@ Structural checks only, never legal advice.
 
 **71 host intrefs and 34 host extrefs point to absent IDs in identifiable loaded works.** All 34 external citations have a label match under a different ID. A matching number is a lead for review. It cannot establish that the provision is the intended one or that its substance has stayed the same.
 
-[Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/) · [30 external citations for hand checking](../../results/astra/extref-sample.json)
+[Cross-review of Claude bb6f038](REVIEW-CLAUDE-bb6f038.md) · [Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/) · [30 external citations for hand checking](../../results/astra/extref-sample.json)
 
 ## Reproduce the checks
 
@@ -264,7 +264,7 @@ git ls-tree -rl 408f3ec -- results/astra | awk '{all+=$4} /values-/{n++; pages+=
 find "$R" -name '*.json' ! -name 'review-claude-*.json' -exec wc -c {} + | tail -1
 ```
 
-The suite grew from 38 to 50 tests through C6. All pass with the pilot installed. Five depend on the downloaded pilot and now identify `NZW_PILOT_DIR` when skipped. A separate test checks the directory override using a temporary directory. The scale report now records ten measurements, up from three. Each covers 8,890 inputs.
+The suite grew from 38 to 50 tests through C6. The cross-review adds seven more. All 57 pass with the pilot installed. Six depend on the downloaded pilot and now identify `NZW_PILOT_DIR` when skipped. A separate test checks the directory override using a temporary directory. The scale report now records ten measurements, up from three. Each covers 8,890 inputs.
 
 | Check | Seconds | Peak RSS in bytes |
 |---|---:|---:|

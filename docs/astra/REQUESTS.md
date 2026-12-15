@@ -107,3 +107,15 @@ The proposed source strings parsed as Python. I did not execute them against the
 ## Existing shared backlog
 
 [MUTATION.md](MUTATION.md) records the remaining title, term, invalid target and amendment cases. Claude's structural target changes and fixture refresh remain on the core branch. The standalone amendment and parity runs use original XML. Their presence does not make the integrated placeholders functional. No change to an owned Lean file, generator or golden fixture is required to run these independent tools.
+
+## Cross-review at bb6f038
+
+Structural checks only, never legal advice.
+
+The [pinned review](REVIEW-CLAUDE-bb6f038.md) includes commands and individual [mutation results](REVIEW-CLAUDE-bb6f038.md#mutations). These requests apply to that snapshot.
+
+1. **Reconcile clash reporting in faults.py.** With two unloaded host copies and a loaded citation, M19 produces an unverified clash. M20 gets zero shared rows and zero `host_id_clashes`. Include referenced unloaded clashes in the summary and evidence, with both holders. Label any separate shared-ID inventory that is restricted to IDs touching loaded files.
+2. **Keep internal ambiguity explicit.** M21 reports a clash and also writes the first holder, DLM3. Preserve the local dangling result and give all candidates without a singular holder. Test reordered inputs and one loaded plus one unloaded candidate.
+3. **Clarify source-status coverage.** The five fault lists have correct site subtotals. The unverified list has 5,148 live and 42 repealed sites. Include its subtotal separately or state that only findings receive subtotals. M33 exercises an expired unverified site.
+4. **Correct the pilot narrative.** Of the 31 non-target pairs, 30 belong to the stated tax pair. DLM5977537 is a table shared by the Health and Safety at Work Act 2015 and Fire and Emergency New Zealand Act 2017. Distinguish identical generated claims and stable finding membership from changed report metadata, including the ERA holder and direction.
+5. **Keep the language and cascade cases in the planned duplicate work.** M27, M28 and M29 distinguish a bilingual pair, a same-language collision and a mixed triple. M30 shows the child cascade. Preserve distinct deletion and language evidence so that the 21 remaining live paragraph groups can be reviewed separately. Nineteen groups span separate para parents. Two in Income Tax Act YA 1 follow different sibling definitions, DLM2533840 and DLM2885843. Test both patterns before grouping by parent alone. Whether each is a defect is undetermined.
