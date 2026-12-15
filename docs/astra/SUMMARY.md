@@ -107,6 +107,28 @@ On the original 1,706 citations to repealed works, the wider heading check reduc
 python3 -B tools/verify/repealed.py "$C" --check
 ```
 
+## E6 · Ambiguous Schedule and Part labels
+
+The [container inventory](../../results/astra/reuse-containers-001.json) has **31 reused labels in 26 works**, comprising 18 Schedules and 13 Parts. Of 64 candidates, 29 are live, 23 repealed and 12 revoked. The [reference rows](../../results/astra/reuse-references-001.json) join to that inventory by group. Each candidate includes its ID, position, heading, own and inherited status and direct history. An empty history list means no direct note was found. [Counts](../../results/astra/reuse.json) cover 8,890 works.
+
+The test groups nonempty labels by kind and actual enclosing Schedule or Part instance. It includes labelled headings and amendment groups, excludes embedded copies and requires at least one inactive member. A citation can mention more than one group. The screen reads explicit labels, list and range endpoints, adjacent unit words and schedule qualifiers. It cannot infer unstated numbers or an unidentified external owner.
+
+There are 170 comparisons at 169 reference sites. Of these, 167 comparisons retain ID evidence. Only their label interpretation is ambiguous. **Three external sites rely on labels alone**, all with absent href DLM314307. One is a nonhost note in 2006/55, extref 535. The other two are 2010/121 extrefs 7 and 14. No internal site relies on labels alone in these groups.
+
+| Summary Proceedings Act 1957 Schedule 1 | Status and history |
+|---|---|
+| LMS135258 | Indictable offences. Note LMS136063 records repeal on 1 July 2013 under 2011/94 s 7(2). |
+| LMS136062 | Transitional, savings, and related provisions. Note LMS136075 records insertion on 14 November 2018 under 2018/50 s 89. |
+
+Only the second Schedule contains the visible Part 1, LMS136061. The 2010 source predates that Schedule. The repealed original is a plausible target. The current snapshot cannot identify its former Part with certainty. No href is changed.
+
+```sh
+python3 -B tools/verify/reuse.py "$C" --check
+python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
+```
+
+All 113 Astra tests passed with the local pilot. The older scale command below checks the Brief 4 report family. Brief 5 verifiers have separate replay commands above.
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.
