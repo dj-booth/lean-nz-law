@@ -1729,3 +1729,95 @@ lists under unnumbered subprovisions, and the subclauses of an unnumbered
 clause beside a clause 2, are not duplicates; a (b) repeated within one
 unnumbered subprovision is one `live` row with no cascade. It fails on
 the parser before this change. Tests: 74/74.
+
+## Queue-04 addendum: the open points, and a closing check
+
+The queue-04 addendum (written after fcf050a) lists what was still open in
+AUDIT-4 item 1 and says that items 2 to 8 are not moot. The 03 run did
+most of it. This run found two gaps and closed them (15e0550: the 155
+figure; 42db77e: Astra's M35 to M50 in this suite), then re-checked
+everything at 42db77e. No file in `tools/`, `Gen/`, `NzLaw/`, `fixtures/`
+or `results/` changed between 90d364f and 42db77e, so the pipeline checked
+is the one the 03 run finished with.
+
+### AUDIT-4 item 1: the addendum's four open points
+
+| Open point | Commits | Result |
+|---|---|---|
+| Commit `dup_corpus.py`, or whatever produced the ~155 figure, or drop the figure | 4e3f1b3, 15e0550 | `docs/review/dup_corpus.py` was committed in 4e3f1b3. The 155 came from a second scratch script that was never committed. The figure is withdrawn and the 412 live rows use Astra's six classes (AUDIT-3 item 4 above). The old rule is in `docs/review/note_mark_155.py`, which shows 148 + 7 = 155. |
+| Tests that mirror M27 to M30. Astra's M35 to M50 passed, but this suite did not have them | 4e3f1b3, 42db77e | `test_astra_m27_to_m30_language_and_cascade` and `test_astra_m35_to_m50_numbering_scope_controls`, both on Astra's own documents |
+| Parser handling of note marks and empty labels | 4e3f1b3, e54163c | Kinds `note-mark` (Astra's predicate: 148 corpus rows) and `unlabelled` (35). An unnumbered container starts its own numbering space. |
+| True lower-level collisions stay defects, with controls | 79fb26a, e54163c | `test_true_lower_level_collisions_stay_live_defects`. Summary Proceedings Act 1957 s 2(1)(jn), Family Court Act 1980 s 11(1)(gd) and Charities Act 2005 s 31(5) stay `live`. Controls: (gd) once, (jm) once, and `*1` twice (`note-mark`). Also the negative control for lists under separate unnumbered subprovisions. |
+
+The live rows are not triaged again, as the addendum says. The classes and
+the 20 hand checks are Astra's, with #137 reclassified (item 1 above).
+
+### AUDIT-4 items 2 to 8
+
+| Item | Commits | Checked again at 42db77e |
+|---|---|---|
+| 2 Fail-closed full-corpus run | 53123f5 (re-run in 9e566ed) | Same result: exit 2; 8,890 read, 1,281 normalized, 7,609 refused, all for unseen markup. The refusal list matches `results/corpus/refusals.json` exactly: 52 element and 44 attribute names with the same file counts, and the same 384 signatures with the same files. |
+| 3 Lean memory: the ITA check module split | fdaadd5, 3a17c73 | All 25 pilot Acts kernel-check (`docs/review/bench_pilot.py <pilot xml> <scratch> --limit-mb 6144 --no-search-cost`). 56 modules (25 data, 25 check, 6 parts) are built one `lean` process at a time. Every one returns 0 and none is killed. There are 29,645 internal and 2,085 external kernel claims and 336 uses of `decide +kernel`, with no `sorry`, `axiom` or `native_decide`. The largest process is an ITA part at 1,610 MB on this Mac (1,698 MB at 3a17c73). Linux is not measured (see below). |
+| 4 Clash reporting (M20, M21, M33) | 6a4e16a | Astra's M20, M21 and M33 are caught |
+| 5 Wording in this file | 280cdca | (wording only) |
+| 6 `insertwords` stays host text | 9e566ed | `test_insertwords_in_live_text_is_host_text` passes |
+| 7 Counts both ways | 6ad420b, 9f4b9ff | Pilot report unchanged (below) |
+| 8 M6, M12, M13 | 1177a5c (M6, M12), 35e8ac5 (M13) | Astra's M6, M12 and M13 are caught |
+
+### Astra's 50 probes against 42db77e
+
+These use Astra's tools at 35b8fd4. That is Astra's latest commit, and its
+reviews go up to Claude's 79fb26a:
+
+```
+python3 docs/review/astra_mutation.py runner .git 35b8fd4 . <scratch>/runner
+python3 docs/review/astra_mutation.py probes .git 35b8fd4 . <scratch>/probes.json
+python3 docs/review/astra_mutation.py numbering .git 35b8fd4 . <scratch>/numbering.json
+```
+
+| Set | Caught |
+|---|---:|
+| runner, M1 to M14 (mutations of the Crimes Act) | 14 / 14 |
+| probes, M15 to M34 | 20 / 20 |
+| numbering, M35 to M50 | 16 / 16 |
+
+When the addendum was written (at fcf050a), 28 of the first 34 were caught.
+
+### Pilot at 42db77e
+
+The run is `tools/ingest.py`, then `tools/corpus_index.py` over the whole
+corpus, then `tools/report.py` with the index.
+
+- **Index:** 8,890 files, 1,471,522 ids, 146 shared ids, 43,324 history
+  links.
+- **Duplicate labels:** 72 = 0 live + 61 reused after repeal + 11 all
+  repealed. There are 0 note-mark, 0 unlabelled, 0 parallel-text and 0
+  alternatives rows. This is the addendum's target.
+- **Other lists:** dangling 1, repealed 276, expired 7, type mismatch 8,
+  unverified 7,471, amendment faults 7, defined-term faults 63, host id
+  clashes 0.
+- **Against the 03 run:** `docs/review/diff_reports.py` against its last
+  pilot report, made with the e54163c code, shows no difference in any
+  key.
+
+Tests: 75/75. `lake build`: green (11 jobs).
+
+### Not done here
+
+- **Linux memory for the split ITA modules.** This machine runs macOS,
+  and no Linux machine was available. The "about 2.6 GB" figure is an
+  estimate from the worst Linux/Mac ratio seen (1.53), not a measurement.
+  Astra's review at 79fb26a says the same.
+- **M13 by title.** When a history note has no identifier, 35e8ac5 names
+  its instrument by the amending-leg title (8 pilot links). Astra asks
+  that such a link stay unresolved, and queue 05 item 5 asks for
+  structure only, never titles. That is left to queue 05.
+- **Astra's request 1 at fcf050a, and two smaller asks.** Request 1 asks
+  for numbering spaces of their own for long titles and explanatory
+  notes. Request 2 asks for a review category for the Employment Court
+  "To" lines. Request 3 asks that the Building Code's heading codes be
+  reported instead of the generic "Clause" label. None of these is among
+  the addendum's open points. Of the rows they affect, all but the Law
+  Reform Act 1936 are in files the gate refuses.
+
+These are structural checks, not legal advice.
