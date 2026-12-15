@@ -28,6 +28,16 @@
     }
   ],
   "amendment_chains": {
+    "by_series": {
+      "Act": {
+        "dangling": 0,
+        "format variant": 0,
+        "mismatch": 0,
+        "nowhere": 1,
+        "other": 0,
+        "resolved": 0
+      }
+    },
     "chain_checks": {
       "check_text": {
         "after-version": "the note's commencement date is after the version's as-at date",
@@ -52,6 +62,7 @@
             "signature": 0
           },
           "found_by": {
+            "format variant": 0,
             "identifier": 0,
             "link holder": 0
           },
@@ -101,13 +112,14 @@
       "notes": 1
     },
     "findings": 0,
+    "format_variants": [],
     "links": 1,
     "named_by": {
       "cited root": 0,
       "identifier": 1,
       "nothing": 0
     },
-    "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. Not Lean claims.",
+    "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
     "outcomes": {
       "fault": 0,
       "host target of several instruments": 0,

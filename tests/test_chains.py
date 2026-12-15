@@ -124,6 +124,30 @@ class ChainTests(unittest.TestCase):
         _, summary = chain_checks([self.principal], undated)
         self.assertEqual(summary["checks"]["assent"]["not_checked"], {"the corpus index has no dates": 15})
 
+    def test_an_act_form_number_in_a_regulation_finds_the_regulation(self):
+        # Queue 06 item 5: a regulation's note gives "(2015 No 9)", and its
+        # link's one host holder is SR 2015/9. The date check binds to that
+        # regulation's signature date ("format variant"), as the amendment
+        # link does. In an Act's note the same text names the public Act
+        # 2015 No 9, which this corpus does not hold.
+        signed = (AMENDING.replace("<act ", "<regulation ").replace("</act>", "</regulation>")
+                  .replace('date.assent="2015-06-01"', 'date.signed="2015-06-01"'))
+        corpus = corpus_of(("secondary-legislation_pco-drafted_2010_1_en_x.xml", PRINCIPAL),
+                           ("secondary-legislation_pco-drafted_2015_9_en_x.xml", signed))
+        regulation = parse_instrument(PRINCIPAL, "secondary-legislation_pco-drafted_2010_1_en_x.xml", "pco")
+        rows, summary = chain_checks([regulation], corpus)
+        assent = summary["checks"]["assent"]
+        self.assertEqual((assent["checked"], assent["found_by"], assent["checked_against"]),
+                         (15, {"identifier": 0, "format variant": 15, "link holder": 0},
+                          {"assent": 0, "signature": 15}))
+        row, = [row for row in rows if row["check"] == "signature"]
+        self.assertEqual((row["note_id"], row["amending_work_id"], row["amending_found_by"],
+                          row["amending_signature_date"]),
+                         ("N61", "secondary-legislation_pco-drafted_2015_9", "format variant", "2015-06-01"))
+        act = parse_instrument(PRINCIPAL, "act_public_2010_1_en_x.xml", "pco")
+        _, summary = chain_checks([act], corpus)
+        self.assertEqual(summary["checks"]["assent"]["not_checked"], {"identifier outside the corpus": 15})
+
     def test_a_deleted_provision_needs_a_note_recording_its_deletion(self):
         row, = self.found("deleted-unrecorded")
         self.assertEqual((row["holder_path"], row["deletion_status"], row["notes_above"]), ("body:3", "repealed", 0))

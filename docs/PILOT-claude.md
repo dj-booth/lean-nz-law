@@ -2139,6 +2139,9 @@ instrument the corpus does not hold. For 162 the note names no single
 instrument, and 26 hit only a non-host or non-target copy. 52 links are
 named by the amending-leg title, which item 5 replaces. Until then the
 report's own note ("Titles are never matched") is wrong on those 52.
+(Queue 06 item 5, below: 146 of the 162 now name a local or private Act
+outside the corpus, and 24 of the 174,545 links are in `amends-note`
+elements, not history notes.)
 
 ### Reconciliation, reference by reference
 
@@ -2685,6 +2688,10 @@ with the rebuilt index.
 
 The not-checked reasons are counted one by one in
 `amendment_chains.chain_checks` (report and `report-summary.json`).
+Queue 06 item 5 (below) reads local and private Act identifiers, which
+moves the corpus column: 150,248 dated (946 by link holder), identifier
+outside the corpus 12,392, no identifier and no link 472, no single link
+holder 8. In the pilot: 491 outside the corpus, 0 with no single holder.
 
 What the findings are, from the hand-check and the samples:
 
@@ -3396,5 +3403,254 @@ Each `dup_corpus.py` run takes about 75 seconds.
 - No pipeline code changed. Tests: 190 pass.
 - `bench_pilot.py` at 40f0660: 56 modules, all rc 0, 25 of 25 Acts (item
   2). The Lean input is unchanged since.
+
+These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 5: format variants and local and private Acts in amendment links
+
+AUDIT-6 found two kinds of row in Astra's work-conflict list that are not
+plain mismatches. In 3, a regulation's history note writes "(2005 No 171)"
+for SR 2005/171. In 3, a note names the private Act "(1996 No 1 (P))", and
+its link is in the public Act 1996 No 1. The brief asks how the pipeline
+reads these, and for tests of both and of SL links. Queue 05 item 6 added
+none, so this item does.
+
+### How the pipeline read them before
+
+- **"(2005 No 171)"** was read as the public Act 2005 No 171. The three
+  links are in forms 2, 7 and 19 of Schedule 7 of the Radiocommunications
+  Regulations 2001 (SR 2001/240). Each points into SR 2005/171 (DLM334394),
+  the Radiocommunications Amendment Regulations 2005. So they were 3 of the
+  corpus's 91 faults: "the note names Act 2005 No 171, but its link's
+  target is in secondary-legislation_pco-drafted_2005_171".
+- **"(1996 No 1 (P))"** was not read at all. The pattern for "(YYYY No N)"
+  needs ")" straight after the number, so a note that named only a local or
+  private Act had no identifier. Its link was then judged only by where its
+  id is. The Maori Purposes Act 1979 has three such notes, on s 21(3), (4)
+  and (7). Each says "amended, on 24 April 1996, by section 34(1) of Te
+  Runanga o Ngai Tahu Act 1996 (1996 No 1 (P))". Their link, DLM373324, is
+  s 34 of the Conservation Amendment Act 1996, the public Act 1996 No 1. So
+  the links resolved, and the chain check dated the three notes against the
+  Conservation Amendment Act's assent (found by link holder).
+
+### The rules now
+
+- **Local and private Acts keep their series.** "(YYYY No N (L))" and
+  "(YYYY No N (P))" are read as "Act YYYY No N (L)" and "Act YYYY No N (P)",
+  with or without a space before the letter ("(1951 No 21(L))"). They name
+  the works `act_local_YYYY_N` and `act_private_YYYY_N`, never the public
+  `act_public_YYYY_N`. The corpus holds public Acts only: the manifest lists
+  no local or private work. So the link of such a note is either nowhere in
+  the corpus, and the note names an instrument outside it, or in a corpus
+  file, and then it is a mismatch. The corpus index reads these identifiers
+  too: 67 more ids are named by their history notes (43,324 → 43,391).
+- **A format variant is not a fault.** In a note of secondary legislation,
+  "(YYYY No N)" whose link's one holder is SR YYYY/N is a format variant
+  (`act_form_variant`). The link counts as resolved and is listed in
+  `amendment_chains.format_variants`. The same note in an Act, a note with
+  another number, and the "(P)" form all stay mismatches. The chain check
+  uses the same rule: it dates such a note against the regulation's
+  signature, found by "format variant".
+- **Every link by series.** `amendment_chains.by_series` counts the links
+  by the series of the note's one identifier: Act, Act (L), Act (P), SR, LI
+  or SL, or "nothing" when the note names no single instrument. The
+  outcomes are resolved, format variant, mismatch, dangling (the named
+  instrument is in the corpus and lacks the id), nowhere, and other. Other
+  means the id is held only as a non-host copy, by several hosts, or by a
+  file the parser refuses. The report's Markdown prints the table.
+
+Amendment links are report-only. No Lean claim reads them, and the
+generated Lean is unchanged (Gates).
+
+### Tests, and the mutations they catch
+
+Four new tests. 194 pass (190 before).
+
+| Test | What it pins |
+|---|---|
+| `test_an_act_form_number_in_a_regulation_is_a_format_variant` | "(2005 No 171)" in a regulation whose link is in SR 2005/171: a format variant, listed, not a fault. Controls: the same note in an Act, "(2005 No 172)" and "(2005 No 171 (P))" are mismatches; "(SR 2005/171)" resolves with no variant. |
+| `test_local_and_private_act_numbers_keep_their_series` | "(1996 No 1 (P))", "(2003 No 1(P))" and "(2001 No 02 (L))" keep their letter, in the identifier, the work id and the series. A "(P)" note whose link is in the loaded public Act of that number is a mismatch, with and without a corpus index; an "(L)" note whose link is nowhere names an instrument outside the corpus. The index keeps "(L)" in its history vote, and gives no vote for an id whose notes name both the public and the private Act. |
+| `test_sl_links_resolve_mismatch_dangle_or_point_nowhere` | SL links reach each outcome (resolved, mismatch, dangling, nowhere), and `by_series` adds up to the link count. |
+| `test_an_act_form_number_in_a_regulation_finds_the_regulation` (`test_chains.py`) | the chain check dates the note against the regulation's signature, found by "format variant" (15 checks); in an Act the same note is "identifier outside the corpus". |
+
+`docs/review/amend_series_mutations.py` (new) patches the code in memory
+three ways and runs these tests and the SL identifier test:
+
+| Mutation | Fails |
+|---|---|
+| none | nothing (5 of 5 pass) |
+| plain numbers: "(1996 No 1 (P))" and "(2001 No 2 (L))" read as nothing, as before this item | the local and private test, the variant test (its "(P)" control) |
+| strip the letter: read as the public "Act 1996 No 1" | the local and private test, the variant test |
+| no variant: `act_form_variant` always false | the variant test, the chain test |
+
+### Corpus and pilot, before and after
+
+Before is afc63d5 and after is this item, each over the same XML with its
+own index. The rows that move:
+
+| | Corpus before | Corpus after | Pilot before | Pilot after |
+|---|---:|---:|---:|---:|
+| amendment links | 174,545 | 174,545 | 30,371 | 30,371 |
+| named by one identifier / by nothing | 172,956 / 1,589 | 173,105 / 1,440 | 30,176 / 195 | 30,177 / 194 |
+| faults | 91 | 91 | 8 | 8 |
+| &nbsp;&nbsp;"(2005 No 171)" in SR 2001/240 | 3 | 0 (format variants) | | |
+| &nbsp;&nbsp;"(1996 No 1 (P))" with its link in the public Act | 0 | 3 | | |
+| nowhere: the note names an instrument outside the corpus | 5,830 | 5,976 | 372 | 373 |
+| nowhere: the note names no single instrument | 162 | 16 | 1 | 0 |
+| chain check: dated against the amending instrument | 150,251 | 150,248 | 27,927 | 27,927 |
+| &nbsp;&nbsp;of which found by link holder | 949 | 946 | 165 | 165 |
+| not dated: identifier outside the corpus | 12,151 | 12,392 | 490 | 491 |
+| not dated: no identifier and no link | 610 | 472 | 40 | 40 |
+| not dated: no identifier, and the link has no single corpus holder | 108 | 8 | 1 | 0 |
+
+- **Faults stay 91.** The 3 format variants leave and the 3 "(P)" notes
+  come in.
+- **149 more links are named by one identifier.** 146 named no single
+  instrument and now name a local or private Act outside the corpus. The
+  other 3 are the Maori Purposes Act notes, which resolved before and are
+  now faults.
+- **In the chain check, 241 more notes give an identifier outside the
+  corpus.** 138 had no identifier and no link, and 100 had no single corpus
+  holder. The other 3 are the Maori Purposes Act notes, which were dated
+  against the Conservation Amendment Act 1996. A run of that one Act, old
+  code against new, shows them move: found by link holder 3 → 0, identifier
+  outside the corpus 0 → 3, and 3 faults.
+- **One external reference is no longer unresolved.** The Local Government
+  Amendment Act 1992, s 72(2)(b), cites "19(6)" (DLM77330). That id is s 19
+  of the Auckland Aotea Centre Empowering Act 1985. The three history notes
+  that link it say "(1985 No 9 (L))", so the reference now names that local
+  Act, outside the corpus. Unresolved 13,268, live 13,266 (one fewer each).
+- **The format variants are not chain-checked in the corpus.** They are
+  notes on Schedule 7 forms, not on provisions, and the chain check reads
+  provisions' notes (found by "format variant": 0). The chain test covers
+  the rule.
+- **The pilot moves by one link.** The Income Tax Act 2007, s CZ 35, note
+  LMS173417, names "(2018 No 2 (L))", the New Plymouth District Council
+  (Waitara Lands) Act 2018. Its link LMS136093 is nowhere in the corpus. The
+  pilot's other "(L)" note, the Resource Management Act 1991 Schedule 9
+  "(1994 No 4 (L))", is in an amendment schedule, which the report does not
+  read. `docs/review/diff_reports.py` finds no other difference in the
+  pilot report: the same 8 faults, and the same rows in every list.
+- The corpus amendment-chain rows
+  (`results/corpus/amendment-chain-findings.jsonl.gz`, 1,475 rows) are
+  byte-identical. `results/corpus/report-summary.json` is regenerated.
+
+### Set beside AUDIT-6's own count
+
+`docs/review/amend_series.py` (new) reads every amending-provision link
+inside a history note in all 8,890 files, as AUDIT-6 did. It uses the
+parser's `note_identifiers` and the corpus index's holders. It then gives
+each link the parser's block by walking the file with the parser's own
+`apply_block`. For all 8,889 parsed files, the walk's count of history-block
+links equals the normalized JSON's.
+
+| Series | AUDIT-6 | This pass | Read by the report | The report's outcome (`by_series`) |
+|---|---|---|---:|---|
+| Act | 144,102: 138,579 match, 42 mismatch, 5,481 nowhere | 144,110: 138,587 match, 3 format variant, 39 mismatch, 5,481 nowhere | 143,100 | 137,679 resolved + 18 other, 3 format variant, 35 mismatch, 5,356 nowhere + 9 dangling |
+| Act (L) | (under no identifier) | 77, all nowhere | 76 | 76 nowhere |
+| Act (P) | (under no identifier) | 78: 3 mismatch, 75 nowhere | 73 | 3 mismatch, 70 nowhere |
+| SR | 9,490 | 9,490: 9,195 match, 29 mismatch, 266 nowhere | 9,126 | 8,827 resolved + 6 other, 29 mismatch, 261 nowhere + 3 dangling |
+| LI | 9,991: 9,794 match, 4 mismatch | 9,991: 9,794 match, 4 mismatch, 193 nowhere | 9,783 | 9,586 resolved, 4 mismatch, 193 nowhere |
+| SL | 11,210: 11,182 match, 7 mismatch, 21 nowhere | 11,210: 11,182 match, 7 mismatch, 21 nowhere | 10,947 | 10,917 resolved + 2 other, 7 mismatch, 20 nowhere + 1 dangling |
+| no identifier | 1,375 | 1,220 | 1,212 | named by nothing: 1,440 (1,424 resolved, 16 nowhere), with the 24 links below |
+| several | 222 | 214 | 204 | |
+| **all** | **176,390** | **176,390** | **174,521** | **174,545** |
+
+In "this pass", match means a holder of the id is the named work, in any
+role. Over the links the report reads, the report's resolved and other
+together are this pass's matches (Act 137,697, SR 8,833, LI 9,586, SL
+10,919). Its nowhere and dangling together are this pass's nowhere, and
+its mismatches are this pass's (`the_report_reads` in the output). So every
+series agrees with the report in count, outcome by outcome.
+
+Every difference from AUDIT-6 is accounted for:
+
+- AUDIT-6's no identifier holds the 155 local and private Act links: 1,220
+  + 77 + 78 = 1,375. Its pattern, like the parser's before this item, does
+  not read "(1996 No 1 (P))".
+- AUDIT-6 counts a note that writes its one identifier twice as "several".
+  Six notes do, holding 8 links, for example "(1988 No 48)" twice in three
+  notes of the Act 1948/40. All 8 match. So 144,110 − 8 = 144,102, 138,587 −
+  8 = 138,579 and 214 + 8 = 222.
+- AUDIT-6's 42 Act mismatches are this pass's 39 and the 3 format variants.
+- AUDIT-6 calls its 1,375 and 222 notes. They are links: only so do the six
+  figures add up to 176,390.
+
+**SL.** This pass gives AUDIT-6's 11,210, 7 and 21 exactly. The report reads
+10,947 of the 11,210, and the 263 it does not read all match. All 7
+mismatches and all 21 nowhere are read. In the report the 21 are 20 nowhere
+(the SL the note names is not in the corpus) and 1 dangling (it is, and
+lacks the id). The 7 mismatches:
+
+- Gas Governance (Compliance) Regulations 2008, provisions 3 and 4: "SL
+  2023/289", links in SL 2022/289;
+- Gambling (Harm Prevention and Minimisation) Regulations 2004, provisions
+  9 and 10: "SL 2023/83", links in 2023/82;
+- Immigration (Visa, Entry Permission, and Related Matters) Regulations
+  2010, Schedule 6: "SL 2024/181", link in 2022/203;
+- Crown Minerals (Petroleum Fees) Regulations 2016, Schedule 2: "SL
+  2025/189", link in 2024/54;
+- Corrections Amendment Regulations 2022, provision 6: "SL 2022/77", link in
+  2022/79.
+
+The dangling one is the Immigration and Protection Tribunal Regulations
+2010, provision 15 (LMS1600495).
+
+**What the report does not read.** 1,869 history-note links are not read:
+
+- 853 are in SR 2016/225, the file the parser refuses;
+- 1,016 sit in a history note inside a non-host block, so the parser files
+  them under that block: skeleton 611, schedule-amendments 200, cover 143,
+  amend 58, quote 4. The amendment check reads history-block links only.
+
+The report also reads 24 links that are in no history note. Each is an
+amending-provision inside a `citation` in an `amends-note` (inside
+`notes`), whose `amends-affect` cites the enactment a provision amends. The
+24 are in 22 files: 18 Acts and 4 regulations, in versions dated 2007 to
+2017. The parser files `notes` and `amends-note` under the history block,
+and their notes give no identifier, so the 24 count under "nothing". This
+is not new with this item, and it is recorded here, not changed. So the
+report reads 176,390 − 1,869 + 24 = 174,545.
+
+### Outputs and commands
+
+`results/review/amend-series.json` holds the pass's tables, the Act-form
+mismatches and variants, the notes that write one identifier twice, the
+blocks, and the walk check. It has counts, ids and file names, no XML. To
+reproduce (`C` is the corpus XML, `M` its manifest, `P` the 25 pilot Acts,
+`S` a scratch folder outside the repository):
+
+```
+python3 tools/corpus_index.py C --manifest M -o S/ids.json.gz
+python3 tools/ingest.py C --recursive --classification pco -o S/corpus-norm
+python3 docs/review/peak_rss.py python3 tools/report.py S/corpus-norm --corpus-index S/ids.json.gz \
+    --parity results/corpus/tereo-parity.json -o S/corpus-rep
+python3 docs/review/report_summary.py S/corpus-rep/report.json results/corpus/report-summary.json
+python3 docs/review/chain_rows.py S/corpus-rep/report.json results/corpus/amendment-chain-findings.jsonl.gz
+python3 docs/review/amend_series.py C S/ids.json.gz S/corpus-norm results/review/amend-series.json
+python3 docs/review/amend_series_mutations.py
+python3 tools/ingest.py P -o S/pilot-norm
+python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz -o S/pilot-rep
+```
+
+"Before" is the same commands with the afc63d5 tools (`git archive afc63d5
+tools`, unpacked in S), then `docs/review/report_diff.py` and
+`docs/review/diff_reports.py` on the two reports. The committed
+`report-summary.json` was made by tools identical to afc63d5's
+(`git diff a9f789c..afc63d5 -- tools/` is empty), so its diff is the corpus
+before and after.
+
+The corpus report ran with rc 0 in 27.7 s, peak 6.63 GiB. That is a Python
+process, not Lean, and is the known peak of queue 05 item 7 (6.79 GiB
+there). The raw pass ran with rc 0 in 29.1 s, peak 1.03 GiB, and a second
+run wrote a byte-identical `amend-series.json`.
+
+### Gates
+
+- Tests: 194 pass (190 before, 4 new).
+- `bench_pilot.py` at this item: 56 modules, all rc 0, none killed, 25 of
+  25 Acts; 29,645 internal and 2,085 external kernel claims; peak 1,642 MB
+  (ITA Part3, this Mac). The generated Lean (`proj/Gen` and `Checked.lean`)
+  is byte-identical to the 40f0660 bench's (`diff -rq`).
 
 These are structural checks, not legal advice.

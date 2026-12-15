@@ -53,7 +53,8 @@ ROOT_DATES = (("assent", "date.assent"), ("signed", "date.signed"), ("first_vali
 NON_TARGET = "non-target"
 UNPARSED = "unparsed"
 
-__all__ = ["CorpusIds", "identifier_work_id", "normal_work_id", "note_identifiers", "work_id_of"]
+__all__ = ["CorpusIds", "act_form_variant", "identifier_series", "identifier_work_id", "normal_work_id",
+           "note_identifiers", "work_id_of"]
 
 
 def work_id_of(path: Path) -> str:
@@ -80,10 +81,39 @@ def identifier_work_id(identifier: str) -> str | None:
     match = re.fullmatch(r"Act (\d{4}) No (\S+)", identifier)
     if match:
         return normal_work_id(f"act_public_{match.group(1)}_{match.group(2)}")
+    # A local or private Act keeps its series: "Act 1996 No 1 (P)" is
+    # act_private_1996_1, never the public act_public_1996_1. The corpus
+    # holds public Acts only (queue 06 item 5).
+    match = re.fullmatch(r"Act (\d{4}) No (\S+) \(([LP])\)", identifier)
+    if match:
+        series = "local" if match.group(3) == "L" else "private"
+        return normal_work_id(f"act_{series}_{match.group(1)}_{match.group(2)}")
     match = re.fullmatch(r"(?:SR|LI|SL) (\d{4})/(\S+)", identifier)
     if match:
         return normal_work_id(f"secondary-legislation_pco-drafted_{match.group(1)}_{match.group(2)}")
     return None
+
+
+def identifier_series(identifier: str) -> str:
+    """``Act``, ``Act (L)``, ``Act (P)``, ``SR``, ``LI`` or ``SL``."""
+
+    if identifier.startswith("Act "):
+        return f"Act {identifier[-3:]}" if identifier.endswith(("(L)", "(P)")) else "Act"
+    return identifier.split(" ", 1)[0]
+
+
+def act_form_variant(identifier: str | None, holder_work: str | None, citing_work: str) -> bool:
+    """A regulation's note that gives its amending instrument's number in Act
+    form, "(2005 No 171)", while the link's holder is the secondary
+    legislation of that year and number (SR 2005/171): a named format
+    variant, not a mismatch (queue 06 item 5). Only in secondary
+    legislation's own notes, and never for a local or private Act's "(L)"
+    or "(P)"."""
+
+    match = re.fullmatch(r"Act (\d{4}) No (\S+)", identifier or "")
+    if not match or not citing_work.startswith("secondary-legislation"):
+        return False
+    return holder_work == normal_work_id(f"secondary-legislation_pco-drafted_{match.group(1)}_{match.group(2)}")
 
 
 def _pack(file_no: int, kind: str, cls: str, status: str) -> str:

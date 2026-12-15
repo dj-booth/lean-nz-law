@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.corpus import CorpusIds, identifier_work_id  # noqa: E402
+from nzlaw.corpus import CorpusIds, identifier_series, identifier_work_id  # noqa: E402
 from nzlaw.faults import (  # noqa: E402
     AMEND_NAMED_OUTSIDE,
     AMEND_RESOLVED,
@@ -364,6 +364,123 @@ class LinkTests(unittest.TestCase):
                 and row["note_identifier"] == "SL 2024/195"]
         self.assertEqual(row["reason"],
                          "the note names SL 2024/195, but its link's target is in act_public_2001_7")
+
+    def test_sl_links_resolve_mismatch_dangle_or_point_nowhere(self):
+        # Queue 06 item 5, beside AUDIT-6's corpus count of SL links (11,210:
+        # 11,182 match, 7 mismatch, 21 nowhere): one SL link of each outcome,
+        # counted under the series "SL".
+        order = parse(OLD.replace('id="DLM300"', 'id="LMS600"').replace('"DLM301"', '"LMS601"')
+                      .replace("Old Act 1990", "Widget Order 2024").replace(' date.terminated="2005-01-01"', ""),
+                      "secondary-legislation_pco-drafted_2024_195_en_2025-01-01.xml")
+        text = (CITING
+                .replace('href="DLM201" id="DLM151"', 'href="LMS601" id="DLM151"')
+                .replace("(2001 No 7).</history-note>\n      <history-note id=\"DLM152\">",
+                         "(SL 2024/195).</history-note>\n      <history-note id=\"DLM152\">")
+                .replace("(2001 No 7).</history-note>\n      <history-note id=\"DLM154\">",
+                         "(SL 2024/195).</history-note>\n      <history-note id=\"DLM154\">")
+                .replace("(2002 No 1)", "(SL 2024/195)")
+                .replace("(1999 No 5)", "(SL 2024/196)"))
+        lists = defect_lists([parse(text, "act_public_2010_3_en_2020-01-01.xml"), self.other, self.old, order])
+        reasons = {row["target_id"]: row["reason"] for row in lists["amendment_faults"]}
+        self.assertEqual(reasons, {
+            "DLM209": "dangling: the instrument the note names is loaded and carries no element with this id",
+            "DLM201": "the note names SL 2024/195, but its link's target is in act_public_2001_7",
+        })
+        chains = lists["amendment_chains"]
+        self.assertEqual(chains["by_series"]["SL"], {"resolved": 1, "format variant": 0, "mismatch": 1,
+                                                     "dangling": 1, "nowhere": 1, "other": 0})
+        self.assertEqual(chains["by_series"]["nothing"]["nowhere"], 1)
+        self.assertEqual(sum(sum(counts.values()) for counts in chains["by_series"].values()), chains["links"])
+
+    def test_local_and_private_act_numbers_keep_their_series(self):
+        # Queue 06 item 5: "(1996 No 1 (P))" is a private Act and "(2001 No
+        # 2 (L))" a local Act, each numbered apart from the public Acts. The
+        # letter stays in the identifier, so the note never names, or
+        # matches, the public Act of that year and number.
+        self.assertEqual(note_identifiers("by section 3 of Te Runanga o Ngai Tahu Act 1996 (1996 No 1 (P))."),
+                         ["Act 1996 No 1 (P)"])
+        self.assertEqual(note_identifiers("(2003 No 1(P))"), ["Act 2003 No 1 (P)"])
+        self.assertEqual(note_identifiers("(2001 No 02 (L))"), ["Act 2001 No 2 (L)"])
+        self.assertEqual(note_identifiers("(1996 No 1 (P)) and (1996 No 1)"), ["Act 1996 No 1", "Act 1996 No 1 (P)"])
+        self.assertEqual(identifier_work_id("Act 1996 No 1 (P)"), "act_private_1996_1")
+        self.assertEqual(identifier_work_id("Act 2001 No 2 (L)"), "act_local_2001_2")
+        self.assertEqual([identifier_series(name) for name in ("Act 1996 No 1", "Act 1996 No 1 (P)",
+                                                                "Act 2001 No 2 (L)", "SR 2019/7", "LI 2020/3")],
+                         ["Act", "Act (P)", "Act (L)", "SR", "LI"])
+        # DLM201 is held by the public Act 2001 No 7, which is loaded. A note
+        # naming the private Act 2001 No 7 does not match it; a note naming
+        # the public Act does (DLM150, unchanged).
+        text = CITING.replace("(2002 No 1)", "(2001 No 7 (P))").replace("(1999 No 5)", "(1999 No 5 (L))")
+        citing = parse(text, "act_public_2010_3_en_2020-01-01.xml")
+        for corpus in (False, True):
+            with self.subTest(corpus=corpus), TemporaryDirectory() as tmp:
+                index = None
+                if corpus:
+                    root = Path(tmp)
+                    for name, source in (("act_public_2010_3_en_x.xml", text), ("act_public_2001_7_en_x.xml", OTHER),
+                                         ("act_public_1990_9_en_x.xml", OLD)):
+                        (root / name).write_text(source, encoding="utf-8")
+                    index = CorpusIds.build(sorted(root.glob("*.xml")), root=root)
+                    # The index's history links keep the letter too. DLM201
+                    # is linked by notes naming the public and the private
+                    # Act 2001 No 7, two instruments, so it names neither.
+                    self.assertEqual(index.history["DLM888"], "Act 1999 No 5 (L)")
+                    self.assertNotIn("DLM201", index.history)
+                lists = defect_lists([citing, self.other, self.old], corpus=index)
+                rows = {(row["target_id"], row["note_identifier"]): row["reason"]
+                        for row in lists["amendment_faults"]}
+                self.assertEqual(rows[("DLM201", "Act 2001 No 7 (P)")],
+                                 "the note names Act 2001 No 7 (P), but its link's target is in act_public_2001_7")
+                self.assertNotIn(("DLM201", "Act 2001 No 7"), rows)
+                chains = lists["amendment_chains"]
+                # DLM888 is nowhere: the local Act is named, outside the corpus.
+                self.assertEqual(chains["by_series"]["Act (L)"]["nowhere"], 1)
+                self.assertEqual(chains["by_series"]["Act (P)"]["mismatch"], 1)
+                self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 1)
+                self.assertEqual(chains["format_variants"], [])
+
+    def test_an_act_form_number_in_a_regulation_is_a_format_variant(self):
+        # Queue 06 item 5: the Radiocommunications Regulations 2001 give
+        # SR 2005/171 as "(2005 No 171)". In a regulation's note, an Act-form
+        # identifier whose link's holder is the secondary legislation of
+        # that year and number is a named format variant, not a mismatch.
+        amending = parse(OLD.replace('id="DLM300"', 'id="LMS700"').replace('"DLM301"', '"LMS701"')
+                         .replace("Old Act 1990", "Widget Amendment Regulations 2005")
+                         .replace(' date.terminated="2005-01-01"', ""),
+                         "secondary-legislation_pco-drafted_2005_171_en_2006-01-01.xml")
+        regulation = "secondary-legislation_pco-drafted_2001_70_en_2020-01-01.xml"
+
+        def lists_for(identifier: str, name: str) -> dict:
+            text = CITING.replace('href="DLM201" id="DLM155"', 'href="LMS701" id="DLM155"').replace(
+                "(2002 No 1)", identifier)
+            return defect_lists([parse(text, name), self.other, self.old, amending])
+
+        lists = lists_for("(2005 No 171)", regulation)
+        chains = lists["amendment_chains"]
+        self.assertEqual([row for row in lists["amendment_faults"] if row["target_id"] == "LMS701"], [])
+        variant, = chains["format_variants"]
+        self.assertEqual((variant["target_id"], variant["note_identifier"], variant["named_work_id"],
+                          variant["holder_work_id"]),
+                         ("LMS701", "Act 2005 No 171", "act_public_2005_171",
+                          "secondary-legislation_pco-drafted_2005_171"))
+        self.assertEqual(chains["by_series"]["Act"]["format variant"], 1)
+        self.assertEqual(chains["outcomes"][AMEND_RESOLVED], 2)
+        # In an Act's note, with another number, or with a private Act's
+        # "(P)", the same link is a mismatch.
+        holder = "secondary-legislation_pco-drafted_2005_171"
+        for identifier, name, named in (("(2005 No 171)", "act_public_2010_3_en_2020-01-01.xml", "Act 2005 No 171"),
+                                        ("(2005 No 172)", regulation, "Act 2005 No 172"),
+                                        ("(2005 No 171 (P))", regulation, "Act 2005 No 171 (P)")):
+            with self.subTest(identifier=identifier, name=name):
+                lists = lists_for(identifier, name)
+                row, = [row for row in lists["amendment_faults"] if row["target_id"] == "LMS701"]
+                self.assertEqual(row["reason"], f"the note names {named}, but its link's target is in {holder}")
+                self.assertEqual(lists["amendment_chains"]["format_variants"], [])
+        # The regulation's own series names it outright: resolved, no variant.
+        lists = lists_for("(SR 2005/171)", regulation)
+        self.assertEqual([row for row in lists["amendment_faults"] if row["target_id"] == "LMS701"], [])
+        self.assertEqual(lists["amendment_chains"]["format_variants"], [])
+        self.assertEqual(lists["amendment_chains"]["by_series"]["SR"]["resolved"], 1)
 
 
 if __name__ == "__main__":

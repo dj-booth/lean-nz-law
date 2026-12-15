@@ -77,7 +77,7 @@ Real, and kernel-checked on the synthetic fixtures:
 Real, in the report only (not Lean claims):
 
 - defined-term links (`term`): a link whose href is not a host definition of its own instrument, or whose definition is repealed or expired
-- amendment links: each history note's `amending-provision` link, resolved by id and compared with the one instrument identifier the note carries ("(2019 No 4)"). A fault is a link the note contradicts: the named instrument is loaded or in the corpus and lacks the id, or the id belongs to a different instrument
+- amendment links: each history note's `amending-provision` link, resolved by id and compared with the one instrument identifier the note carries ("(2019 No 4)"). A fault is a link the note contradicts: the named instrument is loaded or in the corpus and lacks the id, or the id belongs to a different instrument. "(2005 No 171)" in a note of secondary legislation whose link is in SR 2005/171 is a format variant, counted apart, not a fault; "(1996 No 1 (P))" is the private Act, never the public Act 1996 No 1
 - amendment chains (`nzlaw.chains`): note dates against the amending instrument's assent or signature and the version's as-at date, deleted provisions against the notes that record a deletion, and one provision's amendment dates in order
 
 Te reo parity: for Astra's pairs of a Māori run and its English run (38 instruments, 115 pairs, `results/corpus/tereo-runs.json`), `tools/tereo_parity.py` compares the labels of the two runs, never the text, and writes a `labelsMatch` Lean claim (`NzLaw/TeReo.lean`) for each pair whose labels match. Like the pilot, those modules are generated and kernel-checked outside the repository (`docs/review/tereo_lean.py`).

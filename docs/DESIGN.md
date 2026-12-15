@@ -285,11 +285,15 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
    the same label would share a context.
 
 10. **Amendment chains and te reo parity.** History notes are parsed
-    (structured elements, plus `(YYYY No N)`, `(SR YYYY/N)` or `(LI YYYY/N)`
-    when the note has it). Each note's `amending-provision` link is resolved
-    by id and compared with the instrument the note names by structure: its
-    one identifier or, with none, the one instrument whose root id a
-    `leg-title` or `citation` in the note links. Titles are never matched.
+    (structured elements, plus `(YYYY No N)`, `(YYYY No N (L))` or
+    `(YYYY No N (P))` for a local or private Act, `(SR YYYY/N)`,
+    `(LI YYYY/N)` or `(SL YYYY/N)` when the note has it). Each note's
+    `amending-provision` link is resolved by id and compared with the
+    instrument the note names by structure: its one identifier or, with
+    none, the one instrument whose root id a `leg-title` or `citation` in the
+    note links. Titles are never matched. In a note of secondary
+    legislation, `(YYYY No N)` whose link's one holder is SR YYYY/N is a
+    format variant, not a fault.
     `nzlaw.chains` also checks each note's commencement date (present; not
     before the amending instrument's assent or signature, from the corpus
     index's root dates; not after the version's as-at date), that a deleted

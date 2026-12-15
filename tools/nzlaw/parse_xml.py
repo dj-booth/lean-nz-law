@@ -286,14 +286,24 @@ YEAR_NUMBER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\)")
 # amending-leg. SL (secondary legislation) numbers replaced LI numbers in
 # 2021; 34 history links in the 25 pilot Acts carry one (AUDIT-4 item 8).
 SR_IDENTIFIER = re.compile(r"\((SR|LI|SL)\s+(\d{4})/(\d+[A-Za-z]*)\)")
+# Local and private Acts are numbered in series of their own each year:
+# "(2001 No 2 (L))", "(1996 No 1 (P))", also written "(1996 No 2(P))". The
+# letter stays in the identifier ("Act 1996 No 1 (P)"), so such a note never
+# names the public Act 1996 No 1 (queue 06 item 5). YEAR_NUMBER does not
+# match these, and the history note's year and number fields stay as they
+# were.
+LOCAL_PRIVATE_IDENTIFIER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\s*\(([LP])\)\)")
 
 
 def note_identifiers(text: str) -> list[str]:
     """The instrument identifiers a history note's text carries, in order:
-    ``Act 1986 No 114``, ``SR 2019/7``, ``SL 2024/195``. Leading zeros are
-    dropped."""
+    ``Act 1986 No 114``, ``Act 1996 No 1 (P)`` (a private Act), ``Act 2001
+    No 2 (L)`` (a local Act), ``SR 2019/7``, ``SL 2024/195``. Leading zeros
+    are dropped."""
 
     found = [f"Act {year} No {number.lstrip('0') or '0'}" for year, number in YEAR_NUMBER.findall(text)]
+    found += [f"Act {year} No {number.lstrip('0') or '0'} ({series})"
+              for year, number, series in LOCAL_PRIVATE_IDENTIFIER.findall(text)]
     found += [f"{series} {year}/{number.lstrip('0') or '0'}" for series, year, number in SR_IDENTIFIER.findall(text)]
     return list(dict.fromkeys(found))
 

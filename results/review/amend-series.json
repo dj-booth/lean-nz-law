@@ -1,0 +1,752 @@
+{
+ "note": "Structural checks of published text, not legal advice. Counts, ids and file names; no XML.",
+ "files": 8890,
+ "links": 176390,
+ "notes": {
+  "one identifier": 184306,
+  "several": 548,
+  "no identifier": 1913
+ },
+ "by_series": {
+  "Act": {
+   "links": 144110,
+   "match": 138587,
+   "format variant": 3,
+   "mismatch": 39,
+   "nowhere": 5481
+  },
+  "Act (L)": {
+   "links": 77,
+   "match": 0,
+   "format variant": 0,
+   "mismatch": 0,
+   "nowhere": 77
+  },
+  "Act (P)": {
+   "links": 78,
+   "match": 0,
+   "format variant": 0,
+   "mismatch": 3,
+   "nowhere": 75
+  },
+  "LI": {
+   "links": 9991,
+   "match": 9794,
+   "format variant": 0,
+   "mismatch": 4,
+   "nowhere": 193
+  },
+  "SL": {
+   "links": 11210,
+   "match": 11182,
+   "format variant": 0,
+   "mismatch": 7,
+   "nowhere": 21
+  },
+  "SR": {
+   "links": 9490,
+   "match": 9195,
+   "format variant": 0,
+   "mismatch": 29,
+   "nowhere": 266
+  },
+  "no identifier": {
+   "links": 1220,
+   "match": 0,
+   "format variant": 0,
+   "mismatch": 0,
+   "nowhere": 0
+  },
+  "several": {
+   "links": 214,
+   "match": 0,
+   "format variant": 0,
+   "mismatch": 0,
+   "nowhere": 0
+  }
+ },
+ "act_form_mismatches_and_variants": [
+  {
+   "file": "act_public_1930_39_en_2026-06-06.xml",
+   "note_id": "DLM208539",
+   "target_id": "DLM351265",
+   "identifier": "Act 1933 No 46",
+   "holders": [
+    "act_public_1964_27"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1945_33_en_2024-08-10.xml",
+   "note_id": "LMS983454",
+   "target_id": "LMS824042",
+   "identifier": "Act 2023 No 30",
+   "holders": [
+    "act_public_2024_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1945_33_en_2024-08-10.xml",
+   "note_id": "LMS983455",
+   "target_id": "LMS824042",
+   "identifier": "Act 2023 No 30",
+   "holders": [
+    "act_public_2024_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1945_33_en_2024-08-10.xml",
+   "note_id": "LMS983457",
+   "target_id": "LMS824042",
+   "identifier": "Act 2023 No 30",
+   "holders": [
+    "act_public_2024_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1948_40_en_2020-08-07.xml",
+   "note_id": "DLM249204",
+   "target_id": "DLM133500",
+   "identifier": "Act 2003 No 6",
+   "holders": [
+    "act_public_2002_6"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1948_69_en_1964-11-11.xml",
+   "note_id": "DLM4918255",
+   "target_id": "DLM294765",
+   "identifier": "Act 1959 No 90",
+   "holders": [
+    "act_public_1956_43"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1948_69_en_1964-11-11.xml",
+   "note_id": "DLM254467",
+   "target_id": "DLM294765",
+   "identifier": "Act 1959 No 90",
+   "holders": [
+    "act_public_1956_43"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1955_93_en_2025-09-18.xml",
+   "note_id": "LMS139558",
+   "target_id": "DLM6784038",
+   "identifier": "Act 2018 No 31",
+   "holders": [
+    "act_public_2018_32"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1956_47_en_2025-11-13.xml",
+   "note_id": "DLM4778219",
+   "target_id": "DLM439016",
+   "identifier": "Act 1976 No 130",
+   "holders": [
+    "act_public_1976_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": false
+  },
+  {
+   "file": "act_public_1956_47_en_2025-11-13.xml",
+   "note_id": "DLM4778220",
+   "target_id": "DLM439016",
+   "identifier": "Act 1976 No 130",
+   "holders": [
+    "act_public_1976_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": false
+  },
+  {
+   "file": "act_public_1956_47_en_2025-11-13.xml",
+   "note_id": "DLM4778227",
+   "target_id": "DLM439019",
+   "identifier": "Act 1976 No 130",
+   "holders": [
+    "act_public_1976_30"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": false
+  },
+  {
+   "file": "act_public_1979_136_en_1998-10-22.xml",
+   "note_id": "DLM4107041",
+   "target_id": "DLM373324",
+   "identifier": "Act 1996 No 1 (P)",
+   "holders": [
+    "act_public_1996_1"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1979_136_en_1998-10-22.xml",
+   "note_id": "DLM4107042",
+   "target_id": "DLM373324",
+   "identifier": "Act 1996 No 1 (P)",
+   "holders": [
+    "act_public_1996_1"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1979_136_en_1998-10-22.xml",
+   "note_id": "DLM4107043",
+   "target_id": "DLM373324",
+   "identifier": "Act 1996 No 1 (P)",
+   "holders": [
+    "act_public_1996_1"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1981_28_en_2021-10-28.xml",
+   "note_id": "LMS557035",
+   "target_id": "LMS268932",
+   "identifier": "Act 2020 No 7",
+   "holders": [
+    "act_public_2021_7"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1991_142_en_2026-03-31.xml",
+   "note_id": "DLM2138519",
+   "target_id": "DLM1523176",
+   "identifier": "Act 2007 No 35",
+   "holders": [
+    "act_public_2007_97"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1992_122_en_2026-10-01.xml",
+   "note_id": "DLM3832003",
+   "target_id": "DLM1160866",
+   "identifier": "Act 2011 No 22",
+   "holders": [
+    "act_public_2010_22"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1992_122_en_2026-10-01.xml",
+   "note_id": "DLM3832006",
+   "target_id": "DLM1160866",
+   "identifier": "Act 2011 No 22",
+   "holders": [
+    "act_public_2010_22"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1994_165_en_2025-11-27.xml",
+   "note_id": "LMS976287",
+   "target_id": "LMS757516",
+   "identifier": "Act 2024 No 34",
+   "holders": [
+    "act_public_2023_34"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1994_165_en_2025-11-27.xml",
+   "note_id": "LMS976651",
+   "target_id": "LMS757517",
+   "identifier": "Act 2024 No 34",
+   "holders": [
+    "act_public_2023_34"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1994_165_en_2025-11-27.xml",
+   "note_id": "LMS976666",
+   "target_id": "LMS757518",
+   "identifier": "Act 2024 No 34",
+   "holders": [
+    "act_public_2023_34"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_1994_166_en_2026-10-01.xml",
+   "note_id": "LMS1019911",
+   "target_id": "LMS844393",
+   "identifier": "Act 2025 No 11",
+   "holders": [
+    "act_public_2024_11"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2006_69_en_2026-09-23.xml",
+   "note_id": "LMS1617830",
+   "target_id": "LMS1015370",
+   "identifier": "Act 2026 No 72",
+   "holders": [
+    "act_public_2025_72"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2006_69_en_2026-09-23.xml",
+   "note_id": "LMS1617829",
+   "target_id": "LMS1015370",
+   "identifier": "Act 2026 No 72",
+   "holders": [
+    "act_public_2025_72"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2006_69_en_2026-09-23.xml",
+   "note_id": "LMS140038",
+   "target_id": "LMS113566",
+   "identifier": "Act 2018 No 48",
+   "holders": [
+    "act_public_2018_47"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2006_69_en_2026-09-23.xml",
+   "note_id": "LMS140040",
+   "target_id": "LMS113566",
+   "identifier": "Act 2018 No 48",
+   "holders": [
+    "act_public_2018_47"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2007_97_en_2026-09-04.xml",
+   "note_id": "DLM4985808",
+   "target_id": "DLM2226641",
+   "identifier": "Act 2009 No 34",
+   "holders": [
+    "act_public_2009_63"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2009_17_en_2011-05-10.xml",
+   "note_id": "DLM2609601",
+   "target_id": "DLM2475710",
+   "identifier": "Act 2009 No 17",
+   "holders": [
+    "act_public_2009_36"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": false
+  },
+  {
+   "file": "act_public_2009_35_en_2026-07-01.xml",
+   "note_id": "DLM5514913",
+   "target_id": "LMS268932",
+   "identifier": "Act 2012 No 119",
+   "holders": [
+    "act_public_2021_7"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2009_46_en_2012-12-05.xml",
+   "note_id": "DLM3104502",
+   "target_id": "DLM3094404",
+   "identifier": "Act 2010 No 93",
+   "holders": [
+    "act_public_1999_142"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2011_62_en_2026-04-01.xml",
+   "note_id": "DLM7425106",
+   "target_id": "DLM7030642",
+   "identifier": "Act 2007 No 14",
+   "holders": [
+    "act_public_2017_14"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2011_62_en_2026-04-01.xml",
+   "note_id": "DLM7425107",
+   "target_id": "DLM7030642",
+   "identifier": "Act 2007 No 14",
+   "holders": [
+    "act_public_2017_14"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2011_62_en_2026-04-01.xml",
+   "note_id": "DLM7425108",
+   "target_id": "DLM7030642",
+   "identifier": "Act 2007 No 14",
+   "holders": [
+    "act_public_2017_14"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2011_62_en_2026-04-01.xml",
+   "note_id": "DLM7425109",
+   "target_id": "DLM7030642",
+   "identifier": "Act 2007 No 14",
+   "holders": [
+    "act_public_2017_14"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2017_17_en_2026-11-02.xml",
+   "note_id": "LMS1701069",
+   "target_id": "LMS1014270",
+   "identifier": "Act 2026 No 75",
+   "holders": [
+    "act_public_2026_7"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2020_38_en_2026-10-01.xml",
+   "note_id": "LMS895618",
+   "target_id": "LMS823959",
+   "identifier": "Act 2020 No 45",
+   "holders": [
+    "act_public_2023_45"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2020_38_en_2026-10-01.xml",
+   "note_id": "LMS895617",
+   "target_id": "LMS823959",
+   "identifier": "Act 2020 No 45",
+   "holders": [
+    "act_public_2023_45"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "act_public_2020_38_en_2026-10-01.xml",
+   "note_id": "LMS895259",
+   "target_id": "LMS823959",
+   "identifier": "Act 2020 No 45",
+   "holders": [
+    "act_public_2023_45"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_1981_347_en_1991-10-01.xml",
+   "note_id": "DLM79221",
+   "target_id": "DLM247363",
+   "identifier": "Act 1991 No 30",
+   "holders": [
+    "act_public_1991_70"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2001_240_en_2026-09-04.xml",
+   "note_id": "DLM72154",
+   "target_id": "DLM334394",
+   "identifier": "Act 2005 No 171",
+   "holders": [
+    "secondary-legislation_pco-drafted_2005_171"
+   ],
+   "outcome": "format variant",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2001_240_en_2026-09-04.xml",
+   "note_id": "DLM72164",
+   "target_id": "DLM334394",
+   "identifier": "Act 2005 No 171",
+   "holders": [
+    "secondary-legislation_pco-drafted_2005_171"
+   ],
+   "outcome": "format variant",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2001_240_en_2026-09-04.xml",
+   "note_id": "DLM72187",
+   "target_id": "DLM334394",
+   "identifier": "Act 2005 No 171",
+   "holders": [
+    "secondary-legislation_pco-drafted_2005_171"
+   ],
+   "outcome": "format variant",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2001_240_en_2026-09-04.xml",
+   "note_id": "DLM72193",
+   "target_id": "DLM334394",
+   "identifier": "Act 2005 No 17",
+   "holders": [
+    "secondary-legislation_pco-drafted_2005_171"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2002_179_en_2017-08-22.xml",
+   "note_id": "DLM5445003",
+   "target_id": "DLM3360714",
+   "identifier": "Act 2013 No 81",
+   "holders": [
+    "act_public_2011_81"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2016_118_en_2018-09-15.xml",
+   "note_id": "LMS90929",
+   "target_id": "DLM4091808",
+   "identifier": "Act 2012 No 69",
+   "holders": [
+    "act_public_2013_69"
+   ],
+   "outcome": "mismatch",
+   "read_by_the_report": true
+  }
+ ],
+ "one_identifier_written_twice": {
+  "links": 8,
+  "rows": [
+   {
+    "file": "act_public_1908_81_en_2025-03-30.xml",
+    "note_id": "DLM144603",
+    "identifier": "Act 1993 No 115",
+    "written": [
+     "(1993 No 115)",
+     "(1993 No 115)"
+    ],
+    "links": 1,
+    "outcomes": [
+     "match"
+    ]
+   },
+   {
+    "file": "act_public_1948_40_en_2020-08-07.xml",
+    "note_id": "DLM248899",
+    "identifier": "Act 1988 No 48",
+    "written": [
+     "(1988 No 48)",
+     "(1988 No 48)"
+    ],
+    "links": 1,
+    "outcomes": [
+     "match"
+    ]
+   },
+   {
+    "file": "act_public_1948_40_en_2020-08-07.xml",
+    "note_id": "DLM249200",
+    "identifier": "Act 1988 No 48",
+    "written": [
+     "(1988 No 48)",
+     "(1988 No 48)"
+    ],
+    "links": 1,
+    "outcomes": [
+     "match"
+    ]
+   },
+   {
+    "file": "act_public_1948_40_en_2020-08-07.xml",
+    "note_id": "DLM249202",
+    "identifier": "Act 1988 No 48",
+    "written": [
+     "(1988 No 48)",
+     "(1988 No 48)"
+    ],
+    "links": 1,
+    "outcomes": [
+     "match"
+    ]
+   },
+   {
+    "file": "act_public_1969_38_en_2022-09-01.xml",
+    "note_id": "DLM392067",
+    "identifier": "Act 1976 No 30",
+    "written": [
+     "(1976 No 30)",
+     "(1976 No 30)"
+    ],
+    "links": 2,
+    "outcomes": [
+     "match",
+     "match"
+    ]
+   },
+   {
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "note_id": "LMS1588717",
+    "identifier": "Act 2026 No 8",
+    "written": [
+     "(2026 No 8)",
+     "(2026 No 8)"
+    ],
+    "links": 2,
+    "outcomes": [
+     "match",
+     "match"
+    ]
+   }
+  ]
+ },
+ "history_note_links_by_parser_block": {
+  "history": 174521,
+  "file refused by the parser": 853,
+  "skeleton": 611,
+  "schedule-amendments": 200,
+  "cover": 143,
+  "amend": 58,
+  "quote": 4
+ },
+ "the_report_reads": {
+  "links": 174545,
+  "in_history_notes": 174521,
+  "outside_history_notes_by_opening_tag": {
+   "notes": 24
+  },
+  "outside_history_notes_by_file": {
+   "act_public_1996_2_en_2007-09-03.xml": 1,
+   "act_public_2007_27_en_2017-06-03.xml": 2,
+   "act_public_2009_58_en_2009-12-07.xml": 1,
+   "act_public_2009_62_en_2009-12-07.xml": 2,
+   "act_public_2009_66_en_2010-04-22.xml": 1,
+   "act_public_2010_93_en_2010-07-06.xml": 1,
+   "act_public_2011_16_en_2011-07-01.xml": 1,
+   "act_public_2011_17_en_2011-07-01.xml": 1,
+   "act_public_2011_32_en_2012-08-01.xml": 1,
+   "act_public_2011_50_en_2011-07-22.xml": 1,
+   "act_public_2011_53_en_2011-07-22.xml": 1,
+   "act_public_2012_12_en_2012-02-24.xml": 1,
+   "act_public_2012_14_en_2012-02-24.xml": 1,
+   "act_public_2012_19_en_2012-02-24.xml": 1,
+   "act_public_2012_20_en_2012-02-24.xml": 1,
+   "act_public_2012_36_en_2012-07-06.xml": 1,
+   "act_public_2012_64_en_2012-08-30.xml": 1,
+   "act_public_2013_2_en_2013-02-26.xml": 1,
+   "secondary-legislation_pco-drafted_2009_214_en_2009-08-10.xml": 1,
+   "secondary-legislation_pco-drafted_2011_411_en_2011-11-14.xml": 1,
+   "secondary-legislation_pco-drafted_2011_96_en_2011-04-11.xml": 1,
+   "secondary-legislation_pco-drafted_2013_3_en_2013-02-04.xml": 1
+  },
+  "in_history_notes_by_series": {
+   "Act": {
+    "links": 143100,
+    "match": 137697,
+    "format variant": 3,
+    "mismatch": 35,
+    "nowhere": 5365
+   },
+   "Act (L)": {
+    "links": 76,
+    "match": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 76
+   },
+   "Act (P)": {
+    "links": 73,
+    "match": 0,
+    "format variant": 0,
+    "mismatch": 3,
+    "nowhere": 70
+   },
+   "LI": {
+    "links": 9783,
+    "match": 9586,
+    "format variant": 0,
+    "mismatch": 4,
+    "nowhere": 193
+   },
+   "SL": {
+    "links": 10947,
+    "match": 10919,
+    "format variant": 0,
+    "mismatch": 7,
+    "nowhere": 21
+   },
+   "SR": {
+    "links": 9126,
+    "match": 8833,
+    "format variant": 0,
+    "mismatch": 29,
+    "nowhere": 264
+   },
+   "no identifier": {
+    "links": 1212,
+    "match": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 0
+   },
+   "several": {
+    "links": 204,
+    "match": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 0
+   }
+  }
+ },
+ "walk_check": {
+  "parsed_files": 8889,
+  "files_whose_history_block_count_differs": {}
+ }
+}

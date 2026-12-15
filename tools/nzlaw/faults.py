@@ -30,7 +30,7 @@ from pathlib import Path
 
 from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
-from nzlaw.corpus import identifier_work_id, normal_work_id, work_id_of
+from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
 
 # Real PCO ids: "DLM" or "LMS" and a number without leading zeros.
 PCO_ID = re.compile(r"^(?:DLM|LMS)[1-9][0-9]*$")
@@ -1069,6 +1069,10 @@ AMENDMENT_OUTCOMES = (AMEND_RESOLVED, AMEND_UNLOADED, AMEND_NON_HOST, AMEND_CLAS
                       AMEND_UNNAMED, AMEND_UNDETERMINED, AMEND_FAULT)
 AMEND_NAMED_LACKS_ID = "dangling: the instrument the note names is {where} and carries no element with this id"
 AMEND_IDENTIFIER_MISMATCH = "the note names {named}, but its link's target is in {holder}"
+# Each link by the series of the note's one identifier ("Act", "Act (L)",
+# "Act (P)", "SR", "LI", "SL"; else "cited root" or "nothing") and what it
+# came to (queue 06 item 5, to set beside AUDIT-6's own count by series).
+SERIES_OUTCOMES = ("resolved", "format variant", "mismatch", "dangling", "nowhere", "other")
 
 
 def _work_of(instrument: dict) -> str:
@@ -1132,11 +1136,20 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     * the id's one host copy is in a different instrument from the one the
       note names.
 
+    Not a fault: a regulation's note that gives the amending regulation's
+    number in Act form, "(2005 No 171)", when the link's holder is the
+    secondary legislation of that year and number (``act_form_variant``).
+    Such a link counts as resolved and is listed under ``format_variants``.
+    A local or private Act's number keeps its "(L)" or "(P)" and so never
+    names, or matches, the public Act of that year and number.
+
     Everything else is counted by outcome and listed nowhere: resolved in a
     loaded instrument, in a corpus instrument that is not loaded, nowhere
     and the note names an instrument outside the corpus (most amending Acts
     the in-force corpus no longer holds), or nowhere and the note names no
-    single instrument. Report only: history links are not Lean claims.
+    single instrument. ``by_series`` counts every link again by the series
+    of the note's identifier. Report only: history links are not Lean
+    claims.
     """
 
     work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
@@ -1144,8 +1157,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     roots = _works_by_root(instruments, work_of, corpus)
     faults: list[dict] = []
     undetermined: list[dict] = []
+    format_variants: list[dict] = []
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
     named_by = {"identifier": 0, "cited root": 0, "nothing": 0}
+    by_series: dict[str, dict[str, int]] = {}
     links = 0
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         ident = instrument["id"]
@@ -1159,9 +1174,11 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
             # instrument its leg-title or citation hrefs give (``note_names``).
             identifier, named, evidence = note_names(ref, roots)
             named_by[evidence or "nothing"] += 1
+            series = identifier_series(identifier) if evidence == "identifier" else evidence or "nothing"
             shape = href_shape(href)
             reason = None
             holder_work = None
+            category = "other"
             if shape == "empty":
                 reason = "empty-href"
             else:
@@ -1171,10 +1188,19 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                 elif basis in {"owner", "unloaded"} and holder.get("class") in {HOST_COPY, None}:
                     holder_work = (work_of.get(holder["instrument"]) if holder.get("loaded")
                                    else normal_work_id(holder.get("work_id") or ""))
-                    if named and holder_work and holder_work != named:
+                    variant = evidence == "identifier" and act_form_variant(identifier, holder_work, work_of[ident])
+                    if named and holder_work and holder_work != named and not variant:
                         reason = AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work)
+                        category = "mismatch"
                     else:
                         outcomes[AMEND_RESOLVED if basis == "owner" else AMEND_UNLOADED] += 1
+                        category = "format variant" if variant else "resolved"
+                    if variant:
+                        format_variants.append({
+                            "instrument_id": ident, "ref_index": ref_index, "site": ref["site"],
+                            "target_id": href, "note_identifier": identifier, "named_work_id": named,
+                            "holder_work_id": holder_work,
+                        })
                 elif basis == "unloaded" and holder.get("class") == UNPARSED_COPY and named and \
                         normal_work_id(holder.get("work_id") or "") not in {"", named}:
                     outcomes[AMEND_UNDETERMINED] += 1
@@ -1190,10 +1216,15 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                     outcomes[AMEND_CLASH] += 1
                 elif named and named in loaded_works:
                     reason = AMEND_NAMED_LACKS_ID.format(where="loaded")
+                    category = "dangling"
                 elif named and corpus is not None and corpus.has_work(named):
                     reason = AMEND_NAMED_LACKS_ID.format(where="in the corpus")
+                    category = "dangling"
                 else:
                     outcomes[AMEND_NAMED_OUTSIDE if named else AMEND_UNNAMED] += 1
+                    category = "nowhere"
+            counts = by_series.setdefault(series, {name: 0 for name in SERIES_OUTCOMES})
+            counts[category] += 1
             if reason is None:
                 continue
             outcomes[AMEND_FAULT] += 1
@@ -1216,12 +1247,19 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         # How each note named its amending instrument, by structure only
         # (AUDIT-4 item 8, AUDIT-5 item 5).
         "named_by": named_by,
+        # Every link again, by the series of the note's identifier (queue 06
+        # item 5). "resolved" includes the format variants.
+        "by_series": {series: by_series[series] for series in sorted(by_series)},
         "undetermined": undetermined,
+        "format_variants": format_variants,
         "note": (
             "History-note amending-provision links, resolved by id and compared with the instrument "
             "the note names by structure: its one instrument identifier or, with none, the one "
             "instrument whose root id its leg-title or citation elements link. Titles are never "
-            "matched. Not Lean claims."
+            "matched. A regulation's note may give its amending regulation's number in Act form "
+            "(\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link "
+            "is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in "
+            "its identifier and never names the public Act of that number. Not Lean claims."
         ),
     }
     return faults, summary_row

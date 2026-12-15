@@ -264,6 +264,21 @@ def render_markdown(report: dict) -> str:
             )
         if chains.get("undetermined"):
             outcome_lines.append("")
+        for row in chains.get("format_variants", []):
+            outcome_lines.append(
+                f"- Format variant, not a fault: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: "
+                f"the note gives {row['note_identifier']} in Act form; the target is in {row['holder_work_id']}, "
+                "the secondary legislation of that year and number."
+            )
+        if chains.get("format_variants"):
+            outcome_lines.append("")
+        if chains.get("by_series"):
+            names = list(next(iter(chains["by_series"].values())))
+            outcome_lines += ["The same links by the series of the note's one identifier:", "",
+                              "| Series | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
+            outcome_lines += [f"| {series} | " + " | ".join(str(counts[name]) for name in names) + " |"
+                              for series, counts in chains["by_series"].items()]
+            outcome_lines.append("")
     checks = chains.get("chain_checks")
     if checks:
         outcome_lines.append(f"History notes read: {checks['notes']}. Chain checks, with what each could not check:")

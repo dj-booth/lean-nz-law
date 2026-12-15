@@ -48,8 +48,9 @@ from __future__ import annotations
 
 import datetime
 import re
+from pathlib import Path
 
-from nzlaw.corpus import HOST, identifier_work_id, normal_work_id
+from nzlaw.corpus import HOST, act_form_variant, identifier_work_id, normal_work_id, work_id_of
 from nzlaw.parse_xml import note_identifiers
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -508,13 +509,19 @@ class _Dates:
             for entry in corpus.files:
                 self.by_work.setdefault(normal_work_id(entry["work_id"]), entry)
 
-    def amending(self, note: dict) -> tuple[dict | None, str]:
+    def amending(self, note: dict, citing_work: str = "") -> tuple[dict | None, str]:
         """The corpus entry of the note's amending instrument, and how it was found."""
 
         identifiers = note_identifiers(note.get("raw") or "")
         if len(identifiers) > 1:
             return None, "several identifiers"
         if identifiers:
+            # A regulation's note may give its amending regulation's number
+            # in Act form, "(2005 No 171)"; the link's one host holder,
+            # SR 2005/171, shows which (``act_form_variant``, queue 06 item 5).
+            holder = self._one_host_work(note)
+            if holder and act_form_variant(identifiers[0], holder, citing_work):
+                return self.by_work.get(holder), "format variant"
             entry = self.by_work.get(identifier_work_id(identifiers[0]) or "")
             return entry, "identifier" if entry else "identifier outside the corpus"
         href = note.get("amending_provision_href")
@@ -524,6 +531,15 @@ class _Dates:
         if len(files) == 1:
             return self.by_work.get(normal_work_id(next(iter(files)))), "link holder"
         return None, "no identifier, and the link has no single corpus holder"
+
+    def _one_host_work(self, note: dict) -> str | None:
+        """The work of the one corpus file whose host copy the note's link targets."""
+
+        href = note.get("amending_provision_href")
+        if not href or self.corpus is None:
+            return None
+        works = {normal_work_id(holder["work_id"]) for holder in self.corpus.holders(href) if holder["class"] == HOST}
+        return next(iter(works)) if len(works) == 1 else None
 
 
 def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict]:
@@ -535,7 +551,8 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         "notes": 0,
         "commencement": {"dated": 0, "undated": 0},
         "assent": {"checked": 0, "before": 0, "checked_against": {"assent": 0, "signature": 0},
-                   "before_by_date": {"assent": 0, "signature": 0}, "found_by": {"identifier": 0, "link holder": 0},
+                   "before_by_date": {"assent": 0, "signature": 0},
+                   "found_by": {"identifier": 0, "format variant": 0, "link holder": 0},
                    "not_checked": {}},
         "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
                       "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
@@ -552,6 +569,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         provisions = instrument.get("provisions") or []
         base = {"instrument_id": instrument["id"], "instrument_title": instrument["title"]}
+        citing_work = normal_work_id(work_id_of(Path(instrument.get("source_path") or instrument["id"])))
         as_at = iso_date(instrument.get("date_as_at"))
         by_path: dict[tuple[str, tuple[str, ...]], list[dict]] = {}
         by_flat: dict[tuple[str, tuple[str, ...]], list[dict]] = {}
@@ -660,7 +678,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                 if not dates.dated:
                     skip(counts["assent"], "the corpus index has no dates")
                     continue
-                entry, how = dates.amending(note)
+                entry, how = dates.amending(note, citing_work)
                 if entry is None:
                     skip(counts["assent"], how)
                     continue
