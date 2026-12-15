@@ -11,7 +11,8 @@ from xml.parsers import expat
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from verify.archives import extract, revision
+from verify.archives import PINS, extract, revision
+from verify.vocabulary import Coverage
 from verify.corpus import NOTICE, dump, inputs
 
 RESULTS = ROOT / "results/astra"
@@ -90,7 +91,9 @@ class Audit:
         self.elements, self.attrs, self.pairs = set(), set(), set()
         self.links = Counter()
 
-    def scan(self, raw, name):
+    def scan(self, raw, name, coverage=None):
+        if coverage:
+            coverage.begin(name)
         stack, unknown, attrs, leaks = [], set(), set(), []
         last = first = None
 
@@ -123,17 +126,27 @@ class Audit:
             if bad and first is None:
                 first = last
             stack.append(tag)
+            if coverage:
+                coverage.start(tag, values)
+
+        def end(tag):
+            stack.pop()
+            if coverage:
+                coverage.end(tag)
 
         parser = expat.ParserCreate()
         parser.StartElementHandler = start
-        parser.EndElementHandler = lambda tag: stack.pop()
+        parser.EndElementHandler = end
         parser.Parse(raw, True)
-        if unknown or attrs:
-            return name, first, "unseen-markup", tuple(sorted(unknown)), tuple(sorted(attrs))
+        self.legacy = None
         if leaks:
             tag, key, ident = leaks[0]
-            return name, ident, "unread-href" if key == "href" else "uncovered", (tag,), (key,)
-        return None
+            self.legacy = name, ident, "unread-href" if key == "href" else "uncovered", (tag,), (key,)
+        if coverage:
+            coverage.finish(bool(unknown or attrs or leaks))
+        if unknown or attrs:
+            return name, first, "unseen-markup", tuple(sorted(unknown)), tuple(sorted(attrs))
+        return self.legacy
 
 
 def expected(tree):
@@ -157,7 +170,27 @@ def compare(actual, wanted):
         raise ValueError(f"Refusal list changed ({len(actual)} versus {len(wanted)}), first differences {delta[:3]}")
 
 
-def verify(tree, corpus, pilot, rev, sha):
+def dual(tree, strict, legacy, count, coverage):
+    compare(legacy, [LEGACY])
+    masked = {r[0] for r in strict if r[2] == "unseen-markup"}
+    archived = json.loads((tree / "results/corpus/refusals.json").read_bytes())
+    totals = dict(files_read=count, normalized=count-len(strict), refused=len(strict),
+                  refused_by_reason=Counter(r[2] for r in strict))
+    signatures = len({r[2:] for r in strict})
+    elements = Counter(k for r in strict for k in r[3])
+    attributes = Counter(k for r in strict for k in r[4])
+    if (totals != archived["summary"] or signatures != len(archived["signatures"]) or
+            elements != archived["refused_files_by_element"] or
+            attributes != archived["refused_files_by_attribute"]):
+        raise ValueError("Archive totals or vocabulary changed")
+    return dict(strict=dict(**totals, elements=len(elements), attributes=len(attributes),
+                            signatures=signatures),
+                legacy=dict(accepted=count-len(legacy), refused=len(legacy), refusals=legacy,
+                            masked=[r for r in legacy if r[0] in masked]),
+                coverage=coverage.report())
+
+
+def verify(tree, corpus, pilot, rev, sha, baseline=None, normalized=None):
     policy = tables(tree)
     audit, base = Audit(policy), Audit(policy)
     for path in sorted(pilot.glob("*.xml")):
@@ -166,9 +199,12 @@ def verify(tree, corpus, pilot, rev, sha):
     probe = Audit(policy).scan(PROBE, "mutation")
     if not probe:
         raise ValueError("Unknown href mutation accepted")
-    files, refusals = inputs(corpus), []
+    files, refusals, legacy = inputs(corpus), [], []
+    coverage = Coverage(tables(baseline), policy, normalized) if baseline else None
     for path in files:
-        row = audit.scan(path.read_bytes(), path.name)
+        row = audit.scan(path.read_bytes(), path.name, coverage)
+        if audit.legacy:
+            legacy.append(audit.legacy)
         if row:
             refusals.append(row)
     compare(refusals, expected(tree))
@@ -183,7 +219,8 @@ def verify(tree, corpus, pilot, rev, sha):
     uncovered = (audit.elements - audit.read - audit.ignore) | (audit.attrs - READ_ATTR - SKIP_ATTR)
     if uncovered:
         raise ValueError(f"Names outside the audit inventory {sorted(uncovered)}")
-    return dict(revision=rev, tree=sha, gate=bool(audit.allowed), files=len(files),
+    details = dual(tree, refusals, legacy, len(files), coverage) if coverage else {}
+    return dict(revision=rev, tree=sha, **details, gate=bool(audit.allowed), files=len(files),
                 accepted=len(files)-len(refusals), refused=len(refusals),
                 refusal_sha256=hashlib.sha256(json.dumps(sorted(refusals)).encode()).hexdigest(),
                 refusals=sorted(refusals) if len(refusals) < 10 else "See pinned results/corpus/refusals.json",
@@ -199,13 +236,18 @@ def main():
     parser.add_argument("corpus", type=Path)
     parser.add_argument("--pilot-xml", type=Path)
     parser.add_argument("--archives", type=Path)
+    parser.add_argument("--normalized", type=Path, help="existing Claude output for newly admitted files")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     rev = args.revision
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
-        sha = extract(ROOT, folder, [rev], args.archives)[rev]
-        data = verify(folder / rev[:7], args.corpus, args.pilot_xml or args.corpus.parent / "pilot/xml", rev, sha)
+        base = revision("1edf99b")
+        both = list(PINS).index(rev) >= list(PINS).index(base)
+        revisions = [rev, base] if both and rev != base else [rev]
+        sha = extract(ROOT, folder, revisions, args.archives)[rev]
+        data = verify(folder / rev[:7], args.corpus, args.pilot_xml or args.corpus.parent / "pilot/xml",
+                      rev, sha, folder / base[:7] if both else None, args.normalized)
         target = RESULTS / f"failclosed-{rev[:7]}.json"
         dump(folder / target.name, data)
         raw = (folder / target.name).read_bytes()

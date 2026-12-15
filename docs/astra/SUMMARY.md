@@ -32,6 +32,19 @@ done
 
 Append `--archives "$T"` to use the D2 layout with each required revision.
 
+### Addendum · Strict and legacy lists
+
+The [1edf99b](../../results/astra/failclosed-1edf99b.json) and [79fb26a](../../results/astra/failclosed-79fb26a.json) archives agree on all 8,890 files. The strict name gate admits 1,281 and refuses 7,609 for unseen markup in 384 signatures covering 52 element and 44 attribute names. Scanning the same inputs with the name gate off gives 8,889 predicted acceptances. The only masked refusal is the unread `quote.in` href on DLM6955623 in SR 2016/225. The test compares the complete strict list to the archive and the complete legacy list to the pinned exception, without running Claude’s corpus ingest.
+
+Below the root, unseen markup covers 242,892 IDs and **115,112** nonempty citation hrefs (41,338 intref, 60,809 extref, 12,965 leg-title). Three further intrefs lack a nonempty href. The JSON also counts history, term and page references. The union counts a site once. The 96 per-name rows include root names and overlap when ancestors share a site. Attribute keys start with `@`.
+
+All 51,609 Arbortext links in 2,025 files have a resource pair. The target digest binds filename, source link ID, kind and target ID in occurrence order. Neither revision extends the vocabulary. When a pinned extension admits files, supply the existing Claude output with `--normalized DIRECTORY`. The check requires their full ID and reference multisets and a separate reference for each Arbortext kind and target, including repeated targets. Files still refused are counted separately. No production admission has yet exercised that comparison.
+
+```sh
+python3 -B tools/verify/failclosed.py 1edf99b "$C" --pilot-xml "$P" --check
+python3 -B tools/verify/failclosed.py 79fb26a "$C" --pilot-xml "$P" --check
+```
+
 ## Claude archive reviews
 
 The [fcf050a review](REVIEW-CLAUDE-fcf050a.md) now includes E0. Five further reviews cover [1177a5c](REVIEW-CLAUDE-1177a5c.md), [82b56a1](REVIEW-CLAUDE-82b56a1.md), [53123f5](REVIEW-CLAUDE-53123f5.md), [faede67](REVIEW-CLAUDE-faede67.md) and [1edf99b](REVIEW-CLAUDE-1edf99b.md). Each records the original commit and verified tree. All five emitted identical pilot Lean. Public Bodies Leases Act Schedule 1 clause 17 changes from a live duplicate to alternatives at faede67.
