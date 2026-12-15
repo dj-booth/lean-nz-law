@@ -1,0 +1,105 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "totals": {
+    "notes": 186767,
+    "names": 185598,
+    "without_name": 1740,
+    "without_reference": 11132,
+    "history_references": 176390,
+    "undated": 254,
+    "multiple_dates": 262,
+    "date_not_comparable": 1795,
+    "date_comparisons": 21735,
+    "outside_history": 228
+  },
+  "chronology": {
+    "singleton": 149799,
+    "constant": 2208,
+    "descending": 6133,
+    "mixed": 934,
+    "ascending": 4163
+  },
+  "names": {
+    "matched by number": 15198,
+    "local or private Act": 303,
+    "missed": 1262,
+    "matched by href": 168310,
+    "title-only": 402,
+    "conflict": 123
+  },
+  "links": {
+    "matched by number": 15198,
+    "local or private Act": 303,
+    "missed": 1295,
+    "matched by href": 170379,
+    "title-only": 402,
+    "conflict": 123
+  },
+  "work_coverage": {
+    "loaded": 172637,
+    "metadata only": 13101,
+    "unresolved": 1962
+  },
+  "provisions": {
+    "metadata only": 5941,
+    "unresolved": 268,
+    "address verified": 164266,
+    "deleted, timing undetermined": 892,
+    "label conflict": 22,
+    "consolidation summary": 862,
+    "later deletion recorded": 2338,
+    "missing subdivision": 1265,
+    "unparsed address": 182,
+    "label only": 40,
+    "href only, address unparsed": 140,
+    "indirect label": 379,
+    "ambiguous provision": 12,
+    "schedule label only": 7,
+    "external document only": 4
+  },
+  "unmatched": {
+    "notes": 3375,
+    "names": {
+      "local or private Act": 303,
+      "missed": 1243,
+      "matched by number": 1577,
+      "title-only": 241,
+      "matched by href": 19,
+      "conflict": 3
+    }
+  },
+  "reconciliation": {
+    "revision": "1177a5c882de46c321f8cddf87c7941dc4caa522",
+    "sha256": "e0cc146d47b1101d27ab1b9105ae4e928726989d4f726a478cfe5379155c198e",
+    "claude": 39449,
+    "astra": 39449,
+    "outcomes": {
+      "confirmed": 39449
+    },
+    "columns": [
+      "result",
+      "href",
+      "Astra identifier",
+      "Claude identifier"
+    ],
+    "pages": [
+      "amend-links-001.json",
+      "amend-links-002.json",
+      "amend-links-003.json"
+    ],
+    "confirmed_without_unanimous_owner": 25
+  },
+  "defects": {
+    "ambiguous provision": 12,
+    "date inversion": 1254,
+    "label conflict": 22,
+    "missing subdivision": 1265,
+    "missing work": 1243,
+    "work conflict": 123
+  },
+  "defect_pages": [
+    "amend-defects-001.json",
+    "amend-defects-002.json"
+  ]
+}

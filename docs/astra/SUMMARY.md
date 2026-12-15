@@ -66,6 +66,18 @@ do
 done
 ```
 
+## E3 · Amendment chains
+
+The [history census](../../results/astra/amend.json) covers 186,767 notes, 185,598 names and 176,618 amending-provision links including 228 outside history. The [method and 20 source checks](CHAINS.md) explain the distinct denominators. The 3,375 previously unmatched notes contain 3,386 names. The earlier rule recovers 1,577 by number and 19 by href, leaving 1,243 misses, 303 local or private, 241 title-only and three conflicts.
+
+All **39,449** href and annual-identifier pairs agree with Claude. There are zero unique to either index. Twenty-five agreements lack a unanimous work in the separate owner comparison. The [defect table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. These are review candidates. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
+
+```sh
+python3 -B tools/verify/amendments.py "$C" --archives "$T" --check
+```
+
+The comparison rebuilds the 1177a5c index in temporary storage. A cached gzip index can be passed with `--index` and must match the pinned history digest. Add `--ledger /tmp/astra-history.jsonl` for all work decisions.
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.

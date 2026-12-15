@@ -380,3 +380,158 @@ def run(paths, manifest=None, stream=None):
         return dict(evidence="mechanical", totals=dict(audit.stats), unusual=dict(audit.unusual),
                     unusual_notes=dict(audit.unusual_notes), per_act=dict(audit.per_act),
                     findings=audit.findings)
+
+
+# Corpus chain checks. Keep the earlier pilot audit's event definitions stable.
+ANNUAL = re.compile(r"\((?:(\d{4}) No\.? (\d+[A-Za-z]*)(?:\s*\(([LP])\))?|"
+                    r"(SR|LI|SL) (\d{4})/(\d+[A-Za-z]*))\)")
+PINPOINT = re.compile(r"(?:(?:sections?|clauses?|regulations?|rules?|wehenga|bylaws?|s|cl|r)\.?\s+)?"
+                      r"((?:[A-Z]{1,3} )?\d+[A-Za-z]*(?:\.\d+[A-Za-z]*)*)"
+                      r"((?:\([A-Za-z0-9]+\))*)[.,]?", re.I)
+
+
+def annual_key(name):
+    """Only use an annual reference adjoining this name. Preserve local series."""
+    if name is None:
+        return None
+    m = ANNUAL.match(clean(name.tail)) or re.search(ANNUAL.pattern + "$", text(name))
+    if not m:
+        return None
+    year, number = (m[1], m[2]) if m[1] else (m[5], m[6])
+    return m[3] or ("act" if m[1] else "secondary"), year, number.lstrip("0") or "0"
+
+
+def chain_bindings(names, refs):
+    """Every name and every provision once, except an explicitly shared name."""
+    if len(names) == 1 and refs:
+        return [(names[0], ref) for ref in refs]
+    if len(names) == len(refs):
+        return list(zip(names, refs))
+    return [(n, None) for n in names] + [(None, r) for r in refs]
+
+
+def link_evidence(index, keys, name, ref):
+    annual = annual_key(name)
+    title = text(name)
+    titles = index.titles.get(folded(title), set()) if title else set()
+    numbered = keys.get(annual, set())
+    holders = index.ids.get(ref.get("href"), ()) if ref is not None else ()
+    owners = {h.work for h in holders if not h.embedded}
+    if annual and annual[0] in {"L", "P"}:
+        return ("conflict" if owners or titles else "local or private Act"), None
+    signals = [s for s in (owners, numbered, titles) if s]
+    if annual and not numbered:
+        return ("conflict" if signals else "missed"), None
+    if not signals:
+        return ("title-only" if title else "missed"), None
+    common = set.intersection(*signals)
+    if len(common) != 1:
+        return "conflict", None
+    return ("matched by href" if owners else "matched by number" if numbered else
+            "title-only"), next(iter(common))
+
+
+def note_dates(note):
+    values = [text(d) for d in note.iter("amendment-date")]
+    if not values:
+        m = re.search(r"\bon (?:the )?(?:close of )?(" + DAY + r")\b", text(note))
+        if m:
+            values = [m[1]]
+    return [str(day) for day, _ in map(parse_day, values) if day]
+
+
+def provision_address(raw):
+    match = PINPOINT.fullmatch(clean(raw))
+    if not match:
+        return None
+    return [folded(match[1]), *re.findall(r"\(([^)]+)\)", match[2])]
+
+
+def children_by_label(parent):
+    """Descend through prose wrappers but stop at a new numbered level."""
+    for child in parent:
+        if child.tag in EXCLUDED | {"notes", "history", "example", "footnote", "prov"}:
+            continue
+        if child.tag in {"subprov", "label-para", "item"} and text_parent(child):
+            yield child
+        else:
+            yield from children_by_label(child)
+
+
+def provision_check(provisions, by_id, href, raw, day):
+    """Resolve the complete visible address or return an explicit limitation."""
+    parts = provision_address(raw)
+    hits = by_id.get(href, ()) if href else ()
+    scheduled = False
+    if not hits and parts:
+        hits = provisions.get(parts[0], ())
+        if not hits:
+            hits = provisions.get(("schedule", parts[0]), ())
+            scheduled = bool(hits)
+    if not hits and provisions.get("external-document"):
+        return "external document only", None
+    if len(hits) > 1:
+        return "ambiguous provision", None
+    if not hits:
+        return ("missing provision" if parts else "unparsed address"), None
+    node, status = hits[0]
+    ident = node.get("id")
+    if parts and folded(text_parent(node)) != parts[0]:
+        return "label conflict", ident
+    for label in parts[1:] if parts else ():
+        if status in {"repealed", "revoked", "expired", "spent"}:
+            break
+        children = [c for c in children_by_label(node) if text_parent(c) == label]
+        if not children:
+            # Some citations omit the intervening subsection. Keep the
+            # indirect evidence distinct from an exact path.
+            indirect = [c for sub in children_by_label(node) for c in children_by_label(sub)
+                        if text_parent(c) == label]
+            if indirect:
+                return ("indirect label" if len(indirect) == 1 else "ambiguous provision"), ident
+            words = folded(text(node.find("prov.body")))
+            if re.search(r"amendment\(s\) incorporated|^this (?:section|clause|regulation) amended ", words):
+                return "consolidation summary", ident
+            return "missing subdivision", ident
+        if len(children) > 1:
+            return "ambiguous provision", ident
+        node = children[0]
+        status = node.get("deletion-status", status)
+    if status in {"repealed", "revoked", "expired", "spent"}:
+        for note in node.findall("./notes/history/history-note"):
+            op = folded(text(note.find("amending-operation")))
+            if (day and op.startswith(("repealed", "revoked", "expired", "spent"))
+                    and whole_address(note) in addresses(text_parent(node), "", "")
+                    and any(d > day for d in note_dates(note))):
+                return "later deletion recorded", ident
+        return "deleted, timing undetermined", ident
+    if not parts:
+        return "href only, address unparsed", ident
+    if scheduled:
+        return "schedule label only", ident
+    return ("address verified" if href and href == ident else "label only"), ident
+
+
+def amended_address(note):
+    """Include a defined term or paragraph qualifier before the operation."""
+    if note.find("amended-provision") is None:
+        return ""
+    parts = []
+    for n in note:
+        if n.tag in {"amending-operation", "amendment-date", "amending-provision", "amending-leg"}:
+            break
+        parts.extend(["".join(n.itertext()), n.tail or ""])
+    return folded("".join(parts)).rstrip(" :,")
+
+
+def monotonicity(events):
+    """Equal dates are neutral. Report changes of direction, never sort the chain."""
+    direction, turns = 0, []
+    for i, ((prior, _), (day, _)) in enumerate(zip(events, events[1:]), 1):
+        if day == prior:
+            continue
+        step = 1 if day > prior else -1
+        if direction and direction != step:
+            turns.append(i)
+        direction = step
+    return ("mixed" if turns else {0: "constant", 1: "ascending", -1: "descending"}[direction]), turns

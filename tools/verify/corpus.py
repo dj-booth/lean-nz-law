@@ -109,3 +109,15 @@ def pages(directory, name, rows, limit=900000):
     if current:
         flush()
     return files
+
+
+def compare_reports(fresh, saved, prefix):
+    """Compare one report family, including unexpected or missing pages."""
+    def members(folder):
+        return {p.name for p in folder.glob(prefix + "-*.json")} | {prefix + ".json"}
+    if members(fresh) != members(saved):
+        raise ValueError("Page set changed for " + prefix)
+    for name in sorted(members(fresh)):
+        payload = (fresh / name).read_bytes()
+        if len(payload) >= 1_000_000 or (saved / name).read_bytes() != payload:
+            raise ValueError("Changed or oversized report " + name)
