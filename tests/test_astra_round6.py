@@ -67,6 +67,16 @@ class AuditSixTests(unittest.TestCase):
                          {"no counterpart": 45, "split": 2, "live": 185, "alternatives": 2,
                           "note-mark": 144, "unlabelled": 34})
         self.assertEqual(data["net_gap"], 42)
+        lost = [r for r in live if r["outcome"] == "no counterpart"]
+        self.assertEqual(len({r["work"] for r in lost}), 18)
+        self.assertEqual(sum(len(r["positions"]) for r in lost), 93)
+        for row in live:
+            self.assertEqual(row["positions"], sorted(set(row["positions"])))
+            self.assertGreater(row["positions"][0], 0)
+            if row["outcome"] == "no counterpart":
+                self.assertEqual(row["after"], [])
+            else:
+                self.assertEqual(sorted(p for _, group in row["after"] for p in group), row["positions"])
         self.assertEqual([r["before"] for r in data["mapping"] if r["before"] != "live"], ["all-repealed"])
 
     def test_flattening_and_positive_controls(self):

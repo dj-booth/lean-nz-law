@@ -6,6 +6,8 @@ Structural checks of published text, not legal advice.
 
 The independent XML checker resolved 893 of 30,441 amendment hrefs to host provisions. Of those, 703 also matched the named Act. An ID match with no explicit title is weaker evidence. The other 29,548 hrefs are outside the loaded corpus. Zero review rows in this run cannot establish the correctness of those chains. Results are **mechanical**. No Lean proof or legal interpretation is involved.
 
+The separate [full-corpus recount](CHAINS.md#audit-6--work-conflicts) found 123 work conflicts. **59 rows have no holder**, comprising 54 mismatches and five format variants. The 58 mismatches with a holder belong to the other 64 rows.
+
 ## Checks
 
 1. Index the title of each loaded Act and the titles in the optional local JSON or JSONL manifest. Match normalized Unicode, case and whitespace. Keep absent, ambiguous, metadata-only and loaded titles separate. A missing title in this pilot cannot establish that an Act does not exist.

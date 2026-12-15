@@ -26,6 +26,10 @@ The **45 without counterparts** span 18 works and include 20 form groups, 18 sch
 
 [Row mapping](../../results/astra/review-claude-15e0550.json) · [Archive replay](SUMMARY.md#audit-6)
 
+**Join limit.** The live rows in `dup_corpus` lack usable IDs for a complete join. The 45 no-counterpart findings depend on position. Rechecking their 93 member positions against the snapshot gives 85 label-para and seven subprov elements without an ID, plus one identified prov (DLM396861) paired with an anonymous subprov. An ID-only comparison cannot independently establish these group transitions.
+
+Use `work` to find the snapshot file (the filename before `_en_`). For each number `p` in `positions`, take `list(root.iter())[p - 1]`, counting the root as 1 and including every element. Each `after` entry pairs the new kind with its member positions. An empty list means no member appeared in a new duplicate group. The archive replay checks the numbering scopes separately.
+
 ```sh
 jq '.duplicates.mapping[] | select(.outcome=="no counterpart")' results/astra/review-claude-15e0550.json
 ```

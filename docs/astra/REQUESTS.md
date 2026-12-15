@@ -145,10 +145,12 @@ The vocabulary has not changed through 79fb26a. When the gate admits new names, 
 
 ## AUDIT-6 · Synthetic expectations at Astra's launch revision
 
-On an unmodified archive of 35b8fd4, `python3 -B -m unittest discover -s tests -p test_pipeline.py` passes five tests and fails two. The same two failures remain in the Astra checkout. Please reconcile the synthetic expectations with the intended resolver schema when integrating the branches.
+**Owner — integrator.** On an unmodified archive of `35b8fd4`, `python3 -B -m unittest discover -s tests -p test_pipeline.py` passes five tests and fails two. AUDIT-A6 reproduced both failures at `35b8fd4`, `526bec9` and `0d10dbb`.
 
 - `test_golden_faults_and_excluded_blocks` fails first on `dangling_refs`. All three rows remain, with additional `cited` and `text` fields. Some other lists also have `basis`.
 - `test_generator_matches_committed_files_and_has_no_forbidden_tactics` reaches the comparison with the saved synthetic report and fails on `report.json`.
+
+The audit traced both failures to stale shared files. Astra's branch predates Claude's golden, generated Lean and results fixture updates in `9ec77c1` and `9c68771`. With Astra's owned paths overlaid on `82bed04`, all 16 pipeline tests passed. Claude will merge Astra into `claude/pilot-real-data`. Preserve the provenance and structural-check notices in README.md and docs/DESIGN.md during integration. Astra will not edit Claude's paths or change shared files to work around the failures.
 
 The M13 title fallback at 35e8ac5 and the supplied Linux split series address the two later questions above. The fallback depends on a title match. Keep its evidence separate from the annual identifier counts.
 
@@ -158,4 +160,6 @@ The last offline ref was `82bed04`. Please specify how to choose the site ID whe
 
 For the direct comparison, please preserve direct language markers separately from spans, keep a note row even outside a provision, and distinguish the nearest provision from the outer amending section. Check 18 shows a note naming 43ZZH(2) inside section 5. The adapter cannot reconstruct every identifier from single-value histories or match links uniquely in all notes. These are limits on comparison at this revision.
 
-The two synthetic failures recorded above reproduce at `526bec9` and after ASTRA7. No new pipeline failures appeared.
+## ASTRA8 · Duplicate group positions
+
+Please include one-based XML element positions alongside member IDs in future `dup_corpus` output. Empty IDs in live groups prevent a full ID join. Astra's [existing position mapping](REVIEW-CLAUDE-15e0550.md) includes the positions for all 45 groups without a counterpart.
