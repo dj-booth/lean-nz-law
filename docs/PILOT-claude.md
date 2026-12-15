@@ -4165,3 +4165,162 @@ tests, and all three fail on the code before the fix:
 
 `results/fixtures/report.json` gains the new check's text and the
 `confirmed_by` counts (link 0, title 0).
+
+### Bug 2: only a note's first amendment date was read
+
+Before this fix a note had one date: the first "d Month yyyy" in its first
+`amendment-date` element. Two things followed.
+
+- When that element held no date ("amended", "Section 9"), the note was
+  undated, even though a later `amendment-date` held one. These are the
+  audit's 4 notes.
+- A note that records several events was read as its first event only.
+  "Section 85B was inserted, as from 17 October 1960, by ... (1960 No 32)
+  and repealed, as from 1 January 1967, by ... (1966 No 39)" (Cook Islands
+  Amendment Act 1957, DLM316987) had the operation "inserted": the repeal
+  was not seen, and the note's two identifiers kept it out of every date
+  comparison ("several identifiers").
+
+The code landed in the watchdog's auto-save `21a335e` when the queue 09
+run stopped at its usage limit. This run re-checked it from a fresh
+ingest, index and report at that commit (gates below) before writing it up.
+
+**The rule now:**
+
+- **Events** (`history_events`, `tools/nzlaw/parse_xml.py`). A note with
+  more than one `amending-operation`, or more than one `amendment-date`,
+  gets a list of events. A new event begins at each `amending-operation`
+  after the first. Each event has its operation, the text of each of its
+  `amendment-date` elements, its first `amending-provision` link, its first
+  `amending-leg`, and its own text. Five corpus notes mark a date as an
+  operation ("inserted, on `<amending-operation>`5 December
+  1951`</amending-operation>`"): such an element is a date of its event, not
+  a new event. Every other note is its own single event, and its normalized
+  JSON is unchanged.
+- **Dates** (`event_dates`, `note_dates`, `tools/nzlaw/chains.py`). Every
+  `amendment-date` of every event is read. An element with no date in it is
+  skipped. With no dated element, an event's date is "on d Month yyyy" in
+  its own text, never "with effect on", as before. The note's commencement
+  date is its first event's first date. The after-version check reads the
+  note's latest date.
+- **Whose event** (`subject_events`). An event is about the provision the
+  note names when it is the first, when only "and" joins it to the one
+  before ("Section 85B was inserted, ... and repealed, ..."), or when its
+  own subject is the note's provision ("... (SR 1965/128). Section 84A was
+  repealed", "This section was repealed", "It was further amended"). A later
+  event with a subject of its own ("..., and paragraph (d) was repealed",
+  "These words were in turn substituted") is about something else. Only
+  events about the note's provision decide whether the note records a
+  deletion (and on what date) or restores the provision.
+- **Assent and signature.** Each dated event is bound to its own amending
+  instrument by bug 1's rule, from the identifiers, link and text of that
+  event. Events of one note bound to the same instrument are compared
+  once, at their earliest date. A finding row names the event compared
+  (`event`, its number) and lists all the note's dated events (`events`:
+  operation and dates).
+
+**Corpus counts, after bug 1 → after bug 2** (8,890 files; reports at
+`6094348` and `21a335e`; `docs/review/summary_diff.py` on their summaries;
+note counts from `docs/review/note_events.py`):
+
+| | After bug 1 | After bug 2 |
+|---|---:|---:|
+| history notes on provisions | 166,699 | 166,699 |
+| notes with events (by number of events: 1 / 2 / 3 / 4 / 5 / 6) | | 311 (16 / 203 / 69 / 17 / 4 / 2) |
+| &nbsp;&nbsp;of which several events, one of them undated | | 57 |
+| dated notes / undated (**commencement** rows) | 166,489 / 210 | 166,493 / 206 |
+| dated events | | 166,852 |
+| notes with more than one date | | 260 |
+| compared with the amending instrument's date | 150,731 | 150,939 |
+| &nbsp;&nbsp;confirmed by link / by title | 147,947 / 1,838 | 147,988 / 2,005 |
+| not compared: several identifiers | 509 | 408 |
+| not compared: identifier outside the corpus | 12,393 | 12,638 |
+| not compared: no identifier and no link / no single link holder | 472 / 8 | 477 / 9 |
+| not compared: same instrument as an earlier event of the note | | 5 |
+| **assent** rows / **signature** rows | 243 / 3 | 250 / 3 |
+| deletion notes | 28,305 | 28,317 |
+| &nbsp;&nbsp;named provisions deleted in the text / restored later | 22,704 / 2 | 22,709 / 4 |
+| &nbsp;&nbsp;**deletion-missing** | 24 | 25 |
+| deleted provisions recorded on them or above / elsewhere | 23,624 / 2 | 23,629 / 1 |
+| **deleted-unrecorded** (with a deletion note not read) | 548 (50) | 544 (52) |
+| findings | 1,525 | 1,525 |
+
+The 260 notes with more than one date are the 260 that the cross-review of
+Astra 35b8fd4 listed as "several dates in the note; Claude takes the first"
+(`docs/review/ASTRA-35b8fd4.md`, section 4.2).
+
+**Which rows changed** (`docs/review/chain_diff.py`, the bug 1 report
+against the bug 2 report): 8 rows leave, 8 arrive, and 3 keep their key
+with fields changed.
+
+- Leave, **commencement** (4): the audit's four notes. Each has a first
+  `amendment-date` with no date and a second with one. Adoption Act 1955
+  s 2(1) (DLM4720832: "amended", then 24 September 1965); Geneva
+  Conventions Act 1958 s 9 (DLM318067: "Section 9", then 10 July 1987);
+  Maori Community Development Act 1962 s 7 (DLM341091); Tax Administration
+  Act 1994 s 120O (DLM355331).
+- Leave, **deleted-unrecorded** (4): Cook Islands Amendment Act 1957
+  ss 83A, 84A and 85B, and Statutes Amendment Act 1945 s 78. Each note
+  inserts or amends the section and then repeals it. The repeal is read
+  now.
+- Arrive, **assent** (7). Each note has two or three events, each by its
+  own Act, so it had several identifiers and was never compared. Now each
+  event is compared with its own Act:
+  - Government Superannuation Fund Amendment Act 1969 ss 2, 5 (three
+    notes), 7 and 8 (6 rows). Each is the first event, dated before its
+    Act's assent: "as from 20 April 1972" by the Government
+    Superannuation Fund Amendment Act 1972, assented 20 October 1972.
+  - Industrial and Provident Societies Act 1908 s 20 (DLM144651), event 3:
+    words substituted "as from 1 July 1989" by the Public Finance Act 1989,
+    assented 26 July 1989.
+
+  These are retrospective commencements, like most assent rows: listed,
+  not called defects.
+- Arrive, **deletion-missing** (1): University of Otago Amendment Act 1961
+  s 2, DLM334209: "Subsection (2) was inserted by ... and repealed, as from
+  1 January 1991, by ...". The repeal is read now. In the raw XML s 2 has
+  one unlabelled subsection holding repealed definitions and no subsection
+  (2), so the row is like the 24 before it.
+- Fields changed (3):
+  - Residential Tenancies Amendment Act 1992 ss 3 and 7 (deleted-unrecorded)
+    now count a deletion note above them that is not read: "This section
+    substituted section 19(1)(b) of the principal Act. It was repealed, as
+    from 1 May 1996, ...". The repeal ("It") is read. The note's name is
+    not a label path. Reader limit.
+  - Local Government Act 2002 s 253(a), LMS1456084, "amended, on 1 July
+    2025, on 27 August 2025" (assent): the row now lists both dates. The
+    date compared is unchanged (1 July 2025, against assent on 26 August
+    2025). Which date governs is still undetermined (cross-review section
+    10a).
+
+**Tests.** `EveryEventTests` in `tests/test_chains.py` has five tests over
+notes modelled on the corpus: DLM316987 (C1), the University of Otago
+Amendment Act 1961 note DLM334259 (U1), DLM318067 (G1), a paragraph list
+with a later event of its own (P1), Cook Islands Act 1957 s 84A (K1), and a
+date marked as an operation (D1).
+
+- Four fail on the bug 1 code (`6094348`, run with a shim for the new
+  `note_dates` import; `work2` scratch). They test: event by event, each
+  event against its own Act, a dateless first element, and a later event
+  with its own subject.
+- The fifth is a control: a date marked as an operation is not a new
+  event. It passes on both.
+
+**Gates** (at `21a335e`, this run):
+
+- Fresh ingest: 8,890 read, 8,890 normalized, 0 refused; 123 s, peak
+  1,221 MB.
+- Index: content identical to the index at `88e0985` (decompressed sha256
+  equal); 125 s, peak 783 MB.
+- Report: 40 s, peak 6,413 MB. `report.json` and `report.md` are
+  byte-identical to the stopped run's bug 2 report.
+- Extract: the parser change alters no extract row. Only the header's
+  `parser_revision` changes, in shard 0. `results/extract/manifest.json`
+  carries the new hash; `extract_check.py --expect` finds 0 problems.
+- `bench_pilot.py` (the stopped run, same code): 56 modules, all rc 0, 25
+  of 25 Acts, 29,645 internal and 2,085 external claims, peak 1,675 MB. Its
+  59 Lean files are byte-identical to bug 1's bench. History notes are not
+  Lean claims.
+- Tests: 407 pass (402 after bug 1, 5 new).
+- `results/fixtures/report.json` gains the two new commencement counts
+  (`dated_events` 1, `notes_with_several_dates` 0).
