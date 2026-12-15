@@ -1227,6 +1227,16 @@ without touching numbers.
 Tests: 65/65 (63 before). The committed fixture report gains the two zero
 rows.
 
+Added after the queue-04 addendum: `test_true_lower_level_collisions_stay_live_defects`.
+It copies the shapes of three of Astra's confirmed true duplicates from
+the corpus XML: two paragraphs (jn) in one definition in the Summary
+Proceedings Act 1957 s 2(1), inserted by two different Acts; two
+paragraphs (gd) in the Family Court Act 1980 s 11(1); and two subsections
+5 in the Charities Act 2005 s 31. All three stay `live` defects. The
+controls are a (gd) used once in another subsection and a single (jm),
+which are not duplicates, and `*1` used twice at the same level, which
+is `note-mark`. Tests: 71/71.
+
 ## AUDIT-4 item 6 and the Astra note: `insertwords` stays host text
 
 No code changed. `insertwords` has always been inline text to this parser

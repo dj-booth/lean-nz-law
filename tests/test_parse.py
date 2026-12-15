@@ -778,6 +778,57 @@ class ParseTests(unittest.TestCase):
         # The wrappers are still reference targets.
         self.assertTrue({"W1", "W2"} <= {target["id"] for target in document["targets"]})
 
+    def test_true_lower_level_collisions_stay_live_defects(self):
+        # AUDIT-4 item 1 (queue-04 addendum): the note-mark and unlabelled
+        # rules must not lose the true duplicates Astra confirmed by hand.
+        # The shapes are copied from the corpus: Summary Proceedings Act
+        # 1957 s 2(1), two paragraphs (jn) in one definition, inserted by two
+        # different Acts; Family Court Act 1980 s 11(1)(gd); Charities Act
+        # 2005 s 31(5), two subsections 5. Controls: the same label once in
+        # each of two subsections, a single (jm), and a note mark used twice
+        # at the same level, which is not live.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force" xml:lang="en-NZ">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="S2"><label>2</label><prov.body>
+                  <subprov><label>1</label><para><text>In this Act,—</text>
+                    <def-para id="DEF1"><para><text><def-term id="DT1">enactment</def-term> means—</text>
+                      <label-para><label denominator="yes">jm</label><para><text>section 272 of the A Act; or</text></para></label-para>
+                      <label-para><label denominator="yes">jn</label><para><text>section 279 of the B Act; or</text></para></label-para>
+                      <label-para><label denominator="yes">jn</label><para><text>section 38C of the C Act; or</text></para></label-para>
+                    </para></def-para>
+                  </para></subprov>
+                </prov.body></prov>
+                <prov id="S11"><label>11</label><prov.body>
+                  <subprov><label>1</label><para><text>The court may—</text>
+                    <label-para><label>gd</label><para><text>make one order; or</text></para></label-para>
+                    <label-para><label>gd</label><para><text>make another order.</text></para></label-para>
+                  </para></subprov>
+                  <subprov><label>2</label><para><text>It may also—</text>
+                    <label-para><label>gd</label><para><text>adjourn.</text></para></label-para>
+                    <label-para><label>*1</label><para><text>note one</text></para></label-para>
+                    <label-para><label>*1</label><para><text>note two</text></para></label-para>
+                  </para></subprov>
+                </prov.body></prov>
+                <prov id="S31"><label>31</label><prov.body>
+                  <subprov><label>4</label><para><text>A.</text></para></subprov>
+                  <subprov><label>5</label><para><text>B.</text></para></subprov>
+                  <subprov><label>5</label><para><text>C.</text></para></subprov>
+                </prov.body></prov>
+              </body>
+            </act>
+            """
+        )
+        rows = defect_lists([document])["duplicate_labels"]
+        self.assertEqual(
+            [(row["path"], row["kind"]) for row in rows],
+            [("2/1/jn", "live"), ("11/1/gd", "live"), ("11/2/*1", "note-mark"), ("31/5", "live")],
+        )
+        self.assertNotIn("2/1/jm", {row["path"] for row in rows})
+        self.assertNotIn("11/2/gd", {row["path"] for row in rows})
+
     def test_insertwords_in_live_text_is_host_text(self):
         # AUDIT-4 item 6. In a consolidation, <insertwords> marks words a past
         # amendment inserted into live text: a reference in them is the
