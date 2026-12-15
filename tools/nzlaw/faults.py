@@ -551,7 +551,50 @@ def defect_lists(instruments: list[dict]) -> dict:
         ],
     }
     lists["summary"] = summary(lists)
+    lists["reference_counts"] = reference_counts(instruments)
     return lists
+
+
+# Reference element kinds, what each is, and whether the report checks it.
+# Counts jump whenever the rule for a reference's site changes (AUDIT-3
+# item 1: +2,272 host references from N02), so every report states its
+# host reference counts by kind next to its finding counts.
+#
+# ``pageref`` is a page-number link in a contents table, not a cross-
+# reference: all 101 in the 25 pilot Acts are empty elements in the
+# contents table of the Contract and Commercial Law Act 2017 Schedule 4,
+# each pointing at an Article heading (head4) of the reproduced
+# Convention. It is counted on its own line and is not in
+# ``host_cross_references``.
+REFERENCE_KIND_NOTES = {
+    "intref": ("cross-reference", "checked against the citing instrument's host targets"),
+    "extref": ("cross-reference", "checked when the target id is in a loaded instrument; otherwise unverified"),
+    "leg-title": ("cross-reference", "Act citation; not checked yet (AUDIT-3 item 5)"),
+    "term": ("defined-term link", "not checked yet (AUDIT-3 item 5)"),
+    "amending-provision": ("history link", "sits in history notes, never host text"),
+    "pageref": ("navigation", "page link in a contents table; not a cross-reference"),
+}
+CROSS_REFERENCE_KINDS = ("intref", "extref", "leg-title")
+
+
+def reference_counts(instruments: list[dict]) -> dict:
+    """References read, by element kind: host and all, and what each kind is."""
+
+    by_kind: dict[str, dict] = {}
+    for instrument in instruments:
+        for ref in instrument["refs"]:
+            entry = by_kind.setdefault(ref["kind"], {"host": 0, "all": 0})
+            entry["all"] += 1
+            if ref["host"]:
+                entry["host"] += 1
+    for kind, entry in by_kind.items():
+        role, checked = REFERENCE_KIND_NOTES.get(kind, ("unknown", "not checked"))
+        entry["role"] = role
+        entry["checked"] = checked
+    return {
+        "by_kind": dict(sorted(by_kind.items())),
+        "host_cross_references": sum(by_kind.get(kind, {}).get("host", 0) for kind in CROSS_REFERENCE_KINDS),
+    }
 
 
 # Lists of reference findings, and whether each is a defect finding or

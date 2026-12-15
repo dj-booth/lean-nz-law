@@ -502,6 +502,67 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(document["terminated"], "spent")
         self.assertEqual(document["provisions"][0]["status"], "live")
 
+    def test_references_outside_labelled_provisions_are_host_at_their_container(self):
+        # Review N02, AUDIT-1 A6, AUDIT-3 item 1: a reference in a schedule's
+        # empowering provision, a table cell or a heading is host text, sited
+        # at that container; one inside quoted text there is not. A pageref
+        # (a page link in a contents table) is counted on its own line, not
+        # as a cross-reference.
+        document = parse(
+            """<?xml version="1.0"?>
+            <act id="A" stage="in-force">
+              <cover><title>Tiny</title></cover>
+              <body>
+                <prov id="P1"><label>1</label>
+                  <prov.body><para><text>Text.</text></para></prov.body>
+                </prov>
+                <prov id="P2" deletion-status="repealed"><label>2</label>
+                  <prov.body/>
+                </prov>
+              </body>
+              <schedule.group>
+                <schedule id="S1">
+                  <label>1</label>
+                  <empowering-prov><citation><intref href="P2">s 2</intref></citation></empowering-prov>
+                  <heading>Things</heading>
+                  <schedule.misc>
+                    <head1 id="H1"><label>Part A</label>
+                      <para><text><citation><intref href="P1">s 1</intref></citation></text></para>
+                    </head1>
+                    <para><table id="T1"><tgroup><tbody><row>
+                      <entry><intref href="GONE">s 9</intref></entry>
+                      <entry><pageref href="H1" id="PG1"/></entry>
+                    </row></tbody></tgroup></table></para>
+                    <para quote="1"><text><intref href="QUOTED-GONE">s 8</intref></text></para>
+                  </schedule.misc>
+                </schedule>
+              </schedule.group>
+            </act>
+            """
+        )
+        sites = [(ref["kind"], ref["href"], ref["site"], ref["host"]) for ref in document["refs"]]
+        self.assertEqual(
+            sites,
+            [
+                ("intref", "P2", "sch1#empowering-prov", True),
+                ("intref", "P1", "sch1#head1", True),
+                ("intref", "GONE", "sch1#entry", True),
+                ("pageref", "H1", "sch1#entry", True),
+                ("intref", "QUOTED-GONE", "sch1#schedule.misc", False),
+            ],
+        )
+        faults = defect_lists([document])
+        self.assertEqual([(row["site"], row["target_id"]) for row in faults["repealed_provision_refs"]],
+                         [("sch1#empowering-prov", "P2")])
+        self.assertEqual([(row["site"], row["target_id"], row["reason"]) for row in faults["dangling_refs"]],
+                         [("sch1#entry", "GONE", "absent")])
+        counts = faults["reference_counts"]
+        self.assertEqual(counts["by_kind"]["intref"]["host"], 3)
+        self.assertEqual(counts["by_kind"]["intref"]["all"], 4)
+        self.assertEqual(counts["by_kind"]["pageref"]["host"], 1)
+        self.assertEqual(counts["by_kind"]["pageref"]["role"], "navigation")
+        self.assertEqual(counts["host_cross_references"], 3)
+
 
 if __name__ == "__main__":
     unittest.main()

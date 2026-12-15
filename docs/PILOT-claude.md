@@ -207,3 +207,138 @@ The log of the corpus index ends with `parsing took 172s` and
   needed.
 - Act citations (leg-title) and defined-term links are not Lean claims yet
   (AUDIT-2 item 5).
+
+## AUDIT-3 item 1: references outside labelled provisions (N02, AUDIT-1 A6)
+
+### Result
+
+The parser change from the WIP commit 5f12e50 is kept as it was. A reference
+that no labelled provision encloses is now sited at its innermost container
+(a table cell, a schedule's empowering provision, a heading, Part-level text,
+a form, the preamble), and it is host text unless a non-host block encloses
+it. Before, all of these were dropped as non-host. This commit finishes it:
+
+- **Excerpt.** `tests/golden/pco/crimes-act-1961-excerpt.xml` now keeps
+  section 4A (`LMS170475`), which Schedule 1AA's empowering provision cites
+  ("s 4A"). Section 4A sits directly under `<body>`, and the old pruning
+  script only kept cited sections inside Parts. The script is now in the repo
+  (`tests/golden/pco/make_excerpt.py`), and it fails if any cited target is
+  missing. Against the old excerpt, the only differences are section 4A's
+  label and heading and the wording of the header comment. The old scratch
+  script reproduced the committed excerpt byte for byte. The parser is
+  unchanged.
+- **Fixture.** `fixtures/synthetic/normalized/DLM-SYN-HOST.json` is
+  regenerated. Its one change is `"status": "live"` on the history-note
+  entry of `non_targets`.
+- **Counts by kind in every report.** `report.json` has a new
+  `reference_counts` block, and `report.md` has a "References read, by kind"
+  table. The block gives host and all references per element kind, what each
+  kind is, and whether it is checked. Finding counts move whenever the site
+  rule moves, so they are always stated next to these counts.
+- **Test.** `test_references_outside_labelled_provisions_are_host_at_their_container`
+  covers an empowering provision, a head1, a table cell, a pageref and a quoted
+  paragraph inside `schedule.misc`.
+
+Tests: 41/41 (40 before, plus the new test). `lake build` is green (11 jobs).
+
+### Host references by kind, 25 pilot Acts
+
+| Element | 58412a1 host | this commit host | change | all (both) |
+|---|---:|---:|---:|---:|
+| `intref` | 28,622 | 29,645 | +1,023 | 30,096 |
+| `extref` | 5,761 | 6,642 | +881 | 23,437 |
+| `leg-title` | 2,647 | 2,914 | +267 | 4,396 |
+| `pageref` | 0 | 101 | +101 | 101 |
+| `term` | 22,915 | 22,915 | 0 | 22,915 |
+| `amending-provision` | 0 | 0 | 0 | 30,441 |
+| host cross-references (intref + extref + leg-title) | 37,030 | 39,201 | +2,171 | |
+
+No reference lost host status, and no reference changed kind or href (each
+reference compared by instrument and place in `refs`). Every one of the
+29,645 host intrefs is a Lean claim, and so are 1,452 extrefs (31,097 claims).
+
+### Findings, with the counts they depend on
+
+| List | 58412a1 | this commit | Depends on |
+|---|---:|---:|---|
+| dangling | 1 | 1 | host intref 29,645 + extref 6,642 |
+| repealed provision | 241 | 276 | the same |
+| expired provision | 6 | 7 | the same |
+| type mismatch | 8 | 8 | host extref 6,642 |
+| external unverified | 4,329 (4,323 id + 6 web) | 5,190 (5,161 id + 29 web) | host extref 6,642 |
+| duplicate labels | 431 | 431 | provisions, not references |
+
+The 35 new repealed rows sit at 18 `sch#empowering-prov`, 15 `sch#head1`
+and 2 `sch#entry` sites. Split by the status of the citing site:
+
+- 20 cite from live text. These are the 15 sections listed in the Part E
+  heading of ITA Schedule 1, ITA Schedule 28's empowering provision (RD 66),
+  two ITA Schedule 51 and 52 table cells, LGA 2002 Schedule 10 (s 85(2)) and
+  Electoral Act 1993 Schedule 1 (s 14).
+- 15 cite from the empowering provision of a schedule that is itself
+  repealed. For example, Crimes Act Schedule 1 cites s 14(4), and Privacy Act
+  2020 Schedules 7 and 9 cite ss 190 and 217. The schedule and the section it
+  hangs off were repealed together.
+
+The 1 new expired row is the Official Information Act 1982 Schedule 2
+empowering provision ("s 38(5)"). The schedule and Part 6 are both expired.
+Of all 276 repealed rows, 261 cite from live sites and 15 from repealed
+ones. 6 of the 7 expired rows cite from live sites. Repealed labelled
+provisions have empty bodies in the consolidations, so no labelled site is
+repealed. The report does not yet split rows by the citing site's status
+(AUDIT-A2 addendum 2; the next commit).
+
+### Hand check: 10 of the 35 new repealed rows, against the raw XML
+
+For each row, the reference was found by its place in document order and its
+`href` matched. Its full ancestor chain was read for quote, amend and
+deletion markers. The target element was found by `id`, and its own
+`deletion-status` was read from the raw text.
+(Scratch: `work2/run4/raw_check_batch.py`.)
+
+| # | Act and site | Link → target | Target in the raw XML | Citing site | Verdict |
+|---|---|---|---|---|---|
+| 1 | ITA 2007 Sch 1, head1 "Part E" | CS 1 → DLM1512902 | `<prov deletion-status="repealed" id="DLM1512902">` CS 1 Withdrawals (subpart CS repealed too) | live | correct |
+| 2 | ITA 2007 Sch 1, head1 "Part E" | OE 7 → DLM1519200 | `<prov deletion-status="repealed">` OE 7 BETA payment of income tax | live | correct |
+| 3 | ITA 2007 Sch 15, empowering-prov | s DH 5 → LMS675456 | `<prov deletion-status="repealed">` DH 5 Key terms | Sch 15 repealed | correct, inside a repealed schedule |
+| 4 | ITA 2007 Sch 28, empowering-prov | RD 66 → DLM1520164 | `<prov deletion-status="repealed">` RD 66 Complying fund rules | live | correct |
+| 5 | ITA 2007 Sch 51, table entry | LC 9(2) → DLM1517991 | `<prov deletion-status="repealed">` LC 9 Tax credits for absentees | live | correct |
+| 6 | ITA 2007 Sch 52 Part A, table entry (in insertwords) | RD 66(3)–(7), (13) → DLM1520164 | as row 4 | live | correct |
+| 7 | LGA 2002 Sch 10, empowering-prov | 85(2) → DLM172332 | `<prov deletion-status="repealed">` 85 Use of special consultative procedure in relation to annual plan | live | correct |
+| 8 | Electoral Act 1993 Sch 1, empowering-prov | s 14 → DLM308151 | `<prov deletion-status="repealed">` 14 Proceedings of Electoral Commission | live (its clauses are repealed) | correct |
+| 9 | Crimes Act 1961 Sch 1, empowering-prov | s 14(4) → DLM328059 | `<prov deletion-status="repealed">` 14 Form of sentence in capital cases | Sch 1 repealed | correct, inside a repealed schedule |
+| 10 | Privacy Act 2020 Sch 7, empowering-prov | s 190 → LMS23664 | `<prov deletion-status="repealed">` 190 Amendments to other enactments related to this subpart | Sch 7 repealed | correct, inside a repealed schedule |
+
+10 of 10 are correct: each reference is in host text and each target is
+repealed in the XML. 3 of the 10 cite from inside a repealed schedule. They
+are true statements about the markup, but they are artefacts of a repeal
+rather than drafting slips, which is why the report should split by the
+citing site's status.
+
+### pageref
+
+`pageref` is not a cross-reference, and it is not in the host
+cross-reference count. All 101 in the pilot are empty elements
+(`<pageref href=... id=.../>`) in the third column of the contents table of
+the Contract and Commercial Law Act 2017 Schedule 4 (the Sales Convention).
+Each points at an Article heading (`head4`) of the Convention, and all 101
+resolve to live host targets in the same Act. They are page-number links in
+a table of contents. They stay on the reference list, so the counts show
+them, but the report labels them "navigation" and checks nothing about them.
+
+### Mutations
+
+`audit/mutate.py` on the Crimes Act 1961 at this commit: M1 dangling +5,
+**M2 dangling +3 (3/3; was 0/3 before N02)**, M3 repealed +10, M4 duplicate
+labels +9 (one duplicated number, see item 4), M5 +1, M6 0 (leg-title, item 5).
+M2 also gives repealed −1, because one mutated ref (Sch 1 empowering-prov
+"s 14(4)") had pointed at a repealed provision.
+
+Commands:
+
+```
+python3 tools/ingest.py ~/lean-nz-law-context/pilot/xml -o <work>/norm --classification pco
+python3 tools/report.py <work>/norm -o <work>/rep
+python3 ~/lean-nz-law-context/audit/mutate.py . ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml <work>/mut
+python3 tests/golden/pco/make_excerpt.py ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml tests/golden/pco/crimes-act-1961-excerpt.xml
+```

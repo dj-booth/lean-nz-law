@@ -83,6 +83,7 @@ def render_markdown(report: dict) -> str:
         "",
     ]
     lines.extend(_summary(report["summary"]))
+    lines.extend(_reference_counts(report["reference_counts"]))
     lines.extend(
         _section(
             "Dangling references",
@@ -178,6 +179,30 @@ def _summary(counts: dict) -> list[str]:
     for key, label in SUMMARY_ROWS:
         lines.append(f"| {label} | {counts[key]} |")
     lines.append("")
+    return lines
+
+
+def _reference_counts(counts: dict) -> list[str]:
+    """The denominators of the finding counts: references read, by kind."""
+
+    lines = [
+        "## References read, by kind",
+        "",
+        "Finding counts depend on which references are host text, so they are",
+        "stated with these counts.",
+        "",
+        "| Element | Host | All | What it is | Checked |",
+        "|---|---|---|---|---|",
+    ]
+    for kind, entry in counts["by_kind"].items():
+        lines.append(f"| `{kind}` | {entry['host']} | {entry['all']} | {entry['role']} | {entry['checked']} |")
+    lines.extend(
+        [
+            "",
+            f"Host cross-references (`intref`, `extref`, `leg-title`): {counts['host_cross_references']}.",
+            "",
+        ]
+    )
     return lines
 
 

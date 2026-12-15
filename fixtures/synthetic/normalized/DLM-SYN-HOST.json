@@ -62,7 +62,8 @@
       "block": "history",
       "host": false,
       "id": "HN-5A",
-      "kind": "history-note"
+      "kind": "history-note",
+      "status": "live"
     }
   ],
   "number": "9001",

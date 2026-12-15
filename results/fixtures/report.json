@@ -73,6 +73,29 @@
   ],
   "kind": "defect-report",
   "notice": "Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.",
+  "reference_counts": {
+    "by_kind": {
+      "amending-provision": {
+        "all": 1,
+        "checked": "sits in history notes, never host text",
+        "host": 0,
+        "role": "history link"
+      },
+      "extref": {
+        "all": 5,
+        "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
+        "host": 5,
+        "role": "cross-reference"
+      },
+      "intref": {
+        "all": 12,
+        "checked": "checked against the citing instrument's host targets",
+        "host": 7,
+        "role": "cross-reference"
+      }
+    },
+    "host_cross_references": 12
+  },
   "repealed_instrument_refs": [
     {
       "basis": "id",

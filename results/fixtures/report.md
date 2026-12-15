@@ -21,6 +21,19 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | Duplicate provision labels | 1 |
 | Duplicate ids | 0 |
 
+## References read, by kind
+
+Finding counts depend on which references are host text, so they are
+stated with these counts.
+
+| Element | Host | All | What it is | Checked |
+|---|---|---|---|---|
+| `amending-provision` | 0 | 1 | history link | sits in history notes, never host text |
+| `extref` | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
+| `intref` | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
+
+Host cross-references (`intref`, `extref`, `leg-title`): 12.
+
 ## Dangling references
 
 The reference resolves to no provision, Part, schedule, heading or other structural element in host text. The reason says what the id is: absent (nothing loaded carries it), quoted or amending text, a non-target element such as a history note, or a target in another loaded instrument.

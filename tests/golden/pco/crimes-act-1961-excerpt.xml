@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Excerpt of the Crimes Act 1961 (1961 No 43), PCO XML version as at 23 September 2026, pruned for a regression test: whole elements were removed (the sections section 1 cites keep only their label and heading), nothing was edited. Source: legislation.govt.nz (Parliamentary Counsel Office). New Zealand legislation is not subject to copyright (Copyright Act 1994, s 27). Not an official version. -->
+<!-- Excerpt of the Crimes Act 1961 (1961 No 43), PCO XML version as at 23 September 2026, pruned for a regression test: whole elements were removed (the sections that section 1 and Schedule 1AA cite keep only their label and heading), nothing was edited. Source: legislation.govt.nz (Parliamentary Counsel Office). New Zealand legislation is not subject to copyright (Copyright Act 1994, s 27). Not an official version. -->
 <act id="DLM327381" xml:lang="en-NZ" year.imprint="2026" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" date.first.valid="2007-09-18" year="1961">
  <cover id="DLM327382">
   <title>Crimes Act 1961</title>
@@ -391,6 +391,10 @@
       <amended-provision>Section 2(2)</amended-provision>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348207">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
     </history>
    </notes>
+  </prov>
+  <prov id="LMS170475" toc="yes">
+   <label denominator="yes">4A</label>
+   <heading>Transitional, savings, and related provisions</heading>
   </prov>
   <part id="DLM328021" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
    <label denominator="yes">1</label>
