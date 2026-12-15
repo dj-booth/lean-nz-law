@@ -82,6 +82,19 @@ OLD = """<?xml version="1.0"?>
   <prov id="DLM301"><label>1</label><prov.body><para><text>Gone.</text></para></prov.body></prov>
 </body></act>
 """
+# An amending Act's "Principal Act" section, shaped like the Hazardous
+# Substances and New Organisms Amendment Act 2011 s 3: its text and its
+# amends-note each cite the enactment it amends in an amending-provision.
+AMENDING = """<?xml version="1.0"?>
+<act id="DLM500" stage="in-force" act.no="16" year="2011"><cover><title>Other Amendment Act 2011</title></cover><body>
+  <prov id="DLM503"><label>3</label><heading>Principal Act</heading><prov.body><subprov><para><text>This Act
+    amends the <citation><amending-provision href="DLM200">Other Act 2001</amending-provision></citation>.</text>
+  </para></subprov></prov.body>
+  <notes><amends-note><amends-effective><authority>OIC SR 2011/194</authority><date>2011-07-01</date>
+    </amends-effective><amends-affect><citation><amending-provision href="DLM200">Other Act 2001</amending-provision>
+    </citation></amends-affect></amends-note></notes></prov>
+</body></act>
+"""
 
 
 def parse(text: str, name: str) -> dict:
@@ -181,6 +194,26 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(outcomes[AMEND_UNNAMED], 1)
         self.assertEqual(self.lists["amendment_chains"]["links"], 5)
         self.assertEqual(self.lists["summary"]["amendment_faults"], 2)
+
+    def test_an_amends_note_link_is_not_read_as_a_history_link(self):
+        # Queue 09 item 3 (AUDIT-7; queue 06 item 5's 24 links). The history
+        # block also holds amends-notes, whose amending-provision cites the
+        # enactment the instrument amends. It was read as a history note's
+        # link that names nothing, and counted as resolved.
+        amending = parse(AMENDING, "act_public_2011_16_en_2011-07-01.xml")
+        refs = [(ref["block"], ref["in_history_note"]) for ref in amending["refs"]
+                if ref["kind"] == "amending-provision"]
+        self.assertEqual(refs, [("operative", False), ("history", False)])
+        lists = defect_lists([amending, self.other])
+        chains = lists["amendment_chains"]
+        self.assertEqual((chains["links"], chains["outside_history_notes"]), (0, 1))
+        self.assertEqual(chains["named_by"], {"identifier": 0, "cited root": 0, "nothing": 0})
+        self.assertEqual(lists["amendment_faults"], [])
+        # Control: a history note's link is marked and read as before.
+        self.assertTrue(all(ref["in_history_note"] for ref in self.citing["refs"]
+                            if ref["kind"] == "amending-provision"))
+        self.assertEqual((self.lists["amendment_chains"]["links"],
+                          self.lists["amendment_chains"]["outside_history_notes"]), (5, 0))
 
     def test_amendment_link_without_its_named_instrument_is_not_a_fault(self):
         # With the named Act not loaded and no corpus index, a link to an id

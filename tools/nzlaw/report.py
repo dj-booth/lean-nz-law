@@ -254,7 +254,11 @@ def render_markdown(report: dict) -> str:
         lines.extend(_section("Duplicate provision ids", report["duplicate_ids"], _id_line))
     outcome_lines = []
     if chains.get("outcomes"):
-        outcome_lines = [f"Amendment links read: {chains['links']}.", "", "| Outcome | Links |", "|---|---|"]
+        outside = chains.get("outside_history_notes")
+        not_read = (f" Not read: {outside} in no history note (an amends-note's citation of the enactment "
+                    "the instrument amends)." if outside else "")
+        outcome_lines = [f"Amendment links read: {chains['links']}.{not_read}", "", "| Outcome | Links |",
+                         "|---|---|"]
         outcome_lines += [f"| {name} | {number} |" for name, number in chains["outcomes"].items()]
         outcome_lines.append("")
         for row in chains.get("undetermined", []):

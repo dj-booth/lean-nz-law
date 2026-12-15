@@ -1,0 +1,1056 @@
+{
+ "note": "Structural checks of published text, not legal advice. Names, ids and at most 160 characters of each note's text; no XML.",
+ "links": 24,
+ "files": 22,
+ "inside": {
+  "notes/amends-note/amends-affect/citation": 24
+ },
+ "read_as_history_links": 24,
+ "marked_in_a_history_note": {
+  "False": 24
+ },
+ "rows": [
+  {
+   "file": "act_public_1996_2_en_2007-09-03.xml",
+   "work": "act_public_1996_2",
+   "title": "Wildlife Amendment Act 1996",
+   "href": "DLM276813",
+   "link_text": "Wildlife Act 1953",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM373366",
+    "label": "6"
+   },
+   "xml_says": {
+    "amends_effective": "OIC",
+    "amends_affect": "Wildlife Act 1953"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1953_31",
+      "title": "Wildlife Act 1953",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2007_27_en_2017-06-03.xml",
+   "work": "act_public_2007_27",
+   "title": "Sentencing Amendment Act 2007",
+   "href": "DLM135341",
+   "link_text": "ss 1–4, 6(2), 7–11, 13–14, 16–44, 47–48, 49(4), 50–51, 55–58 and the Schedule",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM410234",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "OIC SR 2007/254 2007-10-01",
+    "amends_affect": "ss 1–4, 6(2), 7–11, 13–14, 16–44, 47–48, 49(4), 50–51, 55–58 and the Schedule"
+   },
+   "read_as": {
+    "references": 2,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2002_9",
+      "title": "Sentencing Act 2002",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2007_27_en_2017-06-03.xml",
+   "work": "act_public_2007_27",
+   "title": "Sentencing Amendment Act 2007",
+   "href": "DLM135341",
+   "link_text": "Sentencing Act 2002",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM410234",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "OIC",
+    "amends_affect": "Sentencing Act 2002"
+   },
+   "read_as": {
+    "references": 2,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2002_9",
+      "title": "Sentencing Act 2002",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2009_58_en_2009-12-07.xml",
+   "work": "act_public_2009_58",
+   "title": "Policing (Constable's Oaths Validation) Amendment Act 2009",
+   "href": "DLM1102100",
+   "link_text": "Policing Act 2008",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2534107",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2009-12-08",
+    "amends_affect": "Policing Act 2008"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2008_72",
+      "title": "Policing Act 2008",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2009_62_en_2009-12-07.xml",
+   "work": "act_public_2009_62",
+   "title": "Tariff Amendment Act 2009",
+   "href": "DLM136767",
+   "link_text": "Tariff Act 1988",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2584106",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2010-01-01",
+    "amends_affect": "Tariff Act 1988"
+   },
+   "read_as": {
+    "references": 2,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1988_155",
+      "title": "Tariff Act 1988",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2009_62_en_2009-12-07.xml",
+   "work": "act_public_2009_62",
+   "title": "Tariff Amendment Act 2009",
+   "href": "DLM136767",
+   "link_text": "Tariff Act 1988",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2584106",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2009-12-08",
+    "amends_affect": "Tariff Act 1988"
+   },
+   "read_as": {
+    "references": 2,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1988_155",
+      "title": "Tariff Act 1988",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2009_66_en_2010-04-22.xml",
+   "work": "act_public_2009_66",
+   "title": "Biosecurity Amendment Act 2009",
+   "href": "DLM314622",
+   "link_text": "Biosecurity Act 1993",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2307007",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "SR 2010/65 2010-04-22",
+    "amends_affect": "Biosecurity Act 1993"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1993_95",
+      "title": "Biosecurity Act 1993",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2010_93_en_2010-07-06.xml",
+   "work": "act_public_2010_93",
+   "title": "Animal Welfare Amendment Act 2010",
+   "href": "DLM49663",
+   "link_text": "Animal Welfare Act 1999",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2747707",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2010-07-07",
+    "amends_affect": "Animal Welfare Act 1999"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1999_142",
+      "title": "Animal Welfare Act 1999",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2011_16_en_2011-07-01.xml",
+   "work": "act_public_2011_16",
+   "title": "Hazardous Substances and New Organisms Amendment Act 2011",
+   "href": "DLM381221",
+   "link_text": "Hazardous Substances and New Organisms Act 1996",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3719002",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "OIC SR 2011/194 2011-07-01",
+    "amends_affect": "Hazardous Substances and New Organisms Act 1996"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1996_30",
+      "title": "Hazardous Substances and New Organisms Act 1996",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2011_17_en_2011-07-01.xml",
+   "work": "act_public_2011_17",
+   "title": "Imports and Exports (Restrictions) Amendment Act 2011",
+   "href": "DLM137587",
+   "link_text": "Imports and Exports (Restrictions) Act 1988",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3719061",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "OIC SR 2011/195 2011-07-01",
+    "amends_affect": "Imports and Exports (Restrictions) Act 1988"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1988_157",
+      "title": "Imports and Exports (Restrictions) Act 1988",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2011_32_en_2012-08-01.xml",
+   "work": "act_public_2011_32",
+   "title": "Summary Proceedings Amendment Act 2011",
+   "href": "DLM2471702",
+   "link_text": "Summary Proceedings (Vehicle Seizure) Amendment Act 2009",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3557922",
+    "label": "47"
+   },
+   "xml_says": {
+    "amends_effective": "OIC 2011/394 2012-02-13",
+    "amends_affect": "Summary Proceedings (Vehicle Seizure) Amendment Act 2009"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2009_38",
+      "title": "Summary Proceedings (Vehicle Seizure) Amendment Act 2009",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2011_50_en_2011-07-22.xml",
+   "work": "act_public_2011_50",
+   "title": "Weathertight Homes Resolution Services (Financial Assistance Package) Amendment Act 2011",
+   "href": "DLM403529",
+   "link_text": "Weathertight Homes Resolution Services Act 2006",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3389709",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2011-07-23",
+    "amends_affect": "Weathertight Homes Resolution Services Act 2006"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2006_84",
+      "title": "Weathertight Homes Resolution Services Act 2006",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2011_53_en_2011-07-22.xml",
+   "work": "act_public_2011_53",
+   "title": "Smoke-free Environments (Controls and Enforcement) Amendment Act 2011",
+   "href": "DLM427192",
+   "link_text": "Smoke-free Environments Regulations 2007",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3418554",
+    "label": "18"
+   },
+   "xml_says": {
+    "amends_effective": "2012-07-23",
+    "amends_affect": "Smoke-free Environments Regulations 2007"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": []
+   }
+  },
+  {
+   "file": "act_public_2012_12_en_2012-02-24.xml",
+   "work": "act_public_2012_12",
+   "title": "Limited Partnerships Amendment Act 2012",
+   "href": "DLM1139100",
+   "link_text": "Limited Partnerships Act 2008",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4014406",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2012-02-25",
+    "amends_affect": "Limited Partnerships Act 2008"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2008_1",
+      "title": "Limited Partnerships Act 2008",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2012_14_en_2012-02-24.xml",
+   "work": "act_public_2012_14",
+   "title": "Mutual Assistance in Criminal Matters Amendment Act 2012",
+   "href": "DLM273056",
+   "link_text": "Mutual Assistance in Criminal Matters Act 1992",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4017400",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2012-02-25",
+    "amends_affect": "Mutual Assistance in Criminal Matters Act 1992"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1992_86",
+      "title": "Mutual Assistance in Criminal Matters Act 1992",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2012_19_en_2012-02-24.xml",
+   "work": "act_public_2012_19",
+   "title": "Sugar Loaf Islands Marine Protected Area Amendment Act 2012",
+   "href": "DLM228384",
+   "link_text": "Sugar Loaf Islands Marine Protected Area Act 1991",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4015106",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2012-02-25",
+    "amends_affect": "Sugar Loaf Islands Marine Protected Area Act 1991"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1991_8",
+      "title": "Sugar Loaf Islands Marine Protected Area Act 1991",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2012_20_en_2012-02-24.xml",
+   "work": "act_public_2012_20",
+   "title": "Trade Marks Amendment Act 2012",
+   "href": "DLM164239",
+   "link_text": "Trade Marks Act 2002",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4015206",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2012-02-25",
+    "amends_affect": "Trade Marks Act 2002"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2002_49",
+      "title": "Trade Marks Act 2002",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2012_36_en_2012-07-06.xml",
+   "work": "act_public_2012_36",
+   "title": "Crown Pastoral Land (Rent for Pastoral Leases) Amendment Act 2012",
+   "href": "DLM426893",
+   "link_text": "Crown Pastoral Land Act 1998",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3404611",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "OIC SR 2012/168 2012-07-06",
+    "amends_affect": "Crown Pastoral Land Act 1998"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1998_65",
+      "title": "Crown Pastoral Land Act 1998",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2012_64_en_2012-08-30.xml",
+   "work": "act_public_2012_64",
+   "title": "Friendly Societies and Credit Unions Amendment Act 2012",
+   "href": "DLM59731",
+   "link_text": "Friendly Societies and Credit Unions Act 1982",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4444312",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2012-08-31",
+    "amends_affect": "Friendly Societies and Credit Unions Act 1982"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1982_118",
+      "title": "Friendly Societies and Credit Unions Act 1982",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "act_public_2013_2_en_2013-02-26.xml",
+   "work": "act_public_2013_2",
+   "title": "Tax Administration Amendment Act 2013",
+   "href": "DLM348342",
+   "link_text": "Tax Administration Act 1994",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM5020506",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2013-02-27",
+    "amends_affect": "Tax Administration Act 1994"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_1994_166",
+      "title": "Tax Administration Act 1994",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2009_214_en_2009-08-10.xml",
+   "work": "secondary-legislation_pco-drafted_2009_214",
+   "title": "Animal Welfare (Records and Statistics) Amendment Regulations 2009",
+   "href": "DLM1044",
+   "link_text": "Animal Welfare (Records and Statistics) Regulations 1999",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM2253116",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2009-09-10",
+    "amends_affect": "Animal Welfare (Records and Statistics) Regulations 1999"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "secondary-legislation_pco-drafted_1999_392",
+      "title": "Animal Welfare (Records and Statistics) Regulations 1999",
+      "kind": "regulation",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2011_411_en_2011-11-14.xml",
+   "work": "secondary-legislation_pco-drafted_2011_411",
+   "title": "Bail Amendment Act 2011 Commencement Order 2011",
+   "href": "DLM4057400",
+   "link_text": "Bail Amendment Act 2011",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4153512",
+    "label": "2"
+   },
+   "xml_says": {
+    "amends_effective": "2012-03-05",
+    "amends_affect": "Bail Amendment Act 2011"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2011_82",
+      "title": "Bail Amendment Act 2011",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2011_96_en_2011-04-11.xml",
+   "work": "secondary-legislation_pco-drafted_2011_96",
+   "title": "Fisheries Regulations Revocation Order 2011",
+   "href": "DLM112670",
+   "link_text": "Fisheries (Amateur Fishing) Regulations 1986",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM3643203",
+    "label": "3"
+   },
+   "xml_says": {
+    "amends_effective": "2011-05-12",
+    "amends_affect": "Fisheries (Amateur Fishing) Regulations 1986 Fisheries (Auckland and Kermadec Areas Commercial Fishing) Regulations 1986 Fisheries (Central Area Commercial Fish"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": []
+   }
+  },
+  {
+   "file": "secondary-legislation_pco-drafted_2013_3_en_2013-02-04.xml",
+   "work": "secondary-legislation_pco-drafted_2013_3",
+   "title": "Ngāti Whātua Ōrākei Claims Settlement Act Commencement Order 2013",
+   "href": "DLM4324813",
+   "link_text": "Ngāti Whātua Ōrākei Claims Settlement Act 2012",
+   "inside": [
+    "citation",
+    "amends-affect",
+    "amends-note",
+    "notes"
+   ],
+   "amends_note_id": null,
+   "notes_id": null,
+   "where": {
+    "tag": "prov",
+    "id": "DLM4992314",
+    "label": "2"
+   },
+   "xml_says": {
+    "amends_effective": "2013-02-08",
+    "amends_affect": "Ngāti Whātua Ōrākei Claims Settlement Act 2012"
+   },
+   "read_as": {
+    "references": 1,
+    "block": [
+     "history"
+    ],
+    "note_identifiers": [
+     []
+    ],
+    "in_history_note": [
+     "False"
+    ],
+    "target_held_by": [
+     {
+      "work_id": "act_public_2012_91",
+      "title": "Ngāti Whātua Ōrākei Claims Settlement Act 2012",
+      "kind": "act",
+      "class": "host"
+     }
+    ]
+   }
+  }
+ ]
+}

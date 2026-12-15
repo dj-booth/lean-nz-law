@@ -146,6 +146,7 @@
       "resolved in a loaded instrument": 0,
       "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
     },
+    "outside_history_notes": 0,
     "status": "checked",
     "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. Titles are never matched.",
     "undetermined": []

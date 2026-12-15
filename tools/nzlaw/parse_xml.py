@@ -436,6 +436,10 @@ class State:
     # instrument when one is a root id (AUDIT-5 item 5). Never titles.
     note_identifiers: tuple[str, ...] = ()
     note_cited_hrefs: tuple[str, ...] = ()
+    # Inside a history note. The history block also holds ``amends-note``,
+    # whose amending-provision cites the enactment the instrument amends,
+    # not the provision that amended it (queue 09 item 3).
+    in_history_note: bool = False
     # For the canonical extract (queue 07 item 2, docs/EXTRACT-FORMAT.md):
     # the id of the nearest enclosing element that is the root or a
     # reference target and has an id (a reference's site_id), and the id of
@@ -1396,6 +1400,7 @@ def parse_instrument(
         if link_kind == "amending-provision":
             record["note_identifiers"] = list(state.note_identifiers)
             record["note_cited_hrefs"] = list(state.note_cited_hrefs)
+            record["in_history_note"] = state.in_history_note
         refs.append(record)
         return content
 
@@ -1429,6 +1434,8 @@ def parse_instrument(
             record["note_identifiers"] = list(state.note_identifiers)
             # The note's leg-title and citation hrefs (AUDIT-5 item 5).
             record["note_cited_hrefs"] = list(state.note_cited_hrefs)
+            # False in an amends-note (queue 09 item 3).
+            record["in_history_note"] = state.in_history_note
         elif tag == "extref":
             # The leg-title hrefs of the citation around the extref: if
             # its id is nowhere, a root id here names the instrument it
@@ -1498,7 +1505,7 @@ def parse_instrument(
                 "dates": texts_of(el, "amendment-date"),
             })
             state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])),
-                            note_cited_hrefs=tuple(note_cited_hrefs(el)))
+                            note_cited_hrefs=tuple(note_cited_hrefs(el)), in_history_note=True)
             for child in list(el):
                 walk(child, state, tree_parent, stack)
             return

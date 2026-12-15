@@ -1158,6 +1158,12 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     single instrument. ``by_series`` counts every link again by the series
     of the note's identifier. Report only: history links are not Lean
     claims.
+
+    Not read: an amending-provision filed under the history block but in no
+    history note (``in_history_note`` false). Each is in an ``amends-note``,
+    and cites the enactment the instrument amends, not the provision that
+    amended it. They are counted as ``outside_history_notes`` (queue 09
+    item 3; 24 in the corpus, listed by docs/review/amends_note_links.py).
     """
 
     work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
@@ -1170,11 +1176,18 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     named_by = {"identifier": 0, "cited root": 0, "nothing": 0}
     by_series: dict[str, dict[str, int]] = {}
     links = 0
+    outside_notes = 0
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"
         for ref_index, ref in enumerate(instrument["refs"]):
             if ref["kind"] != "amending-provision" or ref.get("block") != "history":
+                continue
+            if ref.get("in_history_note") is False:
+                # An amends-note's citation of the enactment amended: not a
+                # history link (normalized JSON from before the field is read
+                # as before).
+                outside_notes += 1
                 continue
             links += 1
             href = ref["href"] or ""
@@ -1250,6 +1263,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     summary_row = {
         "status": "checked",
         "links": links,
+        # amending-provision elements in the history block but in no history
+        # note: an amends-note's citation of the enactment the instrument
+        # amends (queue 09 item 3). Not read.
+        "outside_history_notes": outside_notes,
         "findings": len(faults),
         "outcomes": outcomes,
         # How each note named its amending instrument, by structure only

@@ -625,6 +625,7 @@
       "document": null,
       "host": false,
       "href": "DLM-AMEND-4",
+      "in_history_note": true,
       "kind": "amending-provision",
       "note_cited_hrefs": [],
       "note_identifiers": [

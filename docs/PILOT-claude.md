@@ -4914,3 +4914,150 @@ counted under `instruments_without_a_notes_list`, not as having no notes
 outside provisions.
 
 `results/fixtures/report.json` and `report.md` gain the counts (1, 1, 0).
+
+### The 24 amends-note links: listed, and no longer read as history links
+
+Queue 06 item 5 ("What the report does not read", above) found 24 links
+that the amendment check read although they are in no history note. It
+recorded them and changed nothing. AUDIT-7 asks for them to be listed, and
+fixed or the reason given. They are now listed and no longer read.
+
+**What they are.** Each is an `amending-provision` inside
+`notes/amends-note/amends-affect/citation`.
+
+- PCO puts an `amends-note` on a provision of an amending Act or
+  regulation, mostly its s 3, "Principal Act". The note says what the
+  instrument amends and when that took effect.
+- `amends-effective` holds the authority and date ("OIC SR 2011/194",
+  "2011-07-01").
+- `amends-affect` cites the amended enactment ("Hazardous Substances and
+  New Organisms Act 1996").
+- The parser files `notes` and `amends-note` under the history block. So
+  the amendment check read the citation as a history note's link: the
+  provision that amended this one. It is the reverse: the enactment this
+  instrument amends.
+- The note gives no identifier, so each link was named by nothing.
+  - 22 targets are an Act's or a regulation's root id in the corpus, and
+    were counted as resolved.
+  - 2 are nowhere in the corpus.
+  - No fault arose, but the amendment counts held 24 links that are not
+    amendment history.
+
+**The list.** `docs/review/amends_note_links.py` (new) reads every corpus
+file that holds an `amends-note`. `results/review/amends-note-links.json`
+gives, for each link:
+
+- the file, its work and title;
+- the provision that holds the note;
+- the ids of the `amends-note` and its `notes` (PCO gives none);
+- what the XML says: the `amends-effective` and `amends-affect` text;
+- what the pipeline read: the reference's block, its note identifiers, its
+  `in_history_note` mark, and the corpus files that hold the linked id.
+
+There are 24 links in 22 files (18 Acts and 4 regulations, in versions
+dated 2007 to 2017):
+
+| Instrument | Provision | Links | `amends-affect` (the enactment amended) |
+|---|---|---:|---|
+| Wildlife Amendment Act 1996 | s 6 | 1 | Wildlife Act 1953 |
+| Sentencing Amendment Act 2007 | s 3 | 2 | Sentencing Act 2002 (one note lists the sections in force) |
+| Policing (Constable's Oaths Validation) Amendment Act 2009 | s 3 | 1 | Policing Act 2008 |
+| Tariff Amendment Act 2009 | s 3 | 2 | Tariff Act 1988 (two dates) |
+| Biosecurity Amendment Act 2009 | s 3 | 1 | Biosecurity Act 1993 |
+| Animal Welfare Amendment Act 2010 | s 3 | 1 | Animal Welfare Act 1999 |
+| Hazardous Substances and New Organisms Amendment Act 2011 | s 3 | 1 | Hazardous Substances and New Organisms Act 1996 |
+| Imports and Exports (Restrictions) Amendment Act 2011 | s 3 | 1 | Imports and Exports (Restrictions) Act 1988 |
+| Summary Proceedings Amendment Act 2011 | s 47 | 1 | Summary Proceedings (Vehicle Seizure) Amendment Act 2009 |
+| Weathertight Homes Resolution Services (Financial Assistance Package) Amendment Act 2011 | s 3 | 1 | Weathertight Homes Resolution Services Act 2006 |
+| Smoke-free Environments (Controls and Enforcement) Amendment Act 2011 | s 18 | 1 | Smoke-free Environments Regulations 2007 |
+| Limited Partnerships Amendment Act 2012 | s 3 | 1 | Limited Partnerships Act 2008 |
+| Mutual Assistance in Criminal Matters Amendment Act 2012 | s 3 | 1 | Mutual Assistance in Criminal Matters Act 1992 |
+| Sugar Loaf Islands Marine Protected Area Amendment Act 2012 | s 3 | 1 | Sugar Loaf Islands Marine Protected Area Act 1991 |
+| Trade Marks Amendment Act 2012 | s 3 | 1 | Trade Marks Act 2002 |
+| Crown Pastoral Land (Rent for Pastoral Leases) Amendment Act 2012 | s 3 | 1 | Crown Pastoral Land Act 1998 |
+| Friendly Societies and Credit Unions Amendment Act 2012 | s 3 | 1 | Friendly Societies and Credit Unions Act 1982 |
+| Tax Administration Amendment Act 2013 | s 3 | 1 | Tax Administration Act 1994 |
+| Animal Welfare (Records and Statistics) Amendment Regulations 2009 | r 3 | 1 | Animal Welfare (Records and Statistics) Regulations 1999 |
+| Bail Amendment Act 2011 Commencement Order 2011 | cl 2 | 1 | Bail Amendment Act 2011 |
+| Fisheries Regulations Revocation Order 2011 | cl 3 | 1 | eight sets of Fisheries regulations of 1986, one of them linked |
+| Ngāti Whātua Ōrākei Claims Settlement Act Commencement Order 2013 | cl 2 | 1 | Ngāti Whātua Ōrākei Claims Settlement Act 2012 |
+
+**The fix.**
+
+- **Parser.** Each `amending-provision` reference now records
+  `in_history_note`:
+  - true inside a `history-note`;
+  - false elsewhere: in an `amends-note`, or in host text such as "This Act
+    amends the …".
+- **Amendment check.** `amendment_links` reads only the links in a history
+  note. A link in the history block but in no history note is counted as
+  `outside_history_notes` and not read. The Markdown report says so after
+  "Amendment links read".
+- Normalized JSON written before the field existed is read as before.
+- The corpus index never held these links. Its history links come from
+  `history-note` elements only (`tools/nzlaw/corpus.py`), and the rebuilt
+  index is byte-identical to the one before the fix.
+
+Nothing in the XML is at fault: the `amends-note` is PCO's own structure
+for this, and the misreading was the pipeline's.
+
+**What moved, over the 8,890 files.** `summary_diff.py` against the
+committed summary finds only these moves, all in `amendment_chains`:
+
+| Count | Before | After |
+|---|---:|---:|
+| `links` (read) | 175,398 | 175,374 |
+| `outside_history_notes` (new) | — | 24 |
+| `named_by.nothing` | 1,450 | 1,426 |
+| `by_series.nothing.resolved` | 1,434 | 1,412 |
+| `by_series.nothing.nowhere` | 16 | 14 |
+| outcome "resolved in a loaded instrument" | 169,288 | 169,266 |
+| outcome "nowhere; the note names no single instrument" | 16 | 14 |
+
+The 22 links that resolved and the 2 that went nowhere left their counts.
+No fault count moved, because none of the 24 gave a fault.
+
+The two that point nowhere are the Smoke-free Environments (Controls and
+Enforcement) Amendment Act 2011's link to the Smoke-free Environments
+Regulations 2007, and the Fisheries Regulations Revocation Order 2011's link
+to one of the 1986 Fisheries regulations it revokes. Neither linked
+instrument is in the corpus.
+
+`in_history_note` is the only change to the normalized JSON:
+`norm_fields_diff.py` finds no other difference in any of the 8,890 files.
+The field is on 179,991 objects, and 179,450 of them are true. The false
+ones include the 24, and links in host text or schedules that the check
+never read, because their block is not "history".
+
+**Test.** `test_an_amends_note_link_is_not_read_as_a_history_link` in
+`tests/test_links.py` builds an Act whose s 3 holds two links to the same
+enactment:
+
+- one in the section's text ("This Act amends the …");
+- one in an `amends-note`.
+
+Both are marked `in_history_note` false. Neither is read as a history link
+(`links` 0, `outside_history_notes` 1), nothing is named, and there is no
+fault. The fixture instrument's history-note links are all marked true and
+are still read (5, with none outside). Without the parser and check changes
+the test fails.
+
+`results/fixtures/report.json` gains `outside_history_notes` (0), and
+`DLM-SYN-HOST.json` gains the field.
+
+### Gates
+
+- Tests: 415 pass.
+- Ingest: 8,890 files, none refused, 137 s, peak 1,315 MB.
+- Corpus index: rebuilt in 134 s (peak 782 MB). Uncompressed, it is
+  byte-identical to the item 2 index (sha256 `3033ca81…`).
+- Extract: 3,998,343 rows in 788 shards. `extract_check.py --expect` finds
+  only the expected two problems: the new parser revision, and shard 0,
+  which carries it. `totals.json` changes only in `parser_revision`.
+- Report: rc 0, 42 s, peak 6,791 MB.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts, and
+  the census is unchanged. The largest Lean process was 1,669 MB (ITA), and
+  the whole bench took 176 s. The generated Lean is byte-identical to the
+  item 2 bench.
+
+These are structural checks, not legal advice.
