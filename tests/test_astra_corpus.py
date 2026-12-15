@@ -212,3 +212,21 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(agreement["matches"][0]["id"], "s2")
         self.assertTrue(agreement["matches"][0]["scope_differs"])
         self.assertEqual((agreement["status"], authority["status"]), ("probable", "label_match"))
+
+    def test_schedule_scopes_and_explicit_alternatives(self):
+        from verify.duplicates import inspect
+        from xml.etree import ElementTree as ET
+        root = ET.fromstring('<act><schedule><head3><heading>Article 1</heading></head3>'
+                             '<prov><label>1</label></prov><head3><heading>Article 2</heading></head3>'
+                             '<prov><label>1</label></prov><head6><heading>Alternative A</heading></head6>'
+                             '<prov><label>2</label></prov><head6><heading>Alternative B</heading></head6>'
+                             '<prov><label>2</label></prov><prov><label>3</label><prov.body>[one] text'
+                             '</prov.body></prov><para>or</para><prov><label>3</label><prov.body>[two] text'
+                             '</prov.body></prov><prov><label>Clause</label><heading>A1—Title</heading>'
+                             '</prov><prov><label>Clause</label><heading>B2—Title</heading></prov>'
+                             '</schedule><body><prov><label>1</label></prov><prov><label>1</label>'
+                             '<para xml:lang="mi-NZ"/></prov></body></act>')
+        counts, rows = inspect(root)
+        self.assertEqual(counts["prov.alternatives"], 1)
+        self.assertEqual(counts["prov.possible_untagged_parallel"], 1)
+        self.assertEqual(counts["prov.within_language"], 0)
