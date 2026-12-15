@@ -1047,6 +1047,46 @@ def _work_of(instrument: dict) -> str:
     return normal_work_id(work_id_of(Path(instrument.get("source_path") or instrument["id"])))
 
 
+def _works_by_title(instruments: list[dict], work_of: dict[str, str], corpus=None) -> dict[str, str]:
+    """Folded title -> work id, for titles exactly one work carries: every
+    loaded instrument and, with ``corpus``, every corpus file that was read.
+    A title two works share names neither."""
+
+    found: dict[str, set[str]] = {}
+    for instrument in instruments:
+        if instrument.get("title"):
+            found.setdefault(fold(instrument["title"]), set()).add(work_of[instrument["id"]])
+    if corpus is not None:
+        for entry in corpus.files:
+            if entry.get("title"):
+                found.setdefault(fold(entry["title"]), set()).add(normal_work_id(entry["work_id"]))
+    return {title: next(iter(works)) for title, works in found.items() if len(works) == 1}
+
+
+def note_names(ref: dict, titles: dict[str, str]) -> tuple[str | None, str | None, str | None]:
+    """``(label, work id, evidence)``: the instrument a history note names.
+
+    The note's one instrument identifier ("(2019 No 4)", "(SL 2024/195)")
+    names it. A note with no identifier at all names the instrument its
+    one amending-leg title gives, when exactly one loaded or corpus
+    instrument has that title (case, space and diacritics folded): the
+    amending-leg element is the note's own field for the amending
+    instrument, not words in running text (AUDIT-4 item 8, M13). Several
+    identifiers, several titles, or a title no single instrument has,
+    name nothing.
+    """
+
+    identifiers = ref.get("note_identifiers") or []
+    if len(identifiers) == 1:
+        return identifiers[0], identifier_work_id(identifiers[0]), "identifier"
+    if identifiers:
+        return None, None, None
+    legs = ref.get("note_amending_legs") or []
+    if len(legs) == 1 and fold(legs[0]) in titles:
+        return legs[0], titles[fold(legs[0])], "amending-leg title"
+    return None, None, None
+
+
 def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) -> tuple[list[dict], dict]:
     """Check every history note's amending-provision link.
 
@@ -1070,9 +1110,11 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
 
     work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
     loaded_works = set(work_of.values())
+    titles = _works_by_title(instruments, work_of, corpus)
     faults: list[dict] = []
     undetermined: list[dict] = []
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
+    named_by = {"identifier": 0, "amending-leg title": 0, "nothing": 0}
     links = 0
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         ident = instrument["id"]
@@ -1082,9 +1124,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                 continue
             links += 1
             href = ref["href"] or ""
-            identifiers = ref.get("note_identifiers") or []
-            identifier = identifiers[0] if len(identifiers) == 1 else None
-            named = identifier_work_id(identifier) if identifier else None
+            # What the note names: its one identifier or, with none, its
+            # one amending-leg title (``note_names``).
+            identifier, named, evidence = note_names(ref, titles)
+            named_by[evidence or "nothing"] += 1
             shape = href_shape(href)
             reason = None
             holder_work = None
@@ -1106,7 +1149,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                     outcomes[AMEND_UNDETERMINED] += 1
                     undetermined.append({
                         "instrument_id": ident, "ref_index": ref_index, "site": ref["site"], "target_id": href,
-                        "note_identifier": identifier, "named_work_id": named,
+                        "note_identifier": identifier, "named_by": evidence, "named_work_id": named,
                         "holder_work_id": normal_work_id(holder.get("work_id") or ""),
                         "holder_kind": holder.get("kind"),
                     })
@@ -1125,7 +1168,12 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
             outcomes[AMEND_FAULT] += 1
             row = _row(ident, instrument["title"], ref["site"], "amendment-link", href, None,
                        {**ref, "ref_index": ref_index})
-            row.update(reason=reason, note_identifier=identifier, named_work_id=named)
+            row.update(reason=reason, note_identifier=identifier if evidence == "identifier" else None,
+                       named_work_id=named)
+            if evidence == "amending-leg title":
+                row["note_amending_leg"] = identifier
+            if evidence:
+                row["named_by"] = evidence
             if holder_work:
                 row["holder_work_id"] = holder_work
             faults.append(row)
@@ -1134,6 +1182,8 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         "links": links,
         "findings": len(faults),
         "outcomes": outcomes,
+        # How each note named its amending instrument (AUDIT-4 item 8).
+        "named_by": named_by,
         "undetermined": undetermined,
         "note": (
             "History-note amending-provision links, resolved by id and compared with the one "

@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.corpus import CorpusIds  # noqa: E402
+from nzlaw.corpus import CorpusIds, identifier_work_id  # noqa: E402
 from nzlaw.faults import (  # noqa: E402
     AMEND_NAMED_OUTSIDE,
     AMEND_RESOLVED,
@@ -29,7 +29,7 @@ from nzlaw.faults import (  # noqa: E402
     resolve_instrument,
     statuses_agree,
 )
-from nzlaw.parse_xml import parse_instrument  # noqa: E402
+from nzlaw.parse_xml import note_identifiers, parse_instrument  # noqa: E402
 
 # A principal Act that cites other Acts by title, uses defined terms, and
 # carries history notes.
@@ -189,6 +189,55 @@ class LinkTests(unittest.TestCase):
         reasons = {row["target_id"]: row["reason"] for row in lists["amendment_faults"]}
         self.assertEqual(reasons, {})
         self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_NAMED_OUTSIDE], 4)
+
+    def test_m13_a_note_with_no_identifier_names_its_instrument_by_its_amending_leg(self):
+        # AUDIT-4 item 8, Astra's M13 probe: the note DLM158 links DLM889
+        # "of the Mutation Act 2001" and carries no "(2001 No N)". With the
+        # Mutation Act 2001 loaded, its amending-leg title names it (one
+        # instrument has that title), and it has no element DLM889: dangling.
+        mutation = parse(OLD.replace('id="DLM300"', 'id="DLM400"').replace('"DLM301"', '"DLM401"')
+                         .replace("Old Act 1990", "Mutation Act 2001").replace(' date.terminated="2005-01-01"', ""),
+                         "act_public_2001_99_en_2020-01-01.xml")
+        lists = defect_lists([self.citing, self.other, self.old, mutation])
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM889"]
+        self.assertEqual(row["reason"],
+                         "dangling: the instrument the note names is loaded and carries no element with this id")
+        self.assertEqual((row["named_by"], row["note_amending_leg"], row["note_identifier"], row["named_work_id"]),
+                         ("amending-leg title", "Mutation Act 2001", None, "act_public_2001_99"))
+        chains = lists["amendment_chains"]
+        self.assertEqual(chains["named_by"], {"identifier": 4, "amending-leg title": 1, "nothing": 0})
+        self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 0)
+        # Control: the same note linking an element the Mutation Act has.
+        fixed = parse(CITING.replace('href="DLM889"', 'href="DLM401"'), "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([fixed, self.other, self.old, mutation])
+        self.assertNotIn("DLM401", {row["target_id"] for row in lists["amendment_faults"]})
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_RESOLVED], 2)
+        # Control: two instruments with that title name neither.
+        twin = parse(OLD.replace('id="DLM300"', 'id="DLM500"').replace('"DLM301"', '"DLM501"')
+                     .replace("Old Act 1990", "Mutation Act 2001"), "act_public_2001_98_en_2020-01-01.xml")
+        lists = defect_lists([self.citing, self.other, self.old, mutation, twin])
+        self.assertNotIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_UNNAMED], 1)
+        # A note with an identifier is named by it, whatever its title says.
+        self.assertEqual(lists["amendment_chains"]["named_by"]["identifier"], 4)
+
+    def test_sl_identifiers_name_secondary_legislation(self):
+        # Since 2021 secondary legislation is numbered "SL 2024/195"; 34
+        # pilot history links carry only such an identifier.
+        self.assertEqual(note_identifiers("by clause 4 of the Public Finance (Pacific Co-operation Foundation) "
+                                          "Order 2024 (SL 2024/195)."), ["SL 2024/195"])
+        self.assertEqual(identifier_work_id("SL 2025/260"), "secondary-legislation_pco-drafted_2025_260")
+        order = parse(OLD.replace('id="DLM300"', 'id="LMS600"').replace('"DLM301"', '"LMS601"')
+                      .replace("Old Act 1990", "Widget Order 2024").replace(' date.terminated="2005-01-01"', ""),
+                      "secondary-legislation_pco-drafted_2024_195_en_2025-01-01.xml")
+        citing = parse(CITING.replace("(2001 No 7).</history-note>\n      <history-note id=\"DLM152\">",
+                                      "(SL 2024/195).</history-note>\n      <history-note id=\"DLM152\">"),
+                       "act_public_2010_3_en_2020-01-01.xml")
+        lists = defect_lists([citing, self.other, self.old, order])
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM201"
+                and row["note_identifier"] == "SL 2024/195"]
+        self.assertEqual(row["reason"],
+                         "the note names SL 2024/195, but its link's target is in act_public_2001_7")
 
 
 if __name__ == "__main__":

@@ -1503,3 +1503,85 @@ out of the live-site host count (3 of 4) and of the live-site
 repealed-provision count (1 of 2). The fixture report gains the new
 columns; its counts are the same both ways, since no fixture reference
 cites from repealed text. Tests: 70/70.
+
+## AUDIT-4 item 8: Act citations (M6), defined-term links (M12), amendment links (M13)
+
+### Where they stood
+
+The three features went in at 1177a5c (AUDIT-3 item 5, above). Astra's
+review of c88297e and fcf050a counted M6, M12 and M13 as misses ("no
+whole-Act signal", "no term signal", "no amendment signal"). Both trees
+are older than 1177a5c, so they had none of the three features.
+
+Astra's mutation runner as at 8600dd4 (`tools/mutation/run.py`, the Crimes
+Act with its control Act "Mutation Act 2001"), run from a scratch script
+against this tree before this item: M6 caught (external unverified +1),
+M12 caught (defined-term faults +1), and M13 missed. The M13 probe's
+history note links the control Act "by section 1 of the Mutation Act
+2001" with an `amending-leg` but no "(2001 No N)" identifier, and the
+check named the amending instrument only by an identifier.
+
+### What changed
+
+- **SL identifiers.** Secondary legislation made since 2021 is numbered
+  "(SL 2024/195)". The parser read "(SR …)" and "(LI …)" but not "(SL …)",
+  so 34 history links in the 25 pilot Acts had no identifier. They now
+  have one. `identifier_work_id` maps "SL 2025/260" to the manifest's
+  `secondary-legislation_pco-drafted_2025_260`, the same pattern as SR and
+  LI. The corpus index reads them too: its history links rise from 39,449
+  to 43,324.
+- **A note with no identifier is named by its amending-leg title.** Each
+  amending-provision link now carries `note_amending_legs`, the titles of
+  its note's `amending-leg` elements. When the note has no identifier at
+  all and exactly one amending-leg title, that title names the amending
+  instrument if exactly one loaded instrument or corpus file has it (case,
+  spacing and diacritics folded). The `amending-leg` element is the
+  note's own field for the amending instrument, not words in running
+  text. A note with several identifiers, several titles or a title that
+  two instruments share names nothing, as before. Fault rows say how the
+  instrument was named (`named_by`: `identifier` or `amending-leg title`),
+  and `amendment_chains.named_by` counts the links each way.
+
+### 25 pilot Acts
+
+Re-ingested, and reported with the rebuilt corpus index:
+
+| History links | Count |
+|---|---:|
+| named by one identifier | 30,176 (34 of them by an SL identifier, new) |
+| named by the amending-leg title (no identifier) | 8 (new) |
+| naming nothing | 187 (186 notes with neither, e.g. "by section 53(a)." within the same Act; 1 title no single instrument has) |
+| **all** | **30,371** |
+
+The amendment outcomes and the 7 amendment faults are unchanged: each of
+the 42 newly named links resolves to the instrument its note names. The
+fault rows gain `named_by`. No other list changed. The new history links
+in the index name none of the 736 nowhere extref ids (still 4 named, 732
+unresolved).
+
+### Astra's probes
+
+| Run against this tree | Caught |
+|---|---:|
+| `run.py` at 8600dd4, M1 to M14 (Crimes Act, live mutations) | 14 / 14 (M13: amendment faults +1) |
+| `review.py` probes, M15 to M34 (as at 9a9b678; M20, M21, M33 fixed under item 4) | 20 / 20 |
+
+So all 34 of Astra's original expectations are now met (28 of 34 at
+fcf050a).
+
+### Tests
+
+- `test_m13_a_note_with_no_identifier_names_its_instrument_by_its_amending_leg`:
+  with "Mutation Act 2001" loaded, the note's link to an id it lacks is a
+  dangling fault named by the amending-leg title. Controls: a link to an
+  element the Act has resolves; with two instruments of that title,
+  nothing is named and nothing is a fault; notes with identifiers are
+  named by them.
+- `test_sl_identifiers_name_secondary_legislation`: "(SL 2024/195)" is
+  read, maps to its manifest work id, and a link whose target is in
+  another Act is an identifier mismatch.
+
+Both fail on the code before this item. Tests: 73/73. The synthetic
+fixture's normalized JSON gains `note_amending_legs` on its one
+amending-provision link, and the fixture report gains `named_by`. `Gen/*`
+is unchanged: history links are not Lean claims.

@@ -568,6 +568,9 @@
       "host": false,
       "href": "DLM-AMEND-4",
       "kind": "amending-provision",
+      "note_amending_legs": [
+        "Synthetic Amendment Act 2021 (2021 No 12)"
+      ],
       "note_identifiers": [
         "Act 2021 No 12"
       ],

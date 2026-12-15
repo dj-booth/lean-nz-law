@@ -246,13 +246,16 @@ TREE_TAGS = LABELLED | {
 
 YEAR_NUMBER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\)")
 # Instrument identifiers in a history note: "(1986 No 114)", "(SR 2019/7)",
-# "(LI 2021/12)". The note's structure puts one after its amending-leg.
-SR_IDENTIFIER = re.compile(r"\((SR|LI)\s+(\d{4})/(\d+[A-Za-z]*)\)")
+# "(LI 2021/12)", "(SL 2024/195)". The note's structure puts one after its
+# amending-leg. SL (secondary legislation) numbers replaced LI numbers in
+# 2021; 34 history links in the 25 pilot Acts carry one (AUDIT-4 item 8).
+SR_IDENTIFIER = re.compile(r"\((SR|LI|SL)\s+(\d{4})/(\d+[A-Za-z]*)\)")
 
 
 def note_identifiers(text: str) -> list[str]:
     """The instrument identifiers a history note's text carries, in order:
-    ``Act 1986 No 114``, ``SR 2019/7``. Leading zeros are dropped."""
+    ``Act 1986 No 114``, ``SR 2019/7``, ``SL 2024/195``. Leading zeros are
+    dropped."""
 
     found = [f"Act {year} No {number.lstrip('0') or '0'}" for year, number in YEAR_NUMBER.findall(text)]
     found += [f"{series} {year}/{number.lstrip('0') or '0'}" for series, year, number in SR_IDENTIFIER.findall(text)]
@@ -321,8 +324,11 @@ class State:
     container_id: str | None = None
     # Inside a history note: the instrument identifiers the note carries
     # ("Act 2019 No 4"), so its amending-provision link can be checked
-    # against the instrument the note names (AUDIT-3 item 5, M13).
+    # against the instrument the note names (AUDIT-3 item 5, M13); and the
+    # titles its amending-leg elements give, for a note with no identifier
+    # (AUDIT-4 item 8).
     note_identifiers: tuple[str, ...] = ()
+    note_amending_legs: tuple[str, ...] = ()
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -809,6 +815,9 @@ def parse_instrument(
             # The identifiers of the enclosing history note, e.g. "Act 2019
             # No 4": structure, not citation words (AUDIT-3 item 5, M13).
             record["note_identifiers"] = list(state.note_identifiers)
+            # The note's amending-leg titles: the element that names the
+            # amending instrument (AUDIT-4 item 8).
+            record["note_amending_legs"] = list(state.note_amending_legs)
         refs.append(record)
 
     def walk(el: ET.Element, state: State, tree_parent: list[dict], stack: list[dict]) -> None:
@@ -840,7 +849,9 @@ def parse_instrument(
             host_rec = nearest_host(stack)
             if host_rec is not None:
                 host_rec["history"].append(note)
-            state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])))
+            legs = [collapse("".join(node.itertext())) for node in el.iter() if local(node.tag) == "amending-leg"]
+            state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])),
+                            note_amending_legs=tuple(dict.fromkeys(leg for leg in legs if leg)))
             for child in list(el):
                 walk(child, state, tree_parent, stack)
             return

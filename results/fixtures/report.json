@@ -2,6 +2,11 @@
   "amendment_chains": {
     "findings": 0,
     "links": 1,
+    "named_by": {
+      "amending-leg title": 0,
+      "identifier": 1,
+      "nothing": 0
+    },
     "note": "History-note amending-provision links, resolved by id and compared with the one instrument identifier the note carries. Not Lean claims.",
     "outcomes": {
       "fault": 0,

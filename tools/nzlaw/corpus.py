@@ -71,12 +71,14 @@ def normal_work_id(work_id: str) -> str:
 
 def identifier_work_id(identifier: str) -> str | None:
     """The manifest work id an identifier would have: ``Act 1993 No 126`` ->
-    ``act_public_1993_126``; ``SR 2019/7`` -> ``secondary-legislation_pco-drafted_2019_7``."""
+    ``act_public_1993_126``; ``SR 2019/7`` -> ``secondary-legislation_pco-drafted_2019_7``
+    (LI and SL numbers likewise: ``SL 2025/260`` is the manifest's
+    ``secondary-legislation_pco-drafted_2025_260``)."""
 
     match = re.fullmatch(r"Act (\d{4}) No (\S+)", identifier)
     if match:
         return normal_work_id(f"act_public_{match.group(1)}_{match.group(2)}")
-    match = re.fullmatch(r"(?:SR|LI) (\d{4})/(\S+)", identifier)
+    match = re.fullmatch(r"(?:SR|LI|SL) (\d{4})/(\S+)", identifier)
     if match:
         return normal_work_id(f"secondary-legislation_pco-drafted_{match.group(1)}_{match.group(2)}")
     return None
