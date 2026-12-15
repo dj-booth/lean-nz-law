@@ -623,10 +623,12 @@ The groups AUDIT-A2 hand-checked:
 This item did not triage the 412 live rows. Astra's review of this commit
 did (codex/astra-tooling `docs/astra/REVIEW-CLAUDE-fcf050a.md`,
 "Classification of live rows"; `results/astra/review-claude-fcf050a.json`,
-`duplicates.causes`), and this report uses its classes. Each row gets the
-first class that matches, in this order:
+`duplicates.causes`), and this report uses its classes. The classes are
+of the live rows at c88297e. Queue 06 item 4 (below) maps those rows to
+the later kinds. Each row gets the first class that matches, in this
+order:
 
-| Class | Rows | Files |
+| Class (live rows at c88297e) | Rows at c88297e | Files at c88297e |
 |---|---:|---:|
 | note-mark: the label begins with an asterisk or dagger, or is a checkbox, bullet or dash used alone | 148 | 33 |
 | form: any member is in a form | 74 | 18 |
@@ -634,7 +636,7 @@ first class that matches, in this order:
 | schedule: any member is in a schedule | 95 | 36 |
 | body: every member is in the body | 44 | 28 |
 | other | 7 | 2 |
-| **total** | **412** | |
+| **total, at c88297e** | **412** | |
 
 AUDIT-4 item 1 below puts the same note-mark predicate in the code. A
 class says where a pattern is. It does not decide whether a number is
@@ -658,8 +660,9 @@ The first command runs this item's code (c88297e) over the corpus: 1,134
 rows, 412 live in 112 files, as above. The second gives the whole
 withdrawn split back (155 in 37 files with a "note-mark label", 90 in 34
 in the body, 87 in 33 in schedules, 73 in 17 in forms, 4 in one preamble
-and 3 in one table cell). Then it compares the two rules: 148 rows in 33
-files under Astra's, none that the rough rule misses, and the 7 above.
+and 3 in one table cell). Then it compares the two rules on the live rows
+at c88297e: 148 rows in 33 files under Astra's, none that the rough rule
+misses, and the 7 above.
 
 Some rows come from markup the pilot does not have. For example, the
 Overseas Investment Amendment Regulations 2018 explanatory note (`explnote`)
@@ -1277,9 +1280,10 @@ language, scope and ids. Only their kinds moved:
 | all repealed | unlabelled | 1 (act_public_2002_40: two repealed wrappers with no label) |
 | live | alternatives | 2 (Public Bodies Leases Act 1969 Sch 1 cl 17; Family Court Rules 2002 form clause 7, a file the gate refuses) |
 
-Both of the first two counts equal Astra's at fcf050a: 148 note-mark rows
-under the same predicate, and 34 live rows that Astra files as
-"unlabelled provision".
+Both of the first two counts equal Astra's, which are of the live rows at
+c88297e (Astra reviewed fcf050a, whose rows are c88297e's; queue 06 item
+4): 148 note-mark rows under the same predicate, and 34 live rows that
+Astra files as "unlabelled provision".
 
 The 228 live rows are in 80 files (112 before). By rough location: 91 in
 the body, 73 in forms, 57 in schedules, 4 in a preamble and 3 in a table
@@ -1759,8 +1763,12 @@ error of this kind.
 - **Whole corpus** (`docs/review/dup_corpus.py` before and after, rows
   joined by file, context, language, label path and ids with
   `docs/review/dup_join.py`): 1,134 rows become 1,091. 43
-  live rows go, and nothing else changes kind (4 note-mark rows are
-  regrouped, still 148). Live: 228 → **185** over all 8,889 read files,
+  live rows go, and nothing else changes kind. The note-mark count stays
+  148, but not row for row: 2 note-mark rows go (SR 2010/123, "*(a)" and
+  "*(b)"), and 2 note-mark groups split in two (SR 2008/310 "□", 4 → 2 + 2;
+  SR 2021/188 "8./□", 10 → 3 + 7). This was given here first as "4
+  note-mark rows are regrouped"; queue 06 item 4 (`docs/review/dup_map.py`)
+  has the exact moves. Live: 228 → **185** over all 8,889 read files,
   31 → **24** in the 1,281 gate-admitted files. Checked by hand among the
   admitted files: the Ngāti Rāhiri Tumutumu Claims Settlement Act 2026
   s 10 apology lists, (a) to (c) in English and again in te reo Māori.
@@ -1806,7 +1814,7 @@ is the one the 03 run finished with.
 
 | Open point | Commits | Result |
 |---|---|---|
-| Commit `dup_corpus.py`, or whatever produced the ~155 figure, or drop the figure | 4e3f1b3, 15e0550 | `docs/review/dup_corpus.py` was committed in 4e3f1b3. The 155 came from a second scratch script that was never committed. The figure is withdrawn and the 412 live rows use Astra's six classes (AUDIT-3 item 4 above). The old rule is in `docs/review/note_mark_155.py`, which shows 148 + 7 = 155. |
+| Commit `dup_corpus.py`, or whatever produced the ~155 figure, or drop the figure | 4e3f1b3, 15e0550 | `docs/review/dup_corpus.py` was committed in 4e3f1b3. The 155 came from a second scratch script that was never committed. The figure is withdrawn and the 412 live rows at c88297e use Astra's six classes, which are classes of those rows at c88297e (AUDIT-3 item 4 above). The old rule is in `docs/review/note_mark_155.py`, which shows 148 + 7 = 155. |
 | Tests that mirror M27 to M30. Astra's M35 to M50 passed, but this suite did not have them | 4e3f1b3, 42db77e | `test_astra_m27_to_m30_language_and_cascade` and `test_astra_m35_to_m50_numbering_scope_controls`, both on Astra's own documents |
 | Parser handling of note marks and empty labels | 4e3f1b3, e54163c | Kinds `note-mark` (Astra's predicate: 148 corpus rows) and `unlabelled` (35). An unnumbered container starts its own numbering space. |
 | True lower-level collisions stay defects, with controls | 79fb26a, e54163c | `test_true_lower_level_collisions_stay_live_defects`. Summary Proceedings Act 1957 s 2(1)(jn), Family Court Act 1980 s 11(1)(gd) and Charities Act 2005 s 31(5) stay `live`. Controls: (gd) once, (jm) once, and `*1` twice (`note-mark`). Also the negative control for lists under separate unnumbered subprovisions. |
@@ -3239,5 +3247,154 @@ others), which are in `docs/review/astra-9a9b678/` and `docs/review/`.
 
 - No pipeline code changed. Tests: 190 pass.
 - `bench_pilot.py` at 40f0660: 56 modules, all rc 0, 25 of 25 Acts (item 2).
+
+These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 4: the duplicate rows from c88297e to 3a6ed75, row by row
+
+AUDIT-6 (discrepancy 2) asked for the change between the two tips as a
+table. At c88297e there are 1,134 rows, 412 of them live. At 3a6ed75 there
+are 1,091, 185 of them live. AUDIT-6 computed 412 − (185 + 148 note-mark +
+35 unlabelled + 2 alternatives) = 42 rows missing from the new totals.
+Joining by file and id set, it found 18 rows only at c88297e and 1 only at
+3a6ed75, so it could not tell merges from drops.
+
+`docs/review/dup_map.py` (new) joins the rows of two `dup_corpus.py` runs
+in two passes:
+
+1. File, context, language, label path and ids: the same group.
+2. For the rows left over, file, context, language and label path only:
+   the same label with other members. One old row meeting several new rows
+   is a split. Several old rows meeting one new row is a merge. An old row
+   with no new row is no longer a duplicate.
+
+Every old row lands in exactly one cell.
+
+### The table: 1,134 rows at c88297e to 1,091 at 3a6ed75
+
+| Old kind \ new kind | live | note-mark | unlabelled | alternatives | reused-after-repeal | all-repealed | parallel-text | no longer a duplicate | Old rows |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| live | 185 | 146 | 34 | 2 | | | | 45 | 412 |
+| reused-after-repeal | | | | | 459 | | | | 459 |
+| all-repealed | | | 1 | | | 49 | | | 50 |
+| parallel-text | | | | | | | 213 | | 213 |
+| (split part) | | 2 | | | | | | | |
+| **new rows** | **185** | **148** | **35** | **2** | **459** | **49** | **213** | | **1,134 old, 1,091 new** |
+
+- **Groups merged: 0. Groups split: 2,** both now note-mark groups. SR
+  2008/310 "□": 4 members became 2 + 2. SR 2021/188 "8./□": 10 members
+  became 3 + 7. The second part of each split is a new row ("split part").
+- **45 live rows are no longer duplicates.** They are in 18 files (6 Acts,
+  12 SRs). Two of them were note marks by then, SR 2010/123 "*(a)" and
+  "*(b)".
+- **1 all-repealed row is now unlabelled:** Act 2002/40, two repealed
+  wrappers with no label.
+- The 459 reused-after-repeal rows and the 213 parallel-text rows do not
+  move.
+
+**AUDIT-6's 42.** The 412 live rows went 185 + 146 + 34 + 2 + 45. The new
+totals AUDIT-6 subtracted hold 3 rows that are not one-for-one moves of
+those 412. The 148 note-mark rows include the 2 split parts, and the 35
+unlabelled rows include the row that was all-repealed. So 42 = 45 − 2 − 1,
+and every row is accounted for.
+
+**AUDIT-6's 18 and 1** are distinct keys of file and id list. 46 of the 47
+old rows behind them have no ids at all (their members carry no `id`), so
+several rows of one file share one key. Counted as rows, 47 rows of
+c88297e have no row with the same file and ids at 3a6ed75: the 45 no
+longer duplicates and the 2 groups that split. 4 rows of 3a6ed75 have no
+such row at c88297e: the 4 parts of the 2 splits. 47 − 4 = 43 = 1,134 −
+1,091. `dup_map.py` prints this join as well.
+
+### Astra's six classes at c88297e, followed to 3a6ed75
+
+Astra's classes are classes of the 412 live rows at c88297e. Astra
+reviewed fcf050a, and `dup_map.py` finds fcf050a's 1,134 rows identical
+to c88297e's: same groups, same kinds. `--classes` joins Astra's
+`duplicates.live` rows (`results/astra/review-claude-fcf050a.json`, read
+with `git show`) to the c88297e live rows by file, label path and scope.
+All 412 join, none is left over, and the per-class rows and files come
+out as Astra's:
+
+| Astra's class (live rows at c88297e) | Rows at c88297e | Files at c88297e | live at 3a6ed75 | note-mark | unlabelled | alternatives | no longer a duplicate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| note-mark | 148 | 33 | | 146 | | | 2 |
+| form | 74 | 18 | 53 | | | 1 | 20 |
+| explanatory note | 44 | 5 | 44 | | | | |
+| schedule | 95 | 36 | 42 | | 34 | 1 | 18 |
+| body | 44 | 28 | 39 | | | | 5 |
+| other | 7 | 2 | 7 | | | | |
+| **total, at c88297e** | **412** | | **185** | **146** | **34** | **2** | **45** |
+
+So the 148 note-mark rows at 3a6ed75 are not Astra's 148 at c88297e
+row for row: 146 of Astra's are there, 2 are gone, and 2 split parts are
+new. At HEAD (below) one class differs from this table: the 44
+explanatory-note rows are no longer duplicates, so 141 rows stay live and
+89 are no longer duplicates.
+
+### Which commit made each change
+
+Each step below is `dup_corpus.py --commit` at the two commits, joined by
+`dup_map.py`. A step that moves nothing has every row in the same group,
+with the same kind.
+
+| Commit | Rows after | What moved |
+|---|---:|---|
+| c88297e | 1,134 | (start: 412 live, 459 reused, 50 all-repealed, 213 parallel text) |
+| fcf050a, then 53123f5 | 1,134 | nothing |
+| faede67 | 1,134 | 2 live → alternatives (a clause given twice with "or") |
+| 1edf99b | 1,134 | nothing |
+| 4e3f1b3 | 1,134 | 148 live → note-mark, 34 live → unlabelled, 1 all-repealed → unlabelled |
+| 35e8ac5 | 1,134 | nothing |
+| e54163c | 1,091 | 43 live and 2 note-mark rows no longer duplicates; 2 note-mark groups split in two |
+| 3a6ed75 | 1,091 | nothing |
+| 1b280c2 | 1,091 | nothing |
+| 82bed04 | 1,047 | 44 live rows no longer duplicates: Astra's 44 explanatory-note rows, once `explnote` is not a host |
+| 40f0660 | 1,047 | nothing |
+
+Each row covers the commits since the row above. "Nothing" means no row
+moved over those commits, not that no code changed. The commits after
+40f0660 (this queue's items 1 to 3) change nothing under `tools/`, so
+HEAD's rows are 40f0660's: 1,047 rows, 141 live.
+
+Outputs: `results/review/dup-map-c88297e-3a6ed75.json` (the table, the
+moves, every row of pass 2 and the class table) and
+`results/review/dup-map-steps.json` (every step above, and c88297e to
+40f0660 whole). Names, label paths and ids only, no XML. To reproduce
+(`C` is the corpus XML, `S` a scratch folder outside the repository):
+
+```
+python3 docs/review/dup_corpus.py C S/dup-SHA.json --commit SHA      # for each commit in the table
+git show origin/codex/astra-tooling:results/astra/review-claude-fcf050a.json > S/astra-review-fcf050a.json
+python3 docs/review/dup_map.py S/dup-c88297e.json S/dup-3a6ed75.json \
+    --classes S/astra-review-fcf050a.json --out results/review/dup-map-c88297e-3a6ed75.json
+python3 docs/review/dup_map.py S/dup-c88297e.json S/dup-fcf050a.json S/dup-53123f5.json S/dup-faede67.json \
+    S/dup-1edf99b.json S/dup-4e3f1b3.json S/dup-35e8ac5.json S/dup-e54163c.json S/dup-3a6ed75.json \
+    S/dup-1b280c2.json S/dup-82bed04.json S/dup-40f0660.json \
+    --classes S/astra-review-fcf050a.json --no-details --out results/review/dup-map-steps.json
+```
+
+Each `dup_corpus.py` run takes about 75 seconds.
+
+### "At c88297e", and the retired 155
+
+- The six-class table under AUDIT-3 item 4 now says its classes, rows and
+  files are of the live rows at c88297e, and so does the comparison of
+  the two rules below it. So do the paragraph on Astra's counts under
+  AUDIT-4 item 1 ("Whole corpus, re-stated") and the closing-check row of
+  the queue-04 addendum. These are all the places the six classes appear
+  outside Astra's own files.
+- The e54163c note under "Astra's request 3" said "4 note-mark rows are
+  regrouped". It now gives the exact moves: 2 note-mark rows go, and 2
+  note-mark groups split.
+- `docs/review/note_mark_155.py` now opens by saying it is the retired
+  rule: 155 = Astra's 148 + 7 real numbers ("“1" in sch 3 of SR 2000/210
+  and six more). The 7 are listed there.
+
+### Gates
+
+- No pipeline code changed. Tests: 190 pass.
+- `bench_pilot.py` at 40f0660: 56 modules, all rc 0, 25 of 25 Acts (item
+  2). The Lean input is unchanged since.
 
 These are structural checks, not legal advice.

@@ -1,4 +1,11 @@
-"""The withdrawn "155 note-mark rows", and how they compare with Astra's 148.
+"""The retired rough note-mark rule: 155 rows = Astra's 148 plus 7 real numbers ("“1" in sch 3 of SR 2000/210 and six more).
+
+RETIRED. This rule is not used by the pipeline and its 155 is withdrawn
+(15e0550). The code's note-mark kind uses Astra's predicate,
+`nzlaw.faults.is_note_mark`. On the 412 live rows at c88297e, this rule
+finds Astra's 148 note marks (33 files) and 7 rows that are real numbers,
+not marks (37 files in all): "“(a)" in Act 2026/18, "“1" to "“4" in
+sch 3 of SR 2000/210, "(ii)" in SR 2003/256 and "i)" in SR 2018/72.
 
 Review evidence for the queue-04 addendum (AUDIT-4 item 1): the AUDIT-3
 item 4 section of `docs/PILOT-claude.md` once split the 412 live
