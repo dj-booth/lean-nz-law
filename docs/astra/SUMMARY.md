@@ -78,6 +78,20 @@ python3 -B tools/verify/amendments.py "$C" --archives "$T" --check
 
 The comparison rebuilds the 1177a5c index in temporary storage. A cached gzip index can be passed with `--index` and must match the pinned history digest. Add `--ledger /tmp/astra-history.jsonl` for all work decisions.
 
+## E4 · Te reo Māori and English structure
+
+The [ordered comparisons](../../results/astra/alignment.json) cover 3,425 explicit tags across 38 instruments, with 115 paired passages. The [tagged replay](../../results/astra/parity.json) retains six numbering differences in three instruments, five paragraph differences in five, 35 heading differences in 17, and eight empty-element differences in five. The Public Audit Act and Te Awa Tupua remain undetermined.
+
+The separate untagged screen found **17 candidate pairs**. Seven Mokomoko provisions and Rua Kēnana section 8 reproduce the eight C4 pairs. The latter has a tagged descendant. All eight match Claude groups by exact positions. Seven additional preambles and two convention passages have paired headings or a prose signal. In the Waikato Raupatu preamble (1995/58), both sides run A–X. The Māori side has three extra dash items under the last group, 33 paragraphs to 30 and nine crossheads to seven. The other six preambles share counts and label order.
+
+In **Treaty of Waitangi Act 1975 Schedule 1**, English begins at DLM4356009 and Māori at DLM4356013. The three articles align in order, First to Third and Tuatahi to Tuatoru, with a paragraph each. The opening has three paragraphs in Māori and one in English. The Ngāi Tahu Act 1998 Schedule 1 also pairs those headings. Closing matter and signatures are outside the article comparison.
+
+For each passage the JSON lists counts and ordered triples of depth, element and normalized label. This raw ordering retains definition order and marker labels. C3 separately compares definition shapes without alphabetical order. Claude’s 213 repeated-label groups at fcf050a are checked member by member. In 201 both counts and ordering agree, three have only count differences and nine differ on both measures. For 13 groups neither a Māori tag nor the prose screen supplies language evidence. Matching structure alone cannot identify the languages. No translation assessment is made.
+
+```sh
+python3 -B tools/verify/alignment.py "$C" --archives "$T" --check
+```
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.

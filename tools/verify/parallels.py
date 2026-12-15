@@ -190,7 +190,7 @@ def split(nodes, unit, allow_continuous=False):
     return mi, en, basis
 
 
-def analyse(root):
+def analyse(root, capture=None):
     tags = Counter(n.tag for n in root.iter() if marked(n))
     if not tags:
         return
@@ -205,6 +205,8 @@ def analyse(root):
         if not mi or not en:
             return
         result = compare(mi, en)
+        if capture is not None:
+            capture(mi, en)
         if unit:
             result["tag_exceptions"] = [anchor(n) for side, expected in ((mi, True), (en, False))
                                         for n in side if n.tag == unit and marked(n) != expected]

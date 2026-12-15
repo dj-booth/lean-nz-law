@@ -194,3 +194,60 @@ def analyse(root):
 
 def scan(path):
     return analyse(ET.parse(path).getroot())
+
+
+def ordered_structure(nodes):
+    """Preorder structural labels with depth. Preserve repetitions and source order."""
+    counts, labels = Counter(), []
+    def descend(node, level):
+        if node.tag in IGNORE:
+            return
+        if node.tag in STRUCTURE | {"head6", "form", "item", "entry", "def-para",
+                                   "schedule.amendments.group1", "schedule.amendments.group2",
+                                   "schedule.amendments.group3", "explnote.subhead2", "para"}:
+            counts[node.tag] += 1
+            if label(node):
+                labels.append([level, node.tag, label(node)])
+                level += 1
+        for child in node:
+            descend(child, level)
+    for n in nodes:
+        descend(n, 0)
+    return dict(counts=counts, labels=labels)
+
+
+def alignment(mi, en):
+    left, right = ordered_structure(mi), ordered_structure(en)
+    a, b = left["labels"], right["labels"]
+    order = ("same" if a == b else "reordered" if sorted(a) == sorted(b) else "different labels")
+    return dict(mi=left, en=right, order=order, same_counts=left["counts"] == right["counts"])
+
+
+def untagged_runs(root):
+    """Look for paired language headings in convention text and two-part preambles."""
+    for s in root.iter("schedule"):
+        for body in s.iter("conv.body"):
+            groups = body.findall("head1")
+            starts = [(i, m[1].casefold() == "english") for i, n in enumerate(groups)
+                      if (m := re.search(r"\bin (english|m[aā]ori)\b", value(n, "heading"), re.I))]
+            if len(starts) != 2 or starts[0][1] == starts[1][1]:
+                continue
+            (first, lang), (second, _) = starts
+            sides = {lang: groups[first:second], not lang: groups[second:]}
+            if any(n.get(LANG) == MI for group in groups for n in group.iter()):
+                continue
+            mi, en = sides[False], sides[True]
+            articles = [[n for n in side if label(n)] for side in (mi, en)]
+            yield dict(site=s.get("id"), schedule=label(s), basis="convention language headings",
+                       opening_paragraphs=[len(n[0].findall("para")) for n in (mi, en)],
+                       original_labels=[[value(n, "label") for n in side] for side in articles],
+                       starts=[n[0].get("id") for n in (mi, en)], **alignment(*articles))
+    for pre in root.iter("preamble"):
+        blocks = pre.findall("preamble-block")
+        if len(blocks) != 2 or any(n.get(LANG) == MI for n in pre.iter()):
+            continue
+        signs = [any(prose_mi(" ".join(t.itertext())) for t in b.iter("text")) for b in blocks]
+        if sum(signs) == 1:
+            mi, en = [blocks[signs.index(k)] for k in (True, False)]
+            yield dict(site=pre.get("id"), basis="paired preamble and prose screen",
+                       starts=[mi.get("id"), en.get("id")], **alignment([mi], [en]))

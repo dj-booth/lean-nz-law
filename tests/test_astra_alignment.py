@@ -1,0 +1,47 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from nzlaw.parity import alignment, untagged_runs
+from verify.parallels import analyse
+
+
+class AlignmentTests(unittest.TestCase):
+    def test_order_and_hierarchy(self):
+        a, b = [ET.fromstring(f'<prov><label>{n}</label></prov>') for n in ("1", "2")]
+        self.assertEqual(alignment([a, b], [b, a])["order"], "reordered")
+        self.assertEqual(alignment([a, b], [a, b])["order"], "same")
+        self.assertFalse(alignment([a, b], [a])["same_counts"])
+        parent = ET.fromstring('<prov><label>1</label><prov><label>2</label></prov></prov>')
+        self.assertEqual(alignment([a, b], [parent])["order"], "different labels")
+
+    def test_untagged_headings_need_both_languages(self):
+        head = '<head1><heading>The Text in English</heading></head1>'
+        def pairs(s):
+            root = ET.fromstring('<schedule><conv><conv.body>' + s + '</conv.body></conv></schedule>')
+            return list(untagged_runs(root))
+        self.assertFalse(pairs(head + head))
+        self.assertFalse(pairs(head))
+        self.assertEqual(len(pairs(head + head.replace("English", "Māori"))), 1)
+
+    def test_capture_preserves_tagged_results(self):
+        root = ET.fromstring('<act><body><prov xml:lang="mi-NZ"><label>1</label></prov>'
+                             '<prov><label>1</label></prov></body></act>')
+        observed = []
+        self.assertEqual(analyse(root), analyse(root, lambda a, b: observed.append(alignment(a, b))))
+        self.assertEqual(observed[0]["order"], "same")
+
+    def test_complete_alignment(self):
+        d = json.loads((ROOT / "results/astra/alignment.json").read_bytes())
+        self.assertEqual((d["files"], d["instruments"], d["explicit"], len(d["tagged"])), (8890, 38, 3425, 115))
+        self.assertEqual(len(d["claude_groups"]), 213)
+        self.assertEqual(len([r for r in d["candidates"] if "positions" in r]), 8)
+        self.assertEqual(set(d["undetermined"]), {"act_public_2001_10", "act_public_2017_7"})
+        treaty, = [r for r in d["candidates"] if r["work"] == "act_public_1975_114" and r.get("schedule") == "1"]
+        self.assertEqual(treaty["opening_paragraphs"], [3, 1])
+        self.assertEqual(treaty["order"], "same")
+        self.assertEqual([row[2] for row in treaty["mi"]["labels"]], ["1", "2", "3"])
