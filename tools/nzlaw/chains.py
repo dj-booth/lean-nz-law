@@ -561,11 +561,48 @@ def _deletes(item: dict) -> bool:
     return _operation(item).startswith(DELETING)
 
 
-def deleting(note: dict) -> bool:
-    """Whether an event about the note's own provision records a deletion
-    ("inserted ... and repealed ..." does; ``subject_events``)."""
+# Queue 09 item 1, bug 3: "In subsection (1) the words the Corporation or
+# ... were omitted" removes words from subsection (1), which stays.
+WORDS_REMOVED = re.compile(r"\bthe (?:words?|expressions?)\b", re.IGNORECASE)
 
-    return any(_deletes(event) for event in subject_events(note))
+
+def removes_words(item: dict) -> bool:
+    """Whether a note or event that records a deletion removes words from
+    its provision rather than the provision: its text before the operation
+    names "the words", "the word" or "the expression" ("In subsection (1)
+    the words the Corporation or ... were omitted", "In subsection (4) the
+    expression or section 46 was omitted"). A partial deletion: the
+    provision stays in the text (queue 09 item 1, bug 3)."""
+
+    operation = _operation(item)
+    if not operation:
+        return False
+    text = " ".join((item.get("raw") or "").split())
+    cut = text.lower().find(operation)
+    return bool(WORDS_REMOVED.search(text[:cut] if cut >= 0 else text))
+
+
+def _deletes_provision(item: dict) -> bool:
+    """Whether a note or event records the deletion of its provision: a
+    deleting operation that does not remove words only (``removes_words``)."""
+
+    return _deletes(item) and not removes_words(item)
+
+
+def deleting(note: dict) -> bool:
+    """Whether an event about the note's own provision records its deletion
+    ("inserted ... and repealed ..." does; ``subject_events``). Words
+    omitted from it do not (``removes_words``)."""
+
+    return any(_deletes_provision(event) for event in subject_events(note))
+
+
+def removing_words(note: dict) -> bool:
+    """Whether the note records only a partial deletion of its provision:
+    an event about it removes words (``removes_words``) and none deletes
+    it."""
+
+    return not deleting(note) and any(_deletes(event) and removes_words(event) for event in subject_events(note))
 
 
 def restoring(item: dict) -> bool:
@@ -579,7 +616,7 @@ def amendment(item: dict) -> bool:
     to 6 brought into force")."""
 
     operation = _operation(item)
-    return not (restoring(item) or _deletes(item) or operation.startswith(("renumbered", "editorial"))
+    return not (restoring(item) or _deletes_provision(item) or operation.startswith(("renumbered", "editorial"))
                 or "brought into force" in operation)
 
 
@@ -716,8 +753,12 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         "deletions": {"deleted_provisions": 0, "recorded": 0, "recorded_on_it_or_above": 0, "recorded_elsewhere": 0,
                       "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
                       "unrecorded_with_no_note_above": 0, "unrecorded_with_a_deletion_note_not_read": 0},
+        # ``partial_words_removed``: notes whose only deletion removes words
+        # from the provision ("the words ... were omitted"), which stays: a
+        # partial deletion, not a deletion note (queue 09 item 1, bug 3).
         "deletion_notes": {"notes": 0, "deleted_in_text": 0, "missing_in_a_deleted_provision": 0,
-                           "restored_later": 0, "live": 0, "not_in_text": 0, "not_checked": {}},
+                           "restored_later": 0, "live": 0, "not_in_text": 0, "partial_words_removed": 0,
+                           "not_checked": {}},
         "versions": {"sequences": 0, "rising": 0, "falling": 0, "constant": 0, "not_monotone": 0,
                      "after_version_date": 0, "after_version_date_editorial": 0, "as_at_checked": 0},
     }
@@ -785,7 +826,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
 
             events = subject_events(other)
             if other is note:
-                last = max(number for number, event in enumerate(events) if _deletes(event))
+                last = max(number for number, event in enumerate(events) if _deletes_provision(event))
                 return any(restoring(event) for event in events[last + 1:])
             return when is not None and any(restoring(event) and days and days[0] > when
                                             for event in events for days in [event_dates(event)])
@@ -970,6 +1011,9 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
             # 2b. A note recording a deletion names a deleted provision.
             for note in history:
                 if not deleting(note):
+                    # Words omitted from the provision are a partial
+                    # deletion: counted, and not checked against the text.
+                    counts["deletion_notes"]["partial_words_removed"] += removing_words(note)
                     continue
                 group = counts["deletion_notes"]
                 group["notes"] += 1
@@ -1012,7 +1056,7 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                     rows.append(row("deletion-missing", record, note, named_path=f"{ctx}:{'/'.join(missing[0])}"))
                     continue
                 # The date of the note's (last) deleting event.
-                when = max((days[0] for event in subject_events(note) if _deletes(event)
+                when = max((days[0] for event in subject_events(note) if _deletes_provision(event)
                             for days in [event_dates(event)] if days), default=None)
                 live = [lookup(ctx, labels)[0] for labels in named_paths
                         if not deleted_in_text(lookup(ctx, labels)[0])]
