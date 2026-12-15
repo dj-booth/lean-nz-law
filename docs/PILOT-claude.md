@@ -2387,11 +2387,14 @@ From `results/corpus/lean-build-summary.json`:
 - **All 8,889 instruments fully checked**, meaning every check module and
   part returned 0.
 - **Kernel claims.** There are 207,512 `IntRef` claims, one for each host
-  `intref` the report reads. There are 190,930 `ExtRef` claims. That is
-  the 170,012 host `extref` plus the 34,955 Act citations, less the 14,036
-  unverified ones (nowhere in the corpus, in SR 2016/225, or web
+  `intref` the report reads. This build made 190,930 `ExtRef` claims. That
+  is the 170,012 host `extref` plus the 34,955 Act citations, less the
+  14,036 unverified ones (nowhere in the corpus, in SR 2016/225, or web
   addresses), less one Act citation with an empty href. These are all the
-  claims generated.
+  claims generated. Queue 05 item 5 (below) added one claim, the Maori
+  Purposes Act 1981's extref that became dangling. So
+  `lean-build-summary.json` recorded 190,931 (14,035 unverified) until
+  queue 09 item 5 rebuilt the corpus at 8,890 files, with 191,965 claims.
 - **Wall time.** The 17,794 `lean` processes, run one at a time, took
   7,077.8 s of wall time (1 h 58 min) and 5,094.0 s of CPU. The median
   module took 0.3 s and 39 took over 5 s. Generation and the runner's own
@@ -2514,8 +2517,9 @@ kernel claim is `extProvWith .absent dlm53323_exts = [("body:10",
 differs from item 4's built sources in that one file. It was built again
 with `bench_corpus.py --rerun`: rc 0, 314 MB. All 17,794 sources then
 match this item's code byte for byte. Every module returns 0, and the
-claims are now 207,512 `IntRef` and 190,931 `ExtRef`
-(`results/corpus/lean-build-summary.json`).
+claims are now 207,512 `IntRef` and 190,931 `ExtRef`: queue 05 item 4's
+190,930 plus this one (`results/corpus/lean-build-summary.json`, at 8,889
+files; queue 09 item 5 gives the 8,890-file build).
 
 The normalized JSON changes only in the three keys.
 `docs/review/norm_fields_diff.py` drops `note_amending_legs`,
@@ -5594,5 +5598,129 @@ Item 7 asks for the status of each point of queue 06 addendum A6 (addendum
   As the brief's last step, it is merged again (section below).
 - **Item 6, "3,001 files": done.** No document says "3,001 files", as the
   Decisions section records.
+
+These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 5: the full-corpus numbers at 8,890 files
+
+SR 2016/225 has been read since 2078856, so the corpus is 8,890 of 8,890
+files. The brief asks for the report and the full-corpus Lean build to be
+rerun at 8,890 files, for the two ExtRef counts in this file to agree, and
+for the te reo parity check and its Lean claims to be rerun. Queue 10
+(AUDIT-8 item 5) gives the auditor's own run at 6094348, and says its
+figures are the ones that hold where the two briefs differ.
+
+### The report
+
+`results/corpus/report-summary.json` has been rewritten by each item of
+this queue. It now reads:
+
+| Count | Queue 09 expected | Queue 10, at 6094348 | Now | Why now differs |
+|---|---:|---:|---:|---|
+| files | 8,890 | 8,890 | 8,890 | |
+| duplicate labels | 1,057 | 1,052 | 1,052 | Queue 09's figure predates the non-operative class (39efc2b). Read as host, non-operative matter would add 5 (`non_operative.if_read_as_host`). |
+| … parallel-text / reused-after-repeal | | 213 / 466 | 202 / 477 | item 2 (73b17bf): the 11 groups of live and repealed containers |
+| unverified external references | 13,610 | 13,608 | 13,608 | 2 are in non-operative matter |
+| host cross-references | 414,577 | 414,195 | 414,195 | 382 cross-references in non-operative matter. Of the 383 now counted there, the one in struck words was already not host. |
+| … at live sites | | 413,333 | 413,333 | |
+| non-operative cross-references | | 383 | 383 | |
+| `quote.in` references | 1 (new kind) | | 1 | SR 2016/225's quoted title; not host |
+| dangling references | 342 | 342 | 342 | |
+| expired-provision references | | 109 | 109 | |
+| repealed-provision references | | 8,582 | 8,582 | |
+| type mismatches | | 294 | 294 | |
+| amendment faults | 91 | 91 | 91 | |
+| defined-term faults | 63 | 63 | 63 | |
+| chain findings | | 1,525 | 1,511 | item 1 bugs 2 to 4, and queue 10 item 4 (above) |
+
+The chain findings by check:
+
+| Check | 6094348 | Now | Moved by |
+|---|---:|---:|---|
+| assent | 243 | 250 | bug 2: +7 |
+| identifier-mismatch | 52 | 50 | queue 10 item 4: −2 |
+| signature | 3 | 3 | |
+| commencement | 210 | 206 | bug 2: −4 |
+| after-version | 375 | 375 | |
+| deleted-unrecorded | 548 | 544 | bug 2: −4 (over its four checks, bug 2 moves 8 rows out and 8 in, and changes 3) |
+| deletion-live | 61 | 49 | bug 3: −1; bug 4: −11 |
+| deletion-missing | 24 | 25 | bug 2: +1 |
+| not-monotone | 9 | 9 | |
+| **total** | **1,525** | **1,511** | −14 |
+
+Every other figure in queue 10's list is reproduced. Items 3, 4 and 6
+changed `amendment_chains` but no count in this table:
+
+- item 3 stopped reading 24 amends-note links (175,398 → 175,374) and
+  counts the 20,068 history notes outside host provisions (of 186,767);
+- item 4 changed the report's memory, not its output;
+- item 6 named 53 links by title (named_by.nothing 1,426 → 1,373).
+
+The amendment faults stay 91 throughout.
+
+### The ExtRef claims, reconciled
+
+This file said both 190,930 and 190,931. Both were right, at different
+times:
+
+- 190,930 is the queue 05 item 4 build: 170,012 host `extref` plus 34,955
+  Act citations, less 14,036 unverified, less one Act citation with an
+  empty href.
+- Queue 05 item 5's `cited_root` made one more reference a claim: the
+  Maori Purposes Act 1981 s 10 extref, which became dangling (unverified
+  14,036 → 14,035). So `lean-build-summary.json` recorded 190,931.
+
+Both passages now say this.
+
+At 8,890 files the same decomposition gives:
+
+| | Count |
+|---|---:|
+| host `extref` | 170,471 |
+| host Act citations (`leg-title`) | 35,103 |
+| less unverified (13,410 nowhere in the corpus, 198 web addresses) | −13,608 |
+| less Act citations with an empty href | −1 |
+| **`ExtRef` claims** | **191,965** |
+
+The one empty href is in the Public Service (Digital Executive Board
+Disestablishment) Order 2026, `body:3`, "Public Service Act 2020".
+
+That is exactly the census of the 8,890-file Lean build. `bench_corpus.py`
+generates every module before building and prints: `census: 8890
+instruments, 208621 IntRef and 191965 ExtRef claims`. The `IntRef` claims
+are the 208,621 host `intref`. The build's results follow below.
+
+### Te reo parity, rerun
+
+The report now holds the 8,890th file, so the te reo check ran again.
+
+- `docs/review/tereo_runs.py --all`, with Astra's tools at 8600dd4: 8,890
+  files, 38 instruments, 115 pairs, and "reproduces parity.json". Its
+  output is byte-identical to `results/corpus/tereo-runs.json`.
+- `tools/tereo_parity.py`: 58 findings and 95 Lean claims in 35 modules.
+  The output is byte-identical to `results/corpus/tereo-parity.json`.
+- `docs/review/tereo_lean.py` (CORPUS is the corpus root, as the runs
+  file gives `xml/…` paths):
+  - it generates the modules again and requires the result to equal the
+    committed `tereo-parity.json`;
+  - 35 of 35 modules rc 0, and 95 theorems checked;
+  - no `sorry`, `axiom` or `native_decide`;
+  - both negative controls rejected (rc 1);
+  - peak 380 MB, 9.4 s.
+
+  Every module, its size, its theorems and its result equal the
+  committed record. Only the timings and peaks differ, and
+  `results/corpus/tereo-lean-build.json` is this rerun's.
+
+SR 2016/225 is a Māori-language instrument, but it is not one of Astra's
+38. Astra's pairing has no pair in it, so nothing moves.
+
+### Gates (this part)
+
+- Tests: 429 pass.
+- No code changed since the queue 10 item 4 bench (56 modules rc 0, 25 of
+  25 Acts).
+- The report figures are those of the committed summary (875ed88). The
+  te reo files are byte-identical, and the te reo Lean check is as above.
 
 These are structural checks, not legal advice.
