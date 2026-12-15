@@ -97,6 +97,7 @@ def corpus_reports(directory):
     return {p.name for p in directory.glob("*.json")
             if not re.fullmatch(r"(?:review-claude|failclosed|memory)-[0-9a-f]{7,40}\.json", p.name)
             and p.name != "alignment.json"
+            and not re.fullmatch(r"repealed(?:-(?:provisions|works)-[0-9]+)?\.json", p.name)
             and not re.fullmatch(r"amend(?:-(?:links|defects)-[0-9]+)?\.json", p.name)}
 
 

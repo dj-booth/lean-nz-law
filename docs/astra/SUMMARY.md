@@ -92,6 +92,21 @@ For each passage the JSON lists counts and ordered triples of depth, element and
 python3 -B tools/verify/alignment.py "$C" --archives "$T" --check
 ```
 
+## E5 · Inactive targets
+
+[All counts and occurrence pages](../../results/astra/repealed.json) · [Method and 20 source checks](REPEALED.md)
+
+| Host kind | Repealed | Revoked | Expired | Spent | Outside repealed | Outside revoked |
+|---|---:|---:|---:|---:|---:|---:|
+| intref | 1,501 | 207 | 69 | 2 | 0 | 0 |
+| extref | 5,156 | 1,189 | 31 | 3 | 1,717 | 233 |
+
+On the original 1,706 citations to repealed works, the wider heading check reduces **1,166 undetermined to 832**. Savings or transitional context rises from 540 to 777. An additional 47 have an applicability cue and 50 a repeal or historical cue. The 11 references restored under insertwords account for the entire difference from 1,717. All 11 remain undetermined, giving 843 overall. Headings are context evidence only.
+
+```sh
+python3 -B tools/verify/repealed.py "$C" --check
+```
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.
