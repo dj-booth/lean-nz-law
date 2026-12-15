@@ -23,7 +23,8 @@ METRICS = (*KINDS_CHECKED, *FINDINGS, *SUBTYPES.values(), "named", "unresolved",
            "unloaded_repealed", "unloaded_expired", "duplicate_labels", "duplicate_ids")
 SITE_METRICS = METRICS[:-2]
 SITE_FIELDS = ("live", "front", "front_live", "astra_all")
-IDENTIFIER = re.compile(r"\((?:(SR|LI)\s+([0-9]{4})/|([0-9]{4})\s+No\.?\s+)([0-9]+[a-zA-Z]*)\)")
+IDENTIFIER = re.compile(r"\((?:(SR|LI|SL)\s+([0-9]{4})/|([0-9]{4})\s+No\.?\s+)([0-9]+[a-zA-Z]*)\)")
+LEGACY_IDENTIFIER = re.compile(IDENTIFIER.pattern.replace("|SL", ""))
 HAND_IDS = {"DLM328327", "DLM2998633", "DLM367228", "LMS245981"}
 
 
@@ -45,10 +46,10 @@ def work(path):
     return path.stem.split("_en_")[0]
 
 
-def history_vote(note):
+def history_vote(note, pattern=IDENTIFIER):
     words = " ".join("".join(note.itertext()).split())
     names = set()
-    for series, year, act, number in IDENTIFIER.findall(words):
+    for series, year, act, number in pattern.findall(words):
         number = number.lstrip("0") or "0"
         names.add(f"Act {act} No {number}" if act else f"{series} {year}/{number}")
     return next(iter(names)) if len(names) == 1 else None
@@ -71,7 +72,7 @@ def scan(corpus, pilot, history_map, numbering=False):
             if n.tag == "quote.in" and "href" in n.attrib:
                 refused.append([key, n.get("id")])
             if n.tag == "history-note":
-                vote = history_vote(n)
+                vote = history_vote(n, LEGACY_IDENTIFIER)  # pre-35e8ac5 archive replays
                 for ref in n.iter("amending-provision"):
                     href = ref.get("href")
                     if href:

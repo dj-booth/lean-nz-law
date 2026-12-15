@@ -14,7 +14,7 @@ For a loaded work the href must reach a host provision or item. A unique body ad
 
 The chronology check uses the full address up to the operation within its enclosing provision, item, Part, schedule or body. It keeps source order, treats ties as neutral and records each direction change with the chain's dates and note IDs. A consistently descending list is monotone. Multi-date, undated and unaddressed notes are excluded from this comparison. No effective dates are inferred.
 
-Astra freezes independent href votes before opening Claude’s 1177a5c comparison index. Unanimous votes require exactly one annual identifier in each contributing note. Confirmation means the same href and annual identifier. It does not establish ownership or presence. For example, the four LMS265638 votes agree on LI 2021/247, while their target is in 2019/59. The independent work check retains conflicts. The [1177a5c review](REVIEW-CLAUDE-1177a5c.md) describes both this case and DLM2226641.
+Astra freezes independent href votes before opening Claude’s 3a6ed75 comparison index. Both have 43,324 pairs, all in common. Unanimous votes require exactly one distinct annual identifier (Act, SR, LI or SL) in each contributing note. Confirmation means the same href and annual identifier. It does not establish ownership or presence. For example, the four LMS265638 votes agree on LI 2021/247, while their target is in 2019/59. The independent work check retains conflicts. The [1177a5c review](REVIEW-CLAUDE-1177a5c.md) describes both this case and DLM2226641.
 
 ## Twenty source checks
 

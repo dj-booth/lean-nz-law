@@ -51,7 +51,7 @@ The [fcf050a review](REVIEW-CLAUDE-fcf050a.md) now includes E0. Five further rev
 
 ```sh
 T=$(mktemp -d /tmp/astra-five.XXXXXXXX)
-for rev in bb6f038 c88297e fcf050a 1177a5c 82b56a1 53123f5 faede67 1edf99b
+for rev in bb6f038 c88297e fcf050a 1177a5c 82b56a1 53123f5 faede67 1edf99b 3a6ed75
 do
     mkdir "$T/$rev"
     git archive "$rev" | tar -xf - -C "$T/$rev"
@@ -124,13 +124,13 @@ python3 -B -m unittest discover -s tests -p 'test_astra_memory.py'
 
 The [history census](../../results/astra/amend.json) covers 186,767 notes, 185,598 names and 176,618 amending-provision links including 228 outside history. The [method and 20 source checks](CHAINS.md) explain the distinct denominators. The 3,375 previously unmatched notes contain 3,386 names. The earlier rule recovers 1,577 by number and 19 by href, leaving 1,243 misses, 303 local or private, 241 title-only and three conflicts.
 
-All **39,449** href and annual-identifier pairs agree with Claude. There are zero unique to either index. Twenty-five agreements lack a unanimous work in the separate owner comparison. The [defect table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. These are review candidates. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
+All **43,324** href and annual-identifier pairs agree at 3a6ed75, with zero unique to Claude and zero unique to Astra. Of these, 31 lack a unanimous work in the separate owner comparison. SL support arrived at 35e8ac5. Among 11,210 SL link occurrences, 11,182 match the holder, seven disagree and 21 have no holder. The [defect table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. These are review candidates. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
 
 ```sh
 python3 -B tools/verify/amendments.py "$C" --archives "$T" --check
 ```
 
-The comparison rebuilds the 1177a5c index in temporary storage. A cached gzip index can be passed with `--index` and must match the pinned history digest. Add `--ledger /tmp/astra-history.jsonl` for all work decisions.
+The comparison rebuilds the 3a6ed75 index in temporary storage. A cached gzip index can be passed with `--index` and must match the pinned history digest. Add `--ledger /tmp/astra-history.jsonl` for all work decisions.
 
 ### Addendum · History dates and deletion consistency
 
@@ -194,7 +194,7 @@ python3 -B tools/verify/reuse.py "$C" --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
-All 113 Astra tests passed with the local pilot. The older scale command below checks the Brief 4 report family. Brief 5 verifiers have separate replay commands above.
+At 35b8fd4 all 132 Astra tests passed with the local pilot. The older scale command below checks the Brief 4 report family. Brief 5 verifiers have separate replay commands above.
 
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 

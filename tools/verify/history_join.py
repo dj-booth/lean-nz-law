@@ -8,7 +8,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from verify.archives import extract, revision
-from verify.pilot_review import IDENTIFIER
+from verify.pilot_review import LEGACY_IDENTIFIER
 from verify.review import ROOT, python, read
 
 REV = revision("79fb26a")
@@ -35,7 +35,7 @@ def normal(work):
 
 
 def outcome(index, raw, href):
-    names = IDENTIFIER.findall(raw)
+    names = LEGACY_IDENTIFIER.findall(raw)
     if len(names) != 1:
         return "without exactly one identifier"
     _, year, act, number = names[0]

@@ -70,12 +70,21 @@
     }
   },
   "reconciliation": {
-    "revision": "1177a5c882de46c321f8cddf87c7941dc4caa522",
-    "sha256": "e0cc146d47b1101d27ab1b9105ae4e928726989d4f726a478cfe5379155c198e",
-    "claude": 39449,
-    "astra": 39449,
+    "revision": "3a6ed75627b22b0094548a65cca2440c173dc90f",
+    "sha256": "16e8eb3ae77afa6500f14dc465d5726dde72fee7c07fda725f64b7b42978a0a9",
+    "claude": 43324,
+    "astra": 43324,
+    "unique_pairs": {
+      "Claude": 0,
+      "Astra": 0
+    },
+    "sl_links": {
+      "match": 11182,
+      "mismatch": 7,
+      "nowhere": 21
+    },
     "outcomes": {
-      "confirmed": 39449
+      "confirmed": 43324
     },
     "columns": [
       "result",
@@ -88,7 +97,7 @@
       "amend-links-002.json",
       "amend-links-003.json"
     ],
-    "confirmed_without_unanimous_owner": 25
+    "confirmed_without_unanimous_owner": 31
   },
   "defects": {
     "ambiguous provision": 12,

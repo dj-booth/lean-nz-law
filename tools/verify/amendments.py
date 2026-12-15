@@ -20,10 +20,11 @@ from verify.chains import identify, series_keys
 from verify.corpus import NOTICE, compare_reports, dump, pages
 from verify.links import Index, enclosing, walk
 from verify.pilot_review import history_vote
+from verify.history_join import normal
 from verify.review import python
 
-REV = revision("1177a5c")
-DIGEST = "e0cc146d47b1101d27ab1b9105ae4e928726989d4f726a478cfe5379155c198e"
+REV = revision("3a6ed75")
+DIGEST = "16e8eb3ae77afa6500f14dc465d5726dde72fee7c07fda725f64b7b42978a0a9"
 ISSUES = {"missing provision", "missing subdivision", "label conflict", "ambiguous provision"}
 
 
@@ -81,6 +82,7 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
     keys, old_keys = work_keys(index), series_keys(index)
     totals, names, classes, works, provisions = [Counter() for _ in range(5)]
     chronology = Counter()
+    sl = Counter(match=0, mismatch=0, nowhere=0)
     unmatched, unmatched_notes, defects = Counter(), set(), []
     pending, votes, owner_votes = defaultdict(list), defaultdict(set), defaultdict(set)
     baseline = dict(number="matched by number", loaded_href="matched by href",
@@ -133,6 +135,10 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
             for ref in refs:
                 if ref.get("href"):
                     votes[ref.get("href")].add(vote)
+                if vote and vote.startswith("SL "):
+                    expected = "secondary-legislation_pco-drafted_" + vote[3:].replace("/", "_")
+                    holders = {normal(t.work) for t in index.ids.get(ref.get("href"), ())}
+                    sl["nowhere" if not holders else "match" if expected in holders else "mismatch"] += 1
             for name in note_names:
                 if text(name) and folded(text(name)) not in index.titles:
                     unmatched_notes.add((source, ordinal))
@@ -187,7 +193,9 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
     rows = list(join_votes(astra, claude))
     decisions = Counter(r[0] for r in rows)
     reconciliation = dict(revision=REV, sha256=DIGEST, claude=len(claude), astra=len(astra),
-                          outcomes=decisions, columns=["result", "href", "Astra identifier", "Claude identifier"],
+                          unique_pairs={"Claude": len(claude) - decisions["confirmed"],
+                                        "Astra": len(astra) - decisions["confirmed"]},
+                          sl_links=sl, outcomes=decisions, columns=["result", "href", "Astra identifier", "Claude identifier"],
                           pages=pages(out, "amend-links", rows))
     reconciliation["confirmed_without_unanimous_owner"] = sum(
         kind == "confirmed" and (None in owner_votes[href] or len(owner_votes[href]) != 1)
@@ -206,7 +214,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("corpus", type=Path)
     ap.add_argument("--archives", type=Path)
-    ap.add_argument("--index", type=Path, help="optional pinned 1177a5c gzip index")
+    ap.add_argument("--index", type=Path, help="optional pinned 3a6ed75 gzip index")
     ap.add_argument("--out", type=Path, default=ROOT / "results/astra")
     ap.add_argument("--ledger", type=Path, help="optional complete local JSONL")
     ap.add_argument("--check", action="store_true")

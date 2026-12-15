@@ -12,6 +12,7 @@ from nzlaw.amend import (annual_key, chain_bindings, link_evidence, note_dates,
                          amended_address, monotonicity, provision_check)
 from verify.amendments import join_votes, targets
 from verify.links import Target
+from verify.pilot_review import history_vote, LEGACY_IDENTIFIER
 
 
 class ChainTests(unittest.TestCase):
@@ -21,6 +22,15 @@ class ChainTests(unittest.TestCase):
                             ("(LI 2021/007)", ("secondary", "2021", "7"))]:
             name = ET.fromstring(f"<note><name>X</name> {suffix}</note>")[0]
             self.assertEqual(annual_key(name), key)
+
+    def test_sl_vote_and_archived_comparison(self):
+        note = ET.Element("history-note")
+        for prefix in ("SR", "LI", "SL"):
+            note.text = f"({prefix} 2024/007)"
+            self.assertEqual(history_vote(note), prefix + " 2024/7")
+        self.assertIsNone(history_vote(note, LEGACY_IDENTIFIER))
+        note.text += " (LI 2024/7)"
+        self.assertIsNone(history_vote(note))
 
     def test_competing_signals(self):
         index = SimpleNamespace(titles={"example": {"A"}}, ids={"id": [Target("B", "prov", "", False)]})
@@ -101,5 +111,8 @@ class ChainTests(unittest.TestCase):
             defects[row["reason"]] += 1
         self.assertEqual(defects, report["defects"])
         data = report["reconciliation"]
-        self.assertEqual(data["claude"], 39449)
+        self.assertTrue(data["revision"].startswith("3a6ed75"))
+        self.assertEqual(data["claude"], 43324)
+        self.assertEqual(data["unique_pairs"], {"Astra": 0, "Claude": 0})
+        self.assertEqual(data["sl_links"], {"match": 11182, "mismatch": 7, "nowhere": 21})
         self.assertEqual(Counter(r[0] for r in rows(data["pages"])), data["outcomes"])
