@@ -1,4 +1,4 @@
-# AUDIT-6 · Twelve repeated-label checks
+# AUDIT-7 · Twelve repeated-label checks
 
 Structural comparisons only. No assessment of translation or legal effect.
 
@@ -17,9 +17,15 @@ I reopened the two XML members of every [fcf050a group](../../results/astra/alig
 | Fisheries Act 1996 | 186JI | LMS1691520 / LMS894291 | 1 / 0 / 1 | Count only | Astra. The first subprovision has an empty label. Second repealed, no body text. |
 | Local Government (Auckland Council) Act 2009 | 79 | LMS933004 / DLM3338660 | 4 / 16 / 20 | Count and order | Astra. First has nested lists, second repealed with no subdivisions. |
 | Local Government (Auckland Council) Act 2009 | 80 | LMS933005 / DLM3338661 | 5 / 7 / 12 | Count and order | Astra. First has (1)–(5), second repealed with no subdivisions. |
-| Maniapoto Claims Settlement Act 2022 | 10(g) | 1433 / 1470 | 0 / 1 / 2 | Count only | Both. The Māori (g) has two paragraphs. The English (g) has three, including an English rendering after the quotation. |
+| Maniapoto Claims Settlement Act 2022 | 10(g) | 1433 / 1470 | 0 / 1 / 2 | Count only | Claude. Both are live. The Māori (g) has two paragraphs. The English (g) has three, including an English rendering after the quotation. |
 
 In the first eleven pairs the second member has zero subprovisions, list items and paragraphs. Claude's repeated labels are present throughout, but interpreting those eleven groups as bilingual would misidentify repeal history. The last pair really is parallel text. Its two list items have no IDs, so positions count elements from one including the document root. The count includes the item itself. “Order” compares complete ordered label sequences, including omitted labels.
+
+## Adjudication and expected change
+
+AUDIT-7 confirmed the XML review at `54c0ca9`. Astra’s reading fits **11** groups, Fisheries ss 186JA–186JI and Auckland ss 79 and 80. Claude’s `parallel-text` classification fits **one**, Maniapoto s 10(g). Its English member adds a translation of the quoted words. A paragraph count alone cannot resolve the classification.
+
+Queue 09 is expected to check repeal status before assigning `parallel-text`. On this pinned population the eleven mixed-status groups would move to `reused-after-repeal`, taking that class from 459 to 470 and `parallel-text` from 213 to 202. This is a projection. The [saved groups](../../results/astra/alignment.json) retain the original classifications.
 
 ## Treaty headings
 
