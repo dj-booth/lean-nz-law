@@ -39,6 +39,17 @@ class InactiveTests(unittest.TestCase):
         sites = [(n.tag, d, b) for n, _, _, _, d, b in walk(root, {"prov", "intref", "extref"})]
         self.assertEqual(sites, [("prov", "spent", ""), ("intref", "spent", ""), ("extref", "", "")])
 
+    def test_outermost_inactive_status_wins_in_both_orders(self):
+        for outer, inner in [("spent", "repealed"), ("repealed", "spent")]:
+            with self.subTest(outer=outer):
+                root = ET.fromstring(f'<part deletion-status="{outer}">'
+                                     f'<prov id="p" deletion-status="{inner}"/></part>')
+                target, = [Target("work", n.tag, status, embedded)
+                           for n, _, _, embedded, status, _ in walk(root, ids=True)]
+                index = SimpleNamespace(ids={"p": [target]})
+                result = inactive(index, "work", ET.Element("intref", href="p"), [])
+                self.assertEqual(result, ("provision", outer, "work", "prov"))
+
     def test_section_part_and_flat_cues(self):
         def case(inner):
             root = ET.fromstring("<body>" + inner + "</body>")
