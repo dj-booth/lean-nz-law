@@ -536,6 +536,11 @@ class ParseTests(unittest.TestCase):
                     <para quote="1"><text><intref href="QUOTED-GONE">s 8</intref></text></para>
                   </schedule.misc>
                 </schedule>
+                <schedule id="S2" deletion-status="repealed">
+                  <label>2</label>
+                  <empowering-prov><citation><intref href="P2">s 2</intref></citation></empowering-prov>
+                  <heading>Repealed with section 2</heading>
+                </schedule>
               </schedule.group>
             </act>
             """
@@ -549,19 +554,25 @@ class ParseTests(unittest.TestCase):
                 ("intref", "GONE", "sch1#entry", True),
                 ("pageref", "H1", "sch1#entry", True),
                 ("intref", "QUOTED-GONE", "sch1#schedule.misc", False),
+                ("intref", "P2", "sch2#empowering-prov", True),
             ],
         )
         faults = defect_lists([document])
-        self.assertEqual([(row["site"], row["target_id"]) for row in faults["repealed_provision_refs"]],
-                         [("sch1#empowering-prov", "P2")])
+        # AUDIT-A2 addendum 2: each row says whether it cites from live text
+        # or from inside a repealed provision or schedule.
+        self.assertEqual(
+            [(row["site"], row["target_id"], row["site_status"]) for row in faults["repealed_provision_refs"]],
+            [("sch1#empowering-prov", "P2", "live"), ("sch2#empowering-prov", "P2", "repealed")],
+        )
+        self.assertEqual(faults["summary"]["by_site_status"]["repealed_provision_refs"], {"live": 1, "repealed": 1})
         self.assertEqual([(row["site"], row["target_id"], row["reason"]) for row in faults["dangling_refs"]],
                          [("sch1#entry", "GONE", "absent")])
         counts = faults["reference_counts"]
-        self.assertEqual(counts["by_kind"]["intref"]["host"], 3)
-        self.assertEqual(counts["by_kind"]["intref"]["all"], 4)
+        self.assertEqual(counts["by_kind"]["intref"]["host"], 4)
+        self.assertEqual(counts["by_kind"]["intref"]["all"], 5)
         self.assertEqual(counts["by_kind"]["pageref"]["host"], 1)
         self.assertEqual(counts["by_kind"]["pageref"]["role"], "navigation")
-        self.assertEqual(counts["host_cross_references"], 3)
+        self.assertEqual(counts["host_cross_references"], 4)
 
 
 if __name__ == "__main__":

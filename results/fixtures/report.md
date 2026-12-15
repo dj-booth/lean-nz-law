@@ -21,6 +21,18 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | Duplicate provision labels | 1 |
 | Duplicate ids | 0 |
 
+Rows by the status of the citing site. A reference from inside a repealed or
+expired provision or schedule is an artefact of that repeal more often than a
+drafting slip.
+
+| List | from live text | from repealed text | from expired text | from not-in-force text |
+|---|---|---|---|---|
+| Dangling references | 3 | 0 | 0 | 0 |
+| References to repealed provisions | 2 | 0 | 0 | 0 |
+| References to expired provisions | 0 | 0 | 0 | 0 |
+| References to repealed instruments | 1 | 0 | 0 | 0 |
+| Reference element type mismatches | 0 | 0 | 0 | 0 |
+
 ## References read, by kind
 
 Finding counts depend on which references are host text, so they are

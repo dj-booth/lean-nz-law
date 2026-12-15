@@ -285,8 +285,26 @@ empowering provision ("s 38(5)"). The schedule and Part 6 are both expired.
 Of all 276 repealed rows, 261 cite from live sites and 15 from repealed
 ones. 6 of the 7 expired rows cite from live sites. Repealed labelled
 provisions have empty bodies in the consolidations, so no labelled site is
-repealed. The report does not yet split rows by the citing site's status
-(AUDIT-A2 addendum 2; the next commit).
+repealed.
+
+**Split by citing site (AUDIT-A2 addendum 2, the commit after this one).**
+Every reference finding row now carries `site_status`, the status of the
+text it cites from. The report summary counts each list by it:
+
+| List (25 pilot Acts) | from live text | from repealed text | from expired text |
+|---|---:|---:|---:|
+| dangling | 1 | 0 | 0 |
+| repealed provision | 261 | 15 | 0 |
+| expired provision | 6 | 0 | 1 |
+| type mismatch | 8 | 0 | 0 |
+
+Non-host references (quoted, amending, history) are never on a finding
+list, so there is no non-host column. AUDIT-A2 found Astra's 250 host intref
+repealed rows to be a subset of Claude's 272 internal rows, and put every
+difference down to source scope (Astra's deleted_site and nonhost sites).
+The 15 repealed-site rows here are the part of that difference this split
+makes visible. A row-by-row join with Astra's per-reference output has not
+been done.
 
 ### Hand check: 10 of the 35 new repealed rows, against the raw XML
 

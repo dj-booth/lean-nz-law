@@ -174,11 +174,31 @@ SUMMARY_ROWS = (
 )
 
 
+SITE_STATUSES = ("live", "repealed", "expired", "not-in-force")
+
+
 def _summary(counts: dict) -> list[str]:
     lines = ["## Summary", "", "| List | Count |", "|---|---|"]
     for key, label in SUMMARY_ROWS:
         lines.append(f"| {label} | {counts[key]} |")
     lines.append("")
+    by_site = counts.get("by_site_status")
+    if by_site:
+        lines.extend(
+            [
+                "Rows by the status of the citing site. A reference from inside a repealed or",
+                "expired provision or schedule is an artefact of that repeal more often than a",
+                "drafting slip.",
+                "",
+                "| List | " + " | ".join(f"from {status} text" for status in SITE_STATUSES) + " |",
+                "|---|" + "---|" * len(SITE_STATUSES),
+            ]
+        )
+        for key, label in SUMMARY_ROWS:
+            if key in by_site:
+                cells = " | ".join(str(by_site[key].get(status, 0)) for status in SITE_STATUSES)
+                lines.append(f"| {label} | {cells} |")
+        lines.append("")
     return lines
 
 

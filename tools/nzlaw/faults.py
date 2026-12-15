@@ -269,6 +269,7 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
                 {
                     "ref_index": ref_index,
                     "site": ref["site"],
+                    "site_status": ref.get("site_status", "live"),
                     "target": href,
                     "position": position,
                     "status": status,
@@ -280,7 +281,9 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
             continue
         if ref["kind"] != "extref":
             continue
-        external.append({"ref_index": ref_index, **_resolve_ext(ref, index)})
+        external.append(
+            {"ref_index": ref_index, "site_status": ref.get("site_status", "live"), **_resolve_ext(ref, index)}
+        )
     return {"int_refs": internal, "ext_refs": external}
 
 
@@ -617,10 +620,17 @@ def summary(lists: dict) -> dict:
 
     counts = {name: len(lists[name]) for name in REFERENCE_FINDINGS + ("external_unverified_refs",)}
     seen = set()
+    by_site: dict[str, dict[str, int]] = {}
     for name in REFERENCE_FINDINGS:
+        statuses: dict[str, int] = {}
         for row in lists[name]:
             seen.add((row["instrument_id"], row["ref_index"]))
+            status = row.get("site_status", "live")
+            statuses[status] = statuses.get(status, 0) + 1
+        by_site[name] = dict(sorted(statuses.items()))
     counts["references_with_findings"] = len(seen)
+    # Rows per list by the status of the citing site (AUDIT-A2 addendum 2).
+    counts["by_site_status"] = by_site
     counts["duplicate_labels"] = len(lists["duplicate_labels"])
     counts["duplicate_ids"] = len(lists["duplicate_ids"])
     return counts
@@ -671,6 +681,11 @@ def _row(ident, title, site, scope, target, document, ref: dict | None = None) -
         row["text"] = ref.get("text", "")
         if "basis" in ref:
             row["basis"] = ref["basis"]
+        # The status of the citing site: a reference from inside a repealed
+        # or expired provision or schedule is a true statement about the
+        # markup but an artefact of the repeal, not a drafting slip
+        # (AUDIT-A2 addendum 2). Non-host references are never on a list.
+        row["site_status"] = ref.get("site_status", "live")
     return row
 
 

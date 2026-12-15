@@ -13,6 +13,7 @@
       "ref_index": 5,
       "scope": "internal",
       "site": "body:6/1/a/ii",
+      "site_status": "live",
       "target_id": "DLM-NOPE",
       "text": "section 99"
     },
@@ -24,6 +25,7 @@
       "ref_index": 16,
       "scope": "internal",
       "site": "sch1:2",
+      "site_status": "live",
       "target_id": "DLM-H-SCH1-9",
       "text": "clause 9"
     },
@@ -37,6 +39,7 @@
       "ref_index": 10,
       "scope": "external",
       "site": "body:10",
+      "site_status": "live",
       "target_id": "DLM-C-MISSING",
       "text": "section 99 of that Act"
     }
@@ -67,6 +70,7 @@
       "ref_index": 12,
       "scope": "external",
       "site": "body:10",
+      "site_status": "live",
       "target_id": "DLM-GHOST",
       "text": "section 1 of an unknown Act"
     }
@@ -106,6 +110,7 @@
       "ref_index": 11,
       "scope": "external",
       "site": "body:10",
+      "site_status": "live",
       "target_id": "DLM-P-3",
       "text": "section 3 of the Synthetic Principal Act 1999"
     }
@@ -119,6 +124,7 @@
       "ref_index": 7,
       "scope": "internal",
       "site": "body:8",
+      "site_status": "live",
       "target_id": "DLM-H-7",
       "text": "section 7"
     },
@@ -131,6 +137,7 @@
       "ref_index": 9,
       "scope": "external",
       "site": "body:10",
+      "site_status": "live",
       "target_id": "DLM-C-4",
       "text": "section 4 of that Act"
     }
@@ -138,6 +145,19 @@
   "schema_version": 1,
   "shared_ids": [],
   "summary": {
+    "by_site_status": {
+      "dangling_refs": {
+        "live": 3
+      },
+      "expired_provision_refs": {},
+      "repealed_instrument_refs": {
+        "live": 1
+      },
+      "repealed_provision_refs": {
+        "live": 2
+      },
+      "type_mismatch_refs": {}
+    },
     "dangling_refs": 3,
     "duplicate_ids": 0,
     "duplicate_labels": 1,
