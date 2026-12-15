@@ -31,6 +31,7 @@ from pathlib import Path
 from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
 from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.instruments import in_id_order
 from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative
 
 # Real PCO ids: "DLM" or "LMS" and a number without leading zeros.
@@ -198,7 +199,7 @@ def title_index(instruments: list[dict]) -> dict[str, str]:
     """Folded title -> instrument id, first instrument in id order wins."""
 
     titles: dict[str, str] = {}
-    for item in sorted(instruments, key=lambda item: item["id"]):
+    for item in in_id_order(instruments):
         if item.get("title"):
             titles.setdefault(fold(item["title"]), item["id"])
     return titles
@@ -279,7 +280,7 @@ class CorpusIndex:
         return sorted({copy["instrument"] for copy in copies if copy["class"] == HOST_COPY})
 
     def __init__(self, instruments: list[dict], corpus=None):
-        ordered = sorted(instruments, key=lambda item: item["id"])
+        ordered = in_id_order(instruments)
         self.corpus = corpus
         self.status: dict[str, str] = {}
         self.hosts: dict[str, list[dict]] = {}
@@ -809,7 +810,7 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
     """
 
     found = []
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         groups: dict[tuple, list[dict]] = {}
         order: list[tuple] = []
         for prov in instrument["provisions"]:
@@ -862,6 +863,10 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                  with_non_operative: bool = True) -> dict:
     """Human-facing fault lists. One row per reference and list.
 
+    ``instruments`` is a list, or an ``nzlaw.instruments.InstrumentStore``
+    that gives them one at a time (tools/report.py). Every check reads them
+    in id order (``in_id_order``).
+
     ``corpus`` is an optional full-corpus id index (``nzlaw.corpus.CorpusIds``).
     Without one, the loaded instruments are the whole corpus. ``index`` is a
     ``CorpusIndex`` already built for these instruments (by default it is
@@ -905,7 +910,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     repealed_instrs = []
     mismatches = []
     term_faults = []
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         resolved = resolve_instrument(instrument, index)
         title = instrument["title"]
         ident = instrument["id"]
@@ -1177,7 +1182,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     by_series: dict[str, dict[str, int]] = {}
     links = 0
     outside_notes = 0
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"
         for ref_index, ref in enumerate(instrument["refs"]):
@@ -1428,7 +1433,7 @@ def non_operative_counts(instruments: list[dict], index, corpus=None) -> dict:
     matter alone (``non_operative_view``), with the same corpus index. These
     rows are counts only; they are not findings of the report."""
 
-    views = [view for view in map(non_operative_view, sorted(instruments, key=lambda item: item["id"]))
+    views = [view for view in map(non_operative_view, in_id_order(instruments))
              if view is not None]
     found = defect_lists(views, corpus, index=index, with_non_operative=False) if views else None
     read = reference_counts(instruments)
@@ -1573,7 +1578,7 @@ def duplicate_ids(instruments: list[dict]) -> list[dict]:
     """The same PCO id on two elements of one instrument (any element)."""
 
     found = []
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         groups: dict[str, list[str]] = {}
         order: list[str] = []
         elements = [
@@ -1659,7 +1664,7 @@ def attribution_diagnostics(instruments: list[dict]) -> list[dict]:
     index = CorpusIndex.build(instruments)
     titles = title_index(instruments)
     rows = []
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         ident = instrument["id"]
         own = {target["id"] for target in host_targets(instrument)}
         for ref_index, ref in enumerate(instrument["refs"]):

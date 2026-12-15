@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nzlaw.corpus import CorpusIds  # noqa: E402
-from nzlaw.generate import load_instruments  # noqa: E402
+from nzlaw.instruments import InstrumentStore  # noqa: E402
 from nzlaw.report import write_diagnostics, write_report  # noqa: E402
 
 
@@ -35,7 +35,10 @@ def main(argv: list[str] | None = None) -> int:
         help="te reo parity results from tools/tereo_parity.py; adds the loaded instruments' pairs",
     )
     args = parser.parse_args(argv)
-    instruments = load_instruments(args.source)
+    # Held compressed and read one at a time, without the fields no check
+    # reads (nzlaw.instruments; queue 09 item 4). The report is the same,
+    # byte for byte, as from every instrument held in memory at once.
+    instruments = InstrumentStore.load(args.source)
     corpus = CorpusIds.load(args.corpus_index) if args.corpus_index else None
     parity = json.loads(args.parity.read_text(encoding="utf-8")) if args.parity else None
     json_path, md_path = write_report(instruments, args.out, corpus, parity)

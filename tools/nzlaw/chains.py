@@ -68,6 +68,7 @@ import unicodedata
 from pathlib import Path
 
 from nzlaw.corpus import HOST, act_form_secondary, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.instruments import in_id_order, notes_count
 from nzlaw.parse_xml import note_identifiers
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -802,13 +803,14 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
     def skip(group: dict, reason: str) -> None:
         group["not_checked"][reason] = group["not_checked"].get(reason, 0) + 1
 
-    for instrument in sorted(instruments, key=lambda item: item["id"]):
+    for instrument in in_id_order(instruments):
         provisions = instrument.get("provisions") or []
-        if "notes" in instrument:
+        every = notes_count(instrument)
+        if every is not None:
             held = sum(len(record.get("history") or []) for record in provisions)
-            outside["history_notes"] += len(instrument["notes"])
+            outside["history_notes"] += every
             outside["on_provisions"] += held
-            outside["outside_provisions"] += len(instrument["notes"]) - held
+            outside["outside_provisions"] += every - held
         else:
             outside["instruments_without_a_notes_list"] += 1
         base = {"instrument_id": instrument["id"], "instrument_title": instrument["title"]}
