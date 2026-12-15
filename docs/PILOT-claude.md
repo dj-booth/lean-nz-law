@@ -3207,3 +3207,37 @@ was 3,770 MB.
   1,644 MB (ITA Part3, this Mac).
 
 These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 3: the six run7 scripts, committed
+
+The queue-04 addendum run left six scripts in `work2/run7` that claims
+rested on. They are now in `docs/review/run7/` with their code unchanged.
+Each opens with a one-line docstring, the claim it backs and the command
+used. `docs/review/run7/README.md` has the table and the reruns.
+
+| Commit | Claims | Scripts |
+|---|---|---|
+| 15e0550 | 148 + 7 = 155 on the 412 live rows of c88297e; tests 74/74 at that commit's own tree | `reconcile_155.py` (the committed `note_mark_155.py` gives the same); `export_commit.py` |
+| 42db77e | the M35-M50 documents are Astra's, 16/16 at e6e5922 and 35b8fd4; with scopes emptied the six boundary cases fail | `same_numbering_docs.py`, `flatten_scope.py` (both folded into the committed `numbering_mirror.py`) |
+| 3a6ed75 | "Pilot at 42db77e" figures; refusal list identical to `results/corpus/refusals.json` | `pilot_summary.py`, `compare_refusals.py` |
+
+Every script was run again, and each gives the result its claim quotes.
+For the two 3a6ed75 scripts the input was regenerated from the exported
+42db77e tree. The regenerated pilot `report.json` is byte-identical to
+the 04 run's. The fail-closed refusal list matches 42db77e's committed
+one: 52 elements, 44 attributes, 384 signatures, 0 file lists differing.
+
+Nothing a committed claim needs is left only in run7's `bench`,
+`corpus-norm` or `pilot` folders. They regenerate, and run7's bench
+figures are in `results/pilot/lean-build-42db77e.json`. David may delete
+them. This run deleted nothing.
+
+This is separate from queue 05 item 0's scripts (xreview.py and the
+others), which are in `docs/review/astra-9a9b678/` and `docs/review/`.
+
+### Gates
+
+- No pipeline code changed. Tests: 190 pass.
+- `bench_pilot.py` at 40f0660: 56 modules, all rc 0, 25 of 25 Acts (item 2).
+
+These are structural checks, not legal advice.
