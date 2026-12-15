@@ -1476,9 +1476,12 @@ Two differences, both explained:
   (class `unparsed`, fail-closed under AUDIT-3 item 7), so Claude does
   not read its status. A plain scan of those 74 elements (scratch script,
   own or inherited `deletion-status`) finds 67 live, 6 repealed and 1
-  revoked. 151 + 7 = 158, Astra's count; the 7 are Resource Management
-  Act and Property Law Act references into the 1959, 1969 and 1970
-  Acts, and an Inland Revenue (2021/246) Part.
+  revoked. 151 + 7 = 158, Astra's count. The 7 are 4 Resource Management
+  Act 1991 references into the Soil Conservation and Rivers Control
+  Amendment Act 1959, 2 Te Ture Whenua Maori Act 1993 references into
+  the Maori Purposes Acts 1969 and 1970, and 1 Legislation Act 2019
+  reference to a revoked Part of the Legislation (Publication)
+  Regulations 2021.
 
 Every other count agrees exactly, both ways.
 
