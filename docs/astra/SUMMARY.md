@@ -68,15 +68,28 @@ python3 -B tools/verify/round5.py "$C" "$P" --archives "$T" --check
 | [c88297e](../../results/astra/memory-c88297e.json) | 3,169 | 1,892 | 25/25 | 136 | 10,786 / 125 |
 | [1edf99b](../../results/astra/memory-1edf99b.json) | 3,723 | 2,169 | 25/25 | 136 | 10,786 / 168 |
 
-The historical ITA/RMA measurements were 5,758/2,245 and 5,771/2,446 MB. This macOS arm64 replay reproduced the successful builds with lower RSS. All modules run serially with Lean 4.23.0, including data dependencies. On this machine `/usr/bin/time -l` cannot query kern.clockrate. A child inside the timed command measures the Lean process directly with wait4. The JSON stores its exit status and peak bytes. Linux uses `time -v` and converts KiB to bytes. Measurements vary between runs.
+These are macOS arm64 measurements. Linux figures belong to a separate series. All modules run serially with Lean 4.23.0, including data dependencies. On this machine `/usr/bin/time -l` cannot query kern.clockrate. A child inside the timed command measures the Lean process directly with wait4. The JSON stores its exit status and peak bytes. Linux uses `time -v` and converts KiB to bytes. Measurements vary between runs.
 
-The 6 GiB guard uses Lean’s 6,144 MiB allocation option and a measured RSS check. A peak over 4 GiB is reported before the split. Multiple imported ITA check modules activate enforcement automatically. Pass `--split-done` after a declaration to require the split too. No split exists at these revisions. Synthetic tests check that moving declarations among modules preserves the sorted digest and changing a claim breaks it. The measured builds compare every ITA declaration and reference count against unsplit c88297e or, after the Act citation change, 1177a5c. Cross-platform memory and a real split remain unverified.
+The 6 GiB guard uses Lean’s 6,144 MiB allocation option and a measured RSS check. A peak over 4 GiB is reported before the split. Multiple imported ITA check modules activate enforcement automatically. Pass `--split-done` after a declaration to require the split too. No split exists at these revisions. Synthetic tests check that moving declarations among modules preserves the sorted digest and changing a claim breaks it. The measured builds compare every ITA declaration and reference count against unsplit c88297e or, after the Act citation change, 1177a5c. These three builds predate the split.
 
 ```sh
 for rev in bb6f038 c88297e 1edf99b
 do
     python3 -B tools/verify/memory.py "$rev" "$P" --archives "$T"
 done
+```
+
+### Addendum · Split enforced at 79fb26a
+
+[All 25 Acts](../../results/astra/memory-79fb26a.json) passed under the 4 GiB limit on macOS arm64. The ITA peak fell from 3,723 to **1,381 MiB** and the RMA peak from 2,169 to **1,207 MiB** on this machine. ITA has four parts and one importing module. RMA has two parts and one importer. The highest pilot peak was 1,499 MiB. The measurements use the same macOS wait4 fallback described above.
+
+The new verifier follows imports and rejects unreachable parts. All 597 pilot check declarations, including proof bodies, match the unsplit 1edf99b control. The 25 data modules match byte for byte back to c88297e. There are 29,645 IntRef rows, 2,085 ExtRef rows, 386 theorems and 336 uses of `decide +kernel`. Every one of the 384 earlier theorem statements remains. The two additions are `lms1520773_e1_agrees` and `lms170674_e1_agrees`. ITA alone retains all 136 data and check declarations and 10,786 internal and 168 external rows.
+
+No Linux split measurement was made here. The supplied Linux ITA measurements at 1edf99b are 5,484 and 5,785 MB under time and 5,545 MB on the bench. The c88297e pair is 5,576 and 5,721 MB. Allow about ±300 MB of run variation within that series.
+
+```sh
+python3 -B tools/verify/memory.py 79fb26a "$P" --unsplit 1edf99b --split-done
+python3 -B -m unittest discover -s tests -p 'test_astra_memory.py'
 ```
 
 ## E3 · Amendment chains

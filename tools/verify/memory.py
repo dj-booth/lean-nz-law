@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from verify.archives import PINS, extract, revision
 from verify.corpus import NOTICE, dump
 from verify.review import python
+from verify.round5 import digest
 
 MIB = 1024 * 1024
 ITA = "Dlm1512300"
@@ -117,6 +118,33 @@ def fingerprint(folder):
     return signature((folder / p).read_text() for p in paths)
 
 
+def pilot_signature(folder, modules):
+    """Use only reachable checks. Orphaned modules cannot mask lost declarations."""
+    paths = [p for name in modules for p in dependencies(folder, name)]
+    if sorted(folder / p for p in paths) != sorted((folder / "Gen/Check").rglob("*.lean")):
+        raise ValueError("Unreachable or shared check module")
+    sources = [(folder / p).read_text() for p in paths]
+    claims = signature(sources)
+    statements = {line for text in sources for line in text.splitlines() if line.startswith("theorem ")}
+    claims.update(data_sha256=digest(folder / "Gen/Data", "*.lean"),
+                  theorems=len(statements),
+                  decide_kernel=sum(line.strip() == "decide +kernel" for src in sources for line in src.splitlines()))
+    return claims, statements
+
+
+def coverage(folder, baseline, earlier, modules):
+    actual, statements = pilot_signature(folder, modules)
+    control, original = pilot_signature(baseline, modules)
+    old, prior = pilot_signature(earlier, modules)
+    if actual != control or statements != original:
+        raise ValueError("Split changed pilot declarations or data")
+    if (actual["data_sha256"] != old["data_sha256"] or not prior < original or len(prior) != 384 or
+            actual["references"] != {"IntRef": 29645, "ExtRef": 2085} or
+            actual["theorems"] != 386 or actual["decide_kernel"] != 336):
+        raise ValueError("Unsplit coverage control changed")
+    return dict(**actual, previous=old, added_theorems=sorted(line.split()[1] for line in original - prior))
+
+
 def passed(acts, split):
     return all(row["rc"] == 0 and 0 < row["peak_rss_bytes"] <= (TARGET if split else GUARD)
                for row in acts.values())
@@ -125,11 +153,20 @@ def passed(acts, split):
 def measure(rev, pilot, archives, ref, split):
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp)
-        trees = extract(ROOT, dest, list(dict.fromkeys((rev, ref))), archives)
+        revisions = [rev, ref]
+        full = list(PINS).index(rev) >= list(PINS).index(revision("fdaadd5"))
+        if full:
+            revisions.extend([revision("1edf99b"), revision("c88297e")])
+        trees = extract(ROOT, dest, list(dict.fromkeys(revisions)), archives)
         folder, baseline = dest / rev[:7], dest / ref[:7]
         acts = generate(folder, pilot)
-        if baseline != folder:
-            generate(baseline, pilot)
+        for other in trees:
+            if other != rev and generate(dest / other[:7], pilot) != acts:
+                raise ValueError("Pilot changed between revisions")
+        details = {}
+        if full:
+            details["pilot"] = coverage(folder, dest / "1edf99b", dest / "c88297e", acts)
+            details["platform"] = sys.platform
         actual, control = fingerprint(folder), fingerprint(baseline)
         if len(dependencies(baseline, ITA)) != 1 or actual != control:
             raise ValueError(f"ITA comparison failed {actual} vs {control}")
@@ -157,7 +194,7 @@ def measure(rev, pilot, archives, ref, split):
             row["peak_rss_bytes"] = max(p["peak_rss_bytes"] for p in parts)
             row["rc"] = next((p["rc"] for p in parts if p["rc"]), 0)
             print(module, row["rc"], round(row["peak_rss_bytes"]/MIB), "MiB", flush=True)
-        return dict(trees=trees, revision=rev, unsplit=ref, split_done=split, ita_check_modules=split_count,
+        return dict(trees=trees, revision=rev, **details, unsplit=ref, split_done=split, ita_check_modules=split_count,
                     ita_equivalent=True, ita=actual, guard_bytes=GUARD, target_bytes=TARGET,
                     measurement="time -l with wait4 (sysctl denied)" if fallback else " ".join(TIME),
                     basic=basic, acts=acts, successful=sum(r["rc"] == 0 for r in acts.values()),
@@ -173,7 +210,8 @@ def main():
     ap.add_argument("--split-done", action="store_true", help="require a split and enforce 4 GiB")
     args = ap.parse_args()
     earlier = list(PINS).index(args.revision) < list(PINS).index(revision("1177a5c"))
-    ref = args.unsplit or revision("c88297e" if earlier else "1177a5c")
+    later = list(PINS).index(args.revision) >= list(PINS).index(revision("fdaadd5"))
+    ref = args.unsplit or revision("c88297e" if earlier else "1edf99b" if later else "1177a5c")
     report = measure(args.revision, args.pilot, args.archives, ref, args.split_done)
     target = ROOT / f"results/astra/memory-{args.revision[:7]}.json"
     dump(target, report)

@@ -69,3 +69,44 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(older["ita"], newer["ita"])
         self.assertEqual(older["unsplit"], newer["revision"])
         self.assertEqual(older["ita"]["declarations"], 136)
+
+    def test_orphaned_part_is_not_coverage(self):
+        from verify.memory import pilot_signature
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checks = root / "Gen/Check"
+            checks.mkdir(parents=True)
+            (root / "Gen/Data").mkdir()
+            (root / "Gen/Data/A.lean").write_text("def a := 1")
+            (checks / "A.lean").write_text("theorem ok : True := by\n  decide +kernel\n")
+            stats, claims = pilot_signature(root, ["A"])
+            self.assertEqual((stats["theorems"], stats["decide_kernel"], len(claims)), (1, 1, 1))
+            (checks / "Part.lean").write_text("theorem lost : True := by trivial")
+            with self.assertRaisesRegex(ValueError, "Unreachable"):
+                pilot_signature(root, ["A"])
+
+    def test_real_split_retains_the_entire_control(self):
+        import json
+        from verify.archives import PINS, revision
+        folder = Path(__file__).resolve().parents[1] / "results/astra"
+        report = json.loads((folder / "memory-79fb26a.json").read_bytes())
+        baseline = json.loads((folder / "memory-1edf99b.json").read_bytes())
+        self.assertEqual(report["trees"], {revision(k): PINS[revision(k)] for k in
+                                          ("c88297e", "1edf99b", "79fb26a")})
+        self.assertTrue(report["split_done"])
+        self.assertEqual(report["unsplit"], baseline["revision"])
+        self.assertEqual(report["ita"], baseline["ita"])
+        self.assertEqual(report["ita_check_modules"], 5)
+        self.assertEqual(len(report["acts"]), 25)
+        self.assertTrue(passed(report["acts"], True))
+        self.assertEqual(sum(len(v["checks"])-1 for v in report["acts"].values()), 6)
+        for row in report["acts"].values():
+            modules = [row["data"], *row["checks"]]
+            self.assertEqual({r["rc"] for r in modules}, {0})
+            self.assertEqual(row["peak_rss_bytes"], max(r["peak_rss_bytes"] for r in modules))
+        pilot = report["pilot"]
+        self.assertEqual(pilot["data_sha256"], pilot["previous"]["data_sha256"])
+        self.assertEqual(pilot["references"], {"IntRef": 29645, "ExtRef": 2085})
+        self.assertEqual([pilot["previous"]["theorems"], pilot["theorems"], pilot["decide_kernel"]],
+                         [384, 386, 336])
+        self.assertEqual(len(pilot["added_theorems"]), 2)
