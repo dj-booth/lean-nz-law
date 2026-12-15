@@ -5724,3 +5724,22 @@ SR 2016/225 is a Māori-language instrument, but it is not one of Astra's
   te reo files are byte-identical, and the te reo Lean check is as above.
 
 These are structural checks, not legal advice.
+
+## The scripts behind this queue's claims
+
+Each claim in the sections above that is not a test or a report count rests
+on a committed script under `docs/review/`:
+
+| Script | Claim |
+|---|---|
+| `title_route_links.py` | queue 09 item 6: the report's 53 title-named links are AUDIT-6's 53 |
+| `m13_titles.py` | queue 09 item 6: AUDIT-6's rule, 53 / 49 / 4 / 0, rerun at 8,890 files |
+| `m13_moved_notes.py` | queue 09 item 6: the 155 notes that left "no identifier" carry a local or private Act number (155 such notes) |
+| `index_compare.py` | queue 09 item 6: the index equals the item 3 index in every key but `titles` |
+| `chain_diff.py`, `summary_diff.py`, `chain_rows.py` | queue 10 item 4: exactly two rows leave; the committed rows rewritten |
+| `note_and_dates.py` | queue 10 item 4: the notes' words, and the two Acts' assent dates from the corpus index |
+| `typo_without_fold.py` | queue 10 item 4: the binding test fails with titles compared as before (rc 0 when it fails) |
+| `result_strings.py` | queue 10 item 7 (README): the longest string in any committed JSON result is 760 characters, a history note; the chain rows (`.jsonl.gz`) keep at most 240 characters of a note |
+| `extref_census.py` | queue 09 item 5: 170,471 + 35,103 − 13,608 − 1 = 191,965 `ExtRef` claims, with the one empty href named |
+
+These are structural checks, not legal advice.
