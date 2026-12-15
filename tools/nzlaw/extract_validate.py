@@ -22,10 +22,12 @@ from .extract_format import (
     TARGET_KINDS,
     TYPE_RANK,
     VERSION,
+    VERSIONS,
     canonical_line,
     field_problems,
     read_bytes,
     sort_key,
+    version_of,
 )
 
 
@@ -34,7 +36,9 @@ class Validator:
 
     ``feed`` takes lines in stream order; ``finish`` returns the problems
     found (each a string) and the row counts by type. Problems are capped at
-    ``limit`` (the count of all problems is still kept).
+    ``limit`` (the count of all problems is still kept). The records are
+    checked against the format version their header declares (version 1
+    has no ``non_operative`` field).
     """
 
     def __init__(self, limit: int = 200, allow_missing: frozenset = frozenset()):
@@ -44,6 +48,7 @@ class Validator:
         self.problem_count = 0
         self.counts: dict[str, int] = {}
         self.header: dict | None = None
+        self.version = VERSION
         self.lines = 0
         self.last_key: tuple | None = None
         self.files = 0
@@ -72,7 +77,9 @@ class Validator:
             self.problem(f"{where}: not in canonical form (sorted keys, no spaces, UTF-8)")
         kind = row.get("type")
         self.counts[kind] = self.counts.get(kind, 0) + 1
-        bad = field_problems(row, self.allow_missing)
+        if kind == "header" and self.header is None:
+            self.version = version_of(row)
+        bad = field_problems(row, self.allow_missing, self.version)
         for text in bad:
             self.problem(f"{where}: {text}")
         if kind == "header":
@@ -147,11 +154,15 @@ class Validator:
                 self.problem(f"{name}: provision {item['ordinal']} path {item['path']} does not end in its label")
             if item["kind"] != "prov" and not item["label"]:
                 self.problem(f"{name}: provision {item['ordinal']} is a {item['kind']} with no label")
+            if item["host"] and item.get("non_operative"):
+                self.problem(f"{name}: provision {item['ordinal']} is both host and non-operative")
         for item in rows.get("ref", []):
             if item["ref_id"] is not None and not has(item["ref_id"], {item["kind"]}):
                 self.problem(f"{name}: ref {item['ordinal']} ref_id {item['ref_id']} has no id row of kind {item['kind']}")
             if item["site_id"] is not None and not has(item["site_id"], target=True):
                 self.problem(f"{name}: ref {item['ordinal']} site_id {item['site_id']} is not a target id")
+            if item["host"] and item.get("non_operative"):
+                self.problem(f"{name}: ref {item['ordinal']} is both host and non-operative")
         for item in rows.get("note", []):
             if item["id"] is not None and not has(item["id"], {"history-note"}):
                 self.problem(f"{name}: note {item['ordinal']} id {item['id']} has no history-note id row")
@@ -177,7 +188,8 @@ def check_manifest(manifest_path: Path) -> list[str]:
     manifest_path = Path(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     problems = []
-    if manifest.get("format") != MANIFEST_FORMAT or manifest.get("version") != VERSION:
+    version = manifest.get("version")
+    if manifest.get("format") != MANIFEST_FORMAT or type(version) is not int or version not in VERSIONS:
         problems.append("manifest: wrong format or version")
     rows = 0
     by_type: dict[str, int] = {}
@@ -220,7 +232,7 @@ def check_manifest(manifest_path: Path) -> list[str]:
     if dict(sorted(by_type.items())) != manifest.get("rows_by_type"):
         problems.append("manifest: rows_by_type does not match the shards")
     if header is not None:
-        for key in ("parser", "parser_revision", "corpus_files"):
+        for key in ("version", "parser", "parser_revision", "corpus_files"):
             if header.get(key) != manifest.get(key):
                 problems.append(f"manifest: {key} differs from the header")
     return problems

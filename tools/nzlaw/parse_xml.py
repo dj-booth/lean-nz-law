@@ -8,10 +8,12 @@ Host operative provisions are ``prov``, ``subprov``, and ``label-para``
 nodes that are not inside amending text, quotations, amendment schedules,
 history, compare or reprint notes, editorial notes, examples, footnotes,
 old-Act and old-regulation skeletons, a regulation's explanatory note or
-promulgation statement, or a PCO note. References inside those blocks are
-kept on the document with ``host: false`` so they are not charged to the
-host instrument. That split is the Canadian project's main false-positive
-lesson (reprinted and quoted text).
+promulgation statement, a PCO note, or non-operative matter (a
+convention's end matter, a signature block, a provision marked
+``skeleton="yes"``, struck-out words; ``NON_OPERATIVE_BLOCKS``). References
+inside those blocks are kept on the document with ``host: false`` so they
+are not charged to the host instrument. That split is the Canadian
+project's main false-positive lesson (reprinted and quoted text).
 
 Reference targets (``targets``) are the structural elements that carry
 an ``id``: provisions, subprovisions and paragraphs, Parts, subparts,
@@ -171,7 +173,53 @@ NON_HOST_TAGS = {
     # corpus's 7,725 struckoutwords elements one holds words, and a
     # reference: SR 1999/238 form EA 4 (AUDIT-5 item 3).
     "struckoutwords": "struck-out",
+    # Non-operative matter (below): a convention's end matter (its
+    # signatures, annexed schedules and protocols, after its articles) and a
+    # signature block.
+    "conv.end": "convention-end",
+    "signature-block": "signature-block",
 }
+
+# Non-operative matter (parent decision of 2026-12-15, queue 06 addendum A6
+# item 4): text an instrument prints that is not its own operative
+# provisions. Four blocks: a convention's end matter (``conv.end``), a
+# ``signature-block``, a provision marked ``skeleton="yes"``, and words an
+# amendment struck out (``struckoutwords``). They are not host text, like
+# the other blocks above, but they are a class of their own: every count
+# that splits host from non-host text gives them separately, so what the
+# rule moved out of the host stays visible. A block of another kind wins
+# over them (``apply_block``), so the class holds exactly the text that
+# would be the host's but for this rule: amending text inside a
+# convention's end matter stays amending text.
+NON_OPERATIVE_BLOCKS = frozenset({"convention-end", "signature-block", "skeletonised", "struck-out"})
+# The DTD gives prov, subprov and label-para ``skeleton (yes | no) 'no'``
+# (nzcore.dtd, %skeleton.meta.att;). The corpus has 285,381 "no" and 113
+# "yes"; 110 of the "yes" are inside other non-host text, and the other 3
+# are paragraphs: Care of Children Act 2004 s 139(a) and (b), and Income
+# Tax Act 2007 s FE 2(1)(cd). Any other value refuses the file
+# (``unseen-value``).
+SKELETON_VALUES = {"no": False, "yes": True}
+SKELETONISED = "skeletonised"
+
+
+def non_operative(record: dict) -> bool:
+    """True for a provision, reference or id record in non-operative
+    matter, and in no other non-host block (``NON_OPERATIVE_BLOCKS``)."""
+
+    return record.get("block") in NON_OPERATIVE_BLOCKS
+
+
+def resolvable(state: "State") -> bool:
+    """True where a host reference may land: host text, and non-operative
+    matter. The rule above moves a convention's end matter out of the
+    instrument's own provisions and references, not out of its structure.
+    Host clauses cite the schedules and annexes kept there (the Takeovers
+    Code in SR 2000/210 cites its own schedules, which sit in its conv.end),
+    so its elements stay targets and definitions a host reference resolves
+    to, as an amendment schedule's groups do. A target in other non-host
+    text (quoted or amending text, a note) is not one."""
+
+    return (state.host and state.block == "operative") or state.block in NON_OPERATIVE_BLOCKS
 
 # Elements that carry an href, and what kind of reference each is.
 REFERENCE_KINDS = {
@@ -413,24 +461,35 @@ def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
 
 
 def apply_block(el: ET.Element, state: State) -> State:
+    """The state inside ``el``: host text or not, and which block decides.
+
+    The first non-host block met on the way down decides, with one
+    exception: a block of non-operative matter (``NON_OPERATIVE_BLOCKS``)
+    gives way to any other non-host block inside it, so that only text that
+    would otherwise be the host's is non-operative."""
+
     tag = local(el.tag)
     host = state.host
     block = state.block
     quoted = _flag(el, "quote", QUOTE_VALUES)
     amended = _flag(el, "in.amend", IN_AMEND_VALUES)
+    skeletonised = _flag(el, "skeleton", SKELETON_VALUES)
+    # Non-operative matter leaves an amendment-schedule group the host's
+    # structure, as it leaves every target there (``resolvable``).
     group_host = state.group_host and not (
-        quoted or amended or (tag in NON_HOST_TAGS and tag not in AMEND_SCHEDULE_TAGS)
+        quoted or amended or (tag in NON_HOST_TAGS and tag not in AMEND_SCHEDULE_TAGS
+                              and NON_HOST_TAGS[tag] not in NON_OPERATIVE_BLOCKS)
     )
-    if host:
-        if tag in NON_HOST_TAGS:
+    opened = [name for name in (NON_HOST_TAGS.get(tag), "quote" if quoted else None,
+                                "amend" if amended else None, SKELETONISED if skeletonised else None) if name]
+    if opened:
+        others = [name for name in opened if name not in NON_OPERATIVE_BLOCKS]
+        opens = (others or opened)[0]
+        if host:
             host = False
-            block = NON_HOST_TAGS[tag]
-        elif quoted:
-            host = False
-            block = "quote"
-        elif amended:
-            host = False
-            block = "amend"
+            block = opens
+        elif block in NON_OPERATIVE_BLOCKS and opens not in NON_OPERATIVE_BLOCKS:
+            block = opens
     if host == state.host and block == state.block and group_host == state.group_host:
         return state
     return replace(state, host=host, block=block, group_host=group_host)
@@ -1024,8 +1083,8 @@ def markup_problems(root: ET.Element, vocabulary: bool = True) -> list[UnknownMa
     * ``unseen-markup``: names outside the vocabulary (skipped with
       ``vocabulary=False``);
     * ``unread-href``: a link attribute on an element not read as a reference;
-    * ``unseen-value``: a value of ``quote``, ``in.amend``, ``deletion-status``
-      or a checked attribute (``CHECKED_VALUES``) that is not in the parser's
+    * ``unseen-value``: a value of ``quote``, ``in.amend``, ``skeleton``,
+      ``deletion-status`` or a checked attribute (``CHECKED_VALUES``) that is not in the parser's
       tables, or ``amend.level1`` on an element that holds text;
     * ``unclassified-link``: link metadata that does not classify
       (``classify_link``), a link's visible text or metadata outside a link,
@@ -1048,7 +1107,7 @@ def markup_problems(root: ET.Element, vocabulary: bool = True) -> list[UnknownMa
             _check_href_bearing(el)
         except UnknownMarkup as error:
             found.append(error)
-        for attr, values in (("quote", QUOTE_VALUES), ("in.amend", IN_AMEND_VALUES)):
+        for attr, values in (("quote", QUOTE_VALUES), ("in.amend", IN_AMEND_VALUES), ("skeleton", SKELETON_VALUES)):
             try:
                 _flag(el, attr, values)
             except UnknownMarkup as error:
@@ -1161,7 +1220,9 @@ def parse_instrument(
         ident = el.get("id")
         if not ident:
             return
-        operative = st.host and st.block == "operative"
+        # "host" on a target or non-target says whether a host reference
+        # may land on it (``resolvable``): in non-operative matter it may.
+        operative = resolvable(st)
         if el.tag.startswith("{"):
             # A namespaced element is named with its prefix (atidlm:link).
             tag = readable_name(el.tag)
@@ -1193,8 +1254,12 @@ def parse_instrument(
         add_target(root, local(root.tag), state, "")
 
     def nearest_host(stack: list[dict]) -> dict | None:
+        """The provision a history note belongs to: the nearest enclosing
+        record in host text or in non-operative matter. A provision in
+        non-operative matter keeps its own notes."""
+
         for entry in reversed(stack):
-            if entry["host"] and entry["record"] is not None:
+            if entry["record"] is not None and (entry["host"] or non_operative(entry["record"])):
                 return entry["record"]
         return None
 
@@ -1377,7 +1442,7 @@ def parse_instrument(
             walk_children(el, child_state, node["children"], stack)
             return
         if tag == "def-para":
-            if state.host and state.block == "operative":
+            if resolvable(state):
                 for term in defined_terms(el):
                     if term not in defs:
                         defs.append(term)

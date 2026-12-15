@@ -24,7 +24,9 @@ from nzlaw.parse_xml import (  # noqa: E402
     DECIDED_ELEMENTS,
     LINK_METADATA_ONLY,
     NON_HOST_TAGS,
+    NON_OPERATIVE_BLOCKS,
     UnknownMarkup,
+    non_operative,
     parse_instrument,
     readable_name,
 )
@@ -114,10 +116,12 @@ ELEMENT_CASES = {
     "made.present": (regulation(cover=f"<made><made.present>{PROBE}</made.present></made>"),
                      (False, "cover", "cover")),
     "title.former": (regulation(cover=f"<title.former>{PROBE}</title.former>"), (False, "cover", "cover")),
+    # A signature block is non-operative matter (parent decision of
+    # 2026-12-15, queue 06 addendum A6 item 4): NonOperativeMatterTests.
     "sig.officer": (regulation(end=f"<signature-block><sig.officer>{PROBE}</sig.officer></signature-block>"),
-                    HOST_END),
+                    (False, "signature-block", "end")),
     "sig.separator": (regulation(end=f"<signature-block><sig.separator>{PROBE}</sig.separator></signature-block>"),
-                      HOST_END),
+                      (False, "signature-block", "end")),
     "authorisation": (regulation(in_schedule(f'<schedule.forms><form id="F1"><label>1</label>'
                                              f"<authorisation>{PROBE}</authorisation></form></schedule.forms>")),
                       (True, "operative", "sch1#form:1")),
@@ -242,6 +246,167 @@ for _name in ELEMENT_CASES:
 for _name in METADATA_ELEMENT_CASES:
     setattr(ElementDecisionTests, "test_element_" + re.sub(r"\W", "_", readable_name(_name)),
             make_metadata_element_test(_name))
+
+
+def text(inner: str) -> str:
+    return f"<text>{inner}</text>"
+
+
+def clause(ident: str, para: str = "<text>Text.</text>", label: str = "1", attrs: str = "", notes: str = "",
+           tag: str = "prov") -> str:
+    """A provision: ``para`` is its paragraph's content."""
+
+    id_attr = f' id="{ident}"' if ident else ""
+    if tag == "prov":
+        return f"<prov{id_attr}{attrs}><label>{label}</label><prov.body><para>{para}</para></prov.body>{notes}</prov>"
+    return f"<{tag}{id_attr}{attrs}><label>{label}</label><para>{para}</para>{notes}</{tag}>"
+
+
+def convention(article: str = "", annex: str = "", end_extra: str = "") -> str:
+    """A schedule setting out a convention: an article in its body, then
+    its end matter (``end_extra``, and an annexed schedule C3)."""
+
+    article = article or clause("C2", text("Article text."))
+    annex = annex or clause("C4", text("Annex text."))
+    return in_schedule(f'<conv id="C1"><conv.body>{article}</conv.body><conv.end>{end_extra}'
+                       f'<schedule.group><schedule id="C3"><label>A</label><schedule.provisions>{annex}'
+                       "</schedule.provisions></schedule></schedule.group></conv.end></conv>")
+
+
+def by_id(rows: list[dict], ident: str) -> dict:
+    (row,) = [row for row in rows if row["id"] == ident]
+    return row
+
+
+class NonOperativeMatterTests(unittest.TestCase):
+    """Non-operative matter (parent decision of 2026-12-15, queue 06
+    addendum A6 item 4): a convention's end matter, a signature block, a
+    provision marked ``skeleton="yes"`` and struck-out words are not host
+    text, and each count gives them apart (``NON_OPERATIVE_BLOCKS``)."""
+
+    def test_the_four_blocks(self):
+        self.assertEqual(NON_OPERATIVE_BLOCKS, {"convention-end", "signature-block", "skeletonised", "struck-out"})
+        self.assertEqual([NON_HOST_TAGS[tag] for tag in ("conv.end", "signature-block", "struckoutwords")],
+                         ["convention-end", "signature-block", "struck-out"])
+        self.assertTrue(non_operative({"block": "skeletonised"}))
+        for block in ("operative", "quote", "amend", "history", "explnote", "skeleton"):
+            self.assertFalse(non_operative({"block": block}), block)
+
+    def test_a_conventions_end_matter_is_non_operative(self):
+        document = parse(regulation(convention(annex=clause("C4", text(PROBE)))))
+        probe = probe_of(document)
+        self.assertEqual(where(probe)[:2], (False, "convention-end"))
+        self.assertTrue(non_operative(probe))
+        # The convention's articles stay host text.
+        self.assertTrue(by_id(document["provisions"], "C2")["host"])
+        self.assertNotIn("C4", [row["id"] for row in document["provisions"]])
+        annex = by_id(document["non_host_provisions"], "C4")
+        self.assertEqual((annex["host"], annex["block"], non_operative(annex)), (False, "convention-end", True))
+        # Its elements stay targets a host reference may land on.
+        for ident in ("C3", "C4"):
+            target = by_id(document["targets"], ident)
+            self.assertEqual((target["host"], target["block"]), (True, "convention-end"), ident)
+
+    def test_a_host_reference_into_it_resolves(self):
+        from nzlaw.faults import QUOTED_TARGET, defect_lists
+        into_annex = parse(regulation(in_prov('See <intref href="C4">clause 1 of Annex A</intref>.') + convention()))
+        self.assertEqual(defect_lists([into_annex])["dangling_refs"], [])
+        # Control: a target in quoted text is not one.
+        quoted = clause("R3", '<text>Insert:</text><quote>' + clause("Q2", text("x"), label="2") + "</quote>",
+                        label="2")
+        into_quote = parse(regulation(in_prov('See <intref href="Q2">clause 2</intref>.') + quoted))
+        self.assertEqual([row["reason"] for row in defect_lists([into_quote])["dangling_refs"]], [QUOTED_TARGET])
+
+    def test_a_signature_block_is_non_operative(self):
+        document = parse(regulation(end="<signature-block><sig.para>Signed by the parties:</sig.para>"
+                                        "<para><text>Witnesses:</text>"
+                                        + clause("G1", text(PROBE), label="a", tag="label-para")
+                                        + "</para></signature-block>"))
+        self.assertEqual(where(probe_of(document))[:2], (False, "signature-block"))
+        record = by_id(document["non_host_provisions"], "G1")
+        self.assertEqual((record["block"], non_operative(record)), ("signature-block", True))
+
+    def test_skeleton_yes_is_non_operative(self):
+        def marked(value: str | None) -> str:
+            attrs = f' skeleton="{value}"' if value is not None else ""
+            return regulation(clause("R2", '<text>Text.</text>' + clause(
+                "R3", '<text>Text.</text>' + clause("R4", text(PROBE), label="a", attrs=attrs, tag="label-para"),
+                tag="subprov")))
+
+        document = parse(marked("yes"))
+        self.assertEqual(where(probe_of(document))[:2], (False, "skeletonised"))
+        record = by_id(document["non_host_provisions"], "R4")
+        self.assertEqual((record["block"], non_operative(record)), ("skeletonised", True))
+        self.assertTrue(by_id(document["provisions"], "R3")["host"])
+        self.assertEqual((by_id(document["targets"], "R4")["host"], by_id(document["targets"], "R4")["block"]),
+                         (True, "skeletonised"))
+        # "no" is the DTD's default; a value nobody has looked at refuses the file.
+        self.assertEqual(parse(marked("no")), parse(marked(None)))
+        with self.assertRaises(UnknownMarkup) as caught:
+            parse(marked("maybe"))
+        self.assertEqual((caught.exception.reason, caught.exception.attributes), ("unseen-value", ["skeleton=maybe"]))
+
+    def test_struck_out_words_are_non_operative(self):
+        probe = probe_of(parse(regulation(in_prov(f"within the meaning of <struckoutwords>{PROBE}</struckoutwords>."))))
+        self.assertEqual((probe["block"], non_operative(probe)), ("struck-out", True))
+
+    def test_a_block_of_another_kind_wins(self):
+        amending = '<text>Insert:</text><amend>' + clause("A1", text(PROBE), label="9") + "</amend>"
+        noted = clause("C4", text("x"), notes=f'<notes><history><history-note id="H1">Clause 1 amended by {PROBE}.'
+                                              "</history-note></history></notes>")
+        skeleton_in_quote = clause("R3", "<text>Insert:</text><quote>" + clause(
+            "Q2", text(PROBE), label="2", attrs=' skeleton="yes"') + "</quote>", label="2")
+        cases = {
+            # Amending text in a convention's end matter is amending text.
+            "amend in conv.end": (regulation(convention(annex=clause("C4", amending))), "amend"),
+            "conv.end in amend": (regulation(clause("R2", "<text>Insert:</text><amend>"
+                                                    + convention(annex=clause("C4", text(PROBE))) + "</amend>")),
+                                  "amend"),
+            "history note in conv.end": (regulation(convention(annex=noted)), "history"),
+            "quote in struckoutwords": (regulation(in_prov(f"<struckoutwords><quote>{PROBE}</quote>"
+                                                           "</struckoutwords>")), "quote"),
+            "skeleton in quote": (regulation(in_prov("x") + skeleton_in_quote), "quote"),
+            "quote and skeleton on one element": (regulation(in_prov("x") + clause(
+                "R3", text(PROBE), label="2", attrs=' quote="1" skeleton="yes"')), "quote"),
+            # Between two non-operative blocks the outer one decides.
+            "struckoutwords in conv.end": (regulation(convention(annex=clause(
+                "C4", text(f"<struckoutwords>{PROBE}</struckoutwords>")))), "convention-end"),
+        }
+        for name, (xml, block) in cases.items():
+            with self.subTest(name):
+                probe = probe_of(parse(xml))
+                self.assertEqual((probe["host"], probe["block"]), (False, block))
+                self.assertEqual(non_operative(probe), block in NON_OPERATIVE_BLOCKS)
+
+    def test_a_non_operative_provision_keeps_its_history_notes(self):
+        note = ('<notes><history><history-note id="H1">Clause 1 amended, on <amendment-date>1 July 2021'
+                "</amendment-date>, by (SR 2021/5).</history-note></history></notes>")
+        document = parse(regulation(convention(annex=clause("C4", text("x"), notes=note))))
+        self.assertEqual(len(by_id(document["non_host_provisions"], "C4")["history"]), 1)
+
+    def test_every_count_gives_the_class_apart(self):
+        from nzlaw.faults import defect_lists, provision_counts, reference_counts
+        from nzlaw.report import build_report, render_markdown
+        document = parse(regulation(in_prov('See <intref href="C4">clause 1 of Annex A</intref>.') + convention(
+            annex=clause("C4", text('See <intref href="C404">clause 404</intref>.')))))
+        refs = reference_counts([document])
+        intref = refs["by_kind"]["intref"]
+        self.assertEqual((intref["host"], intref["non_operative"], intref["all"]), (1, 1, 2))
+        self.assertEqual((refs["host_cross_references"], refs["non_operative_cross_references"]), (1, 1))
+        self.assertEqual(refs["non_operative_by_block"],
+                         {"convention-end": 1, "signature-block": 0, "skeletonised": 0, "struck-out": 0})
+        provisions = provision_counts([document])
+        self.assertEqual(provisions["by_kind"]["prov"], {"host": 2, "non_operative": 1, "other_non_host": 0, "all": 3})
+        lists = defect_lists([document])
+        # The host reference resolves; the one in the annex is not a finding,
+        # but it is counted: read as host text, it would dangle.
+        self.assertEqual(lists["dangling_refs"], [])
+        apart = lists["non_operative"]
+        self.assertEqual((apart["instruments"], apart["provisions"], apart["references"]), (1, 1, 1))
+        self.assertEqual(apart["if_read_as_host"]["checks"]["dangling_refs"], 1)
+        markdown = render_markdown(build_report([document]))
+        self.assertIn("## Non-operative matter", markdown)
+        self.assertIn("| `convention-end` | 1 | 1 |", markdown)
 
 
 A = "{http://www.arbortext.com/namespace/atidlm}"

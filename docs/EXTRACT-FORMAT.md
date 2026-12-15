@@ -1,4 +1,4 @@
-# Canonical extract format: `nzlaw-extract`, version 1
+# Canonical extract format: `nzlaw-extract`, version 2
 
 Two parsers read the same New Zealand legislation XML: Claude's
 (`tools/ingest.py`, then `tools/extract.py`) and Astra's independent reader.
@@ -12,7 +12,16 @@ These are structural checks of published markup, not legal advice.
 This file is the committed spec asked for by queue 07 item 1. It starts from
 the draft in that brief. Every change from the draft, and every place where
 Astra's extract at 41a4de9 reads a field differently, is listed with its
-reason in [Changes from the draft](#changes-from-the-draft).
+reason in [Changes from the draft](#changes-from-the-draft). The points the
+queue 06 addendum A6 asked to settle are in [Decisions](#decisions-queue-06-addendum-a6).
+
+| Version | Commit | Change |
+|---|---|---|
+| 1 | 3cecb4f (spec), 11eefe3 (Claude's extract) | the first version |
+| 2 | queue 06 addendum A6 item 4 | `non_operative` on `provision` and `ref` records; Claude's `host` leaves out non-operative matter |
+
+The validator and the comparison read both versions; a record is checked
+against the version its header declares.
 
 ## The stream
 
@@ -64,7 +73,7 @@ reason in [Changes from the draft](#changes-from-the-draft).
 - `manifest.json` sits beside the shards:
 
   ```json
-  {"format": "nzlaw-extract-manifest", "version": 1, "parser": "claude",
+  {"format": "nzlaw-extract-manifest", "version": 2, "parser": "claude",
    "parser_revision": "sha256:...", "corpus_files": 8890, "rows": 0,
    "rows_by_type": {"file": 0, "header": 1, "id": 0, "lang": 0, "note": 0,
                     "provision": 0, "ref": 0},
@@ -92,7 +101,7 @@ of its type in its file, in document order. A file record's ordinal is 1.
 |---|---|
 | `type` | `"header"` |
 | `format` | `"nzlaw-extract"` |
-| `version` | `1` |
+| `version` | `2` (`1` for an extract of the first version) |
 | `parser` | `"claude"` or `"astra"` |
 | `parser_revision` | identifies the code that wrote the extract. Claude writes `"sha256:"` and the hash of its extract code path (`tools/extract.py`, `tools/ingest.py`, and in `tools/nzlaw/` `__init__.py`, `cite.py`, `extract_format.py`, `ingest.py`, `parse_xml.py`; the `CODE` list in `tools/extract.py`). |
 | `corpus_files` | the number of `file` records |
@@ -143,6 +152,7 @@ every `prov`, and every `subprov` or `label-para` whose label is not empty.
 | `label` | the collapsed text of the element's first `label` child; `""` if that label is empty; `null` if the element has no `label` child |
 | `path` | the non-empty labels of the `prov`, `subprov` and `label-para` elements that enclose it, outermost first, then its own label if it is not empty. Only enclosing elements inside the nearest enclosing `schedule` count: a schedule starts a new path. |
 | `host` | `true` if the provision is the instrument's own operative text (see [Host](#host)) |
+| `non_operative` | `true` if the provision is not host text only because it is in non-operative matter (see [Host](#host)); never `true` with `host`. Version 2. |
 | `status` | `live`, `repealed`, `expired` or `not-in-force` (see [Status](#status)) |
 | `deletion-status` | the element's own `deletion-status` attribute, or `null` |
 | `lang` | the effective `xml:lang`: the value on the element or its nearest ancestor that has one, or `"en-NZ"` if none does |
@@ -163,6 +173,7 @@ One per reference element, in document order. **Reference elements** are:
 | `ref_id` | the element's id, or `null`. For a link this is its `id` attribute, not `atidlm:xmlId`. |
 | `href` | the `href` attribute; for `atidlm:link` and a resource pair, the pair's `atidlm:targetXmlId`; `null` if absent. An empty `href=""` counts as absent (the corpus has none). |
 | `host` | `true` if the reference is the instrument's own (see [Host](#host)) |
+| `non_operative` | `true` if the reference is not the instrument's own only because it is in non-operative matter (see [Host](#host)); never `true` with `host`. Version 2. |
 | `site_id` | the id of the nearest enclosing element that is the root or of a target kind **and has an id**; `null` only if no enclosing element qualifies |
 | `site_status` | the status (see [Status](#status)) at the reference element itself |
 
@@ -223,22 +234,84 @@ blocks. "Inside" includes the block element itself.
 - the `cover`
 - a regulation's explanatory note `explnote`, its promulgation statement
   `promulgation`, and a PCO note `pcnote`
-- words an amendment struck out: `struckoutwords`
 - **non-operative matter (parent decision, 2026-12-15):** a convention's end
-  matter `conv.end`, a `signature-block`, and an element whose `skeleton`
-  attribute is `yes`
+  matter `conv.end`, a `signature-block`, an element whose `skeleton`
+  attribute is `yes`, and words an amendment struck out (`struckoutwords`)
 
 A provision's `host` is `true` if it is not inside such a block. A reference's
 `host` is `true` on the same terms. An `amending-provision` link inside a
 history note is therefore never host.
 
-Claude's parser at this commit still reads the three non-operative blocks as
-host text. Moving them out, and reporting them as a separate "non-operative"
-class in every count, is item 4 of the queue 06 addendum A6. Until then
-Claude's extract differs from this rule there, and the comparison counts
-those rows under `provision host differs` and `ref host differs` (see
-`docs/review/EXTRACT-COMPARE.md`). Struck-out words, which the parent
-decision also names, are already outside host in Claude's parser.
+### Non-operative matter
+
+The parent decision of 2026-12-15 (queue 06 addendum A6, item 4) reads:
+"convention end matter, signature blocks, skeleton=yes content and struck
+words are NOT host. Report them as a separate "non-operative" class in every
+count". The rule:
+
+- **The four blocks.** `conv.end` (the end matter of a convention set out in
+  a schedule: its signatures and annexed schedules, after its articles), a
+  `signature-block`, an element with `skeleton="yes"` (the DTD allows it on
+  `prov`, `subprov` and `label-para`, default `no`), and `struckoutwords`.
+  Any other value of `skeleton` makes Claude's parser refuse the file
+  (`unseen-value`); the corpus has only `no` (285,381) and `yes` (113).
+- **`non_operative`** is `true` for a provision or reference that is not host
+  text only because it is inside one of the four blocks. Walking down from
+  the root, the first non-host block met decides, except that a
+  non-operative block gives way to any other non-host block inside it:
+  amending text, a quotation or a history note inside a convention's end
+  matter is amending text, a quotation or a history note, and its rows have
+  `non_operative` `false`. Two non-operative blocks: the outer one decides.
+  So the class holds exactly the rows that would be host but for the rule,
+  and `host` and `non_operative` are never both `true`.
+- **The articles of a convention stay host text.** Only its end matter is
+  non-operative; `conv.front` and `conv.body` are read as before.
+- **Not part of the extract, but of Claude's checks:** a target or a
+  definition inside non-operative matter stays one that a host reference may
+  land on. Host clauses cite the schedules a convention's end matter holds
+  (the Takeovers Code in SR 2000/210, a `conv` in its schedule, cites its own
+  schedules, which sit in its `conv.end`), and such a reference is not
+  dangling. A target in quoted or amending text still is. A non-operative
+  provision keeps its own history notes.
+- **Counts.** Every count that splits host from non-host gives the class
+  apart: the extract's field, `docs/review/extract_totals.py`, and Claude's
+  report (`provision_counts`, `reference_counts` and `non_operative` in
+  `tools/nzlaw/faults.py`: the class's provisions and references by block and
+  kind, and what each check finds when it reads the class alone, as if it
+  were host text).
+- **Tests.** `NonOperativeMatterTests` in `tests/test_vocabulary.py` (each
+  block, the precedence cases, a host reference into a convention's annex, a
+  non-operative provision's notes, every count), and `test_non_operative_matter`
+  in `tests/test_extract.py` (the emitted rows).
+
+Over the corpus (8,890 files, 66 of them with non-operative matter):
+
+| Block | Files | Provisions | References |
+|---|---:|---:|---:|
+| `convention-end` | 49 | 2,696 (label-para 2,377, subprov 177, prov 142) | 394 (intref 291, pageref 51, extref 29, atidlm:link 13, leg-title 10) |
+| `signature-block` | 14 | 27 (label-para) | 52 (extref 35, intref 16, leg-title 1) |
+| `skeletonised` (`skeleton="yes"`) | 2 | 3 (label-para: Care of Children Act 2004 s 139(a) and (b); Income Tax Act 2007 s FE 2(1)(cd)) | 0 |
+| `struck-out` | 1 | 0 | 1 (extref, SR 1999/238 form EA 4) |
+| all | 66 | 2,726 | 447 |
+
+These are the 3,173 rows the addendum names: 2,696 provisions and 394
+references in convention end matter, 27 and 52 in signature blocks, 3
+skeleton provisions and 1 struck reference. Before this version, Claude's
+parser read all but the struck reference as host text (2,726 provisions and
+446 references); the struck reference was already outside host. 96 history
+notes sit on non-operative provisions. The largest holders are the Chemical
+Weapons (Prohibition) Act 1996 (the Convention's annexes: 1,010 provisions,
+118 references), the Takeovers Regulations 2000 (the Takeovers Code's
+schedules: 347 and 112, with 74 notes), the Hazardous Substances and New
+Organisms Act 1996 (271 provisions), the Double Tax Agreements (USA—FATCA)
+Order 2014 (270) and the Māori Purposes (Wi Pere Trust) Act 1991 (136, a
+trust's constitution).
+
+A structural observation, not legal advice: PCO marks more than treaties as
+`conv` (domestic codes and constitutions too), and their end matter can hold
+schedules that New Zealand amendments change (history notes with New Zealand
+identifiers). The class keeps all of it visible rather than dropping it, and a
+host reference into it still resolves.
 
 ## Status
 
@@ -265,9 +338,12 @@ other records for a refused file, and the header's file count. Inside each
 file it checks that the ids other records name have id rows of the right kind
 and class: a provision's id is a target of its kind, a `ref_id` is an id of
 the reference's kind, a `site_id` is a target, a note's id is a
-`history-note` and its `provision_id` a `prov`, a `lang` id exists, and a
-path ends in its own label. With a manifest it checks every shard's rows,
-size and uncompressed hash. It exits 0 if nothing is wrong. `--allow-missing
+`history-note` and its `provision_id` a `prov`, a `lang` id exists, a
+path ends in its own label, and no provision or reference is both `host` and
+`non_operative`. The fields are those of the version the header declares (1
+or 2). With a manifest it checks every shard's rows, size and uncompressed
+hash, and that the manifest's version is the header's. It exits 0 if nothing
+is wrong. `--allow-missing
 TYPE.FIELD` lets an extract written to the draft be checked for everything
 else. `--expect MANIFEST` also requires the extract's manifest to match a
 committed one: the same code revision, counts, and shards with the same
@@ -318,8 +394,8 @@ The classes:
 |---|---|
 | file | `file missing` and `file extra` (a file only one extract has; all its rows count there), `accepted-by-one-only`, and `file <field> differs` for `work`, `root`, `root_id`, `root_lang`, `lang`, `reasons` |
 | id | `id missing`, `id extra`, `id kind differs`, `id class differs` |
-| provision | `provision missing`, `provision extra`, and `provision <field> differs` for `id`, `kind`, `label`, `path`, `host`, `status`, `deletion-status`, `lang` |
-| ref | `ref missing`, `ref extra`, and `ref <field> differs` for `kind`, `ref_id`, `href`, `host`, `site_id`, `site_status` |
+| provision | `provision missing`, `provision extra`, and `provision <field> differs` for `id`, `kind`, `label`, `path`, `host`, `non_operative`, `status`, `deletion-status`, `lang` |
+| ref | `ref missing`, `ref extra`, and `ref <field> differs` for `kind`, `ref_id`, `href`, `host`, `non_operative`, `site_id`, `site_status` |
 | note | `note missing`, `note extra`, and `note <field> differs` for `id`, `provision_id`, `identifiers`, `titles`, `dates` |
 | lang | `lang missing`, `lang extra`, and `lang <field> differs` for `id`, `kind`, `lang` |
 
@@ -331,7 +407,9 @@ Anything else is `unclassified`, and it must be zero: a line that is not a
 JSON object, an unknown record type, a row with fields its type does not have,
 a field that only some rows of one side carry, a repeated `(file, type,
 ordinal)`. A field that one side's rows of a type never carry is reported
-once, under `schema`, and left out of the comparison of that type.
+once, under `schema`, and left out of the comparison of that type: a version
+1 extract against a version 2 one lists `provision.non_operative` and
+`ref.non_operative` there and compares every other field.
 
 Totals are given two ways: over all files, and over the files both parsers
 read.
@@ -364,10 +442,37 @@ is here.
 | `provision.path` | "path", not defined | literal nesting of labels | a schedule starts a new path | a schedule numbers its own clauses. Only schedules inside a labelled provision (inserted by an amendment) differ: Act 1998/115 Schedule M clause 1 is `["1"]` here and `["2","2","1"]` in literal nesting. AUDIT-A6 counted 640 such rows in six files (queue 06 addendum A6, item 4). |
 | `lang.id` | "id if it has one, else its nearest id-bearing ancestor" | the element's own id, else `null` (3,133 of 3,425 rows `null`) | as the draft | it locates the Māori span; a `null` id says nothing |
 | `ref` for `quote.in` with an `href` | not in draft | no row (counted as "other href") | a row of kind `quote.in` | every link in the corpus gets a row (queue 07 item 0) |
-| `host` | not defined | excludes non-operative matter | excludes non-operative matter | parent decision of 2026-12-15 (queue 06 addendum A6). Claude's parser does not yet. |
+| `host` | not defined | excludes non-operative matter | excludes non-operative matter | parent decision of 2026-12-15 (queue 06 addendum A6). Claude's parser applies it since version 2. |
+| `non_operative` | not in draft | not written (Astra's census counts the class) | a field of its own on `provision` and `ref` (version 2) | the parent decision: the class is counted apart everywhere, so a reader of the extract sees it without knowing the block rules |
 | `note.identifiers` order | not defined | text order, repeats kept | text order, repeats kept | as Astra; matches `titles` and `dates` |
 | `note.provision_id` | "the provision id it annotates" | nearest enclosing `prov` | nearest enclosing `prov` | as Astra; a history note annotates a section-level provision |
 | Shard encoding | not stated | gzip | gzip; the canonical hash is over the uncompressed bytes | the compressed bytes depend on the zlib build |
+
+## Decisions (queue 06 addendum A6)
+
+Items 3 and 4 of the addendum ask to check each representation gap AUDIT-A6
+found, fix only what is real, and write down three scope decisions. The
+gaps AUDIT-A6 counted (its A7 [3]: 20,106 note identifier, 155,831 site and
+19,752 missing-note differences) came from Astra's adapter projection of
+Claude's normalized JSON, made before Claude wrote this format (its A1): the
+JSON holds provision histories, not every note, and its `site_id` is the
+citing provision the checks use, not this spec's site. In the extracts none
+of them is a difference: Claude's version 2 extract, with `non_operative`
+dropped, is byte-identical to Astra's at 4de6617 (see
+[Expected totals](#claudes-extract-version-2-queue-07-item-2-queue-06-addendum-a6-item-4)).
+
+| Point | Rule here | In Claude's extract | Test |
+|---|---|---|---|
+| SR 2016/225 (item 1) | a `quote.in` with an `href` is a reference of kind `quote.in`, non-host (2078856) | read: 8,890 of 8,890 files. Its 5,863 ids, 7,433 provisions, 3,026 references and 851 notes are in the extract. It is the one Māori-language instrument outside the te reo parity work (`docs/PILOT-claude.md`, queue 07 item 0). | `tests/test_ingest_gate.py` |
+| Multi-event notes: Cook Islands Act 1957, note DLM316987, a 1960 insertion and a 1967 repeal (item 3) | `note.dates`, `identifiers` and `titles` hold every `amendment-date`, identifier and `amending-leg` of the note, in order, repeats kept | DLM316987: dates `17 October 1960` and `1 January 1967`; identifiers `Act 1960 No 32` and `Act 1966 No 39`; both amending Acts' titles. That the amendment-chain check reads only a note's first date is a check bug, queue 09 bug 2, not the extract's. | `test_the_cases_the_spec_settles` (note DLM113: two dates, four identifiers) |
+| Note citations after the `amending-leg`: note LMS1624741, SL 2026/92 (item 3) | identifiers are read from the note's collapsed text, wherever they sit | LMS1624741: identifiers `SL 2026/92` | `test_the_cases_the_spec_settles` (`(2002 No 3)` and `(1996 No 1 (P))` after an `amending-leg`) |
+| Notes outside provisions (item 3; AUDIT-A6's 19,752 = 186,767 notes − 851 in SR 2016/225 − 166,164 history entries on host provisions in Claude's JSON at 82bed04) | every `history-note` is a `note` row, wherever it sits; `provision_id` is the id of the nearest enclosing `prov`, or `null` | 186,767 notes; 19,347 with `provision_id` `null` (no enclosing `prov`, or the nearest has no id). Note DLM2569524 (SR 2002/261, under a form in a schedule) is recorded with `null`; note DLM6556913 (Lawyers and Conveyancers rules) has `provision_id` DLM1437857. What Claude's checks skip among these notes is queue 09 bug 5. | `test_the_cases_the_spec_settles` (note DLM116 outside every provision, DLM117 whose nearest `prov` has no id) |
+| Site ids: does site mean provision only? (item 3; 155,831) | no. `ref.site_id` is the nearest enclosing element that is the root or of a target kind and has an id | no `null`. Of 822,473 references the site is a `prov` for 609,241, the root for 76,478 (regulation 56,640, act 19,838), a `def-para` for 36,212, a `schedule` for 36,041, an amendment group for 32,226, a `form` for 10,360, a heading for 11,786 (head1 9,968, head5 1,383, head2 435), a `part` or `subpart` for 9,761, a `preamble` for 368 | `test_the_cases_the_spec_settles` (a reference in a subsection and paragraph without ids is sited at the section; one in a definition at the `def-para`) |
+| Per-element language (item 3; 3,425 direct `mi-NZ` tags in 38 files) | a `lang` row for each element whose own `xml:lang` is `mi-NZ`; `provision.lang` is the effective language | 3,425 `lang` rows in 38 files; 2,976 `mi-NZ` provision rows (2,960 host, 16 non-host) in 36 files: the auditor's counts | `test_the_cases_the_spec_settles` (a Māori span without an id) |
+| Non-operative matter (item 4) | [Non-operative matter](#non-operative-matter): not host, `non_operative` `true`, counted apart everywhere | 2,726 provisions and 447 references in 66 files | `NonOperativeMatterTests` (`tests/test_vocabulary.py`), `test_non_operative_matter` (`tests/test_extract.py`) |
+| Label paths in inserted schedules (item 4; Astra's literal `2/2/1` against a restart, 640 rows in six files) | the **schedule-restart path**: a `schedule` starts a new path wherever it sits, so only the `prov`, `subprov` and `label-para` labels inside the nearest enclosing schedule count | Act 1998/115 Schedule M clause 1 is `["1"]`; Astra writes the same since 8e009ba | `test_the_cases_the_spec_settles` (a schedule inserted inside section 3(1): its clauses are `["1"]` and `["2"]`) |
+| Root language (item 4) | both fields: `file.root_lang`, the root's own `xml:lang` or `null`, and `file.lang`, the effective language | `root_lang` `en-NZ` on 7,992 roots and `null` on 898; `lang` `en-NZ` on all 8,890 | `test_a_refused_file_gives_only_its_file_record` (both fields, read and refused files); the validator checks that `lang` is `root_lang` or `en-NZ` (`test_each_break_is_caught`) |
+| "3,001 files" (item 6) | none needed | no document in the repository says "3,001 files". This spec's one 3,001 (Baseline, below) reads "3,001 provisions (not files; AUDIT-A6 D5)". | — |
 
 ## Expected totals
 
@@ -420,14 +525,15 @@ These are Claude's normalized output before this format existed, with SR
 (host 1,142,506); 822,472 references (host 478,260); 186,767 notes (167,420
 with a `provision_id`); 3,425 lang rows in 38 files.
 
-### Claude's extract (queue 07 item 2)
+### Claude's extract (version 2; queue 07 item 2, queue 06 addendum A6 item 4)
 
 Written by `tools/extract.py` from `tools/ingest.py`'s JSON of all 8,890
 files (none refused), with the work ids of the corpus manifest. Its manifest
 is `results/extract/manifest.json`, and the totals below are
 `results/extract/totals.json` (`docs/review/extract_totals.py`, which counts
-any parser's extract the same way). The shards are not committed. To check
-them, regenerate and compare:
+any parser's extract the same way). The shards are not committed (parent
+decision of 2026-12-15: commit the manifest with its hashes and the
+generator, and check by regenerating):
 
 ```sh
 python3 tools/ingest.py <corpus>/xml --recursive --classification pco -o <scratch>/norm --quiet
@@ -435,37 +541,48 @@ python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <s
 python3 tools/extract_check.py <scratch>/extract/manifest.json --expect results/extract/manifest.json
 ```
 
-- 3,998,343 lines in 736 shards: the header and 3,998,342 records. The
-  validator finds no problem. Two runs give the same bytes in every shard
-  and the manifest. Ingest takes 134 s (peak 1.3 GB); the extract 45 s (peak
-  0.8 GB).
+- 3,998,343 lines in 788 shards: the header and 3,998,342 records. The
+  validator finds no problem. Two extracts, written from two separate ingest
+  runs, give the same bytes in all 788 shards and the manifest. Ingest takes
+  120 s (peak 1.3 GB); the extract 40 s (peak 0.8 GB).
 - Files: 8,890, all read; 2,992 Acts and 5,898 regulations; `root_lang`
   `en-NZ` on 7,992 roots and absent on 898 (`lang` is `en-NZ` for all).
 - Ids: 1,471,668 rows (target 419,674, non-target 1,051,994); 1,471,522
   distinct. This is the baseline's 1,465,805 plus SR 2016/225's 5,863.
-- Provisions: 1,505,119 rows. Host 1,145,232 = prov 219,080 + subprov
-  367,434 + label-para 558,718: the baseline's 1,137,799 plus SR 2016/225's
-  7,433. Non-host 359,887. Host provision language: `en-NZ` 1,142,272,
-  `mi-NZ` 2,960. Labels: 369 host and 37 non-host `prov`s have an empty
-  label. Every `subprov` and `label-para` row has no id.
+- Provisions: 1,505,119 rows. Host 1,142,506 = prov 218,938 + subprov
+  367,257 + label-para 556,311. Non-host 362,613, of which non-operative
+  2,726 (label-para 2,407, subprov 177, prov 142). Before version 2, host was
+  1,145,232: the baseline's 1,137,799 plus SR 2016/225's 7,433. Host
+  provision language: `en-NZ` 1,139,546, `mi-NZ` 2,960. Labels: 369 host and
+  37 non-host `prov`s have an empty label. Every `subprov` and `label-para`
+  row has no id.
 - References: 822,473 rows = extref 294,893, intref 214,244,
   amending-provision 176,618, leg-title 59,211, atidlm:link 51,609, term
   25,556, pageref 340, resourcepair 1, quote.in 1. This is the baseline's
-  819,447 plus SR 2016/225's 3,026. Host 478,706. No `site_id` is `null`.
+  819,447 plus SR 2016/225's 3,026. Host 478,260; non-host 344,213, of which
+  non-operative 447 (intref 307, extref 65, pageref 51, atidlm:link 13,
+  leg-title 11). Before version 2, host was 478,706. No `site_id` is `null`.
   References without a `ref_id`: as in the baseline, plus atidlm:link
   51,609 (a link's id is in `atidlm:xmlId`), pageref 12 and resourcepair 1.
   The quote.in has an id of its own.
 - Notes: 186,767 (186,766 with an id, 167,420 with a `provision_id`);
   185,684 identifiers, 185,598 titles, 186,902 dates; 1,913 notes name no
   identifier.
-- Language: 3,425 `lang` rows in 38 files.
+- Language: 3,425 `lang` rows in 38 files; 2,976 provision rows in `mi-NZ`
+  (2,960 host, 16 non-host) in 36 files. These are the auditor's counts
+  (AUDIT-A6 D5).
 
-Against Astra's extract at 41a4de9, counted the same way: the same numbers
-for files (but `file.lang`, which Astra does not write), every id count,
-the provision total, every note count, and the `lang` rows by kind. Where
-the totals differ: one more reference (the quote.in, which Astra does not
-write); 2,726 more host provisions and 446 more host references (host
-scope; Claude's parser does not yet apply the parent decision on
-non-operative matter); Astra's 322,560 `null` site ids and 3,133 `null`
-lang ids (the site and lang id rules above). `docs/review/EXTRACT-COMPARE.md`
+Against version 1 (`compare_extracts.py`, the queue 07 extract as A): 3,172
+differences, all of two classes, `provision host differs` 2,726 and `ref
+host differs` 446: the rows the non-operative rule moves out of host. The
+schema lists `non_operative` as never carried by version 1. Nothing else
+differs, and nothing is unclassified.
+
+Against Astra's extract at 4de6617 (`results/astra/extract/manifest.json`
+on `codex/astra-tooling`, version 1): with `non_operative` dropped and
+Astra's header line in place of Claude's, Claude's extract is
+**byte-identical to Astra's in all 736 shards** (`jsonl_sha256` and row
+count per shard; 3,998,343 rows). Astra's comparison at b78bbb0 found 3,172
+host-scope rows apart; those are the rows above. Against Astra's extract at
+41a4de9, before Astra conformed to version 1, `docs/review/EXTRACT-COMPARE.md`
 joins the two extracts row by row and classifies every difference.

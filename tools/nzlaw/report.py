@@ -148,6 +148,7 @@ def render_markdown(report: dict) -> str:
     ]
     lines.extend(_summary(report["summary"]))
     lines.extend(_reference_counts(report["reference_counts"]))
+    lines.extend(_provision_counts(report.get("provision_counts"), report.get("non_operative")))
     lines.extend(
         _section(
             "Dangling references",
@@ -524,25 +525,71 @@ def _reference_counts(counts: dict) -> list[str]:
         "## References read, by kind",
         "",
         "Finding counts depend on which references are host text, so they are",
-        "stated with these counts.",
+        "stated with these counts. *Non-operative* references are not host text only",
+        "because they sit in non-operative matter (a convention's end matter, a",
+        "signature block, a provision marked `skeleton=\"yes\"`, struck-out words).",
         "",
-        "| Element | Host | Host, live sites only | All | What it is | Checked |",
-        "|---|---|---|---|---|---|",
+        "| Element | Host | Host, live sites only | Non-operative | All | What it is | Checked |",
+        "|---|---|---|---|---|---|---|",
     ]
     for kind, entry in counts["by_kind"].items():
         lines.append(
-            f"| `{kind}` | {entry['host']} | {entry.get('host_live_site', '—')} | {entry['all']} | {entry['role']} "
-            f"| {entry['checked']} |"
+            f"| `{kind}` | {entry['host']} | {entry.get('host_live_site', '—')} | {entry.get('non_operative', '—')} "
+            f"| {entry['all']} | {entry['role']} | {entry['checked']} |"
         )
     live = counts.get("host_cross_references_live_site")
     lines.extend(
         [
             "",
             f"Host cross-references (`intref`, `extref`, `leg-title`): {counts['host_cross_references']}"
-            + (f" ({live} from live sites)." if live is not None else "."),
+            + (f" ({live} from live sites)." if live is not None else ".")
+            + (f" Non-operative: {counts['non_operative_cross_references']}."
+               if "non_operative_cross_references" in counts else ""),
             "",
         ]
     )
+    return lines
+
+
+def _provision_counts(counts: dict | None, non_operative: dict | None) -> list[str]:
+    """Provisions read, and the non-operative class counted apart."""
+
+    if counts is None:
+        return []
+    lines = [
+        "## Provisions read, by kind",
+        "",
+        "| Element | Host | Non-operative | Other non-host | All |",
+        "|---|---|---|---|---|",
+    ]
+    for kind, entry in counts["by_kind"].items():
+        lines.append(f"| `{kind}` | {entry['host']} | {entry['non_operative']} | {entry['other_non_host']} "
+                     f"| {entry['all']} |")
+    lines.append(f"| all | {counts['host']} | {counts['non_operative']} | {counts['other_non_host']} "
+                 f"| {counts['all']} |")
+    lines.append("")
+    if non_operative is None:
+        return lines
+    checks = non_operative["if_read_as_host"]["checks"]
+    lines.extend([
+        "## Non-operative matter",
+        "",
+        non_operative["note"],
+        "",
+        f"Instruments with non-operative matter: {non_operative['instruments']}.",
+        "",
+        "| Block | Provisions | References |",
+        "|---|---|---|",
+    ])
+    for block in non_operative["blocks"]:
+        lines.append(f"| `{block}` | {non_operative['provisions_by_block'].get(block, 0)} "
+                     f"| {non_operative['references_by_block'].get(block, 0)} |")
+    lines.append(f"| all | {non_operative['provisions']} | {non_operative['references']} |")
+    lines.extend(["", "Read alone, as if it were host text:", ""])
+    for name, number in checks.items():
+        lines.append(f"- `{name}`: {number}")
+    lines.append(f"- history notes on its provisions: {non_operative['if_read_as_host']['history_notes_on_provisions']}")
+    lines.append("")
     return lines
 
 

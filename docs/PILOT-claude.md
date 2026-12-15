@@ -3959,3 +3959,91 @@ record every difference.
   byte-identical to the item 3 bench.
 
 These are structural checks, not legal advice.
+
+## Queue 06 addendum A6: non-operative matter, and the representation gaps
+
+The addendum (from AUDIT-A6) has six items. Items 1 and 2 were done in
+queue 07: SR 2016/225 is read since 2078856 (8,890 of 8,890 files; item 0
+above names it as the one Māori-language instrument outside the te reo
+parity work), and the canonical extract since 3cecb4f and 11eefe3. Item 5,
+the merge of `codex/astra-tooling`, is the next commit.
+
+### Item 4: non-operative matter
+
+The parent decision of 2026-12-15: "convention end matter, signature
+blocks, skeleton=yes content and struck words are NOT host. Report them as
+a separate "non-operative" class in every count".
+
+- **Parser** (`tools/nzlaw/parse_xml.py`): `conv.end` and `signature-block`
+  are non-host blocks, and so is an element with `skeleton="yes"` (the
+  attribute is checked: any value but `yes` or `no` refuses the file).
+  With `struckoutwords` they are `NON_OPERATIVE_BLOCKS`. A block of another
+  kind inside one of them wins (amending text in a convention's annex stays
+  amending text), so the class holds only what would be host but for the
+  rule. Targets and definitions inside non-operative matter stay ones a host
+  reference may land on (`resolvable`): the Takeovers Code in SR 2000/210 is
+  a `conv` whose `conv.end` holds the Code's own schedules, which host
+  clauses cite. Making them non-host targets turned 117 such host references
+  into "dangling: target is in non-host text" on a first run; that run was
+  dropped. A non-operative provision keeps its own history notes.
+- **Report** (`tools/nzlaw/faults.py`, `tools/nzlaw/report.py`): the
+  references table has a non-operative column, a new provisions table splits
+  host, non-operative and other non-host, and a "Non-operative matter"
+  section gives the class by block and what each check finds when it reads
+  the class alone, as if it were host text.
+- **Extract**: format version 2 adds `non_operative` to `provision` and
+  `ref` records (`docs/EXTRACT-FORMAT.md`, "Non-operative matter"). The
+  validator and the comparison still read version 1.
+- **Tests**: `NonOperativeMatterTests` (`tests/test_vocabulary.py`) and the
+  new extract tests in `tests/test_extract.py`.
+
+Before and after, over the corpus's normalized JSON: 77 of 8,890 files
+change. 2,726 provisions and 446 references go from host to non-host (the
+447th non-operative reference, in struck words, was non-host before). 601
+targets and 596 non-targets keep `host: true` and only name their new block.
+96 history entries move with their provisions from the host list to the
+non-host one. No other field changes. On the 50 files that hold non-operative
+provisions, duplicate-label findings go from 54 to 49: the two live
+duplicates in the Double Taxation Relief (Spain) Order 2006 (schedule
+paragraphs a and b) and three note-mark duplicates in the International
+Energy Agreement Act 1976 now sit in non-operative matter. Read alone, the
+class gives exactly those five.
+
+Corpus counts by block are in `docs/EXTRACT-FORMAT.md`. A structural
+observation for review, not legal advice: PCO marks more than treaties as
+`conv`. The Takeovers Code's schedules (347 provisions, 112 references, 74
+history notes) and the Wi Pere Trust's constitution (136 provisions, 18
+notes) are in `conv.end`, and New Zealand amendments change them. Under the
+decision they are non-operative. The class keeps them visible, and a host
+reference into them still resolves.
+
+### Items 3, 4 (paths, root language) and 6
+
+Each point is checked in Claude's extract and written down in
+`docs/EXTRACT-FORMAT.md`, "Decisions": the Cook Islands note DLM316987 holds
+both events; note LMS1624741 holds SL 2026/92; all 186,767 notes are rows
+(19,347 outside any `prov` with an id); a site is the nearest enclosing target
+with an id, not only a provision; 3,425 `lang` rows in 38 files; the
+schedule-restart path; both root language fields. None was a gap in the
+extract: AUDIT-A6's counts came from an adapter's projection of the JSON. No
+document says "3,001 files" (item 6).
+
+### Verification
+
+- Tests: 222 pass.
+- `bench_pilot.py --limit-mb 6144`: 56 modules, all rc 0, 25 of 25 Acts;
+  peak 1,643 MB; 163 s. The generated Lean is byte-identical to the queue 07
+  bench. In the pilot the class is one `skeleton="yes"` paragraph (Income Tax
+  Act 2007 s FE 2(1)(cd)), with no reference, and the targets in two Acts'
+  convention end matter keep `host: true`.
+- Corpus ingest: 8,890 read, 8,890 normalized; 120 s, peak 1.3 GB.
+- Extract: two extracts from two separate ingest runs are byte-identical
+  (788 shards and the manifest); the validator finds no problem.
+- Against Claude's version 1 extract: 3,172 differences, all `host` (2,726
+  provisions, 446 references). Against Astra's at 4de6617: byte-identical in
+  all 736 shards once `non_operative` is dropped
+  (`docs/review/match_manifest.py`; `docs/review/EXTRACT-COMPARE.md`).
+- Not rebuilt here: the full-corpus report (`results/corpus/`), which queue
+  09 brings to 8,890 files.
+
+These are structural checks, not legal advice.

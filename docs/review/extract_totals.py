@@ -66,6 +66,12 @@ def totals(source: Path) -> dict:
             provisions["rows"] += 1
             provisions[host] += 1
             provisions[f"{host} {row.get('kind')}"] += 1
+            # Format version 2: non-operative matter, a part of non-host.
+            if value(row, "non_operative") is True:
+                provisions["non-operative"] += 1
+                provisions[f"non-operative {row.get('kind')}"] += 1
+            elif value(row, "non_operative") is ABSENT:
+                provisions["non_operative (absent)"] += 1
             label = value(row, "label")
             if label is None:
                 provisions[f"label null ({host})"] += 1
@@ -81,6 +87,11 @@ def totals(source: Path) -> dict:
             refs[f"kind {row.get('kind')}"] += 1
             if row.get("host"):
                 refs[f"host kind {row.get('kind')}"] += 1
+            if value(row, "non_operative") is True:
+                refs["non-operative"] += 1
+                refs[f"non-operative kind {row.get('kind')}"] += 1
+            elif value(row, "non_operative") is ABSENT:
+                refs["non_operative (absent)"] += 1
             if value(row, "ref_id") is None:
                 refs[f"ref_id null {row.get('kind')}"] += 1
             if value(row, "href") is None:
@@ -114,6 +125,7 @@ def totals(source: Path) -> dict:
         # The name only: a scratch directory's path says nothing about the extract.
         "source": Path(source).name,
         "parser": (header or {}).get("parser"),
+        "version": (header or {}).get("version"),
         "parser_revision": (header or {}).get("parser_revision"),
         "files": dict(sorted(files.items())),
         "ids": dict(sorted(ids.items())),

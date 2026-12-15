@@ -31,6 +31,7 @@ from pathlib import Path
 from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
 from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative
 
 # Real PCO ids: "DLM" or "LMS" and a number without leading zeros.
 PCO_ID = re.compile(r"^(?:DLM|LMS)[1-9][0-9]*$")
@@ -857,11 +858,15 @@ def duplicate_labels(instruments: list[dict]) -> list[dict]:
     return found
 
 
-def defect_lists(instruments: list[dict], corpus=None) -> dict:
+def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None = None,
+                 with_non_operative: bool = True) -> dict:
     """Human-facing fault lists. One row per reference and list.
 
     ``corpus`` is an optional full-corpus id index (``nzlaw.corpus.CorpusIds``).
-    Without one, the loaded instruments are the whole corpus.
+    Without one, the loaded instruments are the whole corpus. ``index`` is a
+    ``CorpusIndex`` already built for these instruments (by default it is
+    built here). ``non_operative`` counts non-operative matter apart
+    (``non_operative_counts``); ``with_non_operative=False`` leaves it out.
 
     ``dangling_refs``: a host reference that resolves to no host target.
     For an intref that is any id its own instrument's host targets lack,
@@ -892,7 +897,7 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
     instrument, so ``summary`` counts each reference once.
     """
 
-    index = CorpusIndex.build(instruments, corpus)
+    index = index if index is not None else CorpusIndex.build(instruments, corpus)
     dangling = []
     unverified = []
     repealed_provs = []
@@ -1041,6 +1046,9 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
     }
     lists["summary"] = summary(lists)
     lists["reference_counts"] = reference_counts(instruments)
+    lists["provision_counts"] = provision_counts(instruments)
+    if with_non_operative:
+        lists["non_operative"] = non_operative_counts(instruments, index, corpus)
     lists["corpus"] = (
         {"index": corpus.stats(), "loaded": len(index.status)}
         if corpus is not None
@@ -1314,16 +1322,21 @@ def live_site(item: dict) -> bool:
 
 def reference_counts(instruments: list[dict]) -> dict:
     """References read, by element kind: host and all, host from live sites
-    only, and what each kind is."""
+    only, non-operative (not host only because they sit in non-operative
+    matter, ``parse_xml.NON_OPERATIVE_BLOCKS``), and what each kind is."""
 
     by_kind: dict[str, dict] = {}
+    by_block: dict[str, int] = {}
     for instrument in instruments:
         for ref in instrument["refs"]:
-            entry = by_kind.setdefault(ref["kind"], {"host": 0, "host_live_site": 0, "all": 0})
+            entry = by_kind.setdefault(ref["kind"], {"host": 0, "host_live_site": 0, "non_operative": 0, "all": 0})
             entry["all"] += 1
             if ref["host"]:
                 entry["host"] += 1
                 entry["host_live_site"] += live_site(ref)
+            elif non_operative(ref):
+                entry["non_operative"] += 1
+                by_block[ref["block"]] = by_block.get(ref["block"], 0) + 1
     for kind, entry in by_kind.items():
         role, checked = REFERENCE_KIND_NOTES.get(kind, ("unknown", "not checked"))
         entry["role"] = role
@@ -1334,6 +1347,94 @@ def reference_counts(instruments: list[dict]) -> dict:
         "host_cross_references_live_site": sum(
             by_kind.get(kind, {}).get("host_live_site", 0) for kind in CROSS_REFERENCE_KINDS
         ),
+        "non_operative_cross_references": sum(
+            by_kind.get(kind, {}).get("non_operative", 0) for kind in CROSS_REFERENCE_KINDS
+        ),
+        "non_operative_by_block": {block: by_block.get(block, 0) for block in sorted(NON_OPERATIVE_BLOCKS)},
+    }
+
+
+def provision_counts(instruments: list[dict]) -> dict:
+    """Provisions read (every ``prov``, and every ``subprov`` and
+    ``label-para`` with a label), by kind: host, non-operative, other
+    non-host, and all. The duplicate-label check reads the host ones."""
+
+    by_kind: dict[str, dict] = {}
+    by_block: dict[str, int] = {}
+    for instrument in instruments:
+        for prov in instrument["provisions"] + instrument.get("non_host_provisions", []):
+            entry = by_kind.setdefault(prov["kind"], {"host": 0, "non_operative": 0, "other_non_host": 0, "all": 0})
+            entry["all"] += 1
+            if prov["host"]:
+                entry["host"] += 1
+            elif non_operative(prov):
+                entry["non_operative"] += 1
+                by_block[prov["block"]] = by_block.get(prov["block"], 0) + 1
+            else:
+                entry["other_non_host"] += 1
+    totals = {key: sum(entry[key] for entry in by_kind.values())
+              for key in ("host", "non_operative", "other_non_host", "all")}
+    return {
+        "by_kind": dict(sorted(by_kind.items())),
+        **totals,
+        "non_operative_by_block": {block: by_block.get(block, 0) for block in sorted(NON_OPERATIVE_BLOCKS)},
+    }
+
+
+# Non-operative matter (queue 06 addendum A6 item 4; parent decision of
+# 2026-12-15): not host text, and counted apart everywhere.
+NON_OPERATIVE_NOTE = (
+    "Non-operative matter: a convention's end matter (conv.end), a signature block, a provision marked "
+    "skeleton=\"yes\", and words an amendment struck out. It is not host text, so the lists above leave it "
+    "out. These are its own counts, and the counts the same checks give when they read it alone, as if it "
+    "were host text. A host reference may still land on a target inside it (the Takeovers Code in SR "
+    "2000/210 cites its own schedules, which sit in its conv.end)."
+)
+
+
+def non_operative_view(instrument: dict) -> dict | None:
+    """The instrument with only its non-operative provisions and references,
+    marked host, in place of its host ones. Its targets, definitions and the
+    rest are its own, so a reference resolves exactly as it would from host
+    text. ``None`` if the instrument has no non-operative matter."""
+
+    provisions = [{**prov, "host": True} for prov in instrument.get("non_host_provisions", []) if non_operative(prov)]
+    refs = [{**ref, "host": True} for ref in instrument["refs"] if non_operative(ref)]
+    if not provisions and not refs:
+        return None
+    return {**instrument, "provisions": provisions, "non_host_provisions": [], "refs": refs}
+
+
+def non_operative_counts(instruments: list[dict], index, corpus=None) -> dict:
+    """The non-operative class, counted apart: its provisions and
+    references, and the rows each check gives when it reads non-operative
+    matter alone (``non_operative_view``), with the same corpus index. These
+    rows are counts only; they are not findings of the report."""
+
+    views = [view for view in map(non_operative_view, sorted(instruments, key=lambda item: item["id"]))
+             if view is not None]
+    found = defect_lists(views, corpus, index=index, with_non_operative=False) if views else None
+    read = reference_counts(instruments)
+    references = {kind: entry["non_operative"] for kind, entry in read["by_kind"].items() if entry["non_operative"]}
+    provisions = provision_counts(instruments)
+    return {
+        "note": NON_OPERATIVE_NOTE,
+        "blocks": sorted(NON_OPERATIVE_BLOCKS),
+        "instruments": len(views),
+        "provisions": provisions["non_operative"],
+        "provisions_by_kind": {kind: entry["non_operative"] for kind, entry in provisions["by_kind"].items()
+                               if entry["non_operative"]},
+        "provisions_by_block": provisions["non_operative_by_block"],
+        "references": sum(references.values()),
+        "references_by_kind": references,
+        "references_by_block": read["non_operative_by_block"],
+        "if_read_as_host": {
+            "checks": {name: len(found[name]) if found else 0 for name in NON_OPERATIVE_CHECKS},
+            "duplicate_labels_by_kind": found["summary"]["duplicate_labels_by_kind"] if found else {},
+            "amendment_chain_findings_by_check": (found["summary"]["amendment_chain_findings_by_check"]
+                                                  if found else {}),
+            "history_notes_on_provisions": sum(len(prov["history"]) for view in views for prov in view["provisions"]),
+        },
     }
 
 
@@ -1345,6 +1446,10 @@ REFERENCE_FINDINGS = (
     "expired_provision_refs",
     "repealed_instrument_refs",
     "type_mismatch_refs",
+)
+# What the checks are counted for over non-operative matter (non_operative_counts).
+NON_OPERATIVE_CHECKS = REFERENCE_FINDINGS + (
+    "external_unverified_refs", "defined_term_faults", "amendment_chain_findings", "duplicate_labels",
 )
 
 

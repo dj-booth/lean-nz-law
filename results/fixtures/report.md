@@ -68,15 +68,53 @@ drafting slip.
 ## References read, by kind
 
 Finding counts depend on which references are host text, so they are
-stated with these counts.
+stated with these counts. *Non-operative* references are not host text only
+because they sit in non-operative matter (a convention's end matter, a
+signature block, a provision marked `skeleton="yes"`, struck-out words).
 
-| Element | Host | Host, live sites only | All | What it is | Checked |
-|---|---|---|---|---|---|
-| `amending-provision` | 0 | 0 | 1 | history link | checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked |
-| `extref` | 5 | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
-| `intref` | 7 | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
+| Element | Host | Host, live sites only | Non-operative | All | What it is | Checked |
+|---|---|---|---|---|---|---|
+| `amending-provision` | 0 | 0 | 0 | 1 | history link | checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked |
+| `extref` | 5 | 5 | 0 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
+| `intref` | 7 | 7 | 0 | 12 | cross-reference | checked against the citing instrument's host targets |
 
-Host cross-references (`intref`, `extref`, `leg-title`): 12 (12 from live sites).
+Host cross-references (`intref`, `extref`, `leg-title`): 12 (12 from live sites). Non-operative: 0.
+
+## Provisions read, by kind
+
+| Element | Host | Non-operative | Other non-host | All |
+|---|---|---|---|---|
+| `label-para` | 5 | 0 | 0 | 5 |
+| `prov` | 16 | 0 | 2 | 18 |
+| `subprov` | 2 | 0 | 0 | 2 |
+| all | 23 | 0 | 2 | 25 |
+
+## Non-operative matter
+
+Non-operative matter: a convention's end matter (conv.end), a signature block, a provision marked skeleton="yes", and words an amendment struck out. It is not host text, so the lists above leave it out. These are its own counts, and the counts the same checks give when they read it alone, as if it were host text. A host reference may still land on a target inside it (the Takeovers Code in SR 2000/210 cites its own schedules, which sit in its conv.end).
+
+Instruments with non-operative matter: 0.
+
+| Block | Provisions | References |
+|---|---|---|
+| `convention-end` | 0 | 0 |
+| `signature-block` | 0 | 0 |
+| `skeletonised` | 0 | 0 |
+| `struck-out` | 0 | 0 |
+| all | 0 | 0 |
+
+Read alone, as if it were host text:
+
+- `dangling_refs`: 0
+- `repealed_provision_refs`: 0
+- `expired_provision_refs`: 0
+- `repealed_instrument_refs`: 0
+- `type_mismatch_refs`: 0
+- `external_unverified_refs`: 0
+- `defined_term_faults`: 0
+- `amendment_chain_findings`: 0
+- `duplicate_labels`: 0
+- history notes on its provisions: 0
 
 ## Dangling references
 

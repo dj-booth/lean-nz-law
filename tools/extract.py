@@ -34,6 +34,7 @@ from pathlib import Path, PurePosixPath
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nzlaw.extract_format import FORMAT, SHARD_LIMIT, VERSION, canonical_line, write_shards  # noqa: E402
+from nzlaw.parse_xml import non_operative  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 # The code that decides what the extract holds; its hash is the header's
@@ -114,13 +115,13 @@ def document_rows(document: dict, work: str | None) -> list[dict]:
     provisions = [{
         "id": item["id"] or None, "kind": item["kind"],
         "label": None if item.get("label_missing") else item["label"],
-        "path": item["path"], "host": item["host"], "status": item["status"],
+        "path": item["path"], "host": item["host"], "non_operative": non_operative(item), "status": item["status"],
         "deletion-status": item["deletion_status"], "lang": item["lang"], "order": item["order"],
     } for item in document["provisions"] + document["non_host_provisions"]]
     refs = [{
         "kind": item["kind"], "ref_id": item["ref_id"] or None, "href": item["href"] or None,
-        "host": item["host"], "site_id": item["site_target"], "site_status": item["site_status"],
-        "order": item["order"],
+        "host": item["host"], "non_operative": non_operative(item), "site_id": item["site_target"],
+        "site_status": item["site_status"], "order": item["order"],
     } for item in document["refs"]]
     for kind, items in (("id", ids), ("lang", lang), ("note", notes), ("provision", provisions), ("ref", refs)):
         for row in numbered(kind, name, items):

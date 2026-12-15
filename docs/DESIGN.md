@@ -1,5 +1,9 @@
 # Design notes
 
+Structural checks of published text, not legal advice.
+
+New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version of any legislation.
+
 This skeleton follows the Canadian project's kernel check: a reference carries
 the index of its target, and Lean recomputes the result with one list lookup
 and one comparison, proved by `decide`. New Zealand labels are not integers, and
@@ -63,6 +67,24 @@ They are not emitted as the instrument's references:
   regulations (`skeletons`, `skeleton.act`, `skeleton.reg`)
 - words an amendment struck out (`struckoutwords`); inserted words
   (`insertwords`) stay host text
+- a convention's end matter (`conv.end`: its signatures and annexed
+  schedules, after its articles), a `signature-block`, and a provision
+  marked `skeleton="yes"`
+
+The last two bullets are **non-operative matter** (parent decision of
+2026-12-15, queue 06 addendum A6 item 4): `struckoutwords`, `conv.end`,
+`signature-block` and `skeleton="yes"` (`NON_OPERATIVE_BLOCKS` in
+`tools/nzlaw/parse_xml.py`). It is non-host like the rest, but every count
+that splits host from non-host gives it apart (the report's "Non-operative
+matter" section, the extract's `non_operative` field), so the 2,726
+provisions and 447 references it moves out of the host stay visible. Another
+non-host block inside it wins (amending text in a convention's annex is
+amending text). A convention's articles (`conv.body`) stay host text. A
+target or definition inside non-operative matter is still one a host
+reference may land on: host clauses cite the schedules a convention's end
+matter holds (the Takeovers Code in SR 2000/210 cites its own schedules), so
+such a reference is not dangling. `docs/EXTRACT-FORMAT.md`, "Non-operative
+matter", has the rule in full and the corpus counts by block.
 
 `schedule.provisions` stays part of the host. A schedule that sets out the
 host's own clauses (the usual case, and the Cook Islands / High Court Rules

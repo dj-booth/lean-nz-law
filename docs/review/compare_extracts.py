@@ -73,8 +73,10 @@ KEY_FIELDS = {**IDENTITY, "id": ("id",), "file": ()}
 COMPARED = {
     "file": FILE_FIELDS,
     "id": ("kind", "class"),
-    "provision": ("id", "kind", "label", "path", "host", "status", "deletion-status", "lang"),
-    "ref": ("kind", "ref_id", "href", "host", "site_id", "site_status"),
+    # non_operative: format version 2; a version 1 side never carries it
+    # (``schema``).
+    "provision": ("id", "kind", "label", "path", "host", "non_operative", "status", "deletion-status", "lang"),
+    "ref": ("kind", "ref_id", "href", "host", "non_operative", "site_id", "site_status"),
     "note": ("id", "provision_id", "identifiers", "titles", "dates"),
     "lang": ("id", "kind", "lang"),
 }

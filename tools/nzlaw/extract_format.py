@@ -1,4 +1,4 @@
-"""The canonical extract format, ``nzlaw-extract`` version 1.
+"""The canonical extract format, ``nzlaw-extract`` version 2.
 
 ``docs/EXTRACT-FORMAT.md`` is the spec. This module holds what the
 emitter (``tools/extract.py``), the validator (``tools/extract_check.py``,
@@ -22,7 +22,10 @@ from typing import Iterable, Iterator
 
 FORMAT = "nzlaw-extract"
 MANIFEST_FORMAT = "nzlaw-extract-manifest"
-VERSION = 1
+VERSION = 2
+# Version 2 adds ``non_operative`` to provision and ref records (queue 06
+# addendum A6 item 4). The validator and the comparison still read version 1.
+VERSIONS = (1, 2)
 NOTICE = "Structural checks only, never legal advice."
 SHARD_LIMIT = 1_000_000
 SHARD_NAME = "extract-{:05d}.jsonl.gz"
@@ -44,8 +47,8 @@ ID_CLASSES = ("target", "non-target")
 # Field value shapes: "str", "str?" (string or null), "int", "bool",
 # "[str]" (list of strings), or a tuple of allowed values.
 COMMON = {"type": "str", "file": "str", "ordinal": "int"}
-FIELDS: dict[str, dict] = {
-    "header": {"type": "str", "format": (FORMAT,), "version": (VERSION,), "parser": "str",
+FIELDS_V1: dict[str, dict] = {
+    "header": {"type": "str", "format": (FORMAT,), "version": (1,), "parser": "str",
                "parser_revision": "str", "corpus_files": "int"},
     "file": {**COMMON, "work": "str?", "root": "str?", "root_id": "str?", "root_lang": "str?", "lang": "str?",
              "accepted": "bool", "reasons": "[str]"},
@@ -58,6 +61,24 @@ FIELDS: dict[str, dict] = {
     "ref": {**COMMON, "kind": "str", "ref_id": "str?", "href": "str?", "host": "bool", "site_id": "str?",
             "site_status": STATUSES},
 }
+# Version 2: ``non_operative`` is true for a provision or reference in
+# non-operative matter (a convention's end matter, a signature block, a
+# provision marked skeleton="yes", struck-out words); never with ``host``.
+FIELDS: dict[str, dict] = {
+    **FIELDS_V1,
+    "header": {**FIELDS_V1["header"], "version": (2,)},
+    "provision": {**FIELDS_V1["provision"], "non_operative": "bool"},
+    "ref": {**FIELDS_V1["ref"], "non_operative": "bool"},
+}
+FIELDS_BY_VERSION = {1: FIELDS_V1, 2: FIELDS}
+
+
+def version_of(header: dict | None) -> int:
+    """The format version a header declares; the current one if it declares
+    none this module knows (the header's own field check reports that)."""
+
+    version = None if header is None else header.get("version")
+    return version if type(version) is int and version in FIELDS_BY_VERSION else VERSION
 
 
 def canonical_line(row: dict) -> bytes:
@@ -91,12 +112,13 @@ def shape_ok(value, shape) -> bool:
     raise ValueError(shape)
 
 
-def field_problems(row: dict, allow_missing: frozenset = frozenset()) -> list[str]:
-    """Missing, unknown and ill-shaped fields of one record. A field named
-    in ``allow_missing`` as ``"type.field"`` may be absent."""
+def field_problems(row: dict, allow_missing: frozenset = frozenset(), version: int = VERSION) -> list[str]:
+    """Missing, unknown and ill-shaped fields of one record, in a format
+    ``version``. A field named in ``allow_missing`` as ``"type.field"`` may
+    be absent."""
 
     kind = row.get("type")
-    spec = FIELDS.get(kind)
+    spec = FIELDS_BY_VERSION[version].get(kind)
     if spec is None:
         return [f"unknown record type {kind!r}"]
     problems = []
@@ -231,7 +253,7 @@ def write_shards(lines: Iterable[bytes], out_dir: Path, header: dict, limit: int
     flush()
     manifest = {
         "format": MANIFEST_FORMAT,
-        "version": VERSION,
+        "version": header["version"],
         "parser": header["parser"],
         "parser_revision": header["parser_revision"],
         "corpus_files": header["corpus_files"],

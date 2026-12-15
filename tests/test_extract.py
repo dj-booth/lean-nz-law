@@ -92,6 +92,27 @@ EDGE = """<?xml version="1.0"?>
 </schedule></end>
 </act>
 """
+# Non-operative matter (format version 2): struck-out words, a paragraph
+# marked skeleton="yes", and a convention whose end matter holds a signature
+# block and an annexed schedule. The convention's article stays host text.
+NON_OPERATIVE = """<?xml version="1.0"?>
+<act id="DLM200"><cover><title>Treaty Act 2001</title></cover>
+<body>
+  <prov id="DLM201"><label>1</label><prov.body><subprov><label>1</label><para><text>See
+    <intref href="DLM211">clause 1 of the Annex</intref><struckoutwords> and
+    <intref href="DLM209">article 1</intref></struckoutwords>.</text>
+    <label-para skeleton="yes"><label>a</label><para><text>See <intref href="DLM201">section 1</intref>.</text>
+    </para></label-para></para></subprov></prov.body></prov>
+</body>
+<end><schedule id="DLM205"><label>1</label><conv id="DLM206"><conv.body>
+  <prov id="DLM209"><label>1</label><prov.body><para><text>Article.</text></para></prov.body></prov>
+  </conv.body><conv.end><signature-block><sig.para>Done at Wellington.</sig.para></signature-block>
+  <schedule.group><schedule id="DLM210"><label>A</label><schedule.provisions>
+    <prov id="DLM211"><label>1</label><prov.body><para><text>See <intref href="DLM209">article 1</intref>.</text>
+    </para></prov.body></prov>
+  </schedule.provisions></schedule></schedule.group></conv.end></conv></schedule></end>
+</act>
+"""
 
 
 def problems_of(lines: list[bytes]) -> list[str]:
@@ -118,7 +139,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(code, 0)
         summary = json.loads(out.getvalue())
         self.assertEqual(summary["rows_by_type"],
-                         {"file": 2, "header": 1, "id": 8, "lang": 2, "note": 1, "provision": 5, "ref": 2})
+                         {"file": 2, "header": 1, "id": 8, "lang": 2, "note": 1, "provision": 6, "ref": 3})
 
     def assertCaught(self, rows: list[dict], fragment: str, raw: list[bytes] | None = None):
         found = problems_of(raw if raw is not None else lines_of(rows))
@@ -152,6 +173,15 @@ class ValidatorTests(unittest.TestCase):
         self.assertCaught(changed(refs[0], site_id="EX2"), "is not a target id")
         self.assertCaught(changed(notes[0], provision_id="EX6"), "is not a prov id")
         self.assertCaught(changed(provisions[2], status="gone"), "field 'status'")
+        # Both root language fields (queue 06 addendum A6 item 4): lang is
+        # root_lang, or en-NZ when the root has none.
+        self.assertCaught(changed(1, lang="mi-NZ"), "lang 'mi-NZ' is not root_lang 'en-NZ'")
+        # Format version 2: non_operative on every provision and ref, never
+        # with host.
+        self.assertCaught(changed(refs[0], non_operative=True), "ref 1 is both host and non-operative")
+        self.assertCaught(changed(provisions[0], non_operative=True), "provision 1 is both host and non-operative")
+        self.assertCaught(changed(provisions[5], non_operative=KeyError), "missing field(s) ['non_operative']")
+        self.assertCaught(changed(refs[1], non_operative=1), "field 'non_operative'")
         swapped = list(rows)
         swapped[ids[0]], swapped[ids[1]] = swapped[ids[1]], swapped[ids[0]]
         self.assertCaught(swapped, "out of order")
@@ -160,6 +190,23 @@ class ValidatorTests(unittest.TestCase):
                            "class": "target"}]
         self.assertCaught(refused, "refused, but has ['id'] records")
         self.assertCaught(rows[1:], "the first line is not a header")
+
+    def test_a_version_1_extract_is_still_read(self):
+        # Version 1 (11eefe3, and Astra's extract) has no non_operative field.
+        rows = example_rows()
+        old = [{key: value for key, value in row.items() if key != "non_operative"} for row in rows]
+        old[0]["version"] = 1
+        self.assertEqual(problems_of(lines_of(old)), [])
+        # Each version holds its own fields.
+        self.assertTrue(any("unknown field(s) ['non_operative']" in text
+                            for text in problems_of(lines_of([old[0]] + rows[1:]))))
+        self.assertTrue(any("missing field(s) ['non_operative']" in text
+                            for text in problems_of(lines_of([rows[0]] + old[1:]))))
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "x"
+            write_shards(lines_of(old), out, old[0], limit=700)
+            self.assertEqual(json.loads((out / "manifest.json").read_text(encoding="utf-8"))["version"], 1)
+            self.assertEqual(check_manifest(out / "manifest.json"), [])
 
     def test_shards_and_manifest_round_trip(self):
         rows = example_rows()
@@ -352,6 +399,32 @@ class EmitterTests(unittest.TestCase):
              "dates": ["2 July 2003"]}])
         # The span has no id; its nearest ancestor with one is the section.
         self.assertEqual(of_type(rows, "lang", "edge.xml"), [{"id": "DLM101", "kind": "text", "lang": "mi-NZ"}])
+        # No non-operative matter here.
+        self.assertFalse(any(row["non_operative"] for row in rows if row["type"] in ("provision", "ref")))
+
+    def test_non_operative_matter(self):
+        with TemporaryDirectory() as tmp:
+            rows = ingest_and_extract(Path(tmp), {"treaty.xml": NON_OPERATIVE})
+        self.assertEqual(rows[0]["version"], 2)
+        provisions = [(row["id"], row["kind"], row["path"], row["host"], row["non_operative"])
+                      for row in of_type(rows, "provision", "treaty.xml")]
+        self.assertEqual(provisions, [
+            ("DLM201", "prov", ["1"], True, False),
+            (None, "subprov", ["1", "1"], True, False),
+            (None, "label-para", ["1", "1", "a"], False, True),
+            # The convention's article is host text; its annex is not.
+            ("DLM209", "prov", ["1"], True, False),
+            ("DLM211", "prov", ["1"], False, True)])
+        refs = [(row["href"], row["host"], row["non_operative"], row["site_id"])
+                for row in of_type(rows, "ref", "treaty.xml")]
+        self.assertEqual(refs, [
+            ("DLM211", True, False, "DLM201"),
+            ("DLM209", False, True, "DLM201"),
+            ("DLM201", False, True, "DLM201"),
+            ("DLM209", False, True, "DLM211")])
+        # The annex's elements stay targets.
+        self.assertIn(("DLM211", "prov", "target"), [(row["id"], row["kind"], row["class"])
+                                                    for row in of_type(rows, "id", "treaty.xml")])
 
     def test_old_json_and_counts_that_do_not_add_up_are_refused(self):
         with TemporaryDirectory() as tmp:
@@ -397,7 +470,7 @@ class CompareTests(unittest.TestCase):
             code, summary, diffs = compared(Path(tmp), rows, rows)
         self.assertEqual((code, nonzero(summary), diffs), (0, {}, []))
         self.assertEqual(summary["files"]["both_accepted"], 1)
-        self.assertEqual(summary["row_totals"]["all_files"]["a"]["provision"], 5)
+        self.assertEqual(summary["row_totals"]["all_files"]["a"]["provision"], 6)
         self.assertEqual(set(summary["classes"]["all_files"]), set(compare_extracts.CLASSES))
 
     def test_each_difference_gets_its_class(self):
@@ -465,8 +538,27 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(summary["unclassified"]["count"], 3)
         problems = sorted(item["problem"] for item in summary["unclassified"]["first"])
-        self.assertEqual(problems, ["not JSON", "provision.status missing on 1 of 5 rows",
+        self.assertEqual(problems, ["not JSON", "provision.status missing on 1 of 6 rows",
                                     "ref: fields the type does not have ['text']"])
+
+    def test_a_version_1_extract_against_a_version_2_one(self):
+        # The field version 1 lacks is listed under schema and left out;
+        # every other field is compared.
+        rows = example_rows()
+        old = [{key: value for key, value in row.items() if key != "non_operative"} for row in rows]
+        old[0]["version"] = 1
+        with TemporaryDirectory() as tmp:
+            code, summary, diffs = compared(Path(tmp), rows, old)
+        self.assertEqual((code, nonzero(summary), diffs), (0, {}, []))
+        self.assertEqual([(item["side"], item["type"], item["field"]) for item in summary["schema"]],
+                         [("b", "provision", "non_operative"), ("b", "ref", "non_operative")])
+        # Between two version 2 extracts it is compared.
+        flipped = [dict(row) for row in rows]
+        struck = next(row for row in flipped if row["type"] == "ref" and row["non_operative"])
+        struck["non_operative"] = False
+        with TemporaryDirectory() as tmp:
+            _, summary, diffs = compared(Path(tmp), rows, flipped)
+        self.assertEqual(nonzero(summary), {"ref non_operative differs": 1})
 
     def test_an_input_that_cannot_be_read_exits_2(self):
         rows = example_rows()

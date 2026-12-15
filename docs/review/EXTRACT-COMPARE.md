@@ -185,13 +185,50 @@ Each of Astra's classes maps to this comparison as follows:
 | ref site differs | 155,831 | `ref site_id differs` 380,117 | different comparisons. The adapter guessed a site from Claude's JSON; the extract writes the spec's site id. All 380,117 are the spec's rule against Astra's |
 | true disagreement | 0 | 0 | here too, no difference is two readings of the same rule giving different answers |
 
-## What is left
+## What was left, and what became of it
+
+At 41a4de9 two things were left:
 
 - Claude: apply the non-operative decision (item 4 of the queue 06 addendum
-  A6). Then the 2,726 provision and 446 reference host differences become
+  A6), so that the 2,726 provision and 446 reference host differences become
   agreement, and those rows are counted as "non-operative" in every count.
-- Astra's extract at 41a4de9 follows the draft on site id, lang id and path,
-  and has no `file.lang`. Whether to move to the spec is Astra's to decide.
-  Until then these classes stay, fully explained: 383,890 rows (380,117 +
-  3,133 + 640). With the 2,726 + 446 host rows and the one `quote.in` row,
-  that is all 387,063.
+- Astra's extract at 41a4de9 followed the draft on site id, lang id and
+  path, and had no `file.lang`: 383,890 rows (380,117 + 3,133 + 640). With
+  the 2,726 + 446 host rows and the one `quote.in` row, that is all 387,063.
+
+Astra moved to the spec at 8e009ba (version 1, as at 11eefe3), and its own
+comparison at b78bbb0 left only the 3,172 host rows apart.
+
+## After the queue 06 addendum A6, item 4 (format version 2)
+
+Claude's parser now applies the non-operative decision
+(`docs/EXTRACT-FORMAT.md`, "Non-operative matter"), and the extract carries
+the class in a field of its own, `non_operative` (format version 2).
+
+- **Claude's version 1 extract (A) against version 2 (B)**
+  (`compare_extracts.py`; `results/extract-compare/claude-v1-v2-summary.json`):
+  3,172 differences, `provision host differs` 2,726 and `ref host differs`
+  446, the rows this section's first table attributes to non-operative
+  matter. `non_operative` is in the schema list (version 1 never carries
+  it). Nothing else differs; unclassified 0. 45 s, peak 0.5 GB.
+- **Claude's version 2 extract against Astra's at 4de6617**
+  (`docs/review/match_manifest.py`, against Astra's committed
+  `results/astra/extract/manifest.json`, version 1;
+  `results/extract-compare/astra-4de6617-match.json`): rewritten in version
+  1 (`non_operative` dropped) under Astra's header line, Claude's extract is
+  byte-identical to Astra's in **all 736 shards** (row count, first and last
+  file, and uncompressed sha256 of each), 3,998,343 rows. The comparison
+  needs no Astra shards: the manifest's hashes are enough. 32 s, 33 MB.
+  As a control, the same check against Claude's own version 1 manifest
+  fails (exit 1): the 3,172 changed rows change their shards' bytes, and
+  every shard boundary after them.
+
+So the two independent readings now agree on every row and every field of
+version 1. Claude's extract adds one field, `non_operative`, which Astra's
+does not write. Astra's own table (`docs/astra/ASTRA9.md`, "Non-operative
+material") counts by the outermost context and includes content that other
+non-host blocks also exclude: 3,225 provisions and 658 references in all,
+of which 2,726 and 446 differed in host. Claude's field holds the rows that
+are non-host only because of the four blocks: those 2,726 provisions, and
+447 references (the 446, plus the reference in struck words in SR 1999/238
+form EA 4, which was non-host on both sides before).
