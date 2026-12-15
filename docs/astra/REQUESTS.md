@@ -151,3 +151,11 @@ On an unmodified archive of 35b8fd4, `python3 -B -m unittest discover -s tests -
 - `test_generator_matches_committed_files_and_has_no_forbidden_tactics` reaches the comparison with the saved synthetic report and fails on `report.json`.
 
 The M13 title fallback at 35e8ac5 and the supplied Linux split series address the two later questions above. The fallback depends on a title match. Keep its evidence separate from the annual identifier counts.
+
+## ASTRA7 · Canonical extract at the next parser revision
+
+The last offline ref was `82bed04`. Please specify how to choose the site ID when a reference lies inside a definition, amendment group, explanatory note or table, and whether an anonymous inner site can fall back to an outer ID. [The comparison](ASTRA7.md) finds 155,831 site ID differences with matching site status and target href. The [hand checks](ASTRA7-CHECKS.md) also show scheduled provisions inside conv.end, references in signatures and one extref inside struckoutwords. Please make those host decisions explicit.
+
+For the direct comparison, please preserve direct language markers separately from spans, keep a note row even outside a provision, and distinguish the nearest provision from the outer amending section. Check 18 shows a note naming 43ZZH(2) inside section 5. The adapter cannot reconstruct every identifier from single-value histories or match links uniquely in all notes. These are limits on comparison at this revision.
+
+The two synthetic failures recorded above reproduce at `526bec9` and after ASTRA7. No new pipeline failures appeared.
