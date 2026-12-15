@@ -106,6 +106,6 @@ reference inside `<insertwords>` in a provision body is host, checked and a
 Lean claim (and an extref there is listed as unverified, not dropped). A
 reference inside `<amend>…<insertwords>` is not host and is on no list.
 
-Scratch for the counts: `work2/run6/insertwords_pilot.py`
-(`work2/run6/insertwords.json`). Machine-readable summary:
+Script for the counts: `docs/review/insertwords_pilot.py <pilot xml dir>
+<normalized dir> <report.json> <out.json>`. Machine-readable summary:
 `results/review/astra-8600dd4.json`.

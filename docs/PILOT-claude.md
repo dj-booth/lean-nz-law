@@ -438,6 +438,12 @@ unloaded instruments are AUDIT-A2's "Astra resolves … 149 as repealed"
 class. They stay unverified here because the instrument is not loaded, and
 they become findings on a full-corpus run.
 
+The 31 shared ids with no host copy, with the class and kind of every
+copy, are listed by `docs/review/nohost_shared.py <report.json> <corpus
+index>`. Two pilot reports are compared list by list with
+`docs/review/diff_reports.py`; the "only … changed" statements about the
+pilot report under AUDIT-4 rest on it.
+
 With and without the index, on the pilot: 29,645 intref and 1,452
 extref claims either way. Kernel claims and finding membership are
 unchanged; row metadata changed (the ERA dangling row's direction-mismatch
@@ -1291,9 +1297,10 @@ Tests: 66/66.
   synthetic host fixture into one reference per chunk and two chunks per
   module. The parts plus the main module declare exactly the definitions
   and theorems of the single module, text for text.
-- The same comparison on the 25 pilot Acts (scratch script over the
-  generated text): ITA 101 declarations and RMA 47, identical; the other
-  23 are not split.
+- The same comparison on the 25 pilot Acts
+  (`docs/review/split_equiv.py <normalized dir>`, over the generated
+  text): ITA 101 declarations and RMA 47, identical; the other 23 are not
+  split.
 - Lean: every data, part and main module of the 25 Acts kernel-checks
   (exit 0). Negative control on a split fixture: one claim in a part
   changed to `repealed` makes `decide` report the proposition false, and
@@ -1305,7 +1312,8 @@ Tests: 66/66.
 python3 docs/review/bench_pilot.py ~/lean-nz-law-context/pilot/xml <scratch> --limit-mb 6144 --no-search-cost
 ```
 
-Raw results: `results/pilot/lean-build-fdaadd5.json`. One `lean` process
+Raw results: `results/pilot/lean-build-fdaadd5.json`, written from the
+bench folder by `docs/review/lean_build_json.py`. One `lean` process
 at a time; peak RSS is `ru_maxrss`.
 
 | Module | Chunks | 1177a5c, one module | fdaadd5, split |
@@ -1406,9 +1414,9 @@ the loaded instruments in different orders, and two corpus file orders
 
 All three fail on the code before this item (12 failing subtests and 2
 errors). Astra's own probe documents for M15 to M34 (its
-`tools/mutation/review.py`, run against this tree through the CLIs, from
-a scratch script) are now all caught, 20 of 20; M20, M21 and M33 were the
-three misses among them.
+`tools/mutation/review.py` as at 9a9b678, run against this tree through
+the CLIs by `docs/review/astra_mutation.py probes`) are now all caught,
+20 of 20; M20, M21 and M33 were the three misses among them.
 
 Tests: 70/70. The fixture report gains the unverified site-status row and
 the shared-id sentence; nothing else changed.
@@ -1484,12 +1492,13 @@ Two differences, both explained:
 - **Unloaded and repealed, 151 against 158.** For 74 of the 4,425
   unloaded rows, the holder's copy is in markup Claude's parser refuses
   (class `unparsed`, fail-closed under AUDIT-3 item 7), so Claude does
-  not read its status. A plain scan of those 74 elements (scratch script,
-  own or inherited `deletion-status`) finds 67 live, 6 repealed and 1
-  revoked. 151 + 7 = 158, Astra's count. The 7 are 4 Resource Management
-  Act 1991 references into the Soil Conservation and Rivers Control
-  Amendment Act 1959, 2 Te Ture Whenua Maori Act 1993 references into
-  the Maori Purposes Acts 1969 and 1970, and 1 Legislation Act 2019
+  not read its status. A plain scan of those 74 elements
+  (`docs/review/unparsed_holders.py`, own or inherited `deletion-status`)
+  finds 67 live, 6 repealed and 1 revoked. 151 + 7 = 158, Astra's
+  count. The 7 are 4 Resource Management Act 1991 references into the
+  Soil Conservation and Rivers Control Amendment Act 1959, 2 Te Ture
+  Whenua Maori Act 1993 references into the Maori Purposes Acts 1969
+  and 1970, and 1 Legislation Act 2019
   reference to a revoked Part of the Legislation (Publication)
   Regulations 2021.
 
@@ -1514,9 +1523,10 @@ whole-Act signal", "no term signal", "no amendment signal"). Both trees
 are older than 1177a5c, so they had none of the three features.
 
 Astra's mutation runner as at 8600dd4 (`tools/mutation/run.py`, the Crimes
-Act with its control Act "Mutation Act 2001"), run from a scratch script
-against this tree before this item: M6 caught (external unverified +1),
-M12 caught (defined-term faults +1), and M13 missed. The M13 probe's
+Act with its control Act "Mutation Act 2001"), run by
+`docs/review/astra_mutation.py runner` against this tree before this
+item: M6 caught (external unverified +1), M12 caught (defined-term
+faults +1), and M13 missed. The M13 probe's
 history note links the control Act "by section 1 of the Mutation Act
 2001" with an `amending-leg` but no "(2001 No N)" identifier, and the
 check named the amending instrument only by an identifier.
@@ -1606,9 +1616,10 @@ error of this kind.
 - **25 pilot Acts:** no change in rows or kinds (72 = 0 live + 61 + 11).
   Two Employment Relations Act rows (s 31(aa), s 80(bb), both reused
   after repeal) gain an `unnumbered:` step in their scope. The generated
-  Lean is byte-identical (57 files compared).
-- **Whole corpus** (`docs/review/dup_corpus.py`, rows joined by file,
-  context, language, label path and ids): 1,134 rows become 1,091. 43
+  Lean is byte-identical (57 files compared, `docs/review/gen_same.py`).
+- **Whole corpus** (`docs/review/dup_corpus.py` before and after, rows
+  joined by file, context, language, label path and ids with
+  `docs/review/dup_join.py`): 1,134 rows become 1,091. 43
   live rows go, and nothing else changes kind (4 note-mark rows are
   regrouped, still 148). Live: 228 → **185** over all 8,889 read files,
   31 → **24** in the 1,281 gate-admitted files. Checked by hand among the
