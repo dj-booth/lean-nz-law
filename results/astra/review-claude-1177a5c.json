@@ -1,0 +1,79 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "1177a5c882de46c321f8cddf87c7941dc4caa522",
+  "tree": "ac098db2520ee08ae2f1f645fea87d8ce55fd4e6",
+  "tests": 57,
+  "clause17": "live",
+  "normalized": "f3fbb0b96fe1e92a9ce726f1832b0cf708e4165eef0f3e5fcecb96f5392480f6",
+  "generated": "21d191b721bc7d9d43fab53f19755019d7918697ac5f388d6b9cf6d552dfbb6f",
+  "summary": {
+    "amendment_faults": 0,
+    "by_reference_kind": {
+      "dangling_refs": {
+        "internal": 1
+      },
+      "expired_provision_refs": {
+        "internal": 7
+      },
+      "external_unverified_refs": {
+        "act-citation": 2281,
+        "external": 5190
+      },
+      "repealed_instrument_refs": {},
+      "repealed_provision_refs": {
+        "external": 4,
+        "internal": 272
+      },
+      "type_mismatch_refs": {
+        "external": 8
+      }
+    },
+    "by_site_status": {
+      "dangling_refs": {
+        "live": 1
+      },
+      "expired_provision_refs": {
+        "expired": 1,
+        "live": 6
+      },
+      "repealed_instrument_refs": {},
+      "repealed_provision_refs": {
+        "live": 261,
+        "repealed": 15
+      },
+      "type_mismatch_refs": {
+        "live": 8
+      }
+    },
+    "dangling_refs": 1,
+    "defined_term_faults": 63,
+    "defined_term_faults_by_reason": {
+      "absent": 28,
+      "definition is in non-host text (schedule-amendments)": 1,
+      "repealed definition": 34
+    },
+    "duplicate_ids": 0,
+    "duplicate_labels": 72,
+    "duplicate_labels_by_kind": {
+      "all-repealed": 11,
+      "live": 0,
+      "parallel-text": 0,
+      "reused-after-repeal": 61
+    },
+    "expired_provision_refs": 7,
+    "external_unverified_by_reason": {
+      "target id in an unloaded corpus instrument": 0,
+      "target id is a host target of several instruments": 0,
+      "target id nowhere in the corpus": 7442,
+      "web address, not a legislation id": 29
+    },
+    "external_unverified_refs": 7471,
+    "host_id_clashes": 0,
+    "references_with_findings": 292,
+    "repealed_instrument_refs": 0,
+    "repealed_provision_refs": 276,
+    "type_mismatch_refs": 8,
+    "unresolved_external": 7442
+  },
+  "amendment_links": 30371
+}

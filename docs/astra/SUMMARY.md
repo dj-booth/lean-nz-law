@@ -32,6 +32,21 @@ done
 
 Append `--archives "$T"` to use the D2 layout with each required revision.
 
+## Claude archive reviews
+
+The [fcf050a review](REVIEW-CLAUDE-fcf050a.md) now includes E0. Five further reviews cover [1177a5c](REVIEW-CLAUDE-1177a5c.md), [82b56a1](REVIEW-CLAUDE-82b56a1.md), [53123f5](REVIEW-CLAUDE-53123f5.md), [faede67](REVIEW-CLAUDE-faede67.md) and [1edf99b](REVIEW-CLAUDE-1edf99b.md). Each records the original commit and verified tree. All five emitted identical pilot Lean. Public Bodies Leases Act Schedule 1 clause 17 changes from a live duplicate to alternatives at faede67.
+
+```sh
+T=$(mktemp -d /tmp/astra-five.XXXXXXXX)
+for rev in bb6f038 c88297e fcf050a 1177a5c 82b56a1 53123f5 faede67 1edf99b
+do
+    mkdir "$T/$rev"
+    git archive "$rev" | tar -xf - -C "$T/$rev"
+    git show -s --format=%T "$rev" > "$T/$rev.tree"
+done
+python3 -B tools/verify/round5.py "$C" "$P" --archives "$T" --check
+```
+
 # Astra Brief 4 · Independent checks of the in-force XML snapshot
 
 Structural checks only, never legal advice.
