@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     files = sum(1 for _ in args.norm.glob("*.json"))
     run = measure(args.norm, args.ids, args.parity, args.out)
     key = platform_key()
-    print(json.dumps({"platform": key, "files": files, **run}, indent=1))
+    print(json.dumps({"platform": key, "files": files, **run}, indent=1), flush=True)
     if run["rc"] != 0:
         print("the report failed", file=sys.stderr)
         return 1

@@ -54,6 +54,8 @@ python3 tools/corpus_index.py <corpus xml dir> --manifest <manifest.jsonl> -o <o
 python3 tools/report.py <normalized dir> -o <report dir> --corpus-index <outside the repo>/corpus-ids.json.gz
 ```
 
+The report holds the instruments compressed and reads them one at a time (`tools/nzlaw/instruments.py`). Over the 8,890-file corpus it peaks at about 2.4 GiB of memory on macOS, as recorded in `results/corpus/report-memory.json`. `docs/review/report_memory.py` reruns the report and fails if the peak is more than 10% above the recorded figure.
+
 A corpus run is fail-closed. A file with markup the parser has not been checked against (an element or attribute name outside its vocabulary, an unseen value of an attribute it reads, a link on an element it does not read, link metadata it cannot classify) is refused, not guessed at. The run keeps going, writes every refused file with all its reasons (element and attribute names, nearest id) to a refusal list beside the output directory, and exits 2 if any file was refused. On the 8,890-file corpus it reads all 8,890 files and refuses none (`results/corpus/refusals.json`; the vocabulary decisions are in `docs/DESIGN.md`):
 
 ```sh

@@ -8,12 +8,15 @@ instrument held in memory at once.
 
 from __future__ import annotations
 
+import io
 import json
 import re
 import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -131,6 +134,40 @@ class MemoryCheckTests(unittest.TestCase):
         self.assertFalse(report_memory.over_limit(110, 100))
         self.assertTrue(report_memory.over_limit(111, 100))
         self.assertFalse(report_memory.over_limit(50, 100))
+
+    def test_the_check_script_exits_by_the_record(self):
+        run = {"rc": 0, "peak_bytes": 1000, "peak_gib": 0.0, "wall_seconds": 1.0, "report_json_sha256": "x"}
+
+        def check(args: list[str], **changes) -> int:
+            with mock.patch.object(report_memory, "measure", return_value={**run, **changes}), \
+                    mock.patch.object(report_memory, "revision", return_value="abc1234"), \
+                    redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+                return report_memory.main(args)
+
+        with TemporaryDirectory() as tmp:
+            norm = Path(tmp) / "norm"
+            norm.mkdir()
+            (norm / "A.json").write_text("{}", encoding="utf-8")
+            args = [str(norm), "ids", "parity", str(Path(tmp) / "out"), "--record", str(Path(tmp) / "record.json")]
+            self.assertEqual(check(args), 2)  # nothing recorded yet
+            self.assertEqual(check(args + ["--write"]), 0)
+            self.assertEqual(check(args), 0)
+            self.assertEqual(check(args, peak_bytes=1100), 0)  # 10% above: still within
+            self.assertEqual(check(args, peak_bytes=1101), 1)
+            self.assertEqual(check(args, rc=1), 1)  # the report failed
+            (norm / "B.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(check(args), 2)  # another corpus: not comparable
+
+    def test_the_recorded_peak_is_within_four_gib_and_the_report_unchanged(self):
+        record = json.loads((ROOT / "results" / "corpus" / "report-memory.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["tolerance"], report_memory.TOLERANCE)
+        self.assertTrue(record["runs"])
+        before = record["before"]["runs"][0]
+        for run in record["runs"].values():
+            self.assertEqual(run["files"], 8890)
+            self.assertLessEqual(run["peak_bytes"], 4 * 2**30)
+            self.assertLess(run["peak_gib"], min(before["peak_gib"]))
+            self.assertEqual(run["report_json_sha256"], before["report_json_sha256"])
 
 
 if __name__ == "__main__":

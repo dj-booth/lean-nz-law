@@ -3063,7 +3063,8 @@ The corpus summary was regenerated with `--parity`:
 `--parity`). Item 3 measured 4.63 GiB. The rise came with item 6's chain
 checks, whose run I did not measure. It is a Python process, not Lean, but
 it is above the 6 GB the Lean runs keep under. It is not fixed in this
-item.
+item. Fixed in queue 09 item 4 (below): at 8,890 files the report now
+peaks at 2.34 to 2.38 GiB, and the report is byte-identical.
 
 To reproduce (paths outside the repo are the corpus and scratch):
 
@@ -5059,5 +5060,138 @@ the test fails.
   the census is unchanged. The largest Lean process was 1,669 MB (ITA), and
   the whole bench took 176 s. The generated Lean is byte-identical to the
   item 2 bench.
+
+These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 4: the report's memory
+
+`tools/report.py` held every normalized instrument in memory at once. At
+8,890 files it peaked at 6.55 and 6.71 GiB on this Mac in two runs at
+`2153987`, and AUDIT-8 measured 6.94 GiB on Linux at `6094348`. It now
+reads the instruments one at a time and peaks at 2.34 to 2.38 GiB. The
+report is byte-identical.
+
+### Where the memory went
+
+`docs/review/report_mem_stages.py` loads the report's inputs the old way
+and prints the peak after each stage. macOS figures for a process of this
+size vary by a few hundred MiB from run to run, so the full mode was run
+three times:
+
+| Stage | Peak, instruments as written | Peak, slimmed (`for_report`) |
+|---|---:|---:|
+| corpus id index (`CorpusIds`) | 692 MiB | 692 MiB |
+| + all 8,890 instruments in one list | 4,734 to 4,939 MiB | 3,858 MiB |
+| + the `CorpusIndex` over them | 6,185 to 6,648 MiB | 5,000 MiB |
+
+So the instruments themselves were most of the peak, and the index built
+over them added 1.1 to 1.9 GiB. Dropping fields could not reach 4 GiB
+while every instrument stayed in memory.
+
+### What changed
+
+`tools/nzlaw/instruments.py` (new) does it in two steps.
+
+1. **The loader drops the fields no check reads** (queue 10 item 3's first,
+   cheap step). `for_report` removes:
+   - the top-level `api`, `defs`, `lang_attr`, `maori_tags`, `number`,
+     `stage`, `terminated` and `year`;
+   - from every provision, target, non-target, reference and tree node:
+     `order` (document positions), `site_id` and `site_target` (reference
+     sites), `link_id`, `link_kind`, `link_source`, `ref_id`, `ref_kind`,
+     `heading` and `maori_spans`;
+   - the history notes' contents. The report reads only how many notes an
+     instrument has (queue 09 item 3), so it keeps `notes_count`, and
+     `chains.notes_count` reads either form.
+
+   Short values that recur in every record (kind, block, status, context,
+   language, the labels of paths and scopes) are kept once each
+   (`sys.intern`). With every instrument still in memory
+   (`docs/review/report_slim_list.py`), the peak is 5.06 GiB. That is
+   1.5 GiB less, but above 4 GiB.
+2. **The instruments are streamed.** `InstrumentStore` keeps each slimmed
+   instrument as a `marshal` blob compressed with `zlib`. All 8,890 take 69
+   MiB. Iterating the store gives the instruments one at a time, as new
+   dicts, in the order `load_instruments` gives (path order, then a stable
+   sort by id). A check that loops over them holds one at a time. What it
+   keeps across instruments stays in memory: the id index, the counters and
+   the rows. `tools/report.py` reads the instruments through the store.
+
+The checks used to sort the instruments by id at the start of each loop,
+which would load a whole store at once. They now call `in_id_order`, which
+leaves a store as it is and sorts a list as before. This is in nine places:
+the index, five checks and two diagnostic helpers in `faults.py`, and
+`chain_checks`. The only other change to the checks is that `chain_checks`
+reads the number of notes through `notes_count`.
+
+The cost is time. A corpus run reads the store 16 times: 15 in
+`build_report`, because each check loops over the instruments, and 1 for
+the parity section. `docs/review/report_mem_stages.py ... store` counts the
+passes and times one: 2.2 s over the 822,473 references. Building the
+store takes 20 s. So a run takes 82 s instead of 40 s.
+
+### The same report
+
+Every run wrote the same `report.json` (sha256 `27f3fb6d…`) and
+`report.md` (sha256 `831eca6a…`), measured with `docs/review/peak_rss.py`:
+
+| Run | Revision | Peak | Wall |
+|---|---|---:|---:|
+| `tools/report.py`, every instrument in memory | `2153987` | 6.55 GiB, 6.71 GiB | 39 s, 40 s |
+| `report_slim_list.py`, every instrument in memory, slimmed | `75225b5` | 5.06 GiB | 43 s |
+| `tools/report.py` with the store | `75225b5` | 2.34, 2.37, 2.38 GiB | 81 to 82 s |
+
+The 2.34 GiB run was made just before the commit. Its code differed from
+`75225b5` only in one docstring.
+
+Why nothing else changes:
+
+- Every row is built from named fields. No record is copied whole into the
+  report, so dropping a field no check names cannot change a row.
+- No check writes into an instrument or compares objects from different
+  instruments, so new dicts on each pass give the same answers.
+- The store's order is the list's order, and `in_id_order` does not sort it.
+
+**Tests.** `tests/test_instruments.py` (10 tests):
+
+- The store gives the loader's order on every pass. Equal ids keep their
+  order, as in a stable sort. Each pass gives new dicts.
+- The fixture report written from the store is byte-identical to the
+  committed `results/fixtures/report.json` and `report.md`. Full, slimmed
+  and stored instruments give one report.
+- `for_report` drops exactly the listed fields and keeps everything else.
+- No report module names a dropped field as a string. A check that starts
+  reading one fails this test, so the loader cannot drop it silently.
+- The memory check's exit codes, and the record (next).
+
+### The recorded peak and the check
+
+`results/corpus/report-memory.json` records the command, the revision
+(`75225b5`), the platform (`darwin-arm64`, Python 3.14.3), the 8,890
+files, the peak (2,544,910,336 bytes, 2.37 GiB), the wall time and the
+report's sha256. It also lists the runs above as `before`.
+
+`docs/review/report_memory.py NORM IDS PARITY OUT` runs the report, measures
+its peak as `peak_rss.py` does, and compares it with the record for its
+platform:
+
+- exit 1 if the report fails, or peaks more than 10% above the record;
+- exit 2 if there is nothing to compare: no record for the platform, or a
+  different number of files;
+- `--write` records the run instead.
+
+Run at `75225b5` against the record: "ok: peak 2.38 GiB, recorded 2.37 GiB
+(75225b5), limit 2.61 GiB", rc 0. The audit's Linux box has no record yet,
+so there the first run gives exit 2 until `--write` records one.
+
+`README.md` now gives the peak and the check.
+
+### Gates
+
+- Tests: 425 pass (415 before, 10 new).
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts. The
+  largest Lean process was 1,666 MB (ITA), and the bench took 163 s. The
+  generated Lean and the census are byte-identical to the item 3 bench.
+- Extract: unchanged. No parser file changed.
 
 These are structural checks, not legal advice.

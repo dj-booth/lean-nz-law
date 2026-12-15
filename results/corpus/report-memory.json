@@ -1,0 +1,59 @@
+{
+ "note": "Peak resident memory of tools/report.py over the full corpus, measured by docs/review/report_memory.py (getrusage of the child, as docs/review/peak_rss.py). report_memory.py fails when a run peaks more than 10% above the peak recorded for its platform. Structural checks only, not legal advice.",
+ "command": "python3 tools/report.py NORM --corpus-index IDS --parity PARITY -o OUT (NORM: tools/ingest.py output for the corpus; IDS: tools/corpus_index.py output)",
+ "tolerance": 0.1,
+ "runs": {
+  "darwin-arm64": {
+   "revision": "75225b5",
+   "measured": "2026-12-15",
+   "files": 8890,
+   "python": "3.14.3",
+   "peak_bytes": 2544910336,
+   "peak_gib": 2.37,
+   "wall_seconds": 82.4,
+   "report_json_sha256": "27f3fb6dd110c4394c521749f4dae228fc5d9d2643bdea8a18b37e5e3d09fb65"
+  }
+ },
+ "before": {
+  "note": "Runs before and during queue 09 item 4, over the same 8,890 normalized files and corpus index, measured with docs/review/peak_rss.py. Every run wrote the same report.json.",
+  "runs": [
+   {
+    "what": "tools/report.py at 2153987: every full instrument held in memory at once",
+    "revision": "2153987",
+    "platform": "darwin-arm64",
+    "peak_gib": [
+     6.55,
+     6.71
+    ],
+    "wall_seconds": [
+     39.4,
+     39.7
+    ],
+    "report_json_sha256": "27f3fb6dd110c4394c521749f4dae228fc5d9d2643bdea8a18b37e5e3d09fb65"
+   },
+   {
+    "what": "docs/review/report_slim_list.py at 75225b5: every instrument held at once, slimmed by for_report",
+    "revision": "75225b5",
+    "platform": "darwin-arm64",
+    "peak_gib": [
+     5.06
+    ],
+    "wall_seconds": [
+     43.2
+    ],
+    "report_json_sha256": "27f3fb6dd110c4394c521749f4dae228fc5d9d2643bdea8a18b37e5e3d09fb65"
+   },
+   {
+    "what": "tools/report.py at 6094348, measured by AUDIT-8 (queue 10 item 3)",
+    "revision": "6094348",
+    "platform": "linux",
+    "peak_gib": [
+     6.94
+    ],
+    "wall_seconds": [
+     85
+    ]
+   }
+  ]
+ }
+}
