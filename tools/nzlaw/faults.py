@@ -1072,6 +1072,11 @@ AMEND_UNLOADED = "in a corpus instrument that is not loaded"
 AMEND_NON_HOST = "on a non-host or non-target copy only"
 AMEND_CLASH = "host target of several instruments"
 AMEND_NAMED_OUTSIDE = "nowhere; the note names an instrument that is not in the corpus"
+# The title route (queue 09 item 6): a note with no identifier whose one
+# amending-leg title is the title of exactly one manifest work names that
+# work. Its own category everywhere, never counted as an identifier match.
+TITLE_ROUTE = "amending-leg title"
+AMEND_TITLE_OUTSIDE = "nowhere; the note's one amending-leg title names an instrument that is not in the corpus"
 AMEND_UNNAMED = "nowhere; the note names no single instrument"
 # The note names one instrument and the only copy of the id is in another,
 # but in markup the parser refuses, so whether that copy is the other
@@ -1079,9 +1084,10 @@ AMEND_UNNAMED = "nowhere; the note names no single instrument"
 AMEND_UNDETERMINED = "undetermined: the note names another instrument; the copy is in markup the parser refuses"
 AMEND_FAULT = "fault"
 AMENDMENT_OUTCOMES = (AMEND_RESOLVED, AMEND_UNLOADED, AMEND_NON_HOST, AMEND_CLASH, AMEND_NAMED_OUTSIDE,
-                      AMEND_UNNAMED, AMEND_UNDETERMINED, AMEND_FAULT)
+                      AMEND_TITLE_OUTSIDE, AMEND_UNNAMED, AMEND_UNDETERMINED, AMEND_FAULT)
 AMEND_NAMED_LACKS_ID = "dangling: the instrument the note names is {where} and carries no element with this id"
 AMEND_IDENTIFIER_MISMATCH = "the note names {named}, but its link's target is in {holder}"
+AMEND_TITLE_MISMATCH = "the note's one amending-leg title, {title}, names {named}, but its link's target is in {holder}"
 # Each link by the series of the note's one identifier ("Act", "Act (L)",
 # "Act (P)", "SR", "LI", "SL"; else "cited root" or "nothing") and what it
 # came to (queue 06 item 5, to set beside AUDIT-6's own count by series).
@@ -1105,17 +1111,24 @@ def _works_by_root(instruments: list[dict], work_of: dict[str, str], corpus=None
     return roots
 
 
-def note_names(ref: dict, roots: dict[str, str]) -> tuple[str | None, str | None, str | None]:
-    """``(label, work id, evidence)``: the instrument a history note names,
-    by structure only.
+def note_names(ref: dict, roots: dict[str, str], corpus=None) -> tuple[str | None, str | None, str | None]:
+    """``(label, work id, evidence)``: the instrument a history note names.
 
-    The note's one instrument identifier ("(2019 No 4)", "(SL 2024/195)")
-    names it. A note with no identifier names the one instrument whose
-    root id its leg-title or citation elements link (``note_cited_hrefs``;
-    AUDIT-5 item 5). Titles are never matched: an amending-leg's words name
-    nothing (AUDIT-4 item 8's title fallback is gone). Several identifiers,
-    root ids of several instruments, or none, name nothing; such a link is
-    counted under ``named_by`` "nothing".
+    By structure first. The note's one instrument identifier ("(2019 No
+    4)", "(SL 2024/195)") names it. A note with no identifier names the one
+    instrument whose root id its leg-title or citation elements link
+    (``note_cited_hrefs``; AUDIT-5 item 5). Several identifiers, or root ids
+    of several instruments, name nothing.
+
+    Then the title route, its own category (``TITLE_ROUTE``; queue 09 item
+    6, the parent decision of 2026-12-15 on M13): a note with no identifier
+    and no root link, and exactly one ``amending-leg`` element, names the
+    one manifest work whose title is that element's text (folded;
+    ``CorpusIds.title_work``). Two amending-leg elements, a title several
+    works share, or a title no work has (a year that differs, say) name
+    nothing. The route needs the corpus index built with the manifest.
+
+    A link that names nothing is counted under ``named_by`` "nothing".
     """
 
     identifiers = ref.get("note_identifiers") or []
@@ -1130,6 +1143,13 @@ def note_names(ref: dict, roots: dict[str, str]) -> tuple[str | None, str | None
     if len(works) == 1:
         work, href = next(iter(works.items()))
         return href, work, "cited root"
+    if works:
+        return None, None, None
+    legs = ref.get("note_amending_legs") or []
+    if corpus is not None and len(legs) == 1 and legs[0]:
+        work = corpus.title_work(legs[0])
+        if work:
+            return legs[0], work, TITLE_ROUTE
     return None, None, None
 
 
@@ -1140,7 +1160,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     with ``corpus``, every corpus file). The note's instrument identifier,
     when it carries exactly one, names the amending instrument; with none,
     the one instrument whose root id the note's leg-title or citation
-    elements link (``note_names``). Faults:
+    elements link; with neither, its one amending-leg title, when exactly
+    one manifest work has it (``note_names``; the title route, counted
+    apart under its own name in ``named_by``, ``by_series`` and the
+    outcomes). Faults:
 
     * an empty or malformed href;
     * the id is nowhere, and the instrument the note names is loaded or in
@@ -1178,7 +1201,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     undetermined: list[dict] = []
     format_variants: list[dict] = []
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
-    named_by = {"identifier": 0, "cited root": 0, "nothing": 0}
+    named_by = {"identifier": 0, "cited root": 0, TITLE_ROUTE: 0, "nothing": 0}
     by_series: dict[str, dict[str, int]] = {}
     links = 0
     outside_notes = 0
@@ -1197,8 +1220,9 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
             links += 1
             href = ref["href"] or ""
             # What the note names: its one identifier or, with none, the one
-            # instrument its leg-title or citation hrefs give (``note_names``).
-            identifier, named, evidence = note_names(ref, roots)
+            # instrument its leg-title or citation hrefs give, or else its
+            # one amending-leg title (``note_names``).
+            identifier, named, evidence = note_names(ref, roots, corpus)
             named_by[evidence or "nothing"] += 1
             series = identifier_series(identifier) if evidence == "identifier" else evidence or "nothing"
             shape = href_shape(href)
@@ -1216,7 +1240,9 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                                    else normal_work_id(holder.get("work_id") or ""))
                     variant = evidence == "identifier" and act_form_variant(identifier, holder_work, work_of[ident])
                     if named and holder_work and holder_work != named and not variant:
-                        reason = AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work)
+                        reason = (AMEND_TITLE_MISMATCH.format(title=identifier, named=named, holder=holder_work)
+                                  if evidence == TITLE_ROUTE else
+                                  AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work))
                         category = "mismatch"
                     else:
                         outcomes[AMEND_RESOLVED if basis == "owner" else AMEND_UNLOADED] += 1
@@ -1247,7 +1273,8 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                     reason = AMEND_NAMED_LACKS_ID.format(where="in the corpus")
                     category = "dangling"
                 else:
-                    outcomes[AMEND_NAMED_OUTSIDE if named else AMEND_UNNAMED] += 1
+                    outcomes[AMEND_UNNAMED if not named else
+                             AMEND_TITLE_OUTSIDE if evidence == TITLE_ROUTE else AMEND_NAMED_OUTSIDE] += 1
                     category = "nowhere"
             counts = by_series.setdefault(series, {name: 0 for name in SERIES_OUTCOMES})
             counts[category] += 1
@@ -1260,6 +1287,8 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
                        named_work_id=named)
             if evidence == "cited root":
                 row["note_cited_root"] = identifier
+            if evidence == TITLE_ROUTE:
+                row["note_amending_leg"] = identifier
             if evidence:
                 row["named_by"] = evidence
             if holder_work:
@@ -1274,8 +1303,9 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         "outside_history_notes": outside_notes,
         "findings": len(faults),
         "outcomes": outcomes,
-        # How each note named its amending instrument, by structure only
-        # (AUDIT-4 item 8, AUDIT-5 item 5).
+        # How each note named its amending instrument: by structure
+        # (AUDIT-4 item 8, AUDIT-5 item 5), or by its one amending-leg title,
+        # counted apart (queue 09 item 6).
         "named_by": named_by,
         # Every link again, by the series of the note's identifier (queue 06
         # item 5). "resolved" includes the format variants.
@@ -1285,8 +1315,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
         "note": (
             "History-note amending-provision links, resolved by id and compared with the instrument "
             "the note names by structure: its one instrument identifier or, with none, the one "
-            "instrument whose root id its leg-title or citation elements link. Titles are never "
-            "matched. A regulation's note may give its amending regulation's number in Act form "
+            "instrument whose root id its leg-title or citation elements link. With neither, a note "
+            "with one amending-leg element whose title exactly one manifest work has names that work: "
+            "the title route, counted apart as \"amending-leg title\", never as an identifier match. "
+            "A regulation's note may give its amending regulation's number in Act form "
             "(\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link "
             "is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in "
             "its identifier and never names the public Act of that number. Not Lean claims."
@@ -1312,9 +1344,10 @@ REFERENCE_KIND_NOTES = {
     "leg-title": ("cross-reference", "Act citation: checked like an extref; the href should be an instrument's "
                                      "root id"),
     "term": ("defined-term link", "checked against the citing instrument's definitions (report only)"),
-    "amending-provision": ("history link", "checked in history notes against the note's instrument identifier "
-                                           "(report only); elsewhere, host text included, counted but not "
-                                           "checked"),
+    "amending-provision": ("history link", "checked in history notes against the instrument the note names "
+                                           "(identifier, cited root, or one amending-leg title, counted "
+                                           "apart; report only); elsewhere, host text included, counted but "
+                                           "not checked"),
     "pageref": ("navigation", "page link in a contents table; not a cross-reference"),
     # Arbortext link records read as link metadata only (AUDIT-5 item 2).
     "atidlm:link": ("link metadata", "Arbortext link metadata (link_kind, target id); not a cross-reference, "

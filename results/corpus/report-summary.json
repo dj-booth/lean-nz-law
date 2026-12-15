@@ -6,6 +6,7 @@
  "schema_version": 1,
  "corpus": {
   "index": {
+   "amending_leg_titles": 30,
    "files": 8890,
    "history_links": 43391,
    "ids": 1471522,
@@ -183,7 +184,7 @@
   "by_kind": {
    "amending-provision": {
     "all": 176618,
-    "checked": "checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked",
+    "checked": "checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked",
     "host": 127,
     "host_live_site": 127,
     "non_operative": 0,
@@ -314,13 +315,21 @@
     "other": 6,
     "resolved": 9136
    },
+   "amending-leg title": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 4,
+    "other": 0,
+    "resolved": 49
+   },
    "nothing": {
     "dangling": 0,
     "format variant": 0,
     "mismatch": 0,
-    "nowhere": 14,
+    "nowhere": 10,
     "other": 0,
-    "resolved": 1412
+    "resolved": 1363
    }
   },
   "chain_checks": {
@@ -436,24 +445,26 @@
   "format_variants": 3,
   "links": 175374,
   "named_by": {
+   "amending-leg title": 53,
    "cited root": 0,
    "identifier": 173948,
-   "nothing": 1426
+   "nothing": 1373
   },
-  "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. Titles are never matched. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
+  "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. With neither, a note with one amending-leg element whose title exactly one manifest work has names that work: the title route, counted apart as \"amending-leg title\", never as an identifier match. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
   "outcomes": {
    "fault": 91,
    "host target of several instruments": 0,
    "in a corpus instrument that is not loaded": 0,
    "nowhere; the note names an instrument that is not in the corpus": 5977,
-   "nowhere; the note names no single instrument": 14,
+   "nowhere; the note names no single instrument": 10,
+   "nowhere; the note's one amending-leg title names an instrument that is not in the corpus": 4,
    "on a non-host or non-target copy only": 26,
    "resolved in a loaded instrument": 169266,
    "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
   },
   "outside_history_notes": 24,
   "status": "checked",
-  "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. Titles are never matched.",
+  "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. The chain checks never name an amending instrument by its title alone; the amendment links' title route is counted apart.",
   "undetermined": 0
  },
  "rows_by_scope_reason_and_site": {

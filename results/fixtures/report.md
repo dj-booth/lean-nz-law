@@ -74,7 +74,7 @@ signature block, a provision marked `skeleton="yes"`, struck-out words).
 
 | Element | Host | Host, live sites only | Non-operative | All | What it is | Checked |
 |---|---|---|---|---|---|---|
-| `amending-provision` | 0 | 0 | 0 | 1 | history link | checked in history notes against the note's instrument identifier (report only); elsewhere, host text included, counted but not checked |
+| `amending-provision` | 0 | 0 | 0 | 1 | history link | checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked |
 | `extref` | 5 | 5 | 0 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
 | `intref` | 7 | 7 | 0 | 12 | cross-reference | checked against the citing instrument's host targets |
 
@@ -207,11 +207,21 @@ Amendment links read: 1.
 | on a non-host or non-target copy only | 0 |
 | host target of several instruments | 0 |
 | nowhere; the note names an instrument that is not in the corpus | 1 |
+| nowhere; the note's one amending-leg title names an instrument that is not in the corpus | 0 |
 | nowhere; the note names no single instrument | 0 |
 | undetermined: the note names another instrument; the copy is in markup the parser refuses | 0 |
 | fault | 0 |
 
-The same links by the series of the note's one identifier:
+How each link's note named its instrument:
+
+| Named by | Links |
+|---|---|
+| identifier | 1 |
+| cited root | 0 |
+| amending-leg title | 0 |
+| nothing | 0 |
+
+The same links by the series of the note's one identifier (a note with none: by how it named its instrument, or nothing):
 
 | Series | resolved | format variant | mismatch | dangling | nowhere | other |
 |---|---|---|---|---|---|---|

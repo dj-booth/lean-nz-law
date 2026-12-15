@@ -322,9 +322,16 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
     `amending-provision` link is resolved by id and compared with the
     instrument the note names by structure: its one identifier or, with
     none, the one instrument whose root id a `leg-title` or `citation` in the
-    note links. Titles are never matched. In a note of secondary
-    legislation, `(YYYY No N)` whose link's one holder is SR YYYY/N is a
-    format variant, not a fault.
+    note links. With neither, the title route (queue 09 item 6): a note with
+    exactly one `amending-leg` names the instrument whose title it is, when
+    exactly one manifest work has that title (compared case-, space- and
+    diacritic-insensitively, so a different year is a different title). The
+    title route is its own category (`named_by` "amending-leg title", its own
+    row in the series table and its own "nowhere" outcome), never counted as
+    an identifier match. The corpus index keeps only the titles such notes
+    give, so an index built without the manifest names nothing by title. In
+    a note of secondary legislation, `(YYYY No N)` whose link's one holder
+    is SR YYYY/N is a format variant, not a fault.
     `nzlaw.chains` also checks each note's commencement date (present; not
     before the amending instrument's assent or signature, from the corpus
     index's root dates; not after the version's as-at date), that a deleted

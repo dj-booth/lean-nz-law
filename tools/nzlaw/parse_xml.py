@@ -431,11 +431,14 @@ class State:
     container_id: str | None = None
     # Inside a history note: the instrument identifiers the note carries
     # ("Act 2019 No 4"), so its amending-provision link can be checked
-    # against the instrument the note names (AUDIT-3 item 5, M13); and the
+    # against the instrument the note names (AUDIT-3 item 5, M13); the
     # hrefs of its leg-title and citation elements, which name an
-    # instrument when one is a root id (AUDIT-5 item 5). Never titles.
+    # instrument when one is a root id (AUDIT-5 item 5); and the text of
+    # each of its amending-leg elements, for the title route, its own
+    # category (queue 09 item 6).
     note_identifiers: tuple[str, ...] = ()
     note_cited_hrefs: tuple[str, ...] = ()
+    note_amending_legs: tuple[str, ...] = ()
     # Inside a history note. The history block also holds ``amends-note``,
     # whose amending-provision cites the enactment the instrument amends,
     # not the provision that amended it (queue 09 item 3).
@@ -1400,6 +1403,7 @@ def parse_instrument(
         if link_kind == "amending-provision":
             record["note_identifiers"] = list(state.note_identifiers)
             record["note_cited_hrefs"] = list(state.note_cited_hrefs)
+            record["note_amending_legs"] = list(state.note_amending_legs)
             record["in_history_note"] = state.in_history_note
         refs.append(record)
         return content
@@ -1434,6 +1438,9 @@ def parse_instrument(
             record["note_identifiers"] = list(state.note_identifiers)
             # The note's leg-title and citation hrefs (AUDIT-5 item 5).
             record["note_cited_hrefs"] = list(state.note_cited_hrefs)
+            # The text of each of the note's amending-leg elements: the
+            # title route (queue 09 item 6).
+            record["note_amending_legs"] = list(state.note_amending_legs)
             # False in an amends-note (queue 09 item 3).
             record["in_history_note"] = state.in_history_note
         elif tag == "extref":
@@ -1496,16 +1503,18 @@ def parse_instrument(
                 host_rec["history"].append(note)
             # Every history note, wherever it sits, for the extract's note
             # records (a note outside every prov has provision_id None).
+            legs = texts_of(el, "amending-leg")
             notes.append({
                 "id": el.get("id"),
                 "order": position[el],
                 "provision_id": state.prov_id,
                 "identifiers": note_identifiers_in_order(note["raw"]),
-                "titles": texts_of(el, "amending-leg"),
+                "titles": legs,
                 "dates": texts_of(el, "amendment-date"),
             })
             state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])),
-                            note_cited_hrefs=tuple(note_cited_hrefs(el)), in_history_note=True)
+                            note_cited_hrefs=tuple(note_cited_hrefs(el)), note_amending_legs=tuple(legs),
+                            in_history_note=True)
             for child in list(el):
                 walk(child, state, tree_parent, stack)
             return

@@ -38,7 +38,8 @@ AMENDMENT_TODO = (
     "notes whose name is not a label path, list, range or Part with its "
     "sections (a definition, a heading, \"This Act\"); the date of an "
     "amending instrument outside the corpus, or with no corpus index that "
-    "has dates. Titles are never matched."
+    "has dates. The chain checks never name an amending instrument by its "
+    "title alone; the amendment links' title route is counted apart."
 )
 
 TE_REO_NOT_RUN = (
@@ -261,6 +262,12 @@ def render_markdown(report: dict) -> str:
                          "|---|---|"]
         outcome_lines += [f"| {name} | {number} |" for name, number in chains["outcomes"].items()]
         outcome_lines.append("")
+        if chains.get("named_by"):
+            # Queue 09 item 6: the title route is its own row, never part of
+            # the identifier count.
+            outcome_lines += ["How each link's note named its instrument:", "", "| Named by | Links |", "|---|---|"]
+            outcome_lines += [f"| {name} | {number} |" for name, number in chains["named_by"].items()]
+            outcome_lines.append("")
         for row in chains.get("undetermined", []):
             outcome_lines.append(
                 f"- Undetermined: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: the note names "
@@ -279,7 +286,8 @@ def render_markdown(report: dict) -> str:
             outcome_lines.append("")
         if chains.get("by_series"):
             names = list(next(iter(chains["by_series"].values())))
-            outcome_lines += ["The same links by the series of the note's one identifier:", "",
+            outcome_lines += ["The same links by the series of the note's one identifier (a note with none: by how "
+                              "it named its instrument, or nothing):", "",
                               "| Series | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
             outcome_lines += [f"| {series} | " + " | ".join(str(counts[name]) for name in names) + " |"
                               for series, counts in chains["by_series"].items()]

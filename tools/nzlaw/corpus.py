@@ -30,6 +30,14 @@ in the corpus (a repealed amending Act). A note with no identifier or
 several names nothing, and an href two notes give different identifiers
 names nothing. Citation words are never read.
 
+Amending-leg titles (queue 09 item 6, the M13 title route). With the
+manifest, the index also records, for each title that could name an
+amending instrument, the manifest works that carry it (``titles``, folded
+by ``nzlaw.cite.fold``). Such a title is the text of the one
+``amending-leg`` element of a history note that has an
+``amending-provision`` href and no identifier. ``title_work`` gives the
+one work a title names, or None when no work or several carry it.
+
 The index is written as gzip JSON outside the repository; it is derived
 from the corpus XML, which is not committed.
 """
@@ -44,6 +52,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from nzlaw import SCHEMA_VERSION
+from nzlaw.cite import fold
 from nzlaw.parse_xml import UnknownMarkup, local, note_identifiers, parse_instrument, unvetted_ids
 
 HOST = "host"
@@ -135,12 +144,13 @@ class CorpusIds:
     """Every id of every corpus file, its holders, and history links."""
 
     def __init__(self, files: list[dict], ids: dict, history: dict[str, str], works: dict | None = None,
-                 source: str = ""):
+                 source: str = "", titles: dict[str, list[str]] | None = None):
         self.files = files
         self.ids = ids
         self.history = history
         self.works = works or {}
         self.source = source
+        self.titles = titles or {}
         self.roots = {entry["root_id"]: number for number, entry in enumerate(files) if entry["root_id"]}
 
     def __contains__(self, ident: str) -> bool:
@@ -185,6 +195,14 @@ class CorpusIds:
             named.update(work_id=work["work_id"], title=work["title"], status=work["status"])
         return named
 
+    def title_work(self, title: str) -> str | None:
+        """The one manifest work (normalized id) that carries ``title``, an
+        amending-leg's text, folded; None if no work or several do, or if the
+        index was built without the manifest."""
+
+        works = self.titles.get(fold(title or "")) or []
+        return works[0] if len(works) == 1 else None
+
     def has_work(self, work_id: str) -> bool:
         """True if a corpus file holds a version of the work (normalized id)."""
 
@@ -213,6 +231,7 @@ class CorpusIds:
             "ids": len(self.ids),
             "shared_ids": sum(1 for packed in self.ids.values() if not isinstance(packed, str)),
             "history_links": len(self.history),
+            "amending_leg_titles": len(self.titles),
         }
 
     def save(self, path: Path) -> Path:
@@ -224,6 +243,7 @@ class CorpusIds:
             "ids": self.ids,
             "history": self.history,
             "works": self.works,
+            "titles": self.titles,
         }
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -237,7 +257,8 @@ class CorpusIds:
             payload = json.load(handle)
         if payload.get("kind") != "corpus-id-index":
             raise ValueError(f"{path} is not a corpus id index")
-        return cls(payload["files"], payload["ids"], payload["history"], payload.get("works"), payload.get("source", ""))
+        return cls(payload["files"], payload["ids"], payload["history"], payload.get("works"), payload.get("source", ""),
+                   payload.get("titles"))
 
     @classmethod
     def build(cls, paths: list[Path], root: Path | None = None, manifest: Path | None = None,
@@ -248,6 +269,7 @@ class CorpusIds:
         files: list[dict] = []
         ids: dict = {}
         votes: dict[str, set[str]] = {}
+        wanted_titles: set[str] = set()
         started = time.time()
         for number, path in enumerate(paths):
             path = Path(path)
@@ -304,11 +326,15 @@ class CorpusIds:
                 hrefs = [el.get("href") for el in note.iter() if local(el.tag) == "amending-provision" and el.get("href")]
                 for href in hrefs:
                     votes.setdefault(href, set()).add(found[0] if len(found) == 1 else "")
+                legs = [" ".join("".join(el.itertext()).split()) for el in note.iter() if local(el.tag) == "amending-leg"]
+                if hrefs and not found and len(legs) == 1 and legs[0]:
+                    wanted_titles.add(fold(legs[0]))
             files.append(entry)
             if progress is not None and number % 500 == 0:
                 progress(f"{number} files, {len(ids)} ids, {time.time() - started:.0f}s")
         history = {href: next(iter(names)) for href, names in votes.items() if len(names) == 1 and "" not in names}
         works: dict[str, dict] = {}
+        titled: dict[str, set[str]] = {}
         if manifest is not None:
             wanted = {identifier_work_id(identifier) for identifier in history.values()}
             with open(manifest, encoding="utf-8") as handle:
@@ -318,8 +344,12 @@ class CorpusIds:
                     if key in wanted:
                         works[key] = {"work_id": row["work_id"], "title": row.get("title"),
                                       "status": row.get("status")}
+                    title = fold(row.get("title") or "")
+                    if title and title in wanted_titles:
+                        titled.setdefault(title, set()).add(key)
+        titles = {title: sorted(found) for title, found in sorted(titled.items())}
         source = root.name if root else ""
-        return cls(files, ids, history, works, source)
+        return cls(files, ids, history, works, source, titles)
 
 
 def _add(ids: dict, ident: str, packed: str) -> None:

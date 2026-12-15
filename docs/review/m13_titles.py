@@ -1,11 +1,14 @@
-"""Measure the retired M13 title route over the corpus: what it named, and whether that was right.
+"""Measure the M13 title route over the corpus: what it names, and whether that is right.
 
 Review evidence for queue 06 item 1 (AUDIT-6 discrepancy 1). 35e8ac5 named
 the amending instrument of a history note with no identifier by the note's
-one amending-leg title. Queue 05 item 5 (406377f) removed that route: titles
-are never matched now. This script measures, over every history note in the
-corpus XML, what the title route would name and whether the link's target
-is in the instrument it names. Two title rules are measured:
+one amending-leg title. Queue 05 item 5 (406377f) removed that route, and
+queue 09 item 6 restored it, with AUDIT-6's rule below, as its own counted
+category (`nzlaw.faults.note_names`; `title_route_links.py` sets the
+report's links beside this script's rows). This script measures, over every
+history note in the corpus XML, what the title route would name and whether
+the link's target is in the instrument it names. Two title rules are
+measured:
 
 - `corpus titles` (35e8ac5's rule): the note's distinct, non-empty
   amending-leg texts are exactly one, and exactly one corpus file's work

@@ -769,7 +769,8 @@ M2 +3, M3 +10, M4 +1, M5 +1, M6 0.
   corpus file). The parser now records the note's instrument identifiers
   on the link (`note_identifiers`: "(2019 No 4)", "(SR 2019/7)", "(LI
   2021/247)"; the note's structure, not citation words; `amending-leg`
-  titles are never matched). `amendment_faults` lists two kinds of fault:
+  titles were not matched then, and queue 09 item 6 restored them as their
+  own category). `amendment_faults` lists two kinds of fault:
   the note names one instrument, that instrument is loaded or in the
   corpus, and no element carries the id (dangling); or the id's one host
   copy is in a different instrument from the one the note names. Every
@@ -3128,6 +3129,8 @@ queue-06 brief adds: skip the code if queue 05 item 5 already removed the
 title route, and record the measurement.
 
 Queue 05 item 5 removed it (406377f, above), so no code changes here.
+(Queue 09 item 6, below, restores the route as its own category: this
+paragraph describes the state between 406377f and that item.)
 Titles are never matched. `amendment_chains.named_by` counts
 `identifier`, `cited root` and `nothing`. A link whose note names its
 instrument only by title text counts as `nothing`, never as `identifier`.
@@ -5193,5 +5196,226 @@ so there the first run gives exit 2 until `--write` records one.
   largest Lean process was 1,666 MB (ITA), and the bench took 163 s. The
   generated Lean and the census are byte-identical to the item 3 bench.
 - Extract: unchanged. No parser file changed.
+
+These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 6: the M13 title route, restored as its own category
+
+The parent's decision (2026-12-15, AUDIT-6 discrepancy 1) keeps the title
+route, but only as its own, separately counted category. Queue 06 item 1
+(above) only recorded the measurement, because queue 05 item 5 (406377f)
+had removed the route. This item restores it:
+
+- counted apart from identifier matches everywhere, in the tables and in
+  the Lean claims;
+- the 4 title links that point nowhere reported in that category, never
+  merged into identifier-matched counts;
+- three tests: two amending-leg titles in one note stays unnamed; a title
+  shared by two manifest instruments stays unnamed; a title that is a corpus
+  instrument in a different year stays unnamed.
+
+Queue 10 (AUDIT-8) item 4 adds that the chain checks' "confirmed by title"
+is not this route, and that three categories stay apart in every table.
+
+### The rule
+
+A history note's `amending-provision` link is named in this order:
+
+1. by the note's one instrument identifier ("(2019 No 4)", "(SR 2019/7)");
+2. with none, by the one instrument whose root id the note's `leg-title` or
+   `citation` elements link (cited root, AUDIT-5 item 5);
+3. with neither, by the title route. The note must have exactly one
+   `amending-leg` element, its text must not be empty, and exactly one of
+   the 35,913 manifest works must have that title. Titles are compared
+   case-, space- and diacritic-insensitively (`nzlaw.cite.fold`), so
+   "Mutation Act 2002" is not "Mutation Act 2001".
+
+Otherwise the note names nothing. This is AUDIT-6's rule, the second row
+of the queue 06 item 1 table.
+
+Where it is read:
+
+- **`parse_xml.py`.** Each `amending-provision` reference in a history note
+  now records `note_amending_legs`, the text of each of the note's
+  `amending-leg` elements. This is the only change to the normalized JSON.
+  `norm_fields_diff.py` finds no other difference in any of the 8,890
+  files. 179,991 references carry the field, and 178,143 are not empty.
+- **`corpus.py`.** Built with the manifest, the corpus index keeps
+  `titles`: each folded title such a note gives, with the manifest works
+  that carry it.
+  - `CorpusIds.title_work` gives the one work, or nothing when no work or
+    several carry the title.
+  - Over the corpus there are 30 such titles. One of them, "Conservation Act
+    1987", is carried by four works (the Act and three agency-drafted
+    notices), so it names nothing.
+  - An index built without the manifest has no titles, and the route names
+    nothing.
+  - The rest of the index is unchanged: files, ids, history links and works
+    are identical to the item 3 index.
+- **`faults.py`.** `note_names` tries the route last, and `amendment_links`
+  counts it apart.
+
+### Counted apart, everywhere
+
+- `amendment_chains.named_by` gains `amending-leg title`, beside
+  `identifier`, `cited root` and `nothing`.
+- `by_series` gains an `amending-leg title` row.
+- A title-named link that points nowhere has its own outcome: "nowhere; the
+  note's one amending-leg title names an instrument that is not in the
+  corpus". It is merged neither into the identifier's "the note names an
+  instrument that is not in the corpus" nor into "the note names no single
+  instrument".
+- A fault row of a title-named link has `named_by` "amending-leg title" and
+  `note_amending_leg`. A mismatch reads "the note's one amending-leg title,
+  T, names W, but its link's target is in H". There are none in the corpus.
+- `report.md` gains a table, "How each link's note named its instrument",
+  with one row per category.
+- **Chain checks.** The assent binding (`nzlaw.chains`, queue 09 item 1)
+  never uses the title route. It binds a note by its identifier, confirmed
+  by the link's holder or by the note's text giving that instrument's title.
+  A note with no identifier is bound by its link's one corpus holder. The
+  amendment section's "Not checked" text (`todo`) now says so, where it
+  said "Titles are never matched".
+- **Lean claims.** History links are report-only. `resolve_instrument`
+  reads `intref`, `extref`, `leg-title` and `term` references, and an
+  `amending-provision` never becomes a Lean claim. So no Lean claim is
+  named by title and none is counted as an identifier match. The generated
+  Lean is byte-identical (Gates).
+
+The three categories that queue 10 names, with what each counts:
+
+| Category | Chain checks: assent comparisons checked (one per note and amending instrument) | Amendment links |
+|---|---:|---:|
+| named by identifier, confirmed by link | 147,988 | not split |
+| named by identifier, confirmed by title | 2,005 | not split |
+| named by identifier (the link is then checked against it) | 149,993 in all | 173,948 |
+| named by amending-leg title alone (no identifier) | 0: never used | **53** |
+| bound by the link's one holder (no identifier) | 946 | not used |
+| cited root | not used | 0 |
+| nothing | not counted | 1,373 |
+
+The amendment check does not confirm an identifier: the link is the thing
+it checks against the identifier's instrument. So it has one identifier
+row, and the chain checks' two confirmations do not apply there.
+
+### What moved, over the 8,890 files
+
+`summary_diff.py` against the item 4 summary finds only these moves, all in
+`amendment_chains` (and the index's new title count):
+
+| Count | Before | After |
+|---|---:|---:|
+| `named_by.nothing` | 1,426 | 1,373 |
+| `named_by.amending-leg title` (new) | — | 53 |
+| `by_series.nothing.resolved` | 1,412 | 1,363 |
+| `by_series.nothing.nowhere` | 14 | 10 |
+| `by_series.amending-leg title`: resolved / nowhere (new) | — | 49 / 4 |
+| outcome "nowhere; the note names no single instrument" | 14 | 10 |
+| outcome "nowhere; the note's one amending-leg title names an instrument that is not in the corpus" (new) | — | 4 |
+| `corpus.index.amending_leg_titles` (new) | — | 30 |
+
+Three texts changed with them: the amendment check's `note`, the
+section's "Not checked" text (`todo`), and the `amending-provision` row of
+the reference table.
+
+Nothing else moved:
+
+- `links` stays 175,374 and `named_by.identifier` 173,948.
+- The outcome "resolved in a loaded instrument" stays 169,266. The 49
+  links resolved by id before, and now count under their title as well.
+- No fault: `findings` stays 91, and no fault row names a title.
+- The chain checks are unchanged.
+
+So about 49 of the 53 qualifying links are recovered, as the brief
+expected: all 49 resolve in the work their title names. The 4 that point
+nowhere are reported in the title's own outcome.
+
+### The same 53 links as AUDIT-6's measurement
+
+`docs/review/title_route_links.py` (new) walks the references the check
+reads and asks `note_names` how each note names its instrument. For every
+link named by title it lists the file, the title, the work it names, the
+target and where the corpus index holds it. It then sets that list beside
+`m13_titles.py`'s rows for AUDIT-6's rule, which read the XML directly:
+
+```
+python3 docs/review/m13_titles.py ~/lean-nz-law-context/corpus/xml \
+    ~/lean-nz-law-context/corpus/manifest.jsonl IDS.json.gz results/review/m13-titles.json
+python3 docs/review/title_route_links.py NORM IDS.json.gz results/review/m13-titles.json \
+    results/review/title-route-links.json
+```
+
+The result is the same 53 links, by file and target id: 53 in both, none
+on one side only. 49 match the work the title names, 4 are nowhere, and 0
+are in another work. The 4 nowhere links are the ones queue 06 item 1
+listed:
+
+- Trustee Act 1956, two notes in Act 1938/20 (DLM305825);
+- Education Amendment Act 1990, Act 1961/48 (DLM212679);
+- Niue Amendment Act 1971, Act 1966/38 (DLM405398).
+
+The rerun of `m13_titles.py` gives the same rows and counts (52; 55;
+53 / 49 / 4 / 0). Only its note counts moved: 1,347 notes with no
+identifier became 1,192, and 219 with one distinct amending-leg text
+became 64. The 155 that left carry a local or private Act number, such as
+"(2001 No 2 (L))", which the reader has recognised since queue 06 item 5.
+None of them was named by title before.
+
+### Tests
+
+`test_titles_never_name_the_amending_instrument` guarded against any title
+route. It is replaced by three tests in `tests/test_links.py`. The corpus
+index in each is built with a manifest:
+
+- `test_the_title_route_names_only_a_title_one_manifest_work_has`: the
+  brief's three cases, each with the titled instrument loaded and in the
+  index.
+  - two `amending-leg` titles in one note;
+  - a title two manifest works share;
+  - a title that is a corpus instrument of another year ("Mutation Act
+    2001" against a loaded "Mutation Act 2002").
+
+  Each stays unnamed, with and without the index: `named_by` is identifier
+  4, cited root 0, amending-leg title 0, nothing 1. The link to an id
+  nowhere is "names no single instrument". Control: when the link's target
+  is in the titled Act, it resolves and is still named by nothing.
+- `test_the_title_route_is_its_own_category`: the M13 note, with exactly
+  one manifest work titled "Mutation Act 2001".
+  - The link into that Act resolves, counted under `amending-leg title` in
+    `named_by` and `by_series`. The identifier series row is unchanged.
+  - With the Act loaded and lacking the id, the link is a dangling fault
+    named by the title (`note_amending_leg`, no identifier).
+  - With the target in another work, it is the title's mismatch.
+  - With the work in the manifest only, the outcome is the title's own
+    "nowhere". The identifier's "names an instrument that is not in the
+    corpus" keeps its own link.
+  - An index built without the manifest names nothing.
+- `test_the_index_keeps_the_titles_that_could_name_an_instrument`: only the
+  note with no identifier gives a title. Another work's title is not kept.
+  The titles survive a save and load.
+
+The named_by assertions of the earlier M13, cited-root and amends-note
+tests now include `amending-leg title`: 0. In the fixtures,
+`results/fixtures/report.json` and `report.md` gain the new outcome, the
+`named_by` row and table, and the new texts. `DLM-SYN-HOST.json` gains
+`note_amending_legs`.
+
+### Gates
+
+- Tests: 427 pass (425 before; one test replaced by three).
+- Ingest: 8,890 files, none refused, 140 s, peak 1,311 MB. Only
+  `note_amending_legs` differs from the item 3 normalized JSON.
+- Corpus index: 145 s, peak 767 MB. It is identical to the item 3 index
+  except for the new `titles`.
+- Extract: 44 s, peak 786 MB. `extract_check.py --expect` finds only the
+  expected two problems: the new parser revision, and shard 0, which
+  carries it. `totals.json` changes only in `parser_revision`, so the
+  rows are unchanged.
+- Report: rc 0, 91 s. `report_memory.py` against the record gives "ok:
+  peak 2.37 GiB, recorded 2.37 GiB (75225b5), limit 2.61 GiB".
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts. The
+  largest Lean process was 1,581 MB (ITA). The bench took 178 s, run
+  beside the item 5 corpus build. The generated Lean, `Checked.lean` and
+  the census are byte-identical to the item 4 bench.
 
 These are structural checks, not legal advice.

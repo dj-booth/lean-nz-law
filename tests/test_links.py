@@ -7,6 +7,7 @@ M13: a history note's amending-provision link that its note contradicts.
 
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -18,6 +19,7 @@ from nzlaw.corpus import CorpusIds, identifier_series, identifier_work_id  # noq
 from nzlaw.faults import (  # noqa: E402
     AMEND_NAMED_OUTSIDE,
     AMEND_RESOLVED,
+    AMEND_TITLE_OUTSIDE,
     AMEND_UNNAMED,
     IN_UNLOADED_INSTRUMENT,
     NOWHERE,
@@ -26,6 +28,7 @@ from nzlaw.faults import (  # noqa: E402
     defect_lists,
     lean_ext_refs,
     lean_faults,
+    TITLE_ROUTE,
     resolve_instrument,
     statuses_agree,
 )
@@ -99,6 +102,37 @@ AMENDING = """<?xml version="1.0"?>
 
 def parse(text: str, name: str) -> dict:
     return parse_instrument(text, name, classification="pco")
+
+
+def titled_act(root: str, title: str) -> str:
+    """An Act with root id ``root``, one section ``root`` + "1", and ``title``."""
+
+    return (OLD.replace('id="DLM300"', f'id="{root}"').replace('"DLM301"', f'"{root}1"')
+            .replace("Old Act 1990", title).replace(' date.terminated="2005-01-01"', ""))
+
+
+def work(work_id: str, title: str) -> dict:
+    """A manifest row."""
+
+    return {"work_id": work_id, "title": title, "status": "in force"}
+
+
+BASE_WORKS = [work("act_public_2010_3", "Citing Act 2010"), work("act_public_2001_7", "Other Act 2001"),
+              work("act_public_1990_9", "Old Act 1990")]
+
+
+def corpus_of(files: list[tuple[str, str]], manifest: list[dict] | None) -> CorpusIds:
+    """A corpus index of ``files`` (name, XML), built with ``manifest`` rows."""
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for file_name, body in files:
+            (root / file_name).write_text(body, encoding="utf-8")
+        path = None
+        if manifest is not None:
+            path = root / "manifest.jsonl"
+            path.write_text("".join(json.dumps(row) + "\n" for row in manifest), encoding="utf-8")
+        return CorpusIds.build(sorted(root.glob("*.xml")), root=root, manifest=path)
 
 
 class LinkTests(unittest.TestCase):
@@ -207,7 +241,7 @@ class LinkTests(unittest.TestCase):
         lists = defect_lists([amending, self.other])
         chains = lists["amendment_chains"]
         self.assertEqual((chains["links"], chains["outside_history_notes"]), (0, 1))
-        self.assertEqual(chains["named_by"], {"identifier": 0, "cited root": 0, "nothing": 0})
+        self.assertEqual(chains["named_by"], {"identifier": 0, "cited root": 0, TITLE_ROUTE: 0, "nothing": 0})
         self.assertEqual(lists["amendment_faults"], [])
         # Control: a history note's link is marked and read as before.
         self.assertTrue(all(ref["in_history_note"] for ref in self.citing["refs"]
@@ -225,16 +259,17 @@ class LinkTests(unittest.TestCase):
 
     def test_m13_a_note_with_no_identifier_is_named_by_structure_only(self):
         # AUDIT-5 item 5, Astra's M13 probe: the note DLM158 links DLM889
-        # "of the Mutation Act 2001" and carries no "(2001 No N)". Titles are
-        # never matched: with the Mutation Act 2001 loaded, the amending-leg's
-        # words name nothing, and the link is counted as unnamed.
+        # "of the Mutation Act 2001" and carries no "(2001 No N)". Without a
+        # corpus index built with the manifest, the amending-leg's title names
+        # nothing (the title route, queue 09 item 6, is tested below), and the
+        # link is counted as unnamed.
         mutation = parse(OLD.replace('id="DLM300"', 'id="DLM400"').replace('"DLM301"', '"DLM401"')
                          .replace("Old Act 1990", "Mutation Act 2001").replace(' date.terminated="2005-01-01"', ""),
                          "act_public_2001_99_en_2020-01-01.xml")
         lists = defect_lists([self.citing, self.other, self.old, mutation])
         self.assertNotIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
         chains = lists["amendment_chains"]
-        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, TITLE_ROUTE: 0, "nothing": 1})
         self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 1)
         # A leg-title in the note whose href is the Mutation Act's root id
         # names it: structure. It has no element DLM889, so the link dangles.
@@ -248,7 +283,8 @@ class LinkTests(unittest.TestCase):
                          "dangling: the instrument the note names is loaded and carries no element with this id")
         self.assertEqual((row["named_by"], row["note_cited_root"], row["note_identifier"], row["named_work_id"]),
                          ("cited root", "DLM400", None, "act_public_2001_99"))
-        self.assertEqual(lists["amendment_chains"]["named_by"], {"identifier": 4, "cited root": 1, "nothing": 0})
+        self.assertEqual(lists["amendment_chains"]["named_by"],
+                         {"identifier": 4, "cited root": 1, TITLE_ROUTE: 0, "nothing": 0})
         # A citation's href does the same.
         in_citation = parse(CITING.replace(leg, '<amending-leg><citation><extref href="DLM400">Mutation Act '
                                                 "2001</extref></citation></amending-leg>."),
@@ -271,7 +307,8 @@ class LinkTests(unittest.TestCase):
         not_root = parse(linked.replace('leg-title href="DLM400"', 'leg-title href="DLM401"'),
                          "act_public_2010_3_en_2020-01-01.xml")
         lists = defect_lists([not_root, self.other, self.old, mutation])
-        self.assertEqual(lists["amendment_chains"]["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+        self.assertEqual(lists["amendment_chains"]["named_by"],
+                         {"identifier": 4, "cited root": 0, TITLE_ROUTE: 0, "nothing": 1})
         # A note with an identifier is named by it, whatever root it links.
         both = parse(CITING.replace("<amending-leg>Other Act 2001</amending-leg> (2001 No 7).</history-note>\n"
                                     '      <history-note id="DLM152">',
@@ -283,55 +320,109 @@ class LinkTests(unittest.TestCase):
         self.assertNotIn("DLM201", {row["target_id"] for row in lists["amendment_faults"]
                                     if row.get("note_identifier") == "Act 2001 No 7"})
 
-    def test_titles_never_name_the_amending_instrument(self):
-        # Queue 06 item 1 (AUDIT-6 discrepancy 1). 35e8ac5's title route is
-        # gone (406377f), so a title-named link can never be counted as an
-        # identifier match. These are the three cases the brief names, each
-        # with the titled instruments loaded and in the corpus index: the
-        # note has no "(2001 No N)" and no root href, so it stays unnamed.
+    def test_the_title_route_names_only_a_title_one_manifest_work_has(self):
+        # Queue 09 item 6 (the parent decision of 2026-12-15 on M13; AUDIT-6
+        # discrepancy 1). The three cases the brief names stay unnamed, each
+        # with the titled instruments loaded and in a corpus index built with
+        # the manifest. Controls: the link's target in the titled Act
+        # resolves and still names nothing.
         leg = "<amending-leg>Mutation Act 2001</amending-leg>."
-
-        def act(root: str, title: str) -> str:
-            return (OLD.replace('id="DLM300"', f'id="{root}"').replace('"DLM301"', f'"{root}1"')
-                    .replace("Old Act 1990", title).replace(' date.terminated="2005-01-01"', ""))
-
         cases = {
             "two amending-leg titles in one note": (
                 CITING.replace(leg, "<amending-leg>Mutation Act 2001</amending-leg> and the "
                                     "<amending-leg>Other Act 2001</amending-leg>."),
-                [("act_public_2001_99_en_x.xml", act("DLM400", "Mutation Act 2001"))]),
-            "a title two instruments share": (
+                [("act_public_2001_99_en_x.xml", titled_act("DLM400", "Mutation Act 2001"))],
+                [work("act_public_2001_99", "Mutation Act 2001")]),
+            "a title two manifest instruments share": (
                 CITING,
-                [("act_public_2001_99_en_x.xml", act("DLM400", "Mutation Act 2001")),
-                 ("act_public_2001_98_en_x.xml", act("DLM500", "Mutation Act 2001"))]),
-            "a title whose instrument is of another year": (
+                [("act_public_2001_99_en_x.xml", titled_act("DLM400", "Mutation Act 2001"))],
+                [work("act_public_2001_99", "Mutation Act 2001"), work("act_public_2001_98", "Mutation Act 2001")]),
+            "a title that is a corpus instrument of another year": (
                 CITING,
-                [("act_public_2002_99_en_x.xml", act("DLM400", "Mutation Act 2002"))]),
+                [("act_public_2002_99_en_x.xml", titled_act("DLM400", "Mutation Act 2002"))],
+                [work("act_public_2002_99", "Mutation Act 2002")]),
         }
-        for name, (citing_text, extra) in cases.items():
+        for name, (citing_text, extra, works) in cases.items():
             for target in ("DLM889", "DLM4001"):
                 with self.subTest(case=name, target=target):
-                    text = citing_text.replace('href="DLM889"', f'href="{target}"')
-                    with TemporaryDirectory() as tmp:
-                        root = Path(tmp)
-                        files = [("act_public_2010_3_en_x.xml", text), ("act_public_2001_7_en_x.xml", OTHER),
-                                 ("act_public_1990_9_en_x.xml", OLD)] + extra
-                        for file_name, body in files:
-                            (root / file_name).write_text(body, encoding="utf-8")
-                        corpus = CorpusIds.build(sorted(root.glob("*.xml")), root=root)
+                    files = [("act_public_2010_3_en_x.xml", citing_text.replace('href="DLM889"', f'href="{target}"')),
+                             ("act_public_2001_7_en_x.xml", OTHER), ("act_public_1990_9_en_x.xml", OLD)] + extra
+                    corpus = corpus_of(files, BASE_WORKS + works)
                     loaded = [parse(body, file_name) for file_name, body in files]
                     for lists in (defect_lists(loaded), defect_lists(loaded, corpus)):
                         chains = lists["amendment_chains"]
-                        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, "nothing": 1})
+                        self.assertEqual(chains["named_by"],
+                                         {"identifier": 4, "cited root": 0, TITLE_ROUTE: 0, "nothing": 1})
                         self.assertNotIn(target, {row["target_id"] for row in lists["amendment_faults"]})
                         if target == "DLM889":
                             # Nowhere, and the note names no single instrument.
                             self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 1)
                         else:
-                            # Control: the target is in the titled Act. The link
-                            # resolves, and it still names nothing.
                             self.assertEqual(chains["outcomes"][AMEND_UNNAMED], 0)
                             self.assertEqual(chains["outcomes"][AMEND_RESOLVED], 2)
+
+    def test_the_title_route_is_its_own_category(self):
+        # Queue 09 item 6. The M13 note (DLM158: "section 5 of the Mutation
+        # Act 2001", no identifier) has one amending-leg title, and exactly one
+        # manifest work has it. It names that work, under its own name in
+        # named_by, by_series and the outcomes, never as an identifier match.
+        mutation = ("act_public_2001_99_en_x.xml", titled_act("DLM400", "Mutation Act 2001"))
+        works = BASE_WORKS + [work("act_public_2001_99", "Mutation Act 2001")]
+
+        def run(target: str, titled_in_corpus: bool = True, manifest: bool = True) -> dict:
+            files = [("act_public_2010_3_en_x.xml", CITING.replace('href="DLM889"', f'href="{target}"')),
+                     ("act_public_2001_7_en_x.xml", OTHER), ("act_public_1990_9_en_x.xml", OLD)]
+            files += [mutation] if titled_in_corpus else []
+            corpus = corpus_of(files, works if manifest else None)
+            return defect_lists([parse(body, file_name) for file_name, body in files], corpus)
+
+        identifier_series_counts = self.lists["amendment_chains"]["by_series"]["Act"]
+        # The link's target is in the titled Act: resolved, named by its title.
+        chains = run("DLM4001")["amendment_chains"]
+        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, TITLE_ROUTE: 1, "nothing": 0})
+        self.assertEqual(chains["by_series"][TITLE_ROUTE]["resolved"], 1)
+        self.assertNotIn("nothing", chains["by_series"])
+        self.assertEqual(chains["by_series"]["Act"], identifier_series_counts)
+        # M13: the titled Act is loaded and has no element DLM889. Dangling,
+        # a fault named by the title.
+        lists = run("DLM889")
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM889"]
+        self.assertEqual(row["reason"],
+                         "dangling: the instrument the note names is loaded and carries no element with this id")
+        self.assertEqual((row["named_by"], row["note_amending_leg"], row["note_identifier"], row["named_work_id"]),
+                         (TITLE_ROUTE, "Mutation Act 2001", None, "act_public_2001_99"))
+        # The target in another work: a mismatch, given as the title's.
+        lists = run("DLM201")
+        row, = [row for row in lists["amendment_faults"] if row.get("named_by") == TITLE_ROUTE]
+        self.assertEqual(row["reason"], "the note's one amending-leg title, Mutation Act 2001, names "
+                                        "act_public_2001_99, but its link's target is in act_public_2001_7")
+        # The titled work is in the manifest only, and the id is nowhere: the
+        # title's own outcome. The identifier's "names an instrument that is
+        # not in the corpus" keeps its one link (DLM156, 1999 No 5).
+        lists = run("DLM889", titled_in_corpus=False)
+        chains = lists["amendment_chains"]
+        self.assertEqual((chains["outcomes"][AMEND_TITLE_OUTSIDE], chains["outcomes"][AMEND_NAMED_OUTSIDE],
+                          chains["outcomes"][AMEND_UNNAMED]), (1, 1, 0))
+        self.assertEqual(chains["by_series"][TITLE_ROUTE]["nowhere"], 1)
+        self.assertNotIn("DLM889", {row["target_id"] for row in lists["amendment_faults"]})
+        # An index built without the manifest has no titles: unnamed.
+        chains = run("DLM4001", manifest=False)["amendment_chains"]
+        self.assertEqual(chains["named_by"], {"identifier": 4, "cited root": 0, TITLE_ROUTE: 0, "nothing": 1})
+
+    def test_the_index_keeps_the_titles_that_could_name_an_instrument(self):
+        files = [("act_public_2010_3_en_x.xml", CITING), ("act_public_2001_7_en_x.xml", OTHER),
+                 ("act_public_1990_9_en_x.xml", OLD)]
+        corpus = corpus_of(files, BASE_WORKS + [work("act_public_2001_99", "Mutation Act 2001")])
+        # Only the one note without an identifier gives a title. The notes
+        # with "(2001 No 7)" give none, so "Other Act 2001", one manifest
+        # work's title, is not kept and names nothing.
+        self.assertEqual(corpus.titles, {"mutation act 2001": ["act_public_2001_99"]})
+        self.assertEqual(corpus.title_work("MUTATION  Act 2001"), "act_public_2001_99")
+        self.assertIsNone(corpus.title_work("Other Act 2001"))
+        self.assertEqual(corpus.stats()["amending_leg_titles"], 1)
+        with TemporaryDirectory() as tmp:
+            saved = CorpusIds.load(corpus.save(Path(tmp) / "ids.json.gz"))
+        self.assertEqual(saved.titles, corpus.titles)
 
     def test_an_absent_extref_is_named_by_its_citations_root(self):
         # AUDIT-5 item 5, Astra's "cited root": an extref whose id is nowhere
