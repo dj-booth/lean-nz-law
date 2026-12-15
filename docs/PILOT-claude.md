@@ -816,7 +816,9 @@ under the 6 GB guard. The largest is the ITA check module, at 52.2 s and
 3,770 MB peak RSS on this Mac; the rest are at or under 2,166 MB (RMA).
 On Linux, AUDIT-5 measured the same module (at 1edf99b) at 5,484 and
 5,785 MB (`/usr/bin/time -v`) and 5,545 MB (`bench_pilot.py`), which it
-puts at 89 to 96% of the guard (89 to 94% of 6,144 MB).
+puts at 89 to 96% of the guard (89 to 94% of 6,144 MB). AUDIT-6 measured
+it again on Linux at 1edf99b: 6,116,368,384 bytes (5,833 MiB,
+`/usr/bin/time -v`), 95% of the guard.
 Item 6 below has the table.
 
 Amendment links, by outcome: 882 resolved in a loaded Act, 29,108 in a
@@ -900,7 +902,8 @@ the named Act not loaded nothing is a fault. Tests: 57/57.
 ## AUDIT-3 item 6: Lean memory headroom (recorded, not split)
 
 (Split since: see "AUDIT-4 item 3" below. The ITA's largest module now
-peaks at 1,698 MB on this Mac.)
+peaks at 1,698 MB on this Mac, and at 1,826 MB on Linux, measured by the
+auditor (AUDIT-6).)
 
 Re-measured at 1177a5c, after items 1, 2 and 5, with the same script and
 the same 6 GB guard, one `lean` process per module. Raw results:
@@ -912,7 +915,7 @@ comparison.
 | Acts kernel-checked | 25 / 25 | 25 / 25 | 25 / 25 |
 | Internal claims | 28,622 | 29,645 | 29,645 (at 5f12e50) |
 | External claims | 1,432 | 2,085 (+633 Act citations) | 1,452 |
-| ITA check module, peak RSS | 3,595 MB (3,864 MB second run) | 3,770 MB | 5,281 MB (58412a1), 5,636 MB (5f12e50); AUDIT-5 at 1edf99b (the same module as 1177a5c): 5,484 and 5,785 MB (`/usr/bin/time -v`), 5,545 MB (bench) |
+| ITA check module, peak RSS | 3,595 MB (3,864 MB second run) | 3,770 MB | 5,281 MB (58412a1), 5,636 MB (5f12e50); AUDIT-5 at 1edf99b (the same module as 1177a5c): 5,484 and 5,785 MB (`/usr/bin/time -v`), 5,545 MB (bench); AUDIT-6 at 1edf99b: 5,833 MiB (`/usr/bin/time -v`) |
 | ITA check module, wall | 34.0 s | 52.2 s | 97.7 s, 99.0 s |
 | Largest other check module | 2,221 MB (RMA) | 2,166 MB (RMA) | 2,433 MB (RMA) |
 | All check modules, sequential wall | 95.3 s | 164.7 s | 265 s |
@@ -927,7 +930,10 @@ by that ratio, it would be about 5.5 to 5.7 GB on the Linux box, 90 to 93%
 of the guard. That was an estimate: this run had no Linux machine. AUDIT-5
 later measured it there at 1edf99b, whose ITA module is the same as
 1177a5c's: 5,484 and 5,785 MB (`/usr/bin/time -v`) and 5,545 MB (bench),
-ratios 1.45 to 1.53 against this Mac's 3,770 MB. Item 5 added 43 external claims to ITA (125 to 168), a 0.4%
+ratios 1.45 to 1.53 against this Mac's 3,770 MB. AUDIT-6 measured it there
+again: 6,116,368,384 bytes, 5,833 MiB (`/usr/bin/time -v`), 95% of the
+guard and 1.55 times this Mac's figure. So the unsplit module varies by
+about 6% between Linux runs. Item 5 added 43 external claims to ITA (125 to 168), a 0.4%
 increase in its claims.
 
 **Not split.** Splitting ITA's check module into several modules (groups
@@ -1430,18 +1436,18 @@ Raw results: `results/pilot/lean-build-fdaadd5.json`, written from the
 bench folder by `docs/review/lean_build_json.py`. One `lean` process
 at a time; peak RSS is `ru_maxrss`.
 
-| Module | Chunks | 1177a5c, one module (Mac) | fdaadd5, split (Mac) | Linux |
+| Module | Chunks | 1177a5c, one module (Mac) | fdaadd5, split (Mac) | Linux, split: measured by the auditor (AUDIT-6, 3a6ed75) |
 |---|---:|---:|---:|---:|
-| ITA Part0 | 12 | | 1,553 MB, 18.5 s | about 2,280 MB (estimate) |
-| ITA Part1 | 11 | | 1,509 MB, 16.9 s | about 2,220 MB (estimate) |
-| ITA Part2 | 11 | | **1,698 MB**, 15.6 s | about 2,500 MB (estimate) |
-| ITA Part3 (with the external chunk) | 11 | | 1,622 MB, 14.9 s | about 2,380 MB (estimate) |
-| ITA main (imports the parts) | 0 | | 876 MB, 5.3 s | about 1,290 MB (estimate) |
-| **ITA, largest process** | 45 | **3,770 MB**, 52.2 s | **1,698 MB** | one module: 5,484 to 5,785 MB, measured (AUDIT-5, 1edf99b); split: about 2,500 MB (estimate) |
-| RMA Part0 / Part1 / main | 9 / 9 / 0 | 2,166 MB, 19.8 s | 1,249 / 1,299 / 644 MB |
-| Largest unsplit module (Education and Training Act 2020) | 11 | 1,517 MB | 1,491 MB |
-| Largest process, all 25 Acts | | 3,770 MB | **1,698 MB** (28% of the 6,144 MB guard) |
-| All check processes, sequential wall | | 164.7 s | 208.3 s |
+| ITA Part0 | 12 | | 1,553 MB, 18.5 s | **1,826 MB** |
+| ITA Part1 | 11 | | 1,509 MB, 16.9 s | 1,737 MB |
+| ITA Part2 | 11 | | **1,698 MB**, 15.6 s | 1,697 MB |
+| ITA Part3 (with the external chunk) | 11 | | 1,622 MB, 14.9 s | 1,814 MB |
+| ITA main (imports the parts) | 0 | | 876 MB, 5.3 s | about 1,038 MB |
+| **ITA, largest process** | 45 | **3,770 MB**, 52.2 s | **1,698 MB** | split: **1,826 MB** (Part0). One module, measured at 1edf99b: 5,484 to 5,785 MB (AUDIT-5), 5,833 MiB (AUDIT-6) |
+| RMA Part0 / Part1 / main | 9 / 9 / 0 | 2,166 MB, 19.8 s | 1,249 / 1,299 / 644 MB | |
+| Largest unsplit module (Education and Training Act 2020) | 11 | 1,517 MB | 1,491 MB | 1,675 MB |
+| Largest process, all 25 Acts | | 3,770 MB | **1,698 MB** (28% of the 6,144 MB guard) | **1,826 MB**; all 56 processes under 4 GB |
+| All check processes, sequential wall | | 164.7 s | 208.3 s | |
 
 Memory does not fall in proportion to the chunks. A part pays a fixed
 cost for its imports (the ITA's main module, with no chunks, peaks at
@@ -1449,20 +1455,30 @@ cost for its imports (the ITA's main module, with no chunks, peaks at
 about a quarter, because each part loads its imports again; the machine
 is shared, so wall times vary.
 
-### Linux: not measured
+### Linux: measured by the auditor (AUDIT-6)
 
-This run had no Linux machine. On the audit's Linux x86 box the ITA module
-needed 1.47 to 1.53 times this Mac's memory (5,281 / 3,595 MB; 5,771 /
-3,770 MB), and the RMA module 1.12 times (2,433 / 2,166 MB). At the higher
-ratio, the largest part would be about 2.6 GB (1,698 × 1.53), under the
-4 GB target. That is an estimate, not a measurement.
+This run had no Linux machine, and neither had the queue 04 and 05 runs.
+The Linux column above is AUDIT-6's measurement at 3a6ed75 (queue 06
+item 2). The auditor ran `bench_pilot.py --limit-mb 6144` on a Linux x86
+box with 8 CPUs. The split is fdaadd5's: ITA's 45 chunks in parts of 12,
+11, 11 and 11. The generated text of all 56 modules is byte-identical from
+42db77e (the pipeline of 3a6ed75) to 40f0660 (queue 06 item 2, below).
 
-AUDIT-5 (queue 05) measured the unsplit ITA module on Linux at 1edf99b:
-5,484 and 5,785 MB with `/usr/bin/time -v` and 5,545 MB with
-`bench_pilot.py`. Against this Mac's 3,770 MB for the same module, that is
-1.45 to 1.53 times. The "Linux" column above multiplies the Mac figures by
-1.47, the ratio AUDIT-5 asks to record. The split parts were still not
-measured on Linux; the queue 05 run also had no Linux machine.
+- The largest process is ITA Part0 at **1,826 MB**. The parts are
+  1,826 / 1,737 / 1,697 / 1,814 MB, and the main module is about 1,038 MB.
+- The next largest Act is the Education and Training Act 2020, at
+  1,675 MB.
+- All 56 processes are under 4 GB, so the ≤ 4 GB target holds on Linux.
+
+This section used to estimate the largest part at about 2.6 GB (1,698 ×
+1.53, the worst ratio seen for the unsplit module). That was too high. For
+the largest process the Linux/Mac ratio is 1.08 (1,826 / 1,698), not 1.5.
+
+The unsplit module is still the high-water mark on Linux. At 1edf99b
+AUDIT-5 measured it at 5,484 and 5,785 MB (`/usr/bin/time -v`) and
+5,545 MB (`bench_pilot.py`). AUDIT-6 measured 6,116,368,384 bytes
+(5,833 MiB, `/usr/bin/time -v`), 95% of the 6 GiB guard. Against this
+Mac's 3,770 MB that is 1.45 to 1.55 times.
 
 ## AUDIT-4 item 4: clash reporting (Astra's M20, M21 and M33)
 
@@ -1803,7 +1819,7 @@ the 20 hand checks are Astra's, with #137 reclassified (item 1 above).
 | Item | Commits | Checked again at 42db77e |
 |---|---|---|
 | 2 Fail-closed full-corpus run | 53123f5 (re-run in 9e566ed) | Same result: exit 2; 8,890 read, 1,281 normalized, 7,609 refused, all for unseen markup. The refusal list matches `results/corpus/refusals.json` exactly: 52 element and 44 attribute names with the same file counts, and the same 384 signatures with the same files. |
-| 3 Lean memory: the ITA check module split | fdaadd5, 3a17c73 | All 25 pilot Acts kernel-check (`docs/review/bench_pilot.py <pilot xml> <scratch> --limit-mb 6144 --no-search-cost`). 56 modules (25 data, 25 check, 6 parts) are built one `lean` process at a time. Every one returns 0 and none is killed. There are 29,645 internal and 2,085 external kernel claims and 336 uses of `decide +kernel`, with no `sorry`, `axiom` or `native_decide`. The largest process is an ITA part at 1,610 MB on this Mac (1,698 MB at 3a17c73). Linux is not measured; at the 1.47 ratio it would be about 2.4 GB, an estimate (see below). |
+| 3 Lean memory: the ITA check module split | fdaadd5, 3a17c73 | All 25 pilot Acts kernel-check (`docs/review/bench_pilot.py <pilot xml> <scratch> --limit-mb 6144 --no-search-cost`). 56 modules (25 data, 25 check, 6 parts) are built one `lean` process at a time. Every one returns 0 and none is killed. There are 29,645 internal and 2,085 external kernel claims and 336 uses of `decide +kernel`, with no `sorry`, `axiom` or `native_decide`. The largest process is an ITA part at 1,610 MB on this Mac (1,698 MB at 3a17c73). On Linux, measured by the auditor at 3a6ed75 (AUDIT-6; the same generated modules): 1,826 MB (ITA Part0), all 56 under 4 GB (AUDIT-4 item 3 above). |
 | 4 Clash reporting (M20, M21, M33) | 6a4e16a | Astra's M20, M21 and M33 are caught |
 | 5 Wording in this file | 280cdca | (wording only) |
 | 6 `insertwords` stays host text | 9e566ed | `test_insertwords_in_live_text_is_host_text` passes |
@@ -1852,9 +1868,10 @@ fixtures; the pilot is checked by `bench_pilot.py` above).
 ### Not done here
 
 - **Linux memory for the split ITA modules.** This machine runs macOS,
-  and no Linux machine was available. The "about 2.6 GB" figure is an
-  estimate from the worst Linux/Mac ratio seen (1.53), not a measurement.
-  Astra's review at 79fb26a says the same.
+  and no Linux machine was available. The run gave an estimate of about
+  2.6 GB (the worst Linux/Mac ratio seen, 1.53). The auditor has since
+  measured it on Linux at 3a6ed75: 1,826 MB, a ratio of 1.08 (AUDIT-6;
+  queue 06 item 2).
 - **M13 by title.** When a history note has no identifier, 35e8ac5 names
   its instrument by the amending-leg title (8 pilot links). Astra asks
   that such a link stay unresolved, and queue 05 item 5 asks for
@@ -1922,7 +1939,7 @@ the generator at 1edf99b, from `git archive`, and with this tree's.
 | Theorem statements a superset of 1edf99b's 386 | 386 and 386: every statement is the same (the split adds modules, not theorems) |
 | `Gen/Data` byte-identical | 25 of 25 files |
 | No new `sorry`, `axiom` or `native_decide` | none in the 57 generated files |
-| ≤ 4 GB per module on Linux | not measured: no Linux machine. On this Mac the largest part is 1,698 MB (3a17c73) or 1,610 MB (42db77e). At AUDIT-5's 1.47 ratio that is about 2.4 to 2.5 GB, an estimate |
+| ≤ 4 GB per module on Linux | met, measured by the auditor on Linux at 3a6ed75 (AUDIT-6): largest process ITA Part0, 1,826 MB; all 56 processes under 4 GB. This run had no Linux machine. On this Mac the largest part is 1,698 MB (3a17c73) or 1,610 MB (42db77e) |
 
 These are structural checks, not legal advice.
 
@@ -3129,5 +3146,64 @@ nothing in these three cases.
 - `bench_pilot.py` at 40f0660 (the pipeline is unchanged by this item):
   56 modules, all rc 0, none killed, 25 of 25 Acts. 29,645 internal and
   2,085 external kernel claims; peak RSS 1,644 MB (ITA Part3, this Mac).
+
+These are structural checks, not legal advice.
+
+## Queue 06 (AUDIT-6) item 2: the ITA split on Linux, measured by the auditor
+
+The Linux figures for the split modules were an estimate in this file
+("about 2.6 GB" in AUDIT-4 item 3, "about 2.4 to 2.5 GB" in queue 05
+item 1). No Claude run had a Linux machine. AUDIT-6 measured them, and
+every place that gave the estimate now gives the measurement, labelled
+"measured by the auditor on Linux", beside this Mac's figures:
+
+- AUDIT-3 item 6;
+- AUDIT-4 item 3, the table and its Linux section;
+- the queue-04 closing check;
+- queue 05 item 1.
+
+AUDIT-6's run used 3a6ed75, `bench_pilot.py --limit-mb 6144`, and a
+Linux x86 box with 8 CPUs. The modules are the same as on this Mac. The
+generated Lean (`proj/Gen`, 56 modules, and `Checked.lean`) is
+byte-identical between this Mac's bench at 42db77e (the 3a6ed75 pipeline)
+and at 40f0660: `diff -rq` of the two `proj/Gen` folders finds no
+difference. The Mac runs are in `results/pilot/lean-build-42db77e.json`
+and `results/pilot/lean-build-40f0660.json` (`docs/review/lean_build_json.py`
+on each bench folder). "MB" here is `ru_maxrss / 2^20`, as the bench
+prints it: MiB.
+
+| Module | Mac, 42db77e | Mac, 40f0660 | Linux, 3a6ed75: measured by the auditor | Linux / Mac |
+|---|---:|---:|---:|---:|
+| ITA Part0 | 1,500 MB | 1,601 MB | **1,826 MB** | 1.14 to 1.22 |
+| ITA Part1 | 1,597 MB | 1,465 MB | 1,737 MB | 1.09 to 1.19 |
+| ITA Part2 | 1,610 MB | 1,549 MB | 1,697 MB | 1.05 to 1.10 |
+| ITA Part3 | 1,538 MB | 1,644 MB | 1,814 MB | 1.10 to 1.18 |
+| ITA main | 886 MB | 972 MB | about 1,038 MB | 1.07 to 1.17 |
+| Education and Training Act 2020 (largest unsplit) | 1,326 MB | 1,384 MB | 1,675 MB | 1.21 to 1.26 |
+| Largest process, 56 modules | 1,610 MB | 1,644 MB | **1,826 MB**; all 56 under 4 GB | 1.11 to 1.13 |
+
+AUDIT-6 gives the ratio as 1.08: its 1,826 MB against the 1,698 MB of
+3a17c73's Mac run, the largest Mac figure for the split. Against
+the two Mac runs of identical modules above, it is 1.05 to 1.26 per
+module. The same modules vary by up to 9% between runs on this Mac
+(Part1: 1,597 and 1,465 MB). In every case the ratio is well under the
+1.45 to 1.55 measured for the unsplit module.
+
+**Unsplit ITA on Linux, for comparison** (1edf99b):
+
+- AUDIT-5: 5,484 and 5,785 MB (`/usr/bin/time -v`), and 5,545 MB
+  (`bench_pilot.py`);
+- AUDIT-6: 6,116,368,384 bytes, 5,833 MiB (`/usr/bin/time -v`), 95% of
+  the 6 GiB guard.
+
+The same module varies by about 6% between Linux runs. On this Mac it
+was 3,770 MB.
+
+### Gates
+
+- No code changed. Tests: 190 pass.
+- `bench_pilot.py` at 40f0660 (above): 56 modules, all rc 0, none killed,
+  25 of 25 Acts; 29,645 internal and 2,085 external kernel claims; peak
+  1,644 MB (ITA Part3, this Mac).
 
 These are structural checks, not legal advice.
