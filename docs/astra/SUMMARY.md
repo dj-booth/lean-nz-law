@@ -4,6 +4,8 @@
 
 [Published v1 replay](ASTRA9.md) · [Astra manifest](../../results/astra/extract/manifest.json) · [Extract summary](../../results/astra/extract/extract-summary.json)
 
+Claude at `11eefe3` and Astra each passed the validator on 3,998,343 lines. All 8,890 files agree on core fields and 8,825 agree on every compared field. The [3,172 direct differences](../../results/astra/extract-direct/diff-summary.json) are all host scope choices. The [delta table](ASTRA9.md#direct-comparison-and-controls) separates changes to Astra’s reading from the change in comparison input.
+
 ## ASTRA7 · Historical adapter control
 
 Structural checks only, never legal advice. [Full results, class counts and replay](ASTRA7.md) · [29 XML hand checks](ASTRA7-CHECKS.md) · [Comparison](../../results/astra/extract-diff/diff-summary.json)

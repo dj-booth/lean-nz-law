@@ -17,6 +17,9 @@ from verify.extract import DLM, LANG, NON_OPERATIVE, PROVISIONS, REFERENCE, qnam
 from verify.extract_compare import GAP, SCOPE
 from verify.extract_io import metadata, read_rows
 
+# Replay the 41a4de9 control ordinals, including standalone resourcepair
+# but excluding the quote.in newly counted by the published format.
+DRAFT_REFS = REFERENCE | {"resourcepair"}
 TABLE = ROOT / "docs/astra/ASTRA7-CHECKS.md"
 SETS = {"newly-admitted": "N", "previously-admitted": "P", "astra-only": "R"}
 
@@ -137,7 +140,7 @@ def trace(path, rows, selected, stats, checked):
             inspect("lang", node)
         if node.tag == "history-note":
             inspect("note", node)
-        if node.tag in REFERENCE:
+        if node.tag in DRAFT_REFS:
             inspect("ref", node)
         if node.tag in PROVISIONS and (node.tag == "prov" or text(node.find("label"))):
             inspect("provision", node)

@@ -89,3 +89,59 @@ class ContractTests(unittest.TestCase):
         self.assertEqual((page["first_file"], page["last_file"], page["jsonl_bytes"]),
                          ("a.xml", "b.xml", 1_000_000))
         self.assertEqual(len(list(read_rows(out))), 4)
+
+    def test_host_scope_requires_source_evidence_and_matching_identity(self):
+        xml = self.folder / "xml"
+        xml.mkdir()
+        (xml / "a.xml").write_text('<act><intref/><signature-block><intref id="x"/></signature-block></act>')
+        ref = dict(type="ref", file="a.xml", ordinal=1, kind="intref", href=None,
+                   site_id=None, ref_id=None, site_status="live", host=False)
+        rows = [ref, dict(ref, ordinal=2, ref_id="x")]
+        left, right = self.folder / "left.jsonl", self.folder / "right.jsonl"
+        right.write_bytes(b"".join(map(encode, [self.header, self.file] + rows)))
+        for ident, expected in (("x", 1), ("y", 0)):
+            rows[1]["ref_id"] = ident
+            left.write_bytes(b"".join(map(encode, [self.header, self.file] +
+                                           [dict(r, host=True) for r in rows])))
+            result = compare(left, right, self.out, corpus=self.folder)
+            self.assertEqual(result["cause"]["scope-choice"], expected)
+            self.assertEqual(result["cause_by_class"]["ref host differs"]["true-disagreement"], 2 - expected)
+            self.assertEqual(compare(left, right, self.out)["cause"]["scope-choice"], 0)
+
+    def test_direct_release(self):
+        release = ROOT / "results/astra"
+        report = json.loads((release / "extract-direct/diff-summary.json").read_bytes())
+        control = json.loads((release / "extract-direct/control.json").read_bytes())
+        astra = json.loads((release / "extract/extract-summary.json").read_bytes())
+        self.assertEqual(report["astra"], astra["header"])
+        self.assertEqual(control["source"], report["astra"])
+        self.assertEqual(control["cause"]["true-disagreement"], 27)
+        self.assertEqual(report["claude"]["parser"], "claude")
+        self.assertEqual(report["inputs"]["claude"], report["inputs"]["astra"])
+        self.assertEqual(report["both_matched_keys"], report["inputs"]["astra"])
+        self.assertEqual(report["agreement"], dict(jointly_accepted=8890, core=8890, representation=8825,
+                                                   host_path_or_site_differ=65, other_only=0))
+        self.assertEqual(report["cause"], {"scope-choice": 3172, "true-disagreement": 0, "adapter-gap": 0})
+        self.assertEqual(report["non-operative"], {"conv.end": {"provision": 2696, "ref": 394},
+                         "signature-block": {"provision": 27, "ref": 52}, "skeleton=yes": {"provision": 3}})
+        self.assertEqual(report["fields_changed"], {"provision host differs": {"host": 2726},
+                                                     "ref host differs": {"host": 446}})
+        for label, count in report["counts_all"].items():
+            self.assertEqual(count, report["cause_by_class"].get(label, {}).get("scope-choice", 0))
+
+    def test_delta_table_covers_every_nonzero_class(self):
+        root = ROOT / "results/astra"
+        runs = [json.loads((root / name / "diff-summary.json").read_bytes())
+                for name in ("extract-diff", "extract-adapter", "extract-direct")]
+        original, updated, direct = runs
+        self.assertEqual(original["claude"], updated["claude"])
+        self.assertEqual(updated["astra"], direct["astra"])
+        self.assertEqual(updated["counts_all"]["ref site differs"], 475001)
+        self.assertEqual(updated["cause"]["true-disagreement"], 0)
+        table = (ROOT / "docs/astra/ASTRA9.md").read_text()
+        for label in original["counts_all"]:
+            counts = [run["counts_all"][label] for run in runs]
+            if any(counts):
+                delta = f"{counts[2] - counts[0]:,}".replace("-", "−")
+                cells = " | ".join(f"{n:,}" for n in counts)
+                self.assertIn(f"| {label} | {cells} | {delta} |", table)
