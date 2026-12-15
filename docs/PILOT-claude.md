@@ -17,20 +17,32 @@ Counts are over all host sites unless a table says otherwise. The current
 pilot counts both ways (all host sites, and live sites only), next to
 Astra's, are under "AUDIT-4 item 7" near the end.
 
+**`lake build` does not build the pilot.** Its 11 jobs are the library and
+the three synthetic fixtures committed under `Gen/`. The 25 pilot Acts'
+Lean modules are generated outside the repository, and
+`docs/review/bench_pilot.py` kernel-checks them, one `lean` process per
+module. Where this file says "`lake build` green", that is all it means.
+
+**Memory.** Peak RSS figures were measured on this Mac (macOS arm64)
+unless marked Linux. The audits measured some of the same modules on a
+Linux x86 box. The Linux figures are given beside the Mac ones, and a Linux
+figure that is scaled from a Mac one is marked as an estimate.
+
 ## Item 2 (AUDIT-2 item 2): Lean scaling
 
 ### Result
 
 All 25 pilot Acts now kernel-check, one Lean process per module, under a
 6 GB guard. The largest is the Income Tax Act 2007: its check module takes
-34 s and 3.6 to 3.9 GB peak RSS (two runs). Every other Act stays under
-2.3 GB. Before this change, no real Act could be checked on this branch,
+34 s and 3.6 to 3.9 GB peak RSS on this Mac (two runs). On the AUDIT-3
+Linux box the same module (at 58412a1) took 5,281 MB. Every other Act stays
+under 2.3 GB on this Mac. Before this change, no real Act could be checked on this branch,
 and the pilot's own encoding checked 15 of 25.
 
 | Measure | Before (be2726e) | After (e34f0e0) |
 |---|---|---|
 | Acts kernel-checked | 0 of 25 (the corpus index aborts, see below) | 25 of 25 |
-| Largest peak RSS, one process | n/a | 3,595 MB (ITA check module; 3,864 MB in a second run) |
+| Largest peak RSS, one process | n/a | 3,595 MB on this Mac (ITA check module; 3,864 MB in a second run); Linux x86 (AUDIT-3, 58412a1): 5,281 MB |
 | All 25 data modules, sequential | n/a | 18.8 s wall |
 | All 25 check modules, sequential | n/a | 95.3 s wall |
 | References that run the kernel's full search | every hint miss (flat positions) | 1 of 30,054 claims |
@@ -106,6 +118,9 @@ scratch run gave the same picture (ITA 33.8 s, 3,864 MB).
 | Constitution Act 1986 | 72 | 2 + 7 | 2 | 0 | 0.3 s, 288 MB | 0.2 s, 306 MB, 0.024 s |
 | New Zealand Bill of Rights Act 1990 | 40 | 2 + 0 | 1 | 0 | 0.2 s, 285 MB | 0.2 s, 295 MB, 0.007 s |
 
+The memory column is this Mac. On the AUDIT-3 Linux box the ITA check
+module took 5,281 MB (at 58412a1) and the RMA's 2,433 MB.
+
 "Target rows" are host structural targets (sections, subsections,
 paragraphs, Parts, subparts, schedules, headings, crossheads, forms,
 preambles, amendment-schedule groups, definitions, the Act root).
@@ -149,7 +164,7 @@ walk over the rows; with hints and no search, absence would be trusted
 | pilot.patch: 400-item chunks joined by `++`, both options, `decide +kernel`, per-Act local corpus index, flat positions, one shard per Act | 15; 5 stopped by the 6 GB guard (Property Law, Electoral, ERA, Natural Environment, LGA); 5 not attempted (Companies, E&T, Planning, RMA, ITA) | 0.7 to 4.7 GB for the 15 | 1 to 118 s each | `pilot/seqshards.log`, PILOT_NOTES 5.3; not re-run here |
 | Canadian-style: chunks of 250 joined by `++`, both options, flat positions, corpus index, one theorem per list | synthetic 2,000 rows / 1,000 refs / 200 ext only | 8.1 to 9.2 GB | 63 to 105 s | REVIEW N27 (synthetic) |
 | Two-level positions, one theorem per list | synthetic 20,000 rows / 10,000 refs | 10.8 GB | 214.8 s | REVIEW N27 (synthetic) |
-| **This branch (e34f0e0)**: two-level hints with search fallback, per-chunk theorems, per-Act data modules | **25** | **3.6 to 3.9 GB** (ITA); 2.2 GB next | 34 s for ITA; 114 s for all 50 modules | measured here |
+| **This branch (e34f0e0)**: two-level hints with search fallback, per-chunk theorems, per-Act data modules | **25** | **3.6 to 3.9 GB** (ITA, this Mac; 5.3 GB on the AUDIT-3 Linux box); 2.2 GB next | 34 s for ITA; 114 s for all 50 modules | measured here |
 
 Per-Part sharding was not benchmarked: the reference chunks already split
 every Act's claims into 250-reference kernel checks, whatever the Part
@@ -157,7 +172,8 @@ boundaries, and the largest data module (ITA, 6,493 rows) compiles in
 3.4 s and 703 MB. Sharding an Act's rows by Part would only add
 cross-shard lookups.
 
-Before-run output (`work2/run3/scripts/old_bench.py`, be2726e exported with
+Before-run output (`docs/review/old_bench.py`, committed from scratch in
+queue 05; be2726e exported with
 `git archive`, one shard per Act):
 
 ```
@@ -197,15 +213,16 @@ The log of the corpus index ends with `parsing took 172s` and
   `propext` and `Quot.sound` at most. There is no `sorry`, `native_decide`
   or `decide +native`, which the test suite checks with a regex over all
   Lean files.
-- **Builds.** `lake build` builds modules in parallel, so for the whole
-  pilot use `sh tools/check-shard.sh Gen/Check/<Act>.lean` one Act at a
-  time, or `docs/review/bench_pilot.py`. The numbers above are for one
+- **Builds.** `lake build` builds only what is committed under `Gen/` (the
+  synthetic fixtures), in parallel. The pilot is generated outside the
+  repository: use `sh tools/check-shard.sh Gen/Check/<Act>.lean` one Act
+  at a time, or `docs/review/bench_pilot.py`. The numbers above are for one
   process at a time.
 
 ### Open questions
 
 - Peak RSS grows with the number of reference chunks in one module (ITA:
-  44 chunks, 3.6 to 3.9 GB) even though each kernel check covers 250
+  44 chunks, 3.6 to 3.9 GB on this Mac, 5.3 GB on Linux) even though each kernel check covers 250
   references. Elaboration data kept for the whole file is the likely cause.
   It is not measured; splitting ITA's check module in two would halve it if
   needed.
@@ -243,7 +260,8 @@ it. Before, all of these were dropped as non-host. This commit finishes it:
   covers an empowering provision, a head1, a table cell, a pageref and a quoted
   paragraph inside `schedule.misc`.
 
-Tests: 41/41 (40 before, plus the new test). `lake build` is green (11 jobs).
+Tests: 41/41 (40 before, plus the new test). `lake build` is green (11
+jobs: the library and the synthetic fixtures, not the pilot).
 
 ### Host references by kind, 25 pilot Acts
 
@@ -316,7 +334,8 @@ For each row, the reference was found by its place in document order and its
 `href` matched. Its full ancestor chain was read for quote, amend and
 deletion markers. The target element was found by `id`, and its own
 `deletion-status` was read from the raw text.
-(Scratch: `work2/run4/raw_check_batch.py`.)
+(`docs/review/raw_check_batch.py` and `raw_check.py`, committed from
+scratch in queue 05.)
 
 | # | Act and site | Link → target | Target in the raw XML | Citing site | Verdict |
 |---|---|---|---|---|---|
@@ -651,7 +670,8 @@ item 7's fail-closed gate refuses such files instead of guessing.
 ### Hand check: the 21 "live" rows after the language key, against the raw XML
 
 None of them is a duplicate number. Each comes from one of seven containers
-(scratch: `work2/run4/entry_lists.py`, `sibling_runs.py`):
+(`docs/review/entry_lists.py`, `sibling_runs.py`, committed from scratch
+in queue 05):
 
 | Act and container | Rows | What the XML holds | Rule |
 |---|---:|---|---|
@@ -708,7 +728,7 @@ Tests: 52/52.
 
 This item's code went in with the watchdog's WIP save c88297e, when run 4
 hit its usage limit. Run 5 re-ran it before building on it: tests 52/52,
-`lake build` green (11 jobs), and the pilot report reproduces every count
+`lake build` green (11 jobs, the fixtures only), and the pilot report reproduces every count
 above (duplicate labels 72: 61 reused after repeal, 11 all repealed, 0 live,
 0 parallel text; dangling 1, repealed 276, expired 7, type mismatch 8,
 unverified 5,190 = 4,425 + 736 + 29). The corpus index was rebuilt with this
@@ -794,6 +814,9 @@ present target's hint lands on its row. `docs/review/bench_pilot.py`: all 50
 modules (25 data, 25 check) build with rc 0, one `lean` process at a time,
 under the 6 GB guard. The largest is the ITA check module, at 52.2 s and
 3,770 MB peak RSS on this Mac; the rest are at or under 2,166 MB (RMA).
+On Linux, AUDIT-5 measured the same module (at 1edf99b) at 5,484 and
+5,785 MB (`/usr/bin/time -v`) and 5,545 MB (`bench_pilot.py`), which it
+puts at 89 to 96% of the guard (89 to 94% of 6,144 MB).
 Item 6 below has the table.
 
 Amendment links, by outcome: 882 resolved in a loaded Act, 29,108 in a
@@ -809,16 +832,26 @@ legal advice):
 
 | Act, provision | Note (abridged) | Link's target | Verdict |
 |---|---|---|---|
-| ITA 2007 s IQ 3 | "… by section 126 of the Taxation (Consequential Rate Alignment and Remedial Matters) Act 2009 (2009 No 34)" | DLM2226641, a section of act_public_2009_63 | The 70 other notes linking DLM2226641 all say "(2009 No 63)". This one's identifier is wrong. |
+| ITA 2007 s IQ 3 | "… by section 126 of the Taxation (Consequential Rate Alignment and Remedial Matters) Act 2009 (2009 No 34)" | DLM2226641, a section of act_public_2009_63 | 73 notes in the ITA link DLM2226641. The 72 others all say "(2009 No 63)". This one's identifier is wrong. (Corrected in queue 05: this said "70 other notes".) |
 | LGA 2002 subpart 1A, ss 161A, 161B, 161C (4 notes) | "… by section 14 of the Legislation (Repeals and Amendments) Act 2019 (LI 2021/247)" | LMS265638, a section of act_public_2019_59 | The identifier is a legislative instrument's, while the Act cited is 2019 No 59. The note and its link disagree. Whether "(LI 2021/247)" was meant as the commencement order is undetermined. |
 | ETA 2020 s 540 (3 notes) | "… by section 31(3) of the Education and Training Amendment Act 2023 (2020 No 45)" | LMS823959, a section of act_public_2023_45 | The Act named is 2023 No 45. "(2020 No 45)" is wrong. |
 
 **Defined-term faults**, checked in the ITA XML
-(scratch `work2/run5/check_terms.py`):
-- The 27 absent links are all "unit trust" → DLM1522892, in ss CD 9,
-  CD 10, CD 16, CD 22, CD 30, CQ 5 and others. No corpus file carries that
-  id. The live "unit trust" definitions carry LMS448031, DLM1522918 and
-  DLM4332278. The links point at a definition id that is no longer there.
+(`docs/review/check_terms.py <ITA xml> <report.json> <corpus index>`):
+- The 27 absent links are four terms, not one. This section first said
+  they were all "unit trust"; AUDIT-5 found the error, and the script
+  confirms its split:
+
+  | Links | Term | Target id | Live definitions of the same words (def-term ids) |
+  |---:|---|---|---|
+  | 19 | "unit trust" (ss CD 9, CD 10, CD 16, CD 22, CD 30, CQ 5 and others) | DLM1522892 | LMS448031, DLM1522918, DLM4332278 |
+  | 4 | "out-of-town secondment" (ss CW 16B, CW 16C, CW 16E, CZ 30) | DLM6442269 | DLM6439783, DLM7212512 |
+  | 3 | "IFRS 4" (ss CR 4 and ED 3 → DLM2534317; s DW 4 → DLM2534316) | DLM2534317 (2), DLM2534316 (1) | LMS222703 |
+  | 1 | "non-resident owning body" (s FE 1) | DLM6442266 | DLM7219660, DLM7209212 |
+
+  No corpus file carries any of the five target ids. Each set of words has
+  a live definition in the Act under another id, so each link points at a
+  definition id that is no longer there.
 - 4 of the 34 repealed-definition links: ss CW 3C ("bright-line acquisition
   date"), CW 13 ("Venture Investment Fund"), CX 48C ("government screen
   production payment") and DB 30 ("specified mineral"). Each is live text
@@ -846,8 +879,8 @@ legal advice):
   instrument cannot be told apart from a link into an amending Act outside
   the corpus. It is counted as "nowhere; the note names no single
   instrument", not a fault.
-- M13 on real data (scratch `work2/run5/m13_real.py`, with the corpus
-  index): the Crimes Act s 1(3) note "… by section 13 of the Crimes
+- M13 on real data (`docs/review/m13_real.py`, with the corpus
+  index; re-run at 3a6ed75 with the same result): the Crimes Act s 1(3) note "… by section 13 of the Crimes
   Amendment Act 2019 (2019 No 4)" was re-pointed from LMS22756 to a fresh
   id. Result: amendment faults 0 → 1, "dangling: the instrument the note
   names is in the corpus and carries no element with this id".
@@ -879,7 +912,7 @@ comparison.
 | Acts kernel-checked | 25 / 25 | 25 / 25 | 25 / 25 |
 | Internal claims | 28,622 | 29,645 | 29,645 (at 5f12e50) |
 | External claims | 1,432 | 2,085 (+633 Act citations) | 1,452 |
-| ITA check module, peak RSS | 3,595 MB (3,864 MB second run) | 3,770 MB | 5,281 MB (58412a1), 5,636 MB (5f12e50) |
+| ITA check module, peak RSS | 3,595 MB (3,864 MB second run) | 3,770 MB | 5,281 MB (58412a1), 5,636 MB (5f12e50); AUDIT-5 at 1edf99b (the same module as 1177a5c): 5,484 and 5,785 MB (`/usr/bin/time -v`), 5,545 MB (bench) |
 | ITA check module, wall | 34.0 s | 52.2 s | 97.7 s, 99.0 s |
 | Largest other check module | 2,221 MB (RMA) | 2,166 MB (RMA) | 2,433 MB (RMA) |
 | All check modules, sequential wall | 95.3 s | 164.7 s | 265 s |
@@ -891,8 +924,10 @@ stable.
 memory on the audit's Linux x86 box (5,281 / 3,595 = 1.47). On this
 macOS arm64 machine, ITA uses 61% of the guard (3,770 of 6,144 MB). Scaled
 by that ratio, it would be about 5.5 to 5.7 GB on the Linux box, 90 to 93%
-of the guard. That is an estimate, not a measurement: this run had no
-Linux machine. Item 5 added 43 external claims to ITA (125 to 168), a 0.4%
+of the guard. That was an estimate: this run had no Linux machine. AUDIT-5
+later measured it there at 1edf99b, whose ITA module is the same as
+1177a5c's: 5,484 and 5,785 MB (`/usr/bin/time -v`) and 5,545 MB (bench),
+ratios 1.45 to 1.53 against this Mac's 3,770 MB. Item 5 added 43 external claims to ITA (125 to 168), a 0.4%
 increase in its claims.
 
 **Not split.** Splitting ITA's check module into several modules (groups
@@ -950,7 +985,7 @@ was not measured. Every other Act stays at or under 2.2 GB on this Mac
 ### Full corpus
 
 `python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive
---classification pco -o work2/run5/corpus-norm --quiet` exits 2.
+--classification pco -o <scratch>/corpus-norm --quiet` exits 2.
 
 | Files | Count |
 |---|---:|
@@ -1037,8 +1072,8 @@ from item 5's only where a holder copy is now unparsed:
   (note: "(2009 No 34)") is now *undetermined*.
   - The id's only copy is s 126 of act_public_2009_63, inside a Part that
     carries `date.instructed` and `instructing.office`.
-  - Item 5's hand check found a real mismatch: 70 sibling notes say 2009
-    No 63.
+  - Item 5's hand check found a real mismatch: the 72 sibling notes say
+    2009 No 63 (73 notes link the id; this said 70 before queue 05).
   - The fail-closed index cannot say whether that copy is the 2009 No 63
     Act's own provision, so the link is listed in the report, not counted.
 - **Dangling: 1, the same row.** It is ERA Sch 1AA cl 2(4) →
@@ -1051,7 +1086,8 @@ from item 5's only where a holder copy is now unparsed:
   reference points at those ids.
 - **Lean claims are the same set under both indexes:** 29,645 internal
   references, and 2,045 distinct external claims
-  (`work2/run5/claims_compare.py`).
+  (`docs/review/claims_compare.py`; re-run in queue 05 with the same
+  result).
 
 ### Mutations
 
@@ -1120,7 +1156,8 @@ Claude's check called it a `live` duplicate.
 ### Effect
 
 The rule was run on the whole corpus (8,890 files) with the parser's own
-test (`work2/run5/or_exact.py`). It marks 7 elements:
+test (`docs/review/or_exact.py`; re-run in queue 05 with the same
+result). It marks 7 elements:
 
 - 1 is this clause.
 - 4 are label-paras "2A" inside an `amend` block of act_public_2025_49.
@@ -1393,14 +1430,14 @@ Raw results: `results/pilot/lean-build-fdaadd5.json`, written from the
 bench folder by `docs/review/lean_build_json.py`. One `lean` process
 at a time; peak RSS is `ru_maxrss`.
 
-| Module | Chunks | 1177a5c, one module | fdaadd5, split |
-|---|---:|---:|---:|
-| ITA Part0 | 12 | | 1,553 MB, 18.5 s |
-| ITA Part1 | 11 | | 1,509 MB, 16.9 s |
-| ITA Part2 | 11 | | **1,698 MB**, 15.6 s |
-| ITA Part3 (with the external chunk) | 11 | | 1,622 MB, 14.9 s |
-| ITA main (imports the parts) | 0 | | 876 MB, 5.3 s |
-| **ITA, largest process** | 45 | **3,770 MB**, 52.2 s | **1,698 MB** |
+| Module | Chunks | 1177a5c, one module (Mac) | fdaadd5, split (Mac) | Linux |
+|---|---:|---:|---:|---:|
+| ITA Part0 | 12 | | 1,553 MB, 18.5 s | about 2,280 MB (estimate) |
+| ITA Part1 | 11 | | 1,509 MB, 16.9 s | about 2,220 MB (estimate) |
+| ITA Part2 | 11 | | **1,698 MB**, 15.6 s | about 2,500 MB (estimate) |
+| ITA Part3 (with the external chunk) | 11 | | 1,622 MB, 14.9 s | about 2,380 MB (estimate) |
+| ITA main (imports the parts) | 0 | | 876 MB, 5.3 s | about 1,290 MB (estimate) |
+| **ITA, largest process** | 45 | **3,770 MB**, 52.2 s | **1,698 MB** | one module: 5,484 to 5,785 MB, measured (AUDIT-5, 1edf99b); split: about 2,500 MB (estimate) |
 | RMA Part0 / Part1 / main | 9 / 9 / 0 | 2,166 MB, 19.8 s | 1,249 / 1,299 / 644 MB |
 | Largest unsplit module (Education and Training Act 2020) | 11 | 1,517 MB | 1,491 MB |
 | Largest process, all 25 Acts | | 3,770 MB | **1,698 MB** (28% of the 6,144 MB guard) |
@@ -1419,6 +1456,13 @@ needed 1.47 to 1.53 times this Mac's memory (5,281 / 3,595 MB; 5,771 /
 3,770 MB), and the RMA module 1.12 times (2,433 / 2,166 MB). At the higher
 ratio, the largest part would be about 2.6 GB (1,698 × 1.53), under the
 4 GB target. That is an estimate, not a measurement.
+
+AUDIT-5 (queue 05) measured the unsplit ITA module on Linux at 1edf99b:
+5,484 and 5,785 MB with `/usr/bin/time -v` and 5,545 MB with
+`bench_pilot.py`. Against this Mac's 3,770 MB for the same module, that is
+1.45 to 1.53 times. The "Linux" column above multiplies the Mac figures by
+1.47, the ratio AUDIT-5 asks to record. The split parts were still not
+measured on Linux; the queue 05 run also had no Linux machine.
 
 ## AUDIT-4 item 4: clash reporting (Astra's M20, M21 and M33)
 
@@ -1757,7 +1801,7 @@ the 20 hand checks are Astra's, with #137 reclassified (item 1 above).
 | Item | Commits | Checked again at 42db77e |
 |---|---|---|
 | 2 Fail-closed full-corpus run | 53123f5 (re-run in 9e566ed) | Same result: exit 2; 8,890 read, 1,281 normalized, 7,609 refused, all for unseen markup. The refusal list matches `results/corpus/refusals.json` exactly: 52 element and 44 attribute names with the same file counts, and the same 384 signatures with the same files. |
-| 3 Lean memory: the ITA check module split | fdaadd5, 3a17c73 | All 25 pilot Acts kernel-check (`docs/review/bench_pilot.py <pilot xml> <scratch> --limit-mb 6144 --no-search-cost`). 56 modules (25 data, 25 check, 6 parts) are built one `lean` process at a time. Every one returns 0 and none is killed. There are 29,645 internal and 2,085 external kernel claims and 336 uses of `decide +kernel`, with no `sorry`, `axiom` or `native_decide`. The largest process is an ITA part at 1,610 MB on this Mac (1,698 MB at 3a17c73). Linux is not measured (see below). |
+| 3 Lean memory: the ITA check module split | fdaadd5, 3a17c73 | All 25 pilot Acts kernel-check (`docs/review/bench_pilot.py <pilot xml> <scratch> --limit-mb 6144 --no-search-cost`). 56 modules (25 data, 25 check, 6 parts) are built one `lean` process at a time. Every one returns 0 and none is killed. There are 29,645 internal and 2,085 external kernel claims and 336 uses of `decide +kernel`, with no `sorry`, `axiom` or `native_decide`. The largest process is an ITA part at 1,610 MB on this Mac (1,698 MB at 3a17c73). Linux is not measured; at the 1.47 ratio it would be about 2.4 GB, an estimate (see below). |
 | 4 Clash reporting (M20, M21, M33) | 6a4e16a | Astra's M20, M21 and M33 are caught |
 | 5 Wording in this file | 280cdca | (wording only) |
 | 6 `insertwords` stays host text | 9e566ed | `test_insertwords_in_live_text_is_host_text` passes |
@@ -1800,7 +1844,8 @@ corpus, then `tools/report.py` with the index.
   pilot report, made with the e54163c code, shows no difference in any
   key.
 
-Tests: 75/75. `lake build`: green (11 jobs).
+Tests: 75/75. `lake build`: green (11 jobs: the library and the synthetic
+fixtures; the pilot is checked by `bench_pilot.py` above).
 
 ### Not done here
 
@@ -1819,5 +1864,47 @@ Tests: 75/75. `lake build`: green (11 jobs).
   reported instead of the generic "Clause" label. None of these is among
   the addendum's open points. Of the rows they affect, all but the Law
   Reform Act 1936 are in files the gate refuses.
+
+## Queue 05 (AUDIT-5) item 0: corrections, and the scripts behind them
+
+AUDIT-5 found five things to correct in this file and in the cross-review
+of Astra at 9a9b678. Each is fixed where it was stated:
+
+- **The 27 absent defined-term links** (AUDIT-3 item 5) are four terms,
+  not all "unit trust": 19 "unit trust" → DLM1522892, 4 "out-of-town
+  secondment" → DLM6442269, 3 "IFRS 4" (DLM2534317 twice, DLM2534316 once)
+  and 1 "non-resident owning body" → DLM6442266.
+  `docs/review/check_terms.py` prints the split from the pilot report. No
+  corpus file carries any of the five ids, and each term has a live
+  definition in the Act under another id.
+- **"70 other notes" is 72.** 73 history notes in the ITA link DLM2226641.
+  72 say "(2009 No 63)" and one, s IQ 3, says "(2009 No 34)".
+- **ITA memory.** Each Mac figure now has the Linux figure beside it, or
+  an estimate marked as one. AUDIT-5 measured the unsplit module at
+  1edf99b on Linux: 5,484 and 5,785 MB (`/usr/bin/time -v`) and 5,545 MB
+  (bench), 1.45 to 1.53 times this Mac's 3,770 MB.
+- **`lake build`** (11 jobs) builds the library and the synthetic fixtures,
+  not the pilot. The opening of this file and the README now say so.
+- **Scripts.** Every scratch script a claim in this file or in
+  `docs/review/ASTRA-9a9b678.md` rested on is committed:
+  - `docs/review/astra-9a9b678/`: the cross-review chain (xreview,
+    hand_absent, hand_dups, parity_pick, parity_check, parity_targeted*,
+    claude_only, write_review), with `rerun.py`;
+  - `docs/review/`: `check_terms.py`, `m13_real.py`, `or_exact.py`,
+    `claims_compare.py`, `vocab.py`;
+  - also in `docs/review/`, as they were run, the older AUDIT-2 and
+    AUDIT-3 scripts this file cited: `old_bench.py`, `raw_check.py`,
+    `raw_check_batch.py`, `entry_lists.py`, `sibling_runs.py`.
+
+Reruns at 3a6ed75 (the pipeline is unchanged since 90d364f):
+
+| Script | Inputs | Result |
+|---|---|---|
+| `astra-9a9b678/rerun.py` | Astra's tree at 9a9b678 from git; run 5's pilot JSON, report and index at 53123f5 | every output identical to run 5's but one `hand_dups.json` row, which parses with today's parser: PBLA 1969 cl 17 is `alternatives` since faede67. From run 5's rows, `write_review.py` writes `ASTRA-9a9b678.md` and its JSON byte for byte, with the four corrected sentences |
+| `check_terms.py` | ITA XML, pilot report, corpus index | the split above |
+| `vocab.py` | pilot XML, fixtures, golden excerpt | 130 elements, 52 attributes, the same JSON as run 5 |
+| `claims_compare.py` | run 5's pilot JSON, both indexes | 29,645 internal and 2,045 external claims under each; 0 differ |
+| `or_exact.py` | the corpus | 8,890 files, 7 marked, the same 7 |
+| `m13_real.py` | Crimes Act, corpus index | amendment faults 0 → 1, the dangling link named by "(2019 No 4)" |
 
 These are structural checks, not legal advice.

@@ -582,8 +582,8 @@ def _check_href_bearing(el: ET.Element) -> None:
 
 
 # Every element and attribute name in the 25 pilot Acts, the synthetic
-# fixtures and the golden excerpt (130 elements, 52 attributes; scratch
-# work2/run5/vocab.py). Names only, no text.
+# fixtures and the golden excerpt (130 elements, 52 attributes;
+# docs/review/vocab.py). Names only, no text.
 PILOT_ELEMENTS = frozenset("""
 act admin-office amend amend.in amended-provision amending-instruction amending-leg amending-operation
 amending-provision amendment-date amends-affect amends-effective amends-note amends-text assent authority

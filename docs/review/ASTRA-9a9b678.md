@@ -41,7 +41,7 @@ NZW_PILOT_DIR=~/lean-nz-law-context/pilot python3 -m unittest discover -v -s tes
 
 ## 2. The 25 pilot Acts: every host reference
 
-**Method** (`work2/run5/xreview.py`).
+**Method** (`docs/review/astra-9a9b678/xreview.py`).
 
 - The harness imports Astra's `scan`, `resolve`, `host`, `cause` and `duplicate_groups` unchanged from the scratch checkout. It walks every reference of each pilot Act in document order, and checks that the reference's kind and href match Claude's normalized row at the same index. They match for every reference.
 - For each host intref and extref it compares Astra's outcome with Claude's report row at the same index.
@@ -282,7 +282,7 @@ For each row, the extref was found at Astra's ordinal with Astra's id and href. 
 
 ### 3.2 Ten of Astra's parity differences
 
-Each check takes the two runs Astra pairs, starting at the elements Astra names. It recounts their elements and looks at the exact site of the difference (`work2/run5/parity_check.py`, `parity_targeted*.py`).
+Each check takes the two runs Astra pairs, starting at the elements Astra names. It recounts their elements and looks at the exact site of the difference (`docs/review/astra-9a9b678/parity_check.py`, `parity_targeted*.py`).
 
 Claude's report has no parity check: te reo parity is a stub (Māori spans are captured, structure is not compared). So none of the ten is caught.
 
@@ -309,7 +309,7 @@ The ten are:
 - one parallel-only group;
 - the first three groups (in work order) that include excluded members.
 
-In each group, the ids, labels, language and deletion status were checked in the XML (`work2/run5/hand_dups.py`). In a refused file, Claude's row comes from a gate-off diagnostic parse.
+In each group, the ids, labels, language and deletion status were checked in the XML (`docs/review/astra-9a9b678/hand_dups.py`). In a refused file, Claude's row comes from a gate-off diagnostic parse.
 
 | # | Act | Astra | Ids (label) | Claude ingest | Claude's rows | Agree? |
 |---:|---|---|---|---|---|---|
@@ -371,7 +371,7 @@ No bug was found in Claude's reference resolution. Every per-reference differenc
 - **ITA s IQ 3.** Whether this amendment link is a fault.
   - Its history note names Act 2009 No 34, but the only copy of the link's target (`DLM2226641`) is in act_public_2009_63.
   - That copy sits under drafting-office attributes (`date.instructed`, `instructing.office`), which Claude's gate does not vet. So Claude now lists the link as undetermined.
-  - Before the gate (item 5) Claude counted it as a fault. Item 5's hand check found that the 70 other notes linking `DLM2226641` all say "(2009 No 63)".
+  - Before the gate (item 5) Claude counted it as a fault. Item 5's hand check found that the 72 other notes linking `DLM2226641` all say "(2009 No 63)".
   - Astra does not compare note identifiers, so it has no finding here.
 - **Astra's 21 "live" duplicate groups.** Whether any of them is a numbering defect. Claude's hand check says no, and Astra's own review says undetermined.
 - **Parity differences.** Whether any of the ten has legal effect. These are statements about the markup.

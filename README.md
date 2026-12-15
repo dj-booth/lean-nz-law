@@ -40,7 +40,7 @@ python3 tools/report.py fixtures/synthetic/normalized -o results/fixtures
 lake build
 ```
 
-`lake build` builds the library and every check module, including the `decide +kernel` proofs. `sh tools/check-shard.sh Gen/Check/<Module>.lean` checks one instrument on its own, which is how a large corpus is checked one process at a time.
+`lake build` builds the library and every check module committed under `Gen/` (the synthetic fixtures), including the `decide +kernel` proofs. It does not build the 25-Act pilot, whose modules are generated outside the repository and kernel-checked by `docs/review/bench_pilot.py`. `sh tools/check-shard.sh Gen/Check/<Module>.lean` checks one instrument on its own, which is how a large corpus is checked one process at a time.
 
 To tell apart external references into corpus instruments that are not loaded from references whose target id is nowhere in the corpus, build a corpus id index once and pass it to the report (and to the generator, so the Lean claims match the report):
 
