@@ -1,0 +1,619 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc",
+  "tree": "f79f3a474fb2df3a70e1bb436177438e71ccb9e4",
+  "previous": null,
+  "tests": 63,
+  "tools_tree": "9e60616ac061cdbfcc928bad837a874b97901dec",
+  "pipeline": "1edf99b",
+  "normalized": "f3fbb0b96fe1e92a9ce726f1832b0cf708e4165eef0f3e5fcecb96f5392480f6",
+  "generated": "21d191b721bc7d9d43fab53f19755019d7918697ac5f388d6b9cf6d552dfbb6f",
+  "claims": {
+    "declarations": 597,
+    "sha256": "ce1da96ccc21f94ca6ade1beffffdbbffcb719f4155f98e176053e737d7a475e",
+    "references": {
+      "IntRef": 29645,
+      "ExtRef": 2085
+    },
+    "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+    "theorems": 386,
+    "decide_kernel": 336
+  },
+  "indexed_membership_sha256": "cdb206af8882e33c44ddc9162a0cffa5fca70c1d798fc6427ae646e66d54a648",
+  "counts": {
+    "all": {
+      "dangling_refs": 1,
+      "repealed_provision_refs": 276,
+      "expired_provision_refs": 7,
+      "repealed_instrument_refs": 0,
+      "type_mismatch_refs": 8,
+      "external_unverified_refs": 7471,
+      "unverified_by_scope": {
+        "act-citation": 2281,
+        "external": 5190
+      },
+      "unresolved_external": 996,
+      "defined_term_faults": 63,
+      "amendment_faults": 7,
+      "references_with_findings": 292
+    },
+    "live": {
+      "dangling_refs": 1,
+      "repealed_provision_refs": 261,
+      "expired_provision_refs": 6,
+      "repealed_instrument_refs": 0,
+      "type_mismatch_refs": 8,
+      "external_unverified_refs": 7427,
+      "unverified_by_scope": {
+        "act-citation": 2279,
+        "external": 5148
+      },
+      "unresolved_external": 995,
+      "defined_term_faults": 63,
+      "amendment_faults": 7,
+      "references_with_findings": 276
+    }
+  },
+  "pilot_duplicate_kinds": {
+    "all-repealed": 11,
+    "alternatives": 0,
+    "live": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 61
+  },
+  "probe_revision": "1edf99b",
+  "missed": [
+    "M13",
+    "M20",
+    "M21",
+    "M33"
+  ],
+  "main_caught": 30,
+  "numbering_caught": 16,
+  "probes": [
+    {
+      "id": "M1",
+      "mutation": "section intref → absent",
+      "injected": 5,
+      "caught": 5,
+      "missed": 0,
+      "observation": "dangling_refs +5"
+    },
+    {
+      "id": "M2",
+      "mutation": "table/schedule intref → absent",
+      "injected": 3,
+      "caught": 3,
+      "missed": 0,
+      "observation": "dangling_refs +3"
+    },
+    {
+      "id": "M3",
+      "mutation": "repeal cited section",
+      "injected": 10,
+      "caught": 10,
+      "missed": 0,
+      "observation": "repealed_provision_refs +10"
+    },
+    {
+      "id": "M4",
+      "mutation": "duplicate section number",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "duplicate_labels +1 (one number)"
+    },
+    {
+      "id": "M5",
+      "mutation": "duplicate paragraph label",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "duplicate_labels +1"
+    },
+    {
+      "id": "M6",
+      "mutation": "leg-title → absent",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "external_unverified_refs +1"
+    },
+    {
+      "id": "M7",
+      "mutation": "intref → reference ID",
+      "injected": 3,
+      "caught": 3,
+      "missed": 0,
+      "observation": "dangling_refs +3"
+    },
+    {
+      "id": "M8",
+      "mutation": "intref → history ID",
+      "injected": 3,
+      "caught": 3,
+      "missed": 0,
+      "observation": "dangling_refs +3"
+    },
+    {
+      "id": "M9",
+      "mutation": "intref → quoted/amending provision",
+      "injected": 3,
+      "caught": 3,
+      "missed": 0,
+      "observation": "dangling_refs +3"
+    },
+    {
+      "id": "M10",
+      "mutation": "intref → def-term ID",
+      "injected": 2,
+      "caught": 2,
+      "missed": 0,
+      "observation": "dangling_refs +2"
+    },
+    {
+      "id": "M11",
+      "mutation": "extref → absent in loaded Act",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "dangling_refs +1"
+    },
+    {
+      "id": "M12",
+      "mutation": "term → absent",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "defined_term_faults +1"
+    },
+    {
+      "id": "M13",
+      "mutation": "amending-provision → absent",
+      "injected": 1,
+      "caught": 0,
+      "missed": 1,
+      "observation": "no amendment signal"
+    },
+    {
+      "id": "M14",
+      "mutation": "intref → inherited repeal",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "repealed_provision_refs +1"
+    },
+    {
+      "id": "M15",
+      "mutation": "Loaded host beats earlier amending copy",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [1, 0]"
+    },
+    {
+      "id": "M16",
+      "mutation": "Unloaded host beats loaded amending copy",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed ['DLM9', 'repealed']"
+    },
+    {
+      "id": "M17",
+      "mutation": "Two loaded hosts produce a clash without a winner",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed ['clash', ['DLM3', 'DLM9'], 0]"
+    },
+    {
+      "id": "M18",
+      "mutation": "One loaded and one unloaded host produce a clash without a winner",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed ['clash', ['DLM3', 'DLM9'], 0]"
+    },
+    {
+      "id": "M19",
+      "mutation": "Two unloaded hosts produce a clash without a winner",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed ['clash', ['DLM3', 'DLM9'], 0]"
+    },
+    {
+      "id": "M20",
+      "mutation": "Referenced unloaded clash appears in shared IDs and summary",
+      "injected": 1,
+      "caught": 0,
+      "missed": 1,
+      "observation": "observed [0, 0], expected [1, 1]"
+    },
+    {
+      "id": "M21",
+      "mutation": "Internal clash avoids naming a sole holder",
+      "injected": 1,
+      "caught": 0,
+      "missed": 1,
+      "observation": "observed DLM3, expected None"
+    },
+    {
+      "id": "M22",
+      "mutation": "Absent ID with one history vote",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed Act 2012 No 12"
+    },
+    {
+      "id": "M23",
+      "mutation": "Conflicting second vote prevents attribution",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed True"
+    },
+    {
+      "id": "M24",
+      "mutation": "Unnumbered second vote prevents attribution",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed True"
+    },
+    {
+      "id": "M25",
+      "mutation": "Refused file still holds ID",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed unparsed"
+    },
+    {
+      "id": "M26",
+      "mutation": "Mixed-case HTTP URL",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed web-address"
+    },
+    {
+      "id": "M27",
+      "mutation": "Parallel labels in two languages stay separate",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M28",
+      "mutation": "Same-language collision survives",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [['DLM41', 'DLM42']]"
+    },
+    {
+      "id": "M29",
+      "mutation": "Three copies isolate the two English IDs",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [['DLM41', 'DLM43']]"
+    },
+    {
+      "id": "M30",
+      "mutation": "One parent collision with matching children counts once",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed 1"
+    },
+    {
+      "id": "M31",
+      "mutation": "Expired schedule status reaches the finding",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed expired"
+    },
+    {
+      "id": "M32",
+      "mutation": "Intref into unloaded host gets direction mismatch",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [True, 'DLM9']"
+    },
+    {
+      "id": "M33",
+      "mutation": "Unverified list also has site-status subtotal",
+      "injected": 1,
+      "caught": 0,
+      "missed": 1,
+      "observation": "observed None, expected {'expired': 1}"
+    },
+    {
+      "id": "M34",
+      "mutation": "Explicit unloaded document names nowhere target",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed DLM99"
+    },
+    {
+      "id": "M35",
+      "mutation": "head6 restarts numbering",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M36",
+      "mutation": "head6 control, one heading",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M37",
+      "mutation": "id-less heading restarts numbering",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M38",
+      "mutation": "id-less heading control, one heading",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M39",
+      "mutation": "Preamble separates recitals from sections",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M40",
+      "mutation": "Preamble control, two recitals together",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M41",
+      "mutation": "Preamble blocks restart",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M42",
+      "mutation": "Block control, same block",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M43",
+      "mutation": "Sibling list after each definition",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M44",
+      "mutation": "Definition control, same sibling list",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M45",
+      "mutation": "New lead-in starts a list",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed []"
+    },
+    {
+      "id": "M46",
+      "mutation": "Lead-in control, whitespace continues",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M47",
+      "mutation": "Repeated halves",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('parallel-text', ['DLM41', 'DLM42']), ('parallel-text', ['DLM43', 'DLM44'])]"
+    },
+    {
+      "id": "M48",
+      "mutation": "Repeated halves control, last label differs",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    },
+    {
+      "id": "M49",
+      "mutation": "Matching section runs across Parts",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('parallel-text', ['DLM41', 'DLM42']), ('parallel-text', ['DLM43', 'DLM44'])]"
+    },
+    {
+      "id": "M50",
+      "mutation": "Matching section runs across Parts control, last label differs",
+      "injected": 1,
+      "caught": 1,
+      "missed": 0,
+      "observation": "observed [('live', ['DLM41', 'DLM42'])]"
+    }
+  ],
+  "numbering": {
+    "previous_live": {
+      "live": 410,
+      "alternatives": 2
+    },
+    "among_strict": {
+      "live": 48,
+      "alternatives": 1
+    },
+    "hand_checked": {
+      "tool error": {
+        "live": 12
+      },
+      "true duplicate": {
+        "live": 6
+      },
+      "undetermined": {
+        "alternatives": 1,
+        "live": 1
+      }
+    },
+    "examples": [
+      [
+        "act_public_1932_47",
+        678,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1936_31",
+        24,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1937_37",
+        996,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1957_87",
+        532,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_1969_141",
+        1159,
+        "undetermined",
+        "alternatives"
+      ],
+      [
+        "act_public_1970_137",
+        632,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_1980_161",
+        985,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_1981_118",
+        1637,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_2003_21",
+        25,
+        "tool error",
+        "live"
+      ],
+      [
+        "act_public_2005_39",
+        2170,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "act_public_2006_25",
+        15,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1981_261",
+        6919,
+        "undetermined",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1989_295",
+        3429,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1992_150",
+        531,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1992_305",
+        297,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1993_34",
+        28,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_1999_238",
+        1789,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2000_250",
+        4218,
+        "tool error",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2010_36",
+        17057,
+        "true duplicate",
+        "live"
+      ],
+      [
+        "secondary-legislation_pco-drafted_2018_154",
+        31,
+        "tool error",
+        "live"
+      ]
+    ]
+  }
+}

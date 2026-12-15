@@ -1,0 +1,164 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "platform": "linux",
+  "measurement": "/usr/bin/time -v",
+  "source": "AUDIT-6, discrepancy 5. Supplied Linux ITA peak only. Module names and declaration digests are structural controls from the matching pinned macOS build.",
+  "revision": "79fb26acd2c19f167481a48dbd0c8081f7b1b65d",
+  "trees": {
+    "79fb26acd2c19f167481a48dbd0c8081f7b1b65d": "58ace3c6918706643f55725667f836efb0223c31",
+    "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc": "f79f3a474fb2df3a70e1bb436177438e71ccb9e4",
+    "c88297e368cb59fdbe1163e39516fa561d18e1b0": "778b2abad4de9ec73132a544b6e62b026b595848"
+  },
+  "unsplit": "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc",
+  "split_done": true,
+  "ita_check_modules": 5,
+  "ita_equivalent": true,
+  "ita": {
+    "declarations": 136,
+    "sha256": "a1995cc10c34d700896e5f4dc05774ac797748f38967f72c0c62ff304ac8be62",
+    "references": {
+      "IntRef": 10786,
+      "ExtRef": 168
+    }
+  },
+  "pilot": {
+    "declarations": 597,
+    "sha256": "ce1da96ccc21f94ca6ade1beffffdbbffcb719f4155f98e176053e737d7a475e",
+    "references": {
+      "IntRef": 29645,
+      "ExtRef": 2085
+    },
+    "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+    "theorems": 386,
+    "decide_kernel": 336,
+    "previous": {
+      "declarations": 593,
+      "sha256": "532e2e3fe50f832b4a61584a2eb9daa6d793e3556e6905b5d5d318dec504e1dc",
+      "references": {
+        "IntRef": 29645,
+        "ExtRef": 1452
+      },
+      "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+      "theorems": 384,
+      "decide_kernel": 334
+    },
+    "added_theorems": [
+      "lms1520773_e1_agrees",
+      "lms170674_e1_agrees"
+    ]
+  },
+  "modules": {
+    "Dlm327381": [
+      "Gen/Data/Dlm327381.lean",
+      "Gen/Check/Dlm327381.lean"
+    ],
+    "Dlm435367": [
+      "Gen/Data/Dlm435367.lean",
+      "Gen/Check/Dlm435367.lean"
+    ],
+    "Dlm64784": [
+      "Gen/Data/Dlm64784.lean",
+      "Gen/Check/Dlm64784.lean"
+    ],
+    "Dlm94203": [
+      "Gen/Data/Dlm94203.lean",
+      "Gen/Check/Dlm94203.lean"
+    ],
+    "Dlm160808": [
+      "Gen/Data/Dlm160808.lean",
+      "Gen/Check/Dlm160808.lean"
+    ],
+    "Dlm224791": [
+      "Gen/Data/Dlm224791.lean",
+      "Gen/Check/Dlm224791.lean"
+    ],
+    "Dlm230264": [
+      "Gen/Data/Dlm230264.lean",
+      "Gen/Check/Dlm230264/Part0.lean",
+      "Gen/Check/Dlm230264/Part1.lean",
+      "Gen/Check/Dlm230264.lean"
+    ],
+    "Dlm319569": [
+      "Gen/Data/Dlm319569.lean",
+      "Gen/Check/Dlm319569.lean"
+    ],
+    "Dlm289881": [
+      "Gen/Data/Dlm289881.lean",
+      "Gen/Check/Dlm289881.lean"
+    ],
+    "Dlm307518": [
+      "Gen/Data/Dlm307518.lean",
+      "Gen/Check/Dlm307518.lean"
+    ],
+    "Dlm58316": [
+      "Gen/Data/Dlm58316.lean",
+      "Gen/Check/Dlm58316.lean"
+    ],
+    "Dlm170872": [
+      "Gen/Data/Dlm170872.lean",
+      "Gen/Check/Dlm170872.lean"
+    ],
+    "Dlm968961": [
+      "Gen/Data/Dlm968961.lean",
+      "Gen/Check/Dlm968961.lean"
+    ],
+    "Dlm1512300": [
+      "Gen/Data/Dlm1512300.lean",
+      "Gen/Check/Dlm1512300/Part0.lean",
+      "Gen/Check/Dlm1512300/Part1.lean",
+      "Gen/Check/Dlm1512300/Part2.lean",
+      "Gen/Check/Dlm1512300/Part3.lean",
+      "Gen/Check/Dlm1512300.lean"
+    ],
+    "Dlm6183600": [
+      "Gen/Data/Dlm6183600.lean",
+      "Gen/Check/Dlm6183600.lean"
+    ],
+    "Dlm5976602": [
+      "Gen/Data/Dlm5976602.lean",
+      "Gen/Check/Dlm5976602.lean"
+    ],
+    "Dlm6174502": [
+      "Gen/Data/Dlm6174502.lean",
+      "Gen/Check/Dlm6174502.lean"
+    ],
+    "Dlm6731002": [
+      "Gen/Data/Dlm6731002.lean",
+      "Gen/Check/Dlm6731002.lean"
+    ],
+    "Dlm6844000": [
+      "Gen/Data/Dlm6844000.lean",
+      "Gen/Check/Dlm6844000.lean"
+    ],
+    "Dlm6830821": [
+      "Gen/Data/Dlm6830821.lean",
+      "Gen/Check/Dlm6830821.lean"
+    ],
+    "Dlm7298104": [
+      "Gen/Data/Dlm7298104.lean",
+      "Gen/Check/Dlm7298104.lean"
+    ],
+    "Lms23193": [
+      "Gen/Data/Lms23193.lean",
+      "Gen/Check/Lms23193.lean"
+    ],
+    "Lms170674": [
+      "Gen/Data/Lms170674.lean",
+      "Gen/Check/Lms170674.lean"
+    ],
+    "Lms1035805": [
+      "Gen/Data/Lms1035805.lean",
+      "Gen/Check/Lms1035805.lean"
+    ],
+    "Lms1520773": [
+      "Gen/Data/Lms1520773.lean",
+      "Gen/Check/Lms1520773.lean"
+    ]
+  },
+  "target_bytes": 4294967296,
+  "guard_bytes": 6442450944,
+  "ita_peak_rss_bytes": 1867550720,
+  "ita_peak_mib": 1781,
+  "over_target": [],
+  "acts_under_target": 25
+}

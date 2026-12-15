@@ -1,0 +1,9 @@
+{
+  "work": "act_public_1975_114",
+  "schedule": "1",
+  "basis": "Sibling head1 titles identify the two languages. Neither heading has a language attribute.",
+  "headings": [
+    {"id": "DLM4356009", "title": "(The Text in English)", "language": null},
+    {"id": "DLM4356013", "title": "(The Text in Maori)", "language": null}
+  ]
+}

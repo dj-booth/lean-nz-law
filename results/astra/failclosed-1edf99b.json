@@ -1,0 +1,914 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc",
+  "tree": "f79f3a474fb2df3a70e1bb436177438e71ccb9e4",
+  "strict": {
+    "files_read": 8890,
+    "normalized": 1281,
+    "refused": 7609,
+    "refused_by_reason": {
+      "unseen-markup": 7609
+    },
+    "elements": 52,
+    "attributes": 44,
+    "signatures": 384
+  },
+  "legacy": {
+    "accepted": 8889,
+    "refused": 1,
+    "refusals": [
+      [
+        "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+        "DLM6955623",
+        "unread-href",
+        [
+          "quote.in"
+        ],
+        [
+          "href"
+        ]
+      ]
+    ],
+    "masked": [
+      [
+        "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+        "DLM6955623",
+        "unread-href",
+        [
+          "quote.in"
+        ],
+        [
+          "href"
+        ]
+      ]
+    ]
+  },
+  "coverage": {
+    "below_root": {
+      "arbortext_targets": 51609,
+      "ids": 242892,
+      "intref": 41341,
+      "citation_hrefs": 115112,
+      "amending-provision": 27385,
+      "extref": 60809,
+      "leg-title": 12965,
+      "term": 164,
+      "pageref": 12
+    },
+    "by_name": {
+      "@amend.level1": {
+        "files": 3
+      },
+      "@atidlm:branchLabel": {
+        "arbortext_targets": 51609,
+        "files": 2032
+      },
+      "@atidlm:isIncludeOrRef": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:key": {
+        "arbortext_targets": 51609,
+        "files": 2032
+      },
+      "@atidlm:locale": {
+        "files": 2026
+      },
+      "@atidlm:markupType": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:name": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:parentFolderId": {
+        "arbortext_targets": 6810,
+        "files": 1123
+      },
+      "@atidlm:seqNum": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:sourceLocator": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:sourceName": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:sourceXmlId": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:state": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:targetKey": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:targetLocator": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:targetName": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:targetXmlId": {
+        "arbortext_targets": 51609,
+        "files": 2026
+      },
+      "@atidlm:value": {
+        "files": 2026
+      },
+      "@atidlm:xmlId": {
+        "arbortext_targets": 51609,
+        "files": 2025
+      },
+      "@auto.number": {
+        "files": 4389
+      },
+      "@char": {
+        "files": 47,
+        "extref": 5,
+        "citation_hrefs": 5
+      },
+      "@charoff": {
+        "files": 67
+      },
+      "@color": {
+        "files": 3
+      },
+      "@date.gazetted": {
+        "ids": 392406,
+        "extref": 92269,
+        "citation_hrefs": 164762,
+        "files": 5896,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51592,
+        "arbortext_targets": 17498,
+        "pageref": 12
+      },
+      "@date.instructed": {
+        "ids": 27175,
+        "extref": 16662,
+        "citation_hrefs": 19769,
+        "leg-title": 63,
+        "intref": 3091,
+        "amending-provision": 311,
+        "files": 447,
+        "arbortext_targets": 1121,
+        "term": 164
+      },
+      "@date.signed": {
+        "ids": 382618,
+        "extref": 92247,
+        "citation_hrefs": 164742,
+        "files": 5422,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51594,
+        "arbortext_targets": 7472,
+        "pageref": 12
+      },
+      "@description": {
+        "ids": 25712,
+        "extref": 15840,
+        "citation_hrefs": 18606,
+        "intref": 2577,
+        "amending-provision": 1227,
+        "files": 683,
+        "leg-title": 236,
+        "arbortext_targets": 23
+      },
+      "@footer": {
+        "ids": 462,
+        "intref": 78,
+        "citation_hrefs": 224,
+        "extref": 125,
+        "files": 4,
+        "leg-title": 21,
+        "amending-provision": 8
+      },
+      "@fullname": {
+        "files": 8
+      },
+      "@gazette-only": {
+        "ids": 392441,
+        "files": 5898,
+        "extref": 92277,
+        "citation_hrefs": 164772,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51594,
+        "arbortext_targets": 17498,
+        "pageref": 12
+      },
+      "@hard.copy.reprint": {
+        "ids": 25749,
+        "extref": 15840,
+        "citation_hrefs": 18606,
+        "intref": 2577,
+        "amending-provision": 1227,
+        "files": 684,
+        "leg-title": 236,
+        "arbortext_targets": 61
+      },
+      "@imperial": {
+        "ids": 392441,
+        "files": 5898,
+        "extref": 92277,
+        "citation_hrefs": 164772,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51594,
+        "arbortext_targets": 17498,
+        "pageref": 12
+      },
+      "@instructing.office": {
+        "ids": 36277,
+        "extref": 18325,
+        "citation_hrefs": 22765,
+        "amending-provision": 836,
+        "intref": 4103,
+        "files": 554,
+        "leg-title": 386,
+        "arbortext_targets": 4607,
+        "term": 1729
+      },
+      "@prospective.consolidation": {
+        "ids": 59380,
+        "extref": 35585,
+        "citation_hrefs": 42827,
+        "intref": 6218,
+        "amending-provision": 2751,
+        "files": 1637,
+        "leg-title": 1071,
+        "term": 164
+      },
+      "@prospective.consolidation.base.version": {
+        "ids": 25555,
+        "extref": 15816,
+        "citation_hrefs": 18567,
+        "intref": 2562,
+        "amending-provision": 1227,
+        "files": 678,
+        "leg-title": 236
+      },
+      "@prospective.consolidation.based.on": {
+        "ids": 25555,
+        "extref": 15816,
+        "citation_hrefs": 18567,
+        "intref": 2562,
+        "amending-provision": 1227,
+        "files": 678,
+        "leg-title": 236
+      },
+      "@ref": {
+        "files": 8
+      },
+      "@rule-after": {
+        "ids": 17837,
+        "files": 4709,
+        "extref": 10935,
+        "citation_hrefs": 17355,
+        "leg-title": 2962,
+        "arbortext_targets": 4688,
+        "intref": 3458,
+        "amending-provision": 15
+      },
+      "@rule-before": {
+        "ids": 17837,
+        "files": 4709,
+        "extref": 10935,
+        "citation_hrefs": 17355,
+        "leg-title": 2962,
+        "arbortext_targets": 4688,
+        "intref": 3458,
+        "amending-provision": 15
+      },
+      "@series": {
+        "ids": 359719,
+        "amending-provision": 36764,
+        "files": 4010,
+        "leg-title": 19918,
+        "citation_hrefs": 152164,
+        "extref": 82366,
+        "intref": 49881,
+        "pageref": 12
+      },
+      "@sonz": {
+        "ids": 25731,
+        "extref": 15840,
+        "citation_hrefs": 18606,
+        "intref": 2577,
+        "amending-provision": 1227,
+        "files": 684,
+        "leg-title": 236,
+        "arbortext_targets": 31
+      },
+      "@sr.type": {
+        "ids": 392441,
+        "files": 5898,
+        "extref": 92277,
+        "citation_hrefs": 164772,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51594,
+        "arbortext_targets": 17498,
+        "pageref": 12
+      },
+      "@tracking": {
+        "files": 8
+      },
+      "@user": {
+        "files": 8
+      },
+      "atict:info": {
+        "files": 3
+      },
+      "atict:user": {
+        "files": 3
+      },
+      "atidlm:delete": {
+        "files": 6
+      },
+      "atidlm:link": {
+        "arbortext_targets": 51609,
+        "files": 2025
+      },
+      "atidlm:linkcontent": {
+        "files": 2025
+      },
+      "atidlm:metadata": {
+        "files": 2025
+      },
+      "atidlm:resourcepair": {
+        "arbortext_targets": 51609,
+        "files": 2025
+      },
+      "authorisation": {
+        "files": 267,
+        "ids": 1322,
+        "intref": 18,
+        "citation_hrefs": 1564,
+        "extref": 1339,
+        "leg-title": 207,
+        "arbortext_targets": 17
+      },
+      "changeable": {
+        "files": 21,
+        "ids": 16,
+        "intref": 9,
+        "citation_hrefs": 16,
+        "extref": 5,
+        "leg-title": 2
+      },
+      "conv.front": {
+        "ids": 441,
+        "arbortext_targets": 6,
+        "files": 47,
+        "amending-provision": 1
+      },
+      "date.text": {
+        "files": 5
+      },
+      "delete": {
+        "files": 2
+      },
+      "denominator": {
+        "files": 5
+      },
+      "explnote": {
+        "ids": 17837,
+        "files": 4709,
+        "extref": 10935,
+        "citation_hrefs": 17355,
+        "leg-title": 2962,
+        "arbortext_targets": 4688,
+        "intref": 3458,
+        "amending-provision": 15
+      },
+      "explnote.crosshead": {
+        "files": 49
+      },
+      "explnote.group": {
+        "extref": 1483,
+        "citation_hrefs": 1855,
+        "files": 620,
+        "amending-provision": 2,
+        "intref": 246,
+        "ids": 1657,
+        "leg-title": 126
+      },
+      "explnote.part": {
+        "ids": 99,
+        "intref": 47,
+        "citation_hrefs": 88,
+        "files": 3,
+        "extref": 39,
+        "leg-title": 2
+      },
+      "explnote.ris": {
+        "extref": 7,
+        "citation_hrefs": 7,
+        "files": 4,
+        "ids": 5
+      },
+      "explnote.subhead1": {
+        "files": 37
+      },
+      "explnote.subhead2": {
+        "files": 1984,
+        "ids": 8,
+        "extref": 4,
+        "citation_hrefs": 7,
+        "intref": 3
+      },
+      "external-document": {
+        "files": 3
+      },
+      "fraction": {
+        "files": 5
+      },
+      "gazette-date": {
+        "files": 5883
+      },
+      "gg": {
+        "files": 4369
+      },
+      "graphic-text": {
+        "files": 29
+      },
+      "info": {
+        "files": 5
+      },
+      "issue-authority": {
+        "extref": 1705,
+        "citation_hrefs": 4755,
+        "files": 5877,
+        "ids": 2570,
+        "leg-title": 3049,
+        "amending-provision": 9,
+        "arbortext_targets": 965,
+        "intref": 1
+      },
+      "leader": {
+        "files": 51
+      },
+      "made": {
+        "files": 4330
+      },
+      "made.at": {
+        "files": 4293
+      },
+      "made.present": {
+        "files": 4289
+      },
+      "metadata": {
+        "files": 1
+      },
+      "numerator": {
+        "files": 5
+      },
+      "pcnote": {
+        "files": 1
+      },
+      "preamble.headlev2": {
+        "files": 28,
+        "ids": 1,
+        "leg-title": 1,
+        "citation_hrefs": 1
+      },
+      "preamble.headlev3": {
+        "files": 1
+      },
+      "proclamation": {
+        "files": 23
+      },
+      "promulgation": {
+        "files": 5884,
+        "extref": 1705,
+        "citation_hrefs": 4755,
+        "ids": 2570,
+        "leg-title": 3049,
+        "amending-provision": 9,
+        "arbortext_targets": 965,
+        "intref": 1
+      },
+      "pursuant": {
+        "files": 5882,
+        "extref": 7839,
+        "citation_hrefs": 10781,
+        "ids": 7811,
+        "leg-title": 2857,
+        "intref": 85,
+        "amending-provision": 52,
+        "arbortext_targets": 2056
+      },
+      "quoted-heading": {
+        "files": 3
+      },
+      "regulation": {
+        "ids": 392441,
+        "files": 5898,
+        "extref": 92277,
+        "citation_hrefs": 164772,
+        "leg-title": 20902,
+        "amending-provision": 37150,
+        "intref": 51594,
+        "arbortext_targets": 17498,
+        "pageref": 12
+      },
+      "resourcepair": {
+        "files": 1
+      },
+      "sig.officer": {
+        "files": 1051
+      },
+      "sig.separator": {
+        "files": 2
+      },
+      "skeleton.reg": {
+        "ids": 245,
+        "amending-provision": 5,
+        "files": 26,
+        "leg-title": 35,
+        "citation_hrefs": 48,
+        "extref": 13
+      },
+      "skeleton.reg.body": {
+        "ids": 188,
+        "amending-provision": 5,
+        "files": 26,
+        "leg-title": 35,
+        "citation_hrefs": 37,
+        "extref": 2
+      },
+      "skeleton.reg.cover": {
+        "files": 26
+      },
+      "skeleton.reg.end": {
+        "files": 26
+      },
+      "skeleton.reg.front": {
+        "files": 26,
+        "ids": 14,
+        "extref": 11,
+        "citation_hrefs": 11
+      },
+      "subscript": {
+        "files": 131
+      },
+      "title.former": {
+        "files": 179
+      },
+      "user": {
+        "files": 5
+      }
+    },
+    "target_kinds": {
+      "intref": 7565,
+      "amending-provision": 3373,
+      "leg-title": 7934,
+      "extref": 32737
+    },
+    "target_sha256": "4a0ba6560ea904feb6382ac8addb81f629a9722c34458c6925b4461b1f5c2e7d",
+    "new_names": [],
+    "checked_normalized": 0,
+    "still_refused": 0
+  },
+  "gate": true,
+  "files": 8890,
+  "accepted": 1281,
+  "refused": 7609,
+  "refusal_sha256": "5ed486ac16d9760f7f52dba25af970533f5b3c82146a123c902b5677de79f957",
+  "refusals": "See pinned results/corpus/refusals.json",
+  "compared_fields": [
+    "file",
+    "id",
+    "reason",
+    "elements",
+    "attributes"
+  ],
+  "mutation": [
+    "mutation",
+    "test",
+    "unseen-markup",
+    [
+      "unknown-astra"
+    ],
+    []
+  ],
+  "markup": {
+    "new_elements": 54,
+    "new_attributes": 51,
+    "new_element_attributes": 280
+  },
+  "href_occurrences": {
+    "extref": 294893,
+    "intref": 214196,
+    "amending-provision": 176618,
+    "leg-title": 59209,
+    "pageref": 340,
+    "term": 22915,
+    "quote.in": 1
+  },
+  "read_elements": [
+    "act",
+    "amend",
+    "amend.in",
+    "amended-provision",
+    "amending-leg",
+    "amending-operation",
+    "amending-provision",
+    "amendment-date",
+    "amends-note",
+    "body",
+    "cf",
+    "citation",
+    "conv",
+    "conv.body",
+    "cover",
+    "cover.reprint-note",
+    "crosshead",
+    "def-para",
+    "def-term",
+    "editorial-note",
+    "emphasis",
+    "empowering-prov",
+    "end",
+    "end.reprint-note",
+    "entry",
+    "eqn",
+    "example",
+    "explnote",
+    "explnote.part",
+    "extref",
+    "figure",
+    "footnote",
+    "form",
+    "front",
+    "graphic",
+    "graphic.inline",
+    "head1",
+    "head2",
+    "head3",
+    "head4",
+    "head5",
+    "head6",
+    "heading",
+    "history",
+    "history-note",
+    "insertwords",
+    "intref",
+    "ird-crosshead",
+    "ird.aids",
+    "item",
+    "label",
+    "label-para",
+    "label-para.crosshead",
+    "leg-history",
+    "leg-title",
+    "long-title",
+    "notes",
+    "pageref",
+    "para",
+    "part",
+    "preamble",
+    "preamble-block",
+    "prov",
+    "quote",
+    "quote.in",
+    "regulation",
+    "reprint.note",
+    "reprint.notes",
+    "schedule",
+    "schedule.amendments",
+    "schedule.amendments.group1",
+    "schedule.amendments.group2",
+    "schedule.amendments.group3",
+    "schedule.forms",
+    "schedule.misc",
+    "schedule.provisions",
+    "skeleton.act",
+    "skeleton.reg",
+    "skeletons",
+    "subpart",
+    "subprov",
+    "subprov.crosshead",
+    "table",
+    "term",
+    "text",
+    "title",
+    "variable-def"
+  ],
+  "ignored_elements": [
+    "admin-office",
+    "amending-instruction",
+    "amends-affect",
+    "amends-effective",
+    "amends-text",
+    "assent",
+    "atict:info",
+    "atict:user",
+    "atidlm:delete",
+    "atidlm:link",
+    "atidlm:linkcontent",
+    "atidlm:metadata",
+    "atidlm:resourcepair",
+    "authorisation",
+    "authority",
+    "brk",
+    "changeable",
+    "colspec",
+    "commencement",
+    "contents",
+    "contents-note",
+    "conv.end",
+    "conv.front",
+    "date",
+    "date.text",
+    "delete",
+    "denominator",
+    "description",
+    "enactment",
+    "eqn-line",
+    "event",
+    "explnote.crosshead",
+    "explnote.group",
+    "explnote.ris",
+    "explnote.subhead1",
+    "explnote.subhead2",
+    "external-document",
+    "field",
+    "follow-text",
+    "form.body",
+    "fraction",
+    "gazette-date",
+    "gg",
+    "graphic-text",
+    "history-item",
+    "info",
+    "issue-authority",
+    "leader",
+    "legtable",
+    "list",
+    "made",
+    "made.at",
+    "made.present",
+    "metadata",
+    "ministry",
+    "numerator",
+    "pcnote",
+    "preamble.headlev2",
+    "preamble.headlev3",
+    "proclamation",
+    "promulgation",
+    "prov.body",
+    "proviso",
+    "pursuant",
+    "quoted-heading",
+    "readers-notes",
+    "reprint-date",
+    "reprint.amend",
+    "reprint.index",
+    "resourcepair",
+    "row",
+    "schedule.group",
+    "sig.officer",
+    "sig.para",
+    "sig.separator",
+    "signature-block",
+    "skeleton.act.body",
+    "skeleton.act.cover",
+    "skeleton.act.front",
+    "skeleton.reg.body",
+    "skeleton.reg.cover",
+    "skeleton.reg.end",
+    "skeleton.reg.front",
+    "struckoutwords",
+    "subheading",
+    "subscript",
+    "summary",
+    "superscript",
+    "tbody",
+    "term.list",
+    "tgroup",
+    "thead",
+    "title.alt",
+    "title.former",
+    "toc",
+    "user",
+    "variable"
+  ],
+  "read_attributes": [
+    "act.no",
+    "date.as.at",
+    "date.terminated",
+    "deletion-status",
+    "href",
+    "id",
+    "in.amend",
+    "quote",
+    "sr.no",
+    "stage",
+    "terminated",
+    "xml:lang",
+    "year"
+  ],
+  "ignored_attributes": [
+    "act.type",
+    "align",
+    "alt-text",
+    "amend.level1",
+    "atidlm:branchLabel",
+    "atidlm:isIncludeOrRef",
+    "atidlm:key",
+    "atidlm:locale",
+    "atidlm:markupType",
+    "atidlm:name",
+    "atidlm:parentFolderId",
+    "atidlm:seqNum",
+    "atidlm:sourceLocator",
+    "atidlm:sourceName",
+    "atidlm:sourceXmlId",
+    "atidlm:state",
+    "atidlm:targetKey",
+    "atidlm:targetLocator",
+    "atidlm:targetName",
+    "atidlm:targetXmlId",
+    "atidlm:value",
+    "atidlm:xmlId",
+    "auto.number",
+    "border",
+    "char",
+    "charoff",
+    "colname",
+    "colnum",
+    "color",
+    "cols",
+    "colsep",
+    "colwidth",
+    "date.assent",
+    "date.first.valid",
+    "date.gazetted",
+    "date.instructed",
+    "date.signed",
+    "denominator",
+    "description",
+    "display",
+    "fileref",
+    "fill",
+    "fill-length",
+    "fontsize",
+    "footer",
+    "frame",
+    "fullname",
+    "gazette-only",
+    "hard.copy.reprint",
+    "imperial",
+    "increment",
+    "indented",
+    "instructing.office",
+    "irdnumbering",
+    "jurisdiction",
+    "leading",
+    "morerows",
+    "nameend",
+    "namest",
+    "orientation",
+    "pgwide",
+    "prospective.consolidation",
+    "prospective.consolidation.base.version",
+    "prospective.consolidation.based.on",
+    "prov-type",
+    "ref",
+    "restart.at",
+    "rowsep",
+    "rule-after",
+    "rule-before",
+    "scaletofit",
+    "schedule.heading.continue",
+    "series",
+    "skeleton",
+    "sonz",
+    "space-before",
+    "sr.type",
+    "style",
+    "toc",
+    "tracking",
+    "type",
+    "user",
+    "valign",
+    "xmlns:atict",
+    "xmlns:atidlm",
+    "xmlns:dctm",
+    "year.imprint"
+  ]
+}

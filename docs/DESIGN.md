@@ -11,18 +11,23 @@ a reference can land on a live provision, a repealed one, or nothing. Those are
 different faults, so the reference also carries a status and the kernel checks
 the claim.
 
-The inputs in this repository are synthetic. Nothing here is a count of faults
-in New Zealand legislation.
+Lean checks a position hint against the requested ID and searches the supplied
+rows if the hint misses. For nonempty IDs, absence means absence from those rows.
+The choice of rows and their correspondence to published XML remain Python
+assumptions. See `NzLaw/Basic.lean` and the synthetic examples in `Gen/Data/`
+and `Gen/Check/`.
+The Canadian project's corrected dangling count is 132 (101 internal + 31 external)
+(see its `CORRECTIONS.md`, lines 92–94). That total describes the Canadian data.
 
 ## What is proved
 
-For each instrument the shard proves:
+For each instrument the fixture shard proves the following statements.
 
 - the generator's status claims match the lookup
 - the dangling internal references are exactly the stated list
-- the internal references to repealed provisions are exactly the stated list
-- the same four lists for external references: missing instrument, missing
-  provision, repealed provision, repealed instrument
+- the internal references to repealed and expired provisions are exactly the stated list
+- the external lists identify missing instruments and provisions, repealed
+  and expired provisions, and repealed instruments
 
 `not-in-force` is a status of its own. It is not a dangling reference and it is
 not a reference to a repealed provision.
@@ -58,7 +63,7 @@ References inside these blocks are stored on the JSON and marked `host: false`.
 They are not emitted as the instrument's references:
 
 - `amend` and `amend.in`, and an `in.amend` attribute of `yes`, `true`, or `1`
-- `quote` and `quote.in`, and a non-empty `quote` attribute
+- `quote` and `quote.in`, and a `quote` value of 1 or 2
 - `schedule.amendments` and its group elements
 - `notes`, `history`, `history-note`, `editorial-note`, `amends-note`
 - `example` and `footnote`
@@ -275,10 +280,10 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
    plan was to classify those, not only count them. That classification is not
    built.
 
-4. **`extref` `document`.** Resolution treats `document` as the target
-   instrument's root `id`. Real files may use a work id or some other
-   identifier. Until an API extract is available, that mapping is a guess.
-   The external provision key is `instrumentId#provisionId`.
+4. **External targets.** The pilot's `extref` elements use IDs without a
+   document attribute. Resolution tries the loaded ID index first. The
+   fixture `document` attribute and citation wording are fallbacks. A title
+   inferred from prose needs independent review.
 
 5. **Corpus index in every shard.** The fixture index is small. A full statute
    book cannot copy every provision into every shard and still stay near the
@@ -286,10 +291,10 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
    keep the kernel check as one lookup, against a list that contains only what
    that shard needs, or against a shared index built once.
 
-6. **Latest version.** The version list in the published API schema has no
-   `is_latest` flag (search results do, on `latest_matching_version`). The
-   client picks the greatest `YYYY-MM-DD` in `version_id`. That should be
-   checked against a real payload.
+6. **Latest version.** Fresh descending pages must account for the declared
+   total. The client chooses the latest date through today in New Zealand.
+   Equal dates sort by suffix length then alphabetically. The server's
+   suffix policy and paging support still need confirmation.
 
 7. **Reprints inside `schedule.provisions`.** See above. The Canadian project's
    largest false-positive class was reprinted text charged to the host. The
@@ -328,10 +333,10 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
     descriptive, report only, not Lean claims. Māori spans are the text whose
     effective `xml:lang` is `mi-NZ`. Parity (`nzlaw.tereo`) compares labels
     only: for each of Astra's pairs of a Māori run and its English run, a
-    Lean `labelsMatch` claim where the labels of the two runs agree.
+    Lean `labelsMatch` claim where the labels of the two runs agree. These
+    checks, and Astra's separate XML analyses, check structure. They cannot
+    establish equivalence of meaning or legal effect.
 
-11. **XML bytes from the website.** The API returns a format URL. In the
-    documentation that URL is on `www.legislation.govt.nz`, which answers
-    HTTP 202 to automated clients. The client reports that and stops. It does
-    not change its user agent or retry. An API key may or may not make that
-    URL succeed. That is untested, because this environment has no key.
+11. **XML downloads.** The dated XML URL may be on the www host. The client
+    authenticates both approved hosts directly and stops at a challenge.
+    See [fetch verification](astra/FETCH.md) for the offline test boundary.

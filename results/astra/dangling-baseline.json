@@ -1,0 +1,323 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "totals": {
+    "nonhost.extref": 132375,
+    "nonhost.intref": 5754,
+    "host.intref": 207710,
+    "host.extref": 162444,
+    "deleted_site.intref": 780,
+    "deleted_site.extref": 74
+  },
+  "results": {
+    "nonhost.extref": {
+      "undetermined": 38025,
+      "structural": 80789,
+      "outside.repealed": 2446,
+      "repealed": 3914,
+      "non_target_id": 6381,
+      "spent": 7,
+      "outside.revoked": 14,
+      "revoked": 704,
+      "outside.absent": 19,
+      "quoted_or_amending": 54,
+      "expired": 8,
+      "truly_absent.loaded_owner": 14
+    },
+    "nonhost.intref": {
+      "structural": 5118,
+      "repealed": 170,
+      "expired": 20,
+      "absent_locally_found_elsewhere": 189,
+      "non_target_id": 36,
+      "quoted_or_amending": 71,
+      "truly_absent": 39,
+      "undetermined": 46,
+      "revoked": 65
+    },
+    "host.intref": {
+      "structural": 205409,
+      "repealed": 1501,
+      "truly_absent": 73,
+      "absent_locally_found_elsewhere": 110,
+      "expired": 69,
+      "non_target_id": 17,
+      "quoted_or_amending": 320,
+      "spent": 2,
+      "undetermined": 2,
+      "revoked": 207
+    },
+    "host.extref": {
+      "structural": 143445,
+      "undetermined": 7663,
+      "outside.absent": 39,
+      "non_target_id": 2886,
+      "repealed": 5156,
+      "outside.repealed": 1717,
+      "outside.revoked": 233,
+      "spent": 3,
+      "expired": 31,
+      "truly_absent": 1,
+      "truly_absent.loaded_owner": 33,
+      "quoted_or_amending": 40,
+      "revoked": 1189,
+      "outside.not_yet_in_force": 8
+    },
+    "deleted_site.intref": {
+      "repealed": 225,
+      "structural": 395,
+      "expired": 3,
+      "revoked": 156,
+      "absent_locally_found_elsewhere": 1
+    },
+    "deleted_site.extref": {
+      "structural": 69,
+      "non_target_id": 1,
+      "repealed": 3,
+      "undetermined": 1
+    }
+  },
+  "evidence": {
+    "nonhost.extref": {
+      "undetermined": 33330,
+      "id": 91856,
+      "suffix": 2286,
+      "url": 4654,
+      "title": 174,
+      "no_manifest_title": 19,
+      "ambiguous": 41,
+      "loaded_title_only": 14,
+      "unique_nonembedded": 1
+    },
+    "nonhost.intref": {
+      "id": 5480,
+      "other_work": 189,
+      "local": 39,
+      "missing_href": 46
+    },
+    "host.intref": {
+      "id": 207525,
+      "local": 73,
+      "other_work": 110,
+      "missing_href": 2
+    },
+    "host.extref": {
+      "id": 152622,
+      "undetermined": 7462,
+      "no_manifest_title": 39,
+      "suffix": 1929,
+      "title": 29,
+      "ambiguous": 4,
+      "cited_root": 1,
+      "url": 197,
+      "loaded_title_only": 33,
+      "unique_nonembedded": 128
+    },
+    "deleted_site.intref": {
+      "id": 779,
+      "other_work": 1
+    },
+    "deleted_site.extref": {
+      "id": 73,
+      "undetermined": 1
+    }
+  },
+  "sites": {
+    "cover": 2760,
+    "front": 8095,
+    "host": 370154,
+    "end.reprint-note": 27354,
+    "notes": 24770,
+    "deleted_site": 854,
+    "cf": 24105,
+    "skeletons": 65,
+    "schedule.amendments": 31715,
+    "conv.end": 320,
+    "amend": 1978,
+    "quote.in": 29,
+    "example": 712,
+    "signature-block": 51,
+    "amend.in": 33,
+    "quote": 9,
+    "embedded": 17,
+    "end": 1706,
+    "explnote": 14393,
+    "footnote": 17
+  },
+  "absent_from_corpus": {
+    "nonhost.extref": {
+      "total": 40518,
+      "by_owner": {
+        "no_owner": 33371,
+        "suffix -> outside.repealed": 2275,
+        "url": 4654,
+        "title -> outside.revoked": 3,
+        "no_manifest_title -> outside.absent": 19,
+        "suffix -> outside.revoked": 11,
+        "loaded_title_only": 14,
+        "title -> outside.repealed": 171
+      }
+    },
+    "host.extref": {
+      "total": 9694,
+      "by_owner": {
+        "no_owner": 7466,
+        "no_manifest_title -> outside.absent": 39,
+        "suffix -> outside.repealed": 1692,
+        "title -> outside.repealed": 25,
+        "suffix -> outside.revoked": 229,
+        "cited_root": 1,
+        "url": 197,
+        "loaded_title_only": 33,
+        "title -> outside.revoked": 4,
+        "suffix -> outside.not_yet_in_force": 8
+      }
+    },
+    "deleted_site.extref": {
+      "total": 1,
+      "by_owner": {
+        "no_owner": 1
+      }
+    }
+  },
+  "moved_from_host": {
+    "intref": {
+      "structural": 307,
+      "truly_absent": 1
+    },
+    "extref": {
+      "structural": 68,
+      "undetermined": 1694,
+      "non_target_id": 5,
+      "repealed": 2
+    },
+    "absent_from_corpus": {
+      "no_owner": 1694
+    }
+  },
+  "preferred_nonembedded": {
+    "host.extref": {
+      "repealed": 27,
+      "structural": 101
+    },
+    "nonhost.extref": {
+      "structural": 1
+    }
+  },
+  "resolved_tags": {
+    "nonhost.intref": {
+      "schedule": 420,
+      "prov": 4574,
+      "act": 9,
+      "subpart": 64,
+      "part": 163,
+      "head1": 114,
+      "head2": 45,
+      "def-para": 1,
+      "schedule.amendments.group1": 9,
+      "conv": 2,
+      "end": 1,
+      "form": 45,
+      "explnote": 17,
+      "head3": 9,
+      "regulation": 7
+    },
+    "host.intref": {
+      "schedule": 11308,
+      "prov": 179843,
+      "head1": 1966,
+      "part": 6619,
+      "form": 1919,
+      "subpart": 5225,
+      "conv": 2,
+      "head2": 28,
+      "head3": 245,
+      "schedule.amendments.group1": 268,
+      "preamble": 16,
+      "def-para": 2,
+      "head5": 14,
+      "crosshead": 53,
+      "head4": 2,
+      "table": 3,
+      "act": 3,
+      "regulation": 3,
+      "figure": 5,
+      "def-term": 1
+    },
+    "nonhost.extref": {
+      "subpart": 2928,
+      "prov": 76985,
+      "schedule": 3047,
+      "act": 3898,
+      "part": 1396,
+      "regulation": 2392,
+      "head1": 440,
+      "body": 5,
+      "cover": 14,
+      "schedule.amendments.group1": 8,
+      "def-para": 5,
+      "crosshead": 12,
+      "form": 628,
+      "preamble": 2,
+      "long-title": 2,
+      "head2": 18,
+      "explnote": 70,
+      "head3": 6,
+      "front": 1
+    },
+    "host.extref": {
+      "part": 8283,
+      "prov": 128903,
+      "schedule": 7513,
+      "act": 1896,
+      "subpart": 2037,
+      "body": 15,
+      "head1": 2085,
+      "regulation": 969,
+      "form": 891,
+      "def-para": 20,
+      "cover": 2,
+      "schedule.amendments.group1": 12,
+      "preamble": 8,
+      "long-title": 11,
+      "head3": 34,
+      "head5": 13,
+      "crosshead": 13,
+      "head2": 40,
+      "front": 3,
+      "conv": 1,
+      "head4": 1
+    },
+    "deleted_site.intref": {
+      "prov": 751,
+      "head1": 25,
+      "subpart": 2,
+      "schedule": 1
+    },
+    "deleted_site.extref": {
+      "prov": 60,
+      "act": 1,
+      "part": 10,
+      "subpart": 1,
+      "schedule": 1
+    }
+  },
+  "direction_mismatches": {
+    "host.extref": 248,
+    "host.intref": 110,
+    "nonhost.extref": 113,
+    "nonhost.intref": 189,
+    "deleted_site.intref": 1
+  },
+  "sample_size": 50,
+  "absent_pages": [
+    "absent-001.json"
+  ],
+  "instrument_pages": [
+    "resolution-001.json",
+    "resolution-002.json"
+  ],
+  "outside_pages": [
+    "outside-001.json"
+  ]
+}
