@@ -661,3 +661,151 @@ unverified 5,190 = 4,425 + 736 + 29). The corpus index was rebuilt with this
 parser (`head6` is now a target): 8,890 files, 1,471,522 ids, 146 shared,
 39,449 history links, as before. `audit/mutate.py` on the Crimes Act: M1 +5,
 M2 +3, M3 +10, M4 +1, M5 +1, M6 0.
+
+## AUDIT-3 item 5: Act citations (M6), defined-term links (M12), amendment links (M13)
+
+### What changed
+
+- **Act citations (`leg-title`) resolve like `extref`.** The href of an Act
+  citation is the cited instrument's root id. Every root id is already a
+  host target of its instrument (kind `act`), so the citation goes through
+  the same id lookup as an `extref`. With the instrument loaded, it is a
+  Lean `ExtRef` claim: the kernel checks the instrument's status (a
+  citation of a repealed Act lands in `ext_repealed_instr`) and that the
+  root id is one of its rows. Otherwise it is unverified with the same four
+  reasons as an `extref`. An Act citation whose href is a loaded
+  instrument's element other than its root is a type mismatch ("act
+  citation points at a prov element, not an instrument"). An instrument
+  citing itself ("This Act is the Companies Act 1993") is not. Rows carry
+  `scope` `act-citation`, and the summary counts every list by reference
+  kind (`by_reference_kind`).
+- **Defined-term links (`term`)** are checked against the citing
+  instrument's own elements. A live host `def-term` or `def-para` passes.
+  The report lists the rest in `defined_term_faults`: absent (no element
+  carries the id), a definition in another instrument (direction
+  mismatch), an element that is not a definition, a definition in non-host
+  text, and a repealed or expired definition. This is report only:
+  `def-term` ids are not reference targets, so the Lean rows do not hold
+  them.
+- **Amendment links.** Each history note's `amending-provision` link is
+  resolved by id (loaded instruments and, with `--corpus-index`, every
+  corpus file). The parser now records the note's instrument identifiers
+  on the link (`note_identifiers`: "(2019 No 4)", "(SR 2019/7)", "(LI
+  2021/247)"; the note's structure, not citation words; `amending-leg`
+  titles are never matched). `amendment_faults` lists two kinds of fault:
+  the note names one instrument, that instrument is loaded or in the
+  corpus, and no element carries the id (dangling); or the id's one host
+  copy is in a different instrument from the one the note names. Every
+  other link is counted by outcome in `amendment_chains`, which is no
+  longer a stub. Dates and repeal histories are still not checked.
+- **A malformed href needs the corpus index.** An external reference or Act
+  citation whose id is in no loaded instrument and is not DLM/LMS-shaped
+  was "dangling, malformed-href" even without a corpus index. That was
+  wrong once: 12 of the corpus's 1,471,522 ids are not DLM/LMS-shaped, and
+  one of them is a root. The Criminal Proceeds (Recovery) Act 2009's root
+  id is `BILL-SCDRAFT-7242`, and the Crimes Act s 244(b) and Companies Act
+  s 366(1B)(c) cite it correctly. Without an index such a row is now
+  unverified, with `id_shape` `other`. With the index, an id nowhere in the
+  corpus and not DLM/LMS-shaped is still dangling. Intrefs are unchanged:
+  they are always checked against their own instrument.
+
+### 25 pilot Acts
+
+Host references (unchanged): intref 29,645, extref 6,642, leg-title 2,914
+(cross-references 39,201), pageref 101 (navigation), term 22,915. History
+links read: 30,371 `amending-provision` links in history notes. Command as
+before, with `--corpus-index` (rebuilt for this parser).
+
+| List | Before | After | By kind, after |
+|---|---:|---:|---|
+| dangling | 1 | 1 | internal 1 |
+| repealed provision | 276 | 276 | internal 272, external 4 |
+| expired provision | 7 | 7 | internal 7 |
+| repealed instrument | 0 | 0 | (no pilot Act cites a repealed loaded Act) |
+| type mismatch | 8 | 8 | external 8; act-citation 0 |
+| external unverified | 5,190 | **7,471** | external 5,190, act-citation 2,281 |
+| … in an unloaded corpus instrument | 4,425 | 6,439 | + 2,014 Act citations (1,923 Act roots, 90 regulation roots, 1 not-in-force Act) |
+| … nowhere in the corpus | 736 | 1,003 | + 267 Act citations |
+| defined-term faults (new) | n/a | **63** | absent 27, repealed definition 34, non-host definition 1, direction mismatch 1 |
+| amendment faults (new) | n/a | **8** | 8 identifier mismatches, 0 dangling |
+| duplicate labels | 72 | 72 | |
+
+Act citations: 633 point at a loaded Act's root (630 another pilot Act, 3
+the citing Act itself) and are Lean claims, all live. None points at a
+non-root element.
+
+Lean claims: 29,645 internal (unchanged) and 2,085 external, up from 1,452
+by the 633 Act citations. 1 hint miss (the ERA ref, as before); every
+present target's hint lands on its row. `docs/review/bench_pilot.py`: all 50
+modules (25 data, 25 check) build with rc 0, one `lean` process at a time,
+under the 6 GB guard. The largest is the ITA check module, at 52.2 s and
+3,770 MB peak RSS on this Mac; the rest are at or under 2,166 MB (RMA).
+Item 6 below has the table.
+
+Amendment links, by outcome: 882 resolved in a loaded Act, 29,108 in a
+corpus instrument that is not loaded, 372 nowhere with the note naming an
+instrument outside the corpus, 1 nowhere with no single identifier, 8
+faults.
+
+### Hand check against the XML
+
+**All 8 amendment faults** are notes whose identifier contradicts their
+link, and each is a statement about the published note (structural, not
+legal advice):
+
+| Act, provision | Note (abridged) | Link's target | Verdict |
+|---|---|---|---|
+| ITA 2007 s IQ 3 | "… by section 126 of the Taxation (Consequential Rate Alignment and Remedial Matters) Act 2009 (2009 No 34)" | DLM2226641, a section of act_public_2009_63 | The 70 other notes linking DLM2226641 all say "(2009 No 63)". This one's identifier is wrong. |
+| LGA 2002 subpart 1A, ss 161A, 161B, 161C (4 notes) | "… by section 14 of the Legislation (Repeals and Amendments) Act 2019 (LI 2021/247)" | LMS265638, a section of act_public_2019_59 | The identifier is a legislative instrument's, while the Act cited is 2019 No 59. The note and its link disagree. Whether "(LI 2021/247)" was meant as the commencement order is undetermined. |
+| ETA 2020 s 540 (3 notes) | "… by section 31(3) of the Education and Training Amendment Act 2023 (2020 No 45)" | LMS823959, a section of act_public_2023_45 | The Act named is 2023 No 45. "(2020 No 45)" is wrong. |
+
+**Defined-term faults**, checked in the ITA XML
+(scratch `work2/run5/check_terms.py`):
+- The 27 absent links are all "unit trust" → DLM1522892, in ss CD 9,
+  CD 10, CD 16, CD 22, CD 30, CQ 5 and others. No corpus file carries that
+  id. The live "unit trust" definitions carry LMS448031, DLM1522918 and
+  DLM4332278. The links point at a definition id that is no longer there.
+- 4 of the 34 repealed-definition links: ss CW 3C ("bright-line acquisition
+  date"), CW 13 ("Venture Investment Fund"), CX 48C ("government screen
+  production payment") and DB 30 ("specified mineral"). Each is live text
+  linking a `def-term` inside a repealed `def-para`, and no other `def-term`
+  with those words exists in the Act. Whether the live text still needs the
+  definition is a legal question and undetermined here.
+
+### Mutations
+
+- `audit/mutate.py` on the Crimes Act (no corpus index): M1 +5, M2 +3,
+  M3 +10, M4 +1 and M5 +1 are unchanged. M6 (leg-title → `AUDITFAKEACT`)
+  gives dangling +0 and external unverified +1 ("nowhere", `id_shape`
+  `other`). The script counts only dangling, repealed and duplicate rows,
+  so its table shows M6 as 0. The audit's expectation was "some fault +1
+  (unverified at least)". The same mutant reported **with** the corpus
+  index gives dangling +1, "malformed-href", scope `act-citation`. Its
+  baseline has 0 dangling rows either way. Between the two malformed-href
+  rules, one intermediate run flagged the correct `BILL-SCDRAFT-7242`
+  citation as dangling; that run is why the rule changed.
+- Astra's `tools/mutation/run.py` (at 9a9b678) against this tree: **13 of
+  14 caught**. M6 is external_unverified +1 (no corpus index, PCO-shaped
+  fresh id), M12 is defined_term_faults +1, and M1–M5, M7–M11 and M14 are
+  as before. M13 is missed: its history note has no "(YYYY No N)"
+  identifier, so the amending instrument is unnamed, and an id in no loaded
+  instrument cannot be told apart from a link into an amending Act outside
+  the corpus. It is counted as "nowhere; the note names no single
+  instrument", not a fault.
+- M13 on real data (scratch `work2/run5/m13_real.py`, with the corpus
+  index): the Crimes Act s 1(3) note "… by section 13 of the Crimes
+  Amendment Act 2019 (2019 No 4)" was re-pointed from LMS22756 to a fresh
+  id. Result: amendment faults 0 → 1, "dangling: the instrument the note
+  names is in the corpus and carries no element with this id".
+
+### Tests
+
+`tests/test_links.py` (5 tests): Act citations as Lean claims (the citing
+Act's own root included); a repealed loaded Act in `ext_repealed_instr`;
+an Act citation of a provision is a type mismatch; nowhere is unverified;
+with a corpus index, a malformed href is dangling while a
+`BILL-SCDRAFT-7242`-style root is found. Defined-term links: live via
+def-term and via def-para; repealed; absent; not a definition; another
+instrument's. Amendment links: resolved, dangling with the named Act
+loaded, identifier mismatch, named outside the corpus, unnamed; and with
+the named Act not loaded nothing is a fault. Tests: 57/57.

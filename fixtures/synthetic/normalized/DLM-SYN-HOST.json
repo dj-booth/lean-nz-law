@@ -568,6 +568,9 @@
       "host": false,
       "href": "DLM-AMEND-4",
       "kind": "amending-provision",
+      "note_identifiers": [
+        "Act 2021 No 12"
+      ],
       "ref_id": null,
       "ref_kind": "amending-provision",
       "site": "body:5A",

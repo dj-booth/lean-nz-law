@@ -141,8 +141,11 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Not legal advice", report["disclaimer"])
         self.assertIn("Not an official version", report["disclaimer"])
         self.assertIn("not findings about New Zealand law", report["notice"])
-        self.assertEqual(report["amendment_chains"]["status"], "stub")
-        self.assertIn("TODO", report["amendment_chains"]["todo"])
+        # Amendment links are checked (AUDIT-3 item 5); dates and repeal
+        # histories are not yet.
+        self.assertEqual(report["amendment_chains"]["status"], "checked")
+        self.assertEqual(report["amendment_chains"]["links"], 1)
+        self.assertIn("Not yet checked", report["amendment_chains"]["todo"])
         self.assertEqual(report["te_reo_parity"]["status"], "stub")
         self.assertIn("TODO", report["te_reo_parity"]["todo"])
         for other in documents:

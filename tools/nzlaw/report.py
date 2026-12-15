@@ -2,8 +2,12 @@
 
 The report lists dangling references, references to instruments outside
 the corpus (unverified, and not counted as dangling), references to
-repealed provisions, references to repealed instruments, and duplicate
-provision labels. Amendment-chain and te reo parity checks are stubs.
+repealed provisions, references to repealed instruments, defined-term
+links that miss or reach a repealed definition, history-note amendment
+links that contradict their note, and duplicate provision labels. Act
+citations (``leg-title``) are checked like external references. The rest
+of the amendment-chain checks (dates, repeal histories) and te reo parity
+are stubs.
 
 Every report starts with the disclaimer. A synthetic corpus says so in
 the same header, and its counts are counts of the fixtures.
@@ -26,12 +30,10 @@ from nzlaw.faults import (
 from nzlaw.generate import load_instruments
 
 AMENDMENT_TODO = (
-    "TODO: match each history note's amending legislation to a corpus "
-    "instrument by '(YYYY No N)' when present, otherwise by title; check "
-    "the amending provision exists; check the note date is on or after "
-    "that instrument's assent and that a commencement date exists; check "
-    "a repealed provision has a history note recording the repeal, and "
-    "the converse; check version dates are monotonic."
+    "Not yet checked: that the note date is on or after the amending "
+    "instrument's assent and that a commencement date exists; that a "
+    "repealed provision has a history note recording the repeal, and the "
+    "converse; that version dates are monotonic. Titles are never matched."
 )
 
 TE_REO_TODO = (
@@ -74,7 +76,7 @@ def build_report(instruments: list[dict], corpus=None) -> dict:
         "notice": notice_for(classification, synthetic_ids),
         "synthetic_instruments": synthetic_ids,
         **faults,
-        "amendment_chains": {"status": "stub", "todo": AMENDMENT_TODO},
+        "amendment_chains": {**faults["amendment_chains"], "todo": AMENDMENT_TODO},
         "te_reo_parity": {"status": "stub", "todo": TE_REO_TODO},
     }
 
@@ -145,21 +147,53 @@ def render_markdown(report: dict) -> str:
             report["type_mismatch_refs"],
             _ref_line,
             note=(
-                "An external reference element whose target is in its own instrument. It "
-                "resolves; the markup uses the wrong element type. An internal reference "
-                "whose target is in another instrument is listed under dangling references "
-                "with that reason."
+                "An external reference element whose target is in its own instrument, or an "
+                "Act citation whose href is not an instrument's root id. It resolves; the "
+                "markup uses the wrong element type. An internal reference whose target is in "
+                "another instrument is listed under dangling references with that reason."
+            ),
+        )
+    )
+    lines.extend(
+        _section(
+            "Defined-term links",
+            report.get("defined_term_faults", []),
+            _ref_line,
+            note=(
+                "A `term` link whose href is not a host definition (`def-term` or `def-para`) of "
+                "its own instrument, or whose definition is repealed or expired. Report only: "
+                "not a Lean claim."
+            ),
+        )
+    )
+    chains = report["amendment_chains"]
+    lines.extend(
+        _section(
+            "Amendment links",
+            report.get("amendment_faults", []),
+            _ref_line,
+            note=(
+                "History-note `amending-provision` links that contradict their note: the "
+                "instrument the note's identifier names is loaded or in the corpus but carries "
+                "no element with the link's id, or the id is a host target of another "
+                "instrument. Report only: not a Lean claim."
             ),
         )
     )
     lines.extend(_section("Duplicate provision labels", report["duplicate_labels"], _dup_line))
     if report["duplicate_ids"]:
         lines.extend(_section("Duplicate provision ids", report["duplicate_ids"], _id_line))
+    outcome_lines = []
+    if chains.get("outcomes"):
+        outcome_lines = [f"Amendment links read: {chains['links']}.", "", "| Outcome | Links |", "|---|---|"]
+        outcome_lines += [f"| {name} | {number} |" for name, number in chains["outcomes"].items()]
+        outcome_lines.append("")
     lines.extend(
         [
             "## Amendment chains",
             "",
-            report["amendment_chains"]["todo"],
+            *outcome_lines,
+            chains["todo"],
             "",
             "## Te reo parity",
             "",
@@ -178,6 +212,8 @@ SUMMARY_ROWS = (
     ("type_mismatch_refs", "Reference element type mismatches"),
     ("references_with_findings", "References on any list above, each counted once"),
     ("external_unverified_refs", "References the loaded corpus cannot check (not findings)"),
+    ("defined_term_faults", "Defined-term links that miss or reach a repealed or expired definition"),
+    ("amendment_faults", "Amendment links that contradict their history note"),
     ("duplicate_labels", "Duplicate provision labels"),
     ("duplicate_ids", "Duplicate ids"),
 )
@@ -239,10 +275,28 @@ def _summary(counts: dict) -> list[str]:
                 f"| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) "
                 f"| {counts['unresolved_external']} |"
             )
+        if key == "defined_term_faults" and counts.get("defined_term_faults_by_reason"):
+            for reason, number in counts["defined_term_faults_by_reason"].items():
+                lines.append(f"| &nbsp;&nbsp;of which: {reason} | {number} |")
         if key == "duplicate_labels" and "duplicate_labels_by_kind" in counts:
             for kind, number in counts["duplicate_labels_by_kind"].items():
                 lines.append(f"| &nbsp;&nbsp;of which: {kind} | {number} |")
     lines.append("")
+    by_kind = counts.get("by_reference_kind")
+    if by_kind and any(by_kind.values()):
+        scopes = sorted({scope for rows in by_kind.values() for scope in rows})
+        lines.extend(
+            [
+                "Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).",
+                "",
+                "| List | " + " | ".join(scopes) + " |",
+                "|---|" + "---|" * len(scopes),
+            ]
+        )
+        for key, label in SUMMARY_ROWS:
+            if key in by_kind:
+                lines.append(f"| {label} | " + " | ".join(str(by_kind[key].get(scope, 0)) for scope in scopes) + " |")
+        lines.append("")
     by_site = counts.get("by_site_status")
     if by_site:
         lines.extend(

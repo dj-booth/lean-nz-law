@@ -39,15 +39,14 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from nzlaw import SCHEMA_VERSION
-from nzlaw.parse_xml import UnknownMarkup, local, parse_instrument
+from nzlaw.parse_xml import UnknownMarkup, local, note_identifiers, parse_instrument
 
 HOST = "host"
 NON_HOST = "non-host"
 NON_TARGET = "non-target"
 UNPARSED = "unparsed"
 
-ACT_IDENTIFIER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\)")
-SR_IDENTIFIER = re.compile(r"\((SR|LI)\s+(\d{4})/(\d+[A-Za-z]*)\)")
+__all__ = ["CorpusIds", "identifier_work_id", "normal_work_id", "note_identifiers", "work_id_of"]
 
 
 def work_id_of(path: Path) -> str:
@@ -55,14 +54,6 @@ def work_id_of(path: Path) -> str:
 
     stem = Path(path).stem
     return stem.split("_en_", 1)[0] if "_en_" in stem else stem
-
-
-def note_identifiers(text: str) -> list[str]:
-    """The instrument identifiers a history note's text carries, in order."""
-
-    found = [f"Act {year} No {number.lstrip('0') or '0'}" for year, number in ACT_IDENTIFIER.findall(text)]
-    found += [f"{series} {year}/{number.lstrip('0') or '0'}" for series, year, number in SR_IDENTIFIER.findall(text)]
-    return list(dict.fromkeys(found))
 
 
 def normal_work_id(work_id: str) -> str:
@@ -143,6 +134,13 @@ class CorpusIds:
         if work:
             named.update(work_id=work["work_id"], title=work["title"], status=work["status"])
         return named
+
+    def has_work(self, work_id: str) -> bool:
+        """True if a corpus file holds a version of the work (normalized id)."""
+
+        if not hasattr(self, "_works_present"):
+            self._works_present = {normal_work_id(entry["work_id"]) for entry in self.files}
+        return normal_work_id(work_id) in self._works_present
 
     def shared(self) -> dict[str, list[dict]]:
         """Ids two or more corpus files carry."""

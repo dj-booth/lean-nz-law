@@ -101,17 +101,27 @@ how reprints are marked before that rule should change.
    in one of those blocks will still be counted.
 
 8. **Definitions.** `def-term` text inside a host `def-para` is collected.
-   References to definitions are not a kernel check yet.
+   A defined-term link (`term`) is checked in the report against its own
+   instrument: its href should be a host `def-term` or `def-para`, and the
+   definition should not be repealed or expired. It is not a kernel check:
+   `def-term` ids are not reference targets, so the Lean rows do not hold
+   them. An Act citation (`leg-title`) points at an instrument's root id,
+   which is a host target of that instrument (kind `act`), so it resolves
+   like an `extref` and is a Lean `ExtRef` claim when the instrument is
+   loaded.
 
 9. **Single-subprovision and schedule clause numbering.** Schedule context is
    `sch` plus the schedule's label (`1` becomes `sch1`). Two schedules with
    the same label would share a context.
 
-10. **Amendment chains and te reo parity.** The report has stubs. History notes
-    are parsed (structured elements, plus `(YYYY No N)` when the prose has it).
-    Māori spans are the text whose effective `xml:lang` is `mi-NZ`. Neither
-    check compares anything yet. Parity, when it exists, should compare
-    structure only.
+10. **Amendment chains and te reo parity.** History notes are parsed
+    (structured elements, plus `(YYYY No N)`, `(SR YYYY/N)` or `(LI YYYY/N)`
+    when the note has it). Each note's `amending-provision` link is resolved
+    by id and compared with the note's one identifier; titles in
+    `amending-leg` are never matched. Assent, commencement and version dates
+    and repeal histories are not checked yet. Māori spans are the text whose
+    effective `xml:lang` is `mi-NZ`; parity is a stub, and when it exists it
+    should compare structure only.
 
 11. **XML bytes from the website.** The API returns a format URL. In the
     documentation that URL is on `www.legislation.govt.nz`, which answers

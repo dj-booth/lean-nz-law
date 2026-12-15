@@ -26,8 +26,10 @@ the report.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 from nzlaw.cite import fold, match_title
+from nzlaw.corpus import identifier_work_id, normal_work_id, work_id_of
 
 # Real PCO ids: "DLM" or "LMS" and a number without leading zeros.
 PCO_ID = re.compile(r"^(?:DLM|LMS)[1-9][0-9]*$")
@@ -48,6 +50,7 @@ IN_ANOTHER_INSTRUMENT = "direction mismatch: intref target is in another loaded 
 IN_ANOTHER_CORPUS_INSTRUMENT = "direction mismatch: intref target is in another corpus instrument (not loaded)"
 INTREF_CLASH = "intref target is a host target of several other instruments"
 EXTREF_OWN_INSTRUMENT = "extref target is in its own instrument"
+ACT_CITATION_NOT_ROOT = "act citation points at a {kind} element, not an instrument"
 QUOTED_TARGET = "target is quoted/amending text"
 # Blocks whose contents are another instrument's words (AUDIT-2 item 1).
 QUOTED_BLOCKS = {"quote", "amend", "schedule-amendments"}
@@ -377,10 +380,21 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
     hosts = host_targets(instrument)
     own = first_positions(hosts, "id")
     own_other = other_ids(instrument)
+    own_elements: dict[str, dict] | None = None
+    pco = instrument.get("classification") == "pco"
     internal = []
     external = []
+    terms = []
     for ref_index, ref in enumerate(instrument["refs"]):
         if not ref["host"]:
+            continue
+        if ref["kind"] == "term":
+            if own_elements is None:
+                own_elements = elements_of(instrument)
+            terms.append(
+                {"ref_index": ref_index, "site_status": ref.get("site_status", "live"),
+                 **_resolve_term(ref, own_elements, index, pco)}
+            )
             continue
         if ref["kind"] == "intref":
             href = ref["href"] or ""
@@ -406,12 +420,83 @@ def resolve_instrument(instrument: dict, index: CorpusIndex | None = None) -> di
                 }
             )
             continue
-        if ref["kind"] != "extref":
+        if ref["kind"] not in EXTERNAL_KINDS:
             continue
+        # An Act citation (leg-title) points at an instrument's root id,
+        # which is a host target of that instrument (kind act, regulation):
+        # it resolves by id exactly like an extref, and when the instrument
+        # is loaded it is a Lean ExtRef claim (AUDIT-3 item 5, M6).
         external.append(
             {"ref_index": ref_index, "site_status": ref.get("site_status", "live"), **_resolve_ext(ref, index)}
         )
-    return {"int_refs": internal, "ext_refs": external}
+    return {"int_refs": internal, "ext_refs": external, "term_refs": terms}
+
+
+# Reference elements resolved by id against the whole loaded corpus.
+EXTERNAL_KINDS = ("extref", "leg-title")
+# What a defined-term link (``term``) may point at: the defined term itself
+# or its definition. In the 25 pilot Acts 19,358 term links point at a
+# def-term and 3,529 at a def-para.
+DEFINITION_KINDS = frozenset({"def-term", "def-para"})
+TERM_IN_ANOTHER = "direction mismatch: term link to an element of another instrument"
+
+
+def elements_of(instrument: dict) -> dict[str, dict]:
+    """Every id of the instrument, structural or not, first occurrence wins:
+    its kind, whether it is host text, its block and its status."""
+
+    found: dict[str, dict] = {}
+    for target in targets_of(instrument):
+        if target["id"]:
+            found.setdefault(target["id"], {"kind": target["kind"], "host": target.get("host", True),
+                                            "block": target.get("block", "operative"), "status": target["status"]})
+    for item in instrument.get("non_targets", []):
+        if item["id"]:
+            found.setdefault(item["id"], {"kind": item["kind"], "host": item.get("host", True),
+                                          "block": item["block"], "status": item.get("status", "live")})
+    return found
+
+
+def _resolve_term(ref: dict, own: dict[str, dict], index: CorpusIndex, pco: bool) -> dict:
+    """Resolve a defined-term link against its own instrument.
+
+    A ``term`` element links a use of a defined term to the term's
+    definition in the same instrument. ``status`` is the definition's
+    status (``live``, ``repealed``, ``expired``, ``not-in-force``) when the
+    href is a host definition of this instrument; otherwise it is ``absent``
+    and ``reason`` says why. Report only: term links are not Lean claims.
+    """
+
+    href = ref["href"] or ""
+    shape = href_shape(href)
+    element = own.get(href) if href else None
+    status, reason, holder = "absent", None, None
+    if shape == "empty":
+        reason = "empty-href"
+    elif element is None and pco and shape != "pco-id":
+        reason = "malformed-href"
+    elif element is None:
+        _, found, copies = index.lookup(href)
+        if found is not None or copies:
+            reason, holder = TERM_IN_ANOTHER, (found or copies[0])["instrument"]
+        else:
+            reason = ABSENT
+    elif element["kind"] not in DEFINITION_KINDS:
+        reason = f"term link points at a {element['kind']} element, not a definition"
+    elif not element["host"]:
+        reason = f"definition is in non-host text ({element['block']})"
+    else:
+        status = PROV_STATUS.get(element["status"], element["status"])
+    return {
+        "site": ref["site"],
+        "target": href,
+        "status": status,
+        "reason": reason,
+        "holder": holder,
+        "kind": element["kind"] if element else None,
+        "shape": shape,
+        "text": ref.get("text", ""),
+    }
 
 
 def _intref_miss(index: CorpusIndex, href: str) -> dict | None:
@@ -490,10 +575,15 @@ def _resolve_ext(ref: dict, index: CorpusIndex) -> dict:
     instr_status = "absent"
     prov_status = "absent"
     position = 0
+    target_kind = None
     if attributed and attributed in index.status:
         instr_status = INSTR_STATUS[index.status[attributed]]
         position, prov_status = _find_prov(index.hosts[attributed], href, index.positions[attributed])
+        if prov_status != "absent":
+            target_kind = index.hosts[attributed][position]["kind"]
     return {
+        "target_kind": target_kind,
+        "kind": ref.get("kind", "extref"),
         "site": ref["site"],
         "instr_target": attributed,
         "position": position,
@@ -703,6 +793,7 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
     expired_provs = []
     repealed_instrs = []
     mismatches = []
+    term_faults = []
     for instrument in sorted(instruments, key=lambda item: item["id"]):
         resolved = resolve_instrument(instrument, index)
         title = instrument["title"]
@@ -733,8 +824,20 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 repealed_provs.append({**base, "reason": "repealed-provision"})
             elif ref["status"] == "expired":
                 expired_provs.append({**base, "reason": "expired-provision"})
+        for ref in resolved["term_refs"]:
+            if ref["status"] in {"live", "not-in-force"}:
+                continue
+            base = _row(ident, title, ref["site"], "defined-term", ref["target"], None, ref)
+            if ref["status"] == "absent":
+                row = {**base, "reason": ref["reason"]}
+                if ref.get("holder"):
+                    row["holder"] = ref["holder"]
+            else:
+                row = {**base, "reason": f"{ref['status']} definition", "target_kind": ref["kind"]}
+            term_faults.append(row)
         for ref in resolved["ext_refs"]:
-            base = _row(ident, title, ref["site"], "external", ref["href"], ref["document"], ref)
+            scope = "act-citation" if ref.get("kind") == "leg-title" else "external"
+            base = _row(ident, title, ref["site"], scope, ref["href"], ref["document"], ref)
             if ref["shape"] == "empty":
                 dangling.append({**base, "reason": "empty-href"})
                 continue
@@ -757,7 +860,13 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                     }
                 )
                 continue
-            if ref["basis"] == "none" and pco and ref["shape"] != "pco-id":
+            if ref["basis"] == "none" and pco and ref["shape"] != "pco-id" and corpus is not None:
+                # Nowhere in the whole corpus, and not shaped like a PCO id.
+                # Without a corpus index "nowhere" only means "in no loaded
+                # instrument", and 12 of the corpus's 1,471,522 ids are not
+                # DLM/LMS-shaped: the Criminal Proceeds (Recovery) Act 2009's
+                # root id is BILL-SCDRAFT-7242, which the Crimes Act and the
+                # Companies Act cite correctly. Such a row is then unverified.
                 dangling.append({**base, "reason": "malformed-href"})
                 continue
             if ref["basis"] in {"none", "document-attribute"} and ref["instr_status"] == "absent":
@@ -773,13 +882,21 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 row = {**base, "reason": NOWHERE, "named_instrument": named}
                 if named is None:
                     row["unresolved"] = True
+                if pco and ref["shape"] != "pco-id":
+                    row["id_shape"] = ref["shape"]
                 unverified.append(row)
                 continue
             if ref["prov_status"] == "absent":
                 reason = miss_reason(ref["miss"]) if ref["miss"] else ABSENT_FROM_NAMED
                 dangling.append({**base, "reason": reason, "holder": ref["instr_target"]})
                 continue
-            if ref["basis"] == "id" and ref["instr_target"] == ident:
+            if scope == "act-citation":
+                # An Act citation names a whole instrument: its href should
+                # be the instrument's root id. Citing its own instrument is
+                # normal ("This Act is the Companies Act 1993").
+                if ref["href"] != ref["instr_target"]:
+                    mismatches.append({**base, "reason": ACT_CITATION_NOT_ROOT.format(kind=ref["target_kind"])})
+            elif ref["basis"] == "id" and ref["instr_target"] == ident:
                 mismatches.append({**base, "reason": EXTREF_OWN_INSTRUMENT})
             if ref["prov_status"] == "repealed":
                 repealed_provs.append({**base, "reason": "repealed-provision"})
@@ -787,6 +904,7 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
                 expired_provs.append({**base, "reason": "expired-provision"})
             if ref["instr_status"] == "repealed":
                 repealed_instrs.append({**base, "reason": "repealed-instrument"})
+    amendment_faults, amendment_summary = amendment_links(instruments, index, corpus)
     lists = {
         "dangling_refs": dangling,
         "external_unverified_refs": unverified,
@@ -794,6 +912,9 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
         "expired_provision_refs": expired_provs,
         "repealed_instrument_refs": repealed_instrs,
         "type_mismatch_refs": mismatches,
+        "defined_term_faults": term_faults,
+        "amendment_faults": amendment_faults,
+        "amendment_chains": amendment_summary,
         "duplicate_labels": duplicate_labels(instruments),
         "duplicate_ids": duplicate_ids(instruments),
         "shared_ids": index.shared_ids(),
@@ -807,6 +928,114 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
               "note": "no corpus index: the loaded instruments are the whole corpus"}
     )
     return lists
+
+
+# Amendment links (AUDIT-3 item 5, M13). Each history note's
+# amending-provision link, resolved by id the way an extref is, and
+# compared with the one instrument identifier the note carries ("(2019 No
+# 4)", read from the note's structure, never from citation words).
+AMEND_RESOLVED = "resolved in a loaded instrument"
+AMEND_UNLOADED = "in a corpus instrument that is not loaded"
+AMEND_NON_HOST = "on a non-host or non-target copy only"
+AMEND_CLASH = "host target of several instruments"
+AMEND_NAMED_OUTSIDE = "nowhere; the note names an instrument that is not in the corpus"
+AMEND_UNNAMED = "nowhere; the note names no single instrument"
+AMEND_FAULT = "fault"
+AMENDMENT_OUTCOMES = (AMEND_RESOLVED, AMEND_UNLOADED, AMEND_NON_HOST, AMEND_CLASH, AMEND_NAMED_OUTSIDE,
+                      AMEND_UNNAMED, AMEND_FAULT)
+AMEND_NAMED_LACKS_ID = "dangling: the instrument the note names is {where} and carries no element with this id"
+AMEND_IDENTIFIER_MISMATCH = "the note names {named}, but its link's target is in {holder}"
+
+
+def _work_of(instrument: dict) -> str:
+    """The normalized manifest work id of a loaded instrument."""
+
+    return normal_work_id(work_id_of(Path(instrument.get("source_path") or instrument["id"])))
+
+
+def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) -> tuple[list[dict], dict]:
+    """Check every history note's amending-provision link.
+
+    The link resolves by id (``CorpusIndex.lookup``, loaded instruments and,
+    with ``corpus``, every corpus file). The note's instrument identifier,
+    when it carries exactly one, names the amending instrument. Faults:
+
+    * an empty or malformed href;
+    * the id is nowhere, and the instrument the note names is loaded or in
+      the corpus, so that instrument carries no element with this id
+      (dangling);
+    * the id's one host copy is in a different instrument from the one the
+      note names.
+
+    Everything else is counted by outcome and listed nowhere: resolved in a
+    loaded instrument, in a corpus instrument that is not loaded, nowhere
+    and the note names an instrument outside the corpus (most amending Acts
+    the in-force corpus no longer holds), or nowhere and the note names no
+    single instrument. Report only: history links are not Lean claims.
+    """
+
+    work_of = {instrument["id"]: _work_of(instrument) for instrument in instruments}
+    loaded_works = set(work_of.values())
+    faults: list[dict] = []
+    outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
+    links = 0
+    for instrument in sorted(instruments, key=lambda item: item["id"]):
+        ident = instrument["id"]
+        pco = instrument.get("classification") == "pco"
+        for ref_index, ref in enumerate(instrument["refs"]):
+            if ref["kind"] != "amending-provision" or ref.get("block") != "history":
+                continue
+            links += 1
+            href = ref["href"] or ""
+            identifiers = ref.get("note_identifiers") or []
+            identifier = identifiers[0] if len(identifiers) == 1 else None
+            named = identifier_work_id(identifier) if identifier else None
+            shape = href_shape(href)
+            reason = None
+            holder_work = None
+            if shape == "empty":
+                reason = "empty-href"
+            else:
+                basis, holder, _ = index.lookup(href)
+                if basis == "none" and pco and shape != "pco-id" and corpus is not None:
+                    reason = "malformed-href"
+                elif basis in {"owner", "unloaded"} and holder.get("class") in {HOST_COPY, None}:
+                    holder_work = (work_of.get(holder["instrument"]) if holder.get("loaded")
+                                   else normal_work_id(holder.get("work_id") or ""))
+                    if named and holder_work and holder_work != named:
+                        reason = AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work)
+                    else:
+                        outcomes[AMEND_RESOLVED if basis == "owner" else AMEND_UNLOADED] += 1
+                elif basis in {"other", "unloaded"}:
+                    outcomes[AMEND_NON_HOST if basis == "other" else AMEND_UNLOADED] += 1
+                elif basis == "clash":
+                    outcomes[AMEND_CLASH] += 1
+                elif named and named in loaded_works:
+                    reason = AMEND_NAMED_LACKS_ID.format(where="loaded")
+                elif named and corpus is not None and corpus.has_work(named):
+                    reason = AMEND_NAMED_LACKS_ID.format(where="in the corpus")
+                else:
+                    outcomes[AMEND_NAMED_OUTSIDE if named else AMEND_UNNAMED] += 1
+            if reason is None:
+                continue
+            outcomes[AMEND_FAULT] += 1
+            row = _row(ident, instrument["title"], ref["site"], "amendment-link", href, None,
+                       {**ref, "ref_index": ref_index})
+            row.update(reason=reason, note_identifier=identifier, named_work_id=named)
+            if holder_work:
+                row["holder_work_id"] = holder_work
+            faults.append(row)
+    summary_row = {
+        "status": "checked",
+        "links": links,
+        "findings": len(faults),
+        "outcomes": outcomes,
+        "note": (
+            "History-note amending-provision links, resolved by id and compared with the one "
+            "instrument identifier the note carries. Not Lean claims."
+        ),
+    }
+    return faults, summary_row
 
 
 # Reference element kinds, what each is, and whether the report checks it.
@@ -823,9 +1052,11 @@ def defect_lists(instruments: list[dict], corpus=None) -> dict:
 REFERENCE_KIND_NOTES = {
     "intref": ("cross-reference", "checked against the citing instrument's host targets"),
     "extref": ("cross-reference", "checked when the target id is in a loaded instrument; otherwise unverified"),
-    "leg-title": ("cross-reference", "Act citation; not checked yet (AUDIT-3 item 5)"),
-    "term": ("defined-term link", "not checked yet (AUDIT-3 item 5)"),
-    "amending-provision": ("history link", "sits in history notes, never host text"),
+    "leg-title": ("cross-reference", "Act citation: checked like an extref; the href should be an instrument's "
+                                     "root id"),
+    "term": ("defined-term link", "checked against the citing instrument's definitions (report only)"),
+    "amending-provision": ("history link", "in history notes, never host text; checked against the note's "
+                                           "instrument identifier (report only)"),
     "pageref": ("navigation", "page link in a contents table; not a cross-reference"),
 }
 CROSS_REFERENCE_KINDS = ("intref", "extref", "leg-title")
@@ -882,6 +1113,23 @@ def summary(lists: dict) -> dict:
     counts["references_with_findings"] = len(seen)
     # Rows per list by the status of the citing site (AUDIT-A2 addendum 2).
     counts["by_site_status"] = by_site
+    # Rows per list by the kind of reference: internal (intref), external
+    # (extref) or act-citation (leg-title), so a count can be read against
+    # the host reference counts of its own kind (AUDIT-3 item 1).
+    by_scope: dict[str, dict[str, int]] = {}
+    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
+        scopes: dict[str, int] = {}
+        for row in lists[name]:
+            scopes[row["scope"]] = scopes.get(row["scope"], 0) + 1
+        by_scope[name] = dict(sorted(scopes.items()))
+    counts["by_reference_kind"] = by_scope
+    # Defined-term links and history links (AUDIT-3 item 5): report only.
+    counts["defined_term_faults"] = len(lists.get("defined_term_faults", []))
+    term_reasons: dict[str, int] = {}
+    for row in lists.get("defined_term_faults", []):
+        term_reasons[row["reason"]] = term_reasons.get(row["reason"], 0) + 1
+    counts["defined_term_faults_by_reason"] = dict(sorted(term_reasons.items()))
+    counts["amendment_faults"] = len(lists.get("amendment_faults", []))
     # Unverified references by reason, and the nowhere rows no structure
     # names an instrument for (AUDIT-3 item 2).
     reasons = {reason: 0 for reason in UNVERIFIED_REASONS}

@@ -1,8 +1,21 @@
 {
   "amendment_chains": {
-    "status": "stub",
-    "todo": "TODO: match each history note's amending legislation to a corpus instrument by '(YYYY No N)' when present, otherwise by title; check the amending provision exists; check the note date is on or after that instrument's assent and that a commencement date exists; check a repealed provision has a history note recording the repeal, and the converse; check version dates are monotonic."
+    "findings": 0,
+    "links": 1,
+    "note": "History-note amending-provision links, resolved by id and compared with the one instrument identifier the note carries. Not Lean claims.",
+    "outcomes": {
+      "fault": 0,
+      "host target of several instruments": 0,
+      "in a corpus instrument that is not loaded": 0,
+      "nowhere; the note names an instrument that is not in the corpus": 1,
+      "nowhere; the note names no single instrument": 0,
+      "on a non-host or non-target copy only": 0,
+      "resolved in a loaded instrument": 0
+    },
+    "status": "checked",
+    "todo": "Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched."
   },
+  "amendment_faults": [],
   "classification": "synthetic",
   "corpus": {
     "index": null,
@@ -49,6 +62,7 @@
       "text": "section 99 of that Act"
     }
   ],
+  "defined_term_faults": [],
   "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
   "duplicate_ids": [],
   "duplicate_labels": [
@@ -97,7 +111,7 @@
     "by_kind": {
       "amending-provision": {
         "all": 1,
-        "checked": "sits in history notes, never host text",
+        "checked": "in history notes, never host text; checked against the note's instrument identifier (report only)",
         "host": 0,
         "role": "history link"
       },
@@ -161,6 +175,25 @@
   "schema_version": 1,
   "shared_ids": [],
   "summary": {
+    "amendment_faults": 0,
+    "by_reference_kind": {
+      "dangling_refs": {
+        "external": 1,
+        "internal": 2
+      },
+      "expired_provision_refs": {},
+      "external_unverified_refs": {
+        "external": 1
+      },
+      "repealed_instrument_refs": {
+        "external": 1
+      },
+      "repealed_provision_refs": {
+        "external": 1,
+        "internal": 1
+      },
+      "type_mismatch_refs": {}
+    },
     "by_site_status": {
       "dangling_refs": {
         "live": 3
@@ -175,6 +208,8 @@
       "type_mismatch_refs": {}
     },
     "dangling_refs": 3,
+    "defined_term_faults": 0,
+    "defined_term_faults_by_reason": {},
     "duplicate_ids": 0,
     "duplicate_labels": 1,
     "duplicate_labels_by_kind": {

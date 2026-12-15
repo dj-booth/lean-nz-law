@@ -1,0 +1,195 @@
+"""Act citations, defined-term links and amendment links (AUDIT-3 item 5).
+
+M6: an Act citation (``leg-title``) whose href is no instrument.
+M12: a defined-term link (``term``) whose href is no definition.
+M13: a history note's amending-provision link that its note contradicts.
+"""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+
+from nzlaw.corpus import CorpusIds  # noqa: E402
+from nzlaw.faults import (  # noqa: E402
+    AMEND_NAMED_OUTSIDE,
+    AMEND_RESOLVED,
+    AMEND_UNNAMED,
+    IN_UNLOADED_INSTRUMENT,
+    NOWHERE,
+    TERM_IN_ANOTHER,
+    CorpusIndex,
+    defect_lists,
+    lean_ext_refs,
+    lean_faults,
+    resolve_instrument,
+    statuses_agree,
+)
+from nzlaw.parse_xml import parse_instrument  # noqa: E402
+
+# A principal Act that cites other Acts by title, uses defined terms, and
+# carries history notes.
+CITING = """<?xml version="1.0"?>
+<act id="DLM100" stage="in-force" act.no="3" year="2010"><cover><title>Citing Act 2010</title></cover><body>
+  <prov id="DLM101"><label>1</label><prov.body><para><text>
+    This Act is the <leg-title href="DLM100">Citing Act 2010</leg-title>. See the
+    <leg-title href="DLM200">Other Act 2001</leg-title>, the <leg-title href="DLM300">Old Act 1990</leg-title>,
+    the <leg-title href="DLM201">Other Act 2001</leg-title>, the <leg-title href="DLM999">Gone Act 1950</leg-title>
+    and the <leg-title href="AUDITFAKE1">Fake Act</leg-title>.
+  </text></para></prov.body>
+    <notes><history>
+      <history-note id="DLM150"><amended-provision>Section 1</amended-provision>: <amending-operation>amended</amending-operation>,
+        on <amendment-date>1 May 2011</amendment-date>, by <amending-provision href="DLM201" id="DLM151">section 1</amending-provision>
+        of the <amending-leg>Other Act 2001</amending-leg> (2001 No 7).</history-note>
+      <history-note id="DLM152"><amended-provision>Section 1</amended-provision>: <amending-operation>amended</amending-operation>,
+        on <amendment-date>1 May 2012</amendment-date>, by <amending-provision href="DLM209" id="DLM153">section 9</amending-provision>
+        of the <amending-leg>Other Act 2001</amending-leg> (2001 No 7).</history-note>
+      <history-note id="DLM154"><amended-provision>Section 1</amended-provision>: <amending-operation>amended</amending-operation>,
+        on <amendment-date>1 May 2013</amendment-date>, by <amending-provision href="DLM201" id="DLM155">section 1</amending-provision>
+        of the <amending-leg>Other Act 2001</amending-leg> (2002 No 1).</history-note>
+      <history-note id="DLM156"><amended-provision>Section 1</amended-provision>: <amending-operation>amended</amending-operation>,
+        on <amendment-date>1 May 2014</amendment-date>, by <amending-provision href="DLM888" id="DLM157">section 4</amending-provision>
+        of the <amending-leg>Gone Amendment Act 1999</amending-leg> (1999 No 5).</history-note>
+      <history-note id="DLM158"><amended-provision>Section 1</amended-provision>: <amending-operation>amended</amending-operation>,
+        on <amendment-date>1 May 2015</amendment-date>, by <amending-provision href="DLM889" id="DLM159">section 5</amending-provision>
+        of the <amending-leg>Mutation Act 2001</amending-leg>.</history-note>
+    </history></notes>
+  </prov>
+  <prov id="DLM102"><label>2</label><prov.body><para><text>In this Act,—</text>
+    <def-para id="DLM103"><para><text><def-term id="DLM104">widget</def-term> means a thing</text></para></def-para>
+    <def-para id="DLM105" deletion-status="repealed"><para><text><def-term id="DLM106">gadget</def-term> means [Repealed]</text></para></def-para>
+  </para></prov.body></prov>
+  <prov id="DLM107"><label>3</label><prov.body><para><text>
+    A <term href="DLM104">widget</term>, a <term href="DLM103">widget</term>, a <term href="DLM106">gadget</term>,
+    a <term href="DLM777">sprocket</term>, a <term href="DLM101">section</term>
+    and a <term href="DLM204">gizmo</term>.
+  </text></para></prov.body></prov>
+</body></act>
+"""
+OTHER = """<?xml version="1.0"?>
+<act id="DLM200" stage="in-force" act.no="7" year="2001"><cover><title>Other Act 2001</title></cover><body>
+  <prov id="DLM201"><label>1</label><prov.body><para><text>In this Act,—</text>
+    <def-para id="DLM203"><para><text><def-term id="DLM204">gizmo</def-term> means a device</text></para></def-para>
+  </para></prov.body></prov>
+</body></act>
+"""
+OLD = """<?xml version="1.0"?>
+<act id="DLM300" stage="in-force" date.terminated="2005-01-01"><cover><title>Old Act 1990</title></cover><body>
+  <prov id="DLM301"><label>1</label><prov.body><para><text>Gone.</text></para></prov.body></prov>
+</body></act>
+"""
+
+
+def parse(text: str, name: str) -> dict:
+    return parse_instrument(text, name, classification="pco")
+
+
+class LinkTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.citing = parse(CITING, "act_public_2010_3_en_2020-01-01.xml")
+        cls.other = parse(OTHER, "act_public_2001_7_en_2020-01-01.xml")
+        cls.old = parse(OLD, "act_public_1990_9_en_2005-01-01.xml")
+        cls.docs = [cls.citing, cls.other, cls.old]
+        cls.lists = defect_lists(cls.docs)
+        cls.index = CorpusIndex.build(cls.docs)
+        cls.resolved = resolve_instrument(cls.citing, cls.index)
+
+    def rows(self, name: str, scope: str) -> dict:
+        return {row["target_id"]: row for row in self.lists[name] if row["scope"] == scope}
+
+    def test_m6_act_citations_resolve_like_external_references(self):
+        # A root id of a loaded instrument is a Lean claim, the citing Act's
+        # own included; a repealed instrument is a finding.
+        claims = {ref["href"]: ref for ref in lean_ext_refs(self.resolved) if ref["kind"] == "leg-title"}
+        self.assertEqual(set(claims), {"DLM100", "DLM200", "DLM300", "DLM201"})
+        self.assertEqual(claims["DLM300"]["instr_status"], "repealed")
+        self.assertEqual(lean_faults(self.resolved)["ext_repealed_instr"], [["body:1", "DLM300"]])
+        self.assertTrue(statuses_agree(self.resolved, self.citing, self.index))
+        self.assertEqual(set(self.rows("repealed_instrument_refs", "act-citation")), {"DLM300"})
+        # A citation whose href is a provision, not an instrument root.
+        mismatch = self.rows("type_mismatch_refs", "act-citation")
+        self.assertEqual(set(mismatch), {"DLM201"})
+        self.assertEqual(mismatch["DLM201"]["reason"], "act citation points at a prov element, not an instrument")
+        # Nowhere: unverified, not dangling. Without a corpus index, "nowhere"
+        # only means "in no loaded instrument", so an href that is not
+        # DLM/LMS-shaped is unverified too (a real root id can be
+        # BILL-SCDRAFT-7242).
+        unverified = self.rows("external_unverified_refs", "act-citation")
+        self.assertEqual(unverified["DLM999"]["reason"], NOWHERE)
+        self.assertEqual((unverified["AUDITFAKE1"]["reason"], unverified["AUDITFAKE1"]["id_shape"]), (NOWHERE, "other"))
+        self.assertEqual(self.rows("dangling_refs", "act-citation"), {})
+        # The self-citation is neither a type mismatch nor any other finding.
+        for name in ("dangling_refs", "type_mismatch_refs", "repealed_instrument_refs", "external_unverified_refs"):
+            self.assertNotIn("DLM100", self.rows(name, "act-citation"))
+        self.assertEqual(self.lists["summary"]["by_reference_kind"]["external_unverified_refs"], {"act-citation": 2})
+
+    def test_m6_with_a_corpus_index_a_malformed_href_is_dangling(self):
+        # With the whole corpus indexed, an href that no corpus file carries
+        # and that is not DLM/LMS-shaped is dangling (M6), while a corpus
+        # Act whose root id really is BILL-SCDRAFT-7242 is found, not flagged.
+        draft = OLD.replace('id="DLM300"', 'id="BILL-SCDRAFT-7242"').replace('"DLM301"', '"DLM311"')
+        citing = CITING.replace('href="DLM999"', 'href="BILL-SCDRAFT-7242"')
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name, text in (("act_public_2010_3_en_x.xml", citing), ("act_public_2001_7_en_x.xml", OTHER),
+                               ("act_public_1990_9_en_x.xml", OLD), ("act_public_2009_8_en_x.xml", draft)):
+                (root / name).write_text(text, encoding="utf-8")
+            corpus = CorpusIds.build(sorted(root.glob("*.xml")), root=root)
+        loaded = [parse(citing, "act_public_2010_3_en_x.xml"), self.other, self.old]
+        lists = defect_lists(loaded, corpus)
+        dangling = {row["target_id"]: row["reason"] for row in lists["dangling_refs"] if row["scope"] == "act-citation"}
+        self.assertEqual(dangling, {"AUDITFAKE1": "malformed-href"})
+        unverified = {row["target_id"]: row for row in lists["external_unverified_refs"]}
+        self.assertEqual(unverified["BILL-SCDRAFT-7242"]["reason"], IN_UNLOADED_INSTRUMENT)
+        self.assertEqual(unverified["BILL-SCDRAFT-7242"]["holder_element"]["kind"], "act")
+
+    def test_m12_defined_term_links(self):
+        rows = self.rows("defined_term_faults", "defined-term")
+        self.assertEqual(
+            {target: row["reason"] for target, row in rows.items()},
+            {
+                "DLM106": "repealed definition",
+                "DLM777": "absent",
+                "DLM101": "term link points at a prov element, not a definition",
+                "DLM204": TERM_IN_ANOTHER,
+            },
+        )
+        self.assertEqual(rows["DLM204"]["holder"], "DLM200")
+        # A link to the def-term and a link to its def-para are both live.
+        live = {ref["target"] for ref in self.resolved["term_refs"] if ref["status"] == "live"}
+        self.assertEqual(live, {"DLM104", "DLM103"})
+        self.assertEqual(self.lists["summary"]["defined_term_faults"], 4)
+
+    def test_m13_amendment_links_are_checked_against_their_note(self):
+        rows = {(row["target_id"], row["note_identifier"]): row["reason"] for row in self.lists["amendment_faults"]}
+        self.assertEqual(
+            rows,
+            {
+                ("DLM209", "Act 2001 No 7"):
+                    "dangling: the instrument the note names is loaded and carries no element with this id",
+                ("DLM201", "Act 2002 No 1"): "the note names Act 2002 No 1, but its link's target is in act_public_2001_7",
+            },
+        )
+        outcomes = self.lists["amendment_chains"]["outcomes"]
+        self.assertEqual(outcomes[AMEND_RESOLVED], 1)
+        self.assertEqual(outcomes[AMEND_NAMED_OUTSIDE], 1)
+        self.assertEqual(outcomes[AMEND_UNNAMED], 1)
+        self.assertEqual(self.lists["amendment_chains"]["links"], 5)
+        self.assertEqual(self.lists["summary"]["amendment_faults"], 2)
+
+    def test_amendment_link_without_its_named_instrument_is_not_a_fault(self):
+        # With the named Act not loaded and no corpus index, a link to an id
+        # no loaded instrument carries cannot be checked.
+        lists = defect_lists([self.citing, self.old])
+        reasons = {row["target_id"]: row["reason"] for row in lists["amendment_faults"]}
+        self.assertEqual(reasons, {})
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_NAMED_OUTSIDE], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

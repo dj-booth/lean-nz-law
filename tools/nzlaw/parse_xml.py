@@ -211,6 +211,18 @@ TREE_TAGS = LABELLED | {
 }
 
 YEAR_NUMBER = re.compile(r"\((\d{4})\s+No\.?\s+(\d+[A-Za-z]*)\)")
+# Instrument identifiers in a history note: "(1986 No 114)", "(SR 2019/7)",
+# "(LI 2021/12)". The note's structure puts one after its amending-leg.
+SR_IDENTIFIER = re.compile(r"\((SR|LI)\s+(\d{4})/(\d+[A-Za-z]*)\)")
+
+
+def note_identifiers(text: str) -> list[str]:
+    """The instrument identifiers a history note's text carries, in order:
+    ``Act 1986 No 114``, ``SR 2019/7``. Leading zeros are dropped."""
+
+    found = [f"Act {year} No {number.lstrip('0') or '0'}" for year, number in YEAR_NUMBER.findall(text)]
+    found += [f"{series} {year}/{number.lstrip('0') or '0'}" for series, year, number in SR_IDENTIFIER.findall(text)]
+    return list(dict.fromkeys(found))
 
 
 def local(tag: str) -> str:
@@ -273,6 +285,10 @@ class State:
     # empowering provision, a Part heading, a form: review N02, AUDIT-1 A6).
     container: str = ""
     container_id: str | None = None
+    # Inside a history note: the instrument identifiers the note carries
+    # ("Act 2019 No 4"), so its amending-provision link can be checked
+    # against the instrument the note names (AUDIT-3 item 5, M13).
+    note_identifiers: tuple[str, ...] = ()
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -625,24 +641,27 @@ def parse_instrument(
             site = container_site(state)
             site_id = state.container_id
         tag = local(el.tag)
-        refs.append(
-            {
-                "kind": tag,
-                "ref_kind": REFERENCE_KINDS[tag],
-                "href": el.get("href") or "",
-                "ref_id": el.get("id"),
-                "document": el.get("document"),
-                "text": collapse("".join(el.itertext())),
-                # Real extref elements carry only an id; the Act they point
-                # into is named, if at all, by the words after the citation.
-                "cited_act": cited_act(el, parent_map()) if tag in {"intref", "extref"} else None,
-                "site": site,
-                "site_id": site_id,
-                "host": host,
-                "block": state.block,
-                "site_status": state.status,
-            }
-        )
+        record = {
+            "kind": tag,
+            "ref_kind": REFERENCE_KINDS[tag],
+            "href": el.get("href") or "",
+            "ref_id": el.get("id"),
+            "document": el.get("document"),
+            "text": collapse("".join(el.itertext())),
+            # Real extref elements carry only an id; the Act they point
+            # into is named, if at all, by the words after the citation.
+            "cited_act": cited_act(el, parent_map()) if tag in {"intref", "extref"} else None,
+            "site": site,
+            "site_id": site_id,
+            "host": host,
+            "block": state.block,
+            "site_status": state.status,
+        }
+        if tag == "amending-provision":
+            # The identifiers of the enclosing history note, e.g. "Act 2019
+            # No 4": structure, not citation words (AUDIT-3 item 5, M13).
+            record["note_identifiers"] = list(state.note_identifiers)
+        refs.append(record)
 
     def walk(el: ET.Element, state: State, tree_parent: list[dict], stack: list[dict]) -> None:
         tag = local(el.tag)
@@ -673,6 +692,7 @@ def parse_instrument(
             host_rec = nearest_host(stack)
             if host_rec is not None:
                 host_rec["history"].append(note)
+            state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])))
             for child in list(el):
                 walk(child, state, tree_parent, stack)
             return

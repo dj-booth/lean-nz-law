@@ -23,12 +23,25 @@ modules ask the kernel to check. An empty list is a pass for that check.
 | &nbsp;&nbsp;of which: web address, not a legislation id | 0 |
 | &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 |
 | &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 |
+| Defined-term links that miss or reach a repealed or expired definition | 0 |
+| Amendment links that contradict their history note | 0 |
 | Duplicate provision labels | 1 |
 | &nbsp;&nbsp;of which: live | 1 |
 | &nbsp;&nbsp;of which: reused-after-repeal | 0 |
 | &nbsp;&nbsp;of which: all-repealed | 0 |
 | &nbsp;&nbsp;of which: parallel-text | 0 |
 | Duplicate ids | 0 |
+
+Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).
+
+| List | external | internal |
+|---|---|---|
+| Dangling references | 1 | 2 |
+| References to repealed provisions | 1 | 1 |
+| References to expired provisions | 0 | 0 |
+| References to repealed instruments | 1 | 0 |
+| Reference element type mismatches | 0 | 0 |
+| References the loaded corpus cannot check (not findings) | 1 | 0 |
 
 Rows by the status of the citing site. A reference from inside a repealed or
 expired provision or schedule is an artefact of that repeal more often than a
@@ -49,7 +62,7 @@ stated with these counts.
 
 | Element | Host | All | What it is | Checked |
 |---|---|---|---|---|
-| `amending-provision` | 0 | 1 | history link | sits in history notes, never host text |
+| `amending-provision` | 0 | 1 | history link | in history notes, never host text; checked against the note's instrument identifier (report only) |
 | `extref` | 5 | 5 | cross-reference | checked when the target id is in a loaded instrument; otherwise unverified |
 | `intref` | 7 | 12 | cross-reference | checked against the citing instrument's host targets |
 
@@ -106,7 +119,19 @@ None.
 
 ## Reference element type mismatches
 
-An external reference element whose target is in its own instrument. It resolves; the markup uses the wrong element type. An internal reference whose target is in another instrument is listed under dangling references with that reason.
+An external reference element whose target is in its own instrument, or an Act citation whose href is not an instrument's root id. It resolves; the markup uses the wrong element type. An internal reference whose target is in another instrument is listed under dangling references with that reason.
+
+None.
+
+## Defined-term links
+
+A `term` link whose href is not a host definition (`def-term` or `def-para`) of its own instrument, or whose definition is repealed or expired. Report only: not a Lean claim.
+
+None.
+
+## Amendment links
+
+History-note `amending-provision` links that contradict their note: the instrument the note's identifier names is loaded or in the corpus but carries no element with the link's id, or the id is a host target of another instrument. Report only: not a Lean claim.
 
 None.
 
@@ -116,7 +141,19 @@ None.
 
 ## Amendment chains
 
-TODO: match each history note's amending legislation to a corpus instrument by '(YYYY No N)' when present, otherwise by title; check the amending provision exists; check the note date is on or after that instrument's assent and that a commencement date exists; check a repealed provision has a history note recording the repeal, and the converse; check version dates are monotonic.
+Amendment links read: 1.
+
+| Outcome | Links |
+|---|---|
+| resolved in a loaded instrument | 0 |
+| in a corpus instrument that is not loaded | 0 |
+| on a non-host or non-target copy only | 0 |
+| host target of several instruments | 0 |
+| nowhere; the note names an instrument that is not in the corpus | 1 |
+| nowhere; the note names no single instrument | 0 |
+| fault | 0 |
+
+Not yet checked: that the note date is on or after the amending instrument's assent and that a commencement date exists; that a repealed provision has a history note recording the repeal, and the converse; that version dates are monotonic. Titles are never matched.
 
 ## Te reo parity
 

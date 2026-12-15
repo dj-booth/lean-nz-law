@@ -65,16 +65,22 @@ Real, and kernel-checked on the synthetic fixtures:
 - ingest of PCO-shaped XML, including alphanumeric label paths, `intref` / `extref`, `deletion-status`, `xml:lang="mi-NZ"`, and history notes
 - non-host blocks, so references inside them are not the host's
 - dangling references, references to repealed provisions, and references to repealed instruments
+- Act citations (`leg-title`), checked like external references: a citation of a loaded instrument is a Lean claim on that instrument's status, and a citation whose href is not an instrument's root id is a type mismatch
 - duplicate label paths, keyed by language and numbering scope, one finding per duplicated number, in the report
 
-An external reference that no loaded instrument can check is not a dangling reference and not a Lean claim. The report lists it as unverified, with one of four reasons: the target id is in a corpus instrument that is not loaded (named, with what the element is there), the id is nowhere in the corpus (with the instrument named when a history note's structure names it, else "unresolved"), a web address, or an id that several instruments hold as a host target (a clash; no instrument is picked).
+Real, in the report only (not Lean claims):
+
+- defined-term links (`term`): a link whose href is not a host definition of its own instrument, or whose definition is repealed or expired
+- amendment links: each history note's `amending-provision` link, resolved by id and compared with the one instrument identifier the note carries ("(2019 No 4)"). A fault is a link the note contradicts: the named instrument is loaded or in the corpus and lacks the id, or the id belongs to a different instrument
+
+An external reference or Act citation that no loaded instrument can check is not a dangling reference and not a Lean claim. The report lists it as unverified, with one of four reasons: the target id is in a corpus instrument that is not loaded (named, with what the element is there), the id is nowhere in the corpus (with the instrument named when a history note's structure names it, else "unresolved"), a web address, or an id that several instruments hold as a host target (a clash; no instrument is picked).
 
 Stubbed, with an explicit TODO in the report:
 
-- amendment-chain checks (the history note is parsed; it is not matched to another instrument)
+- the rest of the amendment-chain checks (assent and commencement dates, repeal histories, version dates)
 - te reo parity (Māori spans are captured; structure is not compared)
 
-There is no plain-text citation finder, and definitions are collected but not kernel-checked. `docs/DESIGN.md` lists the open questions, including the implicit subsection `(1)`, the `extref` document id, and how a full statute book should shard the corpus index.
+There is no plain-text citation finder, and citation words are never used to resolve a reference. `docs/DESIGN.md` lists the open questions, including the implicit subsection `(1)`, the `extref` document id, and how a full statute book should shard the corpus index.
 
 ## Licence of the legislation
 
