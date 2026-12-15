@@ -235,7 +235,7 @@ History notes read: 1, of 1 in the instruments. 0 are outside every host provisi
 - deletion_notes: notes 0; deleted in text 0; missing in a deleted provision 0; restored later 0; live 0; not in text 0; partial deletions words removed 0
 - versions: sequences 0; rising 0; falling 0; constant 0; not monotone 0; after version date 0; after version date editorial 0; as at checked 1
 
-Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, "This Act"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. Titles are never matched.
+Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, "This Act"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. The chain checks never name an amending instrument by its title alone; the amendment links' title route is counted apart.
 
 ## Te reo parity
 
