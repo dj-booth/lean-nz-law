@@ -8,7 +8,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from nzlaw.amend import text
-from nzlaw.parity import LANG, MI, IGNORE, label, value
+from nzlaw.parity import LANG, MI, IGNORE, label, untagged_runs, value
 from verify.corpus import NOTICE, dump, inputs, records
 
 NODES = set("part subpart schedule head1 head2 head3 head4 head5 head6 prov subprov "
@@ -325,12 +325,34 @@ def analyse(root, capture=None):
                          "differences" if any(r["differences"] for r in pairs) else "compared groups match"))
 
 
+def treaty_headings(root):
+    """Keep this title-based pairing separate from the tagged passage count."""
+    pair, = [row for row in untagged_runs(root) if row.get("schedule") == "1"]
+    headings = []
+    for body in root.iter("conv.body"):
+        for n in body.findall("head1"):
+            if n.get("id") in pair["starts"]:
+                title = n.find("heading")
+                lang = next((a for el in (n, title) for k, a in el.attrib.items()
+                             if k in {LANG, "lang", "language"}), None)
+                headings.append(dict(id=n.get("id"), title=text(title), language=lang))
+    if len(headings) != 2 or any(h["language"] is not None for h in headings):
+        raise ValueError("Treaty heading evidence changed")
+    return dict(work="act_public_1975_114", schedule=pair["schedule"],
+                basis="Sibling head1 titles identify the two languages. Neither heading has a language attribute.",
+                headings=headings)
+
+
 def build(corpus, out):
     docs = {}
+    treaty = None
     names = {r["version_id"]: r for r in records(corpus) if r["xml_path"]}
     files = inputs(corpus)
     for path in files:
-        result = analyse(ET.parse(path).getroot())
+        root = ET.parse(path).getroot()
+        if names[path.stem]["work_id"] == "act_public_1975_114":
+            treaty = treaty_headings(root)
+        result = analyse(root)
         if result:
             m = names[path.stem]
             docs[m["work_id"]] = dict(title=m["title"], file=path.relative_to(corpus).as_posix(), **result)
@@ -339,7 +361,7 @@ def build(corpus, out):
                        differences=sum(d["classes"][k] for d in docs.values())) for k in CLASSES}
     data = dict(classes=classes, files=len(files), instruments=len(docs), outcomes=totals,
                 explicit=sum(d["explicit"] for d in docs.values()),
-                pairs=sum(len(d["pairs"]) for d in docs.values()), per_instrument=docs)
+                pairs=sum(len(d["pairs"]) for d in docs.values()), per_instrument=docs, treaty=treaty)
     dump(out / "parity.json", data, compact=True)
     print(NOTICE, len(docs), totals)
 

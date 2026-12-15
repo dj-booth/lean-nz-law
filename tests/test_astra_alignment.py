@@ -7,7 +7,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from nzlaw.parity import alignment, untagged_runs
-from verify.parallels import analyse
+from verify.parallels import analyse, treaty_headings
 
 
 class AlignmentTests(unittest.TestCase):
@@ -27,6 +27,21 @@ class AlignmentTests(unittest.TestCase):
         self.assertFalse(pairs(head + head))
         self.assertFalse(pairs(head))
         self.assertEqual(len(pairs(head + head.replace("English", "Māori"))), 1)
+
+    def test_treaty_title_evidence(self):
+        expected = json.loads((ROOT / "fixtures/astra/treaty-headings.json").read_bytes())
+        report = json.loads((ROOT / "results/astra/parity.json").read_bytes())
+        self.assertEqual(report["treaty"], expected)
+        body = ET.Element("conv.body")
+        for h in expected["headings"]:
+            head = ET.SubElement(body, "head1", id=h["id"])
+            ET.SubElement(head, "heading").text = h["title"]
+        root = ET.fromstring("<schedule><label>1</label></schedule>")
+        root.append(body)
+        self.assertEqual(treaty_headings(root), expected)
+        body[1][0].text = "Other text"
+        with self.assertRaises(ValueError):
+            treaty_headings(root)
 
     def test_capture_preserves_tagged_results(self):
         root = ET.fromstring('<act><body><prov xml:lang="mi-NZ"><label>1</label></prov>'
