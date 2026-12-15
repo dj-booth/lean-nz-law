@@ -42,6 +42,9 @@ def value(node, key):
 def label(node):
     raw = unicodedata.normalize("NFC", value(node, "label"))
     raw = re.sub(r"^(?:te āpitihanga|schedule|te wāhanga|part)\s+", "", raw, flags=re.I)
+    if node.tag in ("schedule", "part"):
+        prefix = "āpitihanga" if node.tag == "schedule" else "wāhanga"
+        raw = re.sub("^" + prefix + r"\s+", "", raw, flags=re.I)
     return ORDINAL.get(raw.lower().split()[-1], raw) if raw else ""
 
 

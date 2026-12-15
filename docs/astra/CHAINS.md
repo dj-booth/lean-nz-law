@@ -16,6 +16,34 @@ The chronology check uses the full address up to the operation within its enclos
 
 Astra freezes independent href votes before opening Claude’s 3a6ed75 comparison index. Both have 43,324 pairs, all in common. Unanimous votes require exactly one distinct annual identifier (Act, SR, LI or SL) in each contributing note. Confirmation means the same href and annual identifier. It does not establish ownership or presence. For example, the four LMS265638 votes agree on LI 2021/247, while their target is in 2019/59. The independent work check retains conflicts. The [1177a5c review](REVIEW-CLAUDE-1177a5c.md) describes both this case and DLM2226641.
 
+## ASTRA9 · Dates with additional text
+
+The earlier **37** came from the [25-file pilot](AMEND.md#pilot-transcript). Its filter counted every `parse_day` mode except `standard`, including 32 close-of-day forms, one application condition and four empty elements. That figure cannot be used as the full-corpus count. Replaying the pilot gave the same 37 and zero review rows.
+
+The full filter visits every `amendment-date` once in document order, joins descendant text, removes U+FEFF and collapses whitespace including no-break spaces. Let `D` be one or two digits, a full English month and a four-digit year separated by spaces, checked as a calendar day. The [parser](../../tools/nzlaw/amend.py) requires a whole-string match. The [form inventory](../../results/astra/amend.json) in `date_forms` preserves the collapsed text, ISO day or null, mode and count for all 55 nonstandard strings. The canonical note stream retains the original sequence of date strings. A tagged date takes precedence over fallback prose.
+
+| Whole element after collapsing spaces | Elements | Newly parsed |
+|---|---:|---:|
+| D | 186,380 | 0 |
+| `close of D` or `the close of D` | 458 | 0 |
+| `on D` | 13 | 13 |
+| `D (applying in relation to …)` | 5 | 0 |
+| `D (applying with respect to …)` | 17 | 17 |
+| `D (applying for …)` | 1 | 1 |
+| `D (effective for …)` | 3 | 3 |
+| `D,` | 4 | 4 |
+| `D)` | 1 | 1 |
+| `at 11 pm on D` or `at 4 pm on D` | 2 | 2 |
+| Empty | 12 | 0 |
+| Other unusable strings | 6 | 0 |
+| **All** | **186,902** | **41** |
+
+I checked every distinct nonstandard string. Of the 504 date-plus-text elements, **46** fall outside the close-of-day forms. Five already parsed. The 26 parentheticals comprise 23 beginning “applying” and three beginning “effective”. The 29 August 2011 condition repeats that day in prose. It contributes one date. The clock forms are 11 pm on 19 October 1974 and 4 pm on 29 April 2009. The text preserves the time. The comparison uses only the day. The six remaining nonempty strings are `5 October 20212`, `April 1949`, `Section 120O`, `Section 7`, `Section 9` and `amended`. No year correction or day was inferred.
+
+The old E3 filter removed the close-of-day prefix and only the “applying in relation to” suffix before matching D. It left 47 nonempty inputs unparsed, including the six unusable strings. With the expanded filter, undated notes fall from 254 to 213 and adjacent comparisons rise from 21,735 to 21,755. The 934 mixed chains and 1,254 turns are unchanged. One more target has a later deletion recorded (2,339). The separate full-corpus `tools/amend.py` run drops from 59 unusable dates to 18 and increases assent comparisons from 141,757 to 141,773. Its title and link associations differ from the timeline bindings.
+
+The [timeline](../../results/astra/timeline.json) gains 17 comparable bindings, from 172,093 to 172,110. The new pre-assent example is Act 1968/36, section 21(3), note DLM388110. Its “with effect on” wording encloses the tagged `1 July 1989)`. The following untagged text gives 26 July 1989, also the assent date of Act 1989/44, whose section 86 is DLM163175. The tagged day enters the earlier-date count. The wording keeps the note outside the 299-row review subset. This is a markup observation only.
+
 ## Twenty source checks
 
 I selected five examples across the initial date screen, five provision misses, three label mismatches, three subdivision misses and four missing works. I reopened each source note by ordinal, compared the ID and words, and then checked the preceding note, actual target and child labels, or annual series and title in the manifest. Several rows in the initial screen prompted a narrower final rule. These checks test the boundaries of the method and cannot estimate a corpus error rate.
@@ -66,20 +94,20 @@ The date table records assent for 2,992 Acts, signature for 5,422 instruments an
 
 | Evidence for amending work | Comparable bindings | Note earlier | Same day | Later |
 |---|---:|---:|---:|---:|
-| Assent | 141,497 | 330 | 17,057 | 124,110 |
-| Signature | 27,771 | 12 | 56 | 27,703 |
-| Commencement | 51,577 | 117 | 51,075 | 385 |
-| First-valid metadata | 172,093 | 30,323 | 88,543 | 53,227 |
+| Assent | 141,513 | 331 | 17,064 | 124,118 |
+| Signature | 27,772 | 12 | 57 | 27,703 |
+| Commencement | 51,578 | 117 | 51,076 | 385 |
+| First-valid metadata | 172,110 | 30,326 | 88,557 | 53,227 |
 
-These counts overlap. A further 15,517 bindings have no unique loaded work and 342 with a work have no single usable note date. Retrospective wording can explain earlier dates. The checks do not decide the legal date of effect. Source-order chains use the earlier E3 address and anchor rule. Equal days are neutral. The 934 mixed chains still have 1,254 direction changes. Each event that changes direction has a turn flag on all its bindings. Count turns once per note.
+These counts overlap. A further 15,517 bindings have no unique loaded work and 325 with a work have no single usable note date. Retrospective wording can explain earlier dates. The checks do not decide the legal date of effect. Source-order chains use the earlier E3 address and anchor rule. Equal days are neutral. The 934 mixed chains still have 1,254 direction changes. Each event that changes direction has a turn flag on all its bindings. Count turns once per note.
 
 ### AUDIT-6 · Reading early dates and direction changes
 
-These are descriptive observations. Use the timeline's `retrospective` and `address_kind` fields for every binding. “Yes” means the full normalized note says “with effect on” or “applying for”. This is a wording test only. Use the date recorded for the operation (“on”), even where another date is given for effect. A heading or crosshead named in the amended address takes priority. A Schedule address or a note inside a Schedule comes next. Section covers other body addresses, including regulations.
+These are descriptive observations. Use the timeline's `retrospective` and `address_kind` fields for every binding. “Yes” means the full normalized note says “with effect on” or “applying for”. This is a wording test only. The checker takes the tagged day, which usually marks the operation. See DLM388110 above for an exception. A heading or crosshead named in the amended address takes priority. A Schedule address or a note inside a Schedule comes next. Section covers other body addresses, including regulations.
 
 | Observation | Yes, heading | Yes, section | Yes, schedule | Other, heading | Other, section | Other, schedule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Before assent | 3 | 31 | 0 | 7 | 238 | 51 | 330 |
+| Before assent | 3 | 32 | 0 | 7 | 238 | 51 | 331 |
 | Before signature | 0 | 0 | 0 | 0 | 11 | 1 | 12 |
 | Before commencement | 0 | 1 | 0 | 8 | 105 | 3 | 117 |
 | Direction changes | 53 | 51 | 2 | 473 | 550 | 125 | 1,254 |

@@ -14,7 +14,7 @@ PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / "lean-nz-law-context/pilot
 CRIMES = next(PILOT.glob("act_public_1961_43_*.xml"), None)
 CONSTITUTION = next(PILOT.glob("act_public_1986_114_*.xml"), None)
 sys.path.insert(0, str(ROOT / "tools"))
-from nzlaw.amend import run, parse_day
+from nzlaw.amend import date_forms, note_dates, run, parse_day
 
 
 def mutations(path, other):
@@ -61,6 +61,42 @@ class AmendTests(unittest.TestCase):
             self.assertEqual(parse_day(raw)[0], date(2020, 6, 3))
         for raw in ("", "30 February 2020", "summer 2018"):
             self.assertIsNone(parse_day(raw)[0])
+
+    def test_mixed_date_text_is_retained(self):
+        values = {
+            "on 1 July 2001": "2001-07-01",
+            "1 April 1995 (applying with respect to the tax on income derived in 1995–96)": "1995-04-01",
+            "1 April 2008 (effective for 2008–09 income year and later income years)": "2008-04-01",
+            "29 August 2011 (applying for a dispute after 29 August 2011)": "2011-08-29",
+            "1 July 1989)": "1989-07-01",
+            "19 October 1974,": "1974-10-19",
+            "at 11 pm on 19 October 1974": "1974-10-19",
+            "at 4 pm on 29 April 2009": "2009-04-29",
+        }
+        note = ET.Element("history-note")
+        for raw, iso in values.items():
+            ET.SubElement(note, "amendment-date").text = raw.replace(" ", "\xa0")
+            row, = date_forms({raw: 1})
+            self.assertEqual(row, dict(text=raw, day=iso, mode="qualified", count=1))
+        self.assertEqual(note_dates(note), list(values.values()))
+        for raw in ("5 October 20212", "April 1949", "on 31 April 2000", "from 1 May 2001",
+                    "1 January 2001 to 2 February 2002", "at 20 pm on 1 January 2000"):
+            self.assertEqual(parse_day(raw), (None, "unparsed"))
+
+    def test_corpus_date_filter(self):
+        data = json.loads((ROOT / "results/astra/amend.json").read_bytes())
+        self.assertEqual(data["amendment_date_elements"], 186902)
+        rows = data["date_forms"]
+        self.assertEqual(list(date_forms({r["text"]: r["count"] for r in rows})), rows)
+        counts = {}
+        for row in rows:
+            key = row["mode"]
+            if key == "qualified" and row["text"].startswith(("close of ", "the close of ")):
+                key = "close"
+            counts[key] = counts.get(key, 0) + row["count"]
+        self.assertEqual(counts, dict(qualified=46, close=458, empty=12, unparsed=6))
+        self.assertEqual(data["totals"]["undated"], 213)
+        self.assertEqual(data["totals"]["date_comparisons"], 21755)
 
     def test_metadata_only_and_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:

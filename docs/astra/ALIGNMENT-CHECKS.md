@@ -27,6 +27,19 @@ AUDIT-7 confirmed the XML review at `54c0ca9`. Astra’s reading fits **11** gro
 
 Queue 09 is expected to check repeal status before assigning `parallel-text`. On this pinned population the eleven mixed-status groups would move to `reused-after-repeal`, taking that class from 459 to 470 and `parallel-text` from 213 to 202. This is a projection. The [saved groups](../../results/astra/alignment.json) retain the original classifications.
 
+## ASTRA9 · Schedule labels
+
+The ordered comparison now strips bare `Āpitihanga` before schedule numbers, alongside `Te Āpitihanga`. Both schedule runs also contain numbered Parts with bare `Wāhanga`. Applying the existing Part convention there was necessary for the complete sequences to match. The two body pairs still differ. The [two regression tests](../../tests/test_astra_alignment.py) check the starting IDs, first label, counts and complete sequences.
+
+| Work | Schedule 1 IDs, Māori / English | Other affected labels in this pair | Ordered result |
+|---|---|---|---|
+| Act 2022/14 | LMS557851 / LMS557893 | Schedules 2–4 and Parts 1–2 | Different labels → same |
+| SR 2023/210 | LMS883612 / LMS883616 | Part 1 | Different labels → same |
+
+Across 115 tagged pairs the result changes from 105 identical sequences, nine with different labels and one reordered to **107 identical, seven different and one reordered**. The detailed [parallel comparison](../../results/astra/parity.json) already handled both prefixes. Its six numbering differences are unchanged. The separate `tools/parity.py` screen counts every differing child path, including descendants of mismatched Parts. Its 25 pairs now give 47 findings instead of 390.
+
+All 213 pinned repeated-label groups are unchanged, including the twelve above. They are a separate population from the tagged pairs. The date change affects neither population.
+
 ## Treaty headings
 
 In Treaty of Waitangi Act 1975 Schedule 1, the sibling head1 titles read “(The Text in English)” and “(The Text in Maori)”. Neither the containers nor their heading elements carry a language attribute. The [fixture](../../fixtures/astra/treaty-headings.json) preserves the spelling, parentheses, IDs and source order. [parity.json](../../results/astra/parity.json) reports this title evidence separately from the explicit Māori tag count.

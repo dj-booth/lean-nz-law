@@ -13,6 +13,11 @@ from xml.etree import ElementTree as ET
 
 MONTHS = "January February March April May June July August September October November December".split()
 DAY = r"([0-9]{1,2}) (" + "|".join(MONTHS) + r") ([0-9]{4})"
+# Only accept the observed framing. A year with an extra digit, a range,
+# or a date in unrelated prose must not become a calendar event.
+QUALIFIED = re.compile(
+    r"(?:(?:the )?close of |on |at (?:[1-9]|1[0-2]) [ap]m on )?(" + DAY +
+    r")(?:[,)]| \((?:applying|effective) [^()]+\))?")
 STAMP = re.compile(r"_~?(\d{4}-\d{2}-\d{2})[A-Z]*$")
 EXCLUDED = {"skeletons", "skeleton.act", "quote", "quote.in", "amend", "amend.in",
             "schedule.amendments"}
@@ -42,16 +47,24 @@ def parse_day(raw):
     raw = clean(raw)
     if not raw:
         return None, "empty"
-    core = re.sub(r"^(?:the )?close of ", "", raw)
-    core = re.sub(r" \(applying in relation to [^()]+\)$", "", core)
-    match = re.fullmatch(DAY, core)
+    match = QUALIFIED.fullmatch(raw)
     if not match:
-        return (iso(core), "ISO") if iso(core) else (None, "unparsed")
+        value = iso(raw)
+        return (value, "ISO") if value else (None, "unparsed")
     try:
-        day = date(int(match[3]), MONTHS.index(match[2]) + 1, int(match[1]))
+        core, number, month, year = match.groups()
+        day = date(int(year), MONTHS.index(month) + 1, int(number))
         return day, "standard" if raw == core else "qualified"
     except ValueError:
         return None, "unparsed"
+
+
+def date_forms(counts):
+    """Keep the source wording beside the day for every nonstandard form."""
+    for raw, count in sorted(counts.items()):
+        day, mode = parse_day(raw)
+        if mode != "standard":
+            yield dict(text=raw, day=day.isoformat() if day else None, mode=mode, count=count)
 
 
 def read_manifest(path):
@@ -301,13 +314,14 @@ class Audit:
             for raw in dates:
                 day, mode = parse_day(raw)
                 if mode != "standard":
-                    self.unusual[raw or "(empty)"] += 1
+                    self.unusual[raw] += 1
                     self.unusual_notes[raw or "(empty)"].append(note.get("id") or path.stem)
                 if day:
                     days.append(day)
                 else:
                     self.emit("coverage", "unusable amendment date", raw=raw, **site)
             site["dates"] = list(map(str, days))
+            site["date_text"] = dates
             if days and as_at and any(d > as_at for d in days):
                 self.emit("staged", "after as-at", **site)
             for link, title in bindings(note):
@@ -377,7 +391,9 @@ def run(paths, manifest=None, stream=None):
         audit.complete_index()
         for path in paths:
             audit.notes(path, ET.parse(path).getroot())
-        return dict(evidence="mechanical", totals=dict(audit.stats), unusual=dict(audit.unusual),
+        return dict(evidence="mechanical", totals=dict(audit.stats),
+                    unusual={k or "(empty)": n for k, n in audit.unusual.items()},
+                    date_forms=list(date_forms(audit.unusual)),
                     unusual_notes=dict(audit.unusual_notes), per_act=dict(audit.per_act),
                     findings=audit.findings)
 

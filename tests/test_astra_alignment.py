@@ -6,7 +6,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from nzlaw.parity import alignment, untagged_runs
+from nzlaw.parity import alignment, label, untagged_runs
 from verify.parallels import analyse, treaty_headings
 
 
@@ -60,6 +60,27 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(treaty["opening_paragraphs"], [3, 1])
         self.assertEqual(treaty["order"], "same")
         self.assertEqual([row[2] for row in treaty["mi"]["labels"]], ["1", "2", "3"])
+
+    def test_bare_schedule_and_part_prefixes(self):
+        mi = ET.fromstring("<schedule><label>Āpitihanga 1</label><part><label>Wāhanga 1</label></part></schedule>")
+        en = ET.fromstring("<schedule><label>1</label><part><label>1</label></part></schedule>")
+        self.assertEqual(alignment([mi], [en])["order"], "same")
+        mi.find("label").text = "Āpitihanga 2"
+        self.assertEqual(alignment([mi], [en])["order"], "different labels")
+        self.assertEqual(label(ET.fromstring("<prov><label>Āpitihanga 1</label></prov>")), "Āpitihanga 1")
+
+    def check_first_schedule(self, work, ids):
+        rows = json.loads((ROOT / "results/astra/alignment.json").read_bytes())["tagged"]
+        pair, = [r for r in rows if r["work"] == work and r["starts"] == ids]
+        self.assertEqual(pair["mi"]["labels"][0], [0, "schedule", "1"])
+        self.assertEqual(pair["order"], "same")
+        self.assertTrue(pair["same_counts"])
+
+    def test_act_2022_14_schedule_1(self):
+        self.check_first_schedule("act_public_2022_14", ["LMS557851", "LMS557893"])
+
+    def test_sr_2023_210_schedule_1(self):
+        self.check_first_schedule("secondary-legislation_pco-drafted_2023_210", ["LMS883612", "LMS883616"])
 
     def test_hand_checks_cover_all_unequal_members(self):
         groups = json.loads((ROOT / "results/astra/alignment.json").read_bytes())["claude_groups"]

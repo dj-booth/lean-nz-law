@@ -63,7 +63,7 @@ The [comparator](../../tools/verify/extract_compare.py) joins outputs first. Its
 | Struck words | 0 | 1 | 0 | 0 |
 | **Total** | **3,225** | **658** | **2,726** | **446** |
 
-No direct difference required adjudication as a true disagreement. The full-copy control still detects one isolated change in every non-error class, including the site ID, for 27 true disagreements. The direct comparison retains Astra's historical classes and join keys for comparability. File name identifies a file, ID plus occurrence identifies an ID or note, and ordinal identifies other rows within a file and type. Both validators independently check stream order.
+No direct difference required adjudication as a true disagreement. The full-copy control still detects one isolated change in every non-error class, including the site ID, for 27 true disagreements. The direct comparison retains Astra's historical classes and join keys for comparability. File name identifies a file, ID plus occurrence identifies an ID or note, and ordinal identifies other rows within a file and type. As a separate check, I compared the two streams line by line in order after the headers. **3,995,170 records were byte-identical.** Each of the other 3,172 rows matched the diff in the same position and differed only on `host`, including a check that its ordinal was unchanged.
 
 ## Reproduction
 
@@ -114,3 +114,21 @@ python3 -B tools/verify/extract_review.py "$C" --check --diff-stream "$T/draft-d
 ```
 
 For the negative site control, `python3 -B "$T/claude/tools/extract_check.py" "$T/draft.jsonl" --allow-missing file.lang` still reports **57,557 problems** at this pin. The first is act_public_1871_23, reference 1, non-target DLM128494. The positive run above uses no allowances.
+
+## Dates and bilingual structure
+
+The [amendment-date filter](CHAINS.md#astra9--dates-with-additional-text) recovered 41 dates. The [schedule-label controls](ALIGNMENT-CHECKS.md#astra9--schedule-labels) remove two differences among the 115 tagged pairs. The [twelve repeated-label cases](ALIGNMENT-CHECKS.md) are unchanged. AUDIT-7 found eleven mixed-status pairs and one all-live pair.
+
+The full offline reruns used the same `C` and `T` as above. The pilot run used its 25 XML inputs and its JSON manifest. Run the checks from the checkout with the pilot set for the tests.
+
+```sh
+P=../lean-nz-law-context/pilot
+python3 -B tools/parity.py "$C/xml" --json "$T/parity.json" > "$T/parity.log"
+python3 -B tools/amend.py "$C/xml" --manifest "$C/manifest.jsonl" --out "$T/amend" > "$T/amend.log"
+python3 -B tools/verify/amendments.py "$C" --check
+python3 -B tools/verify/timeline.py "$C" --pilot-xml "$P/xml" --check
+python3 -B tools/verify/alignment.py "$C" --check
+python3 -B tools/verify/scale.py "$C" --pilot-xml "$P/xml" --check
+NZW_PILOT_DIR="$P" python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
+NZW_PILOT_DIR="$P" python3 -B -m unittest discover -s tests
+```

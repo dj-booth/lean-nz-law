@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from nzlaw.amend import (annual_key, chain_bindings, folded, link_evidence, note_dates,
+from nzlaw.amend import (annual_key, chain_bindings, date_forms, folded, link_evidence, note_dates,
                          amended_address, monotonicity, provision_check, text, text_parent)
 from verify.archives import extract, revision
 from verify.chains import identify, series_keys
@@ -95,6 +95,7 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
     keys, old_keys = work_keys(index), series_keys(index)
     totals, names, classes, works, provisions = [Counter() for _ in range(5)]
     chronology = Counter()
+    date_text = Counter()
     sl = Counter(match=0, mismatch=0, nowhere=0)
     unmatched, unmatched_notes, defects = Counter(), set(), []
     pending, votes, owner_votes = defaultdict(list), defaultdict(set), defaultdict(set)
@@ -136,6 +137,7 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
 
     for source, path in index.files.items():
         root = ET.parse(path).getroot()
+        date_text.update(text(d) for d in root.iter("amendment-date"))
         events, ordinal, contained = defaultdict(list), 0, set()
         for note, stack, *_ in walk(root, {"history-note"}):
             ordinal += 1
@@ -219,6 +221,7 @@ def build(corpus, out, archives=None, cache=None, ledger=None):
         for kind, href, *_ in rows)
     defects.sort(key=lambda r: (r["reason"], r["source"], r["ordinal"]))
     result = dict(files=files,
+                  amendment_date_elements=sum(date_text.values()), date_forms=list(date_forms(date_text)),
                   totals=totals, chronology=chronology, names=names, links=classes, work_coverage=works,
                   provisions=provisions, unmatched=dict(notes=len(unmatched_notes), names=unmatched),
                   reconciliation=reconciliation, defects=Counter(r["reason"] for r in defects),

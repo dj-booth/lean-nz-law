@@ -30,7 +30,7 @@ Structural checks only, never legal advice. The corpus covers 8,890 documents. T
 |---|---|
 | [F0 · History identifiers](../../results/astra/amend.json) | At 3a6ed75 all 43,324 pairs agree. Zero unique to either index. Of 11,210 SL link occurrences, 11,182 agree with the holder, seven disagree and 21 have no holder. |
 | [F1 · Work conflicts](CHAINS.md#audit-6--work-conflicts) | Eight format variants, three private Act collisions and 112 other mismatches. Only 58 mismatches have a holder. Five of the 59 rows without holders have corroborating secondary titles and numbers. |
-| [F2 · Dates](CHAINS.md#audit-6--reading-early-dates-and-direction-changes) | The timeline separates the two retrospective phrases by heading, section and schedule. Of 330 bindings before assent, 299 lack “with effect” and warrant review. The 117 before commencement and 1,254 changes of direction are descriptive. [Twenty further checks](TIMELINE-CHECKS.md) show examples of other date qualifications. |
+| [F2 · Dates](CHAINS.md#audit-6--reading-early-dates-and-direction-changes) | The timeline separates the two retrospective phrases by heading, section and schedule. Of 331 bindings before assent, 299 lack “with effect” and warrant review. The 117 before commencement and 1,254 changes of direction are descriptive. [Twenty further checks](TIMELINE-CHECKS.md) show examples of other date qualifications. |
 | [F3 · Inactive targets](REPEALED.md) | The outermost inactive status wins. DLM323899 inherits spent from DLM323877. Tests cover both orders. |
 | [F4 · Memory](#audit-6--linux-and-macos-series) | Linux ITA fell from 5,833 to 1,781 MiB. Both fresh macOS builds passed the structural check against the supplied Linux series. |
 | [F5 · Language and repetition](ALIGNMENT-CHECKS.md) | The Treaty pair is identified by sibling heading titles. Eleven unequal groups pair a populated provision with a repealed copy. Maniapoto 10(g) has two Māori and three English paragraphs. |
@@ -205,6 +205,8 @@ python3 -B -m unittest discover -s tests -p 'test_astra_memory.py'
 
 ## E3 · Amendment chains
 
+[ASTRA9 date filter and results](CHAINS.md#astra9--dates-with-additional-text) · 46 tagged dates with text beyond the 458 close-of-day forms. All 46 now retain a day and the text. Recovering 41 days cuts undated notes from 254 to 213.
+
 The [history census](../../results/astra/amend.json) covers 186,767 notes, 185,598 names and 176,618 amending-provision links including 228 outside history. The [method and 20 source checks](CHAINS.md) explain the distinct denominators. The 3,375 previously unmatched notes contain 3,386 names. The earlier rule recovers 1,577 by number and 19 by href, leaving 1,243 misses, 303 local or private, 241 title-only and three conflicts.
 
 All **43,324** href and annual-identifier pairs agree at 3a6ed75, with zero unique to Claude and zero unique to Astra. Of these, 31 lack a unanimous work in the separate owner comparison. SL support arrived at 35e8ac5. Among 11,210 SL link occurrences, 11,182 match the holder, seven disagree and 21 have no holder. The [review table](../../results/astra/amend-defects-001.json) continues on [page 2](../../results/astra/amend-defects-002.json). It includes 1,243 missing annual works, 1,265 missing subdivisions, 123 work conflicts, 22 label conflicts, 12 ambiguous provisions and 1,254 changes of date direction in 934 chains. There were no remaining outright top-level provision misses after separating scheduled rules and external documents. The direction changes describe source order. A generic address such as “Heading” can still group distinct amendments. For an example checked in full, section 66A of 1908/105 lists April 1986, September 2017, then March 2017 (DLM170345, DLM7436001, DLM7436019).
@@ -219,7 +221,7 @@ The comparison rebuilds the 3a6ed75 index in temporary storage. A cached gzip in
 
 [Timeline and keyed tables](../../results/astra/timeline.json) · [Method, lookup and twenty source checks](CHAINS.md#addendum--dates-and-deletion-evidence)
 
-All 30,371 indexed pilot links rejoin to Astra rows. The seven faults and one undetermined link overlap the independent provision audit in six faults plus the undetermined ITA link. The additional fault belongs to a subpart. Across the corpus, 330 bindings predate assent, 12 predate signature and 117 predate an extracted commencement date. These sets overlap. There are 71 unmarked deletion subjects and six differing direct statuses. The reverse screen leaves 2,882 marked elements without an exact note match, including 1,663 with a deletion note at another or unresolved address. The 934 mixed chains and 1,254 turns agree with E3.
+All 30,371 indexed pilot links rejoin to Astra rows. The seven faults and one undetermined link overlap the independent provision audit in six faults plus the undetermined ITA link. The additional fault belongs to a subpart. Across the corpus, 331 bindings predate assent, 12 predate signature and 117 predate an extracted commencement date. These sets overlap. There are 71 unmarked deletion subjects and six differing direct statuses. The reverse screen leaves 2,882 marked elements without an exact note match, including 1,663 with a deletion note at another or unresolved address. The 934 mixed chains and 1,254 turns agree with E3.
 
 ```sh
 python3 -B tools/verify/timeline.py "$C" --pilot-xml "$P" --check
@@ -229,6 +231,8 @@ python3 -B -m unittest discover -s tests -p 'test_astra_timeline.py'
 An optional `--index FILE` reuses a verified 79fb26a gzip index. Without it, the tool builds the index from the archive in temporary storage.
 
 ## E4 · Te reo Māori and English structure
+
+ASTRA9 found **two fewer pairs with different labels**, from nine to seven among 115 tagged comparisons. [The two schedules and the separate 12-group review](ALIGNMENT-CHECKS.md) explain the distinction.
 
 The [ordered comparisons](../../results/astra/alignment.json) cover 3,425 explicit tags across 38 instruments, with 115 paired passages. The [tagged replay](../../results/astra/parity.json) retains six numbering differences in three instruments, five paragraph differences in five, 35 heading differences in 17, and eight empty-element differences in five. The Public Audit Act and Te Awa Tupua remain undetermined.
 

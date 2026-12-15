@@ -18,9 +18,9 @@
     "signed": 5422
   },
   "chronology": {
-    "singleton": 149799,
+    "singleton": 149803,
     "constant": 2208,
-    "descending": 6133,
+    "descending": 6150,
     "mixed": 934,
     "ascending": 4163
   },
@@ -48,38 +48,38 @@
   },
   "rows": 187952,
   "coverage": {
-    "compared": 172093,
+    "compared": 172110,
     "no work": 15517,
-    "no single date": 342
+    "no single date": 325
   },
   "comparisons": {
     "assent": {
-      "after": 124110,
-      "same": 17057,
-      "before": 330,
-      "unknown": 30596
+      "after": 124118,
+      "same": 17064,
+      "before": 331,
+      "unknown": 30597
     },
     "signed": {
-      "unknown": 144322,
+      "unknown": 144338,
       "after": 27703,
       "before": 12,
-      "same": 56
+      "same": 57
     },
     "first.valid": {
-      "before": 30323,
+      "before": 30326,
       "after": 53227,
-      "same": 88543
+      "same": 88557
     },
     "commencement": {
-      "unknown": 120516,
-      "same": 51075,
+      "unknown": 120532,
+      "same": 51076,
       "after": 385,
       "before": 117
     }
   },
   "earlier_than": {
-    "first.valid": 30323,
-    "assent": 330,
+    "first.valid": 30326,
+    "assent": 331,
     "commencement": 117,
     "signed": 12
   },
@@ -87,7 +87,7 @@
     "assent": {
       "retrospective": {
         "heading": 3,
-        "section": 31,
+        "section": 32,
         "schedule": 0
       },
       "other": {
@@ -111,12 +111,12 @@
     "first.valid": {
       "retrospective": {
         "heading": 84,
-        "section": 1015,
+        "section": 1016,
         "schedule": 30
       },
       "other": {
         "heading": 1471,
-        "section": 25733,
+        "section": 25735,
         "schedule": 1990
       }
     },
@@ -351,7 +351,7 @@
       "address_kind",
       "assent_review"
     ],
-    "count": 510,
+    "count": 511,
     "pages": [
       "timeline-examples-001.json"
     ]

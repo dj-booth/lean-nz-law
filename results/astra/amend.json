@@ -1,22 +1,355 @@
 {
   "notice": "Structural checks only, never legal advice.",
   "files": 8890,
+  "amendment_date_elements": 186902,
+  "date_forms": [
+    {
+      "text": "",
+      "day": null,
+      "mode": "empty",
+      "count": 12
+    },
+    {
+      "text": "1 April 1995 (applying with respect to the tax on income derived in 1995–96 and subsequent income years)",
+      "day": "1995-04-01",
+      "mode": "qualified",
+      "count": 5
+    },
+    {
+      "text": "1 April 2008 (effective for 2008–09 income year and later income years, except when the context requires otherwise)",
+      "day": "2008-04-01",
+      "mode": "qualified",
+      "count": 3
+    },
+    {
+      "text": "1 July 1989)",
+      "day": "1989-07-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "1 July 1993,",
+      "day": "1993-07-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "18 December 1996 (applying with respect to the 1997–98 income year and subsequent years)",
+      "day": "1996-12-18",
+      "mode": "qualified",
+      "count": 12
+    },
+    {
+      "text": "18 June 1993,",
+      "day": "1993-06-18",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "19 October 1974,",
+      "day": "1974-10-19",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "29 August 2011 (applying for a dispute initiated by a taxpayer issuing a notice of proposed adjustment after 29 August 2011)",
+      "day": "2011-08-29",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "5 March 2012 (applying in relation to a proceeding for an offence that was commenced before that date)",
+      "day": "2012-03-05",
+      "mode": "qualified",
+      "count": 5
+    },
+    {
+      "text": "5 October 20212",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "April 1949",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "Section 120O",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "Section 7",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "Section 9",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "amended",
+      "day": null,
+      "mode": "unparsed",
+      "count": 1
+    },
+    {
+      "text": "at 11 pm on 19 October 1974",
+      "day": "1974-10-19",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "at 4 pm on 29 April 2009",
+      "day": "2009-04-29",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "close of 1 April 2024",
+      "day": "2024-04-01",
+      "mode": "qualified",
+      "count": 8
+    },
+    {
+      "text": "close of 1 October 2024",
+      "day": "2024-10-01",
+      "mode": "qualified",
+      "count": 7
+    },
+    {
+      "text": "close of 13 August 2019",
+      "day": "2019-08-13",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "close of 15 March 2024",
+      "day": "2024-03-15",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "close of 2 June 2023",
+      "day": "2023-06-02",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "close of 29 July 2023",
+      "day": "2023-07-29",
+      "mode": "qualified",
+      "count": 6
+    },
+    {
+      "text": "close of 29 September 2026",
+      "day": "2026-09-29",
+      "mode": "qualified",
+      "count": 3
+    },
+    {
+      "text": "close of 30 June 2023",
+      "day": "2023-06-30",
+      "mode": "qualified",
+      "count": 5
+    },
+    {
+      "text": "close of 30 November 2017",
+      "day": "2017-11-30",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "close of 30 November 2026",
+      "day": "2026-11-30",
+      "mode": "qualified",
+      "count": 3
+    },
+    {
+      "text": "close of 30 September 2023",
+      "day": "2023-09-30",
+      "mode": "qualified",
+      "count": 22
+    },
+    {
+      "text": "close of 31 December 2022",
+      "day": "2022-12-31",
+      "mode": "qualified",
+      "count": 3
+    },
+    {
+      "text": "close of 31 January 2023",
+      "day": "2023-01-31",
+      "mode": "qualified",
+      "count": 3
+    },
+    {
+      "text": "close of 31 January 2026",
+      "day": "2026-01-31",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "close of 31 March 2026",
+      "day": "2026-03-31",
+      "mode": "qualified",
+      "count": 21
+    },
+    {
+      "text": "close of 31 May 2022",
+      "day": "2022-05-31",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "close of 31 October 2024",
+      "day": "2024-10-31",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "on 1 January 1987",
+      "day": "1987-01-01",
+      "mode": "qualified",
+      "count": 4
+    },
+    {
+      "text": "on 1 July 2001",
+      "day": "2001-07-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "on 1 October 2003",
+      "day": "2003-10-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "on 13 November 2018",
+      "day": "2018-11-13",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "on 30 April 2020",
+      "day": "2020-04-30",
+      "mode": "qualified",
+      "count": 6
+    },
+    {
+      "text": "the close of 1 July 2017",
+      "day": "2017-07-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "the close of 1 October 2024",
+      "day": "2024-10-01",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "the close of 13 January 2021",
+      "day": "2021-01-13",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "the close of 13 September 2017",
+      "day": "2017-09-13",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "the close of 14 March 2024",
+      "day": "2024-03-14",
+      "mode": "qualified",
+      "count": 12
+    },
+    {
+      "text": "the close of 14 September 2018",
+      "day": "2018-09-14",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "the close of 15 May 2023",
+      "day": "2023-05-15",
+      "mode": "qualified",
+      "count": 28
+    },
+    {
+      "text": "the close of 30 June 2017",
+      "day": "2017-06-30",
+      "mode": "qualified",
+      "count": 9
+    },
+    {
+      "text": "the close of 30 June 2020",
+      "day": "2020-06-30",
+      "mode": "qualified",
+      "count": 125
+    },
+    {
+      "text": "the close of 30 June 2021",
+      "day": "2021-06-30",
+      "mode": "qualified",
+      "count": 131
+    },
+    {
+      "text": "the close of 30 June 2023",
+      "day": "2023-06-30",
+      "mode": "qualified",
+      "count": 39
+    },
+    {
+      "text": "the close of 30 November 2022",
+      "day": "2022-11-30",
+      "mode": "qualified",
+      "count": 5
+    },
+    {
+      "text": "the close of 31 December 2015",
+      "day": "2015-12-31",
+      "mode": "qualified",
+      "count": 2
+    },
+    {
+      "text": "the close of 31 December 2019",
+      "day": "2019-12-31",
+      "mode": "qualified",
+      "count": 6
+    },
+    {
+      "text": "the close of 8 December 2020",
+      "day": "2020-12-08",
+      "mode": "qualified",
+      "count": 4
+    }
+  ],
   "totals": {
     "notes": 186767,
     "names": 185598,
     "without_name": 1740,
     "without_reference": 11132,
     "history_references": 176390,
-    "undated": 254,
+    "undated": 213,
     "multiple_dates": 262,
-    "date_not_comparable": 1795,
-    "date_comparisons": 21735,
+    "date_not_comparable": 1754,
+    "date_comparisons": 21755,
     "outside_history": 228
   },
   "chronology": {
-    "singleton": 149799,
+    "singleton": 149803,
     "constant": 2208,
-    "descending": 6133,
+    "descending": 6150,
     "mixed": 934,
     "ascending": 4163
   },
@@ -45,10 +378,10 @@
     "metadata only": 5941,
     "unresolved": 268,
     "address verified": 164266,
-    "deleted, timing undetermined": 892,
+    "deleted, timing undetermined": 891,
     "label conflict": 22,
     "consolidation summary": 862,
-    "later deletion recorded": 2338,
+    "later deletion recorded": 2339,
     "missing subdivision": 1265,
     "unparsed address": 182,
     "label only": 40,

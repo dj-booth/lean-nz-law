@@ -81,6 +81,14 @@ class Timelines(unittest.TestCase):
     def test_published_join(self):
         directory = ROOT / "results/astra"
         report = json.loads((directory / "timeline.json").read_bytes())
+        self.assertEqual(report["coverage"], {"compared": 172110, "no work": 15517, "no single date": 325})
+        self.assertEqual(report["earlier_than"]["assent"], 331)
+        self.assertEqual(sum(sum(c.values()) for c in report["by_wording_and_address"]["assent review"].values()),
+                         299)
+        examples = json.loads((directory / "timeline-examples-001.json").read_bytes())["rows"]
+        tagged, = [r for r in examples if r[1] == "DLM388110"]
+        self.assertIn("with effect on 1 July 1989), on 26 July 1989", tagged[5])
+        self.assertEqual(tagged[-3:], [True, "section", False])
         pilot = report["pilot"]
         self.assertEqual((pilot["links"], pilot["faults"], pilot["undetermined"]), (30371, 7, 1))
         self.assertEqual(pilot["provision_links"], 28206)
