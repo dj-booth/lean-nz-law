@@ -1,0 +1,21 @@
+{"corpus_files":2,"format":"nzlaw-extract","parser":"claude","parser_revision":"sha256:example","type":"header","version":1}
+{"accepted":true,"file":"example-act.xml","lang":"en-NZ","ordinal":1,"reasons":[],"root":"act","root_id":"EX1","root_lang":"en-NZ","type":"file","work":null}
+{"class":"target","file":"example-act.xml","id":"EX1","kind":"act","ordinal":1,"type":"id"}
+{"class":"non-target","file":"example-act.xml","id":"EX2","kind":"body","ordinal":2,"type":"id"}
+{"class":"target","file":"example-act.xml","id":"EX3","kind":"prov","ordinal":3,"type":"id"}
+{"class":"non-target","file":"example-act.xml","id":"EX4","kind":"intref","ordinal":4,"type":"id"}
+{"class":"non-target","file":"example-act.xml","id":"EX6","kind":"history-note","ordinal":5,"type":"id"}
+{"class":"non-target","file":"example-act.xml","id":"EX7","kind":"amending-provision","ordinal":6,"type":"id"}
+{"class":"target","file":"example-act.xml","id":"EX5","kind":"prov","ordinal":7,"type":"id"}
+{"class":"target","file":"example-act.xml","id":"EX8","kind":"prov","ordinal":8,"type":"id"}
+{"file":"example-act.xml","id":"EX8","kind":"prov","lang":"mi-NZ","ordinal":1,"type":"lang"}
+{"file":"example-act.xml","id":"EX8","kind":"para","lang":"mi-NZ","ordinal":2,"type":"lang"}
+{"dates":["1 July 2001"],"file":"example-act.xml","id":"EX6","identifiers":["Act 2001 No 5"],"ordinal":1,"provision_id":"EX3","titles":["Example Amendment Act 2001"],"type":"note"}
+{"deletion-status":null,"file":"example-act.xml","host":true,"id":"EX3","kind":"prov","label":"1","lang":"en-NZ","ordinal":1,"path":["1"],"status":"live","type":"provision"}
+{"deletion-status":null,"file":"example-act.xml","host":true,"id":null,"kind":"subprov","label":"1","lang":"en-NZ","ordinal":2,"path":["1","1"],"status":"live","type":"provision"}
+{"deletion-status":"repealed","file":"example-act.xml","host":true,"id":"EX5","kind":"prov","label":"2","lang":"en-NZ","ordinal":3,"path":["2"],"status":"repealed","type":"provision"}
+{"deletion-status":null,"file":"example-act.xml","host":true,"id":"EX8","kind":"prov","label":"3","lang":"mi-NZ","ordinal":4,"path":["3"],"status":"live","type":"provision"}
+{"deletion-status":null,"file":"example-act.xml","host":true,"id":null,"kind":"subprov","label":"1","lang":"mi-NZ","ordinal":5,"path":["3","1"],"status":"live","type":"provision"}
+{"file":"example-act.xml","host":true,"href":"EX5","kind":"intref","ordinal":1,"ref_id":"EX4","site_id":"EX3","site_status":"live","type":"ref"}
+{"file":"example-act.xml","host":false,"href":"DLM9","kind":"amending-provision","ordinal":2,"ref_id":"EX7","site_id":"EX3","site_status":"live","type":"ref"}
+{"accepted":false,"file":"example-refused.xml","lang":"en-NZ","ordinal":1,"reasons":["unseen-markup"],"root":"act","root_id":"EX20","root_lang":null,"type":"file","work":null}
