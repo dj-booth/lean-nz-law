@@ -13,6 +13,19 @@
   "id": "DLM-SYN-HOST",
   "kind": "act",
   "lang": "en-NZ",
+  "lang_attr": "en-NZ",
+  "maori_tags": [
+    {
+      "id": "DLM-H-4",
+      "kind": "text",
+      "order": 20
+    },
+    {
+      "id": "DLM-H-12",
+      "kind": "prov",
+      "order": 130
+    }
+  ],
   "non_host_provisions": [
     {
       "block": "amend",
@@ -26,6 +39,7 @@
       "label": "3A",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 123,
       "path": [
         "11",
         "3A"
@@ -48,6 +62,7 @@
       "label": "1",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 163,
       "path": [
         "1"
       ],
@@ -63,7 +78,24 @@
       "host": false,
       "id": "HN-5A",
       "kind": "history-note",
+      "order": 47,
       "status": "live"
+    }
+  ],
+  "notes": [
+    {
+      "dates": [
+        "1 March 2021"
+      ],
+      "id": "HN-5A",
+      "identifiers": [
+        "Act 2021 No 12"
+      ],
+      "order": 47,
+      "provision_id": "DLM-H-5A",
+      "titles": [
+        "Synthetic Amendment Act 2021 (2021 No 12)"
+      ]
     }
   ],
   "number": "9001",
@@ -80,6 +112,7 @@
       "label": "1",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 7,
       "path": [
         "1"
       ],
@@ -102,6 +135,7 @@
       "maori_spans": [
         "taonga"
       ],
+      "order": 14,
       "path": [
         "4"
       ],
@@ -136,6 +170,7 @@
       "label": "5A",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 29,
       "path": [
         "5A"
       ],
@@ -156,6 +191,7 @@
       "label": "1",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 33,
       "path": [
         "5A",
         "1"
@@ -178,6 +214,7 @@
       "label": "a",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 38,
       "path": [
         "5A",
         "1",
@@ -202,6 +239,7 @@
       "label": "ii",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 41,
       "path": [
         "5A",
         "1",
@@ -228,6 +266,7 @@
       "label": "6",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 53,
       "path": [
         "6"
       ],
@@ -248,6 +287,7 @@
       "label": "1",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 57,
       "path": [
         "6",
         "1"
@@ -270,6 +310,7 @@
       "label": "a",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 61,
       "path": [
         "6",
         "1",
@@ -294,6 +335,7 @@
       "label": "i",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 65,
       "path": [
         "6",
         "1",
@@ -320,6 +362,7 @@
       "label": "ii",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 69,
       "path": [
         "6",
         "1",
@@ -346,6 +389,7 @@
       "label": "7",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 75,
       "path": [
         "7"
       ],
@@ -366,6 +410,7 @@
       "label": "8",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 81,
       "path": [
         "8"
       ],
@@ -386,6 +431,7 @@
       "label": "8",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 88,
       "path": [
         "8"
       ],
@@ -406,6 +452,7 @@
       "label": "9",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 94,
       "path": [
         "9"
       ],
@@ -426,6 +473,7 @@
       "label": "10",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 100,
       "path": [
         "10"
       ],
@@ -446,6 +494,7 @@
       "label": "11",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 111,
       "path": [
         "11"
       ],
@@ -469,6 +518,7 @@
         "Whakamārama",
         "He ture tauira tēnei."
       ],
+      "order": 130,
       "path": [
         "12"
       ],
@@ -489,6 +539,7 @@
       "label": "1",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 142,
       "path": [
         "1"
       ],
@@ -509,6 +560,7 @@
       "label": "2",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 149,
       "path": [
         "2"
       ],
@@ -526,11 +578,13 @@
       "host": true,
       "href": "DLM-H-9",
       "kind": "intref",
+      "order": 13,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:1",
       "site_id": "DLM-H-1",
       "site_status": "live",
+      "site_target": "DLM-H-1",
       "text": "section 9"
     },
     {
@@ -540,11 +594,13 @@
       "host": false,
       "href": "DLM-NOPE-EXAMPLE",
       "kind": "intref",
+      "order": 28,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:4",
       "site_id": "DLM-H-4",
       "site_status": "live",
+      "site_target": "DLM-H-4",
       "text": "section 100"
     },
     {
@@ -554,11 +610,13 @@
       "host": true,
       "href": "DLM-H-6",
       "kind": "intref",
+      "order": 37,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:5A/1",
       "site_id": "DLM-H-5A-1",
       "site_status": "live",
+      "site_target": "DLM-H-5A-1",
       "text": "section 6"
     },
     {
@@ -572,11 +630,13 @@
       "note_identifiers": [
         "Act 2021 No 12"
       ],
+      "order": 49,
       "ref_id": null,
       "ref_kind": "amending-provision",
       "site": "body:5A",
       "site_id": "DLM-H-5A",
       "site_status": "live",
+      "site_target": "DLM-H-5A",
       "text": "section 4"
     },
     {
@@ -586,11 +646,13 @@
       "host": false,
       "href": "DLM-NOPE-HIST",
       "kind": "intref",
+      "order": 52,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:5A",
       "site_id": "DLM-H-5A",
       "site_status": "live",
+      "site_target": "DLM-H-5A",
       "text": "section 99"
     },
     {
@@ -600,11 +662,13 @@
       "host": true,
       "href": "DLM-NOPE",
       "kind": "intref",
+      "order": 73,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:6/1/a/ii",
       "site_id": "DLM-H-6-1-a-ii",
       "site_status": "live",
+      "site_target": "DLM-H-6-1-a-ii",
       "text": "section 99"
     },
     {
@@ -614,11 +678,13 @@
       "host": true,
       "href": "DLM-H-5A-1-a-ii",
       "kind": "intref",
+      "order": 74,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:6/1/a/ii",
       "site_id": "DLM-H-6-1-a-ii",
       "site_status": "live",
+      "site_target": "DLM-H-6-1-a-ii",
       "text": "section 5A(1)(a)(ii)"
     },
     {
@@ -628,11 +694,13 @@
       "host": true,
       "href": "DLM-H-7",
       "kind": "intref",
+      "order": 87,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:8",
       "site_id": "DLM-H-8",
       "site_status": "live",
+      "site_target": "DLM-H-8",
       "text": "section 7"
     },
     {
@@ -646,11 +714,13 @@
       "host": true,
       "href": "DLM-C-9",
       "kind": "extref",
+      "order": 106,
       "ref_id": null,
       "ref_kind": "external",
       "site": "body:10",
       "site_id": "DLM-H-10",
       "site_status": "live",
+      "site_target": "DLM-H-10",
       "text": "section 9 of the Synthetic Other Act 2010"
     },
     {
@@ -664,11 +734,13 @@
       "host": true,
       "href": "DLM-C-4",
       "kind": "extref",
+      "order": 107,
       "ref_id": null,
       "ref_kind": "external",
       "site": "body:10",
       "site_id": "DLM-H-10",
       "site_status": "live",
+      "site_target": "DLM-H-10",
       "text": "section 4 of that Act"
     },
     {
@@ -682,11 +754,13 @@
       "host": true,
       "href": "DLM-C-MISSING",
       "kind": "extref",
+      "order": 108,
       "ref_id": null,
       "ref_kind": "external",
       "site": "body:10",
       "site_id": "DLM-H-10",
       "site_status": "live",
+      "site_target": "DLM-H-10",
       "text": "section 99 of that Act"
     },
     {
@@ -700,11 +774,13 @@
       "host": true,
       "href": "DLM-P-3",
       "kind": "extref",
+      "order": 109,
       "ref_id": null,
       "ref_kind": "external",
       "site": "body:10",
       "site_id": "DLM-H-10",
       "site_status": "live",
+      "site_target": "DLM-H-10",
       "text": "section 3 of the Synthetic Principal Act 1999"
     },
     {
@@ -718,11 +794,13 @@
       "host": true,
       "href": "DLM-GHOST",
       "kind": "extref",
+      "order": 110,
       "ref_id": null,
       "ref_kind": "external",
       "site": "body:10",
       "site_id": "DLM-H-10",
       "site_status": "live",
+      "site_target": "DLM-H-10",
       "text": "section 1 of an unknown Act"
     },
     {
@@ -732,11 +810,13 @@
       "host": false,
       "href": "DLM-NOPE-QUOTE",
       "kind": "intref",
+      "order": 120,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:11",
       "site_id": "DLM-H-11",
       "site_status": "live",
+      "site_target": "DLM-H-11",
       "text": "section 4"
     },
     {
@@ -746,11 +826,13 @@
       "host": false,
       "href": "DLM-NOPE-AMEND",
       "kind": "intref",
+      "order": 129,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "body:11/3A",
       "site_id": "DLM-INS-3A",
       "site_status": "live",
+      "site_target": "DLM-INS-3A",
       "text": "section 50"
     },
     {
@@ -760,11 +842,13 @@
       "host": true,
       "href": "DLM-H-1",
       "kind": "intref",
+      "order": 148,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "sch1:1",
       "site_id": "DLM-H-SCH1-1",
       "site_status": "live",
+      "site_target": "DLM-H-SCH1-1",
       "text": "section 1"
     },
     {
@@ -774,11 +858,13 @@
       "host": true,
       "href": "DLM-H-SCH1-9",
       "kind": "intref",
+      "order": 155,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "sch1:2",
       "site_id": "DLM-H-SCH1-2",
       "site_status": "live",
+      "site_target": "DLM-H-SCH1-2",
       "text": "clause 9"
     },
     {
@@ -788,11 +874,13 @@
       "host": false,
       "href": "DLM-NOPE-SCHAM",
       "kind": "intref",
+      "order": 169,
       "ref_id": null,
       "ref_kind": "internal",
       "site": "sch2:1",
       "site_id": "DLM-AMSCH-1",
       "site_status": "live",
+      "site_target": "DLM-AMSCH-1",
       "text": "section 2"
     }
   ],
@@ -810,6 +898,7 @@
       "kind": "act",
       "label": "",
       "lang": "en-NZ",
+      "order": 0,
       "path": [],
       "status": "live"
     },
@@ -822,6 +911,7 @@
       "kind": "part",
       "label": "1",
       "lang": "en-NZ",
+      "order": 4,
       "path": [],
       "status": "live"
     },
@@ -834,6 +924,7 @@
       "kind": "prov",
       "label": "1",
       "lang": "en-NZ",
+      "order": 7,
       "path": [
         "1"
       ],
@@ -848,6 +939,7 @@
       "kind": "prov",
       "label": "4",
       "lang": "en-NZ",
+      "order": 14,
       "path": [
         "4"
       ],
@@ -862,6 +954,7 @@
       "kind": "def-para",
       "label": "",
       "lang": "en-NZ",
+      "order": 21,
       "path": [
         "4"
       ],
@@ -876,6 +969,7 @@
       "kind": "prov",
       "label": "5A",
       "lang": "en-NZ",
+      "order": 29,
       "path": [
         "5A"
       ],
@@ -890,6 +984,7 @@
       "kind": "subprov",
       "label": "1",
       "lang": "en-NZ",
+      "order": 33,
       "path": [
         "5A",
         "1"
@@ -905,6 +1000,7 @@
       "kind": "label-para",
       "label": "a",
       "lang": "en-NZ",
+      "order": 38,
       "path": [
         "5A",
         "1",
@@ -921,6 +1017,7 @@
       "kind": "label-para",
       "label": "ii",
       "lang": "en-NZ",
+      "order": 41,
       "path": [
         "5A",
         "1",
@@ -938,6 +1035,7 @@
       "kind": "prov",
       "label": "6",
       "lang": "en-NZ",
+      "order": 53,
       "path": [
         "6"
       ],
@@ -952,6 +1050,7 @@
       "kind": "subprov",
       "label": "1",
       "lang": "en-NZ",
+      "order": 57,
       "path": [
         "6",
         "1"
@@ -967,6 +1066,7 @@
       "kind": "label-para",
       "label": "a",
       "lang": "en-NZ",
+      "order": 61,
       "path": [
         "6",
         "1",
@@ -983,6 +1083,7 @@
       "kind": "label-para",
       "label": "i",
       "lang": "en-NZ",
+      "order": 65,
       "path": [
         "6",
         "1",
@@ -1000,6 +1101,7 @@
       "kind": "label-para",
       "label": "ii",
       "lang": "en-NZ",
+      "order": 69,
       "path": [
         "6",
         "1",
@@ -1017,6 +1119,7 @@
       "kind": "prov",
       "label": "7",
       "lang": "en-NZ",
+      "order": 75,
       "path": [
         "7"
       ],
@@ -1031,6 +1134,7 @@
       "kind": "prov",
       "label": "8",
       "lang": "en-NZ",
+      "order": 81,
       "path": [
         "8"
       ],
@@ -1045,6 +1149,7 @@
       "kind": "prov",
       "label": "8",
       "lang": "en-NZ",
+      "order": 88,
       "path": [
         "8"
       ],
@@ -1059,6 +1164,7 @@
       "kind": "prov",
       "label": "9",
       "lang": "en-NZ",
+      "order": 94,
       "path": [
         "9"
       ],
@@ -1073,6 +1179,7 @@
       "kind": "prov",
       "label": "10",
       "lang": "en-NZ",
+      "order": 100,
       "path": [
         "10"
       ],
@@ -1087,6 +1194,7 @@
       "kind": "prov",
       "label": "11",
       "lang": "en-NZ",
+      "order": 111,
       "path": [
         "11"
       ],
@@ -1101,6 +1209,7 @@
       "kind": "prov",
       "label": "3A",
       "lang": "en-NZ",
+      "order": 123,
       "path": [
         "11",
         "3A"
@@ -1116,6 +1225,7 @@
       "kind": "prov",
       "label": "12",
       "lang": "mi-NZ",
+      "order": 130,
       "path": [
         "12"
       ],
@@ -1130,6 +1240,7 @@
       "kind": "schedule",
       "label": "1",
       "lang": "en-NZ",
+      "order": 138,
       "path": [],
       "status": "live"
     },
@@ -1142,6 +1253,7 @@
       "kind": "prov",
       "label": "1",
       "lang": "en-NZ",
+      "order": 142,
       "path": [
         "1"
       ],
@@ -1156,6 +1268,7 @@
       "kind": "prov",
       "label": "2",
       "lang": "en-NZ",
+      "order": 149,
       "path": [
         "2"
       ],
@@ -1170,6 +1283,7 @@
       "kind": "schedule",
       "label": "2",
       "lang": "en-NZ",
+      "order": 156,
       "path": [],
       "status": "live"
     },
@@ -1182,6 +1296,7 @@
       "kind": "prov",
       "label": "1",
       "lang": "en-NZ",
+      "order": 163,
       "path": [
         "1"
       ],

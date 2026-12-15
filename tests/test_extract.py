@@ -1,5 +1,6 @@
 """The canonical extract (queue 07 items 1 and 2): the validator against the
-spec's golden example and its mutations, and shards with their manifest."""
+spec's golden example and its mutations, shards with their manifest, and
+Claude's emitter (tools/extract.py)."""
 
 from __future__ import annotations
 
@@ -8,24 +9,94 @@ import io
 import json
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "docs" / "review"))
 
+import extract as extract_cli  # noqa: E402
 import extract_check  # noqa: E402
+import ingest as ingest_cli  # noqa: E402
+import make_extract_golden  # noqa: E402
 from nzlaw.extract_format import (  # noqa: E402
     Validator,
     canonical_line,
     check_manifest,
+    compare_manifests,
     iter_lines,
     write_shards,
 )
 
 GOLDEN = ROOT / "tests" / "golden" / "extract"
 EXAMPLE = GOLDEN / "example.jsonl"
+SYNTHETIC_GOLDEN = GOLDEN / "synthetic.jsonl"
+
+GOOD = """<?xml version="1.0"?>
+<act id="DLM1"><cover><title>Good Act 2001</title></cover><body>
+  <prov id="DLM2"><label>1</label><prov.body><para><text>Text.</text></para></prov.body></prov>
+</body></act>
+"""
+# Refused: an element outside the vocabulary. Its root is in Maori.
+REFUSED = """<?xml version="1.0"?>
+<regulation id="LMS10" xml:lang="mi-NZ"><cover><title>Refused Regulations 2020</title></cover><body>
+  <prov id="LMS11"><label>1</label><prov.body><para><text>Text.</text></para></prov.body></prov>
+  <mystery-note id="LMS12"><para><text>Not read.</text></para></mystery-note>
+</body></regulation>
+"""
+BROKEN = "<act id='DLM9'><body>"
+TWIN = GOOD.replace("Good Act 2001", "Good Act 2001 (copy)")
+# One invented Act with the cases the spec settles: a reference in an
+# unnumbered subsection without an id, a Maori span without an id, an
+# Arbortext link, a reference in a definition, a history note with repeated
+# and private-Act identifiers, a repeal over a not-in-force subsection, a
+# schedule inserted by amending text inside a numbered provision, a quoted
+# link, a provision without an id and one without a label, and a history note
+# outside every provision.
+EDGE = """<?xml version="1.0"?>
+<act id="DLM100" xmlns:atidlm="http://www.arbortext.com/namespace/atidlm"><cover><title>Edge Act 2001</title></cover>
+<body>
+  <prov id="DLM101"><label>1</label><prov.body>
+    <subprov><label>1</label><para><text>See <intref href="DLM102" id="DLM110">section 2</intref>.</text>
+      <label-para><label>a</label><para><text>A <text xml:lang="mi-NZ">kupu</text> and
+        <atidlm:link atidlm:xmlId="DLM111"><atidlm:linkcontent>section 2</atidlm:linkcontent>
+        <atidlm:resourcepair atidlm:markupType="intref" atidlm:targetXmlId="DLM102" atidlm:sourceXmlId="DLM111"/>
+        </atidlm:link>.</text></para></label-para>
+    </para></subprov>
+    <subprov><label/><para><text>An unnumbered subsection.</text></para></subprov>
+    <subprov id="DLM112"><label>2</label><para><text>In this section,</text>
+      <def-para id="DLM103"><para><text><def-term>thing</def-term> is as in <intref href="DLM101">section 1</intref>.</text>
+      </para></def-para>
+    </para></subprov>
+  </prov.body>
+  <notes><history><history-note id="DLM113">Section 1 amended, on <amendment-date>1 July 2002</amendment-date>, by
+    <amending-provision href="DLM900" id="DLM114">section 4</amending-provision> of the
+    <amending-leg>Other Act 2002</amending-leg> (2002 No 03), and on <amendment-date>1 July 2003</amendment-date>
+    by (SR 2003/4), the <amending-leg>Other Act 2002</amending-leg> (2002 No 3) and (1996 No 1 (P)).</history-note>
+  </history></notes></prov>
+  <prov id="DLM104" deletion-status="repealed"><label>2</label><prov.body>
+    <subprov deletion-status="not-in-force"><label>1</label><para><text>See
+      <extref href="DLM901">another Act</extref>.</text></para></subprov>
+  </prov.body></prov>
+  <prov id="DLM105"><label>3</label><prov.body><subprov><label>1</label><para><text>Insert:</text><amend>
+    <schedule id="DLM106"><label>M</label><schedule.provisions><prov id="DLM107"><label>1</label><prov.body><para>
+      <text>The <quote.in href="DLM902">Quoted Act</quote.in>.</text></para></prov.body></prov>
+      <prov><label>2</label><prov.body><para><text>A clause without an id.</text></para></prov.body>
+        <notes><history><history-note id="DLM117">Clause 2 inserted by (2004 No 5).</history-note></history></notes>
+      </prov></schedule.provisions>
+    </schedule></amend></para></subprov></prov.body></prov>
+  <prov><label>4</label><prov.body><para><text>No id.</text></para></prov.body></prov>
+  <prov id="DLM108"><prov.body><para><text>No label.</text></para></prov.body></prov>
+</body>
+<end><schedule id="DLM109"><label>1</label><schedule.provisions><prov id="DLM115"><label>1</label><prov.body><para>
+  <text>Clause.</text></para></prov.body></prov></schedule.provisions>
+  <notes><history><history-note id="DLM116">Schedule 1 replaced, on <amendment-date>2 July 2003</amendment-date>,
+    by (SR 2003/4).</history-note></history></notes>
+</schedule></end>
+</act>
+"""
 
 
 def problems_of(lines: list[bytes]) -> list[str]:
@@ -118,6 +189,170 @@ class ValidatorTests(unittest.TestCase):
             write_shards(lines_of(rows), out, rows[0], limit=700)
             self.assertEqual([p.read_bytes() for p in sorted(out.iterdir())],
                              [p.read_bytes() for p in sorted(again.iterdir())])
+
+
+def ingest_and_extract(tmp: Path, files: dict[str, str], manifest: list[dict] | None = None) -> list[dict]:
+    """Ingest XML files written to tmp/xml, extract them and return the rows
+    (the stream is checked against the spec on the way)."""
+
+    src = tmp / "xml"
+    src.mkdir()
+    for name, text in files.items():
+        (src / name).write_text(text, encoding="utf-8")
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        ingest_cli.main([str(src), "-o", str(tmp / "norm"), "--classification", "pco"])
+        args = [str(tmp / "norm"), "-o", str(tmp / "extract")]
+        if manifest is not None:
+            (tmp / "manifest.jsonl").write_text("".join(json.dumps(row) + "\n" for row in manifest), encoding="utf-8")
+            args += ["--manifest", str(tmp / "manifest.jsonl")]
+        code = extract_cli.main(args)
+    if code != 0:
+        raise AssertionError(f"tools/extract.py exited {code}")
+    lines = list(iter_lines(tmp / "extract"))
+    found = problems_of(lines)
+    if found:
+        raise AssertionError(f"the extract breaks the spec: {found[:5]}")
+    if check_manifest(tmp / "extract" / "manifest.json"):
+        raise AssertionError("the manifest does not match the shards")
+    return [json.loads(line) for line in lines]
+
+
+def of_type(rows: list[dict], kind: str, name: str) -> list[dict]:
+    """The rows of one type in one file, without type, file and ordinal (the
+    ordinals are checked by the validator)."""
+
+    return [{key: value for key, value in row.items() if key not in ("type", "file", "ordinal")}
+            for row in rows if row["type"] == kind and row.get("file") == name]
+
+
+class EmitterTests(unittest.TestCase):
+    def test_the_synthetic_fixtures_give_the_golden_extract(self):
+        lines = make_extract_golden.synthetic_lines()
+        self.assertEqual(problems_of(lines), [])
+        self.assertEqual(b"".join(lines), SYNTHETIC_GOLDEN.read_bytes(),
+                         "run docs/review/make_extract_golden.py and read the diff")
+        with TemporaryDirectory() as tmp:
+            extract_cli.build(make_extract_golden.SYNTHETIC, None, None, Path(tmp))
+            header = json.loads(next(iter_lines(Path(tmp))))
+        self.assertRegex(header["parser_revision"], r"^sha256:[0-9a-f]{64}$")
+        self.assertEqual(header["parser_revision"], extract_cli.parser_revision())
+
+    def test_the_same_input_gives_the_same_bytes(self):
+        with TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / "a", Path(tmp) / "b"
+            for out in (first, second, first):
+                extract_cli.build(make_extract_golden.SYNTHETIC, None, None, out, limit=3000)
+            names = sorted(path.name for path in first.iterdir())
+            self.assertEqual(names, sorted(path.name for path in second.iterdir()))
+            self.assertGreater(len(names), 4)
+            self.assertEqual([(first / name).read_bytes() for name in names],
+                             [(second / name).read_bytes() for name in names])
+            self.assertEqual(check_manifest(first / "manifest.json"), [])
+            # A regenerated extract is checked against a committed manifest.
+            expected = json.loads((second / "manifest.json").read_text(encoding="utf-8"))
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(extract_check.main([str(first), "--expect", str(second / "manifest.json")]), 0)
+            expected["shards"][2]["jsonl_sha256"] = "0" * 64
+            expected["parser_revision"] = "sha256:" + "1" * 64
+            self.assertEqual(compare_manifests(json.loads((first / "manifest.json").read_text(encoding="utf-8")),
+                                               expected), [
+                f"manifest: parser_revision is {extract_cli.parser_revision()!r}, expected {expected['parser_revision']!r}",
+                "extract-00002.jsonl.gz: jsonl_sha256 differs from the expected manifest"])
+
+    def test_a_refused_file_gives_only_its_file_record(self):
+        manifest = [{"work_id": "act_public_2001_1", "xml_path": "corpus/act/a.xml"},
+                    {"work_id": "act_public_2001_9", "xml_path": None}]
+        with TemporaryDirectory() as tmp:
+            rows = ingest_and_extract(Path(tmp), {"a.xml": GOOD, "b.xml": REFUSED, "d.xml": BROKEN, "e.xml": TWIN},
+                                      manifest)
+        files = {row["file"]: row for row in rows if row["type"] == "file"}
+        self.assertEqual(rows[0]["corpus_files"], 4)
+        self.assertEqual(files["a.xml"], {
+            "type": "file", "file": "a.xml", "ordinal": 1, "work": "act_public_2001_1", "root": "act",
+            "root_id": "DLM1", "root_lang": None, "lang": "en-NZ", "accepted": True, "reasons": []})
+        self.assertEqual(files["b.xml"], {
+            "type": "file", "file": "b.xml", "ordinal": 1, "work": None, "root": "regulation",
+            "root_id": "LMS10", "root_lang": "mi-NZ", "lang": "mi-NZ", "accepted": False,
+            "reasons": ["unseen-markup"]})
+        self.assertEqual(files["d.xml"], {
+            "type": "file", "file": "d.xml", "ordinal": 1, "work": None, "root": None, "root_id": None,
+            "root_lang": None, "lang": None, "accepted": False, "reasons": ["not-well-formed"]})
+        self.assertEqual((files["e.xml"]["root_id"], files["e.xml"]["accepted"], files["e.xml"]["reasons"]),
+                         ("DLM1", False, ["collision"]))
+        for name in ("b.xml", "d.xml", "e.xml"):
+            self.assertEqual([row["type"] for row in rows if row.get("file") == name], ["file"])
+        self.assertEqual([row["type"] for row in rows if row.get("file") == "a.xml"],
+                         ["file", "id", "id", "provision"])
+
+    def test_the_cases_the_spec_settles(self):
+        with TemporaryDirectory() as tmp:
+            rows = ingest_and_extract(Path(tmp), {"edge.xml": EDGE})
+        self.assertEqual([(row["id"], row["kind"], row["class"]) for row in of_type(rows, "id", "edge.xml")], [
+            ("DLM100", "act", "target"), ("DLM101", "prov", "target"), ("DLM110", "intref", "non-target"),
+            ("DLM112", "subprov", "target"), ("DLM103", "def-para", "target"),
+            ("DLM113", "history-note", "non-target"), ("DLM114", "amending-provision", "non-target"),
+            ("DLM104", "prov", "target"), ("DLM105", "prov", "target"), ("DLM106", "schedule", "target"),
+            ("DLM107", "prov", "target"), ("DLM117", "history-note", "non-target"), ("DLM108", "prov", "target"),
+            ("DLM109", "schedule", "target"), ("DLM115", "prov", "target"),
+            ("DLM116", "history-note", "non-target")])
+        provisions = [(row["id"], row["kind"], row["label"], row["path"], row["host"], row["status"],
+                       row["deletion-status"]) for row in of_type(rows, "provision", "edge.xml")]
+        self.assertEqual(provisions, [
+            ("DLM101", "prov", "1", ["1"], True, "live", None),
+            (None, "subprov", "1", ["1", "1"], True, "live", None),
+            (None, "label-para", "a", ["1", "1", "a"], True, "live", None),
+            # The unnumbered subsection is not a provision.
+            ("DLM112", "subprov", "2", ["1", "2"], True, "live", None),
+            # The outer repeal wins over the not-in-force inside it.
+            ("DLM104", "prov", "2", ["2"], True, "repealed", "repealed"),
+            (None, "subprov", "1", ["2", "1"], True, "repealed", "not-in-force"),
+            ("DLM105", "prov", "3", ["3"], True, "live", None),
+            (None, "subprov", "1", ["3", "1"], True, "live", None),
+            # A schedule starts a new path, even inside section 3(1).
+            ("DLM107", "prov", "1", ["1"], False, "live", None),
+            (None, "prov", "2", ["2"], False, "live", None),
+            (None, "prov", "4", ["4"], True, "live", None),
+            ("DLM108", "prov", None, [], True, "live", None),
+            ("DLM115", "prov", "1", ["1"], True, "live", None)])
+        self.assertTrue(all(row["lang"] == "en-NZ" for row in of_type(rows, "provision", "edge.xml")))
+        refs = [(row["kind"], row["ref_id"], row["href"], row["host"], row["site_id"], row["site_status"])
+                for row in of_type(rows, "ref", "edge.xml")]
+        self.assertEqual(refs, [
+            # The subsection and paragraph have no id: the site is the section.
+            ("intref", "DLM110", "DLM102", True, "DLM101", "live"),
+            ("atidlm:link", None, "DLM102", True, "DLM101", "live"),
+            ("intref", None, "DLM101", True, "DLM103", "live"),
+            ("amending-provision", "DLM114", "DLM900", False, "DLM101", "live"),
+            ("extref", None, "DLM901", True, "DLM104", "repealed"),
+            ("quote.in", None, "DLM902", False, "DLM107", "live")])
+        self.assertEqual(of_type(rows, "note", "edge.xml"), [
+            {"id": "DLM113", "provision_id": "DLM101",
+             "identifiers": ["Act 2002 No 3", "SR 2003/4", "Act 2002 No 3", "Act 1996 No 1 (P)"],
+             "titles": ["Other Act 2002", "Other Act 2002"], "dates": ["1 July 2002", "1 July 2003"]},
+            # The nearest provision has no id; section 3 (DLM105) is further out.
+            {"id": "DLM117", "provision_id": None, "identifiers": ["Act 2004 No 5"], "titles": [], "dates": []},
+            # Outside every provision.
+            {"id": "DLM116", "provision_id": None, "identifiers": ["SR 2003/4"], "titles": [],
+             "dates": ["2 July 2003"]}])
+        # The span has no id; its nearest ancestor with one is the section.
+        self.assertEqual(of_type(rows, "lang", "edge.xml"), [{"id": "DLM101", "kind": "text", "lang": "mi-NZ"}])
+
+    def test_old_json_and_counts_that_do_not_add_up_are_refused(self):
+        with TemporaryDirectory() as tmp:
+            norm = Path(tmp) / "norm"
+            norm.mkdir()
+            old = json.loads((make_extract_golden.SYNTHETIC / "DLM-SYN-OTHER.json").read_text(encoding="utf-8"))
+            (norm / "DLM-SYN-OTHER.json").write_text(json.dumps(old), encoding="utf-8")
+            listing = {"kind": "ingest-refusals", "summary": {"files_read": 2}, "refusals": []}
+            (Path(tmp) / "norm.refusals.json").write_text(json.dumps(listing), encoding="utf-8")
+            with self.assertRaisesRegex(extract_cli.ExtractError, "says 2 files were read"):
+                extract_cli.build(norm, Path(tmp) / "norm.refusals.json", None, Path(tmp) / "x")
+            del old["notes"]
+            (norm / "DLM-SYN-OTHER.json").write_text(json.dumps(old), encoding="utf-8")
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(extract_cli.main([str(norm), "-o", str(Path(tmp) / "x")]), 2)
+            self.assertIn("written before the extract fields existed", err.getvalue())
 
 
 if __name__ == "__main__":

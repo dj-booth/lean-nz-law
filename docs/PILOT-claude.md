@@ -3765,3 +3765,83 @@ or `emphasis` with an href is still refused. With the rule switched off
   `Checked.lean`) is byte-identical to the queue 06 item 5 bench.
 
 These are structural checks, not legal advice.
+
+## Queue 07 (parser coverage) item 2: Claude's canonical extract
+
+`tools/extract.py` writes the canonical extract of `docs/EXTRACT-FORMAT.md`
+from `tools/ingest.py`'s JSON and its refusal list. The corpus manifest gives
+each file its work id. The output goes outside the repository: gzip shards of
+at most 1,000,000 uncompressed bytes and a manifest with each shard's rows and
+sha256. Only the manifest is committed (`results/extract/manifest.json`, with
+`results/extract/totals.json`). A regenerated extract is checked against it
+with `tools/extract_check.py NEW/manifest.json --expect
+results/extract/manifest.json`, which compares every shard's uncompressed hash.
+
+### What the parser now records
+
+The extract needs facts the normalized JSON did not hold, so
+`parse_instrument` adds them. Nothing it wrote before changed:
+
+- every id, provision and reference gets its document position (`order`);
+- a reference gets its site: the nearest enclosing element that is the root
+  or of a target kind and has an id (`site_target`);
+- a provision without a `label` child is marked (`label_missing`);
+- the document gains `notes` (every `history-note`: id, nearest `prov` id,
+  identifiers in text order, `amending-leg` titles, `amendment-date`s),
+  `maori_tags` (every element whose own `xml:lang` is `mi-NZ`) and
+  `lang_attr` (the root's own `xml:lang`).
+
+A refused file's record in the refusal list now carries its root's kind, id
+and `xml:lang` (`null`s if it is not well-formed), so its file record can be
+written. JSON written before these fields existed is refused by the emitter
+(exit 2), not read as if it had none.
+
+Over all 8,890 files, the new JSON minus the added fields equals the item 0
+run's JSON in every file (`work2` script `new_fields_only.py`; 0 files
+differ). The reports and the Lean generation read the same data as before.
+
+### Results
+
+- Ingest: 8,890 read, 8,890 normalized, 0 refused; 134 s, peak 1.3 GB.
+- Extract: 3,998,343 lines (header and 3,998,342 records) in 736 shards; 42
+  to 45 s, peak 0.8 GB. `tools/extract_check.py` finds 0 problems. Two runs
+  wrote the same bytes in all 736 shards and the manifest. A third run, after
+  the last code change, differs from them only in shard 0, which holds the
+  header with the new code hash.
+- The totals, with the baseline and Astra's extract beside them, are in
+  `docs/EXTRACT-FORMAT.md` ("Claude's extract"). Ids 1,471,668, host
+  provisions 1,145,232 and references 822,473 are the baseline's 8,889-file
+  numbers plus SR 2016/225's. Against Astra's extract at 41a4de9 every id,
+  note and language-row count is equal and so is the provision total. The
+  reference total is one higher (the quote.in). Host provisions are 2,726
+  higher and host references 446 higher. Item 3 classifies these row by row.
+
+### Tests
+
+`tests/test_extract.py` gains five emitter tests: the synthetic fixtures give
+the golden extract `tests/golden/extract/synthetic.jsonl` (written by
+`docs/review/make_extract_golden.py`; the header's code hash is a
+placeholder there); the same input gives the same bytes, and a manifest is
+checked against an expected one; a refused file (unseen markup, not
+well-formed, a collision) gives only its file record, and work ids come from
+the manifest; one invented Act covers the cases the spec settles (site of a
+reference in an id-less subsection or a definition, an Arbortext link, a
+quoted link, repeated and private-Act identifiers, a repeal over a
+not-in-force subsection, a schedule inside amending text, a note outside
+every provision and one whose nearest provision has no id, a provision with
+no id or no label, a Māori span with no id); old JSON and counts that do not
+add up are refused. Ten deliberate breaks of the emitter or the parser's new
+fields were tried. Eight failed at least one test at once. One was a no-op,
+because rows are sorted by document position anyway, so it proves nothing.
+One, a note keeping an outer section's id, first survived; the invented Act
+gained the case that catches it, and it now fails.
+
+### Gates
+
+- Tests: 205 pass (200 before, 5 new).
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts; peak
+  1,625 MB. The census (25,952 target rows; 29,645 internal and 2,085
+  external claims) and all 59 generated Lean files are byte-identical to the
+  item 0 bench.
+
+These are structural checks, not legal advice.

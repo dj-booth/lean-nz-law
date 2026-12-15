@@ -11,8 +11,11 @@
   "id": "DLM-SYN-REPEALED",
   "kind": "act",
   "lang": "en-NZ",
+  "lang_attr": "en-NZ",
+  "maori_tags": [],
   "non_host_provisions": [],
   "non_targets": [],
+  "notes": [],
   "number": "9003",
   "provisions": [
     {
@@ -27,6 +30,7 @@
       "label": "3",
       "lang": "en-NZ",
       "maori_spans": [],
+      "order": 4,
       "path": [
         "3"
       ],
@@ -51,6 +55,7 @@
       "kind": "act",
       "label": "",
       "lang": "en-NZ",
+      "order": 0,
       "path": [],
       "status": "live"
     },
@@ -63,6 +68,7 @@
       "kind": "prov",
       "label": "3",
       "lang": "en-NZ",
+      "order": 4,
       "path": [
         "3"
       ],

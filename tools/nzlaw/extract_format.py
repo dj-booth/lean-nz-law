@@ -437,3 +437,28 @@ def check_manifest(manifest_path: Path) -> list[str]:
             if header.get(key) != manifest.get(key):
                 problems.append(f"manifest: {key} differs from the header")
     return problems
+
+
+# What two manifests of the same extract share on any machine. The
+# compressed bytes and their hash depend on the zlib build, so they are not
+# compared.
+MANIFEST_KEYS = ("format", "version", "parser", "parser_revision", "corpus_files", "rows", "rows_by_type",
+                 "shard_limit_bytes")
+SHARD_KEYS = ("path", "rows", "jsonl_bytes", "jsonl_sha256", "first_file", "last_file")
+
+
+def compare_manifests(actual: dict, expected: dict) -> list[str]:
+    """Differences between an extract's manifest and an expected one (a
+    committed manifest that a regenerated extract must match)."""
+
+    problems = [f"manifest: {key} is {actual.get(key)!r}, expected {expected.get(key)!r}"
+                for key in MANIFEST_KEYS if actual.get(key) != expected.get(key)]
+    shards, wanted = actual.get("shards", []), expected.get("shards", [])
+    if len(shards) != len(wanted):
+        problems.append(f"manifest: {len(shards)} shards, expected {len(wanted)}")
+    for shard, want in zip(shards, wanted):
+        for key in SHARD_KEYS:
+            if shard.get(key) != want.get(key):
+                problems.append(f"{want.get('path')}: {key} differs from the expected manifest")
+                break
+    return problems

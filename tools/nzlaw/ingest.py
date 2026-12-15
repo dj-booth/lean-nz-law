@@ -18,7 +18,7 @@ from nzlaw.fetch import (
     choose_latest_version,
     xml_format_url,
 )
-from nzlaw.parse_xml import UnknownMarkup, parse_instrument
+from nzlaw.parse_xml import UnknownMarkup, local, parse_instrument, xml_lang
 
 
 class IngestError(Exception):
@@ -64,9 +64,23 @@ def _portable_path(path: Path) -> str:
     return path.name
 
 
-def _refusal(path: Path, reason: str, message: str, ident: str | None = None) -> dict:
+def _refusal(path: Path, reason: str, message: str, ident: str | None = None, root: dict | None = None) -> dict:
     own = {"reason": reason, "elements": [], "attributes": [], "id": ident, "message": message}
-    return {"file": _portable_path(path), **own, "reasons": [own]}
+    return {"file": _portable_path(path), **own, "reasons": [own], **(root or _root_of(None))}
+
+
+def _root_of(text: str | None) -> dict:
+    """The root element's kind, id and own ``xml:lang`` of a refused file,
+    for its record in the canonical extract (queue 07 item 2); all None if
+    the file is not well-formed."""
+
+    try:
+        root = ET.fromstring(text) if text is not None else None
+    except ET.ParseError:
+        root = None
+    if root is None:
+        return {"root": None, "root_id": None, "root_lang": None}
+    return {"root": local(root.tag), "root_id": root.get("id") or None, "root_lang": xml_lang(root)}
 
 
 def ingest_files(
@@ -96,7 +110,7 @@ def ingest_files(
         except UnknownMarkup as error:
             if refusals is None:
                 raise
-            refusals.append({"file": _portable_path(path), **error.record()})
+            refusals.append({"file": _portable_path(path), **error.record(), **_root_of(text)})
             continue
         except (ET.ParseError, UnicodeDecodeError) as error:
             if refusals is None:
@@ -114,7 +128,9 @@ def ingest_files(
             )
             if refusals is None:
                 raise IngestError(message)
-            refusals.append(_refusal(path, "collision", message, document["id"]))
+            refusals.append(_refusal(path, "collision", message, document["id"],
+                                     {"root": document["kind"], "root_id": document["id"] or None,
+                                      "root_lang": document.get("lang_attr")}))
             continue
         sources[target] = path
         written.append(dump_instrument(document, out_dir))

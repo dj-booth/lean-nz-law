@@ -77,7 +77,8 @@ reason in [Changes from the draft](#changes-from-the-draft).
 
 - Extract shards are derived data. They stay outside the repository. The
   manifest may be committed, and the extract is checked by regenerating it
-  and comparing `jsonl_sha256` shard by shard.
+  and comparing `jsonl_sha256` shard by shard
+  (`tools/extract_check.py NEW/manifest.json --expect results/extract/manifest.json`).
 
 ## Records
 
@@ -93,7 +94,7 @@ of its type in its file, in document order. A file record's ordinal is 1.
 | `format` | `"nzlaw-extract"` |
 | `version` | `1` |
 | `parser` | `"claude"` or `"astra"` |
-| `parser_revision` | identifies the code that wrote the extract. Claude writes `"sha256:"` and the hash of its extract code path (`tools/extract.py`, `tools/ingest.py`, `tools/nzlaw/__init__.py`, `cite.py`, `ingest.py`, `parse_xml.py`). |
+| `parser_revision` | identifies the code that wrote the extract. Claude writes `"sha256:"` and the hash of its extract code path (`tools/extract.py`, `tools/ingest.py`, and in `tools/nzlaw/` `__init__.py`, `cite.py`, `extract_format.py`, `ingest.py`, `parse_xml.py`; the `CODE` list in `tools/extract.py`). |
 | `corpus_files` | the number of `file` records |
 
 The header has no `file` or `ordinal`.
@@ -267,7 +268,9 @@ the reference's kind, a `site_id` is a target, a note's id is a
 path ends in its own label. With a manifest it checks every shard's rows,
 size and uncompressed hash. It exits 0 if nothing is wrong. `--allow-missing
 TYPE.FIELD` lets an extract written to the draft be checked for everything
-else.
+else. `--expect MANIFEST` also requires the extract's manifest to match a
+committed one: the same code revision, counts, and shards with the same
+uncompressed bytes.
 
 The fields and checks are in `tools/nzlaw/extract_format.py`. The golden
 example `tests/golden/extract/example.jsonl` is a hand-built extract of two
@@ -396,6 +399,52 @@ These are Claude's normalized output before this format existed, with SR
 (host 1,142,506); 822,472 references (host 478,260); 186,767 notes (167,420
 with a `provision_id`); 3,425 lang rows in 38 files.
 
-### Claude's extract at this commit
+### Claude's extract (queue 07 item 2)
 
-Written by queue 07 item 2 (`tools/extract.py`), below.
+Written by `tools/extract.py` from `tools/ingest.py`'s JSON of all 8,890
+files (none refused), with the work ids of the corpus manifest. Its manifest
+is `results/extract/manifest.json`, and the totals below are
+`results/extract/totals.json` (`docs/review/extract_totals.py`, which counts
+any parser's extract the same way). The shards are not committed. To check
+them, regenerate and compare:
+
+```sh
+python3 tools/ingest.py <corpus>/xml --recursive --classification pco -o <scratch>/norm --quiet
+python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract
+python3 tools/extract_check.py <scratch>/extract/manifest.json --expect results/extract/manifest.json
+```
+
+- 3,998,343 lines in 736 shards: the header and 3,998,342 records. The
+  validator finds no problem. Two runs give the same bytes in every shard
+  and the manifest. Ingest takes 134 s (peak 1.3 GB); the extract 45 s (peak
+  0.8 GB).
+- Files: 8,890, all read; 2,992 Acts and 5,898 regulations; `root_lang`
+  `en-NZ` on 7,992 roots and absent on 898 (`lang` is `en-NZ` for all).
+- Ids: 1,471,668 rows (target 419,674, non-target 1,051,994); 1,471,522
+  distinct. This is the baseline's 1,465,805 plus SR 2016/225's 5,863.
+- Provisions: 1,505,119 rows. Host 1,145,232 = prov 219,080 + subprov
+  367,434 + label-para 558,718: the baseline's 1,137,799 plus SR 2016/225's
+  7,433. Non-host 359,887. Host provision language: `en-NZ` 1,142,272,
+  `mi-NZ` 2,960. Labels: 369 host and 37 non-host `prov`s have an empty
+  label. Every `subprov` and `label-para` row has no id.
+- References: 822,473 rows = extref 294,893, intref 214,244,
+  amending-provision 176,618, leg-title 59,211, atidlm:link 51,609, term
+  25,556, pageref 340, resourcepair 1, quote.in 1. This is the baseline's
+  819,447 plus SR 2016/225's 3,026. Host 478,706. No `site_id` is `null`.
+  References without a `ref_id`: as in the baseline, plus atidlm:link
+  51,609 (a link's id is in `atidlm:xmlId`), pageref 12 and resourcepair 1.
+  The quote.in has an id of its own.
+- Notes: 186,767 (186,766 with an id, 167,420 with a `provision_id`);
+  185,684 identifiers, 185,598 titles, 186,902 dates; 1,913 notes name no
+  identifier.
+- Language: 3,425 `lang` rows in 38 files.
+
+Against Astra's extract at 41a4de9, counted the same way: the same numbers
+for files (but `file.lang`, which Astra does not write), every id count,
+the provision total, every note count, and the `lang` rows by kind. Where
+the totals differ: one more reference (the quote.in, which Astra does not
+write); 2,726 more host provisions and 446 more host references (host
+scope; Claude's parser does not yet apply the parent decision on
+non-operative matter); Astra's 322,560 `null` site ids and 3,133 `null`
+lang ids (the site and lang id rules above). `docs/review/EXTRACT-COMPARE.md`
+joins the two extracts row by row and classifies every difference.

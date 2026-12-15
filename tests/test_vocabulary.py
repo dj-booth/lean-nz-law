@@ -66,8 +66,20 @@ def link(kind: str = "extref", target: str = "DLM555", text: str = "section 5", 
             f'atidlm:state="UNCHANGED"/></atidlm:resourcepair>{extra}</atidlm:link>')
 
 
+def unplaced(value):
+    """``value`` without the records' document positions (``order``, for the
+    canonical extract): an element added to a fixture moves every later
+    position, and these tests are about how markup is read, not where."""
+
+    if isinstance(value, dict):
+        return {key: unplaced(item) for key, item in value.items() if key != "order"}
+    if isinstance(value, list):
+        return [unplaced(item) for item in value]
+    return value
+
+
 def parse(xml: str) -> dict:
-    return parse_instrument(xml, "fixture.xml", "synthetic")
+    return unplaced(parse_instrument(xml, "fixture.xml", "synthetic"))
 
 
 def probe_of(document: dict) -> dict:

@@ -388,6 +388,12 @@ class State:
     # instrument when one is a root id (AUDIT-5 item 5). Never titles.
     note_identifiers: tuple[str, ...] = ()
     note_cited_hrefs: tuple[str, ...] = ()
+    # For the canonical extract (queue 07 item 2, docs/EXTRACT-FORMAT.md):
+    # the id of the nearest enclosing element that is the root or a
+    # reference target and has an id (a reference's site_id), and the id of
+    # the nearest enclosing prov (None if it has none; a note's provision_id).
+    site_target: str | None = None
+    prov_id: str | None = None
 
 
 def _flag(el: ET.Element, attr: str, values: dict[str, bool]) -> bool:
@@ -512,6 +518,41 @@ def defined_terms(el: ET.Element) -> list[str]:
 
     rec(el, True)
     return terms
+
+
+def note_identifiers_in_order(text: str) -> list[str]:
+    """The identifiers ``note_identifiers`` reads, in text order with repeats
+    kept, as the canonical extract lists them (docs/EXTRACT-FORMAT.md)."""
+
+    hits = [(m.start(), f"Act {m.group(1)} No {m.group(2).lstrip('0') or '0'}") for m in YEAR_NUMBER.finditer(text)]
+    hits += [(m.start(), f"Act {m.group(1)} No {m.group(2).lstrip('0') or '0'} ({m.group(3)})")
+             for m in LOCAL_PRIVATE_IDENTIFIER.finditer(text)]
+    hits += [(m.start(), f"{m.group(1)} {m.group(2)}/{m.group(3).lstrip('0') or '0'}")
+             for m in SR_IDENTIFIER.finditer(text)]
+    return [value for _, value in sorted(hits)]
+
+
+def texts_of(el: ET.Element, tag: str) -> list[str]:
+    """The collapsed text of every ``tag`` element inside ``el``, in document
+    order, repeats kept."""
+
+    return [collapse("".join(node.itertext())) for node in el.iter() if local(node.tag) == tag]
+
+
+def maori_tags(root: ET.Element, position: dict) -> list[dict]:
+    """Every element whose own ``xml:lang`` is ``mi-NZ``, in document order:
+    its kind, its id or else its nearest id-bearing ancestor's, and its
+    document position (the extract's ``lang`` records)."""
+
+    found = []
+    stack = [(root, None)]
+    while stack:
+        el, above = stack.pop()
+        own = el.get("id") or None
+        if xml_lang(el) == "mi-NZ":
+            found.append({"id": own or above, "kind": readable_name(el.tag), "order": position[el]})
+        stack.extend((child, own or above) for child in reversed(list(el)))
+    return found
 
 
 def parse_history_note(el: ET.Element) -> dict:
@@ -1092,7 +1133,12 @@ def parse_instrument(
 
     number = root.get("act.no") or root.get("sr.no") or root.get("bill.no")
     root_lang = xml_lang(root) or "en-NZ"
-    state = State(lang=root_lang)
+    state = State(lang=root_lang, site_target=root.get("id") or None)
+    # Each element's place in document order (the root is 0). Records carry
+    # it as "order", so the canonical extract can number them in document
+    # order across the lists they are kept in.
+    position = {el: index for index, el in enumerate(root.iter())}
+    notes: list[dict] = []
     provisions: list[dict] = []
     non_host_provisions: list[dict] = []
     targets: list[dict] = []
@@ -1116,10 +1162,14 @@ def parse_instrument(
         if not ident:
             return
         operative = st.host and st.block == "operative"
+        if el.tag.startswith("{"):
+            # A namespaced element is named with its prefix (atidlm:link).
+            tag = readable_name(el.tag)
         if el is not root and tag not in STRUCTURAL_TARGETS:
             # The status matters for a defined term (a def-term is the target
             # of a defined-term link) and is recorded for every element.
-            non_targets.append({"id": ident, "kind": tag, "host": operative, "block": st.block, "status": st.status})
+            non_targets.append({"id": ident, "kind": tag, "host": operative, "block": st.block, "status": st.status,
+                                "order": position[el]})
             return
         targets.append(
             {
@@ -1135,6 +1185,7 @@ def parse_instrument(
                 "host": st.group_host if tag in AMEND_GROUPS else operative,
                 "block": st.block,
                 "lang": st.lang,
+                "order": position[el],
             }
         )
 
@@ -1192,6 +1243,8 @@ def parse_instrument(
             "link_kind": link_kind,
             "link_source": source,
             "link_id": el.get(ATIDLM + "xmlId"),
+            "order": position[el],
+            "site_target": state.site_target,
         }
         if link_kind == "amending-provision":
             record["note_identifiers"] = list(state.note_identifiers)
@@ -1217,6 +1270,11 @@ def parse_instrument(
             "host": host,
             "block": state.block,
             "site_status": state.status,
+            "order": position[el],
+            # The extract's site_id (docs/EXTRACT-FORMAT.md): the nearest
+            # enclosing target with an id. "site_id" above is the citing
+            # provision or container, as the checks use it.
+            "site_target": state.site_target,
         }
         if tag == "amending-provision":
             # The identifiers of the enclosing history note, e.g. "Act 2019
@@ -1245,11 +1303,23 @@ def parse_instrument(
         lang = xml_lang(el)
         if lang and lang != state.lang:
             state = replace(state, lang=lang)
+        ident = el.get("id") or None
+        if ident and tag in STRUCTURAL_TARGETS and not el.tag.startswith("{") and ident != state.site_target:
+            state = replace(state, site_target=ident)
+        if tag == "prov" and ident != state.prov_id:
+            state = replace(state, prov_id=ident)
         if el.tag == LINK_TAG or el.tag in LINK_PAIR_TAGS:
             # A link with no href (or a resource pair outside any link): read
             # from its pair. Its visible text can hold inline markup, which
             # is walked like a reference's; the pair holds only metadata.
             content = add_link(el, state, stack)
+            # Ids on the link and on what is not walked (the link text
+            # element itself, the pair, its metadata) are recorded here, so
+            # the extract has a row for every id. The corpus has none.
+            walked = set() if content is None else {node for child in content for node in child.iter()}
+            for node in el.iter():
+                if node.get("id") and node not in walked:
+                    add_target(node, readable_name(node.tag), state, "")
             for child in [] if content is None else list(content):
                 walk(child, state, tree_parent, stack)
             return
@@ -1270,6 +1340,16 @@ def parse_instrument(
             host_rec = nearest_host(stack)
             if host_rec is not None:
                 host_rec["history"].append(note)
+            # Every history note, wherever it sits, for the extract's note
+            # records (a note outside every prov has provision_id None).
+            notes.append({
+                "id": el.get("id"),
+                "order": position[el],
+                "provision_id": state.prov_id,
+                "identifiers": note_identifiers_in_order(note["raw"]),
+                "titles": texts_of(el, "amending-leg"),
+                "dates": texts_of(el, "amendment-date"),
+            })
             state = replace(state, note_identifiers=tuple(note_identifiers(note["raw"])),
                             note_cited_hrefs=tuple(note_cited_hrefs(el)))
             for child in list(el):
@@ -1357,7 +1437,12 @@ def parse_instrument(
                     "block": child_state.block,
                     "maori_spans": maori_spans(el, child_state.lang),
                     "history": [],
+                    "order": position[el],
                 }
+                if not any(local(child.tag) == "label" for child in el):
+                    # No label element at all (the extract's label null), as
+                    # against an empty one (""). The corpus has none.
+                    record["label_missing"] = True
                 record_of[el] = record
                 if record["host"]:
                     provisions.append(record)
@@ -1506,6 +1591,9 @@ def parse_instrument(
         "terminated": terminated,
         "status": status,
         "lang": root_lang,
+        # The root's own xml:lang attribute, or None ("lang" is the effective
+        # language, en-NZ by default).
+        "lang_attr": xml_lang(root),
         "date_as_at": root.get("date.as.at"),
         "api": api_block,
         "defs": defs,
@@ -1515,4 +1603,8 @@ def parse_instrument(
         "non_targets": non_targets,
         "refs": refs,
         "tree": tree,
+        # For the canonical extract (queue 07 item 2): every history note,
+        # and every element tagged xml:lang="mi-NZ".
+        "notes": notes,
+        "maori_tags": maori_tags(root, position),
     }
