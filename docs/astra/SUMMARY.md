@@ -4,7 +4,7 @@ Structural checks only, never legal advice.
 
 **73 host intrefs and 34 host extrefs have absent IDs in identifiable loaded works.** All 34 external citations have one label match each. A shared number cannot establish intended identity or continuity of substance.
 
-[107 defect rows and bilingual excerpts](EVIDENCE.md) · [Cross-review of Claude bb6f038](REVIEW-CLAUDE-bb6f038.md) · [Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/)
+[Claude c88297e and fcf050a](REVIEW-CLAUDE-fcf050a.md) · [107 defect rows and bilingual excerpts](EVIDENCE.md) · [Cross-review of Claude bb6f038](REVIEW-CLAUDE-bb6f038.md) · [Methods](FULL.md) · [Pipeline requests](REQUESTS.md) · [Results](../../results/astra/)
 
 ## Reproduce the checks
 
@@ -17,10 +17,11 @@ R=results/astra
 python3 -B tools/verify/scale.py "$C" --pilot-xml "$P" --check
 python3 -B tools/verify/evidence.py "$C" --check
 python3 -B tools/verify/review.py "$C" "$P" --check
+python3 -B tools/verify/review.py "$C" "$P" --revision fcf050a --check
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 ```
 
-All 8,890 downloaded versions matched the manifest digests and parsed, comprising 2,992 public Acts and 5,898 PCO instruments. The manifest lists 35,913 works. Electoral Amendment Regulations 2001 had XML unavailable after HTTP 404. The lexical recount found zero mismatches.
+All 71 Astra tests passed with the local pilot. All 8,890 downloaded versions matched the manifest digests and parsed, comprising 2,992 public Acts and 5,898 PCO instruments. The manifest lists 35,913 works. Electoral Amendment Regulations 2001 had XML unavailable after HTTP 404. The lexical recount found zero mismatches.
 
 ## D1 · Consolidated insertions
 
@@ -53,24 +54,36 @@ git show 9a9b678:results/astra/dangling-baseline.json | jq '.totals,.results,.ab
 
 The `trees` map in each `review-claude-*.json` associates original full commit IDs with their Git tree SHA-1 values. With a replayed history, supply an archive directory containing one pristine subdirectory per seven-character **original** ID and a neighbouring `<id>.tree` file containing its full tree SHA. For example, use `bb6f038/` and `bb6f038.tree`. Keep the original names even if the replayed commit has a different ID. The verifier checks the declaration and hashes the copied files, directories, executable bits and symbolic links against its pinned values before any build. It runs only in temporary copies. No Git objects are needed in this mode.
 
-The following creates the layout when the original objects are available. An auditor with supplied trees can skip preparation and run just the last command with `T` pointing to that directory.
+The following creates the layout when the original objects are available. An auditor with supplied trees can skip preparation and run just the last two commands with `T` pointing to that directory.
 
 ```sh
 T=$(mktemp -d /tmp/astra-review.XXXXXXXX)
-for rev in 58412a1 5f12e50 cce47e2 286bae0 bb6f038
+for rev in 58412a1 5f12e50 cce47e2 286bae0 bb6f038 c88297e fcf050a
 do
     mkdir "$T/$rev"
     git archive "$rev" | tar -xf - -C "$T/$rev"
     git show -s --format=%T "$rev" > "$T/$rev.tree"
 done
 python3 -B tools/verify/review.py "$C" "$P" --archives "$T" --check
+python3 -B tools/verify/review.py "$C" "$P" --revision fcf050a --archives "$T" --check
 ```
 
 Both replay modes require the local Lean 4.23.0 toolchain and Python. The JSON and generated tables are checked byte for byte. The introductory prose records manual assessments.
 
+## D3 · Claude’s duplicate numbering changes
+
+The [new review](REVIEW-CLAUDE-fcf050a.md) and [JSON](../../results/astra/review-claude-fcf050a.json) cover c88297e and fcf050a. Only the pilot write-up changed between the two. Both met 28 of the original 34 expectations and passed all 16 additional probes and controls. M6, M12, M13, M20, M21 and M33 remain open. The revision command above includes both complete mutation runs. Both snapshots passed 52 Python tests and their default Lake builds. The two full commit and tree IDs are in [Pinned input trees](REVIEW-CLAUDE-fcf050a.md#pinned-input-trees).
+
+| Duplicate groups | All | Live | Reused | All repealed | Parallel text |
+|---|---:|---:|---:|---:|---:|
+| Pilot | 72 | 0 | 61 | 11 | 0 |
+| Corpus | 1,134 | 412 | 459 | 50 | 213 |
+
+Of the 412 live rows, 373 involve smaller units and 34 lack direct provision labels. The rest are the Building Code’s generic Clause label, one bracketed alternative and the three exact C4 groups. The [six categories](REVIEW-CLAUDE-fcf050a.md#classification-of-live-rows) use XML ancestry and an explicit marker rule. This gives 148 marker rows against Claude’s rough count of 155. Of [20 hand checks](REVIEW-CLAUDE-fcf050a.md#twenty-xml-checks), six are true structural duplicates, eleven are tool errors and three are undetermined. The sample was chosen for coverage. Neither the item 7 run nor an ITA split was present at the pinned tip.
+
 ## D4 · Pilot reference definitions
 
-The [25-Act replay](REVIEW-CLAUDE-bb6f038.md#per-act-counts) now gives all host sites and live citing sites separately. Front matter is a subset of Claude’s host count. Astra excludes it. The last two columns show how much the old difference fell, first for all sites and then for live citing sites. These are source definitions, independent of target status.
+The [25-Act replay](REVIEW-CLAUDE-fcf050a.md#per-act-counts) now gives all host sites and live citing sites separately. Front matter is a subset of Claude’s host count. Astra excludes it. The last two columns show how much the old difference fell, first for all sites and then for live citing sites. These are source definitions, independent of target status.
 
 | Metric | Claude all / live | Front all / live | Astra all / live | Insertions restored, all | Restored, live |
 |---|---:|---:|---:|---:|---:|
@@ -82,7 +95,11 @@ The [25-Act replay](REVIEW-CLAUDE-bb6f038.md#per-act-counts) now gives all host 
 
 The insertion and deletion filters overlap at ten external references and one leg-title under repealed DLM7298609 in the Legislation Act 2019. Seven of the ten are unverified. The live-only totals retain those exclusions.
 
-## Label evidence
+## D5 · Defect rows and bilingual evidence
+
+[All 107 occurrences](EVIDENCE.md) give the source file, one-based ordinal, href, cited label, all label-matched IDs and inherited deletion. The [parallel passages](EVIDENCE.md#numbered-parallel-passages) cover both Hineuru offsets, Whakatōhea (7) and (11), and the alternating list in the Taranaki Maunga legislation. Each window gives three lines per language, with element positions.
+
+### Label evidence
 
 The [complete absence rows](../../results/astra/absent-001.json) now include the cited text, label, candidate IDs, numbering scope and inherited deletion status. All 34 host extrefs had exactly one candidate, giving 11 distinct IDs. None carries a deletion marker. In the Maori Purposes Act 1981, section 10 cites section 14(2) of the 1926 Act. The missing href is `DLM202952`. The current section 14 is `DLM5389702`. Two references to Part 1 of Schedule 1 of the Summary Proceedings Act have a single matching Part, but the owner contains two schedules numbered 1, one repealed. Label reuse is possible.
 
