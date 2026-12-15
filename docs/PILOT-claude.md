@@ -5599,7 +5599,8 @@ Item 7 asks for the status of each point of queue 06 addendum A6 (addendum
     bug 5. Since 007bad0 (queue 09 item 3) the report counts those notes.
 - **Item 5, the merge: done** in 88e0985. Astra's branch has moved since,
   from 4de6617 to 0a66131: five commits, all inside Astra's owned paths.
-  As the brief's last step, it is merged again (section below).
+  As the brief's last step, it is merged again (section below). By then it
+  had reached 50df51b, three commits more, and 17a7b83 merges that.
 - **Item 6, "3,001 files": done.** No document says "3,001 files", as the
   Decisions section records.
 
@@ -5909,5 +5910,66 @@ on a committed script under `docs/review/`:
 | `build_ledger.py` | queue 09 item 5: the build's wall and CPU totals, median, modules over 5 s and largest peaks, and the 8,889-file build's recounted |
 | `census_diff.py` | queue 09 item 5: the claims added and lost since the 8,889-file build, and the 464 claims on the High Court Rules (`--gen`) |
 | `non_operative_claims.py` | queue 09 item 5: non-operative matter read as host makes 307 `IntRef` and 74 `ExtRef` claims. Per instrument, these are the claims the build lost, except one struck-out `extref` that 5fcdf53 had already taken out of the host. |
+| `merge_check.py` | queue 09 item 7 and queue 10 item 6: the merge 17a7b83 (and 88e0985 before it) takes Astra's version of every Astra-owned path and Claude's of every other |
+
+These are structural checks, not legal advice.
+
+## Queue 09 (AUDIT-7) item 7 and queue 10 (AUDIT-8) item 6: Astra's branch merged again
+
+Both briefs end the same way: if `codex/astra-tooling` has moved since the
+merge, merge it again as before. That means a normal merge commit, with no
+rebase and no force push, Claude's version of every non-owned path, and a
+record in STATUS. It had moved, so it is merged again in 17a7b83.
+
+**What came in.** The branch was fetched just before the merge, at 50df51b.
+Since 88e0985 merged 4de6617, it has eight commits:
+
+- Astra 10: 4ebf763, b44d10e, e076791, 9e539a2 and 0a66131.
+- Astra 11: eaeeb3b, 2e671ee and 50df51b. Astra marked brief 11 done at
+  15:08, after 50df51b.
+
+They change 36 paths, all inside Astra's `OWNED.txt`:
+
+- `docs/astra/`;
+- `results/astra/`;
+- `tests/test_astra_*`;
+- `tools/verify/`.
+
+The merge keeps them exactly as Astra wrote them. There were no conflicts,
+as Astra did not change README.md or docs/DESIGN.md this time. Those two
+files keep Claude's version, which already holds the one version the
+previous merge made.
+
+**Checks.**
+
+- `docs/review/merge_check.py OWNED.txt 17a7b83` passes:
+  - the merge changes 36 paths from Claude's side (7a5ab05), all
+    Astra-owned;
+  - it differs from Astra's side (50df51b) in 214 paths, and none is
+    Astra-owned except the two shared files.
+
+  On 88e0985 the script gives the 223 paths that merge's message gives,
+  and passes too.
+- Full discovery with the pilot set (`NZW_PILOT_DIR`): 451 tests, no
+  failure, error or skip. Before the merge, plain discovery gave 429.
+- `bench_pilot.py` on the merged tree: 56 modules, all rc 0, 25 of 25
+  Acts, peak RSS 1,612 MB. Gen and the census are identical to 7a5ab05's
+  bench.
+- Before the real merge, `git merge-tree --write-tree` gave the same tree
+  (e225575).
+
+**What I did with Astra's files.** No Astra path was edited, and no Astra
+file was copied into Claude's. I read Astra's `docs/astra/BINDING-6094348.md`
+(b44d10e). It agrees with queue 10 item 4 about the three notes in the
+Reserves and other Lands Disposal and Public Bodies Empowering Act 1922 that
+cite "…Act 1964x" or "…Act 1924x":
+
+- in DLM196187 and DLM195799, removing the trailing x makes the title agree
+  with the numbered work;
+- in DLM196705, the title and the annual number still point at different
+  works.
+
+Astra corrects no source text, and neither does item 4: the fold is made
+only when titles are compared.
 
 These are structural checks, not legal advice.
