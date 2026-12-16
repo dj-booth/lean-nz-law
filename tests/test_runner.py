@@ -1,0 +1,357 @@
+"""The incremental corpus runner (backlog B9): tools/corpus_run.py and nzlaw.runner.
+
+On the three synthetic fixtures, copied to a temporary folder: the runner's
+JSON is what tools/ingest.py writes; a second run does nothing again; a
+change re-does only what it touches (a comment: one file parsed, the Lean
+modules left alone); a removed file's JSON and modules go; a second file
+with a root id already seen is refused, and kept once the first is gone;
+unknown reference-like markup is refused and logged; a batch stops and the
+next run goes on; the manifest has version_id, sha256, code commit and
+counts; the corpus manifest's works with no XML are logged as metadata; and
+a stage's code key covers every nzlaw module Python loads for it. With
+``lake`` on the path, ``LeanRunnerTests`` also proves the modules.
+
+Structural checks of published text, not legal advice. Not an official version.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import shutil
+import subprocess
+import sys
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+import corpus_run  # noqa: E402
+from nzlaw import runner as R  # noqa: E402
+from nzlaw.ingest import ingest_files  # noqa: E402
+
+SYNTHETIC = ROOT / "fixtures" / "synthetic"
+NAMES = ("synth-host-act", "synth-other-act", "synth-repealed-act")
+UNKNOWN = """<?xml version="1.0" encoding="UTF-8"?>
+<act id="DLM-SYN-UNKNOWN" year="2011" act.no="9004" act.type="public" stage="in-force" xml:lang="en-NZ">
+  <cover><title>Synthetic Unknown Markup Act 2011</title></cover>
+  <body><prov id="DLM-U-1"><label>1</label><prov.body><para>
+    <text>See <crossref target="DLM-C-9">section 9</crossref>.</text>
+  </para></prov.body></prov></body>
+</act>
+"""
+
+
+def quiet(*_args) -> None:
+    pass
+
+
+def stages(xml: Path, work: Path, manifest: Path | None = None, keys: dict | None = None) -> dict:
+    """Ingest, index and generate (no Lean), as tools/corpus_run.py --lean does before proving."""
+
+    runner = R.Runner(xml, work, "synthetic", manifest, log=quiet)
+    runner.keys.update(keys or {})
+    runner.ingest()
+    runner.index()
+    runner.generate()
+    runner.finish()
+    return runner.run["stages"]
+
+
+def cli(*args: str) -> int:
+    with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        return corpus_run.main([*args, "--classification", "synthetic"])
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = TemporaryDirectory()
+        self.xml = Path(self.tmp.name) / "xml"
+        self.work = Path(self.tmp.name) / "work"
+        self.xml.mkdir()
+        for name in NAMES:
+            shutil.copy(SYNTHETIC / f"{name}.xml", self.xml / f"{name}.xml")
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def manifest(self) -> list[dict]:
+        return [json.loads(line) for line in (self.work / "manifest.jsonl").read_text(encoding="utf-8").splitlines()]
+
+    def lean_texts(self) -> dict[str, bytes]:
+        gen = self.work / "proj" / "Gen"
+        return {path.relative_to(gen).as_posix(): path.read_bytes() for path in sorted(gen.rglob("*.lean"))}
+
+    def test_cold_run_writes_what_the_ingest_tool_writes(self):
+        found = stages(self.xml, self.work)
+        self.assertEqual({key: found["ingest"][key] for key in ("files", "parsed", "cached", "normalized", "refused")},
+                         {"files": 3, "parsed": 3, "cached": 0, "normalized": 3, "refused": 0})
+        self.assertEqual(sorted(path.name for path in (self.work / "norm").glob("*.json")),
+                         [f"{name}.json" for name in NAMES])
+        out = Path(self.tmp.name) / "ingest-tool"
+        refusals: list[dict] = []
+        ingest_files([self.xml], out, "synthetic", refusals=refusals)
+        self.assertEqual(refusals, [])
+        self.assertEqual(sorted(path.read_bytes() for path in (self.work / "norm").glob("*.json")),
+                         sorted(path.read_bytes() for path in out.glob("*.json")))
+        self.assertTrue(found["index"]["rebuilt"])
+        self.assertEqual(found["index"]["uniqueness"]["root_ids"], 3)
+        self.assertEqual(found["index"]["uniqueness"]["root_ids_in_more_than_one_file"], 0)
+        self.assertTrue(found["generate"]["regenerated"])
+        self.assertEqual(found["generate"]["instruments"], 3)
+        self.assertEqual(sorted(self.lean_texts()), ["Check/DlmSynHost.lean", "Check/DlmSynOther.lean",
+                                                     "Check/DlmSynRepealed.lean", "Data/DlmSynHost.lean",
+                                                     "Data/DlmSynOther.lean", "Data/DlmSynRepealed.lean"])
+
+    def test_manifest_and_refusal_file(self):
+        stages(self.xml, self.work)
+        rows = self.manifest()
+        self.assertEqual([row["version_id"] for row in rows], list(NAMES))
+        commit = R.code_commit()["commit"]
+        for row in rows:
+            data = (self.xml / row["file"]).read_bytes()
+            self.assertEqual(row["sha256"], hashlib.sha256(data).hexdigest())
+            self.assertEqual(row["bytes"], len(data))
+            self.assertEqual(row["code_commit"], commit)
+            self.assertEqual(row["status"], "normalized")
+            self.assertEqual(row["json_sha256"], hashlib.sha256((self.work / "norm" / row["json"]).read_bytes())
+                             .hexdigest())
+            self.assertEqual(set(row["counts"]), {"provisions", "non_host_provisions", "targets", "non_targets",
+                                                  "references", "host_references", "history_notes"})
+        self.assertEqual(rows[0]["root_id"], "DLM-SYN-HOST")
+        self.assertEqual(rows[0]["corpus_manifest"], "no manifest")
+        refusals = json.loads((self.work / "norm.refusals.json").read_text(encoding="utf-8"))
+        self.assertEqual(refusals["kind"], "ingest-refusals")
+        self.assertEqual(refusals["refusals"], [])
+        self.assertEqual(refusals["summary"]["files_read"], 3)
+        self.assertEqual(refusals["summary"]["normalized"], 3)
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual(run["code"]["commit"], commit)
+        self.assertEqual(set(run["keys"]), {"ingest", "index", "generate"})
+        self.assertIn("Not legal advice", run["disclaimer"])
+
+    def test_second_run_does_nothing_again(self):
+        stages(self.xml, self.work)
+        texts = self.lean_texts()
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["cached"]), (0, 3))
+        self.assertFalse(found["index"]["rebuilt"])
+        self.assertFalse(found["generate"]["regenerated"])
+        self.assertEqual(self.lean_texts(), texts)
+
+    def test_a_comment_reparses_one_file_and_leaves_the_lean_modules(self):
+        stages(self.xml, self.work)
+        norm = {path.name: path.read_bytes() for path in (self.work / "norm").glob("*.json")}
+        path = self.xml / "synth-other-act.xml"
+        path.write_bytes(path.read_bytes().replace(b"?>", b"?><!-- a comment -->", 1))
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["cached"]), (1, 2))
+        self.assertTrue(found["index"]["rebuilt"])
+        self.assertFalse(found["generate"]["regenerated"])
+        self.assertEqual({path.name: path.read_bytes() for path in (self.work / "norm").glob("*.json")}, norm)
+
+    def test_a_changed_provision_rewrites_only_the_modules_it_touches(self):
+        stages(self.xml, self.work)
+        texts = self.lean_texts()
+        path = self.xml / "synth-other-act.xml"
+        path.write_bytes(path.read_bytes().replace(b'<prov id="DLM-C-9">',
+                                                   b'<prov id="DLM-C-9" deletion-status="repealed">'))
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["cached"]), (1, 2))
+        self.assertTrue(found["generate"]["regenerated"])
+        after = self.lean_texts()
+        changed = sorted(name for name in after if after[name] != texts[name])
+        self.assertIn("Data/DlmSynOther.lean", changed)
+        self.assertNotIn("Data/DlmSynHost.lean", changed)
+        self.assertNotIn("Data/DlmSynRepealed.lean", changed)
+        self.assertEqual(found["generate"]["written"], len(changed))
+        self.assertEqual(found["generate"]["unchanged"], len(after) - len(changed))
+
+    def test_a_module_deleted_by_hand_is_written_again(self):
+        stages(self.xml, self.work)
+        texts = self.lean_texts()
+        (self.work / "proj" / "Gen" / "Check" / "DlmSynOther.lean").unlink()
+        found = stages(self.xml, self.work)
+        self.assertTrue(found["generate"]["regenerated"])
+        self.assertEqual((found["generate"]["written"], found["generate"]["unchanged"]), (1, 5))
+        self.assertEqual(self.lean_texts(), texts)
+
+    def test_a_file_moved_to_a_subfolder_is_not_parsed_again(self):
+        stages(self.xml, self.work)
+        texts = self.lean_texts()
+        (self.xml / "sub").mkdir()
+        (self.xml / "synth-host-act.xml").rename(self.xml / "sub" / "synth-host-act.xml")
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["cached"]), (0, 3))
+        self.assertEqual({row["version_id"]: row["file"] for row in self.manifest()}["synth-host-act"],
+                         "sub/synth-host-act.xml")
+        self.assertTrue(found["index"]["rebuilt"])  # the index records paths
+        self.assertEqual(self.lean_texts(), texts)
+
+    def test_a_removed_file_loses_its_json_and_modules(self):
+        stages(self.xml, self.work)
+        (self.xml / "synth-repealed-act.xml").unlink()
+        found = stages(self.xml, self.work)
+        self.assertEqual(found["ingest"]["removed_json"], 1)
+        self.assertFalse((self.work / "norm" / "synth-repealed-act.json").exists())
+        self.assertEqual([row["version_id"] for row in self.manifest()], list(NAMES[:2]))
+        self.assertEqual(found["generate"]["removed"], 2)
+        self.assertNotIn("Data/DlmSynRepealed.lean", self.lean_texts())
+
+    def test_a_second_file_with_a_seen_root_id_is_refused_then_kept_when_the_first_goes(self):
+        shutil.copy(self.xml / "synth-other-act.xml", self.xml / "zz-twin.xml")
+        self.assertEqual(cli(str(self.xml), str(self.work)), 2)
+        rows = {row["version_id"]: row for row in self.manifest()}
+        self.assertEqual(rows["synth-other-act"]["status"], "normalized")
+        self.assertEqual(rows["zz-twin"]["status"], "refused")
+        refusals = json.loads((self.work / "norm.refusals.json").read_text(encoding="utf-8"))
+        self.assertEqual([(row["file"], row["reason"]) for row in refusals["refusals"]],
+                         [("zz-twin.xml", "collision")])
+        self.assertFalse((self.work / "norm" / "zz-twin.json").exists())
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual(run["stages"]["index"]["uniqueness"]["root_ids_in_more_than_one_file"], 1)
+        # The first goes: the second is kept, and nothing is refused.
+        (self.xml / "synth-other-act.xml").unlink()
+        self.assertEqual(cli(str(self.xml), str(self.work)), 0)
+        rows = {row["version_id"]: row for row in self.manifest()}
+        self.assertEqual(sorted(rows), ["synth-host-act", "synth-repealed-act", "zz-twin"])
+        self.assertEqual(rows["zz-twin"]["status"], "normalized")
+        self.assertTrue((self.work / "norm" / "zz-twin.json").exists())
+        self.assertFalse((self.work / "norm" / "synth-other-act.json").exists())
+        refusals = json.loads((self.work / "norm.refusals.json").read_text(encoding="utf-8"))
+        self.assertEqual(refusals["refusals"], [])
+
+    def test_unknown_reference_like_markup_is_refused_and_logged(self):
+        (self.xml / "synth-unknown.xml").write_text(UNKNOWN, encoding="utf-8")
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["normalized"], found["ingest"]["refused"]), (3, 1))
+        refusals = json.loads((self.work / "norm.refusals.json").read_text(encoding="utf-8"))
+        [refusal] = refusals["refusals"]
+        self.assertEqual(refusal["file"], "synth-unknown.xml")
+        self.assertIn("unseen-markup", {reason["reason"] for reason in refusal["reasons"]})
+        self.assertIn("crossref", refusal["elements"])
+        self.assertEqual((refusal["root"], refusal["root_id"]), ("act", "DLM-SYN-UNKNOWN"))
+        rows = {row["version_id"]: row for row in self.manifest()}
+        self.assertEqual(rows["synth-unknown"]["status"], "refused")
+        self.assertFalse((self.work / "norm" / "synth-unknown.json").exists())
+        self.assertEqual(found["generate"]["instruments"], 3)
+        # Refused files are cached too: the next run does not parse it again.
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["refused"]), (0, 1))
+
+    def test_a_batch_stops_and_the_next_run_goes_on(self):
+        self.assertEqual(cli(str(self.xml), str(self.work), "--batch", "1"), 3)
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual(run["stages"]["ingest"]["parsed"], 1)
+        self.assertEqual(run["stages"]["ingest"]["stopped_before"], "synth-other-act")
+        self.assertNotIn("index", run["stages"])
+        self.assertEqual(cli(str(self.xml), str(self.work), "--batch", "1"), 3)
+        self.assertEqual(cli(str(self.xml), str(self.work)), 0)
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual((run["stages"]["ingest"]["parsed"], run["stages"]["ingest"]["cached"]), (1, 2))
+        self.assertIsNone(run["stages"]["ingest"]["stopped_before"])
+        self.assertEqual(len(self.manifest()), 3)
+
+    def test_a_different_code_key_parses_every_file_again(self):
+        stages(self.xml, self.work)
+        found = stages(self.xml, self.work, keys={"ingest": "another ingest code"})
+        self.assertEqual((found["ingest"]["parsed"], found["ingest"]["cached"]), (3, 0))
+        found = stages(self.xml, self.work, keys={"ingest": "another ingest code", "generate": "another generator"})
+        self.assertEqual(found["ingest"]["parsed"], 0)
+        self.assertTrue(found["generate"]["regenerated"])
+        self.assertEqual(found["generate"]["written"], 0)
+
+    def test_the_corpus_manifest_is_compared_and_its_works_without_xml_logged(self):
+        listing = Path(self.tmp.name) / "manifest.jsonl"
+        host = hashlib.sha256((self.xml / "synth-host-act.xml").read_bytes()).hexdigest()
+        rows = [
+            {"version_id": "synth-host-act", "sha256": host, "group": "act-public", "status": "in_force"},
+            {"version_id": "synth-other-act", "sha256": "0" * 64, "group": "act-public", "status": "in_force"},
+            {"version_id": "agency_2020_1~a", "group": "secondary-legislation-agency-drafted", "status": "in_force"},
+            {"version_id": "act_public_1900_1", "group": "act-public", "status": "repealed"},
+            {"version_id": "pco_2001_7", "group": "secondary-legislation-pco-drafted", "status": "in_force",
+             "title": "A Regulations 2001"},
+        ]
+        listing.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+        found = stages(self.xml, self.work, manifest=listing)
+        self.assertEqual(found["ingest"]["corpus_manifest"],
+                         {"not listed": 1, "sha256 differs": 1, "sha256 matches": 1})
+        scope = found["ingest"]["out_of_scope"]
+        self.assertEqual((scope["works_listed"], scope["with_an_xml_file_here"]), (5, 2))
+        self.assertEqual(scope["without_an_xml_file_here_by_group_and_status"], {
+            "act-public": {"repealed": 1},
+            "secondary-legislation-agency-drafted": {"in_force": 1},
+            "secondary-legislation-pco-drafted": {"in_force": 1},
+        })
+        self.assertEqual(scope["version_ids_with_a_tilde"], 1)
+        self.assertEqual(scope["in_force_without_xml_other_than_agency_drafted"],
+                         [{"version_id": "pco_2001_7", "title": "A Regulations 2001",
+                           "group": "secondary-legislation-pco-drafted"}])
+        # The manifest is part of the index's key.
+        listing.write_text("".join(json.dumps(row) + "\n" for row in rows[:2]), encoding="utf-8")
+        self.assertTrue(stages(self.xml, self.work, manifest=listing)["index"]["rebuilt"])
+
+    def test_a_stage_code_key_covers_every_nzlaw_module_python_loads_for_it(self):
+        probe = ("import importlib, json, sys\n"
+                 "for name in sys.argv[1:]:\n"
+                 "    importlib.import_module('nzlaw.' + name)\n"
+                 "print(json.dumps(sorted(m.split('.', 1)[1] if '.' in m else '__init__'"
+                 " for m in sys.modules if m == 'nzlaw' or m.startswith('nzlaw.'))))\n")
+        for stage, names in R.STAGE_MODULES.items():
+            loaded = json.loads(subprocess.run([sys.executable, "-c", probe, *names], cwd=ROOT / "tools",
+                                               capture_output=True, text=True, check=True).stdout)
+            with self.subTest(stage=stage):
+                self.assertLessEqual(set(loaded), set(R.module_closure(names)))
+                self.assertIn("runner", R.stage_modules(stage))
+        self.assertNotIn("generate", R.stage_modules("ingest"))
+        self.assertIn("cite", R.stage_modules("ingest"))
+
+    def test_imports_are_read_whatever_their_form(self):
+        source = ("from nzlaw import SCHEMA_VERSION\nfrom nzlaw.cite import fold\nimport nzlaw.counts\n"
+                  "from nzlaw import (\n    coverage as c,  # note\n    evidence,\n)\n"
+                  "def f():\n    from nzlaw.faults import x\n    from . import subdiv\n    from .chains import y\n")
+        self.assertEqual(R.nzlaw_imports(source), {"SCHEMA_VERSION", "cite", "counts", "coverage", "evidence",
+                                                   "faults", "subdiv", "chains"})
+
+
+@unittest.skipUnless(shutil.which("lake") and shutil.which("lean"), "needs lake and lean")
+class LeanRunnerTests(unittest.TestCase):
+    def test_prove_once_then_cached_and_a_failed_import_holds_back_its_dependants(self):
+        with TemporaryDirectory() as tmp:
+            xml, work = Path(tmp) / "xml", Path(tmp) / "work"
+            xml.mkdir()
+            for name in NAMES:
+                shutil.copy(SYNTHETIC / f"{name}.xml", xml / f"{name}.xml")
+            self.assertEqual(cli(str(xml), str(work), "--lean", "--limit-mb", "4096", "--timeout", "600"), 0)
+            run = json.loads((work / "run.json").read_text(encoding="utf-8"))
+            prove = run["stages"]["prove"]
+            self.assertEqual((prove["modules"], prove["proved_now"], prove["rc_0"], prove["not_proved"]),
+                             (6, 6, 6, 0))
+            self.assertLess(prove["max_peak_rss_mb"], 4096)
+            self.assertEqual(cli(str(xml), str(work), "--lean"), 0)
+            run = json.loads((work / "run.json").read_text(encoding="utf-8"))
+            self.assertEqual((run["stages"]["prove"]["proved_now"], run["stages"]["prove"]["cached"]), (0, 6))
+            # A data module that does not compile: it fails, and the check
+            # modules that import it are not run.
+            data = work / "proj" / "Gen" / "Data" / "DlmSynOther.lean"
+            original = data.read_bytes()
+            data.write_bytes(original + b"\ntheorem runnerTestBroken : (1 : Nat) = 2 := rfl\n")
+            prove = R.Runner(xml, work, "synthetic", log=quiet).prove()
+            self.assertEqual(prove["proved_now"], 1)
+            self.assertGreaterEqual(prove["not_proved"], 2)
+            journal = R.read_journal(work / "proofs.jsonl", "path")
+            self.assertNotEqual(journal["Gen/Data/DlmSynOther"]["rc"], 0)
+            # The next run writes the module again and proves what it touches.
+            self.assertEqual(cli(str(xml), str(work), "--lean"), 0)
+            self.assertEqual(data.read_bytes(), original)
+            run = json.loads((work / "run.json").read_text(encoding="utf-8"))
+            self.assertEqual(run["stages"]["prove"]["rc_0"], 6)
+            self.assertGreaterEqual(run["stages"]["prove"]["proved_now"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
