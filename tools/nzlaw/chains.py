@@ -129,8 +129,11 @@ NOTES_OUTSIDE_PROVISIONS = (
 
 CHECK_TEXT = {
     "commencement": "the note has no commencement date",
-    "assent": "the note's commencement date is before the amending Act's assent",
-    "signature": "the note's commencement date is before the amending instrument was signed",
+    # The date compared is the row's compared_date: for a note of one event
+    # its commencement date, and for a note of several, the earliest date of
+    # the events bound to that instrument (queue 10 item 1).
+    "assent": "the earliest date of the note's events by the amending Act is before that Act's assent",
+    "signature": "the earliest date of the note's events by the amending instrument is before it was signed",
     "identifier-mismatch": ("the note's identifier names a corpus instrument that neither its link nor its text "
                             "names, so no date is compared"),
     "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
@@ -997,8 +1000,13 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                         counts["assent"]["before"] += 1
                         counts["assent"]["before_by_date"][kind] += 1
                         extra = {"amending_confirmed_by": confirmed} if confirmed else {}
-                        rows.append(row(kind, record, note, **item["which"], amending_work_id=entry["work_id"],
-                                        amending_title=entry.get("title"), amending_found_by=how, **extra,
+                        # note_date is the note's first date; compared_date
+                        # is the date compared, which differs for a later
+                        # event ("event": 3) or events merged at an earlier
+                        # date.
+                        rows.append(row(kind, record, note, **item["which"], compared_date=item["day"].isoformat(),
+                                        amending_work_id=entry["work_id"], amending_title=entry.get("title"),
+                                        amending_found_by=how, **extra,
                                         **{f"amending_{kind}_date": made.isoformat()}, **several))
             # 3. Versions: one amended provision's dates, in document order.
             # A note stands at its commencement date: the later events of one

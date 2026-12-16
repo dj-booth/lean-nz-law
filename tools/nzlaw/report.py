@@ -662,6 +662,9 @@ def _chain_line(row: dict) -> str:
         bits.append(f"note `{row['note_id']}`")
     if "note_date" in row:
         bits.append(row["note_date"] or "no date")
+    if row.get("compared_date") not in (None, row.get("note_date")):
+        event = f", event {row['event']}" if row.get("event") else ""
+        bits.append(f"compared {row['compared_date']}{event}")
     for key in ("amending_assent_date", "amending_signature_date", "version_as_at", "named_path", "deletion_status",
                 "notes_above"):
         if row.get(key) is not None:

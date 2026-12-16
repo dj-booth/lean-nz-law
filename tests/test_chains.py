@@ -16,8 +16,9 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
-from nzlaw.chains import (chain_checks, deleting, designation, in_range, name_key, named_path,  # noqa: E402
-                          note_date, note_dates, note_path, note_targets, removing_words, title_key)
+from nzlaw.chains import (_Dates, chain_checks, deleting, designation, event_dates, in_range,  # noqa: E402
+                          name_key, named_path, note_date, note_dates, note_events, note_path, note_targets,
+                          removing_words, subject_events, title_key)
 from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.faults import defect_lists  # noqa: E402
 from nzlaw.parse_xml import parse_instrument  # noqa: E402
@@ -377,8 +378,8 @@ class YearLetterTests(unittest.TestCase):
 
 
 # Queue 09 item 1, bug 2: every amendment date of a note is read, event by
-# event. C1 is the Cook Islands Act 1957 note DLM316987 (inserted in 1960 and
-# repealed in 1967, each by its own Act). U1 is shaped like the University of
+# event. C1 is the Cook Islands Amendment Act 1957 note DLM316987 (inserted in
+# 1960 and repealed in 1967, each by its own Act). U1 is shaped like the University of
 # Otago Amendment Act 1961 note DLM334259: the inserting Act has no number,
 # so the note's one identifier is the repealing Act's. G1 is the Geneva
 # Conventions Act 1958 note DLM318067, whose first amendment-date holds
@@ -454,7 +455,7 @@ class EveryEventTests(unittest.TestCase):
         # C1: before the fix only "inserted, as from 17 October 1960" was
         # read. Section 85B's repeal went unrecorded (a deleted-unrecorded
         # row), and the note's two identifiers kept it from any comparison.
-        # K1 (Cook Islands Act 1957 s 84A, DLM316965) names its section again
+        # K1 (Cook Islands Amendment Act 1957 s 84A, DLM316965) names its section again
         # for the repeal: "... (SR 1965/128). Section 84A was repealed".
         self.assertEqual([row for row in self.rows if row["check"] == "deleted-unrecorded"], [])
         deletions = self.summary["checks"]["deletions"]
@@ -464,6 +465,26 @@ class EveryEventTests(unittest.TestCase):
         self.assertEqual([event["amending_operation"] for event in self.notes["C1"]["events"]],
                          ["inserted", "repealed"])
         self.assertEqual(note_date(self.notes["C1"]), datetime.date(1960, 10, 17))
+
+    def test_cook_islands_note_dlm316987_inserted_in_1960_and_repealed_in_1967(self):
+        # Queue 10 item 1 names this note. C1 is DLM316987 (section 85B): two
+        # events, both about section 85B ("... (1960 No 32) and repealed"),
+        # each dated and each bound to its own Act, borne out by that Act's
+        # title. Neither date is before its Act's assent, and the repeal
+        # records section 85B's deletion, so the note gives no row at all.
+        note = self.notes["C1"]
+        events = note_events(note)
+        self.assertEqual([(event["amending_operation"], [day.isoformat() for day in event_dates(event)])
+                          for event in events],
+                         [("inserted", ["1960-10-17"]), ("repealed", ["1967-01-01"])])
+        self.assertEqual(subject_events(note), events)
+        dates = _Dates(self.corpus)
+        bound = [dates.amending(event, "act_public_1957_103") for event in events]
+        self.assertEqual([(found["entry"]["work_id"], found["how"], found["confirmed_by"]) for found in bound],
+                         [("act_public_1960_32", "identifier", "title"),
+                          ("act_public_1966_39", "identifier", "title")])
+        self.assertTrue(deleting(note))
+        self.assertEqual([row for row in self.rows if row.get("note_id") == "C1"], [])
 
     def test_each_event_is_compared_with_its_own_amending_act(self):
         # C1's events: 1960 No 32 (assent 14 October 1960) and 1966 No 39
@@ -504,6 +525,75 @@ class EveryEventTests(unittest.TestCase):
         # </amending-operation>" is one event, dated from its text.
         self.assertNotIn("events", self.notes["D1"])
         self.assertEqual(note_date(self.notes["D1"]), datetime.date(1951, 12, 5))
+
+
+# Queue 10 item 1: the hand check of bug 2's rows. An assent row of a note
+# with several events compares one event's date, not the note's first date.
+# I1 is shaped like the Industrial and Provident Societies Act 1908 note
+# DLM144651: three events, by the Public Revenues Amendment Act 1963, the
+# Public Finance Act 1977 (both outside this corpus) and the Public Finance
+# Act 1989, whose event is dated 1 July 1989, before that Act's assent on 26
+# July 1989. M1 has two events by one Act; the later event has the earlier
+# date, and the Act is compared once, at that date.
+COMPARED = f"""<?xml version="1.0"?>
+<act id="DLM144405" stage="in-force" act.no="81" year="1908" date.assent="1908-10-10" date.as.at="2025-03-30">
+<cover><title>Industrial and Provident Societies Act 1908</title></cover><body>
+{prov("20", ['<history-note id="I1">The words Consolidated Revenue Account were <amending-operation>substituted'
+             '</amending-operation> for the words Consolidated Fund, as from <amendment-date>1 April 1964'
+             '</amendment-date>, pursuant to section 4(4) <amending-leg>Public Revenues Amendment Act 1963'
+             '</amending-leg> (1963 No 46). These words were in turn <amending-operation>substituted'
+             '</amending-operation> by the words Consolidated Account, as from <amendment-date>1 April 1978'
+             '</amendment-date>, pursuant to section 114(6) <amending-leg>Public Finance Act 1977</amending-leg> '
+             '(1977 No 65). The words Public Account and Consolidated Account were in turn <amending-operation>'
+             'substituted</amending-operation> by the words Crown Bank Account, as from <amendment-date>1 July 1989'
+             '</amendment-date>, pursuant to section <amending-provision href="DLM1631">83(7)</amending-provision> '
+             '<amending-leg>Public Finance Act 1989</amending-leg> (1989 No 44).</history-note>'])}
+{prov("21", ['<history-note id="M1">Subsection <amended-provision>(1)</amended-provision> was <amending-operation>'
+             'amended</amending-operation>, as from <amendment-date>1 May 1980</amendment-date>, by section 3 '
+             '<amending-leg>Societies Amendment Act 1980</amending-leg> (1980 No 5). Subsection (2) was '
+             '<amending-operation>amended</amending-operation>, as from <amendment-date>1 March 1980'
+             '</amendment-date>, by section 4 <amending-leg>Societies Amendment Act 1980</amending-leg> (1980 No 5).'
+             '</history-note>'], subprov("1") + subprov("2"))}
+</body></act>
+"""
+
+
+class ComparedDateTests(unittest.TestCase):
+    """An assent or signature row gives the date it compared
+    (``compared_date``), and its reason says whose date that is."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.corpus = corpus_of(
+            ("act_public_1908_81_en_x.xml", COMPARED),
+            ("act_public_1989_44_en_x.xml", small_act("DLM1631", "44", "1989", "Public Finance Act 1989",
+                                                      "1989-07-26")),
+            ("act_public_1980_5_en_x.xml", small_act("DLM1980", "5", "1980", "Societies Amendment Act 1980",
+                                                     "1980-06-01")))
+        act = parse_instrument(COMPARED, "act_public_1908_81_en_x.xml", "pco")
+        cls.rows, cls.summary = chain_checks([act], cls.corpus)
+        cls.by_note = {row["note_id"]: row for row in cls.rows if row["check"] == "assent"}
+
+    def test_a_later_event_gives_the_date_compared(self):
+        # Before this change the row gave only the note's first date (1 April
+        # 1964), under a reason about "the note's commencement date"; the date
+        # compared (1 July 1989) was left to be found in its events.
+        row = self.by_note["I1"]
+        self.assertEqual((row["event"], row["note_date"], row["compared_date"], row["amending_assent_date"],
+                          row["amending_work_id"]),
+                         (3, "1964-04-01", "1989-07-01", "1989-07-26", "act_public_1989_44"))
+        self.assertEqual(row["reason"], "the earliest date of the note's events by the amending Act is before "
+                                        "that Act's assent")
+
+    def test_events_by_one_act_are_compared_at_their_earliest_date(self):
+        # M1's events are both by 1980 No 5: compared once, at 1 March 1980
+        # (event 2's date), which the row could not show before.
+        row = self.by_note["M1"]
+        self.assertEqual((row["event"], row["note_date"], row["compared_date"]), (1, "1980-05-01", "1980-03-01"))
+        self.assertEqual(sorted(self.by_note), ["I1", "M1"])
+        self.assertEqual(self.summary["check_text"]["signature"],
+                         "the earliest date of the note's events by the amending instrument is before it was "
+                         "signed")
 
 
 def old_note(ident: str, text: str) -> str:

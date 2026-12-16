@@ -4274,7 +4274,8 @@ ingest, index and report at that commit (gates below) before writing it up.
   event. Events of one note bound to the same instrument are compared
   once, at their earliest date. A finding row names the event compared
   (`event`, its number) and lists all the note's dated events (`events`:
-  operation and dates).
+  operation and dates). Since queue 10 item 1 it also gives the date
+  compared (`compared_date`; below).
 
 **Corpus counts, after bug 1 → after bug 2** (8,890 files; reports at
 `6094348` and `21a335e`; `docs/review/summary_diff.py` on their summaries;
@@ -4381,6 +4382,115 @@ date marked as an operation (D1).
 - Tests: 407 pass (402 after bug 1, 5 new).
 - `results/fixtures/report.json` gains the two new commencement counts
   (`dated_events` 1, `notes_with_several_dates` 0).
+
+### Bug 2, finished (queue 10 item 1, AUDIT-8)
+
+AUDIT-8 found the bug 2 code (`21a335e`) working but not finished. It had
+no section here, no row diff, no regenerated results and no hand check of
+the moved rows. `f48ea59` wrote the section above and the row diff, and
+`717b9d5` regenerated the results. This part adds three things: the hand
+check, which led to one change in the rows; the named test; and the
+extract check.
+
+**The audit's 11 and 11.** AUDIT-8 saw 11 rows leave and 11 arrive, with
+findings still 1,525. These are the 8 rows that leave, the 8 that arrive
+and the 3 rows whose fields change (above). A diff of whole rows counts a
+changed row on both sides. The counts are the audit's: assent 243 → 250,
+commencement 210 → 206, deleted-unrecorded 548 → 544, deletion-missing
+24 → 25.
+
+**Hand check against the XML.** `docs/review/bug2_handcheck.py` re-reads
+the XML with ElementTree, not with the parser, for five notes:
+
+- three of the seven assent rows that arrived, each of a different shape;
+- the deletion-missing row that arrived;
+- DLM316987.
+
+For each note it records:
+
+- the note's marked-up parts, in document order;
+- each "(YYYY No N)" in the text, with the named Act's root `date.assent`,
+  read from that Act's own file;
+- the corpus files that hold each `amending-provision` link;
+- the holder's `deletion-status`, and the labelled elements inside it;
+- the note's rows, and the holder's rows that name no note.
+
+The output is `results/review/bug2-handcheck.json`.
+
+| Note | Provision | What the XML has | Verdict |
+|---|---|---|---|
+| DLM392072 | Government Superannuation Fund Amendment Act 1969 s 2 | Two events. (1) Amended "as from 20 April 1972" by s 2(2) of 1972 No 33. The link DLM406581 is in 1972 No 33, assented 20 October 1972. (2) Substituted "as from 1 November 1976" by s 3(3) of 1976 No 30, assented 1 November 1976. | Assent row on event 1, as reported. Event 2 falls on its Act's assent day, so it gives no row. |
+| DLM392305 | the same Act, s 7 | Five events. (1) to (4) are "as from 15 April 1976", by s 13 of 1976 No 30 (links in that Act), assented 1 November 1976. (5) "The third proviso was omitted, as from 1 April 1988", by 1988 No 19. Its leg reads "Government Superannuation Amendment Act 1988", without "Fund". Its link DLM128787 is in 1988 No 19, assented 28 March 1988. | One assent row, as reported: events 1 to 4 are compared once. Event 5 is bound by its link and falls after its Act's assent. Its subject is the proviso, so it does not delete s 7. |
+| DLM144651 | Industrial and Provident Societies Act 1908 s 20 | Three events. (1) "as from 1 April 1964", by 1963 No 46. (2) "as from 1 April 1978", by 1977 No 65. Both Acts are outside the corpus. (3) "as from 1 July 1989", by s 83(7) of the Public Finance Act 1989 (1989 No 44). The link DLM163167 is in that Act, assented 26 July 1989. | Assent row on event 3, as reported. The row's own dates did not show this (below). |
+| DLM334209 | University of Otago Amendment Act 1961 s 2 | "Subsection (2) was inserted by … (1989 No 156) and repealed, as from 1 January 1991, by … (1990 No 60)". Both Acts are outside the corpus, and neither link has a corpus holder. Section 2 has no `deletion-status`. It has one unlabelled subprov holding paragraphs (a), (b), (a), (b) and (c), and no subsection (2). | Deletion-missing, as reported, like the 24 before it. |
+| DLM316987 | Cook Islands Amendment Act 1957 s 85B | Two events: inserted "as from 17 October 1960" by 1960 No 32, and repealed "as from 1 January 1967" by 1966 No 39. Both Acts are outside the corpus. Section 85B, in Part 3, has `deletion-status="repealed"`. | No row on the note or on the section. The repeal records the deletion. Neither date can be compared, as neither Act is in the corpus. |
+
+DLM316987 is in the Cook Islands Amendment Act 1957 (`act_public_1957_103`),
+not the Cook Islands Act 1957. The comments in `tests/test_chains.py` now
+say so.
+
+**What the hand check changed: the date compared.** An assent or signature
+row gave `note_date`, the note's first date, beside the amending Act's
+date. Its reason read "the note's commencement date is before the amending
+Act's assent". So for DLM144651 the row read "1964-04-01, amending assent
+date 1989-07-26". The date compared was event 3's, 1 July 1989, and the
+row showed it only in its list of events. Also, when two events of one
+note are bound to the same Act, they are compared once, at the earlier
+date, and the row did not give that date at all.
+
+The change (`tools/nzlaw/chains.py`, `tools/nzlaw/report.py`):
+
+- Every assent and signature row gives `compared_date`, the date compared.
+  `note_date` is unchanged.
+- The two reasons now read "the earliest date of the note's events by the
+  amending Act is before that Act's assent" and "the earliest date of the
+  note's events by the amending instrument is before it was signed".
+- `report.md` adds "compared *date*, event *n*" when the date compared is
+  not the note's first.
+
+Nothing is compared differently. The corpus report at this code (8,890
+files; report under the memory check, rc 0, 2.45 GiB) gives:
+
+- `docs/review/chain_diff.py`, against the committed rows: no row leaves
+  and none arrives. All 253 assent and signature rows change, in
+  `compared_date` and `reason` only.
+- In 252 of the 253, `compared_date` equals `note_date`. DLM144651 is the
+  one that differs.
+- `docs/review/summary_diff.py`: the summary changes in the two reasons
+  only.
+
+`results/corpus/amendment-chain-findings.jsonl.gz`,
+`results/corpus/report-summary.json` and the fixture report (the two
+reasons) are regenerated. `ComparedDateTests` has two tests, and both fail
+on the code before:
+
+- I1, shaped like DLM144651, gives event 3's date;
+- M1 has two events by one Act, the later one dated earlier, and gives that
+  earlier date.
+
+**The named test.** `test_cook_islands_note_dlm316987_inserted_in_1960_and_repealed_in_1967`
+(`EveryEventTests`, note C1) checks:
+
+- the two events and their dates;
+- that both events are about s 85B;
+- that each binds its own Act, by identifier, confirmed by title;
+- that the note records the deletion, and gives no row.
+
+**The extract.** No parser change since `6094348` moved an extract row.
+`docs/review/extract_rows_since.py` checks a fresh extract at `f7db0b2`
+against `git show 6094348:results/extract/manifest.json`. This run changes
+no file the extract's revision hashes.
+
+- 787 of the 788 shards are byte-identical.
+- The first shard is identical once the old `parser_revision` is put back
+  into its header line.
+
+So only the header changed, as AUDIT-8 saw. There was one slip. The
+watchdog's auto-save `21a335e` regenerated `results/extract/manifest.json`
+but not `totals.json`. From `21a335e` to `875610f`, `totals.json` kept
+`6094348`'s `parser_revision`. `8989427` regenerated both, and every later
+parser change has regenerated both in its own commit. History is not
+rewritten.
 
 ### Bug 3: words omitted were read as the deletion of the provision
 
@@ -5904,7 +6014,9 @@ on a committed script under `docs/review/`:
 | `chain_diff.py`, `summary_diff.py`, `chain_rows.py` | queue 10 item 4: exactly two rows leave; the committed rows rewritten |
 | `note_and_dates.py` | queue 10 item 4: the notes' words, and the two Acts' assent dates from the corpus index |
 | `typo_without_fold.py` | queue 10 item 4: the binding test fails with titles compared as before (rc 0 when it fails) |
-| `result_strings.py` | queue 10 item 7 (README): the longest string in any committed JSON result is 760 characters, a history note; the chain rows (`.jsonl.gz`) keep at most 240 characters of a note |
+| `result_strings.py` | queue 10 item 7 (README): the longest string in any committed JSON result was 760 characters, a history note. Since queue 10 item 1's hand check it is 858: the whole note DLM392305 in `results/review/bug2-handcheck.json`. The chain rows (`.jsonl.gz`) keep at most 240 characters of a note |
+| `bug2_handcheck.py` | queue 10 item 1: five notes of bug 2 read in the raw XML (`results/review/bug2-handcheck.json`) |
+| `extract_rows_since.py` | queue 10 item 1: no extract row has moved since `6094348`, only the header's `parser_revision` |
 | `extref_census.py` | queue 09 item 5: 170,471 + 35,103 − 13,608 − 1 = 191,965 `ExtRef` claims, with the one empty href named |
 | `bench_corpus.py` | queue 09 item 5: the full-corpus Lean build and its summary; `--check-against`: HEAD's code generates the built sources byte for byte |
 | `build_ledger.py` | queue 09 item 5: the build's wall and CPU totals, median, modules over 5 s and largest peaks, and the 8,889-file build's recounted |

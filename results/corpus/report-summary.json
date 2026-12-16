@@ -335,14 +335,14 @@
   "chain_checks": {
    "check_text": {
     "after-version": "the note's commencement date is after the version's as-at date",
-    "assent": "the note's commencement date is before the amending Act's assent",
+    "assent": "the earliest date of the note's events by the amending Act is before that Act's assent",
     "commencement": "the note has no commencement date",
     "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
     "deletion-live": "a note records the provision's deletion, and the text has it in force",
     "deletion-missing": "a note records a deletion of a provision the text does not have",
     "identifier-mismatch": "the note's identifier names a corpus instrument that neither its link nor its text names, so no date is compared",
     "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
-    "signature": "the note's commencement date is before the amending instrument was signed"
+    "signature": "the earliest date of the note's events by the amending instrument is before it was signed"
    },
    "checks": {
     "assent": {
