@@ -84,7 +84,7 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B1(f) mutations | done | section B1(f) below: runner 13/14 (M13 missed by design, caught on real data), probes 20/20, numbering 16/16; false claims through the generator into `lean` 22/22 rejected, controls 6/6 accepted (`docs/review/forged_claims.py`, `tests/test_forged_claims.py`) | — |
 | B1 brief 2 item 1 (pilot.patch exclusions) | done | section below: nine rules, each with what it excludes on the pilot, evidence, whether it can hide a defect, and this tree's rule (`docs/review/pilot_patch_audit.py`, `results/review/pilot-patch-audit.json`); mutation table in B1(f) | — |
 | B1 brief 2 item 2 (Lean scaling) | done | see B2 | — |
-| B1 brief 2 item 3 (below section level) | not started | no reference is checked below its target's id: subsections and paragraphs have no ids | parse link text ("section 14(2)(b)") against the target's label tree; hand-check at least 30 |
+| B1 brief 2 item 3 (below section level) | done (mechanical) | section below: `nzlaw/subdiv.py` reads the designation after the target's label in the link text and looks it up in the target's label tree; report list `subdivision_refs` (pilot 78, corpus 4,618), readings apart; every row re-derived from the raw XML (pilot 105/105, corpus sample 76/76) and 62 + 47 rows read by hand, all true; mutations S1 to S3 12/12 each | — |
 | B1 brief 2 item 4 (reclassify refs to repealed) | not started (Claude) | see B4 | — |
 | B1 brief 2 item 5 (duplicates in schedules and tables) | done | fcf050a, 4e3f1b3, e54163c, 73b17bf; pilot 1,717 → 72 (0 live); corpus 1,052 rows | — |
 | B1 brief 2 item 6 (te reo) | done | see B6 | — |
@@ -259,3 +259,147 @@ duplicate row is listed with its kind. The mutation table in B1(f) shows the
 six defect classes and the four extras caught at this tree. The pilot's "1
 dangling" is reproduced (the ERA Schedule 1AA reference, now a direction
 mismatch); its "0 duplicates" is 72 rows here, none live.
+
+## B1, brief 2 item 3: references below section level
+
+Subsections, paragraphs and subparagraphs have no ids, so a link such as
+`section 14(2)(b) and (c)` names section 14 by its href and the rest only
+in its words. `tools/nzlaw/subdiv.py` reads the designation that follows
+the target's own label in the link text and looks each item up in the
+target provision's label tree (the parser's `subprov` and `label-para` rows
+under it, with their statuses). The report lists the results as
+`subdivision_refs` (findings) and `subdivision_readings`, with the
+denominators in `subdivision_counts`, under "References below section
+level". It is mechanical: every row carries `"evidence": "mechanical"`, and
+none is a Lean claim.
+
+- Read: a host `intref` whose target is a live or not-yet-in-force section
+  of its instrument, and a host `extref` whose target is one in a loaded
+  instrument. External ones are looked up in one more pass over only the
+  cited instruments (`InstrumentStore.select`), building only the cited
+  provisions' trees.
+- Forms: single, list (`(3)(a) or (4)(a)`), range (`(a) to (d)`, only the
+  two ends looked up). A later item replaces the part of the item before
+  whose level its label's kind fits.
+- Outcomes: `present` (with the subdivision's status), `absent`,
+  `under (N)` (`(a)` of a provision whose one `(a)` is in subsection (N):
+  the words leave out a subsection the provision now has) and
+  `implicit (1)` (`(1)(a)` of a provision with paragraphs straight under
+  it). Findings are absent designations and present ones that are repealed
+  or expired; the middle two are readings, listed apart.
+- Not read: relative designations (`subsection (2)`, whose href names the
+  enclosing provision), Act citations, and range interiors. Link text that
+  does not contain the target's label is counted (`label not in text`),
+  not listed.
+
+Commands (`P` the pilot XML, `C` the corpus XML, `S` scratch; `S/run15-norm`
+is the corpus ingest at 15:45 today, after the parser last changed at
+ae3ee13):
+
+```
+python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep-sub
+python3 docs/review/report_memory.py S/run15-norm S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-sub
+python3 docs/review/subdiv_handcheck.py P S/pilot-rep-sub/report.json results/review/subdiv-handcheck.json
+python3 docs/review/subdiv_handcheck.py C S/corpus-rep-sub/report.json results/review/subdiv-handcheck-corpus.json --sample 8
+python3 docs/review/subdiv_mutation.py results/review/subdiv-mutation.json P/<Crimes Act> P/<Companies Act> P/<ERA>
+```
+
+Pilot report 10.3 s, 1,139 MB. Corpus report under `report_memory.py`:
+"ok: peak 2.43 GiB, recorded 2.37 GiB (75225b5), limit 2.61 GiB", 85.3 s.
+
+References read:
+
+| | read | no designation | label not in text | not read |
+|---|---:|---:|---:|---:|
+| pilot, internal | 7,782 | 19,008 | 3 | 2 |
+| pilot, external | 237 | 663 | 1 | 0 |
+| corpus, internal | 49,095 | 128,777 | 792 | 14 |
+| corpus, external | 62,943 | 66,506 | 725 | 42 |
+
+Designations by form and outcome:
+
+| | present, live | present, repealed | present, expired | absent | under (N), live | under (N), repealed or expired | implicit (1), live |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pilot, single | 6,970 | 30 | 0 | 30 | 19 | 1 | 2 |
+| pilot, list | 1,715 | 8 | 0 | 6 | 6 | 0 | 0 |
+| pilot, range | 429 | 1 | 0 | 2 | 0 | 0 | 0 |
+| corpus, single | 96,987 | 2,152 | 1 | 1,133 | 576 | 25 | 19 |
+| corpus, list | 20,883 | 829 | 0 | 209 | 108 | 13 | 2 |
+| corpus, range | 3,997 | 224 | 0 | 32 | 15 | 0 | 0 |
+
+Findings: pilot 78 designations in 74 references (38 absent, 39 present
+and repealed, 1 under (N) and repealed; 77 internal, 1 external; 71 from
+live sites, 7 from repealed ones); 27 readings. Corpus 4,618 in 4,072
+references (1,374 absent, 3,205 present and repealed, 1 present and
+expired, 37 under (N) and repealed, 1 under (N) and expired; 572 internal,
+4,046 external; 4,549 from live sites); 720 readings.
+
+The check, row by row, in the raw XML (`docs/review/subdiv_handcheck.py`,
+which reads the target's labelled subdivisions with ElementTree alone, not
+the parser, and the words around the link):
+
+| | rows | raw XML agrees | read by hand | true |
+|---|---:|---:|---:|---:|
+| pilot, every row | 105 | 105 | 62 (38 of 38 absent, 13 of 39 repealed, 1 of 1 under (N) repealed, 10 of 25 under (N) live) | 62 |
+| corpus, seeded sample (up to 8 per list, kind and outcome; seed 20261215) | 76 | 76 | 47 (every finding in the sample: 16 absent, 16 repealed, 1 expired, 12 under (N) repealed, 1 under (N) expired; 1 reading) | 47 |
+
+"True" means the structural statement holds in the published text: the
+designation is, or is not, in the target provision, with that status. What
+the hand check showed the findings to be:
+
+- Designations of subdivisions the target, as published, does not have:
+  ITA EK 16(3)(a) and (b) (EK 16(3) has no paragraphs), Electoral Act s
+  77(5) and (6) (s 77 has (1) to (3)), Education and Training Act ss 320(1)
+  and 475(1) (no paragraphs).
+- Words that say so: "as in force before commencement" (Education and
+  Training Act Sch 1 cl 128(2)(b)), "as they read immediately before"
+  (Accident Compensation Act 2001 Sch 1AA cl 6(2)), "as they were
+  immediately before they were repealed" (ERA Sch 1AA cl 8(2)).
+- Amending instructions to text since changed or repealed: "In section
+  189(8)(b), delete …", "Section 336(5) is repealed." In the corpus, 2,627
+  of the 4,618 findings cite from instruments whose title contains
+  "Amendment".
+- Links whose words name another instrument or schedule than the href
+  (the first five are `intref`s into their own Act, the last an `extref`
+  into the principal Act): Companies Act 1993 s 292(4) "section 32(1)
+  or (5) of the Receiverships Act 1993"; Planning Act 2026 Sch 3 cl
+  11(2)(d) "section 106(3) of the Natural Environment Act 2026"; Planning
+  Act 2026 Sch 5 cl 1(b)(i) "clause 7(5)(a) … of Schedule 3" (href: Sch 5
+  cl 7); Education and Training Act 2020 s 362(2)(b)(ii) "clause 131(1)(b)
+  … of Schedule 1" (href: s 131); in the corpus sample, Human Rights Act
+  1993 s 114(2)(e) "section 11(2)(b) of that Act" and Accident Compensation
+  Amendment Act 2010 s 55(1)(a) "section 20(2) of the principal Act"
+  (href: Sch 5 cl 20). These are 4 of the 38 pilot absent rows and 2 of the
+  16 sampled corpus absent rows.
+
+The hand check also changed the reader before these counts were taken: the
+ITA labels CE 1(1)(bb) "(bb)" in its XML, so labels are now compared
+without brackets (2 false absent rows); `under (N)` was added after LGA
+s 146 (26 pilot designations leave out a subsection the provision has: 25
+are now readings, and 1, whose subdivision is repealed, a finding; before,
+all 26 were absent); the Natural Environment Act 2026 numbers the
+paragraphs of s 321(1), and the ITA has subparagraph (iib) (8 references
+were "not read"; now read, all present); and the Takeovers Code's and Wi
+Pere Trust Act's convention provisions are host targets whose rows the
+parser keeps non-host (37 corpus designations had no tree; now 0).
+
+Label not in text, pilot (counted, not listed): ITA s CZ 37(1) "section EZ
+80" whose href is EZ 82; Te Ture mō Te Reo Māori 2016 Te Āpitihanga 6
+rārangi 3(1) "rārangi 1(1)" whose href is rārangi 6; and two anchor words
+("sections", "Act(s)"). The corpus's 1,517 are not examined.
+
+Mutations of real Acts (`docs/review/subdiv_mutation.py`, Crimes Act,
+Companies Act, ERA, 4 leaf subdivisions each by seed 20261215): S0, the XML
+written back unchanged, leaves the lists unchanged (3/3); S1 marks the
+subdivision repealed (caught 12/12: every designation of it becomes a
+"present, repealed" finding and nothing else changes); S2 relabels it
+(caught 12/12: each becomes "absent"); S3 cuts the designation from a
+link's words (12/12 leave the findings unchanged). Astra's table at this
+tree is unchanged: runner 13/14 (M13 by design), probes 20/20, numbering
+16/16. Tests: 472 OK. `lake build`: "Build completed successfully (12
+jobs)." Lean output is unchanged (the generator's golden test passes).
+
+Golden files: `results/fixtures/report.json` (+37 lines) and `report.md`
+(+26 lines) change, and only by additions: the new keys and the new
+section, with zero rows (the synthetic fixtures' 5 references to sections
+have no designation). No existing line changes.

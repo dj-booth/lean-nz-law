@@ -109,6 +109,7 @@ class InstrumentStore:
     def __init__(self, documents: Iterable[dict]):
         entries = [(document["id"], zlib.compress(marshal.dumps(document), 1)) for document in documents]
         entries.sort(key=lambda entry: entry[0])
+        self._ids = [ident for ident, _ in entries]
         self._blobs = [blob for _, blob in entries]
 
     @classmethod
@@ -125,6 +126,14 @@ class InstrumentStore:
         for blob in self._blobs:
             yield marshal.loads(zlib.decompress(blob))
 
+    def select(self, ids: set[str]) -> Iterator[dict]:
+        """The instruments whose id is in ``ids``, in id order; the others
+        stay compressed."""
+
+        for ident, blob in zip(self._ids, self._blobs):
+            if ident in ids:
+                yield marshal.loads(zlib.decompress(blob))
+
 
 def in_id_order(instruments: Iterable[dict]) -> Iterable[dict]:
     """The instruments in id order: a store as it is, anything else sorted
@@ -133,3 +142,12 @@ def in_id_order(instruments: Iterable[dict]) -> Iterable[dict]:
     if getattr(instruments, "sorted_by_id", False):
         return instruments
     return sorted(instruments, key=lambda item: item["id"])
+
+
+def instruments_with(instruments: Iterable[dict], ids: set[str]) -> Iterable[dict]:
+    """The instruments whose id is in ``ids``, in id order (``select`` on a store)."""
+
+    select = getattr(instruments, "select", None)
+    if select is not None:
+        return select(ids)
+    return [item for item in in_id_order(instruments) if item["id"] in ids]

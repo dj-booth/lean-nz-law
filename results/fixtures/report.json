@@ -400,6 +400,36 @@
   ],
   "schema_version": 1,
   "shared_ids": [],
+  "subdivision_counts": {
+    "designations": {
+      "list": {},
+      "range": {},
+      "single": {}
+    },
+    "evidence": "mechanical",
+    "findings": 0,
+    "findings_by_outcome": {},
+    "not_looked_up": 0,
+    "not_looked_up_targets": [],
+    "readings": 0,
+    "references_read": {
+      "external": {
+        "label not in text": 0,
+        "no designation": 2,
+        "not read": 0,
+        "read": 0
+      },
+      "internal": {
+        "label not in text": 0,
+        "no designation": 3,
+        "not read": 0,
+        "read": 0
+      }
+    },
+    "references_with_findings": 0
+  },
+  "subdivision_readings": [],
+  "subdivision_refs": [],
   "summary": {
     "amendment_chain_findings": 2,
     "amendment_chain_findings_by_check": {
@@ -422,6 +452,7 @@
         "external": 1,
         "internal": 1
       },
+      "subdivision_refs": {},
       "type_mismatch_refs": {}
     },
     "by_site_status": {
@@ -438,6 +469,7 @@
       "repealed_provision_refs": {
         "live": 2
       },
+      "subdivision_refs": {},
       "type_mismatch_refs": {}
     },
     "dangling_refs": 3,
@@ -481,6 +513,7 @@
           "external": 1,
           "internal": 1
         },
+        "subdivision_refs": {},
         "type_mismatch_refs": {}
       },
       "dangling_refs": 3,
@@ -497,12 +530,16 @@
       "references_with_findings": 6,
       "repealed_instrument_refs": 1,
       "repealed_provision_refs": 2,
+      "subdivision_refs": 0,
       "type_mismatch_refs": 0,
       "unresolved_external": 0
     },
     "references_with_findings": 6,
     "repealed_instrument_refs": 1,
     "repealed_provision_refs": 2,
+    "subdivision_references_with_findings": 0,
+    "subdivision_refs": 0,
+    "subdivision_refs_by_outcome": {},
     "type_mismatch_refs": 0,
     "unresolved_external": 0
   },

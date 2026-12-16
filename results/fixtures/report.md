@@ -27,6 +27,7 @@ that cite from inside a repealed or expired provision or schedule.
 | &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |
 | &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |
 | Defined-term links that miss or reach a repealed or expired definition | 0 | 0 |
+| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 |
 | Amendment links that contradict their history note | 0 | 0 |
 | Amendment-chain findings on history notes (descriptive) | 2 | — |
 | &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |
@@ -51,6 +52,7 @@ Each cell: all host sites / live sites only.
 | References to repealed instruments | 1 / 1 | 0 / 0 |
 | Reference element type mismatches | 0 / 0 | 0 / 0 |
 | References the loaded corpus cannot check (not findings) | 1 / 1 | 0 / 0 |
+| Designations below section level that are absent, repealed or expired (from link text) | 0 / 0 | 0 / 0 |
 
 Rows by the status of the citing site. A reference from inside a repealed or
 expired provision or schedule is an artefact of that repeal more often than a
@@ -64,6 +66,7 @@ drafting slip.
 | References to repealed instruments | 1 | 0 | 0 | 0 |
 | Reference element type mismatches | 0 | 0 | 0 | 0 |
 | References the loaded corpus cannot check (not findings) | 1 | 0 | 0 | 0 |
+| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 | 0 | 0 |
 
 ## References read, by kind
 
@@ -176,6 +179,29 @@ None.
 ## Defined-term links
 
 A `term` link whose href is not a host definition (`def-term` or `def-para`) of its own instrument, or whose definition is repealed or expired. Report only: not a Lean claim.
+
+None.
+
+## References below section level
+
+Subsections, paragraphs and subparagraphs have no ids, so a link names them only in its words: `section 14(2)(b)` links to section 14. The designation after the target's own label is read from the link text and looked up in the target provision's labels (`nzlaw.subdiv`). One row per designation: a list or range gives several, and only the two ends of a range are looked up. A finding is a designation the provision does not have (absent) or whose subdivision is repealed or expired. Mechanical: computed from link text and extracted structure, not a Lean claim, and a reading of the words could disagree.
+
+References read (host `intref` and `extref` whose target is a live or not-yet-in-force section in a loaded instrument):
+
+| Reference | read | no designation | label not in text | not read |
+|---|---|---|---|---|
+| internal | 0 | 3 | 0 | 0 |
+| external | 0 | 2 | 0 | 0 |
+
+Designations read: none.
+
+Findings: 0 designations in 0 references.
+
+None.
+
+### Read with a missing or implicit subsection
+
+Read with a level the words leave out, so listed apart and not counted as findings: `under (N)`, a designation such as `(a)` of a provision whose one `(a)` is in subsection (N), and `implicit (1)`, `(1)(a)` of a provision with no subsection (1) but an `(a)` straight under it.
 
 None.
 

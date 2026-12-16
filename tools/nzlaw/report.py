@@ -3,7 +3,8 @@
 The report lists dangling references, references to instruments outside
 the corpus (unverified, and not counted as dangling), references to
 repealed provisions, references to repealed instruments, defined-term
-links that miss or reach a repealed definition, history-note amendment
+links that miss or reach a repealed definition, designations below
+section level read from link text (``nzlaw.subdiv``), history-note amendment
 links that contradict their note, the amendment-chain checks on history
 notes (dates, deletions, versions; ``nzlaw.chains``), and duplicate
 provision labels. Act citations (``leg-title``) are checked like external
@@ -30,6 +31,7 @@ from nzlaw.faults import (
     defect_lists,
 )
 from nzlaw.generate import load_instruments
+from nzlaw.subdiv import clean
 
 AMENDMENT_TODO = (
     "Not checked: notes on a Part or schedule itself (the parser keeps the "
@@ -222,6 +224,7 @@ def render_markdown(report: dict) -> str:
             ),
         )
     )
+    lines.extend(_subdivision_lines(report))
     chains = report["amendment_chains"]
     lines.extend(
         _section(
@@ -394,6 +397,7 @@ SUMMARY_ROWS = (
     ("references_with_findings", "References on any list above, each counted once"),
     ("external_unverified_refs", "References the loaded corpus cannot check (not findings)"),
     ("defined_term_faults", "Defined-term links that miss or reach a repealed or expired definition"),
+    ("subdivision_refs", "Designations below section level that are absent, repealed or expired (from link text)"),
     ("amendment_faults", "Amendment links that contradict their history note"),
     ("amendment_chain_findings", "Amendment-chain findings on history notes (descriptive)"),
     ("duplicate_labels", "Duplicate provision labels"),
@@ -490,6 +494,9 @@ def _summary(counts: dict) -> list[str]:
             for reason, number in counts["defined_term_faults_by_reason"].items():
                 lines.append(both(f"&nbsp;&nbsp;of which: {reason}", number,
                                   live_reasons.get(reason, 0) if live else None))
+        if key == "subdivision_refs" and counts.get("subdivision_refs_by_outcome"):
+            for outcome, number in counts["subdivision_refs_by_outcome"].items():
+                lines.append(both(f"&nbsp;&nbsp;of which: {outcome}", number, None))
         if key == "amendment_chain_findings" and counts.get("amendment_chain_findings_by_check"):
             for check, number in counts["amendment_chain_findings_by_check"].items():
                 lines.append(both(f"&nbsp;&nbsp;of which: {check}", number, None))
@@ -612,6 +619,77 @@ def _provision_counts(counts: dict | None, non_operative: dict | None) -> list[s
     lines.append(f"- history notes on its provisions: {non_operative['if_read_as_host']['history_notes_on_provisions']}")
     lines.append("")
     return lines
+
+
+SUBDIVISION_NOTE = (
+    "Subsections, paragraphs and subparagraphs have no ids, so a link names them only in its words: "
+    "`section 14(2)(b)` links to section 14. The designation after the target's own label is read from "
+    "the link text and looked up in the target provision's labels (`nzlaw.subdiv`). One row per "
+    "designation: a list or range gives several, and only the two ends of a range are looked up. "
+    "A finding is a designation the provision does not have (absent) or whose subdivision is repealed "
+    "or expired. Mechanical: computed from link text and extracted structure, not a Lean claim, and a "
+    "reading of the words could disagree."
+)
+SUBDIVISION_READINGS_NOTE = (
+    "Read with a level the words leave out, so listed apart and not counted as findings: `under (N)`, "
+    "a designation such as `(a)` of a provision whose one `(a)` is in subsection (N), and `implicit (1)`, "
+    "`(1)(a)` of a provision with no subsection (1) but an `(a)` straight under it."
+)
+
+
+def _subdivision_lines(report: dict) -> list[str]:
+    counts = report.get("subdivision_counts")
+    if counts is None:
+        return []
+    read = counts["references_read"]
+    statuses = list(next(iter(read.values())))
+    lines = [
+        "## References below section level",
+        "",
+        SUBDIVISION_NOTE,
+        "",
+        "References read (host `intref` and `extref` whose target is a live or not-yet-in-force section in a "
+        "loaded instrument):",
+        "",
+        "| Reference | " + " | ".join(statuses) + " |",
+        "|---|" + "---|" * len(statuses),
+    ]
+    lines += [f"| {scope} | " + " | ".join(str(read[scope][status]) for status in statuses) + " |"
+              for scope in read]
+    outcomes = sorted({key for form in counts["designations"].values() for key in form})
+    if outcomes:
+        lines += [
+            "",
+            "Designations read, by form and outcome:",
+            "",
+            "| Form | " + " | ".join(outcomes) + " |",
+            "|---|" + "---|" * len(outcomes),
+        ]
+        lines += [f"| {form} | " + " | ".join(str(values.get(key, 0)) for key in outcomes) + " |"
+                  for form, values in counts["designations"].items()]
+    else:
+        lines += ["", "Designations read: none."]
+    lines.append("")
+    if counts.get("not_looked_up"):
+        lines += [f"Not looked up (no label tree for the target): {counts['not_looked_up']}.", ""]
+    lines += [f"Findings: {counts['findings']} designations in {counts['references_with_findings']} references.", ""]
+    lines += [f"- {_subdivision_line(row)}" for row in report.get("subdivision_refs", [])] or ["None."]
+    lines += ["", "### Read with a missing or implicit subsection", "", SUBDIVISION_READINGS_NOTE, ""]
+    lines += [f"- {_subdivision_line(row)}" for row in report.get("subdivision_readings", [])] or ["None."]
+    lines.append("")
+    return lines
+
+
+def _subdivision_line(row: dict) -> str:
+    if row["outcome"] == "absent":
+        what = f"absent: {row['reason']}"
+    elif row["outcome"] == "under (N)":
+        what = f"under ({row['under']}), {row['subdivision_status']}"
+    else:
+        what = f"{row['outcome']}, {row['subdivision_status']}"
+    site = "" if row.get("site_status", "live") == "live" else f", from {row['site_status']} text"
+    return (f"`{row['instrument_id']}` `{row['site']}` → `{row['target_id']}` ({row['scope']}{site}) "
+            f"“{clean(row['text'])}”: {row['designation']} ({row['form']}) {what}")
 
 
 def _section(title: str, rows: list[dict], render, note: str | None = None) -> list[str]:

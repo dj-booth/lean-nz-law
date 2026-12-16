@@ -33,6 +33,7 @@ from nzlaw.cite import fold, match_title
 from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
 from nzlaw.instruments import in_id_order
 from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative
+from nzlaw.subdiv import SubdivisionCheck
 
 # Real PCO ids: "DLM" or "LMS" and a number without leading zeros.
 PCO_ID = re.compile(r"^(?:DLM|LMS)[1-9][0-9]*$")
@@ -898,6 +899,14 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     ``type_mismatch_refs``: an extref whose target is a host target of its
     own instrument. It resolves; the element type is the finding.
 
+    ``subdivision_refs``: a designation below section level in a link's
+    words (``section 14(2)(b)``) that is not in the target provision's
+    label tree, or whose subdivision is repealed or expired
+    (``nzlaw.subdiv``; mechanical, not a Lean claim). One row per
+    designation; ``subdivision_readings`` lists the ones read with a
+    missing or implicit subsection, and ``subdivision_counts`` the
+    denominators.
+
     Each row carries ``ref_index``, the reference's place in its
     instrument, so ``summary`` counts each reference once.
     """
@@ -910,11 +919,18 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     repealed_instrs = []
     mismatches = []
     term_faults = []
+    subdivisions = SubdivisionCheck(index)
     for instrument in in_id_order(instruments):
         resolved = resolve_instrument(instrument, index)
         title = instrument["title"]
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"
+
+        def row_of(ref: dict, scope: str, ident=ident, title=title) -> dict:
+            target = ref["target"] if scope == "internal" else ref["href"]
+            return _row(ident, title, ref["site"], scope, target, ref.get("document"), ref)
+
+        subdivisions.add(instrument, resolved, row_of)
         for ref in resolved["int_refs"]:
             base = _row(ident, title, ref["site"], "internal", ref["target"], None, ref)
             if ref["status"] == "absent":
@@ -1029,6 +1045,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                 expired_provs.append({**base, "reason": "expired-provision"})
             if ref["instr_status"] == "repealed":
                 repealed_instrs.append({**base, "reason": "repealed-instrument"})
+    subdivision_lists = subdivisions.finish(instruments)
     amendment_faults, amendment_summary = amendment_links(instruments, index, corpus)
     # The amendment-chain checks on history notes: dates, deletions and
     # versions (AUDIT-5 item 6; ``nzlaw.chains``).
@@ -1042,6 +1059,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
         "repealed_instrument_refs": repealed_instrs,
         "type_mismatch_refs": mismatches,
         "defined_term_faults": term_faults,
+        **subdivision_lists,
         "amendment_faults": amendment_faults,
         "amendment_chains": amendment_summary,
         "amendment_chain_findings": chain_findings,
@@ -1508,7 +1526,12 @@ NON_OPERATIVE_CHECKS = REFERENCE_FINDINGS + (
 )
 
 
-SITE_COUNTED_LISTS = REFERENCE_FINDINGS + ("external_unverified_refs", "defined_term_faults", "amendment_faults")
+SITE_COUNTED_LISTS = REFERENCE_FINDINGS + ("external_unverified_refs", "defined_term_faults", "amendment_faults",
+                                          "subdivision_refs")
+# Lists counted by the status of the citing site and by reference kind. The
+# subdivision rows (one per designation) are mechanical and report only:
+# they are not in ``references_with_findings``.
+ROW_LISTS = REFERENCE_FINDINGS + ("external_unverified_refs", "subdivision_refs")
 
 
 def _live_site_counts(lists: dict) -> dict:
@@ -1522,7 +1545,7 @@ def _live_site_counts(lists: dict) -> dict:
         {(row["instrument_id"], row["ref_index"]) for name in REFERENCE_FINDINGS for row in keep[name]}
     )
     by_scope: dict[str, dict[str, int]] = {}
-    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
+    for name in ROW_LISTS:
         scopes: dict[str, int] = {}
         for row in keep[name]:
             scopes[row["scope"]] = scopes.get(row["scope"], 0) + 1
@@ -1548,12 +1571,12 @@ def summary(lists: dict) -> dict:
     ``live_sites`` gives the same counts over live citing sites only.
     """
 
-    counts = {name: len(lists[name]) for name in REFERENCE_FINDINGS + ("external_unverified_refs",)}
+    counts = {name: len(lists.get(name, [])) for name in ROW_LISTS}
     seen = set()
     by_site: dict[str, dict[str, int]] = {}
-    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
+    for name in ROW_LISTS:
         statuses: dict[str, int] = {}
-        for row in lists[name]:
+        for row in lists.get(name, []):
             if name in REFERENCE_FINDINGS:
                 seen.add((row["instrument_id"], row["ref_index"]))
             status = row.get("site_status", "live")
@@ -1568,12 +1591,17 @@ def summary(lists: dict) -> dict:
     # (extref) or act-citation (leg-title), so a count can be read against
     # the host reference counts of its own kind (AUDIT-3 item 1).
     by_scope: dict[str, dict[str, int]] = {}
-    for name in REFERENCE_FINDINGS + ("external_unverified_refs",):
+    for name in ROW_LISTS:
         scopes: dict[str, int] = {}
-        for row in lists[name]:
+        for row in lists.get(name, []):
             scopes[row["scope"]] = scopes.get(row["scope"], 0) + 1
         by_scope[name] = dict(sorted(scopes.items()))
     counts["by_reference_kind"] = by_scope
+    # Designations below section level (brief 2 item 3): mechanical, report
+    # only, one row per designation; by outcome.
+    if "subdivision_counts" in lists:
+        counts["subdivision_refs_by_outcome"] = lists["subdivision_counts"]["findings_by_outcome"]
+        counts["subdivision_references_with_findings"] = lists["subdivision_counts"]["references_with_findings"]
     # Defined-term links and history links (AUDIT-3 item 5): report only.
     counts["defined_term_faults"] = len(lists.get("defined_term_faults", []))
     term_reasons: dict[str, int] = {}
