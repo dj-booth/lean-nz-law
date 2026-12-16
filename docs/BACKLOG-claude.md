@@ -1,0 +1,106 @@
+# Standing backlog: where each item stands (Claude)
+
+**Structural checks of published text. Not legal advice. Not an official
+version of New Zealand legislation.**
+
+This file tracks the standing backlog (`CLAUDE_BACKLOG.md`, items B0 to
+B12). Queue briefs 01 to 10 ran before it and did much of the backlog under
+other names; each row below says which commit did what, so nothing is done
+twice. Counts are reproduced in this run unless a row says otherwise.
+
+The run that wrote this section started at 2026-12-15T16:08 PT on
+`claude/pilot-real-data` at `40cc60f` (queue folder empty: briefs 01 to 10
+all in `queue/done/`). Draft PR #2 (base `cursor/lean-nz-law-skeleton-7708`)
+is open and still a draft.
+
+## B0. Baseline at 40cc60f
+
+`S` is a scratch folder outside the repository
+(`~/lean-nz-law-context/work2/backlog-20261215`), `P` the 25 pilot Acts
+(`~/lean-nz-law-context/pilot/xml`), `C` the corpus
+(`~/lean-nz-law-context/corpus`: 8,890 XML files and `manifest.jsonl`).
+Wall time and peak RSS come from a wrapper that reads the child's
+`ru_maxrss` (`os.wait4`), on this Mac (macOS arm64).
+
+| Step | Command | Result |
+|---|---|---|
+| Python tests | `python3 -m unittest discover -s tests` | `Ran 454 tests in 4.314s`, `OK`; wall 4.6 s, peak 218 MB |
+| Lean library | `lake build` | `Build completed successfully (12 jobs).` (library and the three synthetic fixtures; not the pilot) |
+| Corpus id index | `python3 tools/corpus_index.py C/xml --manifest C/manifest.jsonl -o S/ids.json.gz` | 8,890 files, 8,890 parsed, 0 refused, 1,471,522 ids, 146 in more than one file, 43,391 history links; rc 0, 127.7 s, 765 MB |
+| Pilot ingest | `python3 tools/ingest.py P --classification pco -o S/pilot-norm` | 25 JSON files; rc 0, 11.0 s, 1,349 MB |
+| Pilot report | `python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep` | rc 0, 10.1 s, 1,134 MB |
+| Pilot in Lean | `python3 docs/review/bench_pilot.py P S/bench-b0 --limit-mb 6144 --timeout 1800` | 56 modules (25 data, 25 check, 6 check parts of ITA and RMA), all rc 0, none killed; 29,645 IntRef and 2,085 ExtRef claims; 1 hint miss (the ERA reference) and 0 present targets missing their hint; largest process ITA Part0 1,590 MB; 124.6 s of Lean, 157.0 s in all; full search of ITA's 6,493 rows 3,100 ms in the kernel |
+
+### Pilot counts (25 Acts, with the corpus index)
+
+From `S/pilot-rep/report.json`. Each cell: all host sites / live sites only
+(a live site is a citing provision that is not itself repealed or expired).
+
+| List | All host sites | Live sites only |
+|---|---:|---:|
+| Dangling references | 1 | 1 |
+| References to repealed provisions | 276 | 261 |
+| References to expired provisions | 7 | 6 |
+| References to repealed instruments | 0 | 0 |
+| Reference element type mismatches | 8 | 8 |
+| References on any list above, each counted once | 292 | 276 |
+| References the loaded corpus cannot check (not findings) | 7,471 | 7,427 |
+| of which: target id in an unloaded corpus instrument | 6,439 | 6,396 |
+| of which: target id nowhere in the corpus | 1,003 | 1,002 |
+| of which: web address | 29 | 29 |
+| Defined-term links that miss or reach a repealed or expired definition | 63 | 63 |
+| Amendment links that contradict their history note | 8 | 8 |
+| Amendment-chain findings (descriptive) | 108 | — |
+| Duplicate provision labels | 72 (0 live, 61 reused-after-repeal, 11 all-repealed) | — |
+| Te reo parity findings | 2 | — |
+
+Denominators (`reference_counts.by_kind`, host / all): `intref` 29,645 /
+30,096; `extref` 6,642 / 23,437; `leg-title` 2,914 / 4,396; `term` 22,915 /
+22,915; `pageref` 101 / 101; `amending-provision` 0 / 30,441 (read in history
+notes). Host cross-references (`intref`, `extref`, `leg-title`): 39,201
+(39,105 from live sites). Reference targets: 27,218 (25,952 host), by kind:
+prov 15,591, def-para 5,473, schedule.amendments.group2 2,603, crosshead
+1,927, subpart 580, part 455, schedule 261, head1 to head5 252, act 25, form
+19, schedule.amendments.group1 29 and group3 1, preamble 2.
+
+These equal the pilot figures recorded at the end of queue 10
+(`docs/PILOT-claude.md`, "Queue 10 (AUDIT-8): where each item stands"):
+the tools have not changed since.
+
+## Checklist
+
+States: **done** (finished, with the commit), **partial** (what is left is
+listed), **not started**. "Astra" means work on `codex/astra-tooling`,
+merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
+
+| Item | State | Evidence | Left to do |
+|---|---|---|---|
+| B0 orientation | done | this section | — |
+| B1(a) kernel-checked absence (A7) | done | c26fea7: `resolveProv` searches the whole index when the hint misses, `resolveProv_absent`; `auditProbe_*` theorems in `NzLaw/Basic.lean:396-418` show a false "absent" claim at an out-of-range position is rejected; `tests/test_parse.py:438`; AUDIT-2 re-ran the probe and 7 more false claims, all rejected | a mutation that feeds a false claim through the generator into `lean` (see B1(f)) |
+| B1(b) structural targets with a kind (N09) | done | 698c431, narrowed to structural kinds in 2569077 (AUDIT-2 item 1); every target row has `kind`; pilot internal dangling 2,600 → 1 | — |
+| B1(c) extref by global id, unverified bucket | done | 2569077, bb6f038 (corpus index; unverified split into unloaded / nowhere / web / clash) | — |
+| B1(d) Act citations and defined-term links | done | 1177a5c (leg-title as `act-citation`, 633 pilot Lean ExtRef claims; term links checked); 5ea1779 corrected the absent term links to four terms: 19 "unit trust" → DLM1522892, 4 "out-of-town secondment", 3 "IFRS 4", 1 "non-resident owning body", each hand-checked in the ITA XML (`docs/review/check_terms.py`) | — |
+| B1(e) N02 references outside labelled provisions | done | cce47e2 (tables, schedule empowering provisions, forms, headings; pilot host intref 29,645, M2 3/3) | — |
+| B1(f) mutations | partial | Astra's runner `tools/mutation/run.py` covers the six classes and the four extras (M1 to M14: extref, term and amending-provision to a fake id, inherited repeal); probes M15 to M50; recorded tables 50/50 at 42db77e and 49/50 at 406377f (M13 missed by design once the title route was removed; STATUS.md) | re-run the table at this tree; add the false-absent claim fed through the generator to `lean` |
+| B1 brief 2 item 1 (pilot.patch exclusions) | partial | the patch was never applied as a unit; its rules were re-implemented and tested one by one (merge rules a to f in AUDIT-1 B; non-host blocks and the vocabulary in `docs/DESIGN.md`) | one table: each pilot.patch exclusion, the rule that replaced it, and its evidence |
+| B1 brief 2 item 2 (Lean scaling) | done | see B2 | — |
+| B1 brief 2 item 3 (below section level) | not started | no reference is checked below its target's id: subsections and paragraphs have no ids | parse link text ("section 14(2)(b)") against the target's label tree; hand-check at least 30 |
+| B1 brief 2 item 4 (reclassify refs to repealed) | not started (Claude) | see B4 | — |
+| B1 brief 2 item 5 (duplicates in schedules and tables) | done | fcf050a, 4e3f1b3, e54163c, 73b17bf; pilot 1,717 → 72 (0 live); corpus 1,052 rows | — |
+| B1 brief 2 item 6 (te reo) | done | see B6 | — |
+| B1 brief 2 item 7 (3 failing tests) | done | the three tests AUDIT-1 B names (`tests/test_pipeline.py:61`, `:117`, `:273`) pass; be2726e fixed the stale fixtures; 454 tests OK in B0 | — |
+| B1 brief 2 item 8 (copyright wording) | done | README line 7 and every report header; 88e0985 dropped the last "Crown copyright" wording | plan wording proposal (the plan is outside the repo) |
+| B1 brief 2 item 9 (counts.json denominators) | partial | `reference_counts` (host, live-site, non-operative, all, by element) and `provision_counts` in every report; counts both ways (9f4b9ff) | per-Act counts by element, site kind and non-host reason in one `counts.json` |
+| B1 brief 2 item 10 (fetch allowlist) | done | 9338567; Astra 504b551 (`docs/astra/FETCH.md`) | — |
+| B1 brief 2 item 11 (prior art, djcopp) | not started | — | `docs/PRIOR-ART-djcopp.md` |
+| B2 Lean scaling | done | 58412a1 (25/25 under 6 GB), fdaadd5 (ITA check module split into Parts), 7a5ab05 (full corpus, 17,796 modules, all rc 0, largest Oranga Tamariki Act 1989 at 2,073 MB, `results/corpus/lean-build-summary.json`); this run's pilot bench above; split checked against unsplit (`docs/review/split_accept.py`, `claims_compare.py`); Linux figures measured by the auditor (2690c22) | — |
+| B3 evidence labels | not started | Astra labels its own outputs "mechanical" (`docs/astra/AMEND.md`) | `docs/EVIDENCE-LABELS.md`, a label on every report row, a test |
+| B4 references to repealed, expired, not-in-force | partial | repealed 276 / expired 7 split by kind, site status and internal/external (286bae0, cce47e2); Astra's heading screen and 20 source checks (`docs/astra/REPEALED.md`) | Claude's rule-based classes (a) to (e), 40+ hand-checked, precision per class; repealed instruments via the manifest |
+| B5 amendment chains | done (mechanical) | 6bdae76 (`nzlaw/chains.py`), queue 09 bug fixes 6094348, f48ea59, 875610f, 8989427, 875ed88; 3 mutations (8419e8e); corpus 1,511 findings | evidence labels (B3); a mutation table for the three B5 mutations on real XML |
+| B6 te reo parity | done | Astra `tools/parity.py` (heuristic, Treaty, Schedule 5, mutations delete/renumber/heading in `tests/test_astra_parity.py`); a9f789c (95 `labelsMatch` Lean claims, controls rejected); corpus 38 instruments, 115 pairs | — |
+| B7 hand-checked sample of 50 | not started | many targeted hand checks exist (10, 20, 29 and 23-row samples) but no single seeded, stratified sample | the sample, verdicts, precision per type |
+| B8 report polish | partial | disclaimer and copyright header on every report; denominators by element; README "What the kernel proves" | evidence label column; "How to read this report"; coverage warnings (zero host refs) |
+| B9 corpus runner | partial | streaming fail-closed ingest (53123f5, 82bed04: 8,890 of 8,890); global id index (bb6f038); one-at-a-time Lean (`docs/review/bench_corpus.py`, 7a5ab05); extract manifest with sha256 (11eefe3) | incremental cache keyed by content hash, toolchain and code version |
+| B10 fetch hardening | done | Astra 504b551 (N35 to N44, N46, N18; `docs/astra/FETCH.md`), tests with injected transports | — |
+| B11 independent recount | done | Astra `tools/verify` (independent reader, `docs/astra/RECOUNT.md`), its recount compared row by row (1ed2439); grep-level checks (`docs/review/extref_census.py`, `raw_check.py`) | — |
+| B12 consolidation | not started | — | this file, at the end; the PR description (needs `gh pr edit`, which this run's tool list does not allow) |
