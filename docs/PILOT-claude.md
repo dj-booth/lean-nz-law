@@ -6142,3 +6142,82 @@ Astra corrects no source text, and neither does item 4: the fold is made
 only when titles are compared.
 
 These are structural checks, not legal advice.
+
+## Queue 10 (AUDIT-8): where each item stands, and the closing check
+
+The brief is `10-addendum-A8.md`, from AUDIT-8. Most of it was done during
+the queue 09 run, whose STATUS lines name each item. This run checked
+every item against the brief and did what was still missing, in items 1
+and 3. Then it checked the whole.
+
+| Item | The brief | Done in |
+|---|---|---|
+| 1 | Finish bug 2: the section, the row diff, a hand check of three new assent rows and the new deletion-missing row, DLM316987 as a named test, and the extract rows unchanged. Then bugs 3 and 4. | `f48ea59` (section, row diff), `875610f` (bug 3), `8989427` (bug 4), `717b9d5` (rows regenerated). This run, `b8bcecf`: the hand check, `compared_date`, the named test and the extract check. |
+| 2 | Parallel text only between containers of one status: 213 → 202 and 466 → 477, with nothing else moving | `73b17bf`. Astra's recount with the `73b17bf` rule agrees kind by kind (`1ed2439`). |
+| 3 | The report's memory: drop unread fields, stream, record the peak, add a 10% check; read Astra's recount | `75225b5` and `62a8144`. This run, `1ed2439`: Astra's recount. |
+| 4 | The two typo rows | `875ed88` and `f846c68`: identifier-mismatch 52 → 50, confirmed by title 2,005 → 2,007. |
+| 5 | The full-corpus numbers at 8,890 files | `eb7b6de` (report) and `7a5ab05` (Lean: 17,796 modules, all rc 0). |
+| 6 | Ownership after the merge; merge Astra again if it moved | `17a7b83` merged Astra at `50df51b`. At the end of this run `origin/codex/astra-tooling` is still at `50df51b`, so there is nothing to merge. No Astra-owned path, and neither shared file (README.md, docs/DESIGN.md), has changed since `17a7b83`. |
+| 7 | Source and licence in README.md | `4c5a6f1`, with "licence statement to be confirmed". PCO-MARKUP-SPEC.md records the XML data page, the guide and the DTD zip, but not the copyright page's address, and no other file in the repository records it either. Open for David. |
+
+### The counts, against AUDIT-8's figures at `6094348`
+
+This run's report at the final code (8,890 files) gives the committed
+summary. Every figure equals AUDIT-8's except these:
+
+| | AUDIT-8 (`6094348`) | Now | Moved by |
+|---|---:|---:|---|
+| chain findings | 1,525 | 1,511 | |
+| &nbsp;&nbsp;assent | 243 | 250 | bug 2: +7 |
+| &nbsp;&nbsp;identifier-mismatch | 52 | 50 | item 4: −2 |
+| &nbsp;&nbsp;commencement | 210 | 206 | bug 2: −4 |
+| &nbsp;&nbsp;deleted-unrecorded | 548 | 544 | bug 2: −4 |
+| &nbsp;&nbsp;deletion-live | 61 | 49 | bug 3: −1; bug 4: −11 |
+| &nbsp;&nbsp;deletion-missing | 24 | 25 | bug 2: +1 |
+| duplicate labels: parallel-text | 213 | 202 | item 2 |
+| duplicate labels: reused-after-repeal | 466 | 477 | item 2 |
+
+Unchanged:
+
+- chain findings: signature 3, after-version 375, not-monotone 9;
+- duplicate labels 1,052: live 141, note-mark 146, all-repealed 49,
+  unlabelled 35, alternatives 2;
+- dangling 342; expired provision refs 109; repealed provision refs 8,582;
+- unverified external 13,608; type-mismatch 294;
+- amendment faults 91; defined-term faults 63;
+- host cross-references 414,195 (413,333 at live sites);
+- non-operative cross-references 383.
+
+### The closing check
+
+The brief's verification list, run in `work2/run15`, one heavy process at
+a time.
+
+**The pipeline at `f7db0b2`, where this run started:**
+
+- Fresh ingest: 8,890 read, 8,890 normalized, 0 refused (121 s, 1,327 MB).
+- Index: its content equals the queue 09 item 6 index (decompressed sha256
+  equal; 128 s, 778 MB).
+- Extract, written twice: the two runs are byte-identical (789 files).
+  `extract_check.py --expect results/extract/manifest.json` finds 0
+  problems in each (3,998,343 lines).
+- Report, under `docs/review/report_memory.py`: rc 0, 2.37 GiB, 79 s,
+  against a limit of 2.61 GiB. Its summary and chain rows equal the
+  committed ones byte for byte.
+
+**At the final code** (`b8bcecf`; `1ed2439` and this commit change no
+pipeline code):
+
+- The report: rc 0, 2.45 GiB, 78 s, under the same limit. The committed
+  summary and chain rows are its output.
+- No file in the extract's revision hash has changed since `f7db0b2`, so
+  the extract above is the final one.
+- Full discovery with the pilot set: 454 tests, with no failure, error or
+  skip.
+- `bench_pilot.py`: 56 modules, all rc 0, none killed, 25 of 25 Acts. The
+  largest process was 1,608 MB (ITA Part 0). The generated Lean and the
+  census equal the bench after the merge.
+- Astra's recount on the extract above equals both of Astra's committed
+  runs. With the XML pass, every headline number equals the report's.
+
+These are structural checks, not legal advice.
