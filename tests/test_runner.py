@@ -243,6 +243,22 @@ class RunnerTests(unittest.TestCase):
         found = stages(self.xml, self.work)
         self.assertEqual((found["ingest"]["parsed"], found["ingest"]["refused"]), (0, 1))
 
+    def test_a_root_element_other_than_act_or_regulation_is_refused(self):
+        # The corpus has only <act> (2,992) and <regulation> (5,898) roots;
+        # any other root is outside the checked vocabulary, so the file is
+        # refused, not read as one of them.
+        bill = UNKNOWN.replace("<act ", "<bill ").replace("</act>", "</bill>").replace(
+            '<crossref target="DLM-C-9">section 9</crossref>', "section 9").replace("DLM-SYN-UNKNOWN", "DLM-SYN-BILL")
+        (self.xml / "synth-bill.xml").write_text(bill, encoding="utf-8")
+        found = stages(self.xml, self.work)
+        self.assertEqual((found["ingest"]["normalized"], found["ingest"]["refused"]), (3, 1))
+        self.assertEqual(found["ingest"]["root_elements"], {"act": 3, "bill": 1})
+        [refusal] = json.loads((self.work / "norm.refusals.json").read_text(encoding="utf-8"))["refusals"]
+        self.assertEqual((refusal["file"], refusal["reason"], refusal["elements"]),
+                         ("synth-bill.xml", "unseen-markup", ["bill"]))
+        self.assertEqual((refusal["root"], refusal["root_id"]), ("bill", "DLM-SYN-BILL"))
+        self.assertEqual(cli(str(self.xml), str(self.work)), 2)
+
     def test_the_cli_exits_2_on_every_run_while_a_file_is_refused(self):
         # Fail loudly (N01), as tools/ingest.py does: the other files are
         # still ingested and indexed, and the exit code says one was not.
