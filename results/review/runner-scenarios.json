@@ -1,0 +1,313 @@
+{
+ "kind": "runner-scenarios",
+ "note": "tools/corpus_run.py --lean after each change to a scratch copy of the pilot XML (docs/review/runner_scenarios.py). Structural checks of published text, not legal advice. Not an official version.",
+ "code": "0ff46a44850c5c48f5f3a0eeda55b6ee259d1dcb",
+ "scenarios": [
+  {
+   "label": "0 cold",
+   "change": {
+    "files": 25
+   },
+   "rc": 0,
+   "wall_s": 150.0,
+   "peak_rss_mb_runner": 1915,
+   "ingest": {
+    "parsed": 25,
+    "cached": 0,
+    "refused": 0,
+    "removed_json": 0,
+    "seconds": 10.4
+   },
+   "index": {
+    "rebuilt": true,
+    "seconds": 10.8
+   },
+   "generate": {
+    "regenerated": true,
+    "written": 56,
+    "unchanged": 0,
+    "removed": 0,
+    "modules": 56,
+    "seconds": 3.0
+   },
+   "prove": {
+    "modules": 56,
+    "proved_now": 56,
+    "cached": 0,
+    "not_proved": 0,
+    "rc_0": 56,
+    "max_peak_rss_mb": 1590,
+    "seconds": 125.2
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 56,
+    "modules_removed": 0,
+    "modules_whose_proof_key_changed_or_is_new": 56,
+    "of_which_text_unchanged_and_an_import_changed": 0,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": []
+   }
+  },
+  {
+   "label": "1 warm, nothing changed",
+   "change": null,
+   "rc": 0,
+   "wall_s": 0.7,
+   "peak_rss_mb_runner": 72,
+   "ingest": {
+    "parsed": 0,
+    "cached": 25,
+    "refused": 0,
+    "removed_json": 0,
+    "seconds": 0.0
+   },
+   "index": {
+    "rebuilt": false,
+    "seconds": 0.0
+   },
+   "generate": {
+    "regenerated": false,
+    "written": 0,
+    "unchanged": 0,
+    "removed": 0,
+    "modules": 56,
+    "seconds": 0.0
+   },
+   "prove": {
+    "modules": 56,
+    "proved_now": 0,
+    "cached": 56,
+    "not_proved": 0,
+    "rc_0": 56,
+    "max_peak_rss_mb": 1590,
+    "seconds": 0.3
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 0,
+    "modules_removed": 0,
+    "modules_whose_proof_key_changed_or_is_new": 0,
+    "of_which_text_unchanged_and_an_import_changed": 0,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": []
+   }
+  },
+  {
+   "label": "2 a comment added to one file",
+   "change": {
+    "file": "act_public_1961_43_en_2026-09-23.xml"
+   },
+   "rc": 0,
+   "wall_s": 11.7,
+   "peak_rss_mb_runner": 721,
+   "ingest": {
+    "parsed": 1,
+    "cached": 24,
+    "refused": 0,
+    "removed_json": 0,
+    "seconds": 0.2
+   },
+   "index": {
+    "rebuilt": true,
+    "seconds": 10.5
+   },
+   "generate": {
+    "regenerated": false,
+    "written": 0,
+    "unchanged": 0,
+    "removed": 0,
+    "modules": 56,
+    "seconds": 0.0
+   },
+   "prove": {
+    "modules": 56,
+    "proved_now": 0,
+    "cached": 56,
+    "not_proved": 0,
+    "rc_0": 56,
+    "max_peak_rss_mb": 1590,
+    "seconds": 0.5
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 0,
+    "modules_removed": 0,
+    "modules_whose_proof_key_changed_or_is_new": 0,
+    "of_which_text_unchanged_and_an_import_changed": 0,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": []
+   }
+  },
+  {
+   "label": "3 the most-cited live section marked repealed",
+   "change": {
+    "file": "act_public_2002_84_en_2026-11-01.xml",
+    "instrument": "DLM170872",
+    "title": "Local Government Act 2002",
+    "provision": "DLM170881",
+    "cited_by_titles": [
+     "Health and Safety at Work Act 2015",
+     "Income Tax Act 2007",
+     "Land Transfer Act 2017",
+     "Natural Environment Act 2026",
+     "Official Information Act 1982",
+     "Planning Act 2026",
+     "Resource Management Act 1991"
+    ]
+   },
+   "rc": 0,
+   "wall_s": 65.3,
+   "peak_rss_mb_runner": 1650,
+   "ingest": {
+    "parsed": 1,
+    "cached": 24,
+    "refused": 0,
+    "removed_json": 0,
+    "seconds": 0.5
+   },
+   "index": {
+    "rebuilt": true,
+    "seconds": 10.7
+   },
+   "generate": {
+    "regenerated": true,
+    "written": 11,
+    "unchanged": 45,
+    "removed": 0,
+    "modules": 56,
+    "seconds": 3.1
+   },
+   "prove": {
+    "modules": 56,
+    "proved_now": 17,
+    "cached": 39,
+    "not_proved": 0,
+    "rc_0": 56,
+    "max_peak_rss_mb": 1650,
+    "seconds": 50.7
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 11,
+    "modules_removed": 0,
+    "modules_whose_proof_key_changed_or_is_new": 17,
+    "of_which_text_unchanged_and_an_import_changed": 6,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": [
+     "Gen/Check/Dlm160808",
+     "Gen/Check/Dlm289881",
+     "Gen/Check/Dlm307518",
+     "Gen/Check/Dlm6830821",
+     "Gen/Check/Dlm7298104",
+     "Gen/Check/Dlm968961"
+    ]
+   }
+  },
+  {
+   "label": "4 the most-cited Act removed",
+   "change": {
+    "file": "act_public_1989_44_en_2026-09-04.xml",
+    "instrument": "DLM160808",
+    "title": "Public Finance Act 1989",
+    "cited_by": 11
+   },
+   "rc": 0,
+   "wall_s": 75.5,
+   "peak_rss_mb_runner": 1574,
+   "ingest": {
+    "parsed": 0,
+    "cached": 24,
+    "refused": 0,
+    "removed_json": 1,
+    "seconds": 0.0
+   },
+   "index": {
+    "rebuilt": true,
+    "seconds": 10.2
+   },
+   "generate": {
+    "regenerated": true,
+    "written": 15,
+    "unchanged": 39,
+    "removed": 2,
+    "modules": 54,
+    "seconds": 2.8
+   },
+   "prove": {
+    "modules": 54,
+    "proved_now": 17,
+    "cached": 37,
+    "not_proved": 0,
+    "rc_0": 54,
+    "max_peak_rss_mb": 1590,
+    "seconds": 61.9
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 15,
+    "modules_removed": 2,
+    "modules_whose_proof_key_changed_or_is_new": 17,
+    "of_which_text_unchanged_and_an_import_changed": 2,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": [
+     "Gen/Check/Dlm1512300",
+     "Gen/Check/Dlm230264"
+    ]
+   }
+  },
+  {
+   "label": "5 every original restored",
+   "change": {
+    "files": 25
+   },
+   "rc": 0,
+   "wall_s": 85.4,
+   "peak_rss_mb_runner": 1566,
+   "ingest": {
+    "parsed": 3,
+    "cached": 22,
+    "refused": 0,
+    "removed_json": 0,
+    "seconds": 0.8
+   },
+   "index": {
+    "rebuilt": true,
+    "seconds": 10.8
+   },
+   "generate": {
+    "regenerated": true,
+    "written": 23,
+    "unchanged": 33,
+    "removed": 0,
+    "modules": 56,
+    "seconds": 2.9
+   },
+   "prove": {
+    "modules": 56,
+    "proved_now": 24,
+    "cached": 32,
+    "not_proved": 0,
+    "rc_0": 56,
+    "max_peak_rss_mb": 1590,
+    "seconds": 70.3
+   },
+   "check": {
+    "modules_whose_text_changed_or_is_new": 23,
+    "modules_removed": 0,
+    "modules_whose_proof_key_changed_or_is_new": 24,
+    "of_which_text_unchanged_and_an_import_changed": 1,
+    "proved_now_equals_key_changed": true,
+    "every_text_change_proved": true,
+    "import_only": [
+     "Gen/Check/Dlm289881"
+    ]
+   }
+  }
+ ],
+ "every_check_holds": true,
+ "restored_equals_cold": {
+  "lean_modules": true,
+  "normalized_json": true
+ }
+}
