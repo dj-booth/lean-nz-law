@@ -5315,6 +5315,62 @@ so there the first run gives exit 2 until `--write` records one.
   generated Lean and the census are byte-identical to the item 3 bench.
 - Extract: unchanged. No parser file changed.
 
+### Astra's recount from the extract (queue 10 item 3)
+
+Queue 10 item 3 asked for Astra's streaming recount to be read when it
+landed. It landed in two steps:
+
+- Astra 10 (`e076791`, `docs/astra/EXTRACT-REPORT.md`) recounts the
+  report's reference findings and duplicate labels from the canonical
+  extract, under 1 GiB.
+- Astra 11 adds the `73b17bf` duplicate rule.
+
+The reader takes one file at a time. It counts once from the extract
+alone, and once with a pass over each XML file for the target facts that
+version 2 of the extract does not carry.
+
+This run used Astra's reader unedited, on a fresh extract at `f7db0b2`.
+Both of its results equal Astra's committed runs
+(`results/astra/brief10/extract-only.json` and
+`results/astra/brief11/extract-report-73b17bf.json`). The extract alone
+took 13 s at 303 MB. With the XML it took 38 s at 380 MB. The report takes
+2.37 to 2.45 GiB.
+
+`docs/review/astra_recount_compare.py` sets the recount beside the report
+summary, number by number and by reference kind:
+
+| Number | Report | Extract alone | With XML |
+|---|---:|---:|---:|
+| host cross-references | 414,195 | 414,195 | 414,195 |
+| at live sites | 413,333 | 413,333 | 413,333 |
+| dangling | 342 | 296 | 342 |
+| expired target | 109 | 91 | 109 |
+| repealed target | 8,582 | 7,708 | 8,582 |
+| unverified external | 13,608 | 13,613 | 13,608 |
+| type mismatch | 294 | 294 | 294 |
+| non-operative cross-references | 383 | 383 | 383 |
+| duplicate labels | 1,052 | not counted | 1,052 |
+
+With the XML pass, every number agrees with the report, kind by kind (the
+script's count of differences is 0). That includes each kind of duplicate
+label: parallel-text 202 and reused-after-repeal 477 (item 2).
+
+The extract alone gets the cross-reference counts, the type mismatches
+and the non-operative count. It misses the findings that need facts about
+the target:
+
+- whether an id can be resolved: an embedded copy in an amendment
+  schedule, or non-operative matter;
+- a status inherited from above a target that is not a provision;
+- the citation around a leg-title;
+- the numbering scope of a duplicate label.
+
+Astra's "Fields that would remove the XML dependency" lists them. So the
+extract leads to a lean report only with those fields added, as an extract
+version 3. That is a format decision for David. Until then a recount needs
+the XML pass, as Astra's does. The report has been under the brief's 4 GiB
+since `75225b5`, and its growth check stands. Nothing is changed here.
+
 These are structural checks, not legal advice.
 
 ## Queue 09 (AUDIT-7) item 6: the M13 title route, restored as its own category
@@ -6017,6 +6073,7 @@ on a committed script under `docs/review/`:
 | `result_strings.py` | queue 10 item 7 (README): the longest string in any committed JSON result was 760 characters, a history note. Since queue 10 item 1's hand check it is 858: the whole note DLM392305 in `results/review/bug2-handcheck.json`. The chain rows (`.jsonl.gz`) keep at most 240 characters of a note |
 | `bug2_handcheck.py` | queue 10 item 1: five notes of bug 2 read in the raw XML (`results/review/bug2-handcheck.json`) |
 | `extract_rows_since.py` | queue 10 item 1: no extract row has moved since `6094348`, only the header's `parser_revision` |
+| `astra_recount_compare.py` | queue 10 item 3: Astra's recount with the XML equals the report summary in every headline number, by reference kind; from the extract alone, the cross-reference, type-mismatch and non-operative counts |
 | `extref_census.py` | queue 09 item 5: 170,471 + 35,103 − 13,608 − 1 = 191,965 `ExtRef` claims, with the one empty href named |
 | `bench_corpus.py` | queue 09 item 5: the full-corpus Lean build and its summary; `--check-against`: HEAD's code generates the built sources byte for byte |
 | `build_ledger.py` | queue 09 item 5: the build's wall and CPU totals, median, modules over 5 s and largest peaks, and the 8,889-file build's recounted |
