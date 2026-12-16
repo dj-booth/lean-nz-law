@@ -22,6 +22,7 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
@@ -358,6 +359,47 @@ class RunnerTests(unittest.TestCase):
                   "def f():\n    from nzlaw.faults import x\n    from . import subdiv\n    from .chains import y\n")
         self.assertEqual(R.nzlaw_imports(source), {"SCHEMA_VERSION", "cite", "counts", "coverage", "evidence",
                                                    "faults", "subdiv", "chains"})
+
+
+class GuardTests(unittest.TestCase):
+    """``guarded_run``, the memory and time guard around each Lean process,
+    on small Python children (no Lean needed)."""
+
+    def run_child(self, code: str, limit_mb: int = 4096, timeout: float = 60, poll: float = 1.0) -> tuple[dict, float]:
+        with TemporaryDirectory() as tmp:
+            started = time.monotonic()
+            result = R.guarded_run([sys.executable, "-c", code], Path(tmp), None, Path(tmp) / "log.txt", limit_mb,
+                                   timeout, poll=poll)
+            return result, time.monotonic() - started
+
+    def test_a_short_process_is_timed_and_returned_without_waiting_a_poll(self):
+        # The guard used to sleep a whole poll before it saw the process end,
+        # so every run took at least one poll (0.2 s, and 0.3 s or more on
+        # macOS) and was recorded that long. With a 1 s poll, a process of a
+        # few hundredths of a second must come back well inside it.
+        result, elapsed = self.run_child("pass")
+        self.assertEqual((result["rc"], result["killed"]), (0, None))
+        self.assertLess(result["wall_s"], 0.9)
+        self.assertLess(elapsed, 0.9)
+        self.assertGreater(result["peak_rss_mb"], 0)
+
+    def test_an_exit_code_is_passed_through(self):
+        result, _ = self.run_child("import sys; sys.exit(3)")
+        self.assertEqual((result["rc"], result["killed"]), (3, None))
+
+    def test_a_process_past_the_memory_limit_is_killed(self):
+        # 300 MB written (so resident), against a 100 MB limit.
+        result, elapsed = self.run_child("import time; data = b'x' * (300 << 20); time.sleep(30)", limit_mb=100,
+                                         poll=0.05)
+        self.assertEqual(result["killed"], "memory-guard")
+        self.assertEqual(result["rc"], -9)
+        self.assertGreater(result["peak_rss_mb"], 100)
+        self.assertLess(elapsed, 20)
+
+    def test_a_process_past_the_time_limit_is_killed(self):
+        result, elapsed = self.run_child("import time; time.sleep(30)", timeout=0.5, poll=0.05)
+        self.assertEqual((result["killed"], result["rc"]), ("timeout", -9))
+        self.assertLess(elapsed, 20)
 
 
 @unittest.skipUnless(shutil.which("lake") and shutil.which("lean"), "needs lake and lean")

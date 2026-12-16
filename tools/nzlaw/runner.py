@@ -25,7 +25,9 @@ Four stages, each skipped when its inputs and its code are unchanged:
    normalized JSON, the index and the generator code are unchanged and the
    Lean files on disk are still the ones it wrote.
 4. prove (``lean=True``): each module in its own ``lean`` process, one at a
-   time, killed past ``limit_mb`` of resident memory or ``timeout`` seconds:
+   time, killed past ``limit_mb`` of resident memory or ``timeout`` seconds
+   (``guarded_run``: its wall time is the process's own, taken when it is
+   reaped, and the guard does not hold up the next module):
    data modules, then check parts, then check modules, smallest first
    (the generator splits a large check module into parts). A module's proof
    key is the sha256 of its text, the proof keys of the Gen modules it
@@ -40,8 +42,9 @@ Each result is appended to a journal as it finishes (``WORK/ingest.jsonl``,
 resumes where it stopped. ``WORK/manifest.jsonl`` has one line per XML file
 (version_id, sha256, code commit, counts); ``WORK/run.json`` has the run:
 code commit, the code and toolchain keys, timings, sizes, counts, the
-index's uniqueness check, the Lean results, and the corpus manifest's works
-with no XML, out of scope and logged as metadata.
+runner's own peak memory after each stage, the index's uniqueness check,
+the Lean results, and the corpus manifest's works with no XML, out of scope
+and logged as metadata.
 
 Standard library only. Never runs two Lean processes at once. Structural
 checks of published text, not legal advice. Not an official version.
@@ -56,6 +59,7 @@ import json
 import os
 import platform
 import re
+import resource
 import shutil
 import signal
 import subprocess
@@ -366,6 +370,7 @@ class Runner:
         }
         if listed:
             result["out_of_scope"] = out_of_scope(listed, present)
+        result["runner_peak_rss_mb_so_far"] = runner_peak_rss_mb()
         self.rows = rows
         self.run["stages"]["ingest"] = result
         self.log(f"ingest: {parsed} parsed, {cached} cached, {summary['refused']} refused, {removed} removed, "
@@ -412,7 +417,8 @@ class Runner:
         key = key_of([(row["file"], row["xml_sha256"]) for row in self.rows], self.keys["index"], manifest_sha)
         previous = self._previous_stage("index")
         if previous and previous.get("key") == key and previous.get("content_sha256") and path.is_file():
-            result = dict(previous, rebuilt=False, seconds=round(time.time() - started, 1))
+            result = dict(previous, rebuilt=False, seconds=round(time.time() - started, 1),
+                          runner_peak_rss_mb_so_far=runner_peak_rss_mb())
             self.run["stages"]["index"] = result
             self.log(f"index: unchanged ({result['stats']['ids']} ids)")
             return result
@@ -451,6 +457,7 @@ class Runner:
                 "ids_that_are_host_targets_in_more_than_one_file": len(clashes),
                 "ids_with_a_tilde": sum(1 for ident in corpus.ids if "~" in ident),
             },
+            "runner_peak_rss_mb_so_far": runner_peak_rss_mb(),
         }
         self.run["stages"]["index"] = result
         self.log(f"index: rebuilt, {result['stats']['ids']} ids, {len(shared)} shared, {result['seconds']} s")
@@ -481,7 +488,7 @@ class Runner:
         if (previous and previous.get("key") == key and modules_path.is_file()
                 and previous.get("files_digest") == self._gen_digest()):
             result = dict(previous, regenerated=False, written=0, removed=0,
-                          seconds=round(time.time() - started, 1))
+                          seconds=round(time.time() - started, 1), runner_peak_rss_mb_so_far=runner_peak_rss_mb())
             self.run["stages"]["generate"] = result
             self.log("generate: unchanged")
             return result
@@ -547,6 +554,7 @@ class Runner:
             "files_digest": self._gen_digest(),
             "claims": {"IntRef": sum(row["int_refs"] for row in modules),
                        "ExtRef": sum(row["ext_refs"] for row in modules)},
+            "runner_peak_rss_mb_so_far": runner_peak_rss_mb(),
         }
         self.run["stages"]["generate"] = result
         self.log(f"generate: {written} written, {unchanged} unchanged, {removed} removed, {result['seconds']} s")
@@ -664,6 +672,7 @@ class Runner:
             "olean_bytes": sum(path.stat().st_size for path in out.rglob("*.olean")) if out.is_dir() else 0,
             "stale_build_files_removed": stale,
             "stopped": stopped,
+            "runner_peak_rss_mb_so_far": runner_peak_rss_mb(),
         }
         self.run["stages"]["prove"] = result
         self.log(f"prove: {proved} proved, {cached} cached, {failed} not proved, {result['seconds']} s")
@@ -676,10 +685,84 @@ class Runner:
         return path
 
 
+POLL_S = 0.2
+
+
+def rss_kb(pid: int) -> int:
+    """A process's resident memory in KiB, from ``ps`` (0 once it is gone)."""
+
+    out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
+    return int(out) if out.isdigit() else 0
+
+
+def guarded_run(cmd: list[str], cwd: Path, env: dict | None, log: Path, limit_mb: int, timeout: float,
+                poll: float = POLL_S) -> dict:
+    """Run ``cmd`` with its output in ``log``, killed past ``limit_mb`` of
+    resident memory (polled every ``poll`` seconds) or ``timeout`` seconds.
+
+    The wall time is taken when the process is reaped, and the guard thread
+    wakes as soon as it is (``Event.wait``). Before B9 part 2 the guard slept
+    (``time.sleep``) and the wall time was taken after joining it, so every
+    run lasted at least one poll; on macOS a 0.2 s sleep often lasted 0.3 s
+    or more, and a module that ran for 0.12 s was recorded at 0.4 s, which
+    over the corpus's 17,796 modules is most of an hour. Only the main thread
+    reaps the process (``os.wait4``, which gives its own peak memory and CPU
+    time); the guard sends SIGKILL with ``os.kill`` while it is not done, and
+    ``killed`` is set only when that signal is what ended the process.
+    """
+
+    start = time.monotonic()
+    peak_polled, reason = 0, None
+    with open(log, "w", encoding="utf-8") as handle:
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=handle, stderr=subprocess.STDOUT)
+        done = threading.Event()
+
+        def guard() -> None:
+            nonlocal peak_polled, reason
+            while not done.is_set():
+                kb = rss_kb(proc.pid)
+                peak_polled = max(peak_polled, kb)
+                over = kb > limit_mb * 1024
+                if over or time.monotonic() - start > timeout:
+                    if not done.is_set():
+                        reason = "memory-guard" if over else "timeout"
+                        try:
+                            os.kill(proc.pid, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    return
+                done.wait(poll)
+
+        thread = threading.Thread(target=guard, daemon=True)
+        thread.start()
+        _, status, usage = os.wait4(proc.pid, 0)
+        wall = time.monotonic() - start
+        proc.returncode = os.waitstatus_to_exitcode(status)  # reaped here, not by Popen
+        done.set()
+        thread.join()
+    signalled = os.WIFSIGNALED(status) and os.WTERMSIG(status) == signal.SIGKILL
+    scale = 1 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
+    return {
+        "rc": proc.returncode,
+        "killed": reason if signalled else None,
+        "wall_s": round(wall, 2),
+        "peak_rss_mb": round(usage.ru_maxrss * scale / (1024 * 1024)),
+        "peak_polled_mb": round(peak_polled / 1024),
+        "cpu_s": round(usage.ru_utime + usage.ru_stime, 2),
+    }
+
+
+def runner_peak_rss_mb() -> int:
+    """This process's peak resident memory so far, in MB."""
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return round(peak / (1024 * 1024) if sys.platform == "darwin" else peak / 1024)
+
+
 class LeanProcess:
-    """One ``lean`` process at a time, killed past ``limit_mb`` of resident
-    memory (polled every 0.2 s) or ``timeout`` seconds; peak memory from
-    ``os.wait4``. As docs/review/bench_pilot.py runs it."""
+    """One ``lean`` process at a time, through ``guarded_run``: killed past
+    ``limit_mb`` of resident memory (polled every 0.2 s) or ``timeout``
+    seconds; peak memory and CPU time from ``os.wait4``."""
 
     def __init__(self, proj: Path, limit_mb: int, timeout: int):
         self.proj, self.limit_mb, self.timeout = proj, limit_mb, timeout
@@ -696,38 +779,6 @@ class LeanProcess:
     def run(self, src: Path, olean: Path, log: Path) -> dict:
         olean.parent.mkdir(parents=True, exist_ok=True)
         cmd = [self.lean, f"--root={self.proj}", "-o", str(olean), "-i", str(olean.with_suffix(".ilean")), str(src)]
-        peak_polled, killed = 0, None
-        start = time.time()
-        with open(log, "w", encoding="utf-8") as handle:
-            proc = subprocess.Popen(cmd, cwd=self.proj, env=self.env, stdout=handle, stderr=subprocess.STDOUT)
-            done = threading.Event()
-
-            def guard() -> None:
-                nonlocal peak_polled, killed
-                while not done.is_set():
-                    out = subprocess.run(["ps", "-o", "rss=", "-p", str(proc.pid)], capture_output=True,
-                                         text=True).stdout.strip()
-                    kb = int(out) if out.isdigit() else 0
-                    peak_polled = max(peak_polled, kb)
-                    if kb > self.limit_mb * 1024 or time.time() - start > self.timeout:
-                        killed = "memory-guard" if kb > self.limit_mb * 1024 else "timeout"
-                        proc.send_signal(signal.SIGKILL)
-                        return
-                    time.sleep(0.2)
-
-            thread = threading.Thread(target=guard, daemon=True)
-            thread.start()
-            _, status, usage = os.wait4(proc.pid, 0)
-            proc.returncode = os.waitstatus_to_exitcode(status)  # reaped here, not by Popen
-            done.set()
-            thread.join()
-        scale = 1 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
+        result = guarded_run(cmd, self.proj, self.env, log, self.limit_mb, self.timeout)
         text = log.read_text(encoding="utf-8", errors="replace")
-        return {
-            "rc": proc.returncode,
-            "killed": killed,
-            "wall_s": round(time.time() - start, 1),
-            "peak_rss_mb": round(usage.ru_maxrss * scale / (1024 * 1024)),
-            "cpu_s": round(usage.ru_utime + usage.ru_stime, 1),
-            "errors": [line for line in text.splitlines() if "error" in line][:5],
-        }
+        return dict(result, errors=[line for line in text.splitlines() if "error" in line][:5])
