@@ -243,6 +243,27 @@ class RunnerTests(unittest.TestCase):
         found = stages(self.xml, self.work)
         self.assertEqual((found["ingest"]["parsed"], found["ingest"]["refused"]), (0, 1))
 
+    def test_the_cli_exits_2_on_every_run_while_a_file_is_refused(self):
+        # Fail loudly (N01), as tools/ingest.py does: the other files are
+        # still ingested and indexed, and the exit code says one was not.
+        (self.xml / "synth-unknown.xml").write_text(UNKNOWN, encoding="utf-8")
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            self.assertEqual(corpus_run.main([str(self.xml), str(self.work), "--classification", "synthetic"]), 2)
+        self.assertIn("1 file(s) refused (unseen-markup 1)", err.getvalue())
+        self.assertIn("norm.refusals.json", err.getvalue())
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual((run["stages"]["ingest"]["normalized"], run["stages"]["index"]["stats"]["files"]), (3, 4))
+        # Cached, not parsed again, and still loud.
+        self.assertEqual(cli(str(self.xml), str(self.work)), 2)
+        run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
+        self.assertEqual((run["stages"]["ingest"]["parsed"], run["stages"]["ingest"]["refused"]), (0, 1))
+        # A batch that stops says so first: run again to go on.
+        (self.xml / "synth-unknown.xml").write_text(UNKNOWN.replace("9004", "9005"), encoding="utf-8")
+        self.assertEqual(cli(str(self.xml), str(self.work), "--batch", "0"), 3)
+        (self.xml / "synth-unknown.xml").unlink()
+        self.assertEqual(cli(str(self.xml), str(self.work)), 0)
+
     def test_a_batch_stops_and_the_next_run_goes_on(self):
         self.assertEqual(cli(str(self.xml), str(self.work), "--batch", "1"), 3)
         run = json.loads((self.work / "run.json").read_text(encoding="utf-8"))
@@ -255,6 +276,11 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual((run["stages"]["ingest"]["parsed"], run["stages"]["ingest"]["cached"]), (1, 2))
         self.assertIsNone(run["stages"]["ingest"]["stopped_before"])
         self.assertEqual(len(self.manifest()), 3)
+        # Every invocation is kept in runs.jsonl, run.json being the last.
+        runs = [json.loads(line) for line in (self.work / "runs.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([item["stages"]["ingest"]["stopped_before"] for item in runs],
+                         ["synth-other-act", "synth-repealed-act", None])
+        self.assertEqual(runs[-1], run)
 
     def test_a_different_code_key_parses_every_file_again(self):
         stages(self.xml, self.work)

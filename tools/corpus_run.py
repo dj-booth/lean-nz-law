@@ -7,8 +7,9 @@ module's text, its imports' keys and the toolchain key its proof. Unchanged
 work is not done again (nzlaw.runner). WORK_DIR gets the normalized JSON
 (norm/<version_id>.json, and norm.refusals.json beside it), the id index
 (ids.json.gz), the Lean project (proj/), the journals, manifest.jsonl (one
-line per XML file) and run.json (the run). Keep WORK_DIR outside the
-repository: it is derived from corpus XML.
+line per XML file), run.json (this run) and runs.jsonl (every run, one line
+each, so a corpus done in batches keeps each batch's record). Keep WORK_DIR
+outside the repository: it is derived from corpus XML.
 
 Examples:
   python3 tools/corpus_run.py ~/lean-nz-law-context/pilot/xml /tmp/pilot-run --lean
@@ -17,21 +18,34 @@ Examples:
 
 Then: python3 tools/report.py WORK_DIR/norm --corpus-index WORK_DIR/ids.json.gz -o REPORT_DIR
 
-Exit code: 0 when every file was ingested or refused and (with --lean) every
-module was proved; 3 when a batch or time limit stopped the run (run it again
-to go on); 2 when a module was not proved or a root id is in two files.
+Exit code: 3 when a batch or time limit stopped the run (run it again to go
+on); otherwise 2 when a file was refused (markup outside the parser's checked
+vocabulary, not well-formed, or a root id another file has: the run goes on
+without it, as tools/ingest.py does, and says so on every run until the file
+or the vocabulary changes), a root id is in two files or (with --lean) a
+module was not proved; 0 when every file was ingested and every module proved.
 Structural checks of published text, not legal advice. Not an official version.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nzlaw.runner import Runner  # noqa: E402
+
+
+def record(runner: Runner) -> Path:
+    """Write run.json and add the run to runs.jsonl."""
+
+    path = runner.finish()
+    with open(runner.work / "runs.jsonl", "a", encoding="utf-8") as handle:
+        handle.write(json.dumps(runner.run, ensure_ascii=False, sort_keys=True) + "\n")
+    return path
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,11 +66,16 @@ def main(argv: list[str] | None = None) -> int:
     runner = Runner(args.xml, args.work, args.classification, args.manifest)
     ingest = runner.ingest(batch=args.batch)
     if ingest["stopped_before"] is not None:
-        runner.finish()
+        record(runner)
         print(f"stopped before {ingest['stopped_before']}: run again to go on", file=sys.stderr)
         return 3
-    index = runner.index()
     status = 0
+    if ingest["refused"]:
+        reasons = ", ".join(f"{reason} {count}" for reason, count in sorted(ingest["refused_by_reason"].items()))
+        print(f"{ingest['refused']} file(s) refused ({reasons}); not checked. See {args.work / 'norm.refusals.json'}",
+              file=sys.stderr)
+        status = 2
+    index = runner.index()
     if index["uniqueness"]["root_ids_in_more_than_one_file"]:
         print("a root id is in more than one file: see the refusals", file=sys.stderr)
         status = 2
@@ -64,10 +83,12 @@ def main(argv: list[str] | None = None) -> int:
         runner.generate()
         prove = runner.prove(args.limit_mb, args.timeout, args.max_hours, args.batch)
         if prove["stopped"] is not None:
-            status = status or 3
+            status = 3
+            print(f"stopped before {prove['stopped']['path']} (job {prove['stopped']['next_job']} of "
+                  f"{prove['stopped']['of']}): run again to go on", file=sys.stderr)
         elif prove["not_proved"]:
             status = 2
-    print(runner.finish())
+    print(record(runner))
     return status
 
 
