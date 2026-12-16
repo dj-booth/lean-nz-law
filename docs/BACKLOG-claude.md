@@ -90,7 +90,7 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B1 brief 2 item 6 (te reo) | done | see B6 | — |
 | B1 brief 2 item 7 (3 failing tests) | done | the three tests AUDIT-1 B names (`tests/test_pipeline.py:61`, `:117`, `:273`) pass; be2726e fixed the stale fixtures; 454 tests OK in B0 | — |
 | B1 brief 2 item 8 (copyright wording) | done | README line 7 and every report header; 88e0985 dropped the last "Crown copyright" wording | plan wording proposal (the plan is outside the repo) |
-| B1 brief 2 item 9 (counts.json denominators) | partial | `reference_counts` (host, live-site, non-operative, all, by element) and `provision_counts` in every report; counts both ways (9f4b9ff) | per-Act counts by element, site kind and non-host reason in one `counts.json` |
+| B1 brief 2 item 9 (counts.json denominators) | done (mechanical) | section below: `nzlaw/counts.py`; `counts.json` beside every report, per instrument and in total: references by element (host, non-host), host references by site kind, non-host by block (with what opens it), one result per checked reference, provisions by status, rows per list; every summary count printed with what it is out of, both ways; reconciled with the report's lists on the pilot and the corpus (0 problems); Astra's `recount.py` agrees on every element total, and its host/non-host split differs only by two rules, reconciled block by block | — |
 | B1 brief 2 item 10 (fetch allowlist) | done | 9338567; Astra 504b551 (`docs/astra/FETCH.md`) | — |
 | B1 brief 2 item 11 (prior art, djcopp) | not started | — | `docs/PRIOR-ART-djcopp.md` |
 | B2 Lean scaling | done | 58412a1 (25/25 under 6 GB), fdaadd5 (ITA check module split into Parts), 7a5ab05 (full corpus, 17,796 modules, all rc 0, largest Oranga Tamariki Act 1989 at 2,073 MB, `results/corpus/lean-build-summary.json`); this run's pilot bench above; split checked against unsplit (`docs/review/split_accept.py`, `claims_compare.py`); Linux figures measured by the auditor (2690c22) | — |
@@ -99,7 +99,7 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B5 amendment chains | done (mechanical) | 6bdae76 (`nzlaw/chains.py`), queue 09 bug fixes 6094348, f48ea59, 875610f, 8989427, 875ed88; 3 mutations (8419e8e); corpus 1,511 findings | evidence labels (B3); a mutation table for the three B5 mutations on real XML |
 | B6 te reo parity | done | Astra `tools/parity.py` (heuristic, Treaty, Schedule 5, mutations delete/renumber/heading in `tests/test_astra_parity.py`); a9f789c (95 `labelsMatch` Lean claims, controls rejected); corpus 38 instruments, 115 pairs | — |
 | B7 hand-checked sample of 50 | not started | many targeted hand checks exist (10, 20, 29 and 23-row samples) but no single seeded, stratified sample | the sample, verdicts, precision per type |
-| B8 report polish | partial | disclaimer and copyright header on every report; denominators by element; README "What the kernel proves" | evidence label column; "How to read this report"; coverage warnings (zero host refs) |
+| B8 report polish | partial | disclaimer and copyright header on every report; denominators by element, and beside every summary count (item 9); README "What the kernel proves" | evidence label column; "How to read this report"; coverage warnings (zero host refs) |
 | B9 corpus runner | partial | streaming fail-closed ingest (53123f5, 82bed04: 8,890 of 8,890); global id index (bb6f038); one-at-a-time Lean (`docs/review/bench_corpus.py`, 7a5ab05); extract manifest with sha256 (11eefe3) | incremental cache keyed by content hash, toolchain and code version |
 | B10 fetch hardening | done | Astra 504b551 (N35 to N44, N46, N18; `docs/astra/FETCH.md`), tests with injected transports | — |
 | B11 independent recount | done | Astra `tools/verify` (independent reader, `docs/astra/RECOUNT.md`), its recount compared row by row (1ed2439); grep-level checks (`docs/review/extref_census.py`, `raw_check.py`) | — |
@@ -292,13 +292,14 @@ none is a Lean claim.
   does not contain the target's label is counted (`label not in text`),
   not listed.
 
-Commands (`P` the pilot XML, `C` the corpus XML, `S` scratch; `S/run15-norm`
-is the corpus ingest at 15:45 today, after the parser last changed at
-ae3ee13):
+Commands (`P` the pilot XML, `C` the corpus XML, `S` scratch,
+`~/lean-nz-law-context/work2/backlog-20261215`; `N` the corpus ingest at
+15:45 today, after the parser last changed at ae3ee13,
+`~/lean-nz-law-context/work2/run15/norm`):
 
 ```
 python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep-sub
-python3 docs/review/report_memory.py S/run15-norm S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-sub
+python3 docs/review/report_memory.py N S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-sub
 python3 docs/review/subdiv_handcheck.py P S/pilot-rep-sub/report.json results/review/subdiv-handcheck.json
 python3 docs/review/subdiv_handcheck.py C S/corpus-rep-sub/report.json results/review/subdiv-handcheck-corpus.json --sample 8
 python3 docs/review/subdiv_mutation.py results/review/subdiv-mutation.json P/<Crimes Act> P/<Companies Act> P/<ERA>
@@ -403,3 +404,151 @@ Golden files: `results/fixtures/report.json` (+37 lines) and `report.md`
 (+26 lines) change, and only by additions: the new keys and the new
 section, with zero rows (the synthetic fixtures' 5 references to sections
 have no designation). No existing line changes.
+
+## B1, brief 2 item 9: denominators per Act (counts.json)
+
+Review N32: a finding count means little without a count of what was
+checked. `tools/nzlaw/counts.py` counts, in the report's one pass
+(`defect_lists`), for each loaded instrument, and `write_report` writes
+the result to `counts.json` beside `report.json` and `report.md`:
+
+- `by_element`: reference elements by kind (`intref`, `extref`,
+  `leg-title`, `term`, `amending-provision` always; `pageref`,
+  `atidlm:link` and the rest when present), `total`, `host`, `nonhost`;
+- `host_by_site_kind`: host references by the kind of site that holds
+  them: `labelled` (inside a labelled provision), `table` (a table cell),
+  `schedule-citation` (a schedule's empowering provision), `heading` (a
+  Part, subpart, cross-heading or head1 to head6), `schedule-text`,
+  `form`, `title` (long title, preamble, enacting words), `context` (body
+  or schedule text in no container), and the outer parts; read from the
+  site the parser gives each reference (`parse_xml.site_of`,
+  `container_site`). `unclassified` is 0 on the pilot and the corpus;
+- `host_by_site_status`: host references by the status of the citing site;
+- `nonhost_by_block`: non-host references by the block that makes them
+  non-host; `blocks` gives, for each, the elements and attributes that
+  open it, generated from the parser's own table (`NON_HOST_TAGS`, the
+  quote, in.amend and skeleton attributes);
+- `results`: one result per checked reference: a host cross-reference is
+  a live, not-in-force, repealed or expired target, dangling, or (external
+  only) unverified; a defined-term link reaches a live, not-in-force,
+  repealed or expired definition, or no host definition; every
+  `amending-provision` is a history link with the amendment check's
+  outcome, an amends-note's (not read), or outside the history block (not
+  checked);
+- `provisions` (host by status, non-operative, other non-host),
+  `elements_with_ids`, `history_notes_on_host_provisions`, and `findings`
+  (rows on each list, and references on any reference-finding list, each
+  once).
+
+`totals` sums them, and adds the results over live sites only. Each
+instrument's entry is one line, so the corpus file is 8.7 MB. The report's
+summary table has a new last column, what each count is out of, over all
+host sites and over live sites only (`summary.denominators`); for example,
+on the pilot:
+
+| List | All | Live sites | Out of (all / live) |
+|---|---:|---:|---|
+| Dangling references | 1 | 1 | 39,201 / 39,105 host cross-references checked |
+| References to repealed provisions | 276 | 261 | 31,729 / 31,677 host cross-references that resolve in a loaded instrument |
+| References to expired provisions | 7 | 6 | 31,729 / 31,677 (the same) |
+| References to repealed instruments | 0 | 0 | 2,085 / 2,080 external references and Act citations that resolve |
+| Element type mismatches | 8 | 8 | 2,085 / 2,080 (the same) |
+| Unverified (not findings) | 7,471 | 7,427 | 9,556 / 9,507 host external references and Act citations |
+| Defined-term links | 63 | 63 | 22,915 / 22,915 host term links |
+| Designations below section level | 78 | 71 | 9,219 / 9,201 designations looked up |
+| Amendment links | 8 | 8 | 30,371 / 28,665 history links checked |
+| Amendment-chain findings | 108 | — | 28,478 history notes on host provisions, and 2,701 deleted host provisions checked |
+| Duplicate labels | 72 | — | 119,785 host provisions |
+| Duplicate ids | 0 | — | 183,669 elements with an id |
+| Te reo parity findings | 2 | — | 2 pairs compared |
+
+Corpus (8,890 instruments): dangling 342 of 414,195 host
+cross-references (341 of 413,333 from live sites); repealed provisions
+8,582 and expired 109 of 400,245 that resolve; type mismatches 294 of
+191,893; unverified 13,608 of 205,574; designations 4,618 of 127,205;
+amendment links 91 of 175,374; chain findings 1,511 (166,699 notes,
+24,185 deleted provisions); duplicate labels 1,052 of 1,142,506 host
+provisions; te reo 58 findings over 115 pairs.
+
+Pilot totals by site kind and block (host intrefs: labelled 28,622,
+schedule-citation 490, table 461, heading 68, form 2, schedule-text 2;
+non-host intrefs: history 293, compare-note 90, reprint-note 47, example
+19, quote 2) and by result (intref: live 29,365, repealed 272, expired 7,
+dangling 1; extref: live 1,448, repealed 4, unverified 5,190; leg-title:
+live 633, unverified 2,281; term: live 22,852, no host definition 29,
+repealed definition 34; history links: in an unloaded corpus instrument
+29,108, resolved 882, named outside the corpus 373, fault 8, and 70
+amending-provisions outside the history block). Corpus host intrefs:
+labelled 184,577, table 11,657, schedule-citation 10,452, schedule-text
+794, form 452, context 361, heading 257, title 71.
+
+Checks:
+
+- Reconciliation (`S/counts_check.py`, scratch; the same checks are the
+  test `assert_reconciles`): every instrument's results add up to its host
+  references of that kind (all of them for history links), site kinds and
+  site statuses to its host count, blocks to its non-host count; the
+  totals equal the report's `reference_counts` and `provision_counts`;
+  results "dangling", "unverified", "repealed target" and "expired target"
+  equal the lengths of those lists; the history outcomes equal
+  `amendment_chains.outcomes`; rows per list add up to each list. Pilot
+  25 instruments and corpus 8,890: 0 problems.
+- The report is otherwise unchanged: pilot and corpus `report.json`,
+  regenerated with the same inputs, differ from the reports above
+  (`S/pilot-rep-sub`, `S/corpus-rep-sub`) only by `summary.denominators`
+  and `subdivision_counts.designations_from_live_sites`.
+- Astra's independent raw-XML recount (`tools/verify/recount.py`, which
+  reads `per_act` and `totals` by element) agrees on every element total,
+  pilot and corpus. On the pilot it differs only on 2 extrefs of Te Ture
+  Whenua Maori Act 1993 (host 178 raw, 180 ours): "te Tiriti o Waitangi"
+  (DLM3413007) and "Treaty of Waitangi" (LMS3489), both in its
+  `<preamble id="DLM289885">` inside `<front>`. recount.py counts all of
+  `<front>` as non-host; the parser reads the long title, preamble and
+  enacting words as host text (AUDIT-5 item 2). Over the corpus the split
+  differs more (host intref 212,256 raw, 208,621 ours), and reconciles block
+  by block (`S/recount_blocks.py`): recount's non-host count is ours, less
+  the references in blocks recount.py's `BLOCKS` does not name (explanatory
+  notes, promulgation statements, a convention's end matter, signature
+  blocks, struck-out words, PCO notes, `skeleton="yes"`), plus its
+  references in `<front>`. That holds for 53,338 of the 53,340 instrument
+  and element pairs; the other 2 (SR 2021/170 extref, SR 2024/219
+  leg-title) hold 4 references in footnotes inside explanatory notes,
+  non-host to both readers, which ours files under the outer block
+  (explnote) and recount.py under the inner one (footnote). So every
+  difference comes from those two rules. recount.py exits 1, as on the
+  pilot at the base (`docs/astra/RECOUNT.md`): on the pilot 27 of its 32
+  lines compare its own resolver's lists with the report's, as there, and
+  the other 5 are the 2 preamble extrefs (1 line against the normalized
+  JSON, 4 against counts.json). Over the corpus it was given counts.json
+  only: 13,924 lines, every one a host or non-host split (10 totals,
+  13,914 per instrument), none an element total.
+- A mutation moves one result and no denominator
+  (`tests/test_counts.py`): pointing a heading's intref at an absent id
+  moves it from "live target" to "dangling"; by element, site kinds,
+  blocks and provisions are unchanged. `recount.report_diff` catches a
+  host count raised by one.
+- Astra's tables at this tree: runner 13/14 (M13 by design, as before),
+  probes 20/20, numbering 16/16. Tests: 485 OK. `lake build`: "Build
+  completed successfully (12 jobs)."
+- Memory: pilot report 10.7 s, 1,136 MB. Corpus report under
+  `report_memory.py`: "ok: peak 2.5 GiB, recorded 2.37 GiB (75225b5), limit
+  2.61 GiB", 86.4 s (2.43 GiB before; the per-instrument counts cost about
+  70 MB). The record is left at 75225b5.
+
+Commands (as above, `P`, `C`, `S`, `N`):
+
+```
+python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep-counts
+python3 docs/review/report_memory.py N S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-counts
+python3 tools/verify/recount.py P --census ~/lean-nz-law-context/audit/census.json --norm S/pilot-norm --report S/pilot-rep-counts --out S/recount-counts.json
+python3 tools/verify/recount.py C --report S/corpus-rep-counts/counts.json --out S/recount-corpus-counts.json
+```
+
+Golden files: `results/fixtures/report.json` gains `summary.denominators`
+and `subdivision_counts.designations_from_live_sites` (+68 lines, additions
+only); `report.md`'s summary table gains the last column and three lines of
+text (every row of the table changes, no count changes); and
+`results/fixtures/counts.json` is new. The fixture counts reconcile by hand:
+host intrefs 7 = 2 dangling + 3 live + 1 not in force + 1 repealed; host
+extrefs 5 = 1 dangling + 2 live + 1 repealed + 1 unverified; host
+provisions 20 + 2 + 1 = 23.

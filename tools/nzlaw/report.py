@@ -22,6 +22,7 @@ import json
 from pathlib import Path
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
+from nzlaw.counts import dumps as dump_counts
 from nzlaw.faults import (
     HOST_CLASH,
     IN_UNLOADED_INSTRUMENT,
@@ -43,6 +44,9 @@ AMENDMENT_TODO = (
     "has dates. The chain checks never name an amending instrument by its "
     "title alone; the amendment links' title route is counted apart."
 )
+
+# The per-instrument denominators (``nzlaw.counts``), beside report.json.
+COUNTS_FILE = "counts.json"
 
 TE_REO_NOT_RUN = (
     "Not run for this report. tools/tereo_parity.py checks te reo parity over the corpus "
@@ -124,16 +128,25 @@ def build_report(instruments: list[dict], corpus=None, parity: dict | None = Non
     te_reo = parity_section(parity, instruments)
     if te_reo["status"] == "checked":
         faults["summary"]["te_reo_parity_findings"] = len(te_reo["findings"])
-    return {
+        faults["summary"]["denominators"]["te_reo_parity_findings"] = {
+            "of": "Māori and English run pairs compared", "all": te_reo["pairs"], "live_sites": None,
+        }
+    header = {
         "schema_version": SCHEMA_VERSION,
-        "kind": "defect-report",
         "classification": classification,
         "disclaimer": DISCLAIMER,
         "notice": notice_for(classification, synthetic_ids),
         "synthetic_instruments": synthetic_ids,
+    }
+    # The per-instrument denominators go to counts.json (``write_report``).
+    counts = {**faults.pop("counts"), **header}
+    return {
+        **header,
+        "kind": "defect-report",
         **faults,
         "amendment_chains": {**faults["amendment_chains"], "todo": AMENDMENT_TODO},
         "te_reo_parity": te_reo,
+        "counts": counts,
     }
 
 
@@ -465,23 +478,32 @@ def _summary(counts: dict) -> list[str]:
     # only. Duplicate labels and ids are about provisions, not citing sites:
     # their kinds say which are live.
     live = counts.get("live_sites", {})
+    denominators = counts.get("denominators", {})
 
-    def both(label: str, number: int, live_number) -> str:
-        return f"| {label} | {number} | {'—' if live_number is None else live_number} |"
+    def dash(number) -> str:
+        return "—" if number is None else str(number)
+
+    def both(label: str, number: int, live_number, key: str | None = None) -> str:
+        out_of = denominators.get(key)
+        cell = f"{out_of['all']} / {dash(out_of['live_sites'])} {out_of['of']}" if out_of else ""
+        return f"| {label} | {number} | {dash(live_number)} | {cell} |"
 
     lines = [
         "## Summary",
         "",
         "Each count is given over all host sites, and over live sites only: without the references",
-        "that cite from inside a repealed or expired provision or schedule.",
+        "that cite from inside a repealed or expired provision or schedule. The last column gives",
+        "what each count is out of, the same two ways. Per-instrument denominators (references by",
+        "element, kind of site, non-host block and result; provisions by status; rows on each list)",
+        f"are in {COUNTS_FILE} beside this report.",
         "",
-        "| List | All host sites | Live sites only |",
-        "|---|---|---|",
+        "| List | All host sites | Live sites only | Out of (all host sites / live sites only) |",
+        "|---|---|---|---|",
     ]
     for key, label in SUMMARY_ROWS:
         if key not in counts:
             continue
-        lines.append(both(label, counts[key], live.get(key)))
+        lines.append(both(label, counts[key], live.get(key), key))
         if key == "external_unverified_refs" and "external_unverified_by_reason" in counts:
             live_reasons = live.get("external_unverified_by_reason", {})
             for reason, number in counts["external_unverified_by_reason"].items():
@@ -773,9 +795,13 @@ def _id_line(row: dict) -> str:
 
 
 def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: dict | None = None) -> tuple[Path, Path]:
+    """Write report.json, report.md and counts.json (the per-instrument
+    denominators, ``nzlaw.counts``) to ``out_dir``. Returns the first two."""
+
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     report = build_report(instruments, corpus, parity)
+    counts = report.pop("counts")
     json_path = out_dir / "report.json"
     md_path = out_dir / "report.md"
     json_path.write_text(
@@ -783,6 +809,7 @@ def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: di
         encoding="utf-8",
     )
     md_path.write_text(render_markdown(report), encoding="utf-8")
+    (out_dir / COUNTS_FILE).write_text(dump_counts(counts), encoding="utf-8")
     return json_path, md_path
 
 

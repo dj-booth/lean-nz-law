@@ -1,0 +1,177 @@
+{
+  "blocks": {
+    "amend": "<amend>, <amend.in>, in.amend=\"1\"|\"true\"|\"yes\"",
+    "compare-note": "<cf>",
+    "convention-end": "<conv.end>; non-operative matter",
+    "cover": "<cover>",
+    "example": "<example>",
+    "explnote": "<explnote>",
+    "footnote": "<footnote>",
+    "history": "<history>, <history-note>, <editorial-note>, <amends-note>, <notes>",
+    "pco-note": "<pcnote>",
+    "promulgation": "<promulgation>",
+    "quote": "<quote>, <quote.in>, quote=\"1\"|\"2\"",
+    "reprint-note": "<reprint.note>, <reprint.notes>, <cover.reprint-note>, <end.reprint-note>",
+    "schedule-amendments": "<schedule.amendments>, <schedule.amendments.group1>, <schedule.amendments.group2>, <schedule.amendments.group3>",
+    "signature-block": "<signature-block>; non-operative matter",
+    "skeleton": "<skeletons>, <skeleton.act>, <skeleton.reg>",
+    "skeletonised": "skeleton=\"yes\"; non-operative matter",
+    "struck-out": "<struckoutwords>; non-operative matter"
+  },
+  "classification": "synthetic",
+  "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+  "evidence": "mechanical",
+  "kind": "denominators",
+  "note": "Denominators for every count of the report, per loaded instrument (per_act, keyed by the instrument's id) and in total. by_element: reference elements by kind, host and non-host. host_by_site_kind: host references by the kind of site that holds them (site_kinds). host_by_site_status: host references by the status of the citing site. nonhost_by_block: non-host references by the block that makes them non-host (blocks). results: what each checked reference came to, one result per reference (results): host cross-references and defined-term links, and every history link. provisions: provisions read, the host ones by status. findings: rows on each list of the report, and references on any reference-finding list, each counted once. Mechanical counts, not Lean claims. Structural checks of published text, not legal advice.",
+  "notice": "Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.",
+  "per_act": {
+    "DLM-SYN-HOST": {"by_element": {"amending-provision": {"host": 0, "nonhost": 1, "total": 1}, "extref": {"host": 5, "nonhost": 0, "total": 5}, "intref": {"host": 7, "nonhost": 5, "total": 12}, "leg-title": {"host": 0, "nonhost": 0, "total": 0}, "term": {"host": 0, "nonhost": 0, "total": 0}}, "classification": "synthetic", "elements_with_ids": 28, "findings": {"amendment_chain_findings": 1, "dangling_refs": 3, "duplicate_labels": 1, "external_unverified_refs": 1, "references_with_findings": 6, "repealed_instrument_refs": 1, "repealed_provision_refs": 2}, "history_notes_on_host_provisions": 1, "host_by_site_kind": {"extref": {"labelled": 5}, "intref": {"labelled": 7}}, "host_by_site_status": {"extref": {"live": 5}, "intref": {"live": 7}}, "nonhost_by_block": {"amending-provision": {"history": 1}, "intref": {"amend": 1, "example": 1, "history": 1, "quote": 1, "schedule-amendments": 1}}, "provisions": {"host": {"live": 18, "not-in-force": 1, "repealed": 1}, "non_operative": 0, "other_non_host": 2}, "results": {"amending-provision": {"nowhere; the note names an instrument that is not in the corpus": 1}, "extref": {"dangling": 1, "live target": 2, "repealed target": 1, "unverified": 1}, "intref": {"dangling": 2, "live target": 3, "not-in-force target": 1, "repealed target": 1}}, "title": "Synthetic Host Act 2020"},
+    "DLM-SYN-OTHER": {"by_element": {"amending-provision": {"host": 0, "nonhost": 0, "total": 0}, "extref": {"host": 0, "nonhost": 0, "total": 0}, "intref": {"host": 0, "nonhost": 0, "total": 0}, "leg-title": {"host": 0, "nonhost": 0, "total": 0}, "term": {"host": 0, "nonhost": 0, "total": 0}}, "classification": "synthetic", "elements_with_ids": 3, "findings": {"amendment_chain_findings": 1, "references_with_findings": 0}, "history_notes_on_host_provisions": 0, "host_by_site_kind": {}, "host_by_site_status": {}, "nonhost_by_block": {}, "provisions": {"host": {"live": 1, "repealed": 1}, "non_operative": 0, "other_non_host": 0}, "results": {}, "title": "Synthetic Other Act 2010"},
+    "DLM-SYN-REPEALED": {"by_element": {"amending-provision": {"host": 0, "nonhost": 0, "total": 0}, "extref": {"host": 0, "nonhost": 0, "total": 0}, "intref": {"host": 0, "nonhost": 0, "total": 0}, "leg-title": {"host": 0, "nonhost": 0, "total": 0}, "term": {"host": 0, "nonhost": 0, "total": 0}}, "classification": "synthetic", "elements_with_ids": 2, "findings": {"references_with_findings": 0}, "history_notes_on_host_provisions": 0, "host_by_site_kind": {}, "host_by_site_status": {}, "nonhost_by_block": {}, "provisions": {"host": {"live": 1}, "non_operative": 0, "other_non_host": 0}, "results": {}, "title": "Synthetic Principal Act 1999"}
+  },
+  "results": {
+    "amends-note (not read)": "an amending-provision in an amends-note, citing the enactment amended",
+    "dangling": "resolves to no host target: on dangling references",
+    "expired definition": "a defined-term link to an expired definition: on defined-term links",
+    "expired target": "resolves to an expired target: on references to expired provisions",
+    "live definition": "a defined-term link to a live host definition",
+    "live target": "resolves to a live target",
+    "no host definition": "a defined-term link whose href is not a host definition of its instrument: on defined-term links",
+    "not-in-force definition": "a defined-term link to a host definition not yet in force (not a finding)",
+    "not-in-force target": "resolves to a target not yet in force (not a finding)",
+    "outside history notes (not checked)": "an amending-provision outside the history block",
+    "repealed definition": "a defined-term link to a repealed definition: on defined-term links",
+    "repealed target": "resolves to a repealed target: on references to repealed provisions",
+    "unverified": "an external reference no loaded instrument can check (not a finding)"
+  },
+  "schema_version": 1,
+  "site_kinds": {
+    "context": "body or schedule text in no container",
+    "cover": "the cover",
+    "end": "the end matter",
+    "form": "a form outside every labelled provision",
+    "front": "the front matter",
+    "heading": "a Part, subpart, cross-heading or head1 to head6 element (its heading, or text directly under it) outside every labelled provision",
+    "labelled": "inside a labelled provision: a section, subsection, paragraph or clause",
+    "schedule-citation": "a schedule's empowering provision, the words naming the section it is made under",
+    "schedule-text": "schedule.misc text outside every labelled provision",
+    "table": "a table cell (entry) outside every labelled provision",
+    "title": "the long title, the preamble or a regulation's enacting words",
+    "unclassified": "a site whose name this table does not read (none is expected)"
+  },
+  "synthetic_instruments": [
+    "DLM-SYN-HOST",
+    "DLM-SYN-OTHER",
+    "DLM-SYN-REPEALED"
+  ],
+  "totals": {
+    "by_element": {
+      "amending-provision": {
+        "host": 0,
+        "nonhost": 1,
+        "total": 1
+      },
+      "extref": {
+        "host": 5,
+        "nonhost": 0,
+        "total": 5
+      },
+      "intref": {
+        "host": 7,
+        "nonhost": 5,
+        "total": 12
+      },
+      "leg-title": {
+        "host": 0,
+        "nonhost": 0,
+        "total": 0
+      },
+      "term": {
+        "host": 0,
+        "nonhost": 0,
+        "total": 0
+      }
+    },
+    "elements_with_ids": 33,
+    "findings": {
+      "amendment_chain_findings": 2,
+      "dangling_refs": 3,
+      "duplicate_labels": 1,
+      "external_unverified_refs": 1,
+      "references_with_findings": 6,
+      "repealed_instrument_refs": 1,
+      "repealed_provision_refs": 2
+    },
+    "history_links_live_sites": 1,
+    "history_notes_on_host_provisions": 1,
+    "host_by_site_kind": {
+      "extref": {
+        "labelled": 5
+      },
+      "intref": {
+        "labelled": 7
+      }
+    },
+    "host_by_site_status": {
+      "extref": {
+        "live": 5
+      },
+      "intref": {
+        "live": 7
+      }
+    },
+    "instruments": 3,
+    "nonhost_by_block": {
+      "amending-provision": {
+        "history": 1
+      },
+      "intref": {
+        "amend": 1,
+        "example": 1,
+        "history": 1,
+        "quote": 1,
+        "schedule-amendments": 1
+      }
+    },
+    "provisions": {
+      "host": {
+        "live": 20,
+        "not-in-force": 1,
+        "repealed": 2
+      },
+      "non_operative": 0,
+      "other_non_host": 2
+    },
+    "results": {
+      "amending-provision": {
+        "nowhere; the note names an instrument that is not in the corpus": 1
+      },
+      "extref": {
+        "dangling": 1,
+        "live target": 2,
+        "repealed target": 1,
+        "unverified": 1
+      },
+      "intref": {
+        "dangling": 2,
+        "live target": 3,
+        "not-in-force target": 1,
+        "repealed target": 1
+      }
+    },
+    "results_live_sites": {
+      "extref": {
+        "dangling": 1,
+        "live target": 2,
+        "repealed target": 1,
+        "unverified": 1
+      },
+      "intref": {
+        "dangling": 2,
+        "live target": 3,
+        "not-in-force target": 1,
+        "repealed target": 1
+      }
+    }
+  }
+}

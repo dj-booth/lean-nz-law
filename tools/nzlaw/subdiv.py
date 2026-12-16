@@ -64,6 +64,8 @@ SUBDIVISIONS = {"subprov", "label-para"}
 LIVE = frozenset({"live", "not-in-force"})
 # Subdivision statuses that make a designation a finding.
 FINDING_STATUSES = frozenset({"repealed", "expired"})
+# Citing-site statuses left out of the summary's live-site counts.
+INACTIVE_SITES = frozenset({"repealed", "expired"})
 FORMS = ("single", "list", "range")
 READ_STATUSES = ("read", "no designation", "label not in text", "not read")
 EVIDENCE = "mechanical"
@@ -300,6 +302,9 @@ class SubdivisionCheck:
         self.readings: list[dict] = []
         self.read = {scope: dict.fromkeys(READ_STATUSES, 0) for scope in ("internal", "external")}
         self.outcomes = {form: {} for form in FORMS}
+        # Designations looked up from live citing sites: the denominator of
+        # the summary's live-site count.
+        self.live = 0
         self.no_tree = 0
         self.no_tree_targets: set[tuple[str, str]] = set()
         self._pending: dict[str, dict[str, list]] = {}
@@ -348,6 +353,7 @@ class SubdivisionCheck:
                     key = outcome_key(result)
                     counts = self.outcomes[item["form"]]
                     counts[key] = counts.get(key, 0) + 1
+                    self.live += row.get("site_status", "live") not in INACTIVE_SITES
                     if result["outcome"] == "present" and not is_finding(result):
                         continue
                     record = {**row, "designation": designation(item["path"]), "form": item["form"],
@@ -380,6 +386,7 @@ class SubdivisionCheck:
             "subdivision_counts": {
                 "references_read": self.read,
                 "designations": {form: dict(sorted(counts.items())) for form, counts in self.outcomes.items()},
+                "designations_from_live_sites": self.live,
                 "findings": len(self.findings),
                 "findings_by_outcome": dict(sorted(by_outcome.items())),
                 "references_with_findings": len({(row["instrument_id"], row["ref_index"]) for row in self.findings}),

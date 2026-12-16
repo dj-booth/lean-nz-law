@@ -21,7 +21,7 @@ The Lean examples in this repository use **synthetic** text. Separate offline Py
 | `Gen/Data/`, `Gen/Check/` | Per instrument: its target rows; its references and theorems |
 | `tools/ingest.py` | PCO XML to normalized JSON |
 | `tools/generate.py` | JSON to Lean |
-| `tools/report.py` | Defect report (JSON and Markdown) |
+| `tools/report.py` | Defect report (JSON and Markdown) and its per-instrument denominators (`counts.json`) |
 | `tools/corpus_index.py` | Full-corpus id index, so unverified references can be told apart |
 | `tools/extract.py`, `tools/extract_check.py` | The canonical extract of the corpus and its validator (`docs/EXTRACT-FORMAT.md`) |
 | `fixtures/synthetic/` | Synthetic XML in the shape of the PCO LENZ DTD |
@@ -56,7 +56,9 @@ python3 tools/corpus_index.py <corpus xml dir> --manifest <manifest.jsonl> -o <o
 python3 tools/report.py <normalized dir> -o <report dir> --corpus-index <outside the repo>/corpus-ids.json.gz
 ```
 
-The report holds the instruments compressed and reads them one at a time (`tools/nzlaw/instruments.py`). Over the 8,890-file corpus it peaks at about 2.4 GiB of memory on macOS, as recorded in `results/corpus/report-memory.json`. `docs/review/report_memory.py` reruns the report and fails if the peak is more than 10% above the recorded figure.
+The report holds the instruments compressed and reads them one at a time (`tools/nzlaw/instruments.py`). Over the 8,890-file corpus it peaked at 2.37 GiB of memory on macOS when `results/corpus/report-memory.json` was recorded, and at 2.50 GiB with the per-instrument denominators added. `docs/review/report_memory.py` reruns the report and fails if the peak is more than 10% above the recorded figure.
+
+Every count in the report's summary is printed with what it is out of, over all host sites and over live sites only (`summary.denominators`). `counts.json`, written beside the report, gives the denominators for each loaded instrument: its references by element (`intref`, `extref`, `leg-title`, `term`, `amending-provision` and the rest), host and non-host; its host references by the kind of site that holds them (a labelled provision, a table cell, a schedule's empowering provision, a heading, the title or preamble, and so on); its non-host references by the block that makes them non-host (history notes, compare notes, amendment schedules, quoted or amending text and the rest, with the elements and attributes that open each); what each checked reference came to (live, not-in-force, repealed or expired target, dangling, unverified; each history link by the amendment check's outcome); its provisions by status; and its rows on each list. These are mechanical counts, not Lean claims. `tools/verify/recount.py`, Astra's independent reader, reads its element counts against the raw XML.
 
 A corpus run is fail-closed. A file with markup the parser has not been checked against (an element or attribute name outside its vocabulary, an unseen value of an attribute it reads, a link on an element it does not read, link metadata it cannot classify) is refused, not guessed at. The run keeps going, writes every refused file with all its reasons (element and attribute names, nearest id) to a refusal list beside the output directory, and exits 2 if any file was refused. On the 8,890-file corpus it reads all 8,890 files and refuses none (`results/corpus/refusals.json`; the vocabulary decisions are in `docs/DESIGN.md`):
 

@@ -406,6 +406,7 @@
       "range": {},
       "single": {}
     },
+    "designations_from_live_sites": 0,
     "evidence": "mechanical",
     "findings": 0,
     "findings_by_outcome": {},
@@ -475,6 +476,73 @@
     "dangling_refs": 3,
     "defined_term_faults": 0,
     "defined_term_faults_by_reason": {},
+    "denominators": {
+      "amendment_chain_findings": {
+        "all": 1,
+        "live_sites": null,
+        "of": "history notes on host provisions read; and 2 deleted host provisions checked for a note recording the deletion"
+      },
+      "amendment_faults": {
+        "all": 1,
+        "live_sites": 1,
+        "of": "history-note amendment links checked"
+      },
+      "dangling_refs": {
+        "all": 12,
+        "live_sites": 12,
+        "of": "host cross-references checked (intref, extref, leg-title)"
+      },
+      "defined_term_faults": {
+        "all": 0,
+        "live_sites": 0,
+        "of": "host defined-term links (term)"
+      },
+      "duplicate_ids": {
+        "all": 33,
+        "live_sites": null,
+        "of": "elements with an id read"
+      },
+      "duplicate_labels": {
+        "all": 23,
+        "live_sites": null,
+        "of": "host provisions read (prov, and subprov and label-para with a label)"
+      },
+      "expired_provision_refs": {
+        "all": 8,
+        "live_sites": 8,
+        "of": "host cross-references that resolve to a target in a loaded instrument"
+      },
+      "external_unverified_refs": {
+        "all": 5,
+        "live_sites": 5,
+        "of": "host external references and Act citations (extref, leg-title)"
+      },
+      "references_with_findings": {
+        "all": 12,
+        "live_sites": 12,
+        "of": "host cross-references checked (intref, extref, leg-title)"
+      },
+      "repealed_instrument_refs": {
+        "all": 3,
+        "live_sites": 3,
+        "of": "host external references and Act citations that resolve in a loaded instrument"
+      },
+      "repealed_provision_refs": {
+        "all": 8,
+        "live_sites": 8,
+        "of": "host cross-references that resolve to a target in a loaded instrument"
+      },
+      "subdivision_refs": {
+        "all": 0,
+        "live_sites": 0,
+        "of": "designations below section level read from link text and looked up"
+      },
+      "type_mismatch_refs": {
+        "all": 3,
+        "live_sites": 3,
+        "of": "host external references and Act citations that resolve in a loaded instrument"
+      }
+    },
     "duplicate_ids": 0,
     "duplicate_labels": 1,
     "duplicate_labels_by_kind": {

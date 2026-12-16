@@ -31,6 +31,7 @@ from pathlib import Path
 from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
 from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.counts import InstrumentCounts, denominators
 from nzlaw.instruments import in_id_order
 from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative
 from nzlaw.subdiv import SubdivisionCheck
@@ -909,6 +910,11 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
 
     Each row carries ``ref_index``, the reference's place in its
     instrument, so ``summary`` counts each reference once.
+
+    ``counts``: the denominators, per instrument and in total
+    (``nzlaw.counts``; the report writes them to counts.json). The
+    summary's ``denominators`` give, for each of its counts, the count it
+    is out of.
     """
 
     index = index if index is not None else CorpusIndex.build(instruments, corpus)
@@ -920,11 +926,13 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     mismatches = []
     term_faults = []
     subdivisions = SubdivisionCheck(index)
+    tally = InstrumentCounts()
     for instrument in in_id_order(instruments):
         resolved = resolve_instrument(instrument, index)
         title = instrument["title"]
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"
+        first_dangling, first_unverified = len(dangling), len(unverified)
 
         def row_of(ref: dict, scope: str, ident=ident, title=title) -> dict:
             target = ref["target"] if scope == "internal" else ref["href"]
@@ -1045,8 +1053,10 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                 expired_provs.append({**base, "reason": "expired-provision"})
             if ref["instr_status"] == "repealed":
                 repealed_instrs.append({**base, "reason": "repealed-instrument"})
+        tally.add(instrument, resolved, dangling[first_dangling:], unverified[first_unverified:])
     subdivision_lists = subdivisions.finish(instruments)
-    amendment_faults, amendment_summary = amendment_links(instruments, index, corpus)
+    history_outcomes: dict[str, dict[str, int]] = {}
+    amendment_faults, amendment_summary = amendment_links(instruments, index, corpus, history_outcomes)
     # The amendment-chain checks on history notes: dates, deletions and
     # versions (AUDIT-5 item 6; ``nzlaw.chains``).
     chain_findings, chain_summary = chain_checks(instruments, corpus)
@@ -1070,6 +1080,8 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     lists["summary"] = summary(lists)
     lists["reference_counts"] = reference_counts(instruments)
     lists["provision_counts"] = provision_counts(instruments)
+    lists["counts"] = tally.finish(lists, history_outcomes)
+    lists["summary"]["denominators"] = denominators(lists["counts"], lists)
     if with_non_operative:
         lists["non_operative"] = non_operative_counts(instruments, index, corpus)
     lists["corpus"] = (
@@ -1171,8 +1183,12 @@ def note_names(ref: dict, roots: dict[str, str], corpus=None) -> tuple[str | Non
     return None, None, None
 
 
-def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) -> tuple[list[dict], dict]:
+def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
+                    by_instrument: dict | None = None) -> tuple[list[dict], dict]:
     """Check every history note's amending-provision link.
+
+    ``by_instrument``, if given, is filled with each instrument's outcomes
+    (its links counted by ``AMENDMENT_OUTCOMES``), for counts.json.
 
     The link resolves by id (``CorpusIndex.lookup``, loaded instruments and,
     with ``corpus``, every corpus file). The note's instrument identifier,
@@ -1226,6 +1242,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
     for instrument in in_id_order(instruments):
         ident = instrument["id"]
         pco = instrument.get("classification") == "pco"
+        before = dict(outcomes)
         for ref_index, ref in enumerate(instrument["refs"]):
             if ref["kind"] != "amending-provision" or ref.get("block") != "history":
                 continue
@@ -1312,6 +1329,10 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None) ->
             if holder_work:
                 row["holder_work_id"] = holder_work
             faults.append(row)
+        if by_instrument is not None:
+            gained = {name: outcomes[name] - before[name] for name in AMENDMENT_OUTCOMES if outcomes[name] > before[name]}
+            if gained:
+                by_instrument[ident] = gained
     summary_row = {
         "status": "checked",
         "links": links,

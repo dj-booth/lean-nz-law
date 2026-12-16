@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from nzlaw.corpus import CorpusIds  # noqa: E402
 from nzlaw.instruments import InstrumentStore  # noqa: E402
-from nzlaw.report import write_diagnostics, write_report  # noqa: E402
+from nzlaw.report import COUNTS_FILE, write_diagnostics, write_report  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -44,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     json_path, md_path = write_report(instruments, args.out, corpus, parity)
     print(json_path)
     print(md_path)
+    print(json_path.parent / COUNTS_FILE)
     if args.diagnostics:
         print(write_diagnostics(instruments, args.diagnostics))
     return 0

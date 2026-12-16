@@ -10,36 +10,39 @@ modules ask the kernel to check. An empty list is a pass for that check.
 ## Summary
 
 Each count is given over all host sites, and over live sites only: without the references
-that cite from inside a repealed or expired provision or schedule.
+that cite from inside a repealed or expired provision or schedule. The last column gives
+what each count is out of, the same two ways. Per-instrument denominators (references by
+element, kind of site, non-host block and result; provisions by status; rows on each list)
+are in counts.json beside this report.
 
-| List | All host sites | Live sites only |
-|---|---|---|
-| Dangling references | 3 | 3 |
-| References to repealed provisions | 2 | 2 |
-| References to expired provisions | 0 | 0 |
-| References to repealed instruments | 1 | 1 |
-| Reference element type mismatches | 0 | 0 |
-| References on any list above, each counted once | 6 | 6 |
-| References the loaded corpus cannot check (not findings) | 1 | 1 |
-| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 | 0 |
-| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 | 1 |
-| &nbsp;&nbsp;of which: web address, not a legislation id | 0 | 0 |
-| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |
-| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |
-| Defined-term links that miss or reach a repealed or expired definition | 0 | 0 |
-| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 |
-| Amendment links that contradict their history note | 0 | 0 |
-| Amendment-chain findings on history notes (descriptive) | 2 | — |
-| &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |
-| Duplicate provision labels | 1 | — |
-| &nbsp;&nbsp;of which: live | 1 | — |
-| &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |
-| &nbsp;&nbsp;of which: all-repealed | 0 | — |
-| &nbsp;&nbsp;of which: parallel-text | 0 | — |
-| &nbsp;&nbsp;of which: alternatives | 0 | — |
-| &nbsp;&nbsp;of which: note-mark | 0 | — |
-| &nbsp;&nbsp;of which: unlabelled | 0 | — |
-| Duplicate ids | 0 | — |
+| List | All host sites | Live sites only | Out of (all host sites / live sites only) |
+|---|---|---|---|
+| Dangling references | 3 | 3 | 12 / 12 host cross-references checked (intref, extref, leg-title) |
+| References to repealed provisions | 2 | 2 | 8 / 8 host cross-references that resolve to a target in a loaded instrument |
+| References to expired provisions | 0 | 0 | 8 / 8 host cross-references that resolve to a target in a loaded instrument |
+| References to repealed instruments | 1 | 1 | 3 / 3 host external references and Act citations that resolve in a loaded instrument |
+| Reference element type mismatches | 0 | 0 | 3 / 3 host external references and Act citations that resolve in a loaded instrument |
+| References on any list above, each counted once | 6 | 6 | 12 / 12 host cross-references checked (intref, extref, leg-title) |
+| References the loaded corpus cannot check (not findings) | 1 | 1 | 5 / 5 host external references and Act citations (extref, leg-title) |
+| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 | 0 |  |
+| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 | 1 |  |
+| &nbsp;&nbsp;of which: web address, not a legislation id | 0 | 0 |  |
+| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |  |
+| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |  |
+| Defined-term links that miss or reach a repealed or expired definition | 0 | 0 | 0 / 0 host defined-term links (term) |
+| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 | 0 / 0 designations below section level read from link text and looked up |
+| Amendment links that contradict their history note | 0 | 0 | 1 / 1 history-note amendment links checked |
+| Amendment-chain findings on history notes (descriptive) | 2 | — | 1 / — history notes on host provisions read; and 2 deleted host provisions checked for a note recording the deletion |
+| &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |  |
+| Duplicate provision labels | 1 | — | 23 / — host provisions read (prov, and subprov and label-para with a label) |
+| &nbsp;&nbsp;of which: live | 1 | — |  |
+| &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |  |
+| &nbsp;&nbsp;of which: all-repealed | 0 | — |  |
+| &nbsp;&nbsp;of which: parallel-text | 0 | — |  |
+| &nbsp;&nbsp;of which: alternatives | 0 | — |  |
+| &nbsp;&nbsp;of which: note-mark | 0 | — |  |
+| &nbsp;&nbsp;of which: unlabelled | 0 | — |  |
+| Duplicate ids | 0 | — | 33 / — elements with an id read |
 
 Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).
 Each cell: all host sites / live sites only.
