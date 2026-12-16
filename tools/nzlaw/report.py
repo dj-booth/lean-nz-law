@@ -22,6 +22,8 @@ import json
 from pathlib import Path
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
+from nzlaw import coverage as coverage_section
+from nzlaw.counts import SITE_KINDS
 from nzlaw.counts import dumps as dump_counts
 from nzlaw.evidence import LIST_EVIDENCE, PROVED, all_mechanical, by_evidence
 from nzlaw.evidence import problems as evidence_problems
@@ -122,12 +124,19 @@ def notice_for(classification: str, synthetic_ids: list[str]) -> str:
     return COPYRIGHT_NOTE
 
 
-def build_report(instruments: list[dict], corpus=None, parity: dict | None = None) -> dict:
+def build_report(instruments: list[dict], corpus=None, parity: dict | None = None, refusals: dict | None = None,
+                 refusals_source: str | None = None) -> dict:
     """``corpus``: an optional full-corpus id index (``nzlaw.corpus.CorpusIds``).
-    ``parity``: optional output of tools/tereo_parity.py."""
+    ``parity``: optional output of tools/tereo_parity.py. ``refusals``: the
+    ingest's refusal list for these instruments, if there is one, with the
+    name the report gives it (``refusals_source``)."""
 
     classification = classification_of(instruments)
     faults = defect_lists(instruments, corpus)
+    # Backlog B8: what the checks could not see, read before the lists.
+    coverage = coverage_section.coverage_warnings(
+        faults["counts"], faults["reference_counts"], coverage_section.deletion_census(instruments),
+        refusals, refusals_source)
     synthetic_ids = sorted(item["id"] for item in instruments if item["classification"] == "synthetic")
     te_reo = parity_section(parity, instruments)
     if te_reo["status"] == "checked":
@@ -149,6 +158,7 @@ def build_report(instruments: list[dict], corpus=None, parity: dict | None = Non
     report = {
         **header,
         "kind": "defect-report",
+        "coverage": coverage,
         **faults,
         "amendment_chains": {**faults["amendment_chains"], "todo": AMENDMENT_TODO},
         "te_reo_parity": te_reo,
@@ -160,7 +170,11 @@ def build_report(instruments: list[dict], corpus=None, parity: dict | None = Non
     return {**report, "counts": counts}
 
 
-def render_markdown(report: dict) -> str:
+def render_markdown(report: dict, counts: dict | None = None) -> str:
+    """``counts``: the counts document written beside the report
+    (``COUNTS_FILE``); ``build_report``'s own when not given."""
+
+    counts = counts if counts is not None else report.get("counts")
     lines = [
         "# Defect report",
         "",
@@ -169,11 +183,16 @@ def render_markdown(report: dict) -> str:
         report["notice"],
         "",
         "These lists are produced by the same position-and-status lookup the Lean",
-        "modules ask the kernel to check. An empty list is a pass for that check.",
+        "modules ask the kernel to check. An empty list is a pass for that check over",
+        "what it read: the coverage warnings below say what it could not read.",
         "",
+        *coverage_section.HOW_TO_READ,
     ]
+    if report.get("coverage"):
+        lines.extend(coverage_section.markdown(report["coverage"]))
     lines.extend(_summary(report["summary"]))
     lines.extend(_reference_counts(report["reference_counts"]))
+    lines.extend(_denominator_tables(counts))
     lines.extend(_provision_counts(report.get("provision_counts"), report.get("non_operative")))
     lines.extend(
         _section(
@@ -645,6 +664,64 @@ def _reference_counts(counts: dict) -> list[str]:
     return lines
 
 
+def _denominator_tables(counts: dict | None) -> list[str]:
+    """The totals of counts.json (``nzlaw.counts``) as tables: references
+    parsed by element, the host ones by kind of site, the non-host ones by
+    the block that excludes them, and what each checked reference came to
+    (backlog B8)."""
+
+    if not counts or "totals" not in counts:
+        return []
+    totals = counts["totals"]
+    by_element = totals.get("by_element", {})
+    results = totals.get("results", {})
+    kinds = [kind for kind, value in by_element.items() if value["total"]]
+    if not kinds:
+        return []
+    lines = [
+        f"Denominators from {COUNTS_FILE}, over the {totals.get('instruments', 0)} loaded instruments: references "
+        "parsed by element, how many are host text, how many are excluded as non-host, and how many got a "
+        "result. A host `intref`, `extref`, `leg-title` or `term` gets exactly one result; every "
+        "`amending-provision` link gets one, host or not; the other elements get none (no check reads them).",
+        "",
+        "| Element | Parsed | Host | Excluded (non-host) | Results |",
+        "|---|---|---|---|---|",
+    ]
+    for kind in kinds:
+        value = by_element[kind]
+        lines.append(f"| `{kind}` | {value['total']} | {value['host']} | {value['nonhost']} "
+                     f"| {sum(results.get(kind, {}).values())} |")
+    lines.append("")
+    site = totals.get("host_by_site_kind", {})
+    site_kinds = [name for name in SITE_KINDS if any(name in row for row in site.values())]
+    site_kinds += sorted({name for row in site.values() for name in row} - set(site_kinds))
+    if site_kinds:
+        columns = [kind for kind in kinds if kind in site]
+        lines += ["Host references by the kind of site that holds them (counts.json `site_kinds`):", "",
+                  "| Site | " + " | ".join(f"`{kind}`" for kind in columns) + " |",
+                  "|---|" + "---|" * len(columns)]
+        lines += [f"| {name} | " + " | ".join(str(site[kind].get(name, 0)) for kind in columns) + " |"
+                  for name in site_kinds]
+        lines.append("")
+    blocks = totals.get("nonhost_by_block", {})
+    block_names = sorted({name for row in blocks.values() for name in row})
+    if block_names:
+        columns = [kind for kind in kinds if kind in blocks]
+        lines += ["References excluded as non-host, by the block that excludes them (counts.json `blocks`):", "",
+                  "| Block | " + " | ".join(f"`{kind}`" for kind in columns) + " |",
+                  "|---|" + "---|" * len(columns)]
+        lines += [f"| {name} | " + " | ".join(str(blocks[kind].get(name, 0)) for kind in columns) + " |"
+                  for name in block_names]
+        lines.append("")
+    if results:
+        lines += ["What each checked reference came to (counts.json `results`):", ""]
+        lines += [f"- `{kind}`: " + "; ".join(f"{name} {number}" for name, number in
+                                              sorted(found.items(), key=lambda item: (-item[1], item[0])))
+                  for kind, found in results.items()]
+        lines.append("")
+    return lines
+
+
 def _provision_counts(counts: dict | None, non_operative: dict | None) -> list[str]:
     """Provisions read, and the non-operative class counted apart."""
 
@@ -848,13 +925,14 @@ def _id_line(row: dict) -> str:
     return f"`{row['instrument_id']}` id `{row['id']}` at {sites}"
 
 
-def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: dict | None = None) -> tuple[Path, Path]:
+def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: dict | None = None,
+                 refusals: dict | None = None, refusals_source: str | None = None) -> tuple[Path, Path]:
     """Write report.json, report.md and counts.json (the per-instrument
     denominators, ``nzlaw.counts``) to ``out_dir``. Returns the first two."""
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    report = build_report(instruments, corpus, parity)
+    report = build_report(instruments, corpus, parity, refusals, refusals_source)
     counts = report.pop("counts")
     json_path = out_dir / "report.json"
     md_path = out_dir / "report.md"
@@ -862,7 +940,7 @@ def write_report(instruments: list[dict], out_dir: Path, corpus=None, parity: di
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    md_path.write_text(render_markdown(report), encoding="utf-8")
+    md_path.write_text(render_markdown(report, counts), encoding="utf-8")
     (out_dir / COUNTS_FILE).write_text(dump_counts(counts), encoding="utf-8")
     return json_path, md_path
 

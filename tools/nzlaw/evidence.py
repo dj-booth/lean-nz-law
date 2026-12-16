@@ -57,6 +57,10 @@ NESTED_ROW_LISTS = (
     ("amendment_chains", "format_variants_outside"),
     ("te_reo_parity", "findings"),
     ("te_reo_parity", "undetermined"),
+    # Backlog B8: coverage warnings, not findings (``nzlaw.coverage``).
+    ("coverage", "instruments_without_host_cross_references"),
+    ("coverage", "unknown_deletion_statuses"),
+    ("coverage", "refused_files"),
 )
 # Lists of objects inside a row: parts of that row, labelled by it.
 ROW_PARTS = (

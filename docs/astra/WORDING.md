@@ -4,7 +4,9 @@ Structural checks of published text, not legal advice.
 
 ## Proposed plan wording
 
-New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version of any legislation.
+New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.
+
+(Backlog B8 ended the paragraph with the backlog's words, "This project is not an official version."; it ended "… an official version of any legislation." before. docs/REPORT-POLISH.md has the proposal for the plan's licence row.)
 
 Use that paragraph in the plan. Keep rights in incorporated third-party works separate. The local source is ~/lean-nz-law-context/pilot/PILOT_NOTES.md §1, copyright row (terms clauses 10–11) and embedded third-party material row. No public terms page was accessed. The external plan is unchanged.
 

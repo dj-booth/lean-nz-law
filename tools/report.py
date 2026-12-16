@@ -15,6 +15,15 @@ from nzlaw.instruments import InstrumentStore  # noqa: E402
 from nzlaw.report import COUNTS_FILE, write_diagnostics, write_report  # noqa: E402
 
 
+def default_refusals(source: Path) -> Path | None:
+    """The refusal list tools/ingest.py writes beside its output directory
+    (``<out>.refusals.json``), if it is there."""
+
+    source = Path(source)
+    path = source.with_name(source.name + ".refusals.json")
+    return path if path.is_file() else None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory of instrument JSON")
@@ -34,6 +43,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="te reo parity results from tools/tereo_parity.py; adds the loaded instruments' pairs",
     )
+    parser.add_argument(
+        "--refusals",
+        type=Path,
+        help="the ingest's refusal list for SOURCE (default: SOURCE.refusals.json beside it, if there is one); "
+             "its counts go into the coverage warnings",
+    )
     args = parser.parse_args(argv)
     # Held compressed and read one at a time, without the fields no check
     # reads (nzlaw.instruments; queue 09 item 4). The report is the same,
@@ -41,7 +56,11 @@ def main(argv: list[str] | None = None) -> int:
     instruments = InstrumentStore.load(args.source)
     corpus = CorpusIds.load(args.corpus_index) if args.corpus_index else None
     parity = json.loads(args.parity.read_text(encoding="utf-8")) if args.parity else None
-    json_path, md_path = write_report(instruments, args.out, corpus, parity)
+    refusals_path = args.refusals or default_refusals(args.source)
+    refusals = json.loads(refusals_path.read_text(encoding="utf-8")) if refusals_path else None
+    # The report names the file, not where it is on this machine.
+    json_path, md_path = write_report(instruments, args.out, corpus, parity, refusals,
+                                      refusals_path.name if refusals_path else None)
     print(json_path)
     print(md_path)
     print(json_path.parent / COUNTS_FILE)

@@ -19,6 +19,594 @@
   },
   "loaded": 8890
  },
+ "coverage": {
+  "note": "What the checks could not see. A list can be empty because its check found nothing, or because it had nothing to read; these warnings count the second kind. Mechanical counts, not Lean claims and not findings.",
+  "instruments": 8890,
+  "summary": {
+   "deletion_status": {
+    "known_values": [
+     "expired",
+     "not-in-force",
+     "repealed",
+     "revoked",
+     "spent"
+    ],
+    "records_read": 2976787,
+    "unknown": 0,
+    "values": {
+     "non_host_provisions": {
+      "repealed": 114,
+      "revoked": 8
+     },
+     "non_targets": {},
+     "provision_bodies": {
+      "expired": 2,
+      "repealed": 6,
+      "revoked": 3
+     },
+     "provisions": {
+      "expired": 189,
+      "not-in-force": 2,
+      "repealed": 21102,
+      "revoked": 2917,
+      "spent": 3
+     },
+     "targets": {
+      "expired": 194,
+      "not-in-force": 2,
+      "repealed": 18304,
+      "revoked": 2603,
+      "spent": 7
+     }
+    }
+   },
+   "host_references_no_check_reads": {
+    "amending-provision": {
+     "checked": "checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked",
+     "host": 127,
+     "instruments": 45,
+     "role": "history link"
+    },
+    "atidlm:link": {
+     "checked": "Arbortext link metadata (link_kind, target id); not a cross-reference, not checked",
+     "host": 40744,
+     "instruments": 1921,
+     "role": "link metadata"
+    },
+    "pageref": {
+     "checked": "page link in a contents table; not a cross-reference",
+     "host": 278,
+     "instruments": 6,
+     "role": "navigation"
+    },
+    "resourcepair": {
+     "checked": "Arbortext link metadata outside a link; not a cross-reference, not checked",
+     "host": 1,
+     "instruments": 1,
+     "role": "link metadata"
+    }
+   },
+   "host_references_without_a_result": {
+    "extref": {
+     "host": 170471,
+     "with_a_result": 170471,
+     "without_a_result": 0
+    },
+    "intref": {
+     "host": 208621,
+     "with_a_result": 208621,
+     "without_a_result": 0
+    },
+    "leg-title": {
+     "host": 35103,
+     "with_a_result": 35103,
+     "without_a_result": 0
+    },
+    "term": {
+     "host": 22915,
+     "with_a_result": 22915,
+     "without_a_result": 0
+    }
+   },
+   "ingest_refusals": {
+    "file": "norm.refusals.json",
+    "files_read": 8890,
+    "normalized": 8890,
+    "refused": 0,
+    "refused_by_reason": {},
+    "refused_for_deletion_status": 0,
+    "refused_for_reference_like_markup": 0,
+    "status": "read"
+   },
+   "instruments_without_host_cross_references": 2099,
+   "instruments_without_host_cross_references_by_class": {
+    "arbortext-links": 1912,
+    "no-reference-parsed": 21,
+    "non-host-references-only": 163,
+    "other-host-references": 3
+   },
+   "instruments_without_host_cross_references_by_host_provisions": {
+    "0": 20,
+    "1-3": 351,
+    "11-50": 618,
+    "4-10": 929,
+    "over 50": 181
+   },
+   "instruments_without_host_references": 184,
+   "unknown_reference_kinds": []
+  },
+  "classes": {
+   "arbortext-links": "Arbortext links in host text, which no check reads",
+   "no-reference-parsed": "no reference parsed, host or not",
+   "non-host-references-only": "references in non-host text only",
+   "other-host-references": "other host references only (defined-term, page or amending-provision links)"
+  },
+  "instruments_without_host_references": [
+   "DLM1002260",
+   "DLM1002300",
+   "DLM100712",
+   "DLM1034655",
+   "DLM1034928",
+   "DLM1061013",
+   "DLM1061112",
+   "DLM1061122",
+   "DLM1061132",
+   "DLM1061143",
+   "DLM1061344",
+   "DLM1061537",
+   "DLM1061639",
+   "DLM1093321",
+   "DLM1093338",
+   "DLM1100",
+   "DLM1107111",
+   "DLM1120000",
+   "DLM1131493",
+   "DLM1164700",
+   "DLM1165310",
+   "DLM1166300",
+   "DLM118239",
+   "DLM119162",
+   "DLM125451",
+   "DLM126963",
+   "DLM127382",
+   "DLM12765",
+   "DLM128449",
+   "DLM128464",
+   "DLM129206",
+   "DLM129361",
+   "DLM129672",
+   "DLM130008",
+   "DLM130067",
+   "DLM130082",
+   "DLM130464",
+   "DLM133381",
+   "DLM133406",
+   "DLM133442",
+   "DLM133476",
+   "DLM134246",
+   "DLM135251",
+   "DLM135260",
+   "DLM135268",
+   "DLM139059",
+   "DLM139077",
+   "DLM139095",
+   "DLM13941",
+   "DLM13955",
+   "DLM13992",
+   "DLM140222",
+   "DLM14115",
+   "DLM1465800",
+   "DLM154624",
+   "DLM15734",
+   "DLM165427",
+   "DLM1658300",
+   "DLM1658400",
+   "DLM1659000",
+   "DLM167121",
+   "DLM173078",
+   "DLM174160",
+   "DLM180660",
+   "DLM182228",
+   "DLM190141",
+   "DLM190169",
+   "DLM190743",
+   "DLM1932",
+   "DLM195167",
+   "DLM196831",
+   "DLM197244",
+   "DLM198146",
+   "DLM198155",
+   "DLM198172",
+   "DLM198547",
+   "DLM205544",
+   "DLM205653",
+   "DLM2094",
+   "DLM212145",
+   "DLM212161",
+   "DLM216062",
+   "DLM216685",
+   "DLM218861",
+   "DLM220014",
+   "DLM221336",
+   "DLM223388",
+   "DLM226740",
+   "DLM229502",
+   "DLM234178",
+   "DLM236906",
+   "DLM238027",
+   "DLM2386",
+   "DLM247522",
+   "DLM2582400",
+   "DLM262660",
+   "DLM2673",
+   "DLM286784",
+   "DLM28780",
+   "DLM291110",
+   "DLM291941",
+   "DLM295096",
+   "DLM320047",
+   "DLM32117",
+   "DLM3794",
+   "DLM408722",
+   "DLM408872",
+   "DLM409743",
+   "DLM42632",
+   "DLM436311",
+   "DLM45148",
+   "DLM45164",
+   "DLM45188",
+   "DLM47521",
+   "DLM52667",
+   "DLM58440",
+   "DLM61533",
+   "DLM61548",
+   "DLM6317",
+   "DLM66624",
+   "DLM6727",
+   "DLM6766",
+   "DLM6804",
+   "DLM6838",
+   "DLM6881",
+   "DLM77695",
+   "DLM78912",
+   "DLM78936",
+   "DLM82309",
+   "DLM8598",
+   "DLM8722",
+   "DLM88090",
+   "DLM90194",
+   "DLM90804",
+   "DLM967895",
+   "DLM967906",
+   "DLM967994",
+   "DLM968019",
+   "DLM968030",
+   "DLM968099",
+   "DLM968110",
+   "DLM968120",
+   "DLM968130",
+   "DLM968140",
+   "DLM968172",
+   "DLM968218",
+   "DLM968230",
+   "DLM968250",
+   "DLM968261",
+   "DLM968282",
+   "DLM968292",
+   "DLM968308",
+   "DLM968322",
+   "DLM968336",
+   "DLM968347",
+   "DLM968357",
+   "DLM968381",
+   "DLM968402",
+   "DLM968418",
+   "DLM968448",
+   "DLM968482",
+   "DLM968494",
+   "DLM968504",
+   "DLM968514",
+   "DLM968565",
+   "DLM968593",
+   "DLM968607",
+   "DLM970193",
+   "DLM972114",
+   "DLM972149",
+   "DLM972162",
+   "DLM972178",
+   "DLM972193",
+   "DLM972315",
+   "DLM972325",
+   "DLM973483",
+   "DLM974019",
+   "DLM974031",
+   "DLM974322",
+   "DLM981000",
+   "DLM981315",
+   "DLM981433",
+   "DLM981493",
+   "LMS1493974"
+  ],
+  "largest_without_host_cross_references": [
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 1074,
+    "host_references_by_element": {
+     "atidlm:link": 767
+    },
+    "instrument_id": "DLM325336",
+    "references_parsed": 899,
+    "title": "Taxation (Venture Capital and Miscellaneous Provisions) Act 2004"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 965,
+    "host_references_by_element": {
+     "atidlm:link": 1012
+    },
+    "instrument_id": "DLM398969",
+    "references_parsed": 1712,
+    "title": "Taxation (Savings Investment and Miscellaneous Provisions) Act 2006"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 668,
+    "host_references_by_element": {
+     "atidlm:link": 374
+    },
+    "instrument_id": "DLM198412",
+    "references_parsed": 520,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 500,
+    "host_references_by_element": {
+     "atidlm:link": 264
+    },
+    "instrument_id": "DLM115492",
+    "references_parsed": 452,
+    "title": "Taxation (Taxpayer Assessment and Miscellaneous Provisions) Act 2001"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 499,
+    "host_references_by_element": {
+     "atidlm:link": 182
+    },
+    "instrument_id": "DLM195725",
+    "references_parsed": 273,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1922"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 460,
+    "host_references_by_element": {
+     "atidlm:link": 360
+    },
+    "instrument_id": "DLM353754",
+    "references_parsed": 501,
+    "title": "Taxation (Base Maintenance and Miscellaneous Provisions) Act 2005"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 408,
+    "host_references_by_element": {
+     "atidlm:link": 330
+    },
+    "instrument_id": "DLM186018",
+    "references_parsed": 410,
+    "title": "Taxation (Maori Organisations, Taxpayer Compliance and Miscellaneous Provisions) Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 393,
+    "host_references_by_element": {
+     "atidlm:link": 100
+    },
+    "instrument_id": "DLM200651",
+    "references_parsed": 165,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1925"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 387,
+    "host_references_by_element": {
+     "atidlm:link": 282
+    },
+    "instrument_id": "DLM69691",
+    "references_parsed": 351,
+    "title": "Taxation (GST and Miscellaneous Provisions) Act 2000"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 351,
+    "host_references_by_element": {
+     "atidlm:link": 319
+    },
+    "instrument_id": "DLM231360",
+    "references_parsed": 421,
+    "title": "Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 348,
+    "host_references_by_element": {
+     "atidlm:link": 31
+    },
+    "instrument_id": "DLM180338",
+    "references_parsed": 58,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1913"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 331,
+    "host_references_by_element": {
+     "atidlm:link": 382
+    },
+    "instrument_id": "DLM415483",
+    "references_parsed": 388,
+    "title": "Biosecurity Amendment Act 1997"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 304,
+    "host_references_by_element": {
+     "atidlm:link": 190
+    },
+    "instrument_id": "DLM28287",
+    "references_parsed": 255,
+    "title": "Taxation (Accrual Rules and Other Remedial Matters) Act 1999"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 302,
+    "host_references_by_element": {
+     "atidlm:link": 86
+    },
+    "instrument_id": "DLM191305",
+    "references_parsed": 126,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1919"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 298,
+    "host_references_by_element": {
+     "atidlm:link": 513
+    },
+    "instrument_id": "DLM351787",
+    "references_parsed": 543,
+    "title": "Land Transport Amendment Act 2005"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 286,
+    "host_references_by_element": {
+     "atidlm:link": 90
+    },
+    "instrument_id": "DLM180921",
+    "references_parsed": 146,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1914"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 266,
+    "host_references_by_element": {
+     "atidlm:link": 73
+    },
+    "instrument_id": "DLM188737",
+    "references_parsed": 123,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1916"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 257,
+    "host_references_by_element": {
+     "atidlm:link": 150
+    },
+    "instrument_id": "DLM149037",
+    "references_parsed": 226,
+    "title": "Taxation (Relief, Refunds and Miscellaneous Provisions) Act 2002"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 256,
+    "host_references_by_element": {
+     "atidlm:link": 49
+    },
+    "instrument_id": "DLM177672",
+    "references_parsed": 72,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1910"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 256,
+    "host_references_by_element": {
+     "atidlm:link": 429
+    },
+    "instrument_id": "DLM194996",
+    "references_parsed": 432,
+    "title": "Resource Management Amendment Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 254,
+    "host_references_by_element": {
+     "atidlm:link": 272
+    },
+    "instrument_id": "DLM39248",
+    "references_parsed": 274,
+    "title": "Fisheries Act 1996 Amendment Act 1999"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 252,
+    "host_references_by_element": {
+     "atidlm:link": 174
+    },
+    "instrument_id": "DLM412336",
+    "references_parsed": 262,
+    "title": "Taxation (Remedial Provisions) Act 1997"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 250,
+    "host_references_by_element": {
+     "atidlm:link": 243
+    },
+    "instrument_id": "DLM302692",
+    "references_parsed": 283,
+    "title": "Resource Management Amendment Act 1993"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 227,
+    "host_references_by_element": {
+     "atidlm:link": 506
+    },
+    "instrument_id": "DLM128673",
+    "references_parsed": 507,
+    "title": "Electoral Amendment Act 2002"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 227,
+    "host_references_by_element": {
+     "atidlm:link": 46
+    },
+    "instrument_id": "DLM178562",
+    "references_parsed": 72,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1912"
+   }
+  ],
+  "unknown_deletion_statuses": [],
+  "refused_files": []
+ },
  "list_lengths": {
   "amendment_chain_findings": 1510,
   "amendment_faults": 62,

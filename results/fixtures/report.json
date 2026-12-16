@@ -165,6 +165,107 @@
     "loaded": 3,
     "note": "no corpus index: the loaded instruments are the whole corpus"
   },
+  "coverage": {
+    "classes": {
+      "arbortext-links": "Arbortext links in host text, which no check reads",
+      "no-reference-parsed": "no reference parsed, host or not",
+      "non-host-references-only": "references in non-host text only",
+      "other-host-references": "other host references only (defined-term, page or amending-provision links)"
+    },
+    "instruments": 3,
+    "instruments_without_host_cross_references": [
+      {
+        "class": "no-reference-parsed",
+        "evidence": "mechanical",
+        "host_provisions": 2,
+        "host_references_by_element": {},
+        "instrument_id": "DLM-SYN-OTHER",
+        "references_parsed": 0,
+        "title": "Synthetic Other Act 2010"
+      },
+      {
+        "class": "no-reference-parsed",
+        "evidence": "mechanical",
+        "host_provisions": 1,
+        "host_references_by_element": {},
+        "instrument_id": "DLM-SYN-REPEALED",
+        "references_parsed": 0,
+        "title": "Synthetic Principal Act 1999"
+      }
+    ],
+    "note": "What the checks could not see. A list can be empty because its check found nothing, or because it had nothing to read; these warnings count the second kind. Mechanical counts, not Lean claims and not findings.",
+    "refused_files": [],
+    "summary": {
+      "deletion_status": {
+        "known_values": [
+          "expired",
+          "not-in-force",
+          "repealed",
+          "revoked",
+          "spent"
+        ],
+        "records_read": 58,
+        "unknown": 0,
+        "values": {
+          "non_host_provisions": {},
+          "non_targets": {},
+          "provision_bodies": {},
+          "provisions": {
+            "not-in-force": 1,
+            "repealed": 2
+          },
+          "targets": {
+            "not-in-force": 1,
+            "repealed": 2
+          }
+        }
+      },
+      "host_references_no_check_reads": {},
+      "host_references_without_a_result": {
+        "extref": {
+          "host": 5,
+          "with_a_result": 5,
+          "without_a_result": 0
+        },
+        "intref": {
+          "host": 7,
+          "with_a_result": 7,
+          "without_a_result": 0
+        },
+        "leg-title": {
+          "host": 0,
+          "with_a_result": 0,
+          "without_a_result": 0
+        },
+        "term": {
+          "host": 0,
+          "with_a_result": 0,
+          "without_a_result": 0
+        }
+      },
+      "ingest_refusals": {
+        "note": "not counted: no refusal list from the ingest was given or found beside the instruments. The parser refuses a whole file with markup outside its vocabulary, an href on an element it does not read as a reference, link metadata it cannot classify, or an unseen deletion-status value; such a file is not in this report.",
+        "status": "not given"
+      },
+      "instruments_without_host_cross_references": 2,
+      "instruments_without_host_cross_references_by_class": {
+        "arbortext-links": 0,
+        "no-reference-parsed": 2,
+        "non-host-references-only": 0,
+        "other-host-references": 0
+      },
+      "instruments_without_host_cross_references_by_host_provisions": {
+        "0": 0,
+        "1-3": 2,
+        "11-50": 0,
+        "4-10": 0,
+        "over 50": 0
+      },
+      "instruments_without_host_references": 2,
+      "unknown_reference_kinds": []
+    },
+    "unknown_deletion_statuses": []
+  },
   "dangling_refs": [
     {
       "document": null,

@@ -103,8 +103,8 @@ def main(src: str, out: str) -> None:
         "<!-- Excerpt of the Crimes Act 1961 (1961 No 43), PCO XML version as at 23 September 2026, "
         "pruned for a regression test: whole elements were removed (the sections that section 1 and Schedule 1AA cite keep "
         "only their label and heading), nothing was edited. "
-        "Source: legislation.govt.nz (Parliamentary Counsel Office). New Zealand legislation is not "
-        "subject to copyright (Copyright Act 1994, s 27). Not an official version. -->\n"
+        "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. "
+        "Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version. -->\n"
     )
     with open(out, "w", encoding="utf-8") as handle:
         handle.write(header + text + "\n")

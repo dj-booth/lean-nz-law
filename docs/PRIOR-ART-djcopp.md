@@ -1,9 +1,10 @@
 # Prior art: djcopp/nz-law-lean, compared with ours
 
-**Structural checks of published text, not legal advice. Not an official
-version of any legislation.** This note compares two projects' checks of
-the published XML. It does not say that any law is wrong, and it does not
-adopt the other project's conclusions about what the words mean.
+**Structural checks of published text. Not legal advice. Not an official
+version.** This note compares two projects' checks of the published XML.
+It is a structural check of published text, not a statement about the law,
+and it does not adopt the other project's conclusions about what the words
+mean.
 
 Brief 2, item 11 (backlog B1). In short:
 
@@ -384,11 +385,11 @@ mismatch), each counted once. The totals by list:
 
 **What we do not copy:**
 
-- **Their licence line.** Their README says "Legislation text © New Zealand
-  Government, from legislation.govt.nz, reused under CC BY 4.0". We keep
-  ours: New Zealand legislation is not subject to copyright under section
-  27 of the Copyright Act 1994, and this project is not an official version
-  of any legislation.
+- **Their licence line.** Their README states a copyright owner and a reuse
+  licence for the legislation text. We keep ours: New Zealand legislation is
+  not subject to copyright under section 27 of the Copyright Act 1994.
+  Source: legislation.govt.nz (Parliamentary Counsel Office). This project
+  is not an official version.
 - **Legal conclusions** such as "spent", "should read" or "the duties no
   longer exist". Our report states structural facts.
 - **Fetching from legislation.govt.nz.** We read only the cached XML.

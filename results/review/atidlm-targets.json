@@ -1,0 +1,234 @@
+{
+ "kind": "arbortext-link-targets",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "note": "Where each host Arbortext link's target id is in the full-corpus id index, by the reference kind the link stands for. A measurement of what no check reads, not findings and not a Lean claim. 'own instrument' is the citing instrument; the holder is the element's class (host, non-host, non-target) and status in the first holding file.",
+ "instruments_with_host_links": 1922,
+ "host_links": 40745,
+ "by_kind_and_place": {
+  "amending-provision | nowhere in the corpus": 1,
+  "amending-provision | one other instrument": 2,
+  "extref | nowhere in the corpus": 4421,
+  "extref | one other instrument": 23807,
+  "extref | own instrument only": 1,
+  "extref | several other instruments": 7,
+  "intref | nowhere in the corpus": 3,
+  "intref | own instrument only": 6795,
+  "leg-title | nowhere in the corpus": 1024,
+  "leg-title | one other instrument": 4684
+ },
+ "by_kind_place_and_holder": {
+  "amending-provision | nowhere in the corpus | none": 1,
+  "amending-provision | one other instrument | host, live": 2,
+  "extref | nowhere in the corpus | none": 4421,
+  "extref | one other instrument | host, expired": 62,
+  "extref | one other instrument | host, live": 19963,
+  "extref | one other instrument | host, repealed": 3770,
+  "extref | one other instrument | non-target, live": 12,
+  "extref | own instrument only | host, live": 1,
+  "extref | several other instruments | non-host, live": 7,
+  "intref | nowhere in the corpus | none": 3,
+  "intref | own instrument only | host, expired": 2,
+  "intref | own instrument only | host, live": 6636,
+  "intref | own instrument only | host, repealed": 143,
+  "intref | own instrument only | non-target, live": 14,
+  "leg-title | nowhere in the corpus | none": 1024,
+  "leg-title | one other instrument | host, live": 4684
+ },
+ "examples": {
+  "amending-provision | nowhere in the corpus": [
+   {
+    "instrument_id": "DLM1341100",
+    "site": "body#pursuant",
+    "target_id": "DLM146607",
+    "text": "section 51C",
+    "holder": "none"
+   }
+  ],
+  "amending-provision | one other instrument": [
+   {
+    "instrument_id": "DLM1149738",
+    "site": "body:3",
+    "target_id": "DLM306035",
+    "text": "Building Act 2004",
+    "holder": "host, live"
+   },
+   {
+    "instrument_id": "DLM1486601",
+    "site": "body#pursuant",
+    "target_id": "DLM379882",
+    "text": "Airport Authorities Act 1966",
+    "holder": "host, live"
+   }
+  ],
+  "extref | nowhere in the corpus": [
+   {
+    "instrument_id": "DLM101320",
+    "site": "body:25/2/b",
+    "target_id": "DLM92821",
+    "text": "14",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM103912",
+    "site": "body:1/1",
+    "target_id": "DLM147653",
+    "text": "2",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM103912",
+    "site": "body:2",
+    "target_id": "DLM147762",
+    "text": "10(2)(a)",
+    "holder": "none"
+   }
+  ],
+  "extref | one other instrument": [
+   {
+    "instrument_id": "DLM100565",
+    "site": "body:3",
+    "target_id": "DLM246691",
+    "text": "1",
+    "holder": "host, repealed"
+   },
+   {
+    "instrument_id": "DLM100565",
+    "site": "body:3",
+    "target_id": "DLM246691",
+    "text": "1",
+    "holder": "host, repealed"
+   },
+   {
+    "instrument_id": "DLM100565",
+    "site": "body:7/1",
+    "target_id": "DLM246918",
+    "text": "8",
+    "holder": "host, repealed"
+   }
+  ],
+  "extref | own instrument only": [
+   {
+    "instrument_id": "DLM288939",
+    "site": "body:2",
+    "target_id": "DLM288939",
+    "text": "5(3)",
+    "holder": "host, live"
+   }
+  ],
+  "extref | several other instruments": [
+   {
+    "instrument_id": "DLM1764900",
+    "site": "body:19/1",
+    "target_id": "DLM1172666",
+    "text": "subpart LH",
+    "holder": "non-host, live"
+   },
+   {
+    "instrument_id": "DLM1764900",
+    "site": "body:19/1/a",
+    "target_id": "DLM1172669",
+    "text": "section LH 2",
+    "holder": "non-host, live"
+   },
+   {
+    "instrument_id": "DLM1764900",
+    "site": "body:19/1/b",
+    "target_id": "DLM1172681",
+    "text": "section LH 6(5)",
+    "holder": "non-host, live"
+   }
+  ],
+  "intref | nowhere in the corpus": [
+   {
+    "instrument_id": "DLM370301",
+    "site": "body:2/1",
+    "target_id": "DLM370310",
+    "text": "Parts 1",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM370301",
+    "site": "body:2/1",
+    "target_id": "DLM370311",
+    "text": "2",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM370301",
+    "site": "body:2/2",
+    "target_id": "DLM370312",
+    "text": "Part 3",
+    "holder": "none"
+   }
+  ],
+  "intref | own instrument only": [
+   {
+    "instrument_id": "DLM1001800",
+    "site": "body:33/3",
+    "target_id": "DLM1001864",
+    "text": "(2)",
+    "holder": "host, live"
+   },
+   {
+    "instrument_id": "DLM1001800",
+    "site": "schSchedule#empowering-prov",
+    "target_id": "DLM1001866",
+    "text": "35",
+    "holder": "host, live"
+   },
+   {
+    "instrument_id": "DLM1001879",
+    "site": "body:4/3",
+    "target_id": "DLM1001886",
+    "text": "(2)",
+    "holder": "host, live"
+   }
+  ],
+  "leg-title | nowhere in the corpus": [
+   {
+    "instrument_id": "DLM101320",
+    "site": "body:25/2/b",
+    "target_id": "DLM92197",
+    "text": "Fire Service Amendment Act 1986",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM103912",
+    "site": "body#pursuant",
+    "target_id": "DLM144692",
+    "text": "Judicature Act 1908",
+    "holder": "none"
+   },
+   {
+    "instrument_id": "DLM103912",
+    "site": "body:1/1",
+    "target_id": "DLM144692",
+    "text": "Judicature Act 1908",
+    "holder": "none"
+   }
+  ],
+  "leg-title | one other instrument": [
+   {
+    "instrument_id": "DLM100565",
+    "site": "body#long-title",
+    "target_id": "DLM246644",
+    "text": "Patriotic and Canteen Funds Act 1947",
+    "holder": "host, live"
+   },
+   {
+    "instrument_id": "DLM100565",
+    "site": "body:1/1",
+    "target_id": "DLM246644",
+    "text": "Patriotic and Canteen Funds Act 1947",
+    "holder": "host, live"
+   },
+   {
+    "instrument_id": "DLM101320",
+    "site": "body#long-title",
+    "target_id": "DLM64784",
+    "text": "Official Information Act 1982",
+    "holder": "host, live"
+   }
+  ]
+ }
+}

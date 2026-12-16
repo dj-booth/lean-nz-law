@@ -5,7 +5,47 @@
 Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.
 
 These lists are produced by the same position-and-status lookup the Lean
-modules ask the kernel to check. An empty list is a pass for that check.
+modules ask the kernel to check. An empty list is a pass for that check over
+what it read: the coverage warnings below say what it could not read.
+
+## How to read this report
+
+- Each row is a structural fact about the published XML: an id that resolves to nothing, a label used twice, a history note dated after the version it is in. It is a structural check of published text, not a statement about the law, and this is not an official version.
+- Read the coverage warnings first. They say what the checks could not see: files the parser refused, instruments with no host cross-reference, and link markup no check reads. An empty list means the check found nothing in what it read.
+- Only host text is checked: the instrument's own operative words. Quoted and amending text, history and explanatory notes, and the rest are counted apart as non-host, with the block that makes each so, and are not checked as references.
+- Every count has a denominator. The Summary gives each count over all host sites and over live sites only, with what it is out of. "References read, by kind" gives what was parsed, what was excluded and why, and what each checked reference came to. The per-instrument figures are in counts.json beside this report.
+- Every row ends with its evidence label: proved (a theorem of the instrument's generated Lean module states it, and the kernel checks it when that module is built), mechanical (deterministic code, not a Lean claim) or reading-based (docs/EVIDENCE-LABELS.md).
+- Many rows are deliberate drafting or publishing patterns, not slips: amending instructions that cite text they insert or remove, a label reused after a repeal, parallel Māori and English texts, a PCO editorial change recorded after the version's as-at date. docs/FINDINGS-SAMPLE.md reads two samples of 50 corpus rows in the XML and says which patterns are deliberate.
+- A reference from repealed or expired text is more often an artefact of that repeal than a slip; the Summary counts it apart. References the loaded corpus cannot check are unverified, not findings.
+
+## Coverage warnings
+
+What the checks could not see. A list can be empty because its check found nothing, or because it had nothing to read; these warnings count the second kind. Mechanical counts, not Lean claims and not findings.
+
+- Ingest refusals: not counted: no refusal list from the ingest was given or found beside the instruments. The parser refuses a whole file with markup outside its vocabulary, an href on an element it does not read as a reference, link metadata it cannot classify, or an unseen deletion-status value; such a file is not in this report.
+- Reference element kinds this report has no description for: none.
+- deletion-status values, over 58 provision records and id-bearing elements (a provision with an id is both): not-in-force 2, repealed 4. Values outside the parser's table (expired, not-in-force, repealed, revoked, spent): 0.
+- Host references the checks read (`intref` 7, `extref` 5, `leg-title` 0, `term` 0): each has exactly one result.
+- Host reference elements no check reads: none.
+- Instruments with no reference of any kind in host text: 2 of 3. Instruments with no host cross-reference (`intref`, `extref`, `leg-title`), so the reference checks read nothing in them: 2 of 3.
+
+Instruments with no host cross-reference, by what their references are:
+
+| Class | Instruments |
+|---|---|
+| Arbortext links in host text, which no check reads | 0 |
+| other host references only (defined-term, page or amending-provision links) | 0 |
+| references in non-host text only | 0 |
+| no reference parsed, host or not | 2 |
+
+The same instruments by their number of host provisions:
+
+| Host provisions | 0 | 1-3 | 4-10 | 11-50 | over 50 |
+|---|---|---|---|---|---|
+| Instruments | 0 | 2 | 0 | 0 | 0 |
+
+- `DLM-SYN-OTHER` Synthetic Other Act 2010 (no-reference-parsed): host provisions 2; host references none; references parsed 0 — mechanical
+- `DLM-SYN-REPEALED` Synthetic Principal Act 1999 (no-reference-parsed): host provisions 1; host references none; references parsed 0 — mechanical
 
 ## Summary
 
@@ -89,6 +129,36 @@ signature block, a provision marked `skeleton="yes"`, struck-out words).
 | `intref` | 7 | 7 | 0 | 12 | cross-reference | checked against the citing instrument's host targets |
 
 Host cross-references (`intref`, `extref`, `leg-title`): 12 (12 from live sites). Non-operative: 0.
+
+Denominators from counts.json, over the 3 loaded instruments: references parsed by element, how many are host text, how many are excluded as non-host, and how many got a result. A host `intref`, `extref`, `leg-title` or `term` gets exactly one result; every `amending-provision` link gets one, host or not; the other elements get none (no check reads them).
+
+| Element | Parsed | Host | Excluded (non-host) | Results |
+|---|---|---|---|---|
+| `amending-provision` | 1 | 0 | 1 | 1 |
+| `extref` | 5 | 5 | 0 | 5 |
+| `intref` | 12 | 7 | 5 | 7 |
+
+Host references by the kind of site that holds them (counts.json `site_kinds`):
+
+| Site | `extref` | `intref` |
+|---|---|---|
+| labelled | 5 | 7 |
+
+References excluded as non-host, by the block that excludes them (counts.json `blocks`):
+
+| Block | `amending-provision` | `intref` |
+|---|---|---|
+| amend | 0 | 1 |
+| example | 0 | 1 |
+| history | 1 | 1 |
+| quote | 0 | 1 |
+| schedule-amendments | 0 | 1 |
+
+What each checked reference came to (counts.json `results`):
+
+- `amending-provision`: nowhere; the note names an instrument that is not in the corpus 1
+- `extref`: live target 2; dangling 1; repealed target 1; unverified 1
+- `intref`: live target 3; dangling 2; not-in-force target 1; repealed target 1
 
 ## Provisions read, by kind
 

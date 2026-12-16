@@ -16,7 +16,8 @@ says how that row's claim is established. The labels are defined in
 | `reading-based` | Depends on someone reading the words around a reference or provision. An example is deciding whether a reference to a repealed provision is a savings clause or stale text. | No report rows. Hand-check verdicts (`results/review/*handcheck*`, and the B4 and B7 samples) are reading-based. |
 
 A label describes how a row is established. It is not a verdict on the
-law, and no label means "this law is wrong".
+law: every label, proved included, is about the structure of published
+text.
 
 ## 2. Which theorem a `proved` row names
 

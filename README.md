@@ -2,11 +2,11 @@
 
 Structural checks of New Zealand legislation, in Lean 4.
 
-**Structural checks of published text, not legal advice.**
+**Structural checks of published text. Not legal advice. Not an official version.**
 
-New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version of any legislation.
+New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.
 
-The corpus is published by the Parliamentary Counsel Office (PCO) on legislation.govt.nz and is not committed here: the only legislation XML in this repository is a few short excerpts used as test fixtures (`tests/golden/pco/`, `fixtures/astra/parity/`), and the results quote only titles and short excerpts, such as history notes. Licence: see the PCO's copyright page on legislation.govt.nz (licence statement to be confirmed: this repository does not record that page's address).
+The corpus is published by the Parliamentary Counsel Office (PCO) on legislation.govt.nz and is not committed here: the only legislation XML in this repository is a few short excerpts used as test fixtures (`tests/golden/pco/`, `fixtures/astra/parity/`), and the results quote only titles and short excerpts, such as history notes. Where the copyright statement comes from: section 27 of the Copyright Act 1994, and the PCO's API terms of use (clauses 10 and 11) and copyright page (www.legislation.govt.nz/copyright), as the project's pilot notes record them; this repository fetched neither page. Section 27 does not cover works incorporated by reference.
 
 The pipeline follows [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (MIT). Each instrument is a list of provisions plus reference lists. Each reference carries a position hint for looking up its target. Fault lists are proved with `decide`. The kernel uses core Lean only. There is no Mathlib.
 
@@ -56,7 +56,7 @@ python3 tools/corpus_index.py <corpus xml dir> --manifest <manifest.jsonl> -o <o
 python3 tools/report.py <normalized dir> -o <report dir> --corpus-index <outside the repo>/corpus-ids.json.gz
 ```
 
-The report holds the instruments compressed and reads them one at a time (`tools/nzlaw/instruments.py`). Over the 8,890-file corpus it peaked at 2.37 GiB of memory on macOS when `results/corpus/report-memory.json` was recorded, and at 2.50 GiB with the per-instrument denominators added. `docs/review/report_memory.py` reruns the report and fails if the peak is more than 10% above the recorded figure.
+The report holds the instruments compressed and reads them one at a time (`tools/nzlaw/instruments.py`). Over the 8,890-file corpus it peaked at 2.37 GiB of memory on macOS when `results/corpus/report-memory.json` was recorded, at 2.50 GiB with the per-instrument denominators added, and at 2.52 GiB with the coverage warnings (backlog B8). `docs/review/report_memory.py` reruns the report and fails if the peak is more than 10% above the recorded figure.
 
 Every count in the report's summary is printed with what it is out of, over all host sites and over live sites only (`summary.denominators`). `counts.json`, written beside the report, gives the denominators for each loaded instrument: its references by element (`intref`, `extref`, `leg-title`, `term`, `amending-provision` and the rest), host and non-host; its host references by the kind of site that holds them (a labelled provision, a table cell, a schedule's empowering provision, a heading, the title or preamble, and so on); its non-host references by the block that makes them non-host (history notes, compare notes, amendment schedules, quoted or amending text and the rest, with the elements and attributes that open each); what each checked reference came to (live, not-in-force, repealed or expired target, dangling, unverified; each history link by the amendment check's outcome); its provisions by status; and its rows on each list. These are mechanical counts, not Lean claims. `tools/verify/recount.py`, Astra's independent reader, reads its element counts against the raw XML.
 
@@ -66,6 +66,16 @@ Every row the report lists carries an evidence label ([docs/EVIDENCE-LABELS.md](
 - `reading-based`: depends on reading the words. It is used for hand-check verdicts only, never for report rows.
 
 The Markdown report ends each row with its label, and its summary gives each list's rows by label. The report refuses to write a row without one.
+
+The Markdown report opens with "How to read this report" and "Coverage warnings", before the lists. A list can be empty because its check found nothing, or because the check had nothing to read; the warnings count the second kind ([docs/REPORT-POLISH.md](docs/REPORT-POLISH.md)). They list:
+- files the ingest refused, from the refusal list beside the normalized folder, or `--refusals`;
+- instruments with no host cross-reference, and why: 2,099 of the 8,890 corpus instruments, 1,912 of them because their only host references are Arbortext links, which no check reads;
+- host reference elements no check reads;
+- reference kinds the report has no description for;
+- host references without a result;
+- deletion-status values outside the parser's table.
+
+On the corpus, the last three are none.
 
 How often a row is right was measured by hand. Two seeded, stratified samples of 50 corpus report rows were each read in the XML ([docs/FINDINGS-SAMPLE.md](docs/FINDINGS-SAMPLE.md)). The first sample found three false-positive patterns, now fixed. The second, drawn after the fixes, found none: 50 of 50, Wilson 95% interval 92.9–100%. With 3 to 6 rows per type in a sample, each type's interval is wide.
 

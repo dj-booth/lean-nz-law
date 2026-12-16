@@ -6,7 +6,9 @@ the reference counts, the amendment-link counts (the undetermined list
 becomes its length), the length of every list, each reference list's rows
 counted by scope, reason and citing-site status, and the te reo parity
 section (its findings, listed in results/corpus/tereo-parity.json, become
-counts by source and category).
+counts by source and category), and the coverage warnings (backlog B8:
+their summary, the ids of the instruments with no reference in host text,
+and the 25 largest with no host cross-reference).
 
 usage: report_summary.py REPORT_JSON OUT_JSON
 """
@@ -36,6 +38,24 @@ def main(source, out):
         parity["findings"] = len(rows)
         parity["findings_by_source_and_category"] = dict(sorted(collections.Counter(
             f"{row['source']}: {row['category']}" for row in rows).items()))
+    coverage = report.get("coverage")
+    if coverage is not None:
+        # Backlog B8: the warnings, the instruments with no reference in host
+        # text by id, and the 25 largest with no host cross-reference.
+        rows = coverage["instruments_without_host_cross_references"]
+        coverage = {
+            "note": coverage["note"],
+            "instruments": coverage["instruments"],
+            "summary": coverage["summary"],
+            "classes": coverage["classes"],
+            "instruments_without_host_references": [
+                row["instrument_id"] for row in rows
+                if row["class"] in ("non-host-references-only", "no-reference-parsed")],
+            "largest_without_host_cross_references": sorted(
+                rows, key=lambda row: (-row["host_provisions"], row["instrument_id"]))[:25],
+            "unknown_deletion_statuses": coverage["unknown_deletion_statuses"],
+            "refused_files": coverage["refused_files"],
+        }
     summary = {
         "notice": report["notice"],
         "disclaimer": report["disclaimer"],
@@ -43,6 +63,7 @@ def main(source, out):
         "classification": report["classification"],
         "schema_version": report["schema_version"],
         "corpus": report["corpus"],
+        **({"coverage": coverage} if coverage is not None else {}),
         "list_lengths": {key: len(value) for key, value in report.items() if isinstance(value, list)},
         "summary": report["summary"],
         "reference_counts": report["reference_counts"],

@@ -1,8 +1,8 @@
 # Design notes
 
-Structural checks of published text, not legal advice.
+Structural checks of published text. Not legal advice. Not an official version.
 
-New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version of any legislation.
+New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.
 
 This skeleton follows the Canadian project's kernel check: a reference carries
 the index of its target, and Lean recomputes the result with one list lookup
