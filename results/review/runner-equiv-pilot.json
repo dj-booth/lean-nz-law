@@ -2,14 +2,14 @@
  "kind": "runner-equivalence",
  "xml": "xml",
  "stream": false,
- "code": "0ff46a44850c5c48f5f3a0eeda55b6ee259d1dcb",
+ "code": "fa84df0c075178cbb6d2cd412560a874aff3130f",
  "runner_code": {
-  "commit": "0ff46a44850c5c48f5f3a0eeda55b6ee259d1dcb",
+  "commit": "fa84df0c075178cbb6d2cd412560a874aff3130f",
   "tools_dirty": false
  },
  "seconds": {
-  "ingest": 10.7,
-  "index": 10.7,
+  "ingest": 11.0,
+  "index": 10.9,
   "generate": 1.8
  },
  "tools_ingest_exit": 0,

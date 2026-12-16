@@ -1,7 +1,7 @@
 {
  "kind": "runner-scenarios",
  "note": "tools/corpus_run.py --lean after each change to a scratch copy of the pilot XML (docs/review/runner_scenarios.py). Structural checks of published text, not legal advice. Not an official version.",
- "code": "0ff46a44850c5c48f5f3a0eeda55b6ee259d1dcb",
+ "code": "fa84df0c075178cbb6d2cd412560a874aff3130f",
  "scenarios": [
   {
    "label": "0 cold",
@@ -9,18 +9,18 @@
     "files": 25
    },
    "rc": 0,
-   "wall_s": 150.0,
-   "peak_rss_mb_runner": 1915,
+   "wall_s": 141.8,
+   "peak_rss_mb_runner": 1975,
    "ingest": {
     "parsed": 25,
     "cached": 0,
     "refused": 0,
     "removed_json": 0,
-    "seconds": 10.4
+    "seconds": 10.6
    },
    "index": {
     "rebuilt": true,
-    "seconds": 10.8
+    "seconds": 11.1
    },
    "generate": {
     "regenerated": true,
@@ -36,8 +36,8 @@
     "cached": 0,
     "not_proved": 0,
     "rc_0": 56,
-    "max_peak_rss_mb": 1590,
-    "seconds": 125.2
+    "max_peak_rss_mb": 1606,
+    "seconds": 116.6
    },
    "check": {
     "modules_whose_text_changed_or_is_new": 56,
@@ -54,7 +54,7 @@
    "change": null,
    "rc": 0,
    "wall_s": 0.7,
-   "peak_rss_mb_runner": 72,
+   "peak_rss_mb_runner": 73,
    "ingest": {
     "parsed": 0,
     "cached": 25,
@@ -80,7 +80,7 @@
     "cached": 56,
     "not_proved": 0,
     "rc_0": 56,
-    "max_peak_rss_mb": 1590,
+    "max_peak_rss_mb": 1606,
     "seconds": 0.3
    },
    "check": {
@@ -99,8 +99,8 @@
     "file": "act_public_1961_43_en_2026-09-23.xml"
    },
    "rc": 0,
-   "wall_s": 11.7,
-   "peak_rss_mb_runner": 721,
+   "wall_s": 11.9,
+   "peak_rss_mb_runner": 725,
    "ingest": {
     "parsed": 1,
     "cached": 24,
@@ -110,7 +110,7 @@
    },
    "index": {
     "rebuilt": true,
-    "seconds": 10.5
+    "seconds": 10.6
    },
    "generate": {
     "regenerated": false,
@@ -126,8 +126,8 @@
     "cached": 56,
     "not_proved": 0,
     "rc_0": 56,
-    "max_peak_rss_mb": 1590,
-    "seconds": 0.5
+    "max_peak_rss_mb": 1606,
+    "seconds": 0.3
    },
    "check": {
     "modules_whose_text_changed_or_is_new": 0,
@@ -157,8 +157,8 @@
     ]
    },
    "rc": 0,
-   "wall_s": 65.3,
-   "peak_rss_mb_runner": 1650,
+   "wall_s": 62.2,
+   "peak_rss_mb_runner": 1533,
    "ingest": {
     "parsed": 1,
     "cached": 24,
@@ -168,7 +168,7 @@
    },
    "index": {
     "rebuilt": true,
-    "seconds": 10.7
+    "seconds": 10.5
    },
    "generate": {
     "regenerated": true,
@@ -176,7 +176,7 @@
     "unchanged": 45,
     "removed": 0,
     "modules": 56,
-    "seconds": 3.1
+    "seconds": 2.9
    },
    "prove": {
     "modules": 56,
@@ -184,8 +184,8 @@
     "cached": 39,
     "not_proved": 0,
     "rc_0": 56,
-    "max_peak_rss_mb": 1650,
-    "seconds": 50.7
+    "max_peak_rss_mb": 1606,
+    "seconds": 47.8
    },
    "check": {
     "modules_whose_text_changed_or_is_new": 11,
@@ -213,8 +213,8 @@
     "cited_by": 11
    },
    "rc": 0,
-   "wall_s": 75.5,
-   "peak_rss_mb_runner": 1574,
+   "wall_s": 72.8,
+   "peak_rss_mb_runner": 1557,
    "ingest": {
     "parsed": 0,
     "cached": 24,
@@ -224,7 +224,7 @@
    },
    "index": {
     "rebuilt": true,
-    "seconds": 10.2
+    "seconds": 10.4
    },
    "generate": {
     "regenerated": true,
@@ -240,8 +240,8 @@
     "cached": 37,
     "not_proved": 0,
     "rc_0": 54,
-    "max_peak_rss_mb": 1590,
-    "seconds": 61.9
+    "max_peak_rss_mb": 1606,
+    "seconds": 59.0
    },
    "check": {
     "modules_whose_text_changed_or_is_new": 15,
@@ -262,18 +262,18 @@
     "files": 25
    },
    "rc": 0,
-   "wall_s": 85.4,
-   "peak_rss_mb_runner": 1566,
+   "wall_s": 81.6,
+   "peak_rss_mb_runner": 1693,
    "ingest": {
     "parsed": 3,
     "cached": 22,
     "refused": 0,
     "removed_json": 0,
-    "seconds": 0.8
+    "seconds": 0.9
    },
    "index": {
     "rebuilt": true,
-    "seconds": 10.8
+    "seconds": 10.9
    },
    "generate": {
     "regenerated": true,
@@ -289,8 +289,8 @@
     "cached": 32,
     "not_proved": 0,
     "rc_0": 56,
-    "max_peak_rss_mb": 1590,
-    "seconds": 70.3
+    "max_peak_rss_mb": 1693,
+    "seconds": 66.5
    },
    "check": {
     "modules_whose_text_changed_or_is_new": 23,
