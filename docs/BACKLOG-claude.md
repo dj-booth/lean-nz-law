@@ -76,12 +76,12 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | Item | State | Evidence | Left to do |
 |---|---|---|---|
 | B0 orientation | done | this section | — |
-| B1(a) kernel-checked absence (A7) | done | c26fea7: `resolveProv` searches the whole index when the hint misses, `resolveProv_absent`; `auditProbe_*` theorems in `NzLaw/Basic.lean:396-418` show a false "absent" claim at an out-of-range position is rejected; `tests/test_parse.py:438`; AUDIT-2 re-ran the probe and 7 more false claims, all rejected | a mutation that feeds a false claim through the generator into `lean` (see B1(f)) |
+| B1(a) kernel-checked absence (A7) | done | c26fea7: `resolveProv` searches the whole index when the hint misses, `resolveProv_absent`; `auditProbe_*` theorems in `NzLaw/Basic.lean:396-418` show a false "absent" claim at an out-of-range position is rejected; `tests/test_parse.py:438`; AUDIT-2 re-ran the probe and 7 more false claims, all rejected; false claims fed through the generator into `lean` rejected on three real Acts (B1(f) below) | — |
 | B1(b) structural targets with a kind (N09) | done | 698c431, narrowed to structural kinds in 2569077 (AUDIT-2 item 1); every target row has `kind`; pilot internal dangling 2,600 → 1 | — |
 | B1(c) extref by global id, unverified bucket | done | 2569077, bb6f038 (corpus index; unverified split into unloaded / nowhere / web / clash) | — |
 | B1(d) Act citations and defined-term links | done | 1177a5c (leg-title as `act-citation`, 633 pilot Lean ExtRef claims; term links checked); 5ea1779 corrected the absent term links to four terms: 19 "unit trust" → DLM1522892, 4 "out-of-town secondment", 3 "IFRS 4", 1 "non-resident owning body", each hand-checked in the ITA XML (`docs/review/check_terms.py`) | — |
 | B1(e) N02 references outside labelled provisions | done | cce47e2 (tables, schedule empowering provisions, forms, headings; pilot host intref 29,645, M2 3/3) | — |
-| B1(f) mutations | partial | Astra's runner `tools/mutation/run.py` covers the six classes and the four extras (M1 to M14: extref, term and amending-provision to a fake id, inherited repeal); probes M15 to M50; recorded tables 50/50 at 42db77e and 49/50 at 406377f (M13 missed by design once the title route was removed; STATUS.md) | re-run the table at this tree; add the false-absent claim fed through the generator to `lean` |
+| B1(f) mutations | done | section B1(f) below: runner 13/14 (M13 missed by design, caught on real data), probes 20/20, numbering 16/16; false claims through the generator into `lean` 22/22 rejected, controls 6/6 accepted (`docs/review/forged_claims.py`, `tests/test_forged_claims.py`) | — |
 | B1 brief 2 item 1 (pilot.patch exclusions) | partial | the patch was never applied as a unit; its rules were re-implemented and tested one by one (merge rules a to f in AUDIT-1 B; non-host blocks and the vocabulary in `docs/DESIGN.md`) | one table: each pilot.patch exclusion, the rule that replaced it, and its evidence |
 | B1 brief 2 item 2 (Lean scaling) | done | see B2 | — |
 | B1 brief 2 item 3 (below section level) | not started | no reference is checked below its target's id: subsections and paragraphs have no ids | parse link text ("section 14(2)(b)") against the target's label tree; hand-check at least 30 |
@@ -104,3 +104,95 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B10 fetch hardening | done | Astra 504b551 (N35 to N44, N46, N18; `docs/astra/FETCH.md`), tests with injected transports | — |
 | B11 independent recount | done | Astra `tools/verify` (independent reader, `docs/astra/RECOUNT.md`), its recount compared row by row (1ed2439); grep-level checks (`docs/review/extref_census.py`, `raw_check.py`) | — |
 | B12 consolidation | not started | — | this file, at the end; the PR description (needs `gh pr edit`, which this run's tool list does not allow) |
+
+## B1(f). Mutations, and false claims fed through the generator
+
+### False claims fed through the generator into `lean`
+
+The kernel never trusts a claimed status: for each reference chunk it
+recomputes every status from the target rows in the data module
+(`intChunkAgrees`, `extChunkAgrees`, `decide +kernel`). To test that on
+real Acts, `docs/review/forged_claims.py` plays a resolver bug. It changes
+one resolved status (or the stated dangling list, or a position hint) before
+the generator writes the check module, compiles the module with `lean`
+against the bench's compiled data modules, and records whether the kernel
+accepted it. Each case is its own `lean` process.
+
+```
+python3 docs/review/forged_claims.py S/bench-b0 results/review/forged-claims.json \
+    --instrument DLM58316 --instrument DLM64784 --instrument DLM6830821
+```
+
+rc 0. Results (`results/review/forged-claims.json`; ERA = Employment
+Relations Act 2000, 1,022 internal and 48 external claims; OIA = Official
+Information Act 1982, 162 and 10; TAT = Te Awa Tupua (Whanganui River
+Claims Settlement) Act 2017, 199 and 91; n/a = the Act has no claim of that
+kind):
+
+| Case | Forgery | Expected | ERA | OIA | TAT | Rejected at |
+|---|---|---|---|---|---|---|
+| C1 | none (control) | accepted | accepted | accepted | accepted | — |
+| C2 | wrong position hint, true status (control) | accepted | accepted | accepted | accepted | — |
+| F1 | live internal target claimed absent | rejected | rejected | rejected | rejected | the chunk's `_iN_agrees` |
+| F2 | absent internal target claimed live | rejected | rejected | n/a | n/a | `dlm58316_i3_agrees` |
+| F3 | live internal target claimed repealed | rejected | rejected | rejected | rejected | `_i0_agrees` |
+| F4 | repealed internal target claimed live | rejected | rejected | n/a | n/a | `dlm58316_i1_agrees` |
+| F5 | expired internal target claimed live | rejected | n/a | rejected | n/a | `dlm64784_i0_agrees` |
+| F6 | AUDIT-1 A7 probe: live target claimed absent at an out-of-range position | rejected | rejected | rejected | rejected | `_i0_agrees` |
+| F7 | live external target claimed absent | rejected | rejected | rejected | rejected | `_e0_agrees` |
+| F8 | repealed external target claimed live | rejected | n/a | n/a | rejected | `dlm6830821_e0_agrees` |
+| F9 | live external instrument claimed repealed | rejected | rejected | rejected | rejected | `_e0_agrees` |
+| F10 | honest claims, a row dropped from the stated dangling list | rejected | rejected | rejected | rejected | `_int_dangling` |
+
+Forgeries rejected 22 of 22, controls accepted 6 of 6; every case F1 to
+F10 is rejected in at least one Act. `tests/test_forged_claims.py` runs the
+same cases on the synthetic host fixture (F5 not applicable there) with
+`lake env lean`, and checks that the honest text is the committed
+`Gen/Check/DlmSynHost.lean`; it is skipped where `lake` or the built data
+modules are missing.
+
+What this cannot show: a reference the generator leaves out is not a claim,
+so the kernel cannot miss it; that every host reference is listed is a
+Python test (`test_chunks_cover_every_item_once_and_hints_point_at_the_row`).
+An external reference wrongly called unverified is not a claim either;
+`statuses_agree` checks that in Python.
+
+### The mutation table at this tree
+
+Astra's runner and probes, taken from `codex/astra-tooling` at 50df51b (the
+version merged here), run against this tree with
+`docs/review/astra_mutation.py {runner,probes,numbering} .git 50df51b . OUT`:
+
+| Id | Mutation (Crimes Act 1961 and its control Acts) | Injected | Caught | Signal |
+|---|---|---:|---:|---|
+| M1 | section intref → absent id | 5 | 5 | dangling +5 |
+| M2 | table or schedule intref → absent id (N02 sites) | 3 | 3 | dangling +3 |
+| M3 | repeal a section cited 10 times | 10 | 10 | repealed +10 |
+| M4 | duplicate section number | 1 | 1 | duplicate labels +1 (one number, no cascade) |
+| M5 | duplicate paragraph label | 1 | 1 | duplicate labels +1 |
+| M6 | leg-title → absent id | 1 | 1 | unverified +1 |
+| M7 | intref → a reference element's id | 3 | 3 | dangling +3 |
+| M8 | intref → a history note's id | 3 | 3 | dangling +3 |
+| M9 | intref → a provision in quoted or amending text | 3 | 3 | dangling +3 |
+| M10 | intref → a def-term id | 2 | 2 | dangling +2 |
+| M11 | extref → absent id in a loaded Act | 1 | 1 | dangling +1 |
+| M12 | term → absent id | 1 | 1 | defined-term faults +1 |
+| M13 | amending-provision → absent id | 1 | 0 | missed by design: the probe note names its Act only by an `amending-leg` title, and the runner gives no corpus index, so the title route has no manifest to look in |
+| M14 | intref → a target repealed through an ancestor | 1 | 1 | repealed +1 |
+
+13 of 14 caught in full. On real data M13 is caught:
+`docs/review/m13_real.py` (Crimes Act, with the corpus index) points the
+link of the note "Section 1(3): amended, on 12 March 2019, by section 13 of
+the Crimes Amendment Act 2019 (2019 No 4)" at LMS999999991, and amendment
+faults go 0 → 1 ("the instrument the note names is in the corpus and
+carries no element with this id", named by identifier). Probes M15 to M34:
+20 of 20. Numbering probes M35 to M50: 16 of 16. These are the same results
+as the last recorded runs (STATUS.md, 406377f), so nothing since has broken
+a mutation.
+
+Tests: 456 OK (454 + the 2 above). The six defect classes of AUDIT-1 B
+(dangling in text, dangling in a table or schedule citation, repeal of a
+cited section, duplicate section number counted once, duplicate paragraph
+label, fake leg-title) and the four extras (extref, term and
+amending-provision to a fake id, inherited repeal) are all caught, M13 on
+real data only.
