@@ -1,0 +1,447 @@
+{
+ "kind": "inactive-references",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "source": "pilot-rep-ev",
+ "evidence": "mechanical",
+ "classes": {
+  "a": "stale operative text",
+  "b": "deliberate transitional, savings or commencement provision",
+  "c": "words acknowledge the repeal or cite the earlier text",
+  "d": "citing site itself repealed, expired or not in force",
+  "e": "unclear"
+ },
+ "rules": [
+  {
+   "rule": "site-inactive",
+   "class": "d",
+   "means": "the citing site is repealed, expired or not in force"
+  },
+  {
+   "rule": "amending-words",
+   "class": "b",
+   "means": "the citing sentence is an amendment instruction, or sits under an amending heading"
+  },
+  {
+   "rule": "acknowledged",
+   "class": "c",
+   "means": "words in the same sentence name the repeal, expiry or revocation, or the earlier text"
+  },
+  {
+   "rule": "repeal-heading",
+   "class": "c",
+   "means": "the citing provision's heading is about a repeal, expiry or revocation"
+  },
+  {
+   "rule": "commencement",
+   "class": "b",
+   "means": "the citing provision is headed as a commencement provision, or the citing sentence brings a list of provisions into force"
+  },
+  {
+   "rule": "enacting-words",
+   "class": "b",
+   "means": "the citing words are the enacting words of secondary legislation (the power it was made under)"
+  },
+  {
+   "rule": "recital",
+   "class": "b",
+   "means": "the citing sentence is a recital (\"Whereas ...\")"
+  },
+  {
+   "rule": "transitional-heading",
+   "class": "b",
+   "means": "a heading above the site is transitional, savings, terminating, background or a historical table"
+  },
+  {
+   "rule": "transition-words",
+   "class": "b",
+   "means": "the citing sentence turns on this instrument's commencement or a moment before it"
+  },
+  {
+   "rule": "savings-words",
+   "class": "b",
+   "means": "the citing sentence says something continues to apply or remains in force"
+  },
+  {
+   "rule": "alternative-act",
+   "class": "b",
+   "means": "the citing sentence or its list also names the target instrument's title with another year"
+  },
+  {
+   "rule": "successor-act",
+   "class": "b",
+   "means": "the citing instrument has the target instrument's title with a later year"
+  },
+  {
+   "rule": "repealed-here",
+   "class": "b",
+   "means": "the citing instrument itself repealed, revoked or ended the target"
+  },
+  {
+   "rule": "label-live",
+   "class": "e",
+   "means": "a live provision of the same container holds the cited label"
+  },
+  {
+   "rule": "no-cue",
+   "class": "a",
+   "means": "live text with none of the above"
+  }
+ ],
+ "summary": {
+  "rows": 751,
+  "by_class": {
+   "a": 149,
+   "b": 378,
+   "c": 179,
+   "d": 16,
+   "e": 29
+  },
+  "by_rule": {
+   "site-inactive": 16,
+   "amending-words": 45,
+   "acknowledged": 134,
+   "repeal-heading": 45,
+   "commencement": 22,
+   "enacting-words": 0,
+   "recital": 0,
+   "transitional-heading": 248,
+   "transition-words": 3,
+   "savings-words": 8,
+   "alternative-act": 29,
+   "successor-act": 17,
+   "repealed-here": 6,
+   "label-live": 29,
+   "no-cue": 149
+  },
+  "by_list": {
+   "expired provision": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 1,
+    "e": 1,
+    "total": 7
+   },
+   "inactive instrument (manifest)": {
+    "a": 73,
+    "b": 287,
+    "c": 108,
+    "d": 0,
+    "e": 0,
+    "total": 468
+   },
+   "repealed provision": {
+    "a": 75,
+    "b": 89,
+    "c": 69,
+    "d": 15,
+    "e": 28,
+    "total": 276
+   }
+  },
+  "by_target_status": {
+   "expired": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 1,
+    "e": 1,
+    "total": 7
+   },
+   "repealed": {
+    "a": 147,
+    "b": 344,
+    "c": 164,
+    "d": 15,
+    "e": 28,
+    "total": 698
+   },
+   "revoked": {
+    "a": 1,
+    "b": 32,
+    "c": 13,
+    "d": 0,
+    "e": 0,
+    "total": 46
+   }
+  },
+  "by_scope": {
+   "act-citation": {
+    "a": 44,
+    "b": 127,
+    "c": 80,
+    "d": 0,
+    "e": 0,
+    "total": 251
+   },
+   "external": {
+    "a": 31,
+    "b": 161,
+    "c": 28,
+    "d": 0,
+    "e": 1,
+    "total": 221
+   },
+   "internal": {
+    "a": 74,
+    "b": 90,
+    "c": 71,
+    "d": 16,
+    "e": 28,
+    "total": 279
+   }
+  },
+  "by_list_and_scope": {
+   "expired provision / internal": {
+    "a": 1,
+    "b": 2,
+    "c": 2,
+    "d": 1,
+    "e": 1,
+    "total": 7
+   },
+   "inactive instrument (manifest) / act-citation": {
+    "a": 44,
+    "b": 127,
+    "c": 80,
+    "d": 0,
+    "e": 0,
+    "total": 251
+   },
+   "inactive instrument (manifest) / external": {
+    "a": 29,
+    "b": 160,
+    "c": 28,
+    "d": 0,
+    "e": 0,
+    "total": 217
+   },
+   "repealed provision / external": {
+    "a": 2,
+    "b": 1,
+    "c": 0,
+    "d": 0,
+    "e": 1,
+    "total": 4
+   },
+   "repealed provision / internal": {
+    "a": 73,
+    "b": 88,
+    "c": 69,
+    "d": 15,
+    "e": 27,
+    "total": 272
+   }
+  },
+  "instruments": 23,
+  "top_instruments": {
+   "Companies Act 1993": {
+    "a": 15,
+    "b": 12,
+    "c": 6,
+    "d": 2,
+    "e": 0,
+    "total": 35
+   },
+   "Contract and Commercial Law Act 2017": {
+    "a": 7,
+    "b": 26,
+    "c": 21,
+    "d": 0,
+    "e": 0,
+    "total": 54
+   },
+   "Crimes Act 1961": {
+    "a": 1,
+    "b": 5,
+    "c": 1,
+    "d": 1,
+    "e": 0,
+    "total": 8
+   },
+   "Education and Training Act 2020": {
+    "a": 4,
+    "b": 52,
+    "c": 13,
+    "d": 0,
+    "e": 1,
+    "total": 70
+   },
+   "Electoral Act 1993": {
+    "a": 9,
+    "b": 7,
+    "c": 1,
+    "d": 0,
+    "e": 1,
+    "total": 18
+   },
+   "Employment Relations Act 2000": {
+    "a": 4,
+    "b": 11,
+    "c": 9,
+    "d": 1,
+    "e": 17,
+    "total": 42
+   },
+   "Health and Safety at Work Act 2015": {
+    "a": 0,
+    "b": 33,
+    "c": 8,
+    "d": 1,
+    "e": 0,
+    "total": 42
+   },
+   "Income Tax Act 2007": {
+    "a": 39,
+    "b": 73,
+    "c": 56,
+    "d": 6,
+    "e": 0,
+    "total": 174
+   },
+   "Land Transfer Act 2017": {
+    "a": 0,
+    "b": 30,
+    "c": 5,
+    "d": 0,
+    "e": 0,
+    "total": 35
+   },
+   "Legislation Act 2019": {
+    "a": 6,
+    "b": 22,
+    "c": 2,
+    "d": 0,
+    "e": 0,
+    "total": 30
+   },
+   "Local Government Act 2002": {
+    "a": 9,
+    "b": 26,
+    "c": 10,
+    "d": 0,
+    "e": 0,
+    "total": 45
+   },
+   "Natural Environment Act 2026": {
+    "a": 4,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "total": 4
+   },
+   "Official Information Act 1982": {
+    "a": 1,
+    "b": 3,
+    "c": 2,
+    "d": 1,
+    "e": 0,
+    "total": 7
+   },
+   "Planning Act 2026": {
+    "a": 4,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 1,
+    "total": 5
+   },
+   "Privacy Act 2020": {
+    "a": 2,
+    "b": 29,
+    "c": 6,
+    "d": 2,
+    "e": 0,
+    "total": 39
+   },
+   "Property Law Act 2007": {
+    "a": 1,
+    "b": 23,
+    "c": 27,
+    "d": 0,
+    "e": 0,
+    "total": 51
+   },
+   "Public Finance Act 1989": {
+    "a": 0,
+    "b": 1,
+    "c": 1,
+    "d": 1,
+    "e": 0,
+    "total": 3
+   },
+   "Resource Management Act 1991": {
+    "a": 26,
+    "b": 20,
+    "c": 2,
+    "d": 1,
+    "e": 9,
+    "total": 58
+   },
+   "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017": {
+    "a": 4,
+    "b": 2,
+    "c": 3,
+    "d": 0,
+    "e": 0,
+    "total": 9
+   },
+   "Te Ture Whenua Maori Act 1993": {
+    "a": 2,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "total": 2
+   },
+   "Te Ture mō Te Reo Māori 2016": {
+    "a": 0,
+    "b": 3,
+    "c": 6,
+    "d": 0,
+    "e": 0,
+    "total": 9
+   },
+   "Te Urewera Act 2014": {
+    "a": 10,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "total": 10
+   },
+   "Treaty of Waitangi Act 1975": {
+    "a": 1,
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "total": 1
+   }
+  },
+  "unverified_naming": {
+   "no title": 456,
+   "leg-title text": 248,
+   "citation words": 213,
+   "citation words: no manifest work": 29,
+   "no title (anaphor)": 17,
+   "leg-title text: no manifest work": 16,
+   "no title (other)": 13,
+   "history-link": 7,
+   "citation words: no year": 4
+  },
+  "named_work_status": {
+   "repealed": 422,
+   "revoked": 46
+  },
+  "counts_json_targets": {
+   "extref: repealed target": 4,
+   "intref: expired target": 7,
+   "intref: repealed target": 272
+  }
+ },
+ "problems": [],
+ "rows_file": "inactive-rows.jsonl.gz"
+}
