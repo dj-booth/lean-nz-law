@@ -188,7 +188,8 @@ class ChainTests(unittest.TestCase):
 
     def test_the_report_lists_the_rows_and_counts_them(self):
         lists = defect_lists([self.principal], self.corpus)
-        self.assertEqual(lists["amendment_chain_findings"], self.rows)
+        # The report's rows are the check's rows with their evidence label.
+        self.assertEqual(lists["amendment_chain_findings"], [{**row, "evidence": "mechanical"} for row in self.rows])
         self.assertEqual(lists["amendment_chains"]["chain_checks"]["findings"], 7)
         self.assertEqual(lists["summary"]["amendment_chain_findings_by_check"],
                          {"after-version": 1, "assent": 1, "commencement": 1, "deleted-unrecorded": 1,

@@ -5,6 +5,7 @@
       "deletion_notes_above": 0,
       "deletion_notes_not_read": 0,
       "deletion_status": "repealed",
+      "evidence": "mechanical",
       "holder_id": "DLM-H-7",
       "holder_path": "body:7",
       "holder_status": "repealed",
@@ -18,6 +19,7 @@
       "deletion_notes_above": 0,
       "deletion_notes_not_read": 0,
       "deletion_status": "repealed",
+      "evidence": "mechanical",
       "holder_id": "DLM-C-4",
       "holder_path": "body:4",
       "holder_status": "repealed",
@@ -163,8 +165,11 @@
   "dangling_refs": [
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-NOPE",
+      "lean_theorem": "dlmSynHost_int_dangling",
       "reason": "absent",
       "ref_index": 5,
       "scope": "internal",
@@ -175,8 +180,11 @@
     },
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-SCH1-9",
+      "lean_theorem": "dlmSynHost_int_dangling",
       "reason": "absent",
       "ref_index": 16,
       "scope": "internal",
@@ -188,9 +196,12 @@
     {
       "basis": "document-attribute",
       "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
       "holder": "DLM-SYN-OTHER",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-MISSING",
+      "lean_theorem": "dlmSynHost_ext_dangling",
       "reason": "absent-from-named-instrument",
       "ref_index": 10,
       "scope": "external",
@@ -207,6 +218,7 @@
     {
       "cascade": [],
       "ctx": "body",
+      "evidence": "mechanical",
       "ids": [
         "DLM-H-8",
         "DLM-H-8-DUP"
@@ -228,6 +240,7 @@
     {
       "basis": "document-attribute",
       "document": "DLM-NOT-IN-CORPUS",
+      "evidence": "mechanical",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "named_instrument": {
@@ -360,8 +373,11 @@
     {
       "basis": "id",
       "document": "DLM-SYN-REPEALED",
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-REPEALED",
+      "lean_theorem": "dlmSynHost_ext_repealed_instr",
       "reason": "repealed-instrument",
       "ref_index": 11,
       "scope": "external",
@@ -374,8 +390,11 @@
   "repealed_provision_refs": [
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-7",
+      "lean_theorem": "dlmSynHost_int_repealed",
       "reason": "repealed-provision",
       "ref_index": 7,
       "scope": "internal",
@@ -387,8 +406,11 @@
     {
       "basis": "id",
       "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-4",
+      "lean_theorem": "dlmSynHost_ext_repealed",
       "reason": "repealed-provision",
       "ref_index": 9,
       "scope": "external",
@@ -553,6 +575,36 @@
       "parallel-text": 0,
       "reused-after-repeal": 0,
       "unlabelled": 0
+    },
+    "evidence": {
+      "amendment_chain_findings": {
+        "mechanical": 2
+      },
+      "amendment_chains/format_variants": {},
+      "amendment_chains/undetermined": {},
+      "amendment_faults": {},
+      "dangling_refs": {
+        "proved": 3
+      },
+      "defined_term_faults": {},
+      "duplicate_ids": {},
+      "duplicate_labels": {
+        "mechanical": 1
+      },
+      "expired_provision_refs": {},
+      "external_unverified_refs": {
+        "mechanical": 1
+      },
+      "repealed_instrument_refs": {
+        "proved": 1
+      },
+      "repealed_provision_refs": {
+        "proved": 2
+      },
+      "shared_ids": {},
+      "subdivision_readings": {},
+      "subdivision_refs": {},
+      "type_mismatch_refs": {}
     },
     "expired_provision_refs": 0,
     "external_unverified_by_reason": {

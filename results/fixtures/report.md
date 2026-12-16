@@ -10,39 +10,43 @@ modules ask the kernel to check. An empty list is a pass for that check.
 ## Summary
 
 Each count is given over all host sites, and over live sites only: without the references
-that cite from inside a repealed or expired provision or schedule. The last column gives
+that cite from inside a repealed or expired provision or schedule. The fourth column gives
 what each count is out of, the same two ways. Per-instrument denominators (references by
 element, kind of site, non-host block and result; provisions by status; rows on each list)
-are in counts.json beside this report.
+are in counts.json beside this report. The last column gives each list's rows by evidence
+label: proved (each row names the theorem of its instrument's generated Lean check module that
+states it; the kernel checks the theorem when that module is built), mechanical (deterministic
+code, not a Lean claim) or reading-based (docs/EVIDENCE-LABELS.md). A list with no rows shows
+what its rows would be. Every row below ends with its label.
 
-| List | All host sites | Live sites only | Out of (all host sites / live sites only) |
-|---|---|---|---|
-| Dangling references | 3 | 3 | 12 / 12 host cross-references checked (intref, extref, leg-title) |
-| References to repealed provisions | 2 | 2 | 8 / 8 host cross-references that resolve to a target in a loaded instrument |
-| References to expired provisions | 0 | 0 | 8 / 8 host cross-references that resolve to a target in a loaded instrument |
-| References to repealed instruments | 1 | 1 | 3 / 3 host external references and Act citations that resolve in a loaded instrument |
-| Reference element type mismatches | 0 | 0 | 3 / 3 host external references and Act citations that resolve in a loaded instrument |
-| References on any list above, each counted once | 6 | 6 | 12 / 12 host cross-references checked (intref, extref, leg-title) |
-| References the loaded corpus cannot check (not findings) | 1 | 1 | 5 / 5 host external references and Act citations (extref, leg-title) |
-| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 | 0 |  |
-| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 | 1 |  |
-| &nbsp;&nbsp;of which: web address, not a legislation id | 0 | 0 |  |
-| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |  |
-| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |  |
-| Defined-term links that miss or reach a repealed or expired definition | 0 | 0 | 0 / 0 host defined-term links (term) |
-| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 | 0 / 0 designations below section level read from link text and looked up |
-| Amendment links that contradict their history note | 0 | 0 | 1 / 1 history-note amendment links checked |
-| Amendment-chain findings on history notes (descriptive) | 2 | — | 1 / — history notes on host provisions read; and 2 deleted host provisions checked for a note recording the deletion |
-| &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |  |
-| Duplicate provision labels | 1 | — | 23 / — host provisions read (prov, and subprov and label-para with a label) |
-| &nbsp;&nbsp;of which: live | 1 | — |  |
-| &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |  |
-| &nbsp;&nbsp;of which: all-repealed | 0 | — |  |
-| &nbsp;&nbsp;of which: parallel-text | 0 | — |  |
-| &nbsp;&nbsp;of which: alternatives | 0 | — |  |
-| &nbsp;&nbsp;of which: note-mark | 0 | — |  |
-| &nbsp;&nbsp;of which: unlabelled | 0 | — |  |
-| Duplicate ids | 0 | — | 33 / — elements with an id read |
+| List | All host sites | Live sites only | Out of (all host sites / live sites only) | Evidence |
+|---|---|---|---|---|
+| Dangling references | 3 | 3 | 12 / 12 host cross-references checked (intref, extref, leg-title) | proved 3 |
+| References to repealed provisions | 2 | 2 | 8 / 8 host cross-references that resolve to a target in a loaded instrument | proved 2 |
+| References to expired provisions | 0 | 0 | 8 / 8 host cross-references that resolve to a target in a loaded instrument | proved |
+| References to repealed instruments | 1 | 1 | 3 / 3 host external references and Act citations that resolve in a loaded instrument | proved 1 |
+| Reference element type mismatches | 0 | 0 | 3 / 3 host external references and Act citations that resolve in a loaded instrument | mechanical |
+| References on any list above, each counted once | 6 | 6 | 12 / 12 host cross-references checked (intref, extref, leg-title) |  |
+| References the loaded corpus cannot check (not findings) | 1 | 1 | 5 / 5 host external references and Act citations (extref, leg-title) | mechanical 1 |
+| &nbsp;&nbsp;of which: target id in an unloaded corpus instrument | 0 | 0 |  |  |
+| &nbsp;&nbsp;of which: target id nowhere in the corpus | 1 | 1 |  |  |
+| &nbsp;&nbsp;of which: web address, not a legislation id | 0 | 0 |  |  |
+| &nbsp;&nbsp;of which: target id is a host target of several instruments | 0 | 0 |  |  |
+| &nbsp;&nbsp;of which: nowhere, and no structure names the instrument (unresolved) | 0 | 0 |  |  |
+| Defined-term links that miss or reach a repealed or expired definition | 0 | 0 | 0 / 0 host defined-term links (term) | mechanical |
+| Designations below section level that are absent, repealed or expired (from link text) | 0 | 0 | 0 / 0 designations below section level read from link text and looked up | mechanical |
+| Amendment links that contradict their history note | 0 | 0 | 1 / 1 history-note amendment links checked | mechanical |
+| Amendment-chain findings on history notes (descriptive) | 2 | — | 1 / — history notes on host provisions read; and 2 deleted host provisions checked for a note recording the deletion | mechanical 2 |
+| &nbsp;&nbsp;of which: deleted-unrecorded | 2 | — |  |  |
+| Duplicate provision labels | 1 | — | 23 / — host provisions read (prov, and subprov and label-para with a label) | mechanical 1 |
+| &nbsp;&nbsp;of which: live | 1 | — |  |  |
+| &nbsp;&nbsp;of which: reused-after-repeal | 0 | — |  |  |
+| &nbsp;&nbsp;of which: all-repealed | 0 | — |  |  |
+| &nbsp;&nbsp;of which: parallel-text | 0 | — |  |  |
+| &nbsp;&nbsp;of which: alternatives | 0 | — |  |  |
+| &nbsp;&nbsp;of which: note-mark | 0 | — |  |  |
+| &nbsp;&nbsp;of which: unlabelled | 0 | — |  |  |
+| Duplicate ids | 0 | — | 33 / — elements with an id read | mechanical |
 
 Rows by reference kind: internal (`intref`), external (`extref`), act-citation (`leg-title`).
 Each cell: all host sites / live sites only.
@@ -126,9 +130,9 @@ Read alone, as if it were host text:
 
 The reference resolves to no provision, Part, schedule, heading or other structural element in host text. The reason says what the id is: absent (nothing in the corpus carries it), quoted or amending text, a non-target element such as a history note, or a target in another instrument (a direction mismatch).
 
-- `DLM-SYN-HOST` `body:6/1/a/ii` → `DLM-NOPE` (internal, absent)
-- `DLM-SYN-HOST` `sch1:2` → `DLM-H-SCH1-9` (internal, absent)
-- `DLM-SYN-HOST` `body:10` → `DLM-C-MISSING` in `DLM-SYN-OTHER` (external, absent-from-named-instrument)
+- `DLM-SYN-HOST` `body:6/1/a/ii` → `DLM-NOPE` (internal, absent) — proved (`dlmSynHost_int_dangling`)
+- `DLM-SYN-HOST` `sch1:2` → `DLM-H-SCH1-9` (internal, absent) — proved (`dlmSynHost_int_dangling`)
+- `DLM-SYN-HOST` `body:10` → `DLM-C-MISSING` in `DLM-SYN-OTHER` (external, absent-from-named-instrument) — proved (`dlmSynHost_ext_dangling`)
 
 ## Corpus
 
@@ -146,7 +150,7 @@ None.
 
 No corpus file carries the target id. Where a history note links the id with one instrument identifier, or a document attribute names one, the row names that instrument; the rest are unresolved. Most cite instruments outside the in-force corpus (repealed or revoked). Not checked, not dangling, and not a Lean claim.
 
-- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, target id nowhere in the corpus, named by document-attribute: DLM-NOT-IN-CORPUS)
+- `DLM-SYN-HOST` `body:10` → `DLM-GHOST` in `DLM-NOT-IN-CORPUS` (external, target id nowhere in the corpus, named by document-attribute: DLM-NOT-IN-CORPUS) — mechanical
 
 ## External references to an id that several instruments hold as a host target
 
@@ -162,8 +166,8 @@ None.
 
 ## References to repealed provisions
 
-- `DLM-SYN-HOST` `body:8` → `DLM-H-7` (internal, repealed-provision)
-- `DLM-SYN-HOST` `body:10` → `DLM-C-4` in `DLM-SYN-OTHER` (external, repealed-provision)
+- `DLM-SYN-HOST` `body:8` → `DLM-H-7` (internal, repealed-provision) — proved (`dlmSynHost_int_repealed`)
+- `DLM-SYN-HOST` `body:10` → `DLM-C-4` in `DLM-SYN-OTHER` (external, repealed-provision) — proved (`dlmSynHost_ext_repealed`)
 
 ## References to expired provisions
 
@@ -171,7 +175,7 @@ None.
 
 ## References to repealed instruments
 
-- `DLM-SYN-HOST` `body:10` → `DLM-P-3` in `DLM-SYN-REPEALED` (external, repealed-instrument)
+- `DLM-SYN-HOST` `body:10` → `DLM-P-3` in `DLM-SYN-REPEALED` (external, repealed-instrument) — proved (`dlmSynHost_ext_repealed_instr`)
 
 ## Reference element type mismatches
 
@@ -218,12 +222,12 @@ None.
 
 History notes checked for dates (a commencement date, not before the amending instrument's assent or signature), deletions (a deleted provision has a note recording it, and the converse) and versions (one provision's amendment dates are monotone, and none is after the version's as-at date). Descriptive: a date before assent is usually a retrospective provision. Report only: not Lean claims.
 
-- `DLM-SYN-HOST` `body:7` deleted-unrecorded (deletion status repealed, notes above 0)
-- `DLM-SYN-OTHER` `body:4` deleted-unrecorded (deletion status repealed, notes above 0)
+- `DLM-SYN-HOST` `body:7` deleted-unrecorded (deletion status repealed, notes above 0) — mechanical
+- `DLM-SYN-OTHER` `body:4` deleted-unrecorded (deletion status repealed, notes above 0) — mechanical
 
 ## Duplicate provision labels
 
-- `DLM-SYN-HOST` context `body`, `en-NZ` path `8`: `DLM-H-8`, `DLM-H-8-DUP` — live
+- `DLM-SYN-HOST` context `body`, `en-NZ` path `8`: `DLM-H-8`, `DLM-H-8-DUP` — live — mechanical
 
 ## Amendment chains
 

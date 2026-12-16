@@ -244,6 +244,8 @@ class ToolTests(unittest.TestCase):
         self.assertEqual((section["instruments"], section["instruments_in_parity_results"], section["pairs"]), (1, 2, 5))
         self.assertEqual(section["lean_claims"]["same structure"], 2)
         self.assertEqual(len(section["findings"]), 3)
+        # Astra's records and label differences: mechanical, not Lean claims.
+        self.assertEqual({row["evidence"] for row in section["findings"]}, {"mechanical"})
         self.assertEqual(section["undetermined"], [])
         none = parity_section(result, [{"id": "DLM-SYN-OTHER"}])
         self.assertEqual((none["instruments"], none["pairs"], none["findings"]), (0, 0, []))
@@ -266,7 +268,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("| same structure | 1 | 1 | 1 | 0 | 2 |", lines)
         self.assertIn("| differences in other classes only | 1 | 0 | 0 | 0 | 1 |", lines)
         self.assertIn("| numbered-structure differences | 0 | 0 | 0 | 1 | 0 |", lines)
-        self.assertIn("headings at `/` (Astra): Māori [[0, \"crosshead\"]], English []", lines)
+        self.assertIn("headings at `/` (Astra): Māori [[0, \"crosshead\"]], English [] — mechanical", lines)
         self.assertIn("first difference at label 2: Māori subprov “1” at depth 1, English subprov “2” at depth 1",
                       lines)
 

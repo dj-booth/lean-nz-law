@@ -32,6 +32,8 @@ from nzlaw.chains import chain_checks
 from nzlaw.cite import fold, match_title
 from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
 from nzlaw.counts import InstrumentCounts, denominators
+from nzlaw.evidence import all_mechanical, by_evidence, mechanical, proved, row_lists
+from nzlaw.evidence import problems as evidence_problems
 from nzlaw.instruments import in_id_order
 from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative
 from nzlaw.subdiv import SubdivisionCheck
@@ -962,12 +964,13 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                     row["holder"] = miss["instrument"]
                     if miss.get("work_id"):
                         row["holder_work_id"] = miss["work_id"]
-                dangling.append(row)
+                # Every host intref is a Lean claim on its own instrument.
+                dangling.append(proved(row, "int_dangling", ref["target"]))
                 continue
             if ref["status"] == "repealed":
-                repealed_provs.append({**base, "reason": "repealed-provision"})
+                repealed_provs.append(proved({**base, "reason": "repealed-provision"}, "int_repealed", ref["target"]))
             elif ref["status"] == "expired":
-                expired_provs.append({**base, "reason": "expired-provision"})
+                expired_provs.append(proved({**base, "reason": "expired-provision"}, "int_expired", ref["target"]))
         for ref in resolved["term_refs"]:
             if ref["status"] in {"live", "not-in-force"}:
                 continue
@@ -980,22 +983,23 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                     row["holders"] = ref["holders"]
             else:
                 row = {**base, "reason": f"{ref['status']} definition", "target_kind": ref["kind"]}
-            term_faults.append(row)
+            term_faults.append(mechanical(row))
         for ref in resolved["ext_refs"]:
             scope = "act-citation" if ref.get("kind") == "leg-title" else "external"
             base = _row(ident, title, ref["site"], scope, ref["href"], ref["document"], ref)
             if ref["shape"] == "empty":
-                dangling.append({**base, "reason": "empty-href"})
+                # No instrument is attributed, so not a Lean claim.
+                dangling.append(mechanical({**base, "reason": "empty-href"}))
                 continue
             if ref["basis"] == "web-address":
-                unverified.append({**base, "reason": WEB_LINK})
+                unverified.append(mechanical({**base, "reason": WEB_LINK}))
                 continue
             if ref["basis"] == "clash":
-                unverified.append({**base, "reason": HOST_CLASH, "holders": ref["copies"]})
+                unverified.append(mechanical({**base, "reason": HOST_CLASH, "holders": ref["copies"]}))
                 continue
             if ref["basis"] == "corpus":
                 copy = ref["corpus_copy"]
-                unverified.append(
+                unverified.append(mechanical(
                     {
                         **base,
                         "reason": IN_UNLOADED_INSTRUMENT,
@@ -1004,7 +1008,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                         "holder_title": copy.get("title"),
                         "holder_element": {key: copy.get(key) for key in ("kind", "class", "status")},
                     }
-                )
+                ))
                 continue
             if ref["basis"] == "none" and pco and ref["shape"] != "pco-id" and corpus is not None:
                 # Nowhere in the whole corpus, and not shaped like a PCO id.
@@ -1013,7 +1017,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                 # DLM/LMS-shaped: the Criminal Proceeds (Recovery) Act 2009's
                 # root id is BILL-SCDRAFT-7242, which the Crimes Act and the
                 # Companies Act cite correctly. Such a row is then unverified.
-                dangling.append({**base, "reason": "malformed-href"})
+                dangling.append(mechanical({**base, "reason": "malformed-href"}))
                 continue
             if ref["basis"] in {"none", "document-attribute", "cited-root"} and ref["instr_status"] == "absent":
                 # The id is nowhere in the corpus. Name its instrument from
@@ -1033,26 +1037,33 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
                     row["unresolved"] = True
                 if pco and ref["shape"] != "pco-id":
                     row["id_shape"] = ref["shape"]
-                unverified.append(row)
+                unverified.append(mechanical(row))
                 continue
+            # From here the reference is attributed to a loaded instrument,
+            # so it is a Lean ExtRef claim (``lean_ext_refs``).
+            lean_target = prov_key(ref["instr_target"], ref["href"])
             if ref["prov_status"] == "absent":
                 reason = miss_reason(ref["miss"]) if ref["miss"] else ABSENT_FROM_NAMED
-                dangling.append({**base, "reason": reason, "holder": ref["instr_target"]})
+                row = {**base, "reason": reason, "holder": ref["instr_target"]}
+                dangling.append(proved(row, "ext_dangling", lean_target) if ref["instr_status"] != "absent"
+                                else mechanical(row))
                 continue
             if scope == "act-citation":
                 # An Act citation names a whole instrument: its href should
                 # be the instrument's root id. Citing its own instrument is
                 # normal ("This Act is the Companies Act 1993").
                 if ref["href"] != ref["instr_target"]:
-                    mismatches.append({**base, "reason": ACT_CITATION_NOT_ROOT.format(kind=ref["target_kind"])})
+                    mismatches.append(mechanical(
+                        {**base, "reason": ACT_CITATION_NOT_ROOT.format(kind=ref["target_kind"])}))
             elif ref["basis"] == "id" and ref["instr_target"] == ident:
-                mismatches.append({**base, "reason": EXTREF_OWN_INSTRUMENT})
+                mismatches.append(mechanical({**base, "reason": EXTREF_OWN_INSTRUMENT}))
             if ref["prov_status"] == "repealed":
-                repealed_provs.append({**base, "reason": "repealed-provision"})
+                repealed_provs.append(proved({**base, "reason": "repealed-provision"}, "ext_repealed", lean_target))
             if ref["prov_status"] == "expired":
-                expired_provs.append({**base, "reason": "expired-provision"})
+                expired_provs.append(proved({**base, "reason": "expired-provision"}, "ext_expired", lean_target))
             if ref["instr_status"] == "repealed":
-                repealed_instrs.append({**base, "reason": "repealed-instrument"})
+                repealed_instrs.append(proved({**base, "reason": "repealed-instrument"}, "ext_repealed_instr",
+                                              ref["instr_target"]))
         tally.add(instrument, resolved, dangling[first_dangling:], unverified[first_unverified:])
     subdivision_lists = subdivisions.finish(instruments)
     history_outcomes: dict[str, dict[str, int]] = {}
@@ -1061,6 +1072,11 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     # versions (AUDIT-5 item 6; ``nzlaw.chains``).
     chain_findings, chain_summary = chain_checks(instruments, corpus)
     amendment_summary["chain_checks"] = chain_summary
+    # Report only, not Lean claims (``nzlaw.evidence``); the subdivision rows
+    # carry their label already.
+    for name in ("format_variants", "undetermined"):
+        if name in amendment_summary:
+            amendment_summary[name] = all_mechanical(amendment_summary[name])
     lists = {
         "dangling_refs": dangling,
         "external_unverified_refs": unverified,
@@ -1070,14 +1086,18 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
         "type_mismatch_refs": mismatches,
         "defined_term_faults": term_faults,
         **subdivision_lists,
-        "amendment_faults": amendment_faults,
+        "amendment_faults": all_mechanical(amendment_faults),
         "amendment_chains": amendment_summary,
-        "amendment_chain_findings": chain_findings,
-        "duplicate_labels": duplicate_labels(instruments),
-        "duplicate_ids": duplicate_ids(instruments),
-        "shared_ids": index.shared_ids(),
+        "amendment_chain_findings": all_mechanical(chain_findings),
+        "duplicate_labels": all_mechanical(duplicate_labels(instruments)),
+        "duplicate_ids": all_mechanical(duplicate_ids(instruments)),
+        "shared_ids": all_mechanical(index.shared_ids()),
     }
+    unlabelled = evidence_problems(lists)
+    if unlabelled:
+        raise ValueError("report rows without an evidence label: " + "; ".join(unlabelled[:5]))
     lists["summary"] = summary(lists)
+    lists["summary"]["evidence"] = {path: by_evidence(rows) for path, rows in row_lists(lists)}
     lists["reference_counts"] = reference_counts(instruments)
     lists["provision_counts"] = provision_counts(instruments)
     lists["counts"] = tally.finish(lists, history_outcomes)

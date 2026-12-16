@@ -60,6 +60,13 @@ The report holds the instruments compressed and reads them one at a time (`tools
 
 Every count in the report's summary is printed with what it is out of, over all host sites and over live sites only (`summary.denominators`). `counts.json`, written beside the report, gives the denominators for each loaded instrument: its references by element (`intref`, `extref`, `leg-title`, `term`, `amending-provision` and the rest), host and non-host; its host references by the kind of site that holds them (a labelled provision, a table cell, a schedule's empowering provision, a heading, the title or preamble, and so on); its non-host references by the block that makes them non-host (history notes, compare notes, amendment schedules, quoted or amending text and the rest, with the elements and attributes that open each); what each checked reference came to (live, not-in-force, repealed or expired target, dangling, unverified; each history link by the amendment check's outcome); its provisions by status; and its rows on each list. These are mechanical counts, not Lean claims. `tools/verify/recount.py`, Astra's independent reader, reads its element counts against the raw XML.
 
+Every row the report lists carries an evidence label ([docs/EVIDENCE-LABELS.md](docs/EVIDENCE-LABELS.md)):
+- `proved`: the row is an entry of a fault list that a theorem of its instrument's generated check module states, such as `dlmSynHost_int_dangling`. The row names the theorem, and the kernel checks it when that module is built. This covers dangling references, references to repealed or expired provisions, and references to repealed instruments.
+- `mechanical`: deterministic code, not a Lean claim.
+- `reading-based`: depends on reading the words. It is used for hand-check verdicts only, never for report rows.
+
+The Markdown report ends each row with its label, and its summary gives each list's rows by label. The report refuses to write a row without one.
+
 A corpus run is fail-closed. A file with markup the parser has not been checked against (an element or attribute name outside its vocabulary, an unseen value of an attribute it reads, a link on an element it does not read, link metadata it cannot classify) is refused, not guessed at. The run keeps going, writes every refused file with all its reasons (element and attribute names, nearest id) to a refusal list beside the output directory, and exits 2 if any file was refused. On the 8,890-file corpus it reads all 8,890 files and refuses none (`results/corpus/refusals.json`; the vocabulary decisions are in `docs/DESIGN.md`):
 
 ```sh

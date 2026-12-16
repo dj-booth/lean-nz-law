@@ -2,8 +2,11 @@
   "dangling_refs": [
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-NOPE",
+      "lean_theorem": "dlmSynHost_int_dangling",
       "reason": "absent",
       "ref_index": 5,
       "scope": "internal",
@@ -14,8 +17,11 @@
     },
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-SCH1-9",
+      "lean_theorem": "dlmSynHost_int_dangling",
       "reason": "absent",
       "ref_index": 16,
       "scope": "internal",
@@ -27,9 +33,12 @@
     {
       "basis": "document-attribute",
       "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
       "holder": "DLM-SYN-OTHER",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-MISSING",
+      "lean_theorem": "dlmSynHost_ext_dangling",
       "reason": "absent-from-named-instrument",
       "ref_index": 10,
       "scope": "external",
@@ -43,6 +52,7 @@
     {
       "cascade": [],
       "ctx": "body",
+      "evidence": "mechanical",
       "ids": [
         "DLM-H-8",
         "DLM-H-8-DUP"
@@ -71,6 +81,7 @@
     {
       "basis": "document-attribute",
       "document": "DLM-NOT-IN-CORPUS",
+      "evidence": "mechanical",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
       "named_instrument": {
@@ -128,8 +139,11 @@
     {
       "basis": "id",
       "document": "DLM-SYN-REPEALED",
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-REPEALED",
+      "lean_theorem": "dlmSynHost_ext_repealed_instr",
       "reason": "repealed-instrument",
       "ref_index": 11,
       "scope": "external",
@@ -142,8 +156,11 @@
   "repealed_provision_refs": [
     {
       "document": null,
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-7",
+      "lean_theorem": "dlmSynHost_int_repealed",
       "reason": "repealed-provision",
       "ref_index": 7,
       "scope": "internal",
@@ -155,8 +172,11 @@
     {
       "basis": "id",
       "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
       "instrument_id": "DLM-SYN-HOST",
       "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-4",
+      "lean_theorem": "dlmSynHost_ext_repealed",
       "reason": "repealed-provision",
       "ref_index": 9,
       "scope": "external",

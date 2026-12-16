@@ -23,6 +23,8 @@ from pathlib import Path
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER, MIXED_NOTE, SCHEMA_VERSION, SYNTHETIC_NOTE
 from nzlaw.counts import dumps as dump_counts
+from nzlaw.evidence import LIST_EVIDENCE, PROVED, all_mechanical, by_evidence
+from nzlaw.evidence import problems as evidence_problems
 from nzlaw.faults import (
     HOST_CLASH,
     IN_UNLOADED_INSTRUMENT,
@@ -94,9 +96,11 @@ def parity_section(parity: dict | None, instruments: list[dict]) -> dict:
                    "records": sum(r.get("category") == name for r in findings)}
             for name in classes
         },
-        "undetermined": [{"work_id": e["work_id"], "title": e["title"]} for e in entries
-                         if e["outcome"] == "undetermined"],
-        "findings": findings,
+        # Astra's records and the label comparison: mechanical, not Lean
+        # claims (the pairs whose labels match are; ``lean_claims``).
+        "undetermined": all_mechanical([{"work_id": e["work_id"], "title": e["title"]} for e in entries
+                                        if e["outcome"] == "undetermined"]),
+        "findings": all_mechanical(findings),
     }
 
 
@@ -131,6 +135,8 @@ def build_report(instruments: list[dict], corpus=None, parity: dict | None = Non
         faults["summary"]["denominators"]["te_reo_parity_findings"] = {
             "of": "Māori and English run pairs compared", "all": te_reo["pairs"], "live_sites": None,
         }
+        for name in ("findings", "undetermined"):
+            faults["summary"]["evidence"][f"te_reo_parity/{name}"] = by_evidence(te_reo[name])
     header = {
         "schema_version": SCHEMA_VERSION,
         "classification": classification,
@@ -140,14 +146,18 @@ def build_report(instruments: list[dict], corpus=None, parity: dict | None = Non
     }
     # The per-instrument denominators go to counts.json (``write_report``).
     counts = {**faults.pop("counts"), **header}
-    return {
+    report = {
         **header,
         "kind": "defect-report",
         **faults,
         "amendment_chains": {**faults["amendment_chains"], "todo": AMENDMENT_TODO},
         "te_reo_parity": te_reo,
-        "counts": counts,
     }
+    # Every row carries its evidence label (backlog B3): fail closed.
+    unlabelled = evidence_problems(report)
+    if unlabelled:
+        raise ValueError("report rows without an evidence label: " + "; ".join(unlabelled[:5]))
+    return {**report, "counts": counts}
 
 
 def render_markdown(report: dict) -> str:
@@ -288,7 +298,7 @@ def render_markdown(report: dict) -> str:
             outcome_lines.append(
                 f"- Undetermined: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: the note names "
                 f"{row['note_identifier']}; the id's copy ({row['holder_kind']}) is in {row['holder_work_id']}, "
-                "in markup the parser refuses."
+                f"in markup the parser refuses.{_label(row)}"
             )
         if chains.get("undetermined"):
             outcome_lines.append("")
@@ -296,7 +306,7 @@ def render_markdown(report: dict) -> str:
             outcome_lines.append(
                 f"- Format variant, not a fault: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: "
                 f"the note gives {row['note_identifier']} in Act form; the target is in {row['holder_work_id']}, "
-                "the secondary legislation of that year and number."
+                f"the secondary legislation of that year and number.{_label(row)}"
             )
         if chains.get("format_variants"):
             outcome_lines.append("")
@@ -368,12 +378,12 @@ def _parity_lines(section: dict) -> list[str]:
     lines += [f"| {name.replace('_', ' ')} | {value['instruments']} | {value['records']} |"
               for name, value in section["astra_classes"].items()]
     lines.append("")
-    lines += [f"- Undetermined (Astra finds no pair): `{row['work_id']}` {row['title']}."
+    lines += [f"- Undetermined (Astra finds no pair): `{row['work_id']}` {row['title']}.{_label(row)}"
               for row in section["undetermined"]]
     if section["undetermined"]:
         lines.append("")
     lines += ["Findings:", ""]
-    lines += [f"- {_parity_line(row)}" for row in section["findings"]] or ["None."]
+    lines += [f"- {_parity_line(row)}{_label(row)}" for row in section["findings"]] or ["None."]
     lines.append("")
     return lines
 
@@ -420,6 +430,8 @@ SUMMARY_ROWS = (
 
 
 SITE_STATUSES = ("live", "repealed", "expired", "not-in-force")
+# Summary keys whose rows are a list inside a section (``nzlaw.evidence``).
+EVIDENCE_PATHS = {"te_reo_parity_findings": "te_reo_parity/findings"}
 
 # The unverified external references, one section per reason (AUDIT-3 item 2a).
 UNVERIFIED_SECTIONS = (
@@ -479,31 +491,46 @@ def _summary(counts: dict) -> list[str]:
     # their kinds say which are live.
     live = counts.get("live_sites", {})
     denominators = counts.get("denominators", {})
+    evidence = counts.get("evidence", {})
 
     def dash(number) -> str:
         return "—" if number is None else str(number)
 
-    def both(label: str, number: int, live_number, key: str | None = None) -> str:
+    def label_cell(key: str | None) -> str:
+        # The rows by evidence label; a list with no rows shows what its
+        # rows would be. Rows "of which" belong to the list above them.
+        if key is None:
+            return ""
+        found = evidence.get(EVIDENCE_PATHS.get(key, key))
+        if found:
+            return ", ".join(f"{name} {number}" for name, number in found.items())
+        return LIST_EVIDENCE.get(key, "")
+
+    def both(label: str, number: int, live_number, key: str | None = None, list_key: str | None = None) -> str:
         out_of = denominators.get(key)
         cell = f"{out_of['all']} / {dash(out_of['live_sites'])} {out_of['of']}" if out_of else ""
-        return f"| {label} | {number} | {dash(live_number)} | {cell} |"
+        return f"| {label} | {number} | {dash(live_number)} | {cell} | {label_cell(list_key)} |"
 
     lines = [
         "## Summary",
         "",
         "Each count is given over all host sites, and over live sites only: without the references",
-        "that cite from inside a repealed or expired provision or schedule. The last column gives",
+        "that cite from inside a repealed or expired provision or schedule. The fourth column gives",
         "what each count is out of, the same two ways. Per-instrument denominators (references by",
         "element, kind of site, non-host block and result; provisions by status; rows on each list)",
-        f"are in {COUNTS_FILE} beside this report.",
+        f"are in {COUNTS_FILE} beside this report. The last column gives each list's rows by evidence",
+        "label: proved (each row names the theorem of its instrument's generated Lean check module that",
+        "states it; the kernel checks the theorem when that module is built), mechanical (deterministic",
+        "code, not a Lean claim) or reading-based (docs/EVIDENCE-LABELS.md). A list with no rows shows",
+        "what its rows would be. Every row below ends with its label.",
         "",
-        "| List | All host sites | Live sites only | Out of (all host sites / live sites only) |",
-        "|---|---|---|---|",
+        "| List | All host sites | Live sites only | Out of (all host sites / live sites only) | Evidence |",
+        "|---|---|---|---|---|",
     ]
     for key, label in SUMMARY_ROWS:
         if key not in counts:
             continue
-        lines.append(both(label, counts[key], live.get(key), key))
+        lines.append(both(label, counts[key], live.get(key), key, key))
         if key == "external_unverified_refs" and "external_unverified_by_reason" in counts:
             live_reasons = live.get("external_unverified_by_reason", {})
             for reason, number in counts["external_unverified_by_reason"].items():
@@ -695,9 +722,10 @@ def _subdivision_lines(report: dict) -> list[str]:
     if counts.get("not_looked_up"):
         lines += [f"Not looked up (no label tree for the target): {counts['not_looked_up']}.", ""]
     lines += [f"Findings: {counts['findings']} designations in {counts['references_with_findings']} references.", ""]
-    lines += [f"- {_subdivision_line(row)}" for row in report.get("subdivision_refs", [])] or ["None."]
+    lines += [f"- {_subdivision_line(row)}{_label(row)}" for row in report.get("subdivision_refs", [])] or ["None."]
     lines += ["", "### Read with a missing or implicit subsection", "", SUBDIVISION_READINGS_NOTE, ""]
-    lines += [f"- {_subdivision_line(row)}" for row in report.get("subdivision_readings", [])] or ["None."]
+    lines += ([f"- {_subdivision_line(row)}{_label(row)}" for row in report.get("subdivision_readings", [])]
+              or ["None."])
     lines.append("")
     return lines
 
@@ -723,9 +751,18 @@ def _section(title: str, rows: list[dict], render, note: str | None = None) -> l
         lines.append("")
         return lines
     for row in rows:
-        lines.append(f"- {render(row)}")
+        lines.append(f"- {render(row)}{_label(row)}")
     lines.append("")
     return lines
+
+
+def _label(row: dict) -> str:
+    """The row's evidence label (``nzlaw.evidence``), printed after it: the
+    theorem for a proved row."""
+
+    if row["evidence"] == PROVED:
+        return f" — proved (`{row['lean_theorem']}`)"
+    return f" — {row['evidence']}"
 
 
 def _ref_line(row: dict) -> str:

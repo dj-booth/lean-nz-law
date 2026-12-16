@@ -40,10 +40,12 @@ the single module does. The statements the kernel checks are the same.
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 from nzlaw import DISCLAIMER, MIXED_NOTE, SYNTHETIC_NOTE
+# Module and theorem names live with the evidence labels, which name the
+# theorem behind each proved report row; re-exported here for callers.
+from nzlaw.evidence import def_name, module_name  # noqa: F401
 from nzlaw.faults import CorpusIndex, host_targets, lean_ext_refs, lean_faults, resolve_instrument
 
 PROV_LEAN = {
@@ -100,18 +102,6 @@ def load_instruments(directory: Path) -> list[dict]:
         documents.append(json.loads(path.read_text(encoding="utf-8")))
     documents.sort(key=lambda item: item["id"])
     return documents
-
-
-def module_name(instr_id: str) -> str:
-    parts = re.findall(r"[A-Za-z0-9]+", instr_id)
-    name = "".join(part[:1].upper() + part[1:].lower() for part in parts) or "Instr"
-    if name[0].isdigit():
-        name = "N" + name
-    return name
-
-
-def def_name(module: str) -> str:
-    return module[:1].lower() + module[1:]
 
 
 def lean_string(value: str) -> str:
