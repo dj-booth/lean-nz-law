@@ -1,0 +1,2990 @@
+{
+ "kind": "djcopp-overlap",
+ "note": "Structural check of published text, not legal advice; not an official version.",
+ "djcopp_commit": "2b7a123eef158fb63cdbdb5b3d14e1a468868d43",
+ "faults": 85,
+ "by_basis": {
+  "reading": 66,
+  "proved": 8,
+  "mechanical": 11
+ },
+ "quote": {
+  "verbatim": 76,
+  "verbatim without U+FEFF": 5,
+  "in order across elements": 4
+ },
+ "faults_with_our_rows_at_anchor": 20,
+ "our_findings_in_their_instruments": {
+  "amendment_chain_findings": 1,
+  "dangling_refs": 1,
+  "duplicate_labels": 38,
+  "external_unverified_refs": 17,
+  "references_with_findings": 47,
+  "repealed_provision_refs": 44,
+  "subdivision_refs": 6,
+  "type_mismatch_refs": 2
+ },
+ "instruments": [
+  {
+   "key": "era",
+   "id": "DLM58316",
+   "title": "Employment Relations Act 2000",
+   "our_file": "act_public_2000_24_en_2026-07-10.xml",
+   "their_as_at": "2026-07-10",
+   "our_as_at": "2026-07-10",
+   "host_cross_references": 1374,
+   "findings": {
+    "dangling_refs": 1,
+    "duplicate_labels": 26,
+    "external_unverified_refs": 10,
+    "references_with_findings": 40,
+    "repealed_provision_refs": 39,
+    "subdivision_refs": 3
+   },
+   "rows": [
+    {
+     "list": "dangling_refs",
+     "site": "sch1AA:2/4",
+     "site_status": "live",
+     "target_id": "DLM5160239",
+     "text": "sections 22 to 30",
+     "reason": "direction mismatch: intref target is in another loaded instrument",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:82AA/a",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "section 95A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:82AA/b/i",
+     "site_status": "live",
+     "target_id": "DLM6406652",
+     "text": "section 95C(1) and (2)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:82AA/b/ii",
+     "site_status": "live",
+     "target_id": "DLM6406652",
+     "text": "section 95C(3)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95A/3",
+     "site_status": "live",
+     "target_id": "DLM6406644",
+     "text": "section 95B",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95A/4",
+     "site_status": "live",
+     "target_id": "DLM6406652",
+     "text": "section 95C",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95A/5/a",
+     "site_status": "live",
+     "target_id": "DLM6406652",
+     "text": "section 95C",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95D/2",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "sections 95A to 95C",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95E/2",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "section 95A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95F/1",
+     "site_status": "live",
+     "target_id": "DLM6408440",
+     "text": "section 95E",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95F/1/a",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "section 95A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95F/1/b",
+     "site_status": "live",
+     "target_id": "DLM6406652",
+     "text": "section 95C(1) and (2)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95F/1/b",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "section 95A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95G/1/b",
+     "site_status": "live",
+     "target_id": "DLM6406666",
+     "text": "section 95F",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95G/3/a",
+     "site_status": "live",
+     "target_id": "DLM6408440",
+     "text": "section 95E",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95G/3/b/i",
+     "site_status": "live",
+     "target_id": "DLM6406666",
+     "text": "section 95F",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95G/3/b/ii",
+     "site_status": "live",
+     "target_id": "DLM6406666",
+     "text": "section 95F",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:95G/4/b",
+     "site_status": "live",
+     "target_id": "DLM6406666",
+     "text": "section 95F",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:2/9",
+     "site_status": "live",
+     "target_id": "DLM6406644",
+     "text": "section 95B",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:2/11",
+     "site_status": "live",
+     "target_id": "DLM61482",
+     "text": "section 237A(3)(a)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:3/7",
+     "site_status": "live",
+     "target_id": "DLM61467",
+     "text": "Section 234",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:7",
+     "site_status": "live",
+     "target_id": "DLM6400834",
+     "text": "Sections 44B(3)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:7",
+     "site_status": "live",
+     "target_id": "DLM6408324",
+     "text": "44C",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:8/1/a",
+     "site_status": "live",
+     "target_id": "DLM6400851",
+     "text": "section 50K(3) or (4)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:8/1/a",
+     "site_status": "live",
+     "target_id": "DLM6400849",
+     "text": "50KA(2)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:8/1/b",
+     "site_status": "live",
+     "target_id": "DLM6400849",
+     "text": "section 50KA(5)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:8/2",
+     "site_status": "live",
+     "target_id": "DLM6400851",
+     "text": "section 50K(3)",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:8/3",
+     "site_status": "live",
+     "target_id": "DLM6400851",
+     "text": "section 50K",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:12/1",
+     "site_status": "live",
+     "target_id": "DLM6406644",
+     "text": "section 95B",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:12/2",
+     "site_status": "live",
+     "target_id": "DLM6406666",
+     "text": "Sections 95F to 95H",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:17",
+     "site_status": "live",
+     "target_id": "LMS606874",
+     "text": "Clause 3",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:18/1",
+     "site_status": "live",
+     "target_id": "LMS606847",
+     "text": "Section 238A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:18/1",
+     "site_status": "live",
+     "target_id": "LMS606875",
+     "text": "Schedule 3A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1AA:23/2",
+     "site_status": "live",
+     "target_id": "DLM6408433",
+     "text": "Section 95A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch3A#empowering-prov",
+     "site_status": "repealed",
+     "target_id": "LMS606847",
+     "text": "s 238A",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158958",
+     "text": "clauses 5",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158960",
+     "text": "6",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106182",
+     "text": "clauses 18",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106184",
+     "text": "19",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106188",
+     "text": "21",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:13/2/a",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:13/3",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:14/1/b",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434002",
+     "text": "sections 83",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434007",
+     "text": "83A",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434013",
+     "text": "83B",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:150A/3/a",
+     "site_status": "live",
+     "target_id": "DLM71806",
+     "text": "Legal Services Act 2000",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:239",
+     "site_status": "live",
+     "target_id": "DLM323020",
+     "text": "Act(s)",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "sch1AA:18/1",
+     "site_status": "live",
+     "target_id": "LMS344121",
+     "text": "COVID-19 Public Health Response Act 2020",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "sch4#schedule.misc",
+     "site_status": "live",
+     "target_id": "DLM323020",
+     "text": "Act(s)",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "subdivision_refs",
+     "site": "sch1AA:7",
+     "site_status": "live",
+     "target_id": "DLM59114",
+     "text": "53(2A)",
+     "designation": "(2A)",
+     "outcome": "present",
+     "subdivision_status": "repealed",
+     "scope": "internal"
+    },
+    {
+     "list": "subdivision_refs",
+     "site": "sch1AA:8/2",
+     "site_status": "live",
+     "target_id": "DLM59114",
+     "text": "Sections 53(4)",
+     "designation": "(4)",
+     "outcome": "present",
+     "subdivision_status": "repealed",
+     "scope": "internal"
+    },
+    {
+     "list": "subdivision_refs",
+     "site": "sch1AA:8/2",
+     "site_status": "live",
+     "target_id": "DLM60939",
+     "text": "161(1)(cba)",
+     "designation": "(1)(cba)",
+     "outcome": "present",
+     "subdivision_status": "repealed",
+     "scope": "internal"
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "6/1/d",
+     "scope": "6/1/d",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "6/7",
+     "scope": "6/7",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "21/5",
+     "scope": "21/5",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "31/aa",
+     "scope": "31/unnumbered:16/aa",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "32/1/ca",
+     "scope": "32/1/ca",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "54/3/a/ii",
+     "scope": "54/3/a/ii",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "all-repealed",
+     "ctx": "body",
+     "path": "63",
+     "scope": "63",
+     "statuses": [
+      "repealed",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "all-repealed",
+     "ctx": "body",
+     "path": "63A/1/c",
+     "scope": "63A/1/c",
+     "statuses": [
+      "repealed",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "all-repealed",
+     "ctx": "body",
+     "path": "63A/1/d",
+     "scope": "63A/1/d",
+     "statuses": [
+      "repealed",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "63A/6",
+     "scope": "63A/6",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "80/bb",
+     "scope": "80/unnumbered:70/bb",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95A",
+     "scope": "95A",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95B",
+     "scope": "95B",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95C",
+     "scope": "95C",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95D",
+     "scope": "95D",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95E",
+     "scope": "95E",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95F",
+     "scope": "95F",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "95G",
+     "scope": "95G",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "100/1/c",
+     "scope": "100/1/c",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "100/2/c",
+     "scope": "100/2/c",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "100/4",
+     "scope": "100/4",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "100/5",
+     "scope": "100/5",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "107/2",
+     "scope": "107/2",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "137/1/a/xi",
+     "scope": "137/1/a/xi",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "161/1/la",
+     "scope": "161/1/la",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "237A",
+     "scope": "237A",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ha",
+   "id": "DLM236386",
+   "title": "Holidays Act 2003",
+   "our_file": "act_public_2003_129_en_2023-12-20.xml",
+   "their_as_at": "2023-12-20",
+   "our_as_at": "2023-12-20",
+   "host_cross_references": 259,
+   "findings": {
+    "references_with_findings": 3,
+    "repealed_provision_refs": 3
+   },
+   "rows": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:2/1",
+     "site_status": "live",
+     "target_id": "DLM237115",
+     "text": "Subpart 2",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:2/1",
+     "site_status": "live",
+     "target_id": "DLM237503",
+     "text": "Schedule 1",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "sch1#empowering-prov",
+     "site_status": "repealed",
+     "target_id": "DLM237117",
+     "text": "s 42",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "key": "mwa",
+   "id": "DLM74092",
+   "title": "Minimum Wage Act 1983",
+   "our_file": "act_public_1983_115_en_2023-12-20.xml",
+   "their_as_at": "2023-12-20",
+   "our_as_at": "2023-12-20",
+   "host_cross_references": 41,
+   "findings": {
+    "external_unverified_refs": 1
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:4A/6",
+     "site_status": "live",
+     "target_id": "DLM359106",
+     "text": "Social Security Act 1964",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "key": "wpa",
+   "id": "DLM74807",
+   "title": "Wages Protection Act 1983",
+   "our_file": "act_public_1983_143_en_2025-11-27.xml",
+   "their_as_at": "2025-11-27",
+   "our_as_at": "2025-11-27",
+   "host_cross_references": 32,
+   "findings": {
+    "duplicate_labels": 1
+   },
+   "rows": [
+    {
+     "list": "duplicate_labels",
+     "kind": "reused-after-repeal",
+     "ctx": "body",
+     "path": "6/3/ba",
+     "scope": "6/3/ba",
+     "statuses": [
+      "live",
+      "repealed"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "plepa",
+   "id": "DLM120103",
+   "title": "Parental Leave and Employment Protection Act 1987",
+   "our_file": "act_public_1987_129_en_2026-07-01.xml",
+   "their_as_at": "2026-07-01",
+   "our_as_at": "2026-07-01",
+   "host_cross_references": 317,
+   "findings": {
+    "amendment_chain_findings": 1,
+    "references_with_findings": 3,
+    "repealed_provision_refs": 2,
+    "subdivision_refs": 1,
+    "type_mismatch_refs": 1
+   },
+   "rows": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:76/2",
+     "site_status": "live",
+     "target_id": "DLM120494",
+     "text": "section 18",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:76/2",
+     "site_status": "live",
+     "target_id": "DLM120642",
+     "text": "section 24",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1AA:3/2/b",
+     "site_status": "live",
+     "target_id": "DLM121500",
+     "text": "Part 7A",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    },
+    {
+     "list": "subdivision_refs",
+     "site": "sch1#empowering-prov",
+     "site_status": "live",
+     "target_id": "DLM120117",
+     "text": "s 2(2)",
+     "designation": "(2)",
+     "outcome": "present",
+     "subdivision_status": "repealed",
+     "scope": "internal"
+    },
+    {
+     "list": "amendment_chain_findings",
+     "reason": "the note has no commencement date",
+     "check": "commencement"
+    }
+   ]
+  },
+  {
+   "key": "epa",
+   "id": "DLM407769",
+   "title": "Equal Pay Act 1972",
+   "our_file": "act_public_1972_118_en_2025-05-14.xml",
+   "their_as_at": "2025-05-14",
+   "our_as_at": "2025-05-14",
+   "host_cross_references": 342,
+   "findings": {
+    "external_unverified_refs": 2
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "sch1:1/1",
+     "site_status": "live",
+     "target_id": "DLM325948",
+     "text": "Government Service Equal Pay Act 1960",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "sch1:4/2",
+     "site_status": "live",
+     "target_id": "DLM325948",
+     "text": "Government Service Equal Pay Act 1960",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "key": "vepa",
+   "id": "DLM409765",
+   "title": "Volunteers Employment Protection Act 1973",
+   "our_file": "act_public_1973_25_en_2026-09-04.xml",
+   "their_as_at": "2026-09-04",
+   "our_as_at": "2026-09-04",
+   "host_cross_references": 191,
+   "findings": {
+    "subdivision_refs": 1
+   },
+   "rows": [
+    {
+     "list": "subdivision_refs",
+     "site": "body:14ZE/1",
+     "site_status": "live",
+     "target_id": "DLM410414",
+     "text": "section 14Y(l)",
+     "reason": "no (l) at the provision's first level",
+     "designation": "(l)",
+     "outcome": "absent",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "key": "siwa",
+   "id": "LMS230341",
+   "title": "Screen Industry Workers Act 2022",
+   "our_file": "act_public_2022_52_en_2022-09-30.xml",
+   "their_as_at": "2022-09-30",
+   "our_as_at": "2022-09-30",
+   "host_cross_references": 249,
+   "findings": {
+    "external_unverified_refs": 1,
+    "subdivision_refs": 1
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:82/2/a",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "subdivision_refs",
+     "site": "body:101/1",
+     "site_status": "live",
+     "target_id": "DLM58619",
+     "text": "section 6(1)(d) and (1A)",
+     "designation": "(1A)",
+     "outcome": "present",
+     "subdivision_status": "repealed",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "key": "ecr",
+   "id": "DLM2034700",
+   "title": "Employment Court Regulations 2000",
+   "our_file": "secondary-legislation_pco-drafted_2000_250_en_2026-07-01.xml",
+   "their_as_at": "2026-07-01",
+   "our_as_at": "2026-07-01",
+   "host_cross_references": 278,
+   "findings": {
+    "duplicate_labels": 2,
+    "references_with_findings": 1,
+    "type_mismatch_refs": 1
+   },
+   "rows": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "live",
+     "ctx": "sch1",
+     "path": "To",
+     "scope": "form:DLM2034858/To",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "live",
+     "ctx": "sch1",
+     "path": "To",
+     "scope": "form:DLM2034864/To",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "erar",
+   "id": "DLM7976",
+   "title": "Employment Relations Authority Regulations 2000",
+   "our_file": "secondary-legislation_pco-drafted_2000_186_en_2023-12-20.xml",
+   "their_as_at": "2023-12-20",
+   "our_as_at": "2023-12-20",
+   "host_cross_references": 124,
+   "findings": {},
+   "rows": []
+  },
+  {
+   "key": "erpm",
+   "id": "DLM7952",
+   "title": "Employment Relations (Prescribed Matters) Regulations 2000",
+   "our_file": "secondary-legislation_pco-drafted_2000_185_en_2026-04-05.xml",
+   "their_as_at": "2026-04-05",
+   "our_as_at": "2026-04-05",
+   "host_cross_references": 34,
+   "findings": {
+    "duplicate_labels": 9,
+    "external_unverified_refs": 1
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "schSchedule:3/(a)",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "3/□",
+     "scope": "form:DLM7967/head5:LMS370033/3/□",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "4/□",
+     "scope": "form:DLM7967/head5:LMS370033/4/□",
+     "statuses": [
+      "live",
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "8/□",
+     "scope": "form:DLM7967/head5:LMS370033/8/□",
+     "statuses": [
+      "live",
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "15/□",
+     "scope": "form:DLM7967/head5:LMS370033/15/□",
+     "statuses": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "16/□",
+     "scope": "form:DLM7967/head5:LMS370033/16/□",
+     "statuses": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "note-mark",
+     "ctx": "schSchedule",
+     "path": "17/□",
+     "scope": "form:DLM7967/head5:LMS370033/17/□",
+     "statuses": [
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "live",
+     "ctx": "schSchedule",
+     "path": "1",
+     "scope": "form:DLM7967/head4:LMS370035/1",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "live",
+     "ctx": "schSchedule",
+     "path": "2",
+     "scope": "form:DLM7967/head4:LMS370035/2",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    },
+    {
+     "list": "duplicate_labels",
+     "kind": "live",
+     "ctx": "schSchedule",
+     "path": "2",
+     "scope": "form:DLM7972/2",
+     "statuses": [
+      "live",
+      "live"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "erin",
+   "id": "DLM6782372",
+   "title": "Employment Relations (Infringement and Reminder Notices) Regulations 2016",
+   "our_file": "secondary-legislation_pco-drafted_2016_67_en_2016-03-21B.xml",
+   "their_as_at": "2016-03-21",
+   "our_as_at": "2016-03-21B",
+   "host_cross_references": 15,
+   "findings": {},
+   "rows": []
+  },
+  {
+   "key": "ercg",
+   "id": "DLM423933",
+   "title": "Employment Relations (Code of Good Faith for Public Health Sector) Order 2006",
+   "our_file": "secondary-legislation_pco-drafted_2006_395_en_2006-12-22.xml",
+   "their_as_at": "2006-12-22",
+   "our_as_at": "2006-12-22",
+   "host_cross_references": 0,
+   "findings": {},
+   "rows": []
+  },
+  {
+   "key": "er6a",
+   "id": "LMS465046",
+   "title": "Employment Relations (Extending Part 6A Protections to Security Officers) Order 2021",
+   "our_file": "secondary-legislation_pco-drafted_2021_58_en_2021-03-29.xml",
+   "their_as_at": "2021-03-29",
+   "our_as_at": "2021-03-29",
+   "host_cross_references": 13,
+   "findings": {},
+   "rows": []
+  },
+  {
+   "key": "mwo",
+   "id": "LMS1570108",
+   "title": "Minimum Wage Order 2026",
+   "our_file": "secondary-legislation_pco-drafted_2026_16_en_2026-02-16.xml",
+   "their_as_at": "2026-02-16",
+   "our_as_at": "2026-02-16",
+   "host_cross_references": 12,
+   "findings": {
+    "external_unverified_refs": 1
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:7",
+     "site_status": "live",
+     "target_id": "LMS1025434",
+     "text": "Minimum Wage Order 2025",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "key": "pler",
+   "id": "DLM6781001",
+   "title": "Parental Leave and Employment Protection Regulations 2016",
+   "our_file": "secondary-legislation_pco-drafted_2016_68_en_2021-03-01.xml",
+   "their_as_at": "2021-03-01",
+   "our_as_at": "2021-03-01",
+   "host_cross_references": 70,
+   "findings": {
+    "external_unverified_refs": 1
+   },
+   "rows": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:19",
+     "site_status": "live",
+     "target_id": "DLM1985851",
+     "text": "Parental Leave and Employment Protection Regulations 2002",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "key": "siwr",
+   "id": "LMS777872",
+   "title": "Screen Industry Workers (Registrar Functions and Other Prescribed Matters) Regulations 2022",
+   "our_file": "secondary-legislation_pco-drafted_2022_299_en_2022-11-14.xml",
+   "their_as_at": "nulldate",
+   "our_as_at": "2022-11-14",
+   "host_cross_references": 10,
+   "findings": {},
+   "rows": []
+  }
+ ],
+ "their_faults": [
+  {
+   "id": "faa7b8e0c731",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "impossibleRule",
+   "citation": "EPA s 13PB(6)(c)(i)",
+   "target": "EPA s 13PA(2)(b); EPA s 13R(3); EPA s 13PB(6)(g); EPA s 13ZZAA(2)(d)(i)",
+   "anchor": "LMS1439877",
+   "instrument_id": "DLM407769",
+   "words": "60 working days after the date on which the employer’s decision is reversed less the number of working days between the date on which the claim was received and the date on which the employer gave the notice under subsection (4)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 15,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "5a90e0e958d1",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "EPA s 13ZF(4)(c)(vi)",
+   "target": "EPA s 13Y(2)(a)",
+   "anchor": "LMS427327",
+   "instrument_id": "DLM407769",
+   "words": "that the final date by which their vote must be cast is also the final date on which employees who are not members of the union may opt out under section 13Y",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "01c36a75192e",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "EPA s 13ZZ(2)(c)",
+   "target": "EPA s 13Y(2)(b)",
+   "anchor": "LMS427376",
+   "instrument_id": "DLM407769",
+   "words": "the day before the date on which the union proposes to file the application for a determination is the final date on which the employee may opt out under section 13Y",
+   "quote": "verbatim",
+   "our_references_at_anchor": 7,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "a345cf8e435a",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "EPA s 18A(1)",
+   "target": "EPA s 18(4)(b)",
+   "anchor": "LMS427188",
+   "instrument_id": "DLM407769",
+   "words": "An Inspector and the employee concerned are the only persons who may bring an action in the Authority against an employer to recover a penalty under section 18.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "2aabece7162a",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "gap",
+   "citation": "ERA s 128(2)",
+   "target": "ERA s 128(1)",
+   "anchor": "DLM60371",
+   "instrument_id": "DLM58316",
+   "words": "the Authority must, whether or not it provides for any of the other remedies",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "ec0ae1b037c7",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "ERIN sch 1",
+   "target": "ERA s 235E(2)",
+   "anchor": "DLM6736300",
+   "instrument_id": "DLM6782372",
+   "words": "Under section 235E of the Employment Relations Act 2000, the maximum aggregate infringement fees you are liable to pay in a 3-month period is $20,000",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "c2950c79a29c",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "ERIN sch 2",
+   "target": "ERA s 235E(2)",
+   "anchor": "DLM6736305",
+   "instrument_id": "DLM6782372",
+   "words": "Under section 235E of the Employment Relations Act 2000, the maximum aggregate infringement fees you are liable to pay in a 3-month period is $20,000",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "5b75086de340",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "PLEPA s 27(3) (definition of applicable end date)",
+   "target": "PLEPA s 27(3) (definition of applicable end date)(b); PLEPA s 26(2)(c)",
+   "anchor": "DLM120655",
+   "instrument_id": "DLM120103",
+   "words": "if the employee, or the employee’s spouse or partner, qualifies for extended leave under section 23(1)(b)(i)",
+   "quote": "verbatim without U+FEFF",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "323680fa872e",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "gap",
+   "citation": "PLEPA s 72C(1)(a)",
+   "target": "PLEPA s 72B(1)(b), (2)(b)",
+   "anchor": "DLM121780",
+   "instrument_id": "DLM120103",
+   "words": "the date when the spouse or partner becomes sole guardian, as the case may be",
+   "quote": "verbatim",
+   "our_references_at_anchor": 3,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "e98a8be398a5",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "PLER sch 2 form 3",
+   "target": "PLEPA s 11(b)",
+   "anchor": "DLM6781044",
+   "instrument_id": "DLM6781001",
+   "words": "if paragraph (a) does not apply, no earlier than the date on which the employee first becomes the primary carer in respect of the child",
+   "quote": "verbatim",
+   "our_references_at_anchor": 17,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "34340d64eecd",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "gap",
+   "citation": "SIWA sch 4 cl 1(b)",
+   "target": "SIWA s 59(1)(b), (2)",
+   "anchor": "LMS306788",
+   "instrument_id": "LMS230341",
+   "words": "1 engager or 1 engager organisation, or more than 1 engager organisation acting jointly (the engager party)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "a50c731b2807",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "gap",
+   "citation": "HA s 52(1)",
+   "target": "HA s 5(1) (definition of existing employment agreement)",
+   "anchor": "DLM237133",
+   "instrument_id": "DLM236386",
+   "words": "entered into after 1 April 2004",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "77d0f2b861ed",
+   "basis": "reading",
+   "family": "logic",
+   "kind": "contradiction",
+   "citation": "VEPA s 14Z(b)(ii)",
+   "target": "VEPA s 14ZB",
+   "anchor": "DLM410416",
+   "instrument_id": "DLM409765",
+   "words": "during the period of 26 weeks beginning with the day on which any period of the employee's volunteers leave ended",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "4d5fd5d6fd83",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 207(4B)",
+   "target": "ERA s 207(4A)",
+   "anchor": "DLM61413",
+   "instrument_id": "DLM58316",
+   "words": "Subsection (1) does not apply to a compulsory employer contribution",
+   "quote": "verbatim",
+   "our_references_at_anchor": 12,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "e784d854db51",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ECR r 34(2)",
+   "target": "ECR r 34(1); ERA sch 3 cl 6",
+   "anchor": "DLM2034790",
+   "instrument_id": "DLM2034700",
+   "words": "A summons issued under subclause (1) is served",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "9bb46adaebf1",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "EPA s 2(1) (definition of agreement)",
+   "target": "",
+   "anchor": "LMS427071",
+   "instrument_id": "DLM407769",
+   "words": "agreement means any agreement specified in paragraph (d) or paragraph (e) of the definition of the term instrument",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "0f4bac060249",
+   "basis": "proved",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 108(1)",
+   "target": "ERA s 123(d)",
+   "anchor": "DLM60340",
+   "instrument_id": "DLM58316",
+   "words": "sections 103(1)(d) and 123(d)",
+   "quote": "verbatim without U+FEFF",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": [
+    {
+     "list": "subdivision_readings",
+     "site": "body:108/1",
+     "site_status": "live",
+     "target_id": "DLM60364",
+     "text": "123(d)",
+     "designation": "(d)",
+     "outcome": "under (N)",
+     "subdivision_status": "live",
+     "under": "1",
+     "scope": "internal"
+    },
+    {
+     "list": "subdivision_readings",
+     "site": "body:108/2",
+     "site_status": "live",
+     "target_id": "DLM60364",
+     "text": "123(d)",
+     "designation": "(d)",
+     "outcome": "under (N)",
+     "subdivision_status": "live",
+     "under": "1",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "id": "003ba5519070",
+   "basis": "proved",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 108(2)",
+   "target": "ERA s 123(d)",
+   "anchor": "DLM60340",
+   "instrument_id": "DLM58316",
+   "words": "sections 103(1)(d) and 123(d)",
+   "quote": "verbatim without U+FEFF",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": [
+    {
+     "list": "subdivision_readings",
+     "site": "body:108/1",
+     "site_status": "live",
+     "target_id": "DLM60364",
+     "text": "123(d)",
+     "designation": "(d)",
+     "outcome": "under (N)",
+     "subdivision_status": "live",
+     "under": "1",
+     "scope": "internal"
+    },
+    {
+     "list": "subdivision_readings",
+     "site": "body:108/2",
+     "site_status": "live",
+     "target_id": "DLM60364",
+     "text": "123(d)",
+     "designation": "(d)",
+     "outcome": "under (N)",
+     "subdivision_status": "live",
+     "under": "1",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "id": "4865e2e1dd58",
+   "basis": "proved",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 109",
+   "target": "ERA s 123(d)",
+   "anchor": "DLM60341",
+   "instrument_id": "DLM58316",
+   "words": "sections 103(1)(e) and 123(d)",
+   "quote": "verbatim without U+FEFF",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": [
+    {
+     "list": "subdivision_readings",
+     "site": "body:109",
+     "site_status": "live",
+     "target_id": "DLM60364",
+     "text": "123(d)",
+     "designation": "(d)",
+     "outcome": "under (N)",
+     "subdivision_status": "live",
+     "under": "1",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "id": "10536af24d60",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 115(d)",
+   "target": "ERA s 120(2)",
+   "anchor": "DLM60355",
+   "instrument_id": "DLM58316",
+   "words": "the obligation under section 120(1) to provide a statement of reasons for dismissal",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "4d9e16b2e690",
+   "basis": "proved",
+   "family": "reference",
+   "kind": "refToInactive",
+   "citation": "ERA s 159A(2)",
+   "target": "ERA s 159(1A)",
+   "anchor": "DLM3642201",
+   "instrument_id": "DLM58316",
+   "words": "section 159(1) or (1A)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "72b9276bab47",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "ERA s 59C(7)",
+   "target": "ERA s 59C(6)",
+   "anchor": "DLM59133",
+   "instrument_id": "DLM58316",
+   "words": "Subsection (4) does not limit the matters that may be taken into account",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "bcd001335846",
+   "basis": "proved",
+   "family": "reference",
+   "kind": "refToInactive",
+   "citation": "PLEPA s 42(1)",
+   "target": "PLEPA s 42(3)",
+   "anchor": "DLM120699",
+   "instrument_id": "DLM120103",
+   "words": "subsections (2) and (3)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "8b05d2192d2f",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "VEPA s 12(4)",
+   "target": "VEPA s 12(1), (2)",
+   "anchor": "DLM410146",
+   "instrument_id": "DLM409765",
+   "words": "Every determination by a person appointed under subsection (1) shall be final.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 8,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "e0a633e60f34",
+   "basis": "reading",
+   "family": "reference",
+   "kind": "wrongReference",
+   "citation": "WPA s 6(1) (definition of recoverable period)(c)",
+   "target": "ERA s 82(1)",
+   "anchor": "DLM74834",
+   "instrument_id": "DLM74807",
+   "words": "been locked out (within the meaning of that subsection)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 14,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "909ef5a25bf8",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "ERA s 217(1)",
+   "target": "ERA s 217(2)",
+   "anchor": "DLM61435",
+   "instrument_id": "DLM58316",
+   "words": "Any person who has been convicted of an offence against this Act, and any person against whom an order",
+   "quote": "verbatim",
+   "our_references_at_anchor": 7,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "7fad494c2379",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 69N(1)(c)",
+   "target": "ERA s 69A(3)(b)(i)",
+   "anchor": "DLM59651",
+   "instrument_id": "DLM58316",
+   "words": "does not provide for redundancy entitlements for those reasons or in those circumstances; or",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "370054e1362f",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA sch 1B cl 20(2)",
+   "target": "ERA sch 1B cl 20(1)(b), (c)",
+   "anchor": "DLM61765",
+   "instrument_id": "DLM58316",
+   "words": "are entitled to be employed by the other employer",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "2591feb71333",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA sch 3 cl 15(2)",
+   "target": "ERA sch 2 cl 12A(2)",
+   "anchor": "DLM62212",
+   "instrument_id": "DLM58316",
+   "words": "against the party bringing the matter or defence before the Authority",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "1bf179d28c0b",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "extraWord",
+   "citation": "ERAR sch 1 form 4",
+   "target": "ERA s 115A(6) (definition of relevant notification period); ERA s 114(7)(a)",
+   "anchor": "DLM8240",
+   "instrument_id": "DLM7976",
+   "words": "whether the third party was notified within the relevant 90-day notification period (see section 115A(6) of the Employment Relations Act 2000)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 56,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "8e4869120233",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "VEPA s 14ZM(6)(b)",
+   "target": "VEPA s 14ZM(6)",
+   "anchor": "DLM410445",
+   "instrument_id": "DLM409765",
+   "words": "subject to such terms, if any, as the Employment Court, in the circumstances of each case, thinks fit.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-ecr-r27-ttpa",
+   "basis": "mechanical",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ECR r 27(4A)",
+   "target": "Trans-Tasman Procedings Act 2010",
+   "anchor": "DLM2034765",
+   "instrument_id": "DLM2034700",
+   "words": "Subclause (4) is subject to section 18 of the Trans-Tasman Procedings Act 2010 in the case of a defendant as defined i",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "d6df90dbe519",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ECR r 31B(1)(e)",
+   "target": "",
+   "anchor": "DLM2034774",
+   "instrument_id": "DLM2034700",
+   "words": "there in nothing in the convention’s provisions",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "14a065f51c0c",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ECR sch 1 form 12",
+   "target": "ECR r 58(3)",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "To the Registrar of the Employment Court And to to the above-named defendant Issues [Describe from the defendant’s perspective",
+   "quote": "in order across elements",
+   "words_left_out": "Defendant s management memorandum 1",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "623cad7a7e83",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "figureSlip",
+   "citation": "ECR sch 1 form 16",
+   "target": "ECR sch 2 cl 1(3)",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "*who was born on the day of 20,",
+   "quote": "verbatim",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "cd5cc3782bce",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "ECR sch 1 form 1AA",
+   "target": "ECR r 19(2)(a)",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "30 (or the appropriate number if the court has given an extension for an overseas party) days after the date on which you were served this statement of claim",
+   "quote": "verbatim",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "a8a77e54741d",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ECR sch 1 form 4",
+   "target": "ECR r 20(1)(a)",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "This statement of defence is filed by , on behalf of the above-named plaintiff",
+   "quote": "verbatim",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "60699aa50dbd",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ECR sch 1 form 9",
+   "target": "ECR sch 1 form 9",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "To the above-named plaintiff (or respondent)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "51911fa9ee4c",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "extraWord",
+   "citation": "ECR sch 1 forms 11, 12 and 13",
+   "target": "",
+   "anchor": "DLM2034852",
+   "instrument_id": "DLM2034700",
+   "words": "And to to",
+   "quote": "verbatim",
+   "our_references_at_anchor": 109,
+   "our_rows_at_anchor": [
+    {
+     "list": "type_mismatch_refs",
+     "site": "sch1#entry",
+     "site_status": "live",
+     "target_id": "DLM2034829",
+     "text": "Regulation 65",
+     "reason": "extref target is in its own instrument",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "d42f8cf9e29f",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "EPA s 13ZF(4)(c)(v)",
+   "target": "EPA s 13ZM(2)",
+   "anchor": "LMS427327",
+   "instrument_id": "DLM407769",
+   "words": "the employee’s employment contract will be varied",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "af696f3bf6eb",
+   "basis": "proved",
+   "family": "wording",
+   "kind": "punctuation",
+   "citation": "EPA s 13ZZ(2)(b)(ii)",
+   "target": "",
+   "anchor": "LMS427376",
+   "instrument_id": "DLM407769",
+   "words": "the employee’s employment agreement will be varied and the employee will lose the right to bring their own claim relating to pay equity); and",
+   "quote": "verbatim",
+   "our_references_at_anchor": 7,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "866714a147de",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "EPA sch 1 cl 1(1) (definition of existing unlawful discrimination claim, para (a))",
+   "target": "",
+   "anchor": "LMS427204",
+   "instrument_id": "DLM407769",
+   "words": "under section 2A of the principal Act",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "sch1:1/1",
+     "site_status": "live",
+     "target_id": "DLM325948",
+     "text": "Government Service Equal Pay Act 1960",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "88085be4a48c",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 110A(2)",
+   "target": "ERA s 110AB(2)",
+   "anchor": "DLM1602758",
+   "instrument_id": "DLM58316",
+   "words": "For the purposes of subsection (1), conduct described in that section is engaged in",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "455ba9d34f7f",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "ERA s 113B(3)",
+   "target": "ERA s 113B(2)",
+   "anchor": "LMS1576386",
+   "instrument_id": "DLM58316",
+   "words": "c is the average ordinary weekly earnings for the year of last increase",
+   "quote": "in order across elements",
+   "words_left_out": "",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "eb3590f01762",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 131(1)(b)",
+   "target": "",
+   "anchor": "DLM60376",
+   "instrument_id": "DLM58316",
+   "words": "any payments of any such wages or other money has been made",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "3702b8c6b4d5",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "punctuation",
+   "citation": "ERA s 137(1)(b)",
+   "target": "ERA s 137(1)(c)",
+   "anchor": "DLM60387",
+   "instrument_id": "DLM58316",
+   "words": "by the Authority or a member or officer of the Authority.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 50,
+   "our_rows_at_anchor": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158958",
+     "text": "clauses 5",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158960",
+     "text": "6",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106182",
+     "text": "clauses 18",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106184",
+     "text": "19",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106188",
+     "text": "21",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434002",
+     "text": "sections 83",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434007",
+     "text": "83A",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434013",
+     "text": "83B",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "e2026180a454",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 161(1)(h)",
+   "target": "",
+   "anchor": "DLM60939",
+   "instrument_id": "DLM58316",
+   "words": "whether the constitution of a union, or of an incorporated society that wishes to register as a union, comply with",
+   "quote": "verbatim",
+   "our_references_at_anchor": 75,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "02def7667066",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 182(3)(b)",
+   "target": "ERA s 179(3)(b)",
+   "anchor": "DLM60974",
+   "instrument_id": "DLM58316",
+   "words": "the person seeking the election is not seeking a hearing de novo",
+   "quote": "verbatim",
+   "our_references_at_anchor": 2,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "a4f525ced9c2",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "extraWord",
+   "citation": "ERA s 201(2)",
+   "target": "",
+   "anchor": "DLM61404",
+   "instrument_id": "DLM58316",
+   "words": "If 2 or more of them are both appointed on the same day",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "ea4b1de57323",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 214(1)",
+   "target": "ERA s 5 (definition of collective agreement)",
+   "anchor": "DLM61425",
+   "instrument_id": "DLM58316",
+   "words": "a collective employment agreement",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "79c59cea492a",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 214A(1)",
+   "target": "ERA s 5 (definition of collective agreement)",
+   "anchor": "DLM61429",
+   "instrument_id": "DLM58316",
+   "words": "a collective employment agreement",
+   "quote": "verbatim",
+   "our_references_at_anchor": 3,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "12c842fbfd17",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "extraWord",
+   "citation": "ERA s 222D(1)",
+   "target": "ERA s 222D(2)",
+   "anchor": "DLM7133706",
+   "instrument_id": "DLM58316",
+   "words": "at least 2 or more of the proceedings",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "6c301a8d1e43",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA s 251(3)",
+   "target": "ERA s 5 (definition of Chief of the Authority)",
+   "anchor": "DLM61499",
+   "instrument_id": "DLM58316",
+   "words": "the Chief of the Employment Authority",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "0d26e8210751",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "punctuation",
+   "citation": "ERA sch 1AA cl 13",
+   "target": "",
+   "anchor": "LMS148715",
+   "instrument_id": "DLM58316",
+   "words": "section 67A (as it was immediately before it was replaced by section 36) of the 2018 Act",
+   "quote": "verbatim",
+   "our_references_at_anchor": 3,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "1419419aca51",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "ERA sch 1AA cl 16",
+   "target": "",
+   "anchor": "LMS363801",
+   "instrument_id": "DLM58316",
+   "words": "came to the notice of the employee, whichever is later, after the commencement",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "a3b37659cfc5",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERA sch 3 cl 6(4)",
+   "target": "ERA sch 2 cl 5(3)",
+   "anchor": "DLM62203",
+   "instrument_id": "DLM58316",
+   "words": "The power to issue a summons under this section",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "361643bbfa99",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "ERAR sch 1 form 5",
+   "target": "ERAR r 8(2)(a)",
+   "anchor": "DLM8240",
+   "instrument_id": "DLM7976",
+   "words": "I attach the following documents that I think are relevant to the problem or matter: [list all the documents that you wish to rely on or refer to in making this application and attach them to this application]. This statement in reply is lodged by",
+   "quote": "in order across elements",
+   "words_left_out": "Address for service 5",
+   "our_references_at_anchor": 56,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "32f6bccb677b",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "missingWord",
+   "citation": "ERPM sch form 1",
+   "target": "ERA s 13(2)(b)",
+   "anchor": "DLM7964",
+   "instrument_id": "DLM7952",
+   "words": "Accompanying this application are— a copy of the society's certificate of incorporation under the Incorporated Societies Act 1908 or the Incorporated Societies Act 2022; and society’s rules or constitution as registered",
+   "quote": "in order across elements",
+   "words_left_out": "a b",
+   "our_references_at_anchor": 26,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "schSchedule:3/(a)",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "4bfb1e809d15",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "extraWord",
+   "citation": "HA s 47(a)",
+   "target": "",
+   "anchor": "DLM237124",
+   "instrument_id": "DLM236386",
+   "words": "falls on a day on which, but for it being a public holiday, would otherwise be a working day",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "7ec0741134bc",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "PLEPA s 70A(1)(b)",
+   "target": "PLEPA s 71M(1)(b)(i); s 71C (definition of ordinary weekly pay)",
+   "anchor": "DLM121078",
+   "instrument_id": "DLM120103",
+   "words": "an employee’s ordinary pay or average weekly income from work for the purpose of section 71M(1)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 10,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "dffe3565a5f9",
+   "basis": "proved",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "PLEPA s 70G(1)(b)",
+   "target": "PLEPA s 71M(lA)",
+   "anchor": "DLM121095",
+   "instrument_id": "DLM120103",
+   "words": "section 71M(lA)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 3,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "799fe3779a3c",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "PLEPA s 71ZA(3)",
+   "target": "",
+   "anchor": "DLM121762",
+   "instrument_id": "DLM120103",
+   "words": "Clauses 2 and 3 of Schedule 6 of the Public Service Act 2020 applies",
+   "quote": "verbatim",
+   "our_references_at_anchor": 5,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "22c61c860b76",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "PLER sch 2 form 3",
+   "target": "PLEPA s 13(1)",
+   "anchor": "DLM6781044",
+   "instrument_id": "DLM6781001",
+   "words": "the biological mother should begin her maternity leave on that date",
+   "quote": "verbatim",
+   "our_references_at_anchor": 17,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "9bd5df50b658",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "SIWA s 96(3)",
+   "target": "SIWA s 10(1) definition of screen production worker",
+   "anchor": "LMS296915",
+   "instrument_id": "LMS230341",
+   "words": "comprises screen workers to whom an existing occupational contract applies",
+   "quote": "verbatim",
+   "our_references_at_anchor": 8,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "6445c9f196d4",
+   "basis": "reading",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "SIWR r 7(1)",
+   "target": "SIWA s 94(1)(a); SIWR r 3(1) (definition of Registrar of Screen Industry Organisations)",
+   "anchor": "LMS777885",
+   "instrument_id": "LMS777872",
+   "words": "Registrar of Screen Industry Workers",
+   "quote": "verbatim",
+   "our_references_at_anchor": 3,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "0347bb6ca7f5",
+   "basis": "proved",
+   "family": "wording",
+   "kind": "wrongWord",
+   "citation": "VEPA s 14ZE(1)",
+   "target": "VEPA s 14Y(l)",
+   "anchor": "DLM410429",
+   "instrument_id": "DLM409765",
+   "words": "section 14Y(l)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": [
+    {
+     "list": "subdivision_refs",
+     "site": "body:14ZE/1",
+     "site_status": "live",
+     "target_id": "DLM410414",
+     "text": "section 14Y(l)",
+     "reason": "no (l) at the provision's first level",
+     "designation": "(l)",
+     "outcome": "absent",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "id": "t-ecr-r69-ca",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ECR r 69(2)",
+   "target": "Court of Appeal (Civil) Rules 1997",
+   "anchor": "DLM2034835",
+   "instrument_id": "DLM2034700",
+   "words": "In any such case, rule 11 of the Court of Appeal (Civil) Rules 1997 applies, with all necessary modificatio",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-era-s137-fire",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA s 137(1)(a)(ix)",
+   "target": "Fire Service Act 1975",
+   "anchor": "DLM60387",
+   "instrument_id": "DLM58316",
+   "words": "sections 83, 83A, and 83B of the Fire Service Act 1975; or",
+   "quote": "verbatim",
+   "our_references_at_anchor": 50,
+   "our_rows_at_anchor": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158958",
+     "text": "clauses 5",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158960",
+     "text": "6",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106182",
+     "text": "clauses 18",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106184",
+     "text": "19",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106188",
+     "text": "21",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434002",
+     "text": "sections 83",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434007",
+     "text": "83A",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434013",
+     "text": "83B",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "t-era-sch1A-hospitals",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA sch 1A",
+   "target": "Hospitals Act 1957",
+   "anchor": "DLM61724",
+   "instrument_id": "DLM58316",
+   "words": "d catering services, orderly services, or laundry services for the health sector (being any hospital, as defined by the Hospitals Act 1957 and any hospital within the meaning of ",
+   "quote": "verbatim",
+   "our_references_at_anchor": 24,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-ecr-r32-dcr",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ECR r 32",
+   "target": "District Courts Rules 2014",
+   "anchor": "DLM2034787",
+   "instrument_id": "DLM2034700",
+   "words": " person who is a Maori within the meaning of Te Ture Whenua Maori Act 1993, the provisions of rules 1.16 to 1.19 of the District Courts Rules 2014 apply with all necessary modifications.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-era-s13-is1908",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA s 13(2)(a)",
+   "target": "Incorporated Societies Act 1908",
+   "anchor": "DLM58634",
+   "instrument_id": "DLM58316",
+   "words": "a copy of the society’s certificate of incorporation under the Incorporated Societies Act 2022 or the Incorporated Societies Act 1908; and",
+   "quote": "verbatim",
+   "our_references_at_anchor": 7,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:13/2/a",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:13/3",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "t-era-s137-hdsa",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA s 137(1)(a)(vii)",
+   "target": "Health and Disability Services Act 1993",
+   "anchor": "DLM60387",
+   "instrument_id": "DLM58316",
+   "words": "section 11(3)(c) of the Health and Disability Services Act 1993; or",
+   "quote": "verbatim without U+FEFF",
+   "our_references_at_anchor": 50,
+   "our_rows_at_anchor": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158958",
+     "text": "clauses 5",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/viii",
+     "site_status": "live",
+     "target_id": "DLM158960",
+     "text": "6",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106182",
+     "text": "clauses 18",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106184",
+     "text": "19",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:137/1/a/x",
+     "site_status": "live",
+     "target_id": "DLM106188",
+     "text": "21",
+     "reason": "repealed-provision",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434002",
+     "text": "sections 83",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434007",
+     "text": "83A",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    },
+    {
+     "list": "external_unverified_refs",
+     "site": "body:137/1/a/ix",
+     "site_status": "live",
+     "target_id": "DLM434013",
+     "text": "83B",
+     "reason": "target id nowhere in the corpus",
+     "scope": "external"
+    }
+   ]
+  },
+  {
+   "id": "t-era-s150A-legal",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA s 150A(3)(a)",
+   "target": "Legal Services Act 2000",
+   "anchor": "DLM60924",
+   "instrument_id": "DLM58316",
+   "words": "apply if the party to whom the payment is required to be made is receiving or has received legal aid under the Legal Services Act 2000 for any matter related to the employmen",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:150A/3/a",
+     "site_status": "live",
+     "target_id": "DLM71806",
+     "text": "Legal Services Act 2000",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "c65e736ca358",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERA s 69OB(1) (definition of employee transfer costs information, paragraph (a))",
+   "target": "",
+   "anchor": "DLM59663",
+   "instrument_id": "DLM58316",
+   "words": "and the new employer were not an exempt employer",
+   "quote": "verbatim",
+   "our_references_at_anchor": 8,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "30c69b807ea4",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERAR r 26(3)",
+   "target": "ERA s 141(1)",
+   "anchor": "DLM8236",
+   "instrument_id": "DLM7976",
+   "words": "may be filed in any District Court",
+   "quote": "verbatim",
+   "our_references_at_anchor": 0,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "ab05552a9f17",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "ERPM sch form 4",
+   "target": "ERA s 225(4)(b)",
+   "anchor": "DLM7964",
+   "instrument_id": "DLM7952",
+   "words": "(or, for the purposes of paragraph (6), before a District Court)",
+   "quote": "verbatim",
+   "our_references_at_anchor": 26,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "schSchedule:3/(a)",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "2e85259edd10",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "MWA s 5(1)",
+   "target": "Minimum Wage Order 2026 (preamble)",
+   "anchor": "DLM74416",
+   "instrument_id": "DLM74092",
+   "words": "The Minister of Labour shall",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-mwa-s9-apprent",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "MWA s 9(b)",
+   "target": "Defence Act 1971; Post Office Act 1959; State Services Act 1962",
+   "anchor": "DLM74442",
+   "instrument_id": "DLM74092",
+   "words": "renticeship entered into under the Maori Housing Amendment Act 1938, the New Zealand Railways Corporation Act 1981, the Defence Act 1971, the Post Office Act 1959, or the State",
+   "quote": "verbatim",
+   "our_references_at_anchor": 9,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "adcb3605d72e",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "expired",
+   "citation": "PLEPA s 76(2)",
+   "target": "PLEPA s 18",
+   "anchor": "DLM121793",
+   "instrument_id": "DLM120103",
+   "words": "section 18",
+   "quote": "verbatim",
+   "our_references_at_anchor": 6,
+   "our_rows_at_anchor": [
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:76/2",
+     "site_status": "live",
+     "target_id": "DLM120494",
+     "text": "section 18",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    },
+    {
+     "list": "repealed_provision_refs",
+     "site": "body:76/2",
+     "site_status": "live",
+     "target_id": "DLM120642",
+     "text": "section 24",
+     "reason": "repealed-provision",
+     "scope": "internal"
+    }
+   ]
+  },
+  {
+   "id": "065e4a9ffb1c",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "PLER r 10(3)(b)",
+   "target": "",
+   "anchor": "DLM6781025",
+   "instrument_id": "DLM6781001",
+   "words": "the custody of the chief executive of the Ministry of Social Development",
+   "quote": "verbatim",
+   "our_references_at_anchor": 8,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "4a37397f1192",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "PLER r 6(2)(b)",
+   "target": "",
+   "anchor": "DLM6781020",
+   "instrument_id": "DLM6781001",
+   "words": "the custody of the chief executive of the Ministry of Social Development",
+   "quote": "verbatim",
+   "our_references_at_anchor": 9,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "735c264c6fbc",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "PLER sch 2 form 1",
+   "target": "PLER r 6(2)(b)",
+   "anchor": "DLM6781044",
+   "instrument_id": "DLM6781001",
+   "words": "a letter from the chief executive of the Ministry of Social Development",
+   "quote": "verbatim",
+   "our_references_at_anchor": 17,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "t-siwa-s82-is1908",
+   "basis": "mechanical",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "SIWA s 82(2)(a)",
+   "target": "Incorporated Societies Act 1908",
+   "anchor": "LMS566245",
+   "instrument_id": "LMS230341",
+   "words": "a copy of the society’s certificate of incorporation under the Incorporated Societies Act 1908 or the Incorporated Societies Act 2022;",
+   "quote": "verbatim",
+   "our_references_at_anchor": 4,
+   "our_rows_at_anchor": [
+    {
+     "list": "external_unverified_refs",
+     "site": "body:82/2/a",
+     "site_status": "live",
+     "target_id": "DLM175774",
+     "text": "Incorporated Societies Act 1908",
+     "reason": "target id nowhere in the corpus",
+     "scope": "act-citation"
+    }
+   ]
+  },
+  {
+   "id": "1063cbb5e893",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "WPA s 18(1)",
+   "target": "",
+   "anchor": "DLM74866",
+   "instrument_id": "DLM74807",
+   "words": "This Act shall be administered in the Department of Labour.",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  },
+  {
+   "id": "bfe73209733c",
+   "basis": "reading",
+   "family": "outdated",
+   "kind": "staleName",
+   "citation": "WPA s 2 (definition of financial institution)",
+   "target": "",
+   "anchor": "DLM74816",
+   "instrument_id": "DLM74807",
+   "words": "includes the Post Office Savings Bank",
+   "quote": "verbatim",
+   "our_references_at_anchor": 1,
+   "our_rows_at_anchor": []
+  }
+ ]
+}
