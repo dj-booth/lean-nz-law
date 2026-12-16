@@ -1,0 +1,1652 @@
+{
+ "notice": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "seed": 20261219,
+ "quota": {
+  "dangling": 6,
+  "repealed-target": 5,
+  "expired-target": 3,
+  "duplicate-label": 4,
+  "shared-id": 3,
+  "amendment-chain": 6,
+  "amendment-link": 4,
+  "parity": 4,
+  "defined-term": 5,
+  "type-mismatch": 5,
+  "subdivision": 5
+ },
+ "list_sizes": {
+  "dangling": 342,
+  "repealed-target": 8582,
+  "expired-target": 109,
+  "duplicate-label": 1052,
+  "shared-id": 146,
+  "amendment-chain": 1510,
+  "amendment-link": 62,
+  "parity": 58,
+  "defined-term": 63,
+  "type-mismatch": 294,
+  "subdivision": 4618
+ },
+ "excluded_instruments": 45,
+ "excluded_rows": 50,
+ "rows": [
+  {
+   "key": "dangling#DLM6632700#2",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM6632700",
+   "instrument_title": "Shop Trading Hours Amendment Act 2016",
+   "xml": "act_public_2016_39_en_2016-08-29.xml",
+   "where": {
+    "site": "body:4",
+    "target_id": "DLM212353",
+    "ref_index": 2
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "holder": "DLM212350",
+    "instrument_id": "DLM6632700",
+    "instrument_title": "Shop Trading Hours Amendment Act 2016",
+    "lean_target": "DLM212350#DLM212353",
+    "lean_theorem": "dlm6632700_ext_dangling",
+    "reason": "href points at a non-target element (kind long-title)",
+    "ref_index": 2,
+    "scope": "external",
+    "site": "body:4",
+    "site_status": "live",
+    "target_id": "DLM212353",
+    "text": "Long Title"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "dangling#DLM254555#28",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM254555",
+   "instrument_title": "Hazardous Substances and New Organisms (Methodology) Order 1998",
+   "xml": "secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
+   "where": {
+    "site": "schSchedule#schedule.misc",
+    "target_id": "DLM255812",
+    "ref_index": 28
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM254555",
+    "instrument_title": "Hazardous Substances and New Organisms (Methodology) Order 1998",
+    "lean_target": "DLM255812",
+    "lean_theorem": "dlm254555_int_dangling",
+    "reason": "absent",
+    "ref_index": 28,
+    "scope": "internal",
+    "site": "schSchedule#schedule.misc",
+    "site_status": "live",
+    "target_id": "DLM255812",
+    "text": "clause 26"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "dangling#DLM6322406#4",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM6322406",
+   "instrument_title": "Immigration (Visa, Entry Permission, and Related Matters) Amendment Regulations (No 3) 2014 Amendment Regulations 2014",
+   "xml": "secondary-legislation_pco-drafted_2014_390_en_2014-12-08.xml",
+   "where": {
+    "site": "body:4",
+    "target_id": "DLM6233625",
+    "ref_index": 4
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "holder": "DLM6233600",
+    "instrument_id": "DLM6322406",
+    "instrument_title": "Immigration (Visa, Entry Permission, and Related Matters) Amendment Regulations (No 3) 2014 Amendment Regulations 2014",
+    "lean_target": "DLM6233600#DLM6233625",
+    "lean_theorem": "dlm6322406_ext_dangling",
+    "reason": "target is quoted/amending text",
+    "ref_index": 4,
+    "scope": "external",
+    "site": "body:4",
+    "site_status": "live",
+    "target_id": "DLM6233625",
+    "text": "Schedule 2A"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "dangling#DLM5953602#574",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM5953602",
+   "instrument_title": "Ngati Toa Rangatira Claims Settlement Act 2014",
+   "xml": "act_public_2014_17_en_2026-07-10.xml",
+   "where": {
+    "site": "body:152/5",
+    "target_id": "DLM444971",
+    "ref_index": 574
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "holder": "DLM444304",
+    "instrument_id": "DLM5953602",
+    "instrument_title": "Ngati Toa Rangatira Claims Settlement Act 2014",
+    "lean_target": "DLM444971",
+    "lean_theorem": "dlm5953602_int_dangling",
+    "reason": "direction mismatch: intref target is in another loaded instrument",
+    "ref_index": 574,
+    "scope": "internal",
+    "site": "body:152/5",
+    "site_status": "live",
+    "target_id": "DLM444971",
+    "text": "section 94"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "dangling#DLM75924#14",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM75924",
+   "instrument_title": "Reserves and Other Lands Disposal Act 1985",
+   "xml": "act_public_1985_70_en_1985-04-02.xml",
+   "where": {
+    "site": "body:4/12",
+    "target_id": "DLM335473",
+    "ref_index": 14
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "holder": "DLM335469",
+    "instrument_id": "DLM75924",
+    "instrument_title": "Reserves and Other Lands Disposal Act 1985",
+    "lean_target": "DLM335469#DLM335473",
+    "lean_theorem": "dlm75924_ext_dangling",
+    "reason": "href points at a non-target element (kind body)",
+    "ref_index": 14,
+    "scope": "external",
+    "site": "body:4/12",
+    "site_status": "live",
+    "target_id": "DLM335473",
+    "text": "Act(s)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "dangling#DLM5616100#59",
+   "type": "dangling",
+   "list": "dangling_refs",
+   "instrument_id": "DLM5616100",
+   "instrument_title": "Building (Earthquake-prone Buildings) Amendment Act 2016",
+   "xml": "act_public_2016_22_en_2017-07-01.xml",
+   "where": {
+    "site": "body:42/2/b",
+    "target_id": "DLM3387929",
+    "ref_index": 59
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "holder": "DLM3387706",
+    "instrument_id": "DLM5616100",
+    "instrument_title": "Building (Earthquake-prone Buildings) Amendment Act 2016",
+    "lean_target": "DLM3387706#DLM3387929",
+    "lean_theorem": "dlm5616100_ext_dangling",
+    "reason": "target is quoted/amending text",
+    "ref_index": 59,
+    "scope": "external",
+    "site": "body:42/2/b",
+    "site_status": "live",
+    "target_id": "DLM3387929",
+    "text": "Schedule 1B"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "repealed-target#DLM305839#261",
+   "type": "repealed-target",
+   "list": "repealed_provision_refs",
+   "instrument_id": "DLM305839",
+   "instrument_title": "Health Act 1956",
+   "xml": "act_public_1956_65_en_2026-09-10.xml",
+   "where": {
+    "site": "body:22J",
+    "target_id": "DLM306674",
+    "ref_index": 261
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM305839",
+    "instrument_title": "Health Act 1956",
+    "lean_target": "DLM306674",
+    "lean_theorem": "dlm305839_int_repealed",
+    "reason": "repealed-provision",
+    "ref_index": 261,
+    "scope": "internal",
+    "site": "body:22J",
+    "site_status": "live",
+    "target_id": "DLM306674",
+    "text": "section 22I"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "repealed-target#DLM4090503#3816",
+   "type": "repealed-target",
+   "list": "repealed_provision_refs",
+   "instrument_id": "DLM4090503",
+   "instrument_title": "Financial Markets Conduct Act 2013",
+   "xml": "act_public_2013_69_en_2026-11-02B.xml",
+   "where": {
+    "site": "sch4:36/1",
+    "target_id": "DLM4091808",
+    "ref_index": 3816
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM4090503",
+    "instrument_title": "Financial Markets Conduct Act 2013",
+    "lean_target": "DLM4091808",
+    "lean_theorem": "dlm4090503_int_repealed",
+    "reason": "repealed-provision",
+    "ref_index": 3816,
+    "scope": "internal",
+    "site": "sch4:36/1",
+    "site_status": "live",
+    "target_id": "DLM4091808",
+    "text": "section 547"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "repealed-target#DLM7271600#3",
+   "type": "repealed-target",
+   "list": "repealed_provision_refs",
+   "instrument_id": "DLM7271600",
+   "instrument_title": "Takeovers Code (Class Exemptions) Notice (No 2) 2001 Amendment Notice (No 2) 2017",
+   "xml": "secondary-legislation_pco-drafted_2017_115_en_2017-05-29.xml",
+   "where": {
+    "site": "body:4",
+    "target_id": "DLM6630008",
+    "ref_index": 3
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM7271600",
+    "instrument_title": "Takeovers Code (Class Exemptions) Notice (No 2) 2001 Amendment Notice (No 2) 2017",
+    "lean_target": "DLM58763#DLM6630008",
+    "lean_theorem": "dlm7271600_ext_repealed",
+    "reason": "repealed-provision",
+    "ref_index": 3,
+    "scope": "external",
+    "site": "body:4",
+    "site_status": "live",
+    "target_id": "DLM6630008",
+    "text": "clause 25C"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "repealed-target#LMS1453566#47",
+   "type": "repealed-target",
+   "list": "repealed_provision_refs",
+   "instrument_id": "LMS1453566",
+   "instrument_title": "Healthy Futures (Pae Ora) Amendment Act 2026",
+   "xml": "act_public_2026_40_en_2026-07-09C.xml",
+   "where": {
+    "site": "body:29",
+    "target_id": "LMS575544",
+    "ref_index": 47
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "LMS1453566",
+    "instrument_title": "Healthy Futures (Pae Ora) Amendment Act 2026",
+    "lean_target": "LMS575399#LMS575544",
+    "lean_theorem": "lms1453566_ext_repealed",
+    "reason": "repealed-provision",
+    "ref_index": 47,
+    "scope": "external",
+    "site": "body:29",
+    "site_status": "live",
+    "target_id": "LMS575544",
+    "text": "sections 56 to 58"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "repealed-target#LMS896221#9",
+   "type": "repealed-target",
+   "list": "repealed_provision_refs",
+   "instrument_id": "LMS896221",
+   "instrument_title": "Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023",
+   "xml": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+   "where": {
+    "site": "body:4/1",
+    "target_id": "LMS824411",
+    "ref_index": 9
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "LMS896221",
+    "instrument_title": "Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023",
+    "lean_target": "DLM230264#LMS824411",
+    "lean_theorem": "lms896221_ext_repealed",
+    "reason": "repealed-provision",
+    "ref_index": 9,
+    "scope": "external",
+    "site": "body:4/1",
+    "site_status": "live",
+    "target_id": "LMS824411",
+    "text": "section 331B(7)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "expired-target#DLM4059011#1",
+   "type": "expired-target",
+   "list": "expired_provision_refs",
+   "instrument_id": "DLM4059011",
+   "instrument_title": "Summary Proceedings Amendment Act (No 2) 2011",
+   "xml": "act_public_2011_94_en_2013-07-01.xml",
+   "where": {
+    "site": "body:2/1",
+    "target_id": "DLM4059015",
+    "ref_index": 1
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM4059011",
+    "instrument_title": "Summary Proceedings Amendment Act (No 2) 2011",
+    "lean_target": "DLM4059015",
+    "lean_theorem": "dlm4059011_int_expired",
+    "reason": "expired-provision",
+    "ref_index": 1,
+    "scope": "internal",
+    "site": "body:2/1",
+    "site_status": "live",
+    "target_id": "DLM4059015",
+    "text": "Sections 4 to 6"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "expired-target#DLM314622#2115",
+   "type": "expired-target",
+   "list": "expired_provision_refs",
+   "instrument_id": "DLM314622",
+   "instrument_title": "Biosecurity Act 1993",
+   "xml": "act_public_1993_95_en_2026-11-02.xml",
+   "where": {
+    "site": "body:173",
+    "target_id": "DLM317147",
+    "ref_index": 2115
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM314622",
+    "instrument_title": "Biosecurity Act 1993",
+    "lean_target": "DLM317147",
+    "lean_theorem": "dlm314622_int_expired",
+    "reason": "expired-provision",
+    "ref_index": 2115,
+    "scope": "internal",
+    "site": "body:173",
+    "site_status": "live",
+    "target_id": "DLM317147",
+    "text": "Schedule 7"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "expired-target#DLM381221#1255",
+   "type": "expired-target",
+   "list": "expired_provision_refs",
+   "instrument_id": "DLM381221",
+   "instrument_title": "Hazardous Substances and New Organisms Act 1996",
+   "xml": "act_public_1996_30_en_2026-10-09.xml",
+   "where": {
+    "site": "body:96F/a",
+    "target_id": "DLM385162",
+    "ref_index": 1255
+   },
+   "row": {
+    "document": null,
+    "evidence": "proved",
+    "instrument_id": "DLM381221",
+    "instrument_title": "Hazardous Substances and New Organisms Act 1996",
+    "lean_target": "DLM385162",
+    "lean_theorem": "dlm381221_int_expired",
+    "reason": "expired-provision",
+    "ref_index": 1255,
+    "scope": "internal",
+    "site": "body:96F/a",
+    "site_status": "live",
+    "target_id": "DLM385162",
+    "text": "Parts 11 to 15"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "duplicate-label#DLM1093338#body#24/2#,",
+   "type": "duplicate-label",
+   "list": "duplicate_labels",
+   "instrument_id": "DLM1093338",
+   "instrument_title": "Electoral Amendment Act 2007",
+   "xml": "act_public_2007_113_en_2008-01-11.xml",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "24/2",
+    "ctx": "body"
+   },
+   "row": {
+    "cascade": [],
+    "ctx": "body",
+    "evidence": "mechanical",
+    "ids": [
+     "",
+     ""
+    ],
+    "instrument_id": "DLM1093338",
+    "instrument_title": "Electoral Amendment Act 2007",
+    "kind": "live",
+    "lang": "en-NZ",
+    "path": "24/2",
+    "scope": "24/2",
+    "statuses": [
+     "live",
+     "live"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "duplicate-label#DLM144405#body#22/2#,",
+   "type": "duplicate-label",
+   "list": "duplicate_labels",
+   "instrument_id": "DLM144405",
+   "instrument_title": "Industrial and Provident Societies Act 1908",
+   "xml": "act_public_1908_81_en_2025-03-30.xml",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "22/2",
+    "ctx": "body"
+   },
+   "row": {
+    "cascade": [],
+    "ctx": "body",
+    "evidence": "mechanical",
+    "ids": [
+     "",
+     ""
+    ],
+    "instrument_id": "DLM144405",
+    "instrument_title": "Industrial and Provident Societies Act 1908",
+    "kind": "reused-after-repeal",
+    "lang": "en-NZ",
+    "path": "22/2",
+    "scope": "22/2",
+    "statuses": [
+     "live",
+     "repealed"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "duplicate-label#DLM394191#body#369L/3#,",
+   "type": "duplicate-label",
+   "list": "duplicate_labels",
+   "instrument_id": "DLM394191",
+   "instrument_title": "Fisheries Act 1996",
+   "xml": "act_public_1996_88_en_2026-10-01.xml",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "369L/3",
+    "ctx": "body"
+   },
+   "row": {
+    "cascade": [],
+    "ctx": "body",
+    "evidence": "mechanical",
+    "ids": [
+     "",
+     ""
+    ],
+    "instrument_id": "DLM394191",
+    "instrument_title": "Fisheries Act 1996",
+    "kind": "reused-after-repeal",
+    "lang": "en-NZ",
+    "path": "369L/3",
+    "scope": "369L/3",
+    "statuses": [
+     "live",
+     "expired"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "duplicate-label#DLM338760#body#23#,",
+   "type": "duplicate-label",
+   "list": "duplicate_labels",
+   "instrument_id": "DLM338760",
+   "instrument_title": "Ngāti Awa Claims Settlement Act 2005",
+   "xml": "act_public_2005_28_en_2025-04-05.xml",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "23",
+    "ctx": "body"
+   },
+   "row": {
+    "cascade": [],
+    "ctx": "body",
+    "evidence": "mechanical",
+    "ids": [
+     "",
+     ""
+    ],
+    "instrument_id": "DLM338760",
+    "instrument_title": "Ngāti Awa Claims Settlement Act 2005",
+    "kind": "parallel-text",
+    "lang": "en-NZ",
+    "path": "23",
+    "scope": "preamble:DLM338763/preamble-block:DLM338764/23",
+    "statuses": [
+     "live",
+     "live"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "shared-id#DLM1185088",
+   "type": "shared-id",
+   "list": "shared_ids",
+   "instrument_id": "DLM1185002",
+   "instrument_title": "Taxation (Limited Partnerships) Act 2008",
+   "xml": "act_public_2008_2_en_2008-03-13.xml",
+   "where": {
+    "id": "DLM1185088",
+    "instruments": [
+     "DLM1185002",
+     "DLM1512300"
+    ]
+   },
+   "row": {
+    "copies": [
+     {
+      "class": "non-target",
+      "instrument": "DLM1185002",
+      "kind": "ird.aids",
+      "loaded": true,
+      "status": "live"
+     },
+     {
+      "class": "non-target",
+      "instrument": "DLM1512300",
+      "kind": "ird.aids",
+      "loaded": true,
+      "status": "live"
+     }
+    ],
+    "decision": "no host copy; first loaded copy in DLM1185002",
+    "evidence": "mechanical",
+    "id": "DLM1185088",
+    "instruments": [
+     "DLM1185002",
+     "DLM1512300"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "shared-id#DLM1213404",
+   "type": "shared-id",
+   "list": "shared_ids",
+   "instrument_id": "DLM2055711",
+   "instrument_title": "Waste Minimisation (Calculation and Payment of Waste Disposal Levy) Regulations 2009",
+   "xml": "secondary-legislation_pco-drafted_2009_144_en_2024-07-01.xml",
+   "where": {
+    "id": "DLM1213404",
+    "instruments": [
+     "DLM2055711",
+     "DLM999800"
+    ]
+   },
+   "row": {
+    "copies": [
+     {
+      "class": "non-target",
+      "instrument": "DLM2055711",
+      "kind": "eqn",
+      "loaded": true,
+      "status": "live"
+     },
+     {
+      "class": "non-target",
+      "instrument": "DLM999800",
+      "kind": "eqn",
+      "loaded": true,
+      "status": "live"
+     }
+    ],
+    "decision": "no host copy; first loaded copy in DLM2055711",
+    "evidence": "mechanical",
+    "id": "DLM1213404",
+    "instruments": [
+     "DLM2055711",
+     "DLM999800"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "shared-id#DLM2486551",
+   "type": "shared-id",
+   "list": "shared_ids",
+   "instrument_id": "DLM2486529",
+   "instrument_title": "High Court Amendment Rules (No 2) 2009",
+   "xml": "secondary-legislation_pco-drafted_2009_334_en_2009-10-27.xml",
+   "where": {
+    "id": "DLM2486551",
+    "instruments": [
+     "DLM2486529",
+     "DLM6959800"
+    ]
+   },
+   "row": {
+    "copies": [
+     {
+      "class": "non-target",
+      "instrument": "DLM2486529",
+      "kind": "table",
+      "loaded": true,
+      "status": "live"
+     },
+     {
+      "class": "non-target",
+      "instrument": "DLM6959800",
+      "kind": "table",
+      "loaded": true,
+      "status": "live"
+     }
+    ],
+    "decision": "no host copy; first loaded copy in DLM2486529",
+    "evidence": "mechanical",
+    "id": "DLM2486551",
+    "instruments": [
+     "DLM2486529",
+     "DLM6959800"
+    ]
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#LMS1556929#after-version#LMS1556938#body:2#LMS1563311###",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "LMS1556929",
+   "instrument_title": "Resource Management (Duration of Consents) Amendment Act 2025",
+   "xml": "act_public_2025_77_en_2025-12-16B.xml",
+   "where": {
+    "holder_id": "LMS1556938",
+    "note_id": "LMS1563311",
+    "holder_path": "body:2"
+   },
+   "row": {
+    "check": "after-version",
+    "evidence": "mechanical",
+    "excerpt": "Section 2: editorial change made by the PCO, on 24 December 2025, under sections 86(1) and 87(m) of the Legislation Act 2019 (2019 No 58).",
+    "holder_id": "LMS1556938",
+    "holder_path": "body:2",
+    "holder_status": "live",
+    "instrument_id": "LMS1556929",
+    "instrument_title": "Resource Management (Duration of Consents) Amendment Act 2025",
+    "note_date": "2025-12-24",
+    "note_id": "LMS1563311",
+    "operation": "editorial change made by the pco",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2025-12-16"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#DLM246253#deleted-unrecorded#DLM246609#body:45####",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "DLM246253",
+   "instrument_title": "Statutes Amendment Act 1947",
+   "xml": "act_public_1947_60_en_2007-09-03.xml",
+   "where": {
+    "holder_id": "DLM246609",
+    "note_id": null,
+    "holder_path": "body:45"
+   },
+   "row": {
+    "check": "deleted-unrecorded",
+    "deletion_notes_above": 0,
+    "deletion_notes_not_read": 0,
+    "deletion_status": "repealed",
+    "evidence": "mechanical",
+    "holder_id": "DLM246609",
+    "holder_path": "body:45",
+    "holder_status": "repealed",
+    "instrument_id": "DLM246253",
+    "instrument_title": "Statutes Amendment Act 1947",
+    "notes_above": 0,
+    "reason": "the provision is marked deleted, and no note records its deletion"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#LMS965256#after-version#LMS965405#body:77#LMS1008605###",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "LMS965256",
+   "instrument_title": "Education and Training Amendment Act 2024",
+   "xml": "act_public_2024_40_en_2024-09-30B.xml",
+   "where": {
+    "holder_id": "LMS965405",
+    "note_id": "LMS1008605",
+    "holder_path": "body:77"
+   },
+   "row": {
+    "check": "after-version",
+    "evidence": "mechanical",
+    "excerpt": "Section 77: editorial change made by the PCO, on 21 November 2024, under sections 86(1) and 87(l)(iii) of the Legislation Act 2019 (2019 No 58).",
+    "holder_id": "LMS965405",
+    "holder_path": "body:77",
+    "holder_status": "live",
+    "instrument_id": "LMS965256",
+    "instrument_title": "Education and Training Amendment Act 2024",
+    "note_date": "2024-11-21",
+    "note_id": "LMS1008605",
+    "operation": "editorial change",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2024-09-30"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#LMS797516#after-version#LMS797537#body:2#LMS1563308###",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "LMS797516",
+   "instrument_title": "Ngāti Pāoa Claims Settlement Act 2025",
+   "xml": "act_public_2025_61_en_2025-11-12B.xml",
+   "where": {
+    "holder_id": "LMS797537",
+    "note_id": "LMS1563308",
+    "holder_path": "body:2"
+   },
+   "row": {
+    "check": "after-version",
+    "evidence": "mechanical",
+    "excerpt": "Section 2: editorial change made by the PCO, on 24 December 2025, under sections 86(1) and 87(m) of the Legislation Act 2019 (2019 No 58).",
+    "holder_id": "LMS797537",
+    "holder_path": "body:2",
+    "holder_status": "live",
+    "instrument_id": "LMS797516",
+    "instrument_title": "Ngāti Pāoa Claims Settlement Act 2025",
+    "note_date": "2025-12-24",
+    "note_id": "LMS1563308",
+    "operation": "editorial change made by the pco",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2025-11-12"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#LMS1014274#after-version#LMS1025584#body:19#LMS1551038###",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "LMS1014274",
+   "instrument_title": "Social Security Amendment Act 2025",
+   "xml": "act_public_2025_25_en_2025-05-21B.xml",
+   "where": {
+    "holder_id": "LMS1025584",
+    "note_id": "LMS1551038",
+    "holder_path": "body:19"
+   },
+   "row": {
+    "check": "after-version",
+    "evidence": "mechanical",
+    "excerpt": "Section 19: editorial change made by the PCO, on 20 November 2025, under sections 86(1) and 87(l)(iii) of the Legislation Act 2019 (2019 No 58).",
+    "holder_id": "LMS1025584",
+    "holder_path": "body:19",
+    "holder_status": "live",
+    "instrument_id": "LMS1014274",
+    "instrument_title": "Social Security Amendment Act 2025",
+    "note_date": "2025-11-20",
+    "note_id": "LMS1551038",
+    "operation": "editorial change",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2025-05-21"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-chain#DLM181593#commencement#DLM183999#body:349A#DLM184207###",
+   "type": "amendment-chain",
+   "list": "amendment_chain_findings",
+   "instrument_id": "DLM181593",
+   "instrument_title": "Cook Islands Act 1915",
+   "xml": "act_public_1915_40_en_2021-10-28.xml",
+   "where": {
+    "holder_id": "DLM183999",
+    "note_id": "DLM184207",
+    "holder_path": "body:349A"
+   },
+   "row": {
+    "check": "commencement",
+    "evidence": "mechanical",
+    "excerpt": "In subsection (2)(f) the words in double square brackets have been substituted for the words to sections 31 and 38 of the Mental Health Act 1911 pursuant to section 5(2) and (3) of the Criminal Justice Amendment Act 1969.",
+    "holder_id": "DLM183999",
+    "holder_path": "body:349A",
+    "holder_status": "live",
+    "instrument_id": "DLM181593",
+    "instrument_title": "Cook Islands Act 1915",
+    "note_date": null,
+    "note_id": "DLM184207",
+    "reason": "the note has no commencement date"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-link#DLM347443#35",
+   "type": "amendment-link",
+   "list": "amendment_faults",
+   "instrument_id": "DLM347443",
+   "instrument_title": "Taxation Review Authorities Act 1994",
+   "xml": "act_public_1994_165_en_2025-11-27.xml",
+   "where": {
+    "site": "body:13",
+    "target_id": "LMS757517",
+    "ref_index": 35
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "holder_work_id": "act_public_2023_34",
+    "instrument_id": "DLM347443",
+    "instrument_title": "Taxation Review Authorities Act 1994",
+    "named_by": "identifier",
+    "named_work_id": "act_public_2024_34",
+    "note_identifier": "Act 2024 No 34",
+    "reason": "the note names Act 2024 No 34, but its link's target is in act_public_2023_34",
+    "ref_index": 35,
+    "scope": "amendment-link",
+    "site": "body:13",
+    "site_status": "live",
+    "target_id": "LMS757517",
+    "text": "section 35"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-link#DLM294043#45",
+   "type": "amendment-link",
+   "list": "amendment_faults",
+   "instrument_id": "DLM294043",
+   "instrument_title": "Gambling (Class 4 Net Proceeds) Regulations 2004",
+   "xml": "secondary-legislation_pco-drafted_2004_365_en_2020-07-01.xml",
+   "where": {
+    "site": "body:16A",
+    "target_id": "DLM3601228",
+    "ref_index": 45
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM294043",
+    "instrument_title": "Gambling (Class 4 Net Proceeds) Regulations 2004",
+    "named_by": "identifier",
+    "named_work_id": "secondary-legislation_pco-drafted_2011_277",
+    "note_identifier": "SR 2011/277",
+    "reason": "dangling: the instrument the note names is loaded and carries no element with this id",
+    "ref_index": 45,
+    "scope": "amendment-link",
+    "site": "body:16A",
+    "site_status": "live",
+    "target_id": "DLM3601228",
+    "text": "regulation 7"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-link#DLM1452900#32",
+   "type": "amendment-link",
+   "list": "amendment_faults",
+   "instrument_id": "DLM1452900",
+   "instrument_title": "Gas Governance (Compliance) Regulations 2008",
+   "xml": "secondary-legislation_pco-drafted_2008_253_en_2023-04-01.xml",
+   "where": {
+    "site": "body:4",
+    "target_id": "LMS777141",
+    "ref_index": 32
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "holder_work_id": "secondary-legislation_pco-drafted_2022_289",
+    "instrument_id": "DLM1452900",
+    "instrument_title": "Gas Governance (Compliance) Regulations 2008",
+    "named_by": "identifier",
+    "named_work_id": "secondary-legislation_pco-drafted_2023_289",
+    "note_identifier": "SL 2023/289",
+    "reason": "the note names SL 2023/289, but its link's target is in secondary-legislation_pco-drafted_2022_289",
+    "ref_index": 32,
+    "scope": "amendment-link",
+    "site": "body:4",
+    "site_status": "live",
+    "target_id": "LMS777141",
+    "text": "regulation 5"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "amendment-link#DLM35097#28",
+   "type": "amendment-link",
+   "list": "amendment_faults",
+   "instrument_id": "DLM35097",
+   "instrument_title": "Maori Purposes Act 1979",
+   "xml": "act_public_1979_136_en_1998-10-22.xml",
+   "where": {
+    "site": "body:21",
+    "target_id": "DLM373324",
+    "ref_index": 28
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "holder_work_id": "act_public_1996_1",
+    "instrument_id": "DLM35097",
+    "instrument_title": "Maori Purposes Act 1979",
+    "named_by": "identifier",
+    "named_work_id": "act_private_1996_1",
+    "note_identifier": "Act 1996 No 1 (P)",
+    "reason": "the note names Act 1996 No 1 (P), but its link's target is in act_public_1996_1",
+    "ref_index": 28,
+    "scope": "amendment-link",
+    "site": "body:21",
+    "site_status": "live",
+    "target_id": "DLM373324",
+    "text": "section 34(1)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "parity#DLM6055201#2#headings#number restart#DLM6055226#/",
+   "type": "parity",
+   "list": "te_reo_parity.findings",
+   "instrument_id": "DLM6055201",
+   "instrument_title": "Te Kawerau ā Maki Claims Settlement Act 2015",
+   "xml": "act_public_2015_75_en_2022-04-12B.xml",
+   "where": {
+    "site": "DLM6055226",
+    "path": "/",
+    "pair": 2,
+    "category": "headings"
+   },
+   "row": {
+    "basis": "number restart",
+    "category": "headings",
+    "en": [],
+    "evidence": "mechanical",
+    "mi": [
+     [
+      0,
+      "subprov.crosshead"
+     ]
+    ],
+    "pair": 2,
+    "path": "/",
+    "root_id": "DLM6055201",
+    "site": "DLM6055226",
+    "source": "Astra 8600dd4",
+    "title": "Te Kawerau ā Maki Claims Settlement Act 2015",
+    "work_id": "act_public_2015_75"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "parity#DLM6055801#3#headings#number restart#DLM6055893#/",
+   "type": "parity",
+   "list": "te_reo_parity.findings",
+   "instrument_id": "DLM6055801",
+   "instrument_title": "Ngāti Kuri Claims Settlement Act 2015",
+   "xml": "act_public_2015_76_en_2022-04-12.xml",
+   "where": {
+    "site": "DLM6055893",
+    "path": "/",
+    "pair": 3,
+    "category": "headings"
+   },
+   "row": {
+    "basis": "number restart",
+    "category": "headings",
+    "en": [],
+    "evidence": "mechanical",
+    "mi": [
+     [
+      0,
+      "subprov.crosshead"
+     ]
+    ],
+    "pair": 3,
+    "path": "/",
+    "root_id": "DLM6055801",
+    "site": "DLM6055893",
+    "source": "Astra 8600dd4",
+    "title": "Ngāti Kuri Claims Settlement Act 2015",
+    "work_id": "act_public_2015_76"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "parity#DLM6577202#1#headings#number restart#DLM6577214#/",
+   "type": "parity",
+   "list": "te_reo_parity.findings",
+   "instrument_id": "DLM6577202",
+   "instrument_title": "Te Rarawa Claims Settlement Act 2015",
+   "xml": "act_public_2015_79_en_2022-04-12.xml",
+   "where": {
+    "site": "DLM6577214",
+    "path": "/",
+    "pair": 1,
+    "category": "headings"
+   },
+   "row": {
+    "basis": "number restart",
+    "category": "headings",
+    "en": [],
+    "evidence": "mechanical",
+    "mi": [
+     [
+      0,
+      "subprov.crosshead"
+     ]
+    ],
+    "pair": 1,
+    "path": "/",
+    "root_id": "DLM6577202",
+    "site": "DLM6577214",
+    "source": "Astra 8600dd4",
+    "title": "Te Rarawa Claims Settlement Act 2015",
+    "work_id": "act_public_2015_79"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "parity#LMS379245#2#label sequence#language headings#LMS379259#None",
+   "type": "parity",
+   "list": "te_reo_parity.findings",
+   "instrument_id": "LMS379245",
+   "instrument_title": "Whakatōhea Claims Settlement Act 2024",
+   "xml": "act_public_2024_15_en_2024-06-04B.xml",
+   "where": {
+    "site": "LMS379259",
+    "path": null,
+    "pair": 2,
+    "category": "label sequence"
+   },
+   "row": {
+    "astra_group": "numbered-structure differences",
+    "basis": "language headings",
+    "category": "label sequence",
+    "evidence": "mechanical",
+    "first_difference": {
+     "en": [
+      2,
+      "label-para",
+      "i",
+      false,
+      "i"
+     ],
+     "mi": [
+      1,
+      "label-para",
+      "b",
+      false,
+      "b"
+     ],
+     "position": 13,
+     "where": "outside definitions"
+    },
+    "pair": 2,
+    "root_id": "LMS379245",
+    "site": "LMS379259",
+    "source": "labels",
+    "title": "Whakatōhea Claims Settlement Act 2024",
+    "work_id": "act_public_2024_15"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "defined-term#DLM1512300#6076",
+   "type": "defined-term",
+   "list": "defined_term_faults",
+   "instrument_id": "DLM1512300",
+   "instrument_title": "Income Tax Act 2007",
+   "xml": "act_public_2007_97_en_2026-09-04.xml",
+   "where": {
+    "site": "body:CZ 13",
+    "target_id": "DLM1522892",
+    "ref_index": 6076
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "reason": "absent",
+    "ref_index": 6076,
+    "scope": "defined-term",
+    "site": "body:CZ 13",
+    "site_status": "live",
+    "target_id": "DLM1522892",
+    "text": "unit trust"
+   },
+   "fresh_instrument": false,
+   "earlier_sample_instrument": true
+  },
+  {
+   "key": "defined-term#DLM1512300#34155",
+   "type": "defined-term",
+   "list": "defined_term_faults",
+   "instrument_id": "DLM1512300",
+   "instrument_title": "Income Tax Act 2007",
+   "xml": "act_public_2007_97_en_2026-09-04.xml",
+   "where": {
+    "site": "body:IT 1",
+    "target_id": "DLM4593554",
+    "ref_index": 34155
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "reason": "repealed definition",
+    "ref_index": 34155,
+    "scope": "defined-term",
+    "site": "body:IT 1",
+    "site_status": "live",
+    "target_id": "DLM4593554",
+    "target_kind": "def-term",
+    "text": "policyholder net loss"
+   },
+   "fresh_instrument": false,
+   "earlier_sample_instrument": true
+  },
+  {
+   "key": "defined-term#DLM1512300#4024",
+   "type": "defined-term",
+   "list": "defined_term_faults",
+   "instrument_id": "DLM1512300",
+   "instrument_title": "Income Tax Act 2007",
+   "xml": "act_public_2007_97_en_2026-09-04.xml",
+   "where": {
+    "site": "body:CW 16E",
+    "target_id": "DLM6442269",
+    "ref_index": 4024
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "reason": "absent",
+    "ref_index": 4024,
+    "scope": "defined-term",
+    "site": "body:CW 16E",
+    "site_status": "live",
+    "target_id": "DLM6442269",
+    "text": "out-of-town secondment"
+   },
+   "fresh_instrument": false,
+   "earlier_sample_instrument": true
+  },
+  {
+   "key": "defined-term#DLM1512300#34096",
+   "type": "defined-term",
+   "list": "defined_term_faults",
+   "instrument_id": "DLM1512300",
+   "instrument_title": "Income Tax Act 2007",
+   "xml": "act_public_2007_97_en_2026-09-04.xml",
+   "where": {
+    "site": "body:IS 2",
+    "target_id": "DLM1521924",
+    "ref_index": 34096
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "reason": "repealed definition",
+    "ref_index": 34096,
+    "scope": "defined-term",
+    "site": "body:IS 2",
+    "site_status": "live",
+    "target_id": "DLM1521924",
+    "target_kind": "def-term",
+    "text": "mining permit area"
+   },
+   "fresh_instrument": false,
+   "earlier_sample_instrument": true
+  },
+  {
+   "key": "defined-term#DLM1512300#52605",
+   "type": "defined-term",
+   "list": "defined_term_faults",
+   "instrument_id": "DLM1512300",
+   "instrument_title": "Income Tax Act 2007",
+   "xml": "act_public_2007_97_en_2026-09-04.xml",
+   "where": {
+    "site": "body:YC 12",
+    "target_id": "DLM1522892",
+    "ref_index": 52605
+   },
+   "row": {
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "reason": "absent",
+    "ref_index": 52605,
+    "scope": "defined-term",
+    "site": "body:YC 12",
+    "site_status": "live",
+    "target_id": "DLM1522892",
+    "text": "unit trust"
+   },
+   "fresh_instrument": false,
+   "earlier_sample_instrument": true
+  },
+  {
+   "key": "type-mismatch#DLM211511#1637",
+   "type": "type-mismatch",
+   "list": "type_mismatch_refs",
+   "instrument_id": "DLM211511",
+   "instrument_title": "Credit Contracts and Consumer Finance Act 2003",
+   "xml": "act_public_2003_52_en_2026-07-01B.xml",
+   "where": {
+    "site": "sch1AA:3/2/f",
+    "target_id": "DLM6501318",
+    "ref_index": 1637
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM211511",
+    "instrument_title": "Credit Contracts and Consumer Finance Act 2003",
+    "reason": "extref target is in its own instrument",
+    "ref_index": 1637,
+    "scope": "external",
+    "site": "sch1AA:3/2/f",
+    "site_status": "live",
+    "target_id": "DLM6501318",
+    "text": "section 9C(2)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "type-mismatch#DLM7396610#154",
+   "type": "type-mismatch",
+   "list": "type_mismatch_refs",
+   "instrument_id": "DLM7396610",
+   "instrument_title": "Social Workers Registration Legislation Act 2019",
+   "xml": "act_public_2019_3_en_2024-02-22.xml",
+   "where": {
+    "site": "body:61",
+    "target_id": "LMS89910",
+    "ref_index": 154
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM7396610",
+    "instrument_title": "Social Workers Registration Legislation Act 2019",
+    "reason": "extref target is in its own instrument",
+    "ref_index": 154,
+    "scope": "external",
+    "site": "body:61",
+    "site_status": "live",
+    "target_id": "LMS89910",
+    "text": "section 39(1)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "type-mismatch#DLM1454720#61",
+   "type": "type-mismatch",
+   "list": "type_mismatch_refs",
+   "instrument_id": "DLM1454720",
+   "instrument_title": "Court Martial Appeal Court Rules 2008",
+   "xml": "secondary-legislation_pco-drafted_2008_238_en_2022-06-23.xml",
+   "where": {
+    "site": "body:44/3",
+    "target_id": "DLM1454704",
+    "ref_index": 61
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM1454720",
+    "instrument_title": "Court Martial Appeal Court Rules 2008",
+    "reason": "extref target is in its own instrument",
+    "ref_index": 61,
+    "scope": "external",
+    "site": "body:44/3",
+    "site_status": "live",
+    "target_id": "DLM1454704",
+    "text": "rule 43(1)(b)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "type-mismatch#DLM391105#22",
+   "type": "type-mismatch",
+   "list": "type_mismatch_refs",
+   "instrument_id": "DLM391105",
+   "instrument_title": "Ngāti Mutunga Claims Settlement Act 2006",
+   "xml": "act_public_2006_61_en_2022-04-12.xml",
+   "where": {
+    "site": "body:7/7/d/ii",
+    "target_id": "DLM435834",
+    "ref_index": 22
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM391105",
+    "instrument_title": "Ngāti Mutunga Claims Settlement Act 2006",
+    "reason": "act citation points at a schedule element, not an instrument",
+    "ref_index": 22,
+    "scope": "act-citation",
+    "site": "body:7/7/d/ii",
+    "site_status": "live",
+    "target_id": "DLM435834",
+    "text": "Treaty of Waitangi (te Tiriti o Waitangi)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "type-mismatch#DLM6623700#173",
+   "type": "type-mismatch",
+   "list": "type_mismatch_refs",
+   "instrument_id": "DLM6623700",
+   "instrument_title": "Statutes Amendment Act 2016",
+   "xml": "act_public_2016_104_en_2016-12-16.xml",
+   "where": {
+    "site": "sch1#empowering-prov",
+    "target_id": "DLM6623768",
+    "ref_index": 173
+   },
+   "row": {
+    "basis": "id",
+    "document": null,
+    "evidence": "mechanical",
+    "instrument_id": "DLM6623700",
+    "instrument_title": "Statutes Amendment Act 2016",
+    "reason": "extref target is in its own instrument",
+    "ref_index": 173,
+    "scope": "external",
+    "site": "sch1#empowering-prov",
+    "site_status": "live",
+    "target_id": "DLM6623768",
+    "text": "s 19"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "subdivision#LMS1009407#29#(1)(d)#0",
+   "type": "subdivision",
+   "list": "subdivision_refs",
+   "instrument_id": "LMS1009407",
+   "instrument_title": "Legislation Amendment Act 2026",
+   "xml": "act_public_2026_7_en_2026-03-16B.xml",
+   "where": {
+    "site": "body:5/1",
+    "target_id": "DLM7298132",
+    "ref_index": 29
+   },
+   "row": {
+    "basis": "id",
+    "designation": "(1)(d)",
+    "document": null,
+    "evidence": "mechanical",
+    "form": "single",
+    "holder": "DLM7298104",
+    "instrument_id": "LMS1009407",
+    "instrument_title": "Legislation Amendment Act 2026",
+    "item": 0,
+    "outcome": "present",
+    "ref_index": 29,
+    "scope": "external",
+    "site": "body:5/1",
+    "site_status": "live",
+    "subdivision_status": "repealed",
+    "target_id": "DLM7298132",
+    "text": "section 4(1)(d)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "subdivision#DLM5708801#7#(b)#0",
+   "type": "subdivision",
+   "list": "subdivision_refs",
+   "instrument_id": "DLM5708801",
+   "instrument_title": "New Zealand Superannuation and Retirement Income Amendment Act 2015",
+   "xml": "act_public_2015_93_en_2015-10-22.xml",
+   "where": {
+    "site": "body:9/1",
+    "target_id": "DLM115416",
+    "ref_index": 7
+   },
+   "row": {
+    "basis": "id",
+    "designation": "(b)",
+    "document": null,
+    "evidence": "mechanical",
+    "form": "single",
+    "holder": "DLM113923",
+    "instrument_id": "DLM5708801",
+    "instrument_title": "New Zealand Superannuation and Retirement Income Amendment Act 2015",
+    "item": 0,
+    "outcome": "absent",
+    "reason": "no (b) at the provision's first level",
+    "ref_index": 7,
+    "scope": "external",
+    "site": "body:9/1",
+    "site_status": "live",
+    "target_id": "DLM115416",
+    "text": "clause 39(b)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "subdivision#DLM3317300#31#(2)#0",
+   "type": "subdivision",
+   "list": "subdivision_refs",
+   "instrument_id": "DLM3317300",
+   "instrument_title": "Immigration (Visa, Entry Permission, and Related Matters) Amendment Regulations 2010",
+   "xml": "secondary-legislation_pco-drafted_2010_382_en_2010-10-26.xml",
+   "where": {
+    "site": "body:18/2",
+    "target_id": "DLM3148142",
+    "ref_index": 31
+   },
+   "row": {
+    "basis": "id",
+    "designation": "(2)",
+    "document": null,
+    "evidence": "mechanical",
+    "form": "single",
+    "holder": "DLM3148100",
+    "instrument_id": "DLM3317300",
+    "instrument_title": "Immigration (Visa, Entry Permission, and Related Matters) Amendment Regulations 2010",
+    "item": 0,
+    "outcome": "present",
+    "ref_index": 31,
+    "scope": "external",
+    "site": "body:18/2",
+    "site_status": "live",
+    "subdivision_status": "repealed",
+    "target_id": "DLM3148142",
+    "text": "Regulation 19(2)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "subdivision#LMS543945#760#(a)#0",
+   "type": "subdivision",
+   "list": "subdivision_refs",
+   "instrument_id": "LMS543945",
+   "instrument_title": "Taxation (Annual Rates for 2021–22, GST, and Remedial Matters) Act 2022",
+   "xml": "act_public_2022_10_en_2025-03-31B.xml",
+   "where": {
+    "site": "body:242/1",
+    "target_id": "DLM6803479",
+    "ref_index": 760
+   },
+   "row": {
+    "basis": "id",
+    "designation": "(a)",
+    "document": null,
+    "evidence": "mechanical",
+    "form": "list",
+    "holder": "DLM253150",
+    "instrument_id": "LMS543945",
+    "instrument_title": "Taxation (Annual Rates for 2021–22, GST, and Remedial Matters) Act 2022",
+    "item": 0,
+    "outcome": "present",
+    "ref_index": 760,
+    "scope": "external",
+    "site": "body:242/1",
+    "site_status": "live",
+    "subdivision_status": "repealed",
+    "target_id": "DLM6803479",
+    "text": "section 180D(a) and (b)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  },
+  {
+   "key": "subdivision#LMS1583354#4#(2)#0",
+   "type": "subdivision",
+   "list": "subdivision_refs",
+   "instrument_id": "LMS1583354",
+   "instrument_title": "United Nations Sanctions (Lebanon) Amendment Regulations 2026",
+   "xml": "secondary-legislation_pco-drafted_2026_70_en_2026-04-07B.xml",
+   "where": {
+    "site": "body:4",
+    "target_id": "DLM1471807",
+    "ref_index": 4
+   },
+   "row": {
+    "basis": "id",
+    "designation": "(2)",
+    "document": null,
+    "evidence": "mechanical",
+    "form": "single",
+    "holder": "DLM1471563",
+    "instrument_id": "LMS1583354",
+    "instrument_title": "United Nations Sanctions (Lebanon) Amendment Regulations 2026",
+    "item": 0,
+    "outcome": "present",
+    "ref_index": 4,
+    "scope": "external",
+    "site": "body:4",
+    "site_status": "live",
+    "subdivision_status": "repealed",
+    "target_id": "DLM1471807",
+    "text": "regulation 14(2)"
+   },
+   "fresh_instrument": true,
+   "earlier_sample_instrument": false
+  }
+ ]
+}

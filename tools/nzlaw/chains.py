@@ -38,7 +38,13 @@ structured fields PCO marks up (``amended-provision``,
    anywhere in the instrument. A provision inside a deleted Part or
    schedule with no such note is counted as not checked: the parser keeps
    the notes of provisions, not of Parts and schedules, where its deletion
-   may be recorded. Conversely, a note recording a deletion
+   may be recorded. A provision with no such note whose own note, or one
+   above it, records an editorial change made under section 87(o) of the
+   Legislation Act 2019 ("changes may be made to show the effect of any
+   amendment or repeal") and names it is counted as recorded by an
+   editorial change, not as a finding (backlog B7: Accident Compensation
+   Act 2001 s 329(1)(m)). Such a note is not a deletion note for the
+   converse check. Conversely, a note recording a deletion
    names provisions that the text marks deleted, or that a later note (by
    date) restores. A note whose operation removes words from its provision
    ("In subsection (1) the words ... were omitted") records a partial
@@ -636,6 +642,23 @@ def removing_words(note: dict) -> bool:
     return not deleting(note) and any(_deletes(event) and removes_words(event) for event in subject_events(note))
 
 
+# Backlog B7: PCO's editorial change "to show the effect of any amendment or
+# repeal" (Legislation Act 2019 s 87(o)), recorded in a provision's note.
+EDITORIAL_EFFECT = re.compile(r"\b87\(o\)")
+
+
+def shows_effect(note: dict) -> bool:
+    """An editorial-change note made under section 87(o) of the
+    Legislation Act 2019, which lets PCO change the text to show the effect
+    of an amendment or repeal ("Section 329(1)(m): editorial change made by
+    the PCO, on 29 April 2026, under sections 86(1) and 87(o) of the
+    Legislation Act 2019")."""
+
+    raw = " ".join((note.get("raw") or "").split())
+    return (_operation(note).startswith("editorial change") and "Legislation Act 2019" in raw
+            and bool(EDITORIAL_EFFECT.search(raw)))
+
+
 def restoring(item: dict) -> bool:
     return _operation(item).startswith(RESTORING)
 
@@ -801,7 +824,8 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
         # on their one unlabelled subsection, not on themselves (queue 09
         # item 1, bug 4; ``marked_deletion``).
         "deletions": {"deleted_provisions": 0, "marked_on_its_body": 0, "recorded": 0, "recorded_on_it_or_above": 0,
-                      "recorded_elsewhere": 0, "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
+                      "recorded_elsewhere": 0, "recorded_by_an_editorial_change": 0,
+                      "not_checked_inside_a_deleted_part_or_schedule": 0, "unrecorded": 0,
                       "unrecorded_with_no_note_above": 0, "unrecorded_with_a_deletion_note_not_read": 0},
         # ``partial_deletions_words_removed``: notes whose only deletion
         # removes words from the provision ("the words ... were omitted"),
@@ -1068,6 +1092,13 @@ def chain_checks(instruments: list[dict], corpus=None) -> tuple[list[dict], dict
                 elif named.covers(record["ctx"], path):
                     group["recorded"] += 1
                     group["recorded_elsewhere"] += 1
+                elif any(covers(target, record["ctx"], path)
+                         for holder, note in above if shows_effect(note)
+                         for target in note_targets(note, holder["ctx"], top(holder), bare_path(holder)) or []):
+                    # Recorded as an editorial change to show the effect of a
+                    # repeal (Legislation Act 2019 s 87(o); backlog B7).
+                    group["recorded"] += 1
+                    group["recorded_by_an_editorial_change"] += 1
                 elif (record["ctx"], top(record)) in containers_deleted:
                     group["not_checked_inside_a_deleted_part_or_schedule"] += 1
                 else:

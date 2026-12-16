@@ -52,6 +52,9 @@ ROW_LISTS = (
 NESTED_ROW_LISTS = (
     ("amendment_chains", "format_variants"),
     ("amendment_chains", "undetermined"),
+    # Backlog B7: counted, not faults (``faults.amendment_links``).
+    ("amendment_chains", "own_instrument_links"),
+    ("amendment_chains", "format_variants_outside"),
     ("te_reo_parity", "findings"),
     ("te_reo_parity", "undetermined"),
 )

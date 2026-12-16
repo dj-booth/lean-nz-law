@@ -20,8 +20,8 @@
   "loaded": 8890
  },
  "list_lengths": {
-  "amendment_chain_findings": 1511,
-  "amendment_faults": 91,
+  "amendment_chain_findings": 1510,
+  "amendment_faults": 62,
   "dangling_refs": 342,
   "defined_term_faults": 63,
   "duplicate_ids": 0,
@@ -31,23 +31,25 @@
   "repealed_instrument_refs": 0,
   "repealed_provision_refs": 8582,
   "shared_ids": 146,
+  "subdivision_readings": 720,
+  "subdivision_refs": 4618,
   "synthetic_instruments": 0,
   "type_mismatch_refs": 294
  },
  "summary": {
-  "amendment_chain_findings": 1511,
+  "amendment_chain_findings": 1510,
   "amendment_chain_findings_by_check": {
    "after-version": 375,
    "assent": 250,
    "commencement": 206,
-   "deleted-unrecorded": 544,
+   "deleted-unrecorded": 543,
    "deletion-live": 49,
    "deletion-missing": 25,
    "identifier-mismatch": 50,
    "not-monotone": 9,
    "signature": 3
   },
-  "amendment_faults": 91,
+  "amendment_faults": 62,
   "by_reference_kind": {
    "dangling_refs": {
     "act-citation": 12,
@@ -67,6 +69,10 @@
     "act-citation": 4,
     "external": 6488,
     "internal": 2090
+   },
+   "subdivision_refs": {
+    "external": 4046,
+    "internal": 572
    },
    "type_mismatch_refs": {
     "act-citation": 45,
@@ -92,6 +98,10 @@
     "live": 8198,
     "repealed": 383
    },
+   "subdivision_refs": {
+    "live": 4549,
+    "repealed": 69
+   },
    "type_mismatch_refs": {
     "live": 294
    }
@@ -104,6 +114,78 @@
    "direction mismatch: term link to an element of another instrument": 1,
    "repealed definition": 34
   },
+  "denominators": {
+   "amendment_chain_findings": {
+    "all": 166699,
+    "live_sites": null,
+    "of": "history notes on host provisions read; and 24185 deleted host provisions checked for a note recording the deletion"
+   },
+   "amendment_faults": {
+    "all": 175374,
+    "live_sites": 159184,
+    "of": "history-note amendment links checked"
+   },
+   "dangling_refs": {
+    "all": 414195,
+    "live_sites": 413333,
+    "of": "host cross-references checked (intref, extref, leg-title)"
+   },
+   "defined_term_faults": {
+    "all": 22915,
+    "live_sites": 22915,
+    "of": "host defined-term links (term)"
+   },
+   "duplicate_ids": {
+    "all": 1471668,
+    "live_sites": null,
+    "of": "elements with an id read"
+   },
+   "duplicate_labels": {
+    "all": 1142506,
+    "live_sites": null,
+    "of": "host provisions read (prov, and subprov and label-para with a label)"
+   },
+   "expired_provision_refs": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "external_unverified_refs": {
+    "all": 205574,
+    "live_sites": 205492,
+    "of": "host external references and Act citations (extref, leg-title)"
+   },
+   "references_with_findings": {
+    "all": 414195,
+    "live_sites": 413333,
+    "of": "host cross-references checked (intref, extref, leg-title)"
+   },
+   "repealed_instrument_refs": {
+    "all": 191893,
+    "live_sites": 191813,
+    "of": "host external references and Act citations that resolve in a loaded instrument"
+   },
+   "repealed_provision_refs": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "subdivision_refs": {
+    "all": 127205,
+    "live_sites": 127011,
+    "of": "designations below section level read from link text and looked up"
+   },
+   "te_reo_parity_findings": {
+    "all": 115,
+    "live_sites": null,
+    "of": "Māori and English run pairs compared"
+   },
+   "type_mismatch_refs": {
+    "all": 191893,
+    "live_sites": 191813,
+    "of": "host external references and Act citations that resolve in a loaded instrument"
+   }
+  },
   "duplicate_ids": 0,
   "duplicate_labels": 1052,
   "duplicate_labels_by_kind": {
@@ -115,6 +197,63 @@
    "reused-after-repeal": 477,
    "unlabelled": 35
   },
+  "evidence": {
+   "amendment_chain_findings": {
+    "mechanical": 1510
+   },
+   "amendment_chains/format_variants": {
+    "mechanical": 3
+   },
+   "amendment_chains/format_variants_outside": {
+    "mechanical": 5
+   },
+   "amendment_chains/own_instrument_links": {
+    "mechanical": 24
+   },
+   "amendment_chains/undetermined": {},
+   "amendment_faults": {
+    "mechanical": 62
+   },
+   "dangling_refs": {
+    "mechanical": 1,
+    "proved": 341
+   },
+   "defined_term_faults": {
+    "mechanical": 63
+   },
+   "duplicate_ids": {},
+   "duplicate_labels": {
+    "mechanical": 1052
+   },
+   "expired_provision_refs": {
+    "proved": 109
+   },
+   "external_unverified_refs": {
+    "mechanical": 13608
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "proved": 8582
+   },
+   "shared_ids": {
+    "mechanical": 146
+   },
+   "subdivision_readings": {
+    "mechanical": 720
+   },
+   "subdivision_refs": {
+    "mechanical": 4618
+   },
+   "te_reo_parity/findings": {
+    "mechanical": 58
+   },
+   "te_reo_parity/undetermined": {
+    "mechanical": 2
+   },
+   "type_mismatch_refs": {
+    "mechanical": 294
+   }
+  },
   "expired_provision_refs": 109,
   "external_unverified_by_reason": {
    "target id in an unloaded corpus instrument": 0,
@@ -125,7 +264,7 @@
   "external_unverified_refs": 13608,
   "host_id_clashes": 1,
   "live_sites": {
-   "amendment_faults": 86,
+   "amendment_faults": 57,
    "by_reference_kind": {
     "dangling_refs": {
      "act-citation": 12,
@@ -145,6 +284,10 @@
      "act-citation": 4,
      "external": 6485,
      "internal": 1709
+    },
+    "subdivision_refs": {
+     "external": 4046,
+     "internal": 503
     },
     "type_mismatch_refs": {
      "act-citation": 45,
@@ -170,12 +313,22 @@
    "references_with_findings": 8931,
    "repealed_instrument_refs": 0,
    "repealed_provision_refs": 8198,
+   "subdivision_refs": 4549,
    "type_mismatch_refs": 294,
    "unresolved_external": 13302
   },
   "references_with_findings": 9319,
   "repealed_instrument_refs": 0,
   "repealed_provision_refs": 8582,
+  "subdivision_references_with_findings": 4072,
+  "subdivision_refs": 4618,
+  "subdivision_refs_by_outcome": {
+   "absent": 1374,
+   "present, expired": 1,
+   "present, repealed": 3205,
+   "under (N), expired": 1,
+   "under (N), repealed": 37
+  },
   "te_reo_parity_findings": 58,
   "type_mismatch_refs": 294,
   "unresolved_external": 13304
@@ -268,10 +421,10 @@
  "amendment_chains": {
   "by_series": {
    "Act": {
-    "dangling": 9,
+    "dangling": 4,
     "format variant": 3,
     "mismatch": 35,
-    "nowhere": 5357,
+    "nowhere": 5362,
     "other": 18,
     "resolved": 137784
    },
@@ -310,10 +463,10 @@
    "SR": {
     "dangling": 3,
     "format variant": 0,
-    "mismatch": 29,
+    "mismatch": 5,
     "nowhere": 261,
     "other": 6,
-    "resolved": 9136
+    "resolved": 9160
    },
    "amending-leg title": {
     "dangling": 0,
@@ -401,10 +554,11 @@
      "deleted_provisions": 24222,
      "marked_on_its_body": 11,
      "not_checked_inside_a_deleted_part_or_schedule": 37,
-     "recorded": 23641,
+     "recorded": 23642,
+     "recorded_by_an_editorial_change": 1,
      "recorded_elsewhere": 1,
      "recorded_on_it_or_above": 23640,
-     "unrecorded": 544,
+     "unrecorded": 543,
      "unrecorded_with_a_deletion_note_not_read": 52,
      "unrecorded_with_no_note_above": 444
     },
@@ -419,12 +573,12 @@
      "sequences": 7370
     }
    },
-   "findings": 1511,
+   "findings": 1510,
    "findings_by_check": {
     "after-version": 375,
     "assent": 250,
     "commencement": 206,
-    "deleted-unrecorded": 544,
+    "deleted-unrecorded": 543,
     "deletion-live": 49,
     "deletion-missing": 25,
     "identifier-mismatch": 50,
@@ -441,8 +595,9 @@
     "outside_provisions": 20068
    }
   },
-  "findings": 91,
+  "findings": 62,
   "format_variants": 3,
+  "format_variants_outside": 5,
   "links": 175374,
   "named_by": {
    "amending-leg title": 53,
@@ -452,17 +607,18 @@
   },
   "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. With neither, a note with one amending-leg element whose title exactly one manifest work has names that work: the title route, counted apart as \"amending-leg title\", never as an identifier match. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
   "outcomes": {
-   "fault": 91,
+   "fault": 62,
    "host target of several instruments": 0,
    "in a corpus instrument that is not loaded": 0,
-   "nowhere; the note names an instrument that is not in the corpus": 5977,
+   "nowhere; the note names an instrument that is not in the corpus": 5982,
    "nowhere; the note names no single instrument": 10,
    "nowhere; the note's one amending-leg title names an instrument that is not in the corpus": 4,
    "on a non-host or non-target copy only": 26,
-   "resolved in a loaded instrument": 169266,
+   "resolved in a loaded instrument": 169290,
    "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
   },
   "outside_history_notes": 24,
+  "own_instrument_links": 24,
   "status": "checked",
   "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. The chain checks never name an amending instrument by its title alone; the amendment links' title route is counted apart.",
   "undetermined": 0
@@ -636,11 +792,8 @@
   },
   "amendment_faults": {
    "amendment-link": {
-    "the note names SR 2012/345, but its link's target is in act_public_2001_51": {
-     "live": 24
-    },
     "dangling: the instrument the note names is loaded and carries no element with this id": {
-     "live": 11,
+     "live": 6,
      "repealed": 2
     },
     "the note names Act 2007 No 14, but its link's target is in act_public_2017_14": {
@@ -799,10 +952,12 @@
   "status": "checked",
   "undetermined": [
    {
+    "evidence": "mechanical",
     "title": "Public Audit Act 2001",
     "work_id": "act_public_2001_10"
    },
    {
+    "evidence": "mechanical",
     "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
     "work_id": "act_public_2017_7"
    }

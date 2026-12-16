@@ -1,0 +1,797 @@
+{
+ "notice": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "seed": 20261218,
+ "sampled": 50,
+ "overall": {
+  "true": 20,
+  "deliberate": 27,
+  "false_positive": 3,
+  "precision": 0.94,
+  "wilson95": [
+   0.838,
+   0.979
+  ],
+  "weighted_by_list_size": 0.982
+ },
+ "types": {
+  "dangling": {
+   "sampled": 6,
+   "true": 4,
+   "deliberate": 2,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.61,
+    1.0
+   ],
+   "true_share": 0.667,
+   "list_size": 342,
+   "below_90": false
+  },
+  "repealed-target": {
+   "sampled": 5,
+   "true": 3,
+   "deliberate": 2,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.566,
+    1.0
+   ],
+   "true_share": 0.6,
+   "list_size": 8582,
+   "below_90": false
+  },
+  "expired-target": {
+   "sampled": 3,
+   "true": 0,
+   "deliberate": 3,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "true_share": 0.0,
+   "list_size": 109,
+   "below_90": false
+  },
+  "duplicate-label": {
+   "sampled": 4,
+   "true": 1,
+   "deliberate": 3,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.51,
+    1.0
+   ],
+   "true_share": 0.25,
+   "list_size": 1052,
+   "below_90": false
+  },
+  "shared-id": {
+   "sampled": 3,
+   "true": 0,
+   "deliberate": 3,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.438,
+    1.0
+   ],
+   "true_share": 0.0,
+   "list_size": 146,
+   "below_90": false
+  },
+  "amendment-chain": {
+   "sampled": 6,
+   "true": 2,
+   "deliberate": 3,
+   "false_positive": 1,
+   "precision": 0.833,
+   "wilson95": [
+    0.436,
+    0.97
+   ],
+   "true_share": 0.333,
+   "list_size": 1511,
+   "below_90": true
+  },
+  "amendment-link": {
+   "sampled": 4,
+   "true": 2,
+   "deliberate": 0,
+   "false_positive": 2,
+   "precision": 0.5,
+   "wilson95": [
+    0.15,
+    0.85
+   ],
+   "true_share": 0.5,
+   "list_size": 91,
+   "below_90": true
+  },
+  "parity": {
+   "sampled": 4,
+   "true": 1,
+   "deliberate": 3,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.51,
+    1.0
+   ],
+   "true_share": 0.25,
+   "list_size": 58,
+   "below_90": false
+  },
+  "defined-term": {
+   "sampled": 5,
+   "true": 5,
+   "deliberate": 0,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.566,
+    1.0
+   ],
+   "true_share": 1.0,
+   "list_size": 63,
+   "below_90": false
+  },
+  "type-mismatch": {
+   "sampled": 5,
+   "true": 2,
+   "deliberate": 3,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.566,
+    1.0
+   ],
+   "true_share": 0.4,
+   "list_size": 294,
+   "below_90": false
+  },
+  "subdivision": {
+   "sampled": 5,
+   "true": 0,
+   "deliberate": 5,
+   "false_positive": 0,
+   "precision": 1.0,
+   "wilson95": [
+    0.566,
+    1.0
+   ],
+   "true_share": 0.0,
+   "list_size": 4618,
+   "below_90": false
+  }
+ },
+ "rows": [
+  {
+   "key": "dangling#DLM6635900#12",
+   "type": "dangling",
+   "instrument_title": "Construction Contracts Amendment Regulations 2015",
+   "where": {
+    "site": "body:8",
+    "target_id": "DLM6635921",
+    "ref_index": 12
+   },
+   "verdict": "deliberate",
+   "reason": "'2' in 'replace forms 1 and 2 with the forms 1, 2, and 2A set out in the Schedule' links to the new form 2 inside the amend block of this instrument's own Schedule, the text it inserts"
+  },
+  {
+   "key": "dangling#LMS1572953#17",
+   "type": "dangling",
+   "instrument_title": "Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026",
+   "where": {
+    "site": "body:4",
+    "target_id": "LMS842384",
+    "ref_index": 17
+   },
+   "verdict": "true",
+   "reason": "'Schedule 1' in cl 4 links to Schedule 1 of another instrument, the Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023"
+  },
+  {
+   "key": "dangling#LMS511923#6",
+   "type": "dangling",
+   "instrument_title": "Public Finance (Crown Regional Holdings Limited) Order 2021",
+   "where": {
+    "site": "sch#LMS511931#empowering-prov",
+    "target_id": "LMS433776",
+    "ref_index": 6
+   },
+   "verdict": "true",
+   "reason": "'cl 3(2)' in the schedule's empowering-provision note links to cl 3 of another instrument, the Public Finance (Ngāpuhi Investment Fund Limited) Order 2020"
+  },
+  {
+   "key": "dangling#DLM2546300#400",
+   "type": "dangling",
+   "instrument_title": "Taxation (Annual Rates, Trans-Tasman Savings Portability, KiwiSaver, and Remedial Matters) Act 2010",
+   "where": {
+    "site": "body:122",
+    "target_id": "DLM2955246",
+    "ref_index": 400
+   },
+   "verdict": "true",
+   "reason": "'schedule 2' links to the table inside schedule 2 (DLM2955246), not to schedule 2 itself (DLM2955245); a table is not a reference target"
+  },
+  {
+   "key": "dangling#DLM4771200#38",
+   "type": "dangling",
+   "instrument_title": "Civil Aviation Charges Regulations (No 2) 1991 Amendment Regulations 2012",
+   "where": {
+    "site": "body:22/1",
+    "target_id": "DLM4771261",
+    "ref_index": 38
+   },
+   "verdict": "deliberate",
+   "reason": "'the Schedule' in r 22(1) links to the replacement Schedule set out in the amend block of this instrument's schedule, the text it inserts into the principal regulations"
+  },
+  {
+   "key": "dangling#DLM2378400#59",
+   "type": "dangling",
+   "instrument_title": "Climate Change (Unique Emissions Factors) Regulations 2009",
+   "where": {
+    "site": "body:6/1/a/i",
+    "target_id": "DLM1635632",
+    "ref_index": 59
+   },
+   "verdict": "true",
+   "reason": "an intref to regulation 4(1) of the Climate Change (Liquid Fossil Fuels) Regulations 2008, which the words name: the target is right but the link is marked internal"
+  },
+  {
+   "key": "repealed-target#DLM242535#984",
+   "type": "repealed-target",
+   "instrument_title": "Crown Minerals Act 1991",
+   "where": {
+    "site": "body:89/3/c",
+    "target_id": "DLM246768",
+    "ref_index": 984
+   },
+   "verdict": "true",
+   "reason": "s 89(3)(c), inserted in 2025, cites 'a notice of expiry of a permit given under section 88(2) or (3)' but links to the old s 88 (Recorded documents), repealed in 2018; the live s 88 (Notification of expiry of permit, LMS1466154) is the one meant"
+  },
+  {
+   "key": "repealed-target#DLM1400100#2191",
+   "type": "repealed-target",
+   "instrument_title": "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009",
+   "where": {
+    "site": "body:619/1",
+    "target_id": "DLM351039",
+    "ref_index": 2191
+   },
+   "verdict": "deliberate",
+   "reason": "amending instruction 'After section 33A(1)(b)(ixa), the following is inserted' (2009); Tax Administration Act s 33A was repealed in 2016"
+  },
+  {
+   "key": "repealed-target#DLM433612#4171",
+   "type": "repealed-target",
+   "instrument_title": "Land Transport Act 1998",
+   "where": {
+    "site": "body:175A/1",
+    "target_id": "LMS649420",
+    "ref_index": 4171
+   },
+   "verdict": "true",
+   "reason": "live s 175A(1) requires a review of 'the targets ... set out in section 175'; s 175 was repealed on 1 January 2026"
+  },
+  {
+   "key": "repealed-target#DLM4484613#14",
+   "type": "repealed-target",
+   "instrument_title": "Charities Amendment Act (No 2) 2012",
+   "where": {
+    "site": "body:13/4",
+    "target_id": "DLM59147",
+    "ref_index": 14
+   },
+   "verdict": "true",
+   "reason": "live s 13(4) cites sections 56(1), 57, 62(3), 63(3) and 243 of the Employment Relations Act 2000; s 63 was repealed on 6 March 2015"
+  },
+  {
+   "key": "repealed-target#DLM4687619#16",
+   "type": "repealed-target",
+   "instrument_title": "Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2012",
+   "where": {
+    "site": "body:11",
+    "target_id": "DLM2938416",
+    "ref_index": 16
+   },
+   "verdict": "deliberate",
+   "reason": "amending instruction 'Replace regulation 67(3) with:' (2012); regulation 67 was revoked in 2023"
+  },
+  {
+   "key": "expired-target#DLM7309400#2052",
+   "type": "expired-target",
+   "instrument_title": "Health and Safety at Work (Hazardous Substances) Regulations 2017",
+   "where": {
+    "site": "sch1:1",
+    "target_id": "DLM385402",
+    "ref_index": 2052
+   },
+   "verdict": "deliberate",
+   "reason": "'issued ... under section 160A of the HSNO Act as in force on 28 June 2006': a dated reference to the expired s 160A"
+  },
+  {
+   "key": "expired-target#DLM4057400#39",
+   "type": "expired-target",
+   "instrument_title": "Bail Amendment Act 2011",
+   "where": {
+    "site": "body:14",
+    "target_id": "DLM4057411",
+    "ref_index": 39
+   },
+   "verdict": "deliberate",
+   "reason": "s 14 'Sections 7 to 9 expire on the date that section 15 comes into force': the expiry provision names what it ends"
+  },
+  {
+   "key": "expired-target#DLM324737#645",
+   "type": "expired-target",
+   "instrument_title": "Aquaculture Reform (Repeals and Transitional Provisions) Act 2004",
+   "where": {
+    "site": "body:58",
+    "target_id": "DLM325332",
+    "ref_index": 645
+   },
+   "verdict": "deliberate",
+   "reason": "s 58 'Section 57 expires on the close of ...': the expiry provision names what it ends"
+  },
+  {
+   "key": "duplicate-label#DLM3001200#sch#DLM3001209#1./m#,",
+   "type": "duplicate-label",
+   "instrument_title": "Double Tax Agreements (Turks and Caicos Islands) Order 2010",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "1./m",
+    "ctx": "sch#DLM3001209"
+   },
+   "verdict": "true",
+   "reason": "Article 4(1) of the reproduced agreement has two paragraphs labelled (m), 'Requested Party' and 'Requesting Party'"
+  },
+  {
+   "key": "duplicate-label#DLM87622#body#57ZA#LMS1506101,DLM88798",
+   "type": "duplicate-label",
+   "instrument_title": "Commerce Act 1986",
+   "where": {
+    "ids": [
+     "LMS1506101",
+     "DLM88798"
+    ],
+    "path": "57ZA",
+    "ctx": "body"
+   },
+   "verdict": "deliberate",
+   "reason": "label reused after repeal: the live s 57ZA (water services) and the old s 57ZA (Part 4A, repealed 2004)"
+  },
+  {
+   "key": "duplicate-label#DLM226229#body#65L#LMS1702459,LMS56357,DLM1472479",
+   "type": "duplicate-label",
+   "instrument_title": "Land Transport Management Act 2003",
+   "where": {
+    "ids": [
+     "LMS1702459",
+     "LMS56357",
+     "DLM1472479"
+    ],
+    "path": "65L",
+    "ctx": "body"
+   },
+   "verdict": "deliberate",
+   "reason": "label reused after repeal: the live s 65L and two repealed ones (2013, 2024)"
+  },
+  {
+   "key": "duplicate-label#DLM5322900#body#8/15#,",
+   "type": "duplicate-label",
+   "instrument_title": "Maungaharuru-Tangitū Hapū Claims Settlement Act 2014",
+   "where": {
+    "ids": [
+     "",
+     ""
+    ],
+    "path": "8/15",
+    "ctx": "body"
+   },
+   "verdict": "deliberate",
+   "reason": "s 8(15) in Māori and then in English, untagged: parallel texts carry the same labels"
+  },
+  {
+   "key": "shared-id#DLM3134143",
+   "type": "shared-id",
+   "instrument_title": "Resource Management (Forms, Fees, and Procedure) Regulations 2003",
+   "where": {
+    "id": "DLM3134143",
+    "instruments": [
+     "DLM195259",
+     "DLM3134100"
+    ]
+   },
+   "verdict": "deliberate",
+   "reason": "form 8's table carries one id in the Resource Management (Forms, Fees, and Procedure) Regulations 2003 and in the amend block of the 2010 amendment regulations that inserted it"
+  },
+  {
+   "key": "shared-id#DLM10132",
+   "type": "shared-id",
+   "instrument_title": "Takeovers Regulations 2000",
+   "where": {
+    "id": "DLM10132",
+    "instruments": [
+     "DLM10100",
+     "DLM4094903"
+    ]
+   },
+   "verdict": "deliberate",
+   "reason": "the def-term 'director' in the Takeovers Code (Takeovers Regulations 2000) and in the amend block of the Companies Amendment Act 2014 that inserted it share an id"
+  },
+  {
+   "key": "shared-id#DLM3640014",
+   "type": "shared-id",
+   "instrument_title": "Smokefree Environments and Regulated Products Act 1990",
+   "where": {
+    "id": "DLM3640014",
+    "instruments": [
+     "DLM223190",
+     "DLM3418502"
+    ]
+   },
+   "verdict": "deliberate",
+   "reason": "s 25A of the Smokefree Environments and Regulated Products Act 1990 (repealed) and the amend block of the 2011 amendment Act that inserted it share an id"
+  },
+  {
+   "key": "amendment-chain#DLM1512300#assent#DLM1520575#body:YA 1#LMS199589#2019-04-01##",
+   "type": "amendment-chain",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "holder_id": "DLM1520575",
+    "note_id": "LMS199589",
+    "holder_path": "body:YA 1"
+   },
+   "verdict": "deliberate",
+   "reason": "a YA 1 definition 'inserted, on 1 April 2019' by an Act assented on 7 May 2019: the note's date is before assent, a retrospective start at the tax year"
+  },
+  {
+   "key": "amendment-chain#DLM221336#deleted-unrecorded#DLM221726#body:76####",
+   "type": "amendment-chain",
+   "instrument_title": "Statutes Amendment Act 1936",
+   "where": {
+    "holder_id": "DLM221726",
+    "note_id": null,
+    "holder_path": "body:76"
+   },
+   "verdict": "true",
+   "reason": "s 76 is marked repealed; the Act's 7 history notes do not record it, and none names it"
+  },
+  {
+   "key": "amendment-chain#DLM242153#deleted-unrecorded#DLM242198#body:39####",
+   "type": "amendment-chain",
+   "instrument_title": "Statutes Amendment Act 1946",
+   "where": {
+    "holder_id": "DLM242198",
+    "note_id": null,
+    "holder_path": "body:39"
+   },
+   "verdict": "true",
+   "reason": "s 39 is marked repealed; the Act's 7 history notes do not record it, and none names it"
+  },
+  {
+   "key": "amendment-chain#DLM99493#deleted-unrecorded##body:329/1/m####",
+   "type": "amendment-chain",
+   "instrument_title": "Accident Compensation Act 2001",
+   "where": {
+    "holder_id": null,
+    "note_id": null,
+    "holder_path": "body:329/1/m"
+   },
+   "verdict": "false-positive",
+   "reason": "s 329(1)(m) is marked repealed and its own note records an 'editorial change made by the PCO' under ss 86(1) and 87(o) of the Legislation Act 2019 (changes to show the effect of an amendment or repeal): the change is recorded, as an editorial change"
+  },
+  {
+   "key": "amendment-chain#LMS352573#after-version#LMS352581#body:2#LMS622276###",
+   "type": "amendment-chain",
+   "instrument_title": "Taxation (Annual Rates for 2020–21, Feasibility Expenditure, and Remedial Matters) Act 2021",
+   "where": {
+    "holder_id": "LMS352581",
+    "note_id": "LMS622276",
+    "holder_path": "body:2"
+   },
+   "verdict": "deliberate",
+   "reason": "after-version: the note records sections brought into force on 8 December 2021, after the version's 30 March 2021 as-at date (staged commencement, expected)"
+  },
+  {
+   "key": "amendment-chain#DLM348342#assent#DLM356481#body:141EC#LMS200896#2019-04-01##",
+   "type": "amendment-chain",
+   "instrument_title": "Tax Administration Act 1994",
+   "where": {
+    "holder_id": "DLM356481",
+    "note_id": "LMS200896",
+    "holder_path": "body:141EC"
+   },
+   "verdict": "deliberate",
+   "reason": "'amended, on 1 April 2019' by the Taxation (Research and Development Tax Credits) Act 2019, assented on 7 May 2019: retrospective"
+  },
+  {
+   "key": "amendment-link#DLM253150#1679",
+   "type": "amendment-link",
+   "instrument_title": "Child Support Act 1991",
+   "where": {
+    "site": "body:165",
+    "target_id": "DLM1523176",
+    "ref_index": 1679
+   },
+   "verdict": "true",
+   "reason": "the note gives '(2007 No 35)' for the Income Tax Act 2007, which is 2007 No 97; the link is in the Income Tax Act 2007"
+  },
+  {
+   "key": "amendment-link#DLM106750#578",
+   "type": "amendment-link",
+   "instrument_title": "Dairy Industry Restructuring Act 2001",
+   "where": {
+    "site": "body:79",
+    "target_id": "DLM4639265",
+    "ref_index": 578
+   },
+   "verdict": "false-positive",
+   "reason": "the note says s 79 'does not apply ... because of section 109A and the Dairy Industry Restructuring (Trading Among Farmers) Order 2012 (SR 2012/345)': the link is to this Act's own s 109A, and the identifier is the Order's, which the note names separately"
+  },
+  {
+   "key": "amendment-link#DLM3179903#1084",
+   "type": "amendment-link",
+   "instrument_title": "Student Loan Scheme Act 2011",
+   "where": {
+    "site": "body:207",
+    "target_id": "DLM7030642",
+    "ref_index": 1084
+   },
+   "verdict": "true",
+   "reason": "the note gives '(2007 No 14)' for the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017, which is 2017 No 14"
+  },
+  {
+   "key": "amendment-link#DLM6746246#9",
+   "type": "amendment-link",
+   "instrument_title": "Health Entitlement Cards Amendment Regulations 2016",
+   "where": {
+    "site": "body:4",
+    "target_id": "DLM7117609",
+    "ref_index": 9
+   },
+   "verdict": "false-positive",
+   "reason": "in a regulation's note '(2017 No 29)' names the Health Entitlement Cards Amendment Regulations 2017 (SR 2017/29, revoked, not in the corpus XML), as the note's title says, not Act 2017 No 29 (Outer Space and High-altitude Activities Act 2017)"
+  },
+  {
+   "key": "parity#DLM7381701#1#headings#number restart#DLM7381741#/",
+   "type": "parity",
+   "instrument_title": "Ngāti Tūwharetoa Claims Settlement Act 2018",
+   "where": {
+    "site": "DLM7381741",
+    "path": "/",
+    "pair": 1,
+    "category": "headings"
+   },
+   "verdict": "deliberate",
+   "reason": "the Māori run of s 8 carries its Māori heading as a crosshead; the English heading is the provision's own"
+  },
+  {
+   "key": "parity#LMS493495#2#headings#number restart#LMS493520#/",
+   "type": "parity",
+   "instrument_title": "Ngāti Maru (Taranaki) Claims Settlement Act 2022",
+   "where": {
+    "site": "LMS493520",
+    "path": "/",
+    "pair": 2,
+    "category": "headings"
+   },
+   "verdict": "deliberate",
+   "reason": "the Māori run of s 9 opens with a heading-only subsection 'He Whakaaetanga'; the English heading is the provision's own"
+  },
+  {
+   "key": "parity#DLM6576302#1#paragraph_breaks#number restart#DLM6576313#/",
+   "type": "parity",
+   "instrument_title": "Te Aupouri Claims Settlement Act 2015",
+   "where": {
+    "site": "DLM6576313",
+    "path": "/",
+    "pair": 1,
+    "category": "paragraph_breaks"
+   },
+   "verdict": "true",
+   "reason": "the English run of s 7 opens with an unlabelled introductory sentence; the Māori run has no counterpart (it opens with a pepeha crosshead)"
+  },
+  {
+   "key": "parity#LMS899445#2#empty_elements#number restart#LMS899483#/",
+   "type": "parity",
+   "instrument_title": "Te Ture Whakatupua mō Te Kāhui Tupua 2025/Taranaki Maunga Collective Redress Act 2025",
+   "where": {
+    "site": "LMS899483",
+    "path": "/",
+    "pair": 2,
+    "category": "empty_elements"
+   },
+   "verdict": "deliberate",
+   "reason": "an empty unlabelled subsection separates the Māori and English runs of s 5 (a spacer)"
+  },
+  {
+   "key": "defined-term#DLM1512300#38469",
+   "type": "defined-term",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "site": "body:MZ 3",
+    "target_id": "DLM1520630",
+    "ref_index": 38469
+   },
+   "verdict": "true",
+   "reason": "MZ 3's 'Defined in this Act' list links 'adverse event deposit' to its definition, marked repealed in YA 1"
+  },
+  {
+   "key": "defined-term#DLM1512300#38494",
+   "type": "defined-term",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "site": "body:OA 2",
+    "target_id": "DLM4593331",
+    "ref_index": 38494
+   },
+   "verdict": "true",
+   "reason": "OA 2's 'Defined in this Act' list links 'CTR account' to its definition, marked repealed in YA 1"
+  },
+  {
+   "key": "defined-term#DLM1512300#20482",
+   "type": "defined-term",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "site": "body:EY 48",
+    "target_id": "DLM4593552",
+    "ref_index": 20482
+   },
+   "verdict": "true",
+   "reason": "EY 48's 'Defined in this Act' list links 'policyholder income formula' to its definition, marked repealed in YA 1"
+  },
+  {
+   "key": "defined-term#DLM1512300#12873",
+   "type": "defined-term",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "site": "body:EE 35",
+    "target_id": "DLM3654041",
+    "ref_index": 12873
+   },
+   "verdict": "true",
+   "reason": "EE 35's 'Defined in this Act' list links 'special excluded depreciable property' to its definition, marked repealed in YA 1"
+  },
+  {
+   "key": "defined-term#DLM1512300#38820",
+   "type": "defined-term",
+   "instrument_title": "Income Tax Act 2007",
+   "where": {
+    "site": "body:OA 18",
+    "target_id": "DLM4593321",
+    "ref_index": 38820
+   },
+   "verdict": "true",
+   "reason": "OA 18's 'Defined in this Act' list links 'combined imputation and CTR ratio' to its definition, marked repealed in YA 1"
+  },
+  {
+   "key": "type-mismatch#DLM356880#1387",
+   "type": "type-mismatch",
+   "instrument_title": "Overseas Investment Act 2005",
+   "where": {
+    "site": "sch1AA:37/2",
+    "target_id": "LMS111984",
+    "ref_index": 1387
+   },
+   "verdict": "true",
+   "reason": "'Part 1 of this schedule' is marked as an extref to its own instrument"
+  },
+  {
+   "key": "type-mismatch#DLM365015#194",
+   "type": "type-mismatch",
+   "instrument_title": "International War Crimes Tribunals Act 1995",
+   "where": {
+    "site": "body:62",
+    "target_id": "DLM388055",
+    "ref_index": 194
+   },
+   "verdict": "deliberate",
+   "reason": "'Amendment(s) incorporated in the Act(s)': by convention the leg-title links to the provision that received the amendment (s 10B of the Diplomatic Privileges and Immunities Act 1968)"
+  },
+  {
+   "key": "type-mismatch#LMS1554084#6",
+   "type": "type-mismatch",
+   "instrument_title": "Education (School Attendance) Amendment Regulations 2025",
+   "where": {
+    "site": "body:6",
+    "target_id": "LMS1554094",
+    "ref_index": 6
+   },
+   "verdict": "true",
+   "reason": "'After regulation 5, insert:' links to this amending instrument's own regulation 5, not to regulation 5 of the regulations it amends"
+  },
+  {
+   "key": "type-mismatch#DLM6292900#3550",
+   "type": "type-mismatch",
+   "instrument_title": "Financial Markets Conduct Regulations 2014",
+   "where": {
+    "site": "sch25:1",
+    "target_id": "DLM6293697",
+    "ref_index": 3550
+   },
+   "verdict": "deliberate",
+   "reason": "the prescribed statement names 'Part 9 of the Financial Markets Conduct Regulations 2014' by title inside those Regulations"
+  },
+  {
+   "key": "type-mismatch#DLM63090#625",
+   "type": "type-mismatch",
+   "instrument_title": "International Crimes and International Criminal Court Act 2000",
+   "where": {
+    "site": "body:183",
+    "target_id": "DLM388058",
+    "ref_index": 625
+   },
+   "verdict": "deliberate",
+   "reason": "'Amendment(s) incorporated in the Act(s)': the leg-title links to s 10C of the Diplomatic Privileges and Immunities Act 1968, which received the amendment"
+  },
+  {
+   "key": "subdivision#LMS784020#22#(4)(b)#1",
+   "type": "subdivision",
+   "instrument_title": "Misuse of Drugs Amendment Regulations 2022",
+   "where": {
+    "site": "body:9/4",
+    "target_id": "DLM55901",
+    "ref_index": 22
+   },
+   "verdict": "deliberate",
+   "reason": "'Revoke regulation 29(4)(a) and (b)': the instruction names what it revoked"
+  },
+  {
+   "key": "subdivision#LMS356289#11#(7)#0",
+   "type": "subdivision",
+   "instrument_title": "Electoral Amendment Regulations 2020",
+   "where": {
+    "site": "body:11/2",
+    "target_id": "DLM210529",
+    "ref_index": 11
+   },
+   "verdict": "deliberate",
+   "reason": "'Replace regulation 48(7) with:' (2020); regulation 48 was replaced on 20 April 2026 and now has subclauses (1) to (5)"
+  },
+  {
+   "key": "subdivision#DLM6923517#6#(4)(c)#0",
+   "type": "subdivision",
+   "instrument_title": "Sentencing (Electronic Monitoring of Offenders) Amendment Act 2016",
+   "where": {
+    "site": "body:6/3",
+    "target_id": "DLM136039",
+    "ref_index": 6
+   },
+   "verdict": "deliberate",
+   "reason": "'Repeal section 54I(4)(c)': the instruction names what it repealed"
+  },
+  {
+   "key": "subdivision#DLM6832300#606#(5)#0",
+   "type": "subdivision",
+   "instrument_title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+   "where": {
+    "site": "body:124/4",
+    "target_id": "DLM1517160",
+    "ref_index": 606
+   },
+   "verdict": "deliberate",
+   "reason": "'Repeal section HA 15(5)': the instruction names what it repealed"
+  },
+  {
+   "key": "subdivision#LMS1437961#65#(4)#1",
+   "type": "subdivision",
+   "instrument_title": "Regulatory Systems (Internal Affairs) Amendment Act 2026",
+   "where": {
+    "site": "body:40/2",
+    "target_id": "DLM1777916",
+    "ref_index": 65
+   },
+   "verdict": "deliberate",
+   "reason": "'Repeal section 67(2) to (4)': the instruction names what it repealed"
+  }
+ ]
+}

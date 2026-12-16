@@ -67,6 +67,8 @@ Every row the report lists carries an evidence label ([docs/EVIDENCE-LABELS.md](
 
 The Markdown report ends each row with its label, and its summary gives each list's rows by label. The report refuses to write a row without one.
 
+How often a row is right was measured by hand. Two seeded, stratified samples of 50 corpus report rows were each read in the XML ([docs/FINDINGS-SAMPLE.md](docs/FINDINGS-SAMPLE.md)). The first sample found three false-positive patterns, now fixed. The second, drawn after the fixes, found none: 50 of 50, Wilson 95% interval 92.9–100%. With 3 to 6 rows per type in a sample, each type's interval is wide.
+
 A corpus run is fail-closed. A file with markup the parser has not been checked against (an element or attribute name outside its vocabulary, an unseen value of an attribute it reads, a link on an element it does not read, link metadata it cannot classify) is refused, not guessed at. The run keeps going, writes every refused file with all its reasons (element and attribute names, nearest id) to a refusal list beside the output directory, and exits 2 if any file was refused. On the 8,890-file corpus it reads all 8,890 files and refuses none (`results/corpus/refusals.json`; the vocabulary decisions are in `docs/DESIGN.md`):
 
 ```sh

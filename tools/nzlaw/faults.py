@@ -28,9 +28,10 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from nzlaw.chains import chain_checks
+from nzlaw.chains import chain_checks, names_title
 from nzlaw.cite import fold, match_title
-from nzlaw.corpus import act_form_variant, identifier_series, identifier_work_id, normal_work_id, work_id_of
+from nzlaw.corpus import (act_form_secondary, act_form_variant, identifier_series, identifier_work_id,
+                          normal_work_id, work_id_of)
 from nzlaw.counts import InstrumentCounts, denominators
 from nzlaw.evidence import all_mechanical, by_evidence, mechanical, proved, row_lists
 from nzlaw.evidence import problems as evidence_problems
@@ -1074,7 +1075,7 @@ def defect_lists(instruments: list[dict], corpus=None, index: CorpusIndex | None
     amendment_summary["chain_checks"] = chain_summary
     # Report only, not Lean claims (``nzlaw.evidence``); the subdivision rows
     # carry their label already.
-    for name in ("format_variants", "undetermined"):
+    for name in ("format_variants", "undetermined", "own_instrument_links", "format_variants_outside"):
         if name in amendment_summary:
             amendment_summary[name] = all_mechanical(amendment_summary[name])
     lists = {
@@ -1138,6 +1139,9 @@ AMENDMENT_OUTCOMES = (AMEND_RESOLVED, AMEND_UNLOADED, AMEND_NON_HOST, AMEND_CLAS
 AMEND_NAMED_LACKS_ID = "dangling: the instrument the note names is {where} and carries no element with this id"
 AMEND_IDENTIFIER_MISMATCH = "the note names {named}, but its link's target is in {holder}"
 AMEND_TITLE_MISMATCH = "the note's one amending-leg title, {title}, names {named}, but its link's target is in {holder}"
+# An Act's title as an amending-leg gives it ("... Amendment Act 2017"), for
+# the Act-form reading in ``amendment_links`` (backlog B7).
+ACT_TITLE = re.compile(r"\bAct \d{4}$")
 # Each link by the series of the note's one identifier ("Act", "Act (L)",
 # "Act (P)", "SR", "LI", "SL"; else "cited root" or "nothing") and what it
 # came to (queue 06 item 5, to set beside AUDIT-6's own count by series).
@@ -1233,6 +1237,32 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
     A local or private Act's number keeps its "(L)" or "(P)" and so never
     names, or matches, the public Act of that year and number.
 
+    Two readings from backlog B7's hand-checked sample:
+
+    * A link whose one host holder is the citing instrument itself, in a
+      note with no ``amending-leg``, is to a provision of that instrument:
+      PCO writes "section 109A", not "section 109A of this Act". The note's
+      identifier then belongs to another instrument the note cites ("this
+      section does not apply ... because of section 109A and the Dairy
+      Industry Restructuring (Trading Among Farmers) Order 2012 (SR
+      2012/345)"), so it is not compared with the link. The link counts as
+      resolved and is listed under ``own_instrument_links``.
+    * In a regulation's note, an Act-form number whose link resolves
+      nowhere is read as the secondary legislation of that year and number,
+      as the chain checks' binder reads it (``chains._Dates.amending``),
+      when the note's amending-leg gives another instrument's title: the
+      note has one or more amending-legs, none is an Act's title ("... Act
+      2017") and none gives the title of the Act of that number, which is
+      loaded or in the corpus so its title is known. "(2017 No 29)" after
+      "Health Entitlement Cards Amendment Regulations 2017" is SR 2017/29,
+      not the Outer Space and High-altitude Activities Act 2017. If that
+      regulation is outside the corpus, the link is "nowhere", named
+      outside the corpus, and listed under ``format_variants_outside``. A
+      note with no amending-leg keeps the Act: PCO may give the Act's title
+      in plain text ("section 111(2) of the New Zealand Public Health and
+      Disability Act 2000 (2000 No 91)"), and the normalized notes keep only
+      the legs.
+
     Everything else is counted by outcome and listed nowhere: resolved in a
     loaded instrument, in a corpus instrument that is not loaded, nowhere
     and the note names an instrument outside the corpus (most amending Acts
@@ -1254,6 +1284,16 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
     faults: list[dict] = []
     undetermined: list[dict] = []
     format_variants: list[dict] = []
+    own_links: list[dict] = []
+    variants_outside: list[dict] = []
+    # Each work's title, for the Act-form reading below: loaded instruments,
+    # then corpus files, then the manifest works the index keeps.
+    titles = {work_of[instrument["id"]]: instrument["title"] for instrument in instruments}
+    if corpus is not None:
+        for entry in corpus.files:
+            titles.setdefault(normal_work_id(entry["work_id"]), entry.get("title"))
+        for work, entry in (corpus.works or {}).items():
+            titles.setdefault(normal_work_id(work), entry.get("title"))
     outcomes = {name: 0 for name in AMENDMENT_OUTCOMES}
     named_by = {"identifier": 0, "cited root": 0, TITLE_ROUTE: 0, "nothing": 0}
     by_series: dict[str, dict[str, int]] = {}
@@ -1284,17 +1324,41 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
             reason = None
             holder_work = None
             category = "other"
+            link_named = named
             if shape == "empty":
                 reason = "empty-href"
             else:
                 basis, holder, _ = index.lookup(href)
+                legs = ref.get("note_amending_legs") or []
+                # A regulation's Act-form number, with a link that resolves
+                # nowhere and amending-legs that give another instrument's
+                # title (none an Act's, none that Act's, a corpus Act so its
+                # title is known), is read as the secondary legislation of
+                # that number (backlog B7; the chain binder's format variant,
+                # ``chains._Dates.amending``).
+                link_named, read_as_variant = named, False
+                if (basis == "none" and evidence == "identifier" and named and titles.get(named) and legs
+                        and not any(ACT_TITLE.search(" ".join((leg or "").split())) for leg in legs)):
+                    alternative = act_form_secondary(identifier, work_of[ident])
+                    if alternative and not names_title({"raw": " ".join(legs)}, titles.get(named)):
+                        link_named, read_as_variant = alternative, True
                 if basis == "none" and pco and shape != "pco-id" and corpus is not None:
                     reason = "malformed-href"
                 elif basis in {"owner", "unloaded"} and holder.get("class") in {HOST_COPY, None}:
                     holder_work = (work_of.get(holder["instrument"]) if holder.get("loaded")
                                    else normal_work_id(holder.get("work_id") or ""))
                     variant = evidence == "identifier" and act_form_variant(identifier, holder_work, work_of[ident])
-                    if named and holder_work and holder_work != named and not variant:
+                    # The link's holder is this instrument and no amending-leg
+                    # ties it to another: a provision of this instrument, and
+                    # the identifier is another instrument's (backlog B7).
+                    own = bool(named and holder_work == work_of[ident] and named != holder_work and not legs)
+                    if own:
+                        own_links.append({
+                            "instrument_id": ident, "ref_index": ref_index, "site": ref["site"], "target_id": href,
+                            "text": ref.get("text", ""), "note_identifier": identifier, "named_by": evidence,
+                            "named_work_id": named, "holder_work_id": holder_work,
+                        })
+                    if named and holder_work and holder_work != named and not variant and not own:
                         reason = (AMEND_TITLE_MISMATCH.format(title=identifier, named=named, holder=holder_work)
                                   if evidence == TITLE_ROUTE else
                                   AMEND_IDENTIFIER_MISMATCH.format(named=identifier, holder=holder_work))
@@ -1321,16 +1385,22 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
                     outcomes[AMEND_NON_HOST if basis == "other" else AMEND_UNLOADED] += 1
                 elif basis == "clash":
                     outcomes[AMEND_CLASH] += 1
-                elif named and named in loaded_works:
+                elif link_named and link_named in loaded_works:
                     reason = AMEND_NAMED_LACKS_ID.format(where="loaded")
                     category = "dangling"
-                elif named and corpus is not None and corpus.has_work(named):
+                elif link_named and corpus is not None and corpus.has_work(link_named):
                     reason = AMEND_NAMED_LACKS_ID.format(where="in the corpus")
                     category = "dangling"
                 else:
                     outcomes[AMEND_UNNAMED if not named else
                              AMEND_TITLE_OUTSIDE if evidence == TITLE_ROUTE else AMEND_NAMED_OUTSIDE] += 1
                     category = "nowhere"
+                    if read_as_variant:
+                        variants_outside.append({
+                            "instrument_id": ident, "ref_index": ref_index, "site": ref["site"], "target_id": href,
+                            "text": ref.get("text", ""), "note_identifier": identifier, "note_amending_legs": legs,
+                            "act_work_id": named, "act_title": titles.get(named), "read_as_work_id": link_named,
+                        })
             counts = by_series.setdefault(series, {name: 0 for name in SERIES_OUTCOMES})
             counts[category] += 1
             if reason is None:
@@ -1339,7 +1409,7 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
             row = _row(ident, instrument["title"], ref["site"], "amendment-link", href, None,
                        {**ref, "ref_index": ref_index})
             row.update(reason=reason, note_identifier=identifier if evidence == "identifier" else None,
-                       named_work_id=named)
+                       named_work_id=link_named if reason and reason.startswith("dangling") else named)
             if evidence == "cited root":
                 row["note_cited_root"] = identifier
             if evidence == TITLE_ROUTE:
@@ -1371,6 +1441,12 @@ def amendment_links(instruments: list[dict], index: CorpusIndex, corpus=None,
         "by_series": {series: by_series[series] for series in sorted(by_series)},
         "undetermined": undetermined,
         "format_variants": format_variants,
+        # Backlog B7: links to a provision of the citing instrument in a note
+        # whose identifier is another instrument's (resolved, not compared),
+        # and regulations' Act-form numbers read as secondary legislation
+        # outside the corpus (nowhere, not faults).
+        "own_instrument_links": own_links,
+        "format_variants_outside": variants_outside,
         "note": (
             "History-note amending-provision links, resolved by id and compared with the instrument "
             "the note names by structure: its one instrument identifier or, with none, the one "

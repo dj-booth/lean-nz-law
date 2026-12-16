@@ -264,7 +264,7 @@ History notes read: 1, of 1 in the instruments. 0 are outside every host provisi
 
 - commencement: dated 1; undated 0; dated events 1; notes with several dates 0
 - assent: checked 0; before 0; checked against (assent 0, signature 0); before by date (assent 0, signature 0); found by (identifier 0, format variant 0, link holder 0); confirmed by (link 0, title 0); not checked (no corpus index) 1
-- deletions: deleted provisions 2; marked on its body 0; recorded 0; recorded on it or above 0; recorded elsewhere 0; not checked inside a deleted part or schedule 0; unrecorded 2; unrecorded with no note above 2; unrecorded with a deletion note not read 0
+- deletions: deleted provisions 2; marked on its body 0; recorded 0; recorded on it or above 0; recorded elsewhere 0; recorded by an editorial change 0; not checked inside a deleted part or schedule 0; unrecorded 2; unrecorded with no note above 2; unrecorded with a deletion note not read 0
 - deletion_notes: notes 0; deleted in text 0; missing in a deleted provision 0; restored later 0; live 0; not in text 0; partial deletions words removed 0
 - versions: sequences 0; rising 0; falling 0; constant 0; not monotone 0; after version date 0; after version date editorial 0; as at checked 1
 

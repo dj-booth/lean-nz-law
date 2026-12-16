@@ -607,5 +607,110 @@ class LinkTests(unittest.TestCase):
         self.assertEqual(lists["amendment_chains"]["by_series"]["SR"]["resolved"], 1)
 
 
+# Backlog B7, shaped like the Dairy Industry Restructuring Act 2001 s 79 note:
+# "this section does not apply on and from 30 November 2012 because of
+# section 109A and the Dairy Industry Restructuring (Trading Among Farmers)
+# Order 2012 (SR 2012/345)". Its link is to the Act's own section 109A; the
+# identifier is the Order's. Here the link is to section 2 of the citing Act
+# and the identifier is the Old Act 1990's.
+OWN_NOTE = ('<history-note id="DLM160"><amended-provision>Section 1</amended-provision>: this section does not '
+            'apply on and from <amendment-date>30 November 2012</amendment-date> because of '
+            '<amending-provision href="DLM102" id="DLM161">section 2</amending-provision> and the '
+            '<citation><leg-title href="DLM300">Old Act 1990</leg-title></citation> (1990 No 9).</history-note>')
+
+
+class SampleReadingTests(unittest.TestCase):
+    """Two readings of history-note links from backlog B7's hand-checked
+    sample of 50 findings, each a false positive before."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.other = parse(OTHER, "act_public_2001_7_en_2020-01-01.xml")
+        cls.old = parse(OLD, "act_public_1990_9_en_2005-01-01.xml")
+
+    def test_a_link_to_the_citing_instruments_own_provision_is_not_compared_with_the_note(self):
+        def lists_for(note: str) -> dict:
+            text = CITING.replace("</history></notes>", note + "</history></notes>", 1)
+            return defect_lists([parse(text, "act_public_2010_3_en_2020-01-01.xml"), self.other, self.old])
+
+        lists = lists_for(OWN_NOTE)
+        self.assertEqual([row for row in lists["amendment_faults"] if row["target_id"] == "DLM102"], [])
+        own, = lists["amendment_chains"]["own_instrument_links"]
+        self.assertEqual((own["target_id"], own["note_identifier"], own["named_work_id"], own["holder_work_id"],
+                          own["evidence"]),
+                         ("DLM102", "Act 1990 No 9", "act_public_1990_9", "act_public_2010_3", "mechanical"))
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_RESOLVED], 2)
+        # Control: an amending-leg ties the link to the Old Act 1990, so the
+        # link to the citing Act's own section is a mismatch, as before.
+        tied = OWN_NOTE.replace(
+            'and the <citation><leg-title href="DLM300">Old Act 1990</leg-title></citation>',
+            "of the <amending-leg>Old Act 1990</amending-leg>")
+        lists = lists_for(tied)
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM102"]
+        self.assertEqual(row["reason"], "the note names Act 1990 No 9, but its link's target is in act_public_2010_3")
+        self.assertEqual(lists["amendment_chains"]["own_instrument_links"], [])
+
+    def test_a_regulations_act_form_number_that_resolves_nowhere_is_read_as_secondary_legislation(self):
+        # Backlog B7, shaped like the Health Entitlement Cards Amendment
+        # Regulations 2016 r 4(5) note: "(2017 No 29)" after "Health
+        # Entitlement Cards Amendment Regulations 2017" is SR 2017/29, outside
+        # the corpus, not the corpus Act 2017 No 29. Here the Gadget Act 2005
+        # is Act 2005 No 171 and the link (DLM888) resolves nowhere.
+        gadget = parse(titled_act("DLM600", "Gadget Act 2005"), "act_public_2005_171_en_2006-01-01.xml")
+        regulation = "secondary-legislation_pco-drafted_2001_70_en_2020-01-01.xml"
+        dangling = "dangling: the instrument the note names is loaded and carries no element with this id"
+
+        def lists_for(leg: str, name: str = regulation, extra: tuple = (), plain: bool = False) -> dict:
+            # ``plain``: the title is plain text, with no amending-leg.
+            title = leg if plain else f"<amending-leg>{leg}</amending-leg>"
+            text = (CITING.replace("<amending-leg>Gone Amendment Act 1999</amending-leg>", title)
+                    .replace("(1999 No 5)", "(2005 No 171)"))
+            return defect_lists([parse(text, name), self.other, self.old, gadget, *extra])
+
+        lists = lists_for("Widget Amendment Regulations 2005")
+        self.assertEqual([row for row in lists["amendment_faults"] if row["target_id"] == "DLM888"], [])
+        variant, = lists["amendment_chains"]["format_variants_outside"]
+        self.assertEqual((variant["target_id"], variant["note_identifier"], variant["note_amending_legs"],
+                          variant["act_work_id"], variant["act_title"], variant["read_as_work_id"],
+                          variant["evidence"]),
+                         ("DLM888", "Act 2005 No 171", ["Widget Amendment Regulations 2005"], "act_public_2005_171",
+                          "Gadget Act 2005", "secondary-legislation_pco-drafted_2005_171", "mechanical"))
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_NAMED_OUTSIDE], 1)
+        # DLM209's leg gives its Act's title (Other Act 2001): still dangling.
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM209"]
+        self.assertEqual((row["reason"], row["named_work_id"]), (dangling, "act_public_2001_7"))
+        # Controls: the leg gives the Act's title or another Act's; the note
+        # has no amending-leg (the Act's title is plain text, as in the
+        # Health (Infirm and Neglected Persons) Regulations 1958's note
+        # citing "(2000 No 91)"); or the note is an Act's. The Act is named
+        # and carries no element with this id, as before.
+        for leg, name, plain in (("Gadget Act 2005", regulation, False),
+                                 ("Gadget Amendment Act 2006", regulation, False),
+                                 ("Gadget Act 2005", regulation, True),
+                                 ("Widget Amendment Regulations 2005", regulation, True),
+                                 ("Widget Amendment Regulations 2005", "act_public_2010_3_en_2020-01-01.xml", False)):
+            with self.subTest(leg=leg, name=name, plain=plain):
+                lists = lists_for(leg, name, plain=plain)
+                row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM888"]
+                self.assertEqual((row["reason"], row["named_work_id"]), (dangling, "act_public_2005_171"))
+                self.assertEqual(lists["amendment_chains"]["format_variants_outside"], [])
+        # The secondary legislation of that number is loaded and carries no
+        # such id: dangling, against the regulation the number is read as.
+        widget = parse(OLD.replace('id="DLM300"', 'id="LMS700"').replace('"DLM301"', '"LMS701"')
+                       .replace("Old Act 1990", "Widget Amendment Regulations 2005")
+                       .replace(' date.terminated="2005-01-01"', ""),
+                       "secondary-legislation_pco-drafted_2005_171_en_2006-01-01.xml")
+        lists = lists_for("Widget Amendment Regulations 2005", extra=(widget,))
+        row, = [row for row in lists["amendment_faults"] if row["target_id"] == "DLM888"]
+        self.assertEqual((row["reason"], row["named_work_id"]),
+                         (dangling, "secondary-legislation_pco-drafted_2005_171"))
+        self.assertEqual(lists["amendment_chains"]["format_variants_outside"], [])
+        # An Act outside the corpus (no known title) is not read as anything
+        # else: named outside the corpus, as before, and not listed.
+        lists = defect_lists([parse(CITING, regulation), self.other, self.old])
+        self.assertEqual(lists["amendment_chains"]["format_variants_outside"], [])
+        self.assertEqual(lists["amendment_chains"]["outcomes"][AMEND_NAMED_OUTSIDE], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

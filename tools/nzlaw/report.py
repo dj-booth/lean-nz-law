@@ -310,6 +310,23 @@ def render_markdown(report: dict) -> str:
             )
         if chains.get("format_variants"):
             outcome_lines.append("")
+        for row in chains.get("own_instrument_links", []):
+            outcome_lines.append(
+                f"- Own-instrument link, not a fault: `{row['instrument_id']}` {row['site']} → `{row['target_id']}`: "
+                f"the link is to a provision of this instrument and no amending-leg ties it to another; the note's "
+                f"identifier {row['note_identifier']} is another instrument's.{_label(row)}"
+            )
+        if chains.get("own_instrument_links"):
+            outcome_lines.append("")
+        for row in chains.get("format_variants_outside", []):
+            outcome_lines.append(
+                f"- Format variant outside the corpus, not a fault: `{row['instrument_id']}` {row['site']} → "
+                f"`{row['target_id']}`: the note gives {row['note_identifier']} in Act form, and its amending-leg "
+                f"gives another instrument's title, not that Act's; read as {row['read_as_work_id']}, which is "
+                f"outside the corpus.{_label(row)}"
+            )
+        if chains.get("format_variants_outside"):
+            outcome_lines.append("")
         if chains.get("by_series"):
             names = list(next(iter(chains["by_series"].values())))
             outcome_lines += ["The same links by the series of the note's one identifier (a note with none: by how "

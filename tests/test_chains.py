@@ -156,6 +156,7 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(self.summary["checks"]["deletions"],
                          {"deleted_provisions": 3, "marked_on_its_body": 0, "recorded": 2,
                           "recorded_on_it_or_above": 2, "recorded_elsewhere": 0,
+                          "recorded_by_an_editorial_change": 0,
                           "not_checked_inside_a_deleted_part_or_schedule": 0,
                           "unrecorded": 1, "unrecorded_with_no_note_above": 1,
                           "unrecorded_with_a_deletion_note_not_read": 0})
@@ -742,6 +743,7 @@ class OlderNoteTests(unittest.TestCase):
         self.assertEqual(self.summary["checks"]["deletions"],
                          {"deleted_provisions": 13, "marked_on_its_body": 0, "recorded": 9,
                           "recorded_on_it_or_above": 8, "recorded_elsewhere": 1,
+                          "recorded_by_an_editorial_change": 0,
                           "not_checked_inside_a_deleted_part_or_schedule": 1,
                           "unrecorded": 3, "unrecorded_with_no_note_above": 1,
                           "unrecorded_with_a_deletion_note_not_read": 1})
@@ -856,6 +858,63 @@ class NotesOutsideProvisionsTests(unittest.TestCase):
         self.assertEqual({key: summary["notes_outside_provisions"][key]
                           for key in ("history_notes", "instruments_without_a_notes_list")},
                          {"history_notes": 0, "instruments_without_a_notes_list": 1})
+
+
+def editorial(ident: str, provision: str, paragraph: str) -> str:
+    """An editorial-change note shaped like the Accident Compensation Act 2001
+    s 329(1)(m) note (LMS1595078), made under section 86(1) and ``paragraph``
+    of section 87 of the Legislation Act 2019."""
+
+    return (f'<history-note id="{ident}"><amended-provision>{provision}</amended-provision>: '
+            f"<amending-operation>editorial change</amending-operation> made by the PCO, on "
+            f"<amendment-date>29 April 2026</amendment-date>, under "
+            f'<amending-provision href="DLM7298378" id="{ident}A">sections 86(1)</amending-provision> and '
+            f'<amending-provision href="DLM7298379" id="{ident}B">{paragraph}</amending-provision> of the '
+            f"<amending-leg>Legislation Act 2019</amending-leg> (2019 No 58).</history-note>")
+
+
+def editorial_act(paragraph: str) -> str:
+    """Section 1(2) is marked repealed; the one note names it and records an
+    editorial change under ``paragraph``."""
+
+    return f"""<?xml version="1.0"?>
+<act id="DLM480" stage="in-force" act.no="49" year="2001" date.assent="2001-09-19" date.as.at="2026-07-10">
+<cover><title>Editorial Act 2001</title></cover><body>
+{prov("1", [editorial("E1", "Section 1(2)", paragraph)], subprov("1") + subprov("2", deleted="repealed"))}
+</body></act>
+"""
+
+
+class EditorialChangeTests(unittest.TestCase):
+    """Backlog B7: a provision marked deleted whose note records an editorial
+    change under section 87(o) of the Legislation Act 2019 ("changes may be
+    made to show the effect of any amendment or repeal") is recorded."""
+
+    def test_an_editorial_change_to_show_a_repeal_records_the_deletion(self):
+        act = parse_instrument(editorial_act("87(o)"), "act_public_2001_49_en_x.xml", "pco")
+        rows, summary = chain_checks([act])
+        self.assertEqual([row for row in rows if row["check"] in {"deleted-unrecorded", "deletion-live",
+                                                                   "deletion-missing"}], [])
+        deletions = summary["checks"]["deletions"]
+        self.assertEqual((deletions["deleted_provisions"], deletions["recorded"],
+                          deletions["recorded_by_an_editorial_change"], deletions["unrecorded"]), (1, 1, 1, 0))
+        # The note is not a deletion note: the converse check reads none.
+        self.assertEqual(summary["checks"]["deletion_notes"]["notes"], 0)
+
+    def test_an_editorial_change_under_another_paragraph_does_not(self):
+        # Section 87(l) is another power; without it, or under another Act,
+        # the repeal of section 1(2) has no note recording it.
+        for paragraph, act_text in (("87(l)", editorial_act("87(l)")),
+                                    ("87(o)", editorial_act("87(o)").replace("Legislation Act 2019",
+                                                                             "Other Act 2019"))):
+            with self.subTest(paragraph=paragraph, act=act_text.count("Legislation Act 2019")):
+                act = parse_instrument(act_text, "act_public_2001_49_en_x.xml", "pco")
+                rows, summary = chain_checks([act])
+                unrecorded, = [row for row in rows if row["check"] == "deleted-unrecorded"]
+                self.assertEqual(unrecorded["holder_path"], "body:1/2")
+                deletions = summary["checks"]["deletions"]
+                self.assertEqual((deletions["recorded"], deletions["recorded_by_an_editorial_change"],
+                                  deletions["unrecorded"]), (0, 0, 1))
 
 
 class NameAndDateTests(unittest.TestCase):
