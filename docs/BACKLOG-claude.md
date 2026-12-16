@@ -82,7 +82,7 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B1(d) Act citations and defined-term links | done | 1177a5c (leg-title as `act-citation`, 633 pilot Lean ExtRef claims; term links checked); 5ea1779 corrected the absent term links to four terms: 19 "unit trust" → DLM1522892, 4 "out-of-town secondment", 3 "IFRS 4", 1 "non-resident owning body", each hand-checked in the ITA XML (`docs/review/check_terms.py`) | — |
 | B1(e) N02 references outside labelled provisions | done | cce47e2 (tables, schedule empowering provisions, forms, headings; pilot host intref 29,645, M2 3/3) | — |
 | B1(f) mutations | done | section B1(f) below: runner 13/14 (M13 missed by design, caught on real data), probes 20/20, numbering 16/16; false claims through the generator into `lean` 22/22 rejected, controls 6/6 accepted (`docs/review/forged_claims.py`, `tests/test_forged_claims.py`) | — |
-| B1 brief 2 item 1 (pilot.patch exclusions) | partial | the patch was never applied as a unit; its rules were re-implemented and tested one by one (merge rules a to f in AUDIT-1 B; non-host blocks and the vocabulary in `docs/DESIGN.md`) | one table: each pilot.patch exclusion, the rule that replaced it, and its evidence |
+| B1 brief 2 item 1 (pilot.patch exclusions) | done | section below: nine rules, each with what it excludes on the pilot, evidence, whether it can hide a defect, and this tree's rule (`docs/review/pilot_patch_audit.py`, `results/review/pilot-patch-audit.json`); mutation table in B1(f) | — |
 | B1 brief 2 item 2 (Lean scaling) | done | see B2 | — |
 | B1 brief 2 item 3 (below section level) | not started | no reference is checked below its target's id: subsections and paragraphs have no ids | parse link text ("section 14(2)(b)") against the target's label tree; hand-check at least 30 |
 | B1 brief 2 item 4 (reclassify refs to repealed) | not started (Claude) | see B4 | — |
@@ -196,3 +196,66 @@ cited section, duplicate section number counted once, duplicate paragraph
 label, fake leg-title) and the four extras (extref, term and
 amending-provision to a fake id, inherited repeal) are all caught, M13 on
 real data only.
+
+## B1, brief 2 item 1: pilot.patch, rule by rule
+
+`pilot.patch` (457 lines; `faults.py`, `generate.py`, `parse_xml.py`) took
+the pilot from 2,600 dangling and 1,717 duplicates to 1 and 0. It was never
+applied as a unit: AUDIT-1 B set merge rules (a) to (f), and the rules
+were re-implemented one at a time, with tests, in the queue briefs. This
+table takes each rule that excludes something, says what it excludes on the
+25 pilot Acts, the evidence that the exclusion is right, and whether it can
+hide a real defect. Counts are from this tree
+(`docs/review/pilot_patch_audit.py`, which reads the raw XML with
+ElementTree, separately from the parser, plus the B0 normalized JSON and
+report; output `results/review/pilot-patch-audit.json`):
+
+```
+python3 docs/review/pilot_patch_audit.py P S/pilot-norm S/pilot-rep/report.json results/review/pilot-patch-audit.json
+```
+
+| # | pilot.patch rule | What it excludes (25 pilot Acts) | Evidence it is right | Can it hide a real defect? | This tree |
+|---|---|---|---|---|---|
+| 1 | `corpus_indexes`: rows with no id are not targets | 69,170 `label-para` and 44,463 `subprov` elements: none carries an id in the raw XML | an `href` names an id; 0 references in the pilot have an empty `href` | no: nothing can name them by id. References below section level are a separate gap (brief 2 item 3), read from link text, not ids | structural kinds with ids only (2569077); an empty id never resolves (c6c422a) |
+| 2 | `_resolve_ext`: an `extref` whose id no loaded Act holds, and which has no `document`, goes to a silent `outside` list | the counterparts now listed as unverified: 5,190 `extref` and 2,281 Act citations (6,439 in an unloaded corpus instrument, 1,003 nowhere in the corpus, 29 web addresses) | most cite instruments that are not loaded; the corpus index names the holder of 6,439 | yes: an `extref` to a fake id meant for a loaded Act (mutation M11) would have gone to `outside` unseen, and so would the 1,003 ids no corpus file holds | every one is listed with its reason; M11 caught (dangling +1) through the citation's root; M6 caught (unverified +1) |
+| 3 | `duplicate_labels`: only `prov` and `subprov` compared ("label-para lists restart too often") | every `label-para` | none: the audit's M5 (duplicate paragraph label) was 0/1 under the patch | yes: M5 | `label-para` compared within numbering scopes; M5 caught 1/1; the pilot has 0 live duplicates |
+| 4 | `duplicate_labels`: non-live provisions skipped ("a repealed label may be re-used") | the 72 rows this tree lists: 61 reused after repeal, 11 all repealed | each row has a repealed or expired copy (kinds in `report.json`) | it hides those 72 from view; it cannot hide a live/live duplicate, which the rule keeps | every row listed with its kind; 0 live |
+| 5 | duplicate key adds `xml:lang` | 338 rows of Te Ture mō Te Reo Māori 2016 | all 338 were a `mi-NZ` provision and its `en-NZ` parallel, none a same-language pair (AUDIT-3 item 4 above, in `docs/PILOT-claude.md`) | no: a same-language pair still collides (Astra probe M28) | kept (fcf050a) |
+| 6 | scope steps: schedule Part and subpart, `variable-def`, table `entry`, `def-para`, `head1` to `head5` restarts | label collisions across separate numbering scopes; with these steps the pilot had 431 rows, 93 with rule 5 as well, 72 with this tree's further sibling-list rules | `docs/PILOT-claude.md` AUDIT-3 item 4 (each step's rows, hand-checked); Astra numbering probes M35 to M50, 16/16, each boundary with a control that keeps the duplicate | only if numbering really ran on across the boundary; the controls show the same labels without the boundary are still caught | extended: `head6`, id-less headings, preambles and their blocks, a definition's sibling lists, lead-in text |
+| 7 | non-host tags `cf`, `skeletons`, `skeleton.act`, `reprint.note`, `reprint.notes`, `cover.reprint-note`, `end.reprint-note` | references inside them: compare notes 6,354 (90 `intref`, 6,248 `extref`, 16 Act citations), reprint notes 1,464, skeletons 39 | see the next table: every `cf` is a child of a provision (6,298) or a schedule (1), 6,010 begin with a year ("1908 No 32 s 3") and the rest with a title ("Model Law", "Corporations Act 2001"); none is in host operative text (the 73 under a paragraph are inside `amend` blocks); skeletons are in `end` and outline an amending Act; the reprint notes are PCO's notes on the consolidation | not in the operative text. It does leave these notes' links unchecked. Of their 137 internal links, 81 reach a live target, 53 a repealed one, 1 an expired one, and 2 no element of the Act (below) | the same tags are non-host, with their own block names (`compare-note`, `reprint-note`, `skeleton`), and counted in "References read, by kind" |
+| 8 | anchors: Part, subpart, schedule, `head1` to `head5`, form, preamble and amendment groups become targets; amendment groups always host | nothing (an inclusion): it removes the 2,600 false dangling of N09 | AUDIT-1 N09: the 2,600 targets were exactly part 694, subpart 1,006, schedule 785, head1 86, group1 19, form 8, preamble 2 | forcing groups to host lets a link to an amendment group resolve live; 19 host `intref`s here target `schedule.amendments.group1` elements (18 in the Planning Act 2026, 1 in the Education and Training Act 2020), and each link's text ("Part 2", "Part 5") is the group's own label | structural targets with a kind (2569077); text inside the groups stays non-host, so M9 (link into quoted or amending text) is caught |
+| 9 | `generate.py` `localize`: each instrument gets only the corpus rows its external references need | nothing it excludes from the report; it shrinks the Lean index | memory (5 to 8 GB per shard otherwise) | an absent claim against a local slice is only as good as the slice (the A7 risk) | external claims are checked against the target Act's own rows, with a full search on a hint miss (e34f0e0); forged claims rejected (B1(f)) |
+
+Rule 7, from the raw XML:
+
+| Tag | Elements | Acts | Refs (`intref`/`extref`/`leg-title`) | Under a provision's text container | of which inside `amend` | In host operative text | Begins with |
+|---|---:|---:|---|---:|---:|---:|---|
+| `cf` | 6,299 | 20 | 90 / 6,248 / 16 | 73 | 73 | 0 | a year 6,010; "Model" 125; "Corporations" 102; "Landlord" 16; others under 10 each |
+| `skeletons` | 9 | 9 | 0 / 0 / 39 | 0 | 0 | 0 | the amending Act's title (e.g. "Homosexual Law Reform Act 1986 … see section 1(2)") |
+| `cover.reprint-note` | 23 | 23 | 0 / 23 / 0 | 0 | 0 | 0 | "The …" 19 (e.g. "The Parliamentary Counsel Office has made editorial and format changes …"), "This …" 4 |
+| `end.reprint-note` | 23 | 23 | 47 / 1,191 / 226 | 0 | 0 | 0 | "Notes 1 General This is a consolidation of …" |
+| `skeleton.act`, `reprint.note`, `reprint.notes` | 0 | 0 | — | — | — | — | — |
+
+The two internal links in compare notes that reach no element of their
+Act, read in the raw XML:
+
+- Contract and Commercial Law Act 2017, Schedule 1 clause 16:
+  `<cf>1987 No 188 <citation><intref href="DLM125368">s 2(3)</intref></citation></cf>`.
+- Income Tax Act 2007, s CV 11: `<cf><citation>2004 No 35 ss <extref
+  href="DLM264336">HI 4(3)</extref>, <extref href="DLM264340">HI 5(2),
+  (3)</extref>, <intref href="DLM264344">HI 7</intref></citation></cf>`.
+
+Each cites a predecessor Act and marks the link `intref` where the rest of
+the same note uses `extref`. Neither id is in any of the 8,890 corpus files
+(a plain search finds each only in its own Act). They are markup slips in
+editorial notes, not in the operative text, and this project does not report
+them; they are recorded here as what rule 7 leaves unchecked.
+
+Verdict: rules 1, 5, 6, 7, 8 and 9 are justified by the counts above and
+kept in this tree. Rules 2, 3 and 4 could hide real defects (M11, M5, and
+non-live duplicate rows from view) and were replaced: unverified references
+are listed with reasons, `label-para` is compared within scopes, and every
+duplicate row is listed with its kind. The mutation table in B1(f) shows the
+six defect classes and the four extras caught at this tree. The pilot's "1
+dangling" is reproduced (the ERA Schedule 1AA reference, now a direction
+mismatch); its "0 duplicates" is 72 rows here, none live.
