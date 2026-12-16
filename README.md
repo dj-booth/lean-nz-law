@@ -23,6 +23,7 @@ The Lean examples in this repository use **synthetic** text. Separate offline Py
 | `tools/generate.py` | JSON to Lean |
 | `tools/report.py` | Defect report (JSON and Markdown) and its per-instrument denominators (`counts.json`) |
 | `tools/corpus_index.py` | Full-corpus id index, so unverified references can be told apart |
+| `tools/corpus_run.py` | The incremental corpus runner: ingest, id index, Lean modules and their proofs, one file and one `lean` process at a time, redoing only what changed (`docs/CORPUS-RUNNER.md`) |
 | `tools/extract.py`, `tools/extract_check.py` | The canonical extract of the corpus and its validator (`docs/EXTRACT-FORMAT.md`) |
 | `fixtures/synthetic/` | Synthetic XML in the shape of the PCO LENZ DTD |
 | `docs/DESIGN.md` | Rules and open questions |
@@ -47,7 +48,7 @@ python3 tools/report.py fixtures/synthetic/normalized -o results/fixtures
 lake build
 ```
 
-`lake build` builds the library and every check module committed under `Gen/` (the synthetic fixtures), including the `decide +kernel` proofs. It does not build the 25-Act pilot, whose modules are generated outside the repository and kernel-checked by `docs/review/bench_pilot.py`. `sh tools/check-shard.sh Gen/Check/<Module>.lean` checks one instrument on its own, which is how a large corpus is checked one process at a time.
+`lake build` builds the library and every check module committed under `Gen/` (the synthetic fixtures), including the `decide +kernel` proofs. It does not build the 25-Act pilot or the corpus, whose modules are generated outside the repository and kernel-checked by `tools/corpus_run.py` (or `docs/review/bench_pilot.py`). `sh tools/check-shard.sh Gen/Check/<Module>.lean` checks one instrument on its own, which is how a large corpus is checked one process at a time.
 
 To tell apart external references into corpus instruments that are not loaded from references whose target id is nowhere in the corpus, build a corpus id index once and pass it to the report (and to the generator, so the Lean claims match the report):
 
@@ -83,6 +84,13 @@ A corpus run is fail-closed. A file with markup the parser has not been checked 
 
 ```sh
 python3 tools/ingest.py <corpus xml dir> --recursive --classification pco -o <outside the repo>/normalized
+```
+
+`tools/corpus_run.py` runs the whole pipeline over a folder of XML: ingest, the id index, each instrument's Lean modules and their proofs, one `lean` process at a time under a memory guard. Each stage is keyed by the content hashes of its inputs and the hash of its code (the proofs by the module text, its imports and the Lean toolchain), so a second run redoes only what changed, and a run stopped by `--max-hours` or `--batch` goes on where it stopped. It exits 2 on every run while a file is refused. Its measurements on the pilot and the corpus, and a budget, are in [docs/CORPUS-RUNNER.md](docs/CORPUS-RUNNER.md):
+
+```sh
+python3 tools/corpus_run.py <corpus xml dir> <outside the repo>/corpus-run --manifest <manifest.jsonl> --lean --max-hours 2
+python3 tools/report.py <outside the repo>/corpus-run/norm --corpus-index <outside the repo>/corpus-run/ids.json.gz -o <report dir>
 ```
 
 The optional API client reads only `NZ_LEGISLATION_API_KEY` for authentication. It sends the `X-Api-Key` header over HTTPS on port 443 to `api.legislation.govt.nz` and `www.legislation.govt.nz` and refuses changes of host during redirects. It refreshes version listings, caches dated downloads, records XML provenance in the cache's `manifest.jsonl` and stops on HTTP 202, 403 or 429. The local budgets assume one process per cache. [Offline fetch tests](docs/astra/FETCH.md) describe the limits of this verification.

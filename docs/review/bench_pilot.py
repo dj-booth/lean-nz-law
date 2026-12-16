@@ -21,7 +21,11 @@ Usage (repo root):
    A split check module (AUDIT-4 item 3) is built part by part, then the
    module that imports the parts; each is its own process and its own row.
    Peak RSS is the process's ru_maxrss (os.wait4). A run is killed when its
-   resident set passes --limit-mb (polled every 0.2 s) or the timeout.
+   resident set passes --limit-mb (polled every 0.2 s) or the timeout
+   (``nzlaw.runner.guarded_run``; wall and CPU times to 0.01 s). Builds
+   measured before fa84df0 took the wall time after the guard's last sleep,
+   so each module's is long by up to about 0.35 s on this Mac, and rounded
+   wall and CPU times to 0.1 s (docs/CORPUS-RUNNER.md).
 4. Search cost: one-lookup Lean files, hint hit against full search, on the
    largest instrument and on every instrument with a hint miss.
 
@@ -37,12 +41,9 @@ import json
 import os
 import re
 import shutil
-import signal
 import statistics
 import subprocess
 import sys
-import threading
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,6 +51,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from nzlaw import generate as G  # noqa: E402
 from nzlaw.faults import host_targets, lean_ext_refs  # noqa: E402
+from nzlaw.runner import guarded_run  # noqa: E402
 
 SKELETON = ("lakefile.toml", "lean-toolchain", "lake-manifest.json", "NzLaw.lean", "NzLaw/Basic.lean")
 
@@ -137,42 +139,14 @@ class Lean:
             olean.parent.mkdir(parents=True, exist_ok=True)
             cmd += ["-o", str(olean), "-i", str(olean.with_suffix(".ilean"))]
         cmd.append(str(src))
-        peak_polled, killed = 0, None
-        start = time.time()
-        with open(log, "w", encoding="utf-8") as handle:
-            proc = subprocess.Popen(cmd, cwd=self.proj, env=self.env, stdout=handle, stderr=subprocess.STDOUT)
-            done = threading.Event()
-
-            def guard() -> None:
-                nonlocal peak_polled, killed
-                while not done.is_set():
-                    out = subprocess.run(["ps", "-o", "rss=", "-p", str(proc.pid)], capture_output=True,
-                                         text=True).stdout.strip()
-                    kb = int(out) if out.isdigit() else 0
-                    peak_polled = max(peak_polled, kb)
-                    if kb > self.limit_mb * 1024 or time.time() - start > self.timeout:
-                        killed = "memory-guard" if kb > self.limit_mb * 1024 else "timeout"
-                        proc.send_signal(signal.SIGKILL)
-                        return
-                    time.sleep(0.2)
-
-            thread = threading.Thread(target=guard, daemon=True)
-            thread.start()
-            _, status, usage = os.wait4(proc.pid, 0)
-            done.set()
-            thread.join()
+        # The corpus runner's guard (fa84df0): the wall time is the process's
+        # own, taken when it is reaped, and the guard never holds up the next
+        # module. Before, it was taken after the guard's last 0.2 s sleep
+        # (up to about 0.35 s on this Mac) and rounded to 0.1 s.
+        result = guarded_run(cmd, self.proj, self.env, log, self.limit_mb, self.timeout)
         text = log.read_text(encoding="utf-8", errors="replace")
-        scale = 1 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
-        return {
-            "rc": os.waitstatus_to_exitcode(status),
-            "killed": killed,
-            "wall_s": round(time.time() - start, 1),
-            "peak_rss_mb": round(usage.ru_maxrss * scale / (1024 * 1024)),
-            "peak_polled_mb": round(peak_polled / 1024),
-            "cpu_s": round(usage.ru_utime + usage.ru_stime, 1),
-            "profile_s": profile_totals(text),
-            "errors": [line for line in text.splitlines() if "error" in line][:5],
-        }
+        return dict(result, profile_s=profile_totals(text),
+                    errors=[line for line in text.splitlines() if "error" in line][:5])
 
 
 def profile_totals(text: str) -> dict:
