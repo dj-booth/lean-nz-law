@@ -262,10 +262,20 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
 
 ## Open questions
 
+Each question as first written, then where it stands at the end of the
+standing backlog (B12; the commits and counts are in
+[BACKLOG-claude.md](BACKLOG-claude.md)).
+
 1. **Implicit subsection (1).** The PCO guide says a provision with a single
    subprovision omits the printed `(1)`, and a citation of "section 3(a)" may
    mean `3(1)(a)`. This parser does not invent that `(1)`. An empty label adds
    no path step. Real files will show whether that misses targets.
+   *Now:* still true of the parser. References below section level are read
+   from link text (`nzlaw/subdiv.py`, 5a34e80): `(1)(a)` of a provision with
+   no subsection (1) but an `(a)` straight under it is the outcome
+   `implicit (1)`, and `(a)` of a provision whose one `(a)` is in subsection
+   `(N)` is `under (N)`; both are listed apart as readings
+   (`subdivision_readings`, 720 in the corpus), not as findings.
 
 2. **`deletion-status`.** The guide says the attribute's presence means the
    structure was deleted, and the value table also includes `not-in-force`.
@@ -274,32 +284,69 @@ a target, or holds text outside its `atidlm:linkcontent`, refuses the file
    status. Any other value is refused (see below). Whether an expired or
    spent target is a fault at all is undecided. A not-in-force target is not
    currently a fault.
+   *Now:* unchanged. References to expired provisions are their own
+   kernel-proved list (corpus 109), next to the repealed ones (8,582), and
+   the classes of question 3 cover both. Not-in-force targets are counted in
+   `counts.json`; the corpus has none.
 
 3. **Legitimate references to repealed provisions.** Transitional text and
    "as it read before" citations will show up as repealed-target faults. The
    plan was to classify those, not only count them. That classification is not
    built.
+   *Now:* built (B4, 9dbd045; [INACTIVE-REFS.md](INACTIVE-REFS.md)). Ordered
+   rules put each reference to a repealed, expired or revoked target in one
+   of five classes: (a) stale operative text, (b) transitional or savings,
+   (c) "as it read before" or "despite the repeal", (d) the citing site is
+   itself repealed or not in force, (e) unclear. It is a mechanical reading
+   of the surrounding words, so class (a) is a list of candidates: in the
+   second hand-checked sample, 13 of 18 (a) rows were stale on reading, and
+   43 of 50 rows overall were in the right class.
 
 4. **External targets.** The pilot's `extref` elements use IDs without a
    document attribute. Resolution tries the loaded ID index first. The
    fixture `document` attribute and citation wording are fallbacks. A title
    inferred from prose needs independent review.
+   *Now:* an `extref` (and an Act citation, `leg-title`) is resolved by its
+   id alone: PCO ids are unique across the statute book, and real `extref`
+   elements carry only `href` and `id`. The `document` attribute is read
+   only in the synthetic fixtures. The words of a citation are never used to
+   resolve or attribute a reference (AUDIT-2 item 3, 2569077). An id no
+   loaded instrument holds is listed as unverified with its reason, from the
+   full-corpus id index (bb6f038): in an unloaded corpus instrument, nowhere
+   in the corpus, a web address, or held by several instruments.
 
 5. **Corpus index in every shard.** The fixture index is small. A full statute
    book cannot copy every provision into every shard and still stay near the
    memory bound that made the position trick necessary. A later design should
    keep the kernel check as one lookup, against a list that contains only what
    that shard needs, or against a shared index built once.
+   *Now:* the second design. Each instrument has a data module (its target
+   rows) and a check module; a check module imports the data modules of the
+   instruments its external references name, and a check module with more
+   than 12 reference chunks is split into Part modules (fdaadd5). A missed
+   position hint makes the kernel search the whole list, so a claimed absence
+   is proved against all of that instrument's rows (e34f0e0; forged claims
+   rejected, B1(f)). All 8,890 corpus instruments are checked this way, one
+   `lean` process at a time ([CORPUS-RUNNER.md](CORPUS-RUNNER.md)).
 
 6. **Latest version.** Fresh descending pages must account for the declared
    total. The client chooses the latest date through today in New Zealand.
    Equal dates sort by suffix length then alphabetically. The server's
    suffix policy and paging support still need confirmation.
+   *Now:* Astra's fetch hardening (504b551, [astra/FETCH.md](astra/FETCH.md))
+   tests listing, sorting, the total check, future-dated versions, suffixes
+   and 403/429 handling offline with injected transports. The live server's
+   behaviour is still unconfirmed: this project makes no request to
+   legislation.govt.nz.
 
 7. **Reprints inside `schedule.provisions`.** See above. The Canadian project's
    largest false-positive class was reprinted text charged to the host. The
    blocks listed above are excluded from day one. A reprinted Act that is not
    in one of those blocks will still be counted.
+   *Now:* still open. The excluded blocks are audited rule by rule on the
+   pilot in [BACKLOG-claude.md](BACKLOG-claude.md) (pilot.patch rule 7), and
+   every excluded reference is counted by the block that excludes it
+   (`counts.json`).
 
 8. **Definitions.** `def-term` text inside a host `def-para` is collected.
    A defined-term link (`term`) is checked in the report against its own
