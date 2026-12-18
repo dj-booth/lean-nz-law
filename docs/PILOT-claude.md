@@ -6507,3 +6507,175 @@ On the tree of the commit that adds this section:
   on GitHub was not updated. `docs/PR-DESCRIPTION.md` holds its text.
 
 These are structural checks, not legal advice.
+
+## Queue 14 item 1: Astra 13 merged (508d94d)
+
+`git fetch` moved `origin/codex/astra-tooling` from 9b125ee to 209136a:
+Astra 13's commits d9ad879, d1569ca, 02b74e9 and 209136a. 508d94d merges
+209136a with a normal merge commit, with no conflicts. The merge changes 14
+paths from Claude's side, all Astra-owned and each byte for byte as at
+209136a:
+
+- two documents in `docs/astra/` (the new EXTRACT-V3-AND-SITE-CHECK, and
+  REQUESTS);
+- four results in `results/astra/brief13/`;
+- three `tests/test_astra_*` files;
+- five files in `tools/verify/`, among them `explorer_check.cjs`, Astra's
+  Node harness for the explorer.
+
+**Checks.**
+
+- Full discovery on the merged tree, before the merge was committed: 682
+  tests, OK, none skipped (36.7 s). No test runs `node`. Astra runs its
+  Node harness on its own branch, and `tests/test_astra_site.py` reads the
+  results it committed.
+- `docs/review/merge_check.py OWNED.txt 508d94d` says the 14 paths are all
+  Astra-owned. It exits 1 for the same two files as at 47288b9
+  (`docs/astra/WORDING.md` and `tests/test_astra_wording.py`, changed by
+  B8). Astra 13 did not touch them.
+
+These are structural checks, not legal advice.
+
+## Queue 14 item 2: the explorer's duplicate work, finished; Astra 13's other requests
+
+**What Astra 13 found.** Astra checked the explorer built at 1cdeb57 and
+ran its script in Node over all 30,298 rows
+(`docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`). Queue 11's data listed the
+Māori Purposes (Wi Pere Trust) Act 1991 twice, and the build let the
+second entry win:
+
+- `instruments.csv` had 8,915 rows for 8,914 works and summed to 16,692
+  findings, not the site's 16,690;
+- the Act's root id was overwritten, so a search for `DLM229597` found row
+  1730 (through its Lean theorem's name) and missed row 535;
+- report rows 7343 and 7344 called the Act absent and linked to
+  `#DLM229808`, an element the Act does not have.
+
+Queue 13 fixed the lookup (c6e2917) and the data (2b90db3) before Astra 13
+was merged here. What remained was the link.
+
+**The fix (9071a95).**
+
+- `target_absent()` states the rule. An unverified row whose history note
+  names a work the corpus holds, while no corpus file has the target id,
+  links that work's page with no fragment. Its particulars say "that work
+  is in the corpus but has no element with this id". Rows 7343 and 7344
+  are the only rows it applies to, and they stay unverified. The 103 rows
+  naming works outside the corpus keep the fragment their history link
+  gives, since the corpus cannot check those works either way. A scan of
+  the 13,608 unverified rows (`work2/q14/unverified_targets.py`) found
+  none whose target a corpus file holds.
+- The explorer data gives each row a fifteenth value, 1 for those two rows.
+  The script's new `targetLink()` reads it, for the table and for the CSV
+  of a view. The change was reviewed line by line and checked by the tests.
+  It has not run in any engine, because `node` needs approval these runs
+  cannot give.
+- Before writing anything, the build now checks what it would write
+  (`output_problems()`). `instruments.csv` must list each work once, and
+  its two columns must sum to the site's findings and other rows. Every
+  row's instrument must have the root id the search reads. At 1cdeb57 the
+  build counted every category but never added up `instruments.csv`, so
+  the extra 2 went unnoticed.
+
+**The regression test.** `DuplicateWorkRegressionTests` put queue 11's
+second entry back into a copy of the committed data. The copy equals
+48cf27e's `instruments.jsonl.gz` byte for byte. The test builds the site
+from the copy and checks four things:
+
+- `instruments.csv` and the outside count;
+- the script's search, done again in Python (another test checks its
+  fields, separator, folding and word split against the script's text);
+- the two rows' links;
+- that the site equals the one built from the committed data, byte for
+  byte.
+
+`docs/review/site_dup_regression.py` ran the six tests against three
+versions of `tools/build_site.py`, each in a temporary copy of the tree
+(`results/review/site-dup-regression.json`):
+
+| `tools/build_site.py` | Passed | `instruments.csv` | Outside | Search `DLM229597` | Rows 7343, 7344 |
+|---|---:|---|---:|---|---|
+| 1cdeb57 (Astra 13 checked it) | 1 of 6 | 8,915 rows, 16,692 | 25 | 1730 | `#DLM229808`, "not in the corpus" |
+| 3a1f449 (end of queue 13) | 4 of 6 | 8,914 rows, 16,690 | 24 | 1730, 535 | `#DLM229808` |
+| 9071a95 (queue 14) | 6 of 6 | 8,914 rows, 16,690 | 24 | 1730, 535 | the page alone |
+
+The test that passes at 1cdeb57 checks the copy itself. At 3a1f449 the
+links fail, and the test of `output_problems()` errors because the
+function is new. Two more tests read the committed site. One checks that
+fragments are dropped exactly where the target's work is in the corpus and
+the id is in no corpus file. The other checks the search.
+
+**The rebuild.** The site built at the merge commit and the site built
+with the fix were compared file by file (`work2/q14/compare_sites.py`).
+Six of the 19 files differ:
+
+- the script;
+- the explorer data: each row gains its fifteenth value, and rows 7343
+  and 7344 change their particulars;
+- the two unverified downloads: those rows' `target_link` and `detail`;
+- the data page: those downloads' sizes and sha256, and two sentences on
+  links;
+- the methodology page: one sentence on links.
+
+`instruments.csv` is unchanged: 8,914 works, 16,690 findings and 13,608
+other rows. Every category count equals `results/corpus/`, as the build
+requires. The committed explorer data is unchanged. There is no count
+drift.
+
+**Astra 13's other requests.**
+
+- **Arbortext memo (b70418e).** `docs/ARBOR-LINKS.md` and the note in
+  `results/review/arbor-links.json` no longer say the links were read
+  "from the extract alone": the link kinds come from the normalized JSON.
+  `docs/review/arbor_links.py` now counts the unverified links by distinct
+  id. The 5,007 occurrences in the 1,912 instruments refer to 2,126
+  distinct ids, and the 5,445 in all 1,922 to 2,276. Both counts equal
+  Astra 13's from the raw XML, and each occurrence count equals the
+  recount's. On queue 12's extract and normalized files
+  (`work2/q12/`, parser revision `6cbdf866…`), the unchanged script
+  first reproduced the committed JSON byte for byte (36.4 s, 0.90 GiB).
+  After the change only the note differs, plus the new section.
+- **Duplicate scope.** Version 3 cannot recount duplicate labels: two
+  sections labelled 1 give identical rows whether they share a table cell
+  (1 group) or not (0 groups). `docs/EXTRACT-FORMAT.md` records Astra's
+  request as open. The check needs each provision's `ctx`, `scope`,
+  `parallel_run` and `alternative`, which version 3 leaves out. A version
+  4 is a format decision for David (PR open item 2) and was not started.
+- **The Whakatōhea example** on the overview and te reo pages: corrected
+  in queue 13 (c6e2917), and pinned by
+  `test_the_whakatohea_example_has_the_second_readings_correction`.
+
+These are structural checks, not legal advice.
+
+## Queue 14 item 3: final checks
+
+On the tree of the commit that adds this section:
+
+- `python3 -m unittest discover -s tests`: `Ran 690 tests`, `OK`, none
+  skipped (37.2 s, peak 0.65 GiB). That is 669, plus Astra 13's 13, plus
+  this queue's 8. `tests/test_wording.py` also passes on its own (5 tests).
+- `lake clean && lake build`: `Build completed successfully (12 jobs).`
+  (1.2 s, peak 0.33 GiB). Queue 14 changed no Lean file and no generator.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in the
+  repository's 10 Lean files.
+- Since the merge, queue 14 changed 12 paths, none in Astra's `OWNED.txt`.
+  It added two files: `docs/review/site_dup_regression.py` and its result
+  `results/review/site-dup-regression.json`. It added no XML file and no
+  archive. A scan of the 906 lines it added (this section included) found
+  no key, token, email address, phone number or local path.
+- The private preview was rebuilt in `site/` at b70418e, the last commit
+  that changes the site's inputs: 7 pages, 30,298 rows (16,690 findings
+  and 13,608 not findings), 3,173 non-operative rows, 1.1 s, 0.31 GiB.
+  The build checked every count against `results/corpus/` and its own
+  downloads against the site's totals. It equals the build compared in
+  item 2, apart from the commit it names.
+- The site stays private: `site/` is git-ignored, every page is
+  `noindex, nofollow`, nothing was deployed and GitHub Pages is not
+  enabled. No request went to legislation.govt.nz.
+- `docs/PR-DESCRIPTION.md` describes the merged state: four Astra merges,
+  690 tests, Astra 13's check, and this queue's fix and its tests. It also
+  covers the qualified Arbortext memo and the open duplicate-scope
+  question (open item 2). `gh pr edit` is not available to these runs, so
+  the pull request's body on GitHub was not updated.
+
+These are structural checks, not legal advice.

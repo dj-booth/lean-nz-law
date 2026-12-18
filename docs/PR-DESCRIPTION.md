@@ -6,7 +6,7 @@ New Zealand legislation is not subject to copyright under section 27 of the Copy
 
 ## What this branch is now
 
-It began as Claude's review of the skeleton: 49 findings in `docs/REVIEW-claude.md`, with 9 bugs fixed in its first commits. Queue briefs 01 to 13 and the standing backlog (B0 to B12) then turned the skeleton into a pipeline. It reads the real PCO XML of all 8,890 in-force public Acts and PCO-drafted instruments that have XML: 2,992 Acts and 5,898 instruments. PCO's manifest lists 35,913 works. The 27,023 without XML here are 18,765 works not in force, 8,257 agency-drafted instruments, which have no XML, and one in-force instrument whose XML returned HTTP 404 (open item 6). The pipeline kernel-checks every reference claim in Lean and reports structural findings, each with its denominator and an evidence label. Astra's tooling (`codex/astra-tooling`) was merged three times, as Astra wrote it (88e0985, 17a7b83, 47288b9). It gives an independent XML reader, recount and mutation suite, and (Astra 12) an independent cross-check of this branch at d8a75be. `tools/corpus_run.py` runs the whole pipeline incrementally, one file and one `lean` process at a time.
+It began as Claude's review of the skeleton: 49 findings in `docs/REVIEW-claude.md`, with 9 bugs fixed in its first commits. Queue briefs 01 to 14 and the standing backlog (B0 to B12) then turned the skeleton into a pipeline. It reads the real PCO XML of all 8,890 in-force public Acts and PCO-drafted instruments that have XML: 2,992 Acts and 5,898 instruments. PCO's manifest lists 35,913 works. The 27,023 without XML here are 18,765 works not in force, 8,257 agency-drafted instruments, which have no XML, and one in-force instrument whose XML returned HTTP 404 (open item 6). The pipeline kernel-checks every reference claim in Lean and reports structural findings, each with its denominator and an evidence label. Astra's tooling (`codex/astra-tooling`) was merged four times, as Astra wrote it (88e0985, 17a7b83, 47288b9, 508d94d). It gives an independent XML reader, recount and mutation suite. Astra 12 adds an independent cross-check of this branch at d8a75be, and Astra 13 an independent check of extract version 3, the private explorer and the Arbortext memo. `tools/corpus_run.py` runs the whole pipeline incrementally, one file and one `lean` process at a time.
 
 ## Headline numbers
 
@@ -19,7 +19,7 @@ The 25 pilot Acts, before and now:
 | Duplicate labels | 1,717 | 1,038 | 0 | 72, none live |
 | References to repealed provisions | 231 | 231 | 247 | 276 repealed and 7 expired (the 247 plus 36 schedule-level sites) |
 | Lean | fails from 500 provisions (synthetic) | unchanged | not measured here | 25 of 25 Acts, 56 modules |
-| Python tests | 18 | 28 | 18, 3 failing | 669 |
+| Python tests | 18 | 28 | 18, 3 failing | 690 |
 
 The 8,890-file corpus (all host sites; evidence label in brackets):
 - dangling references 342 (341 proved, 1 mechanical: an empty `href`);
@@ -52,34 +52,40 @@ Since then:
   - Its methodology page states the cross-check, the recount and the second reading from their committed files, and the build refuses inputs that disagree with `results/corpus/` or with each other.
   - The Whakatōhea example now carries the second reader's correction.
   - The Māori Purposes (Wi Pere Trust) Act 1991 was listed both in the corpus and outside it. The build now keeps its corpus entry, and the explorer data was re-extracted without the second entry, with rows unchanged byte for byte.
-  - 26 new tests check the explorer's script and data without running the script. They check every element id it reads, its options and address keys, strict JSON, zero drift from `results/corpus/`, each address as its work id's page, the notices word for word, and no XML or secret behind an escape. Against the site as built before queue 13, the three that pin this queue's corrections fail. Against 15 copies of the current site, each broken in one way, every break was caught. The script itself has still not been run in any engine.
+  - 26 new tests check the explorer's script and data without running the script. They check every element id it reads, its options and address keys, strict JSON, zero drift from `results/corpus/`, each address as its work id's page, the notices word for word, and no XML or secret behind an escape. Against the site as built before queue 13, the three that pin this queue's corrections fail. Against 15 copies of the current site, each broken in one way, every break was caught.
+- **Astra 13** (`209136a`, merged in 508d94d; `docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`) checked extract version 3, the explorer and the Arbortext memo at 1cdeb57:
+  - Extract version 3: its version 2 and 1 projections equal the older streams byte for byte over 3,998,343 lines, and an independent XML walk confirms every new field. Both readers recount from the extract alone, under 1 GiB and with no other file opened, and equal the report.
+  - The explorer: Astra ran its script (as of queue 11) in Node 25.6.1 with LinkeDOM, over all 30,298 rows, with no runtime error. Every category total is right, and every page carries the notices. It found one defect: the Wi Pere Trust Act's second entry, which hid one search result and added 2 to the `instruments.csv` findings sum.
+  - The Arbortext memo: all headline figures agree with Astra's count from the raw XML.
+- **The explorer fix, finished** (queue 14, 9071a95; `docs/EXPLORER.md`):
+  - Report rows 7343 and 7344 name the Wi Pere Trust Act, which has no element `DLM229808`. Their target link is now the Act's page with no fragment, and their particulars say the work is in the corpus but has no element with that id. They stay unverified. No other row meets that rule. The 103 rows naming works outside the corpus keep their fragments.
+  - The build now checks what it writes before writing it: each work once in `instruments.csv`, its columns summing to the 16,690 findings and the 13,608 references that are not findings, and a root id for every row's instrument.
+  - `DuplicateWorkRegressionTests` rebuild the site from the committed data with queue 11's second entry put back, byte for byte. The build Astra checked (1cdeb57) passes 1 of the 6 tests: 8,915 rows summing to 16,692, a search for `DLM229597` finding row 1730 only. The end of queue 13 (3a1f449) passes 4 of 6, since the links are still wrong. This branch passes 6 of 6 (`docs/review/site_dup_regression.py`). The rebuilt site has zero count drift.
+  - Queue 14 changed the script (`targetLink()`). The change was reviewed and checked statically; it has not run in any engine.
+- **The Arbortext memo, qualified** (queue 14, b70418e): its link kinds come from the normalized JSON, as version 3 does not carry them, so it no longer says it read the links "from the extract alone". The 5,007 unverified occurrences in the 1,912 instruments refer to 2,126 distinct ids (5,445 and 2,276 over all 1,922). Both counts equal Astra 13's.
+- **Duplicate scope, recorded** (queue 14): version 3 cannot recount duplicate labels, because it lacks the numbering scope the check keys by. Astra 13's request for a later version is open item 2 (`docs/EXTRACT-FORMAT.md`).
 
-Queue 13's final checks:
-- `python3 -m unittest discover -s tests`: `Ran 669 tests`, `OK`, none skipped.
+Queue 14's final checks:
+- `python3 -m unittest discover -s tests`: `Ran 690 tests`, `OK`, none skipped.
 - `lake clean && lake build`: `Build completed successfully (12 jobs).`
 - `tests/test_wording.py` passes.
 - No `sorry`, `native_decide`, `admit` or `decide +native` in the repository's 10 Lean files.
-
-Not merged yet: Astra 13 (`209136a`, three commits after the `9b125ee` this queue merged). It found the same two explorer faults, now fixed. Its other requests are open for the next queue:
-- link the two rows' missing target without a fragment;
-- give the extract the numbering context duplicate groups need;
-- qualify "from the extract alone" and one count in `docs/ARBOR-LINKS.md`.
 
 ## Where to look
 
 - `docs/BACKLOG-claude.md`: every backlog item with its commits; section B12 has the final checks, before and after counts, the mutation tables, what is verified and what is not, and the open questions.
 - `docs/CORPUS-RUNNER.md`: the incremental corpus runner, its measurements, the extrapolation from the pilot and a budget.
-- `docs/astra/B12-CROSSCHECK.md` and `docs/astra/SECOND-READER.md`: Astra's cross-check of `d8a75be` and its second reading of the samples.
-- `docs/EXPLORER.md`: a private static explorer of the corpus findings, built and opened locally; nothing is published. Its tests are static: the script has not been run.
+- `docs/astra/B12-CROSSCHECK.md` and `docs/astra/SECOND-READER.md`: Astra's cross-check of `d8a75be` and its second reading of the samples. `docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`: Astra 13's check of extract version 3, the explorer and the Arbortext memo.
+- `docs/EXPLORER.md`: a private static explorer of the corpus findings, built and opened locally; nothing is published. This branch's tests of it are static. Astra 13 ran the queue 11 script in Node. Queue 14's change to the script has not been run, so open the site in a browser before relying on it.
 - `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/ARBOR-LINKS.md`, `docs/DESIGN.md`.
 - `results/corpus/`: committed summaries of the corpus runs. No XML is committed.
 
 ## Open for David
 
 1. Licence wording in the plan (outside the repository; `docs/REPORT-POLISH.md` proposes the row).
-2. Extract v3 (queue 12): the target facts are now in the extract (version 3), and a recount from the extract alone equals the report's reference counts byte for byte, with no XML read (8.5 s, 0.39 GiB; `docs/EXTRACT-FORMAT.md`). Still open: whether Astra's reader moves to version 3 (it reads the version 2 projection, `--format-version 2`), and whether duplicate labels should get their numbering scope in a later version.
+2. Extract v3 (queue 12): the target facts are now in the extract (version 3), and a recount from the extract alone equals the report's reference counts byte for byte, with no XML read (8.5 s, 0.39 GiB; `docs/EXTRACT-FORMAT.md`). Still open: whether Astra's reader moves to version 3 (it reads the version 2 projection, `--format-version 2`). Also whether a version 4 should carry what the duplicate-label check reads (each provision's `ctx`, `scope`, `parallel_run` and `alternative`), as Astra 13 asks. Without them, version 3 cannot recount duplicate groups: two sections labelled 1 give identical rows whether they share a table cell (1 group) or not (0 groups). Until then, duplicate labels are counted from the XML, and Astra's XML pass matches all 1,052 groups.
 3. Expired targets: listed and proved apart from repealed ones; whether they are faults is open.
-4. Arbortext links: the corpus has 40,745 host Arbortext entries (40,744 links and one `resourcepair` outside a link), counted, not checked. 1,912 instruments have no other host cross-reference; they hold 39,028 of the entries. `docs/ARBOR-LINKS.md` (queue 12) triages those 39,028: 77.2% point at a live element, 9.9% at a repealed or expired one, 12.8% nowhere in the corpus. Checking them is feasible as a separate list; a hand-checked sample should come first.
+4. Arbortext links: the corpus has 40,745 host Arbortext entries (40,744 links and one `resourcepair` outside a link), counted, not checked. 1,912 instruments have no other host cross-reference; they hold 39,028 of the entries. `docs/ARBOR-LINKS.md` (queue 12) triages those 39,028: 77.2% point at a live element, 9.9% at a repealed or expired one, 12.8% nowhere in the corpus. Read as references, they would add 5,007 unverified occurrences referring to 2,126 distinct ids. The memo reads each link's kind from the normalized JSON, since version 3 does not carry it, and Astra 13's count from the raw XML agrees. Checking them is feasible as a separate list; a hand-checked sample should come first.
 5. Targets outside the corpus: of the 13,608 unverified external references, 13,410 reference occurrences point at ids in no corpus file (5,578 distinct target ids); the other 198 are web addresses. B4 ties 5,812 of the 13,410 to a manifest work, most of them repealed or revoked. The report alone does not show why an id is absent. The XML of repealed and revoked works would let them be checked.
 6. The Electoral Amendment Regulations 2001 are in force, but their XML returned HTTP 404, so the corpus has 8,890 of the 8,891 XML files expected.
 7. Second reader: done by Astra 12. It agrees on finding versus false positive in 100 of 100 rows and on the exact verdict in 99 of 100. It read with the first reader's verdicts in view. Still open: larger samples, if the per-type intervals (3 to 6 rows per type in each sample) are to narrow.
