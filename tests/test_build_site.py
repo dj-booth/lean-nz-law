@@ -22,9 +22,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import unittest
 import urllib.parse
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -118,6 +120,67 @@ def js_link(instrument: list, element: str) -> str:
     the fragment unless it is the instrument's root."""
 
     return instrument[6] + "#" + element if element and element != instrument[0] else instrument[6]
+
+
+def js_target_link(instruments: list, row: list) -> str:
+    """The script's targetLink(): the target instrument's page, with the
+    target id as the fragment unless the row's last value says that work has
+    no element with it (queue 14)."""
+
+    target = instruments[row[8]] if row[8] >= 0 else None
+    return js_link(target, "" if row[14] else row[7]) if target and row[7] else ""
+
+
+# The script's search, done again in Python (queue 14): haystack() joins
+# these fields of a row with SEPARATOR and folds them, and filtered() keeps a
+# row when the folded text holds every word of the query. With no category
+# chosen it lists findings only.
+HAYSTACK = ('a[2], a[3], a[1], a[0], r[3], r[4], r[6], r[7], S[r[9]], r[10], S[r[11]], t ? t[2] : "", '
+            't ? t[3] : ""')
+SEPARATOR = " " + chr(1) + " "
+COMBINING = re.compile("[" + chr(0x300) + "-" + chr(0x36F) + "]")
+
+
+def fold(value: str) -> str:
+    """The script's fold(): case and macrons ignored."""
+
+    return COMBINING.sub("", unicodedata.normalize("NFD", value)).lower()
+
+
+def search(payload: dict, query: str) -> list:
+    """The finding rows the explorer lists for a search and no other filter,
+    in its order, as (category code, report row)."""
+
+    strings, instruments, terms = payload["strings"], payload["instruments"], fold(query).split()
+    found = []
+    for r in payload["rows"]:
+        category = payload["categories"][r[0]]
+        if not category["finding"]:
+            continue
+        a, t = instruments[r[2]], instruments[r[8]] if r[8] >= 0 else None
+        text = fold(SEPARATOR.join([a[2], a[3], a[1], a[0], r[3], r[4], r[6], r[7], strings[r[9]], r[10],
+                                    strings[r[11]], t[2] if t else "", t[3] if t else ""]))
+        if all(term in text for term in terms):
+            found.append((category["code"], r[12]))
+    return found
+
+
+# The Māori Purposes (Wi Pere Trust) Act 1991, which queue 11's extract
+# (48cf27e) listed twice: in the corpus, and as a work named outside it.
+WI_PERE = "act_public_1991_38"
+
+
+def with_queue_11_duplicate(instruments: list) -> list:
+    """The committed instruments with queue 11's second entry for the Act put
+    back where that extract wrote it: the corpus works, then the works named
+    outside the corpus in work id order. The second entry is the corpus entry
+    with no root id, no version, in_corpus false and the manifest's status."""
+
+    inside = [entry for entry in instruments if entry["in_corpus"]]
+    entry = next(entry for entry in inside if entry["work_id"] == WI_PERE)
+    second = {**entry, "id": None, "in_corpus": False, "status": "in_force", "version": None}
+    outside = [entry for entry in instruments if not entry["in_corpus"]] + [second]
+    return inside + sorted(outside, key=lambda entry: entry["work_id"])
 
 
 def strings_in(value):
@@ -592,11 +655,12 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual(len(strings), len(set(strings)))
         self.assertTrue(all(isinstance(value, str) for value in strings))
         string_at = (5, 9, 11, 13)
-        kinds = (int, int, int, str, str, int, str, str, int, int, str, int, int, int)
+        kinds = (int, int, int, str, str, int, str, str, int, int, str, int, int, int, int)
         for row in payload["rows"]:
             self.assertEqual([type(value) for value in row], list(kinds), row)
             self.assertLess(row[0], len(payload["categories"]))
             self.assertIn(row[1], (0, 1))
+            self.assertIn(row[14], (0, 1))
             self.assertLess(row[2], len(instruments))
             self.assertTrue(-1 <= row[8] < len(instruments), row)
             self.assertTrue(all(0 <= row[index] < len(strings) for index in string_at), row)
@@ -706,8 +770,7 @@ class BuildSiteTests(unittest.TestCase):
                                  (instrument[1], row[12], row[4]), name)
                 self.assertEqual(record["link"], js_link(instrument, row[4]), name)
                 self.assertTrue(record["link"].startswith(work_page(record["work_id"])), name)
-                target = instruments[row[8]] if row[8] >= 0 else None
-                self.assertEqual(record["target_link"], js_link(target, row[7]) if target and row[7] else "", name)
+                self.assertEqual(record["target_link"], js_target_link(instruments, row), name)
                 if record["target_link"]:
                     self.assertTrue(PCO_PAGE.fullmatch(record["target_link"]), record["target_link"])
         with open(self.site / "data" / "non-operative.jsonl", encoding="utf-8") as handle:
@@ -756,6 +819,57 @@ class BuildSiteTests(unittest.TestCase):
         found = [(payload["categories"][row[0]]["code"], row[12]) for row in payload["rows"]
                  if instruments[row[2]][0] == "DLM229597"]
         self.assertEqual(found, [("repealed", 1730), ("below-section", 535)])
+
+    # ------------------------------------------------------------ queue 14: target links and the search
+
+    def test_a_target_link_names_an_element_only_where_the_work_has_it(self):
+        payload = explorer_payload(self.site)
+        strings, instruments = payload["strings"], payload["instruments"]
+        # A target instrument in the corpus (it has a root id) while the
+        # target id is in no corpus file: the work's page alone, for exactly
+        # those rows (Astra 13: rows 7343 and 7344 and the absent DLM229808).
+        lacking = [(payload["categories"][row[0]]["code"], row[12]) for row in payload["rows"]
+                   if row[8] >= 0 and row[7] and instruments[row[8]][0] and strings[row[13]] == "in no corpus file"]
+        flagged = [(payload["categories"][row[0]]["code"], row[12]) for row in payload["rows"] if row[14]]
+        self.assertEqual(flagged, lacking)
+        self.assertEqual(flagged, [("unverified", 7343), ("unverified", 7344)])
+        with open(self.site / "data" / "unverified-external-refs.jsonl", encoding="utf-8") as handle:
+            records = {record["report_row"]: record for record in map(json.loads, handle)}
+        for number in (7343, 7344):
+            self.assertEqual((records[number]["target"], records[number]["target_link"]),
+                             ("DLM229808", work_page(WI_PERE)))
+            self.assertTrue(records[number]["detail"].endswith(
+                "; that work is in the corpus but has no element with this id"), records[number]["detail"])
+        # Works outside the corpus keep the fragment their history link gives.
+        outside = [record for record in records.values() if record["detail"].endswith("that work is not in the corpus")]
+        self.assertEqual(len(outside), 103)
+        for record in outside:
+            self.assertTrue(PCO_PAGE.fullmatch(record["target_link"]), record["report_row"])
+            self.assertTrue(record["target_link"].endswith("/en/latest/#" + record["target"]), record["report_row"])
+        # Both target links the script makes come from targetLink(), which
+        # reads the row's last value.
+        self.assertIn('function targetLink(r, t) {\n    return t && r[7] ? link(t, r[14] ? "" : r[7]) : "";', SCRIPT)
+        self.assertIn("target = t ? extLink(targetLink(r, t), ids) : ids;", SCRIPT)          # the table
+        self.assertIn('S[r[13]], targetLink(r, t), S[r[11]],', SCRIPT)                      # the view's CSV
+        self.assertEqual(SCRIPT.count("targetLink("), 3)
+        self.assertNotIn("link(t, r[7])", SCRIPT)
+
+    def test_the_python_search_is_the_scripts(self):
+        body = re.search(r"hay\[j\] = fold\(\[(.*?)\]\.join\(", SCRIPT, re.S)
+        self.assertIsNotNone(body)
+        self.assertEqual(" ".join(body.group(1).split()), HAYSTACK)
+        backslash = chr(92)
+        self.assertIn('].join(" ' + backslash + 'u0001 "));', SCRIPT)
+        self.assertIn('.normalize("NFD").replace(/[' + backslash + "u0300-" + backslash + 'u036f]/g, "").toLowerCase()',
+                      SCRIPT)
+        self.assertIn("var terms = fold(state.q).split(/" + backslash + "s+/).filter(Boolean);", SCRIPT)
+        self.assertIn("all = text.indexOf(terms[t]) >= 0;", SCRIPT)
+        self.assertIn('var category = state.cat === "" ? -1', SCRIPT)
+        self.assertIn("if (category === -1 ? !C[r[0]].finding : r[0] !== category) { continue; }", SCRIPT)
+        payload = explorer_payload(self.site)
+        self.assertEqual(search(payload, "DLM229597"), [("repealed", 1730), ("below-section", 535)])
+        self.assertEqual(search(payload, "Maori purposes wi pere"), search(payload, "Māori Purposes Wi Pere"))
+        self.assertGreater(len(search(payload, "wi pere")), 2)
 
     # ------------------------------------------------------------ queue 13: notices, XML and secrets
 
@@ -965,6 +1079,104 @@ class VerificationInputTests(unittest.TestCase):
         other = {"work_id": "act_public_1907_40", "id": None, "in_corpus": False}
         for order in ([inside, outside, other], [outside, other, inside]):
             self.assertEqual(build_site.works(order), {"act_public_1991_38": inside, "act_public_1907_40": other})
+
+
+class DuplicateWorkRegressionTests(unittest.TestCase):
+    """Queue 14, after Astra 13's check of the build at 1cdeb57. Queue 11's
+    explorer data listed the Māori Purposes (Wi Pere Trust) Act 1991 twice, in
+    the corpus and as a work named outside it, and the build let the second
+    entry win. instruments.csv had 8,915 rows for 8,914 works and summed to
+    16,692 findings, not the 16,690 the site shows, and the site counted 25
+    works outside the corpus, not 24. The explorer had no root id for the Act,
+    so a search for DLM229597 found its row 1730 (through the row's Lean
+    theorem) and missed row 535. Report rows 7343 and 7344 linked to
+    DLM229808, which the Act does not have.
+
+    The committed data no longer has the second entry (queue 13), so these
+    tests put it back in a copy of the data and build the site from the copy."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        data = Path(cls.tmp.name) / "explorer"
+        shutil.copytree(build_site.DATA, data)
+        cls.instruments = with_queue_11_duplicate(build_site.read_jsonl_gz(data / "instruments.jsonl.gz"))
+        build_site.write_jsonl_gz(data / "instruments.jsonl.gz", cls.instruments)
+        meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
+        meta["files"]["instruments.jsonl.gz"] = build_site.sha256_file(data / "instruments.jsonl.gz")
+        meta["instruments"]["named_outside_the_corpus"] += 1
+        (data / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                                        encoding="utf-8")
+        cls.site, cls.committed = Path(cls.tmp.name) / "site", Path(cls.tmp.name) / "committed"
+        if quietly(build_site.build, cls.site, commit=COMMIT, data_dir=data) != 0:
+            raise AssertionError("the site did not build from the data with the second entry")
+        if quietly(build_site.build, cls.committed, commit=COMMIT) != 0:
+            raise AssertionError("the site did not build from the committed data")
+        cls.payload = explorer_payload(cls.site)
+        cls.summary = json.loads((cls.site / "data" / "summary.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_the_copy_lists_the_act_twice_as_queue_11_did(self):
+        entries = [(entry["id"], entry["in_corpus"]) for entry in self.instruments if entry["work_id"] == WI_PERE]
+        self.assertEqual(entries, [("DLM229597", True), (None, False)])
+        self.assertEqual(len(self.instruments), 8915)
+
+    def test_instruments_csv_lists_each_work_once_and_sums_to_the_sites_totals(self):
+        text = (self.site / "data" / "instruments.csv").read_text(encoding="utf-8")
+        works = list(csv.DictReader(io.StringIO(text[1:])))
+        self.assertEqual((len(works), len({work["work_id"] for work in works})), (8914, 8914))
+        self.assertEqual((sum(int(work["findings"]) for work in works), self.summary["findings"]), (16690, 16690))
+        self.assertEqual(sum(int(work["not_findings"]) for work in works), self.summary["not_findings"])
+        self.assertEqual([(work["id"], work["in_corpus"], work["findings"]) for work in works
+                          if work["work_id"] == WI_PERE], [("DLM229597", "yes", "2")])
+        self.assertEqual(self.summary["corpus"]["named_outside_the_corpus"], 24)
+
+    def test_a_search_for_the_acts_root_id_finds_both_its_rows(self):
+        self.assertEqual([instrument[0] for instrument in self.payload["instruments"] if instrument[1] == WI_PERE],
+                         ["DLM229597"])
+        self.assertEqual(search(self.payload, "DLM229597"), [("repealed", 1730), ("below-section", 535)])
+
+    def test_rows_naming_the_act_link_its_page_without_the_id_it_lacks(self):
+        with open(self.site / "data" / "unverified-external-refs.jsonl", encoding="utf-8") as handle:
+            records = {record["report_row"]: record for record in map(json.loads, handle)}
+        for number in (7343, 7344):
+            self.assertEqual((records[number]["target"], records[number]["target_link"]),
+                             ("DLM229808", work_page(WI_PERE)))
+            self.assertEqual(records[number]["detail"], "A history note's structure names Māori Purposes (Wi Pere "
+                             "Trust) Act 1991 (1991 No 38); that work is in the corpus but has no element with this id")
+        flagged = [row for row in self.payload["rows"] if row[14]]
+        self.assertEqual([(self.payload["categories"][row[0]]["code"], row[12]) for row in flagged],
+                         [("unverified", 7343), ("unverified", 7344)])
+        for row in flagged:
+            self.assertEqual(js_target_link(self.payload["instruments"], row), work_page(WI_PERE))
+
+    def test_the_second_entry_changes_nothing_the_build_writes(self):
+        def files(site):
+            return sorted(path.relative_to(site).as_posix() for path in site.rglob("*") if path.is_file())
+
+        self.assertEqual(files(self.site), files(self.committed))
+        for name in files(self.committed):
+            self.assertEqual((self.site / name).read_bytes(), (self.committed / name).read_bytes(), name)
+
+    def test_the_build_refuses_downloads_that_count_a_work_twice(self):
+        summary = {"findings": 2, "not_findings": 0}
+        once = {"work_id": WI_PERE, "findings": 2, "not_findings": 0}
+        self.assertEqual(build_site.output_problems(summary, [once], {"instruments": [["DLM229597", WI_PERE]],
+                                                                      "rows": [[0, 0, 0]]}), [])
+        self.assertEqual(build_site.output_problems(summary, [once, once], {"instruments": [["", WI_PERE]],
+                                                                            "rows": [[0, 0, 0]]}), [
+            "instruments.csv lists a work more than once: ['act_public_1991_38']",
+            "instruments.csv: its findings column sums to 4; the site shows 2",
+            "explorer rows whose instrument has no root id to search by: ['act_public_1991_38']"])
+        # The build checks what it would write before it writes anything.
+        with tempfile.TemporaryDirectory() as other, mock.patch.object(
+                build_site, "instrument_rows", lambda records, by_work: [once, once]):
+            out = Path(other) / "site"
+            self.assertEqual(quietly(build_site.build, out, commit=COMMIT), 1)
+            self.assertFalse(out.exists())
 
 
 class HelperTests(unittest.TestCase):

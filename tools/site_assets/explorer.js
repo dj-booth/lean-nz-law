@@ -7,6 +7,7 @@
      0 category  1 evidence (0 proved, 1 mechanical)  2 instrument  3 where
      4 anchor id  5 site status*  6 text  7 target id  8 target instrument (-1: none)
      9 reason*  10 particulars  11 kind*  12 report row  13 target state*
+     14 target link without a fragment (1: the corpus holds the target's work, which has no element with the id)
    (* an index into strings). An instrument is
      [root id, work id, title, citation, type (0 Act, 1 secondary), year, PCO page]. */
 (function () {
@@ -63,6 +64,12 @@
   function link(inst, id) {
     if (!inst) { return ""; }
     return id && id !== inst[0] ? inst[6] + "#" + id : inst[6];
+  }
+
+  // A row's target link: the target instrument's page, with the target id as the
+  // fragment unless the row says that work has no element with it.
+  function targetLink(r, t) {
+    return t && r[7] ? link(t, r[14] ? "" : r[7]) : "";
   }
 
   function extLink(url, html) {
@@ -280,7 +287,7 @@
     var target = "<span class=\"empty\">\u2014</span>";
     if (r[7]) {
       var ids = "<span class=\"ids\">" + esc(r[7]) + "</span>";
-      target = t ? extLink(link(t, r[7]), ids) : ids;
+      target = t ? extLink(targetLink(r, t), ids) : ids;
       if (t && r[8] !== r[2]) { target += "<span class=\"cell-note\">" + esc(t[2]) + "</span>"; }
       if (S[r[13]]) { target += "<span class=\"cell-note\">" + esc(S[r[13]]) + "</span>"; }
     }
@@ -351,7 +358,7 @@
     current.forEach(function (k) {
       var r = R[k], a = I[r[2]], t = r[8] >= 0 ? I[r[8]] : null;
       lines.push([C[r[0]].code, EV[r[1]], r[12], a[2], a[3], D.types[a[4]], a[5], a[1], r[3], S[r[5]], link(a, r[4]),
-                  r[6], r[7], t ? t[2] + " (" + t[3] + ")" : "", S[r[13]], t && r[7] ? link(t, r[7]) : "", S[r[11]],
+                  r[6], r[7], t ? t[2] + " (" + t[3] + ")" : "", S[r[13]], targetLink(r, t), S[r[11]],
                   S[r[9]], r[10]].map(csvCell).join(","));
     });
     var blob = new Blob(["\ufeff" + lines.join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" });

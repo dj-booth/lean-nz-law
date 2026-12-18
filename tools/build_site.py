@@ -1055,7 +1055,8 @@ FIELD_NOTES = {
     "target": "the id the link points at; for an amendment-chain row, the history note's id",
     "target_title": "the instrument that holds the target, if one does",
     "target_state": "the target element's kind and status",
-    "target_link": "the target's page on legislation.govt.nz",
+    "target_link": ("the target's page on legislation.govt.nz, with the target as the fragment; the page alone "
+                    "where the corpus holds the work but none of its elements has that id"),
     "reason": "the checker's reason, where the kind does not already say it",
     "facet": "the row's kind within its category",
     "detail": "particulars: the Lean theorem, the dates compared, the labels that differ",
@@ -1179,6 +1180,22 @@ def chain_detail(d: dict) -> str:
     return ""
 
 
+def target_absent(row: dict, by_work: dict) -> bool:
+    """Whether a row's target is known to be missing from the work its target
+    link goes to: an unverified reference whose history note names a work the
+    corpus holds, while no corpus file has the target id, so that work has no
+    element with it. The link is then the work's page with no fragment, as a
+    fragment would say the element is there (queue 14, after Astra 13: report
+    rows 7343 and 7344 name the Māori Purposes (Wi Pere Trust) Act 1991, which
+    has no DLM229808). Works outside the corpus keep the fragment their
+    history link gives: the corpus cannot check them either way."""
+
+    if row["list"] != "external_unverified_refs" or not row.get("target") or row.get("target_instrument"):
+        return False
+    entry = by_work.get((row["detail"].get("named_instrument") or {}).get("work_id"))
+    return bool(entry and entry["in_corpus"])
+
+
 def describe(row: dict, by_work: dict) -> str:
     """One plain line of a row's particulars beyond its reason."""
 
@@ -1205,8 +1222,12 @@ def describe(row: dict, by_work: dict) -> str:
         if not work_id:
             return ""
         entry = by_work.get(work_id)
-        return (f"A history note's structure names {work_name(work_id, by_work)}"
-                + ("; that work is not in the corpus" if entry is not None and not entry["in_corpus"] else ""))
+        text = f"A history note's structure names {work_name(work_id, by_work)}"
+        if entry is not None and not entry["in_corpus"]:
+            return text + "; that work is not in the corpus"
+        if target_absent(row, by_work):
+            return text + "; that work is in the corpus but has no element with this id"
+        return text
     if name == "duplicate_labels":
         statuses = d.get("statuses") or []
         text = f"{len(statuses)} copies of {d.get('path')}: {', '.join(status or 'no status' for status in statuses)}"
@@ -1250,6 +1271,7 @@ def record(row: dict, by_root: dict, by_work: dict) -> dict:
     if tinst is None and row["list"] == "external_unverified_refs":
         tinst = by_work.get((row["detail"].get("named_instrument") or {}).get("work_id"))
     target, anchor, facet = row.get("target") or "", row.get("anchor") or "", facet_of(row)
+    absent = target_absent(row, by_work)
     return {
         "category": category.code, "category_label": category.label, "is_finding": category.finding,
         "evidence": row["evidence"], "report_row": row["n"],
@@ -1260,12 +1282,12 @@ def record(row: dict, by_root: dict, by_work: dict) -> dict:
         "text": "" if row["list"] == "duplicate_labels" else (row.get("text") or ""), "target": target,
         "target_title": f"{tinst['title']} ({tinst['citation']})" if tinst else "",
         "target_state": target_state(row),
-        "target_link": deep_link(tinst, target) if tinst and target else "",
+        "target_link": deep_link(tinst, "" if absent else target) if tinst and target else "",
         "reason": "" if row.get("reason") == facet else (row.get("reason") or ""),
         "facet": facet_name(row["list"], facet),
         "detail": describe(row, by_work),
         "_list": row["list"], "_reason": row.get("reason"), "_inst": inst["work_id"],
-        "_tinst": tinst["work_id"] if tinst else None,
+        "_tinst": tinst["work_id"] if tinst else None, "_absent": absent,
     }
 
 
@@ -1391,7 +1413,9 @@ def jsonl_bytes(fields, records) -> bytes:
 
 
 def explorer_payload(records: list[dict], by_work: dict, summary: dict) -> dict:
-    """The explorer's rows as arrays, repeated strings and instruments by index."""
+    """The explorer's rows as arrays, repeated strings and instruments by index.
+    A row's last value is 1 where its target link is the target work's page
+    alone (target_absent), else 0."""
 
     strings: dict = {}
 
@@ -1404,7 +1428,7 @@ def explorer_payload(records: list[dict], by_work: dict, summary: dict) -> dict:
     rows = [[order[rec["category"]], 0 if rec["evidence"] == "proved" else 1, position[rec["_inst"]],
              rec["site_label"], rec["anchor"], string(rec["site_status"]), rec["text"], rec["target"],
              position[rec["_tinst"]] if rec["_tinst"] else -1, string(rec["reason"]), rec["detail"],
-             string(rec["facet"]), rec["report_row"], string(rec["target_state"])]
+             string(rec["facet"]), rec["report_row"], string(rec["target_state"]), 1 if rec["_absent"] else 0]
             for rec in records]
     instruments = [[by_work[work_id]["id"] or "", work_id, by_work[work_id]["title"], by_work[work_id]["citation"],
                     0 if by_work[work_id]["type"] == "act" else 1, by_work[work_id]["year"], by_work[work_id]["url"]]
@@ -1420,6 +1444,45 @@ def explorer_payload(records: list[dict], by_work: dict, summary: dict) -> dict:
     return {"schema_version": SCHEMA_VERSION, "header": HEADER, "categories": categories,
             "types": [TYPE_NAMES["act"], TYPE_NAMES["secondary_legislation"]], "strings": list(strings),
             "instruments": instruments, "rows": rows}
+
+
+def instrument_rows(records: list[dict], by_work: dict) -> list[dict]:
+    """instruments.csv: each work once (by_work), in work id order, with its
+    rows counted as findings or not."""
+
+    counts = collections.defaultdict(collections.Counter)
+    for rec in records:
+        counts[rec["work_id"]]["findings" if rec["is_finding"] else "not_findings"] += 1
+    return [{**entry, "findings": counts[entry["work_id"]]["findings"],
+             "not_findings": counts[entry["work_id"]]["not_findings"]}
+            for entry in sorted(by_work.values(), key=lambda entry: entry["work_id"])]
+
+
+def output_problems(summary: dict, works_rows: list[dict], payload: dict) -> list[str]:
+    """What the build would write, against the counts the site shows:
+    instruments.csv lists each work once, and its findings and not_findings
+    columns sum to the findings and to the references that are not findings;
+    every row's instrument in the explorer data has the root id the script's
+    search reads. At 1cdeb57 the data listed a corpus work twice and the build
+    let the second entry win: Astra 13 found the CSV summing to 2 findings more
+    than the site's 16,690 and a search for DLM229597 finding one of its two
+    rows (queue 14)."""
+
+    problems = []
+    repeated = sorted(work for work, count in collections.Counter(entry["work_id"] for entry in works_rows).items()
+                      if count > 1)
+    if repeated:
+        problems.append(f"instruments.csv lists a work more than once: {repeated[:5]}")
+    for column in ("findings", "not_findings"):
+        total = sum(entry[column] for entry in works_rows)
+        if total != summary[column]:
+            problems.append(f"instruments.csv: its {column} column sums to {total:,}; the site shows "
+                            f"{summary[column]:,}")
+    instruments = payload["instruments"]
+    nameless = sorted({instruments[row[2]][1] for row in payload["rows"] if not instruments[row[2]][0]})
+    if nameless:
+        problems.append(f"explorer rows whose instrument has no root id to search by: {nameless[:5]}")
+    return problems
 
 
 def summary_csv(summary: dict) -> bytes:
@@ -1920,7 +1983,7 @@ def methodology_main(summary: dict, info: dict) -> str:
 <li>These are structural checks of published text. They are not legal advice, and a finding says nothing about what the law means or how it applies.</li>
 <li>Meaning is never compared, in either language.</li>
 <li>An external reference whose target is in no in-force instrument cannot be checked; those {num(next(entry['rows'] for entry in summary['categories'] if not entry['finding']))} references are counted and listed, not treated as findings.</li>
-<li>The site's links were made, not visited. A link's fragment is the id of the element in the published XML.</li>
+<li>The site's links were made, not visited. A link's fragment is the id of the element in the published XML. Where a history note names a work the corpus holds but none of that work's elements has the target id, the target link is the work's page alone.</li>
 <li>Only the sampled rows were read by hand: two samples of 50, which hold the examples, each row read by two readers. The rest are as the checks report them.</li>
 </ul>
 
@@ -1958,7 +2021,7 @@ def data_main(summary: dict, downloads: list[dict]) -> str:
 <h2>Counts</h2>
 {table(["Category", "Rows", "Proved", "Mechanical", "At live sites", "Instruments"], summary_rows, numeric=(1, 2, 3, 4, 5))}
 <h2>Row fields</h2>
-<p>Findings and unverified references have these fields; the non-operative rows have most of them. <code>link</code> and <code>target_link</code> are pages on legislation.govt.nz made from the PCO's metadata, with the element's id as the fragment. They were not checked against the live site.</p>
+<p>Findings and unverified references have these fields; the non-operative rows have most of them. <code>link</code> and <code>target_link</code> are pages on legislation.govt.nz made from the PCO's metadata, with the element's id as the fragment. A target link is the page alone where the corpus holds the work a history note names but none of its elements has the target id. They were not checked against the live site.</p>
 {table(["Field", "What it holds"], fields)}"""
 
 
@@ -1990,6 +2053,9 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
                  for label in sorted({rec["evidence"] for rec in records} - set(EVIDENCE_NAMES))]
     examples, example_problems = resolve_examples(inputs.examples, records, by_work)
     problems += example_problems + example_sample_problems(inputs.examples, inputs.review, by_work)
+    works_rows = instrument_rows(records, by_work)
+    payload = explorer_payload(records, by_work, summary)
+    problems += output_problems(summary, works_rows, payload)
     if problems:
         for problem in problems[:40]:
             print("problem:", problem, file=sys.stderr)
@@ -2003,12 +2069,6 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
 
     findings = [rec for rec in records if rec["is_finding"]]
     unverified = [rec for rec in records if not rec["is_finding"]]
-    counts = collections.defaultdict(collections.Counter)
-    for rec in records:
-        counts[rec["work_id"]]["findings" if rec["is_finding"] else "not_findings"] += 1
-    instrument_rows = [{**entry, "findings": counts[entry["work_id"]]["findings"],
-                        "not_findings": counts[entry["work_id"]]["not_findings"]}
-                       for entry in sorted(by_work.values(), key=lambda entry: entry["work_id"])]
     summary["examples"] = [{"id": example["id"], "category": example["record"]["category"],
                             "report_row": example["record"]["report_row"], "title": example["title"],
                             "headline": example["headline"], "link": example["record"]["link"]}
@@ -2027,15 +2087,14 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
          csv_bytes(NONOP_FIELDS, nonop)),
         ("non-operative.jsonl", "The same, one JSON object a line", len(nonop), jsonl_bytes(NONOP_FIELDS, nonop)),
         ("instruments.csv", "The corpus instruments with their PCO metadata and row counts, and the works "
-                            "named outside the corpus", len(instrument_rows),
-         csv_bytes(INSTRUMENT_FIELDS, instrument_rows)),
+                            "named outside the corpus", len(works_rows),
+         csv_bytes(INSTRUMENT_FIELDS, works_rows)),
     ]
     downloads = []
     for name, what, count, data in files:
         (out / "data" / name).write_bytes(data)
         downloads.append({"name": name, "path": f"data/{name}", "what": what, "rows": count, "bytes": len(data),
                           "sha256": sha256_bytes(data)})
-    payload = explorer_payload(records, by_work, summary)
     (out / "data" / "explorer-data.js").write_text(
         f"/* {HEADER} Written by tools/build_site.py; do not edit. */\nwindow.NZLAW_DATA = {dumps(payload)};\n",
         encoding="utf-8")
