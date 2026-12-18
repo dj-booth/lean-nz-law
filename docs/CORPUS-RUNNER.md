@@ -337,6 +337,57 @@ in the `7a5ab05` build, 1,719 s of its 5,546 s
 ([The corpus](#the-corpus-8890-files)). B0's pilot figure (124.6 s of Lean
 for 56 modules) is hardly affected; this run's pilot took 116.4 s.
 
+## When memory cannot be read (queue 13)
+
+Astra's independent check of `d8a75be` ([docs/astra/B12-CROSSCHECK.md](astra/B12-CROSSCHECK.md))
+ran the tests in a sandbox that denies `ps`. There `rss_kb` raised
+`PermissionError` inside the guard thread. That ended the thread, and the
+timeout check with it, so the memory and timeout tests in `GuardTests`
+failed: a child was killed by neither limit.
+
+On this Mac `ps` works, so no recorded run was affected. In the corpus
+run's journal (`b9d/proofs.jsonl`, 17,796 records), 17,563 records have a
+polled memory figure. The largest is 2,042 MiB, against `os.wait4`'s
+2,043 MiB peak. The other 233 read 0, and all are short processes (at most
+0.32 s and 380 MiB) that ended before a later poll saw them.
+
+Since queue 13:
+
+- `rss_kb` raises `MonitorUnavailable` when `ps` cannot be run, or gives no
+  figure even for the runner's own process, which is always running. A
+  child that has ended still reads 0.
+- The guard then stops reading memory and keeps checking the time, so the
+  timeout still kills.
+- Each result says `"memory_guard": "on"` or `"unavailable"`. When it is
+  unavailable, the result gives the reason in `memory_guard_error`, and
+  `peak_polled_mb` is null. `peak_rss_mb` comes from `os.wait4` and needs
+  no `ps`, so a process that went over the limit unguarded still shows it.
+  A kill the system refuses is recorded in `kill_error`.
+- The prove stage counts these processes (`memory_guard_unavailable` in
+  run.json) and logs the first one. `tools/corpus_run.py` reports them on
+  stderr. The exit code is unchanged: the modules were proved, but the
+  memory limit could not be applied.
+
+`GuardTests` has four new tests:
+
+- with `ps` denied, the timeout still kills, and the result says the memory
+  guard was off;
+- with `ps` denied, a process over the memory limit runs on, and the result
+  says so;
+- a memory reading that cannot be had is an error, not 0;
+- a process that has ended reads 0.
+
+Where no memory can be read, the memory-limit test is skipped and says why.
+Against the previous guard (`runner.py` at `47288b9`), the timeout test
+fails as Astra saw. The guard thread ends with
+`PermissionError: [Errno 1] Operation not permitted: 'ps'`, and the 30 s
+child is not killed (`(None, 0)` where `('timeout', -9)` is expected).
+
+`runner.py` is part of every stage's code key (`stage_modules`). So the next
+run on an existing work folder ingests, indexes and generates again (about
+5 minutes for the corpus). Proofs stay cached, because a proof key is the
+module's text, its imports' keys and the toolchain, not the code.
+
 ## Limits
 
 - **A cached JSON file is checked by its size.** An ingest cache entry is

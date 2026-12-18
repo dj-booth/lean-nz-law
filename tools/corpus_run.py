@@ -24,6 +24,8 @@ vocabulary, not well-formed, or a root id another file has: the run goes on
 without it, as tools/ingest.py does, and says so on every run until the file
 or the vocabulary changes), a root id is in two files or (with --lean) a
 module was not proved; 0 when every file was ingested and every module proved.
+Where ``ps`` cannot read a lean process's memory (missing, or denied by a
+sandbox), stderr says how many ran with the timeout as their only guard.
 Structural checks of published text, not legal advice. Not an official version.
 """
 
@@ -82,6 +84,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.lean:
         runner.generate()
         prove = runner.prove(args.limit_mb, args.timeout, args.max_hours, args.batch)
+        if prove["memory_guard_unavailable"]:
+            print(f"{prove['memory_guard_unavailable']} lean process(es) ran with no memory reading (ps missing or "
+                  f"denied): the {args.timeout} s timeout applied, the {args.limit_mb} MB limit could not; "
+                  f"see memory_guard_error in {args.work / 'proofs.jsonl'}", file=sys.stderr)
         if prove["stopped"] is not None:
             status = 3
             print(f"stopped before {prove['stopped']['path']} (job {prove['stopped']['next_job']} of "

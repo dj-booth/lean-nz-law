@@ -19,12 +19,14 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
 import time
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -387,19 +389,70 @@ class GuardTests(unittest.TestCase):
         result, _ = self.run_child("import sys; sys.exit(3)")
         self.assertEqual((result["rc"], result["killed"]), (3, None))
 
+    def need_a_memory_reading(self) -> None:
+        try:
+            R.rss_kb(os.getpid())
+        except R.MonitorUnavailable as error:
+            self.skipTest(f"no process memory can be read here, so there is no memory guard to test: {error}")
+
     def test_a_process_past_the_memory_limit_is_killed(self):
+        self.need_a_memory_reading()
         # 300 MB written (so resident), against a 100 MB limit.
         result, elapsed = self.run_child("import time; data = b'x' * (300 << 20); time.sleep(30)", limit_mb=100,
                                          poll=0.05)
         self.assertEqual(result["killed"], "memory-guard")
         self.assertEqual(result["rc"], -9)
         self.assertGreater(result["peak_rss_mb"], 100)
+        self.assertEqual(result["memory_guard"], "on")
         self.assertLess(elapsed, 20)
 
     def test_a_process_past_the_time_limit_is_killed(self):
         result, elapsed = self.run_child("import time; time.sleep(30)", timeout=0.5, poll=0.05)
         self.assertEqual((result["killed"], result["rc"]), ("timeout", -9))
         self.assertLess(elapsed, 20)
+
+    # Astra 12 (docs/astra/B12-CROSSCHECK.md, REQUESTS.md): where a sandbox
+    # denied ps, rss_kb raised PermissionError inside the guard thread, which
+    # ended it, so neither the memory guard nor the timeout could kill, and
+    # the two tests above failed there.
+
+    DENIED = PermissionError(1, "Operation not permitted", "ps")
+
+    def test_with_ps_denied_the_timeout_still_kills_and_the_result_says_the_memory_guard_was_off(self):
+        with mock.patch.object(R.subprocess, "run", side_effect=self.DENIED):
+            result, elapsed = self.run_child("import time; time.sleep(30)", timeout=0.5, poll=0.05)
+        self.assertEqual((result["killed"], result["rc"]), ("timeout", -9))
+        self.assertLess(elapsed, 20)
+        self.assertEqual(result["memory_guard"], "unavailable")
+        self.assertIn("PermissionError", result["memory_guard_error"])
+        self.assertIsNone(result["peak_polled_mb"])
+
+    def test_with_ps_denied_a_process_over_the_memory_limit_runs_on_and_the_result_says_so(self):
+        # Nothing can kill it for its memory, and the record must not look
+        # guarded: memory_guard is "unavailable", while wait4's peak (no ps
+        # needed) still shows it went over the limit.
+        with mock.patch.object(R.subprocess, "run", side_effect=self.DENIED):
+            result, _ = self.run_child("import time; data = b'x' * (200 << 20); time.sleep(0.3)", limit_mb=100,
+                                       poll=0.05)
+        self.assertEqual((result["rc"], result["killed"], result["memory_guard"]), (0, None, "unavailable"))
+        self.assertGreater(result["peak_rss_mb"], 100)
+
+    def test_a_memory_reading_that_cannot_be_had_is_an_error_not_a_zero(self):
+        with mock.patch.object(R.subprocess, "run", side_effect=FileNotFoundError(2, "No such file", "ps")):
+            with self.assertRaisesRegex(R.MonitorUnavailable, "FileNotFoundError"):
+                R.rss_kb(os.getpid())
+        # ps runs but gives no figure, for this process as well: not "gone".
+        failed = subprocess.CompletedProcess(["ps"], 1, "", "ps: not permitted\n")
+        with mock.patch.object(R.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(R.MonitorUnavailable, "exit 1: ps: not permitted"):
+                R.rss_kb(os.getpid() + 1)
+
+    def test_a_process_that_is_gone_reads_zero(self):
+        self.need_a_memory_reading()
+        child = subprocess.Popen([sys.executable, "-c", "pass"])
+        child.wait()
+        self.assertEqual(R.rss_kb(child.pid), 0)
+        self.assertGreater(R.rss_kb(os.getpid()), 0)
 
 
 @unittest.skipUnless(shutil.which("lake") and shutil.which("lean"), "needs lake and lean")
@@ -416,6 +469,7 @@ class LeanRunnerTests(unittest.TestCase):
             self.assertEqual((prove["modules"], prove["proved_now"], prove["rc_0"], prove["not_proved"]),
                              (6, 6, 6, 0))
             self.assertLess(prove["max_peak_rss_mb"], 4096)
+            self.assertEqual(prove["memory_guard_unavailable"], 0)
             self.assertEqual(cli(str(xml), str(work), "--lean"), 0)
             run = json.loads((work / "run.json").read_text(encoding="utf-8"))
             self.assertEqual((run["stages"]["prove"]["proved_now"], run["stages"]["prove"]["cached"]), (0, 6))

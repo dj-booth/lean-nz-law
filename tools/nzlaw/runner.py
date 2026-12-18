@@ -27,7 +27,9 @@ Four stages, each skipped when its inputs and its code are unchanged:
 4. prove (``lean=True``): each module in its own ``lean`` process, one at a
    time, killed past ``limit_mb`` of resident memory or ``timeout`` seconds
    (``guarded_run``: its wall time is the process's own, taken when it is
-   reaped, and the guard does not hold up the next module):
+   reaped, and the guard does not hold up the next module; where ``ps``
+   cannot read memory, each record says ``"memory_guard": "unavailable"``
+   and the timeout alone applies):
    data modules, then check parts, then check modules, smallest first
    (the generator splits a large check module into parts). A module's proof
    key is the sha256 of its text, the proof keys of the Gen modules it
@@ -604,7 +606,7 @@ class Runner:
         logs.mkdir(exist_ok=True)
         keys: dict[str, str | None] = {}
         latest: dict[str, dict] = {}
-        proved = cached = failed = 0
+        proved = cached = failed = unguarded = 0
         stopped = None
         jobs = self.jobs()
         for number, (kind, row, relative) in enumerate(jobs):
@@ -630,6 +632,11 @@ class Runner:
                 break
             label = relative.replace("/", "_")
             result = lean.run(self.proj / f"{relative}.lean", out / f"{relative}.olean", logs / f"{label}.txt")
+            if result.get("memory_guard") == "unavailable":
+                if not unguarded:
+                    self.log(f"prove: memory guard unavailable ({result.get('memory_guard_error')}): lean runs "
+                             f"with the {timeout} s timeout only, not killed past {limit_mb} MB")
+                unguarded += 1
             record = {"path": relative, "kind": kind, "id": row["id"], "title": row["title"], "key": key,
                       "bytes": len(text), **result}
             with open(journal_path, "a", encoding="utf-8") as handle:
@@ -669,6 +676,9 @@ class Runner:
                                 "wall_s": record.get("wall_s"), "bytes": record.get("bytes")} for record in ran),
                               key=lambda item: -(item["peak_rss_mb"] or 0))[:5],
             "wall_s_recorded": round(sum(record.get("wall_s") or 0 for record in ran), 1),
+            # Lean processes this run with no memory reading, so with the
+            # timeout as their only guard (``guarded_run``).
+            "memory_guard_unavailable": unguarded,
             "olean_bytes": sum(path.stat().st_size for path in out.rglob("*.olean")) if out.is_dir() else 0,
             "stale_build_files_removed": stale,
             "stopped": stopped,
@@ -688,11 +698,42 @@ class Runner:
 POLL_S = 0.2
 
 
-def rss_kb(pid: int) -> int:
-    """A process's resident memory in KiB, from ``ps`` (0 once it is gone)."""
+class MonitorUnavailable(RuntimeError):
+    """A running process's memory cannot be read here: ``ps`` is missing or
+    denied, or gives no figure even for the runner's own process."""
 
-    out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True).stdout.strip()
-    return int(out) if out.isdigit() else 0
+
+def _ps_rss_kb(pid: int) -> tuple[int | None, str]:
+    """``ps``'s resident memory figure for ``pid`` in KiB, or None and why not."""
+
+    try:
+        done = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True)
+    except OSError as error:  # PermissionError where a sandbox denies ps; FileNotFoundError where there is none
+        return None, f"ps could not be run: {type(error).__name__}: {error}"
+    out = done.stdout.strip()
+    if out.isdigit():
+        return int(out), ""
+    detail = done.stderr.strip()[:200]
+    return None, f"ps gave no figure (exit {done.returncode}{': ' + detail if detail else ''})"
+
+
+def rss_kb(pid: int) -> int:
+    """A process's resident memory in KiB, from ``ps``; 0 once it is gone.
+
+    When ``ps`` gives no figure for ``pid``, it asks again for this process,
+    which is surely running: a figure for it means ``pid`` is gone (0);
+    none means memory cannot be read here, and ``MonitorUnavailable`` says
+    so. Before queue 13 a denied ``ps`` raised ``PermissionError`` inside
+    the guard thread, which ended it, and with it the timeout (Astra 12,
+    docs/astra/B12-CROSSCHECK.md); and a ``ps`` that gave no figure read as
+    0, which would have turned the memory guard off without a word."""
+
+    kb, problem = _ps_rss_kb(pid)
+    if kb is not None:
+        return kb
+    if pid != os.getpid() and _ps_rss_kb(os.getpid())[0] is not None:
+        return 0
+    raise MonitorUnavailable(problem)
 
 
 def guarded_run(cmd: list[str], cwd: Path, env: dict | None, log: Path, limit_mb: int, timeout: float,
@@ -709,20 +750,34 @@ def guarded_run(cmd: list[str], cwd: Path, env: dict | None, log: Path, limit_mb
     reaps the process (``os.wait4``, which gives its own peak memory and CPU
     time); the guard sends SIGKILL with ``os.kill`` while it is not done, and
     ``killed`` is set only when that signal is what ended the process.
+
+    When memory cannot be read (``MonitorUnavailable``), the guard stops
+    polling it and goes on checking the time, so the timeout still kills;
+    the result says ``"memory_guard": "unavailable"`` with the reason in
+    ``memory_guard_error``, and ``peak_polled_mb`` is None. ``peak_rss_mb``
+    needs no ``ps``: it comes from ``os.wait4``. Otherwise
+    ``"memory_guard": "on"``. A kill the system refuses is recorded in
+    ``kill_error``.
     """
 
     start = time.monotonic()
-    peak_polled, reason = 0, None
+    peak_polled, reason, memory_error, kill_error = 0, None, None, None
     with open(log, "w", encoding="utf-8") as handle:
         proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=handle, stderr=subprocess.STDOUT)
         done = threading.Event()
 
         def guard() -> None:
-            nonlocal peak_polled, reason
+            nonlocal peak_polled, reason, memory_error, kill_error
             while not done.is_set():
-                kb = rss_kb(proc.pid)
-                peak_polled = max(peak_polled, kb)
-                over = kb > limit_mb * 1024
+                over = False
+                if memory_error is None:
+                    try:
+                        kb = rss_kb(proc.pid)
+                    except MonitorUnavailable as error:
+                        memory_error = str(error)  # from here on, the timeout alone
+                    else:
+                        peak_polled = max(peak_polled, kb)
+                        over = kb > limit_mb * 1024
                 if over or time.monotonic() - start > timeout:
                     if not done.is_set():
                         reason = "memory-guard" if over else "timeout"
@@ -730,6 +785,8 @@ def guarded_run(cmd: list[str], cwd: Path, env: dict | None, log: Path, limit_mb
                             os.kill(proc.pid, signal.SIGKILL)
                         except ProcessLookupError:
                             pass
+                        except OSError as error:
+                            kill_error = f"{type(error).__name__}: {error}"
                     return
                 done.wait(poll)
 
@@ -742,14 +799,20 @@ def guarded_run(cmd: list[str], cwd: Path, env: dict | None, log: Path, limit_mb
         thread.join()
     signalled = os.WIFSIGNALED(status) and os.WTERMSIG(status) == signal.SIGKILL
     scale = 1 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
-    return {
+    result = {
         "rc": proc.returncode,
         "killed": reason if signalled else None,
         "wall_s": round(wall, 2),
         "peak_rss_mb": round(usage.ru_maxrss * scale / (1024 * 1024)),
-        "peak_polled_mb": round(peak_polled / 1024),
+        "peak_polled_mb": None if memory_error else round(peak_polled / 1024),
         "cpu_s": round(usage.ru_utime + usage.ru_stime, 2),
+        "memory_guard": "unavailable" if memory_error else "on",
     }
+    if memory_error:
+        result["memory_guard_error"] = memory_error
+    if kill_error:
+        result["kill_error"] = kill_error
+    return result
 
 
 def runner_peak_rss_mb() -> int:
@@ -761,8 +824,9 @@ def runner_peak_rss_mb() -> int:
 
 class LeanProcess:
     """One ``lean`` process at a time, through ``guarded_run``: killed past
-    ``limit_mb`` of resident memory (polled every 0.2 s) or ``timeout``
-    seconds; peak memory and CPU time from ``os.wait4``."""
+    ``limit_mb`` of resident memory (polled every 0.2 s; where memory cannot
+    be read, the result says so and the timeout alone applies) or
+    ``timeout`` seconds; peak memory and CPU time from ``os.wait4``."""
 
     def __init__(self, proj: Path, limit_mb: int, timeout: int):
         self.proj, self.limit_mb, self.timeout = proj, limit_mb, timeout
