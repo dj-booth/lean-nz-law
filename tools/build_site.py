@@ -284,6 +284,30 @@ def enclosing_anchor(paths: dict, site: str, ids: dict, *more: str):
     return None
 
 
+def named_works(rows: list[dict], manifest: dict, corpus_works: set) -> dict:
+    """The works the unverified rows name by history link, with their PCO
+    metadata, leaving out works in the corpus: a work in the corpus has its
+    one entry, though its target id is missing from it (queue 13; until then
+    the Māori Purposes (Wi Pere Trust) Act 1991 was listed twice)."""
+
+    named = {}
+    for row in rows:
+        work_id = ((row["detail"].get("named_instrument") or {}).get("work_id")
+                   if row["list"] == "external_unverified_refs" else None)
+        if work_id and work_id not in named and work_id not in corpus_works:
+            work = manifest.get(work_id)
+            if work and (work.get("formats") or {}).get("html"):
+                number = work_id.rsplit("_", 1)[-1]
+                named[work_id] = {
+                    "id": None, "work_id": work_id, "title": work["title"], "type": work["type"],
+                    "group": work.get("instrument_type_group"), "classification": work.get("classification"),
+                    "year": int(work["year"]), "number": number,
+                    "citation": citation(work["type"], work["year"], number), "version": None,
+                    "url": work["formats"]["html"], "in_corpus": False, "status": work.get("status"),
+                }
+    return named
+
+
 def extract(args) -> int:
     report = read_json(args.report)
     with gzip.open(args.index, "rt", encoding="utf-8") as handle:
@@ -448,24 +472,8 @@ def extract(args) -> int:
         elif row["list"] == "amendment_chain_findings" and row["target"]:
             row["target_instrument"] = row["instrument"]
 
-    # Works the unverified rows name by history link that are not in the
-    # corpus (a work in the corpus keeps its one entry; queue 13).
-    corpus_works = {entry["work_id"] for entry in instruments}
-    named = {}
-    for row in rows:
-        work_id = ((row["detail"].get("named_instrument") or {}).get("work_id")
-                   if row["list"] == "external_unverified_refs" else None)
-        if work_id and work_id not in named and work_id not in corpus_works:
-            work = manifest.get(work_id)
-            if work and (work.get("formats") or {}).get("html"):
-                number = work_id.rsplit("_", 1)[-1]
-                named[work_id] = {
-                    "id": None, "work_id": work_id, "title": work["title"], "type": work["type"],
-                    "group": work.get("instrument_type_group"), "classification": work.get("classification"),
-                    "year": int(work["year"]), "number": number,
-                    "citation": citation(work["type"], work["year"], number), "version": None,
-                    "url": work["formats"]["html"], "in_corpus": False, "status": work.get("status"),
-                }
+    # Works the unverified rows name by history link that are not in the corpus.
+    named = named_works(rows, manifest, {entry["work_id"] for entry in instruments})
     instruments.extend(named[key] for key in sorted(named))
 
     # Checks against the report: every list in full, every non-operative count.
@@ -615,9 +623,10 @@ def chain_keys(rows: list[dict]) -> list[str]:
 
 def works(instruments: list[dict]) -> dict:
     """Each work id's one entry. A work in the corpus keeps its corpus entry
-    when the data also lists it as named by a history note: the extract of
-    queue 11 lists the Māori Purposes (Wi Pere Trust) Act 1991 both ways, and
-    the site must not call that Act outside the corpus (queue 13)."""
+    when the data also lists it as named by a history note, as the extract of
+    queue 11 listed the Māori Purposes (Wi Pere Trust) Act 1991: the site must
+    not call that Act outside the corpus (queue 13, which also re-extracted
+    the data without the second entry; named_works)."""
 
     by_work = {entry["work_id"]: entry for entry in instruments if not entry["in_corpus"]}
     by_work.update((entry["work_id"], entry) for entry in instruments if entry["in_corpus"])

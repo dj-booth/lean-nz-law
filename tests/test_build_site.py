@@ -731,6 +731,10 @@ class BuildSiteTests(unittest.TestCase):
         in_corpus = {work["url"] for work in works if work["in_corpus"] == "yes"}
         self.assertEqual(len(in_corpus), self.summary["corpus"]["instruments"])
         self.assertEqual(len(works) - len(in_corpus), self.summary["corpus"]["named_outside_the_corpus"])
+        # Each row counted once (Astra 13 expected 8,914 works and 16,690).
+        self.assertEqual(sum(int(work["findings"]) for work in works), self.summary["findings"])
+        self.assertEqual(sum(int(work["not_findings"]) for work in works), self.summary["not_findings"])
+        self.assertEqual((len(works), self.summary["findings"]), (8914, 16690))
         said = 0
         with open(self.site / "data" / "unverified-external-refs.jsonl", encoding="utf-8") as handle:
             for line in handle:
@@ -740,10 +744,18 @@ class BuildSiteTests(unittest.TestCase):
                     self.assertNotIn(record["target_link"].partition("#")[0], in_corpus, record["report_row"])
         self.assertGreater(said, 0)
         # The Māori Purposes (Wi Pere Trust) Act 1991 is in the corpus; queue
-        # 11's extract also lists it as named outside it.
+        # 11's extract also listed it as named outside it.
         payload = explorer_payload(self.site)
         wi_pere = [instrument for instrument in payload["instruments"] if instrument[1] == "act_public_1991_38"]
         self.assertEqual([instrument[0] for instrument in wi_pere], ["DLM229597"])
+        # The script's search reads each row's instrument root id (a[0]), so
+        # every row needs one: a search for DLM229597 finds both its rows.
+        instruments = payload["instruments"]
+        self.assertTrue(all(instruments[row[2]][0] for row in payload["rows"]))
+        self.assertIn("a[0]", SCRIPT[SCRIPT.index("function haystack"):SCRIPT.index("var orders")])
+        found = [(payload["categories"][row[0]]["code"], row[12]) for row in payload["rows"]
+                 if instruments[row[2]][0] == "DLM229597"]
+        self.assertEqual(found, [("repealed", 1730), ("below-section", 535)])
 
     # ------------------------------------------------------------ queue 13: notices, XML and secrets
 
@@ -913,6 +925,38 @@ class VerificationInputTests(unittest.TestCase):
         self.assertEqual(build_site.link_problems([], [], [entry]), [])
         self.assertEqual(build_site.pco_page("secondary-legislation_pco-drafted_2015_256"),
                          "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2015/256/en/latest/")
+
+    def test_a_history_link_naming_a_loaded_work_adds_no_second_entry(self):
+        def work(title, year, number, status):
+            return {"title": title, "type": "act", "year": str(year), "status": status,
+                    "formats": {"html": f"https://www.legislation.govt.nz/act/public/{year}/{number}/en/latest/"}}
+
+        def unverified(work_id, target):
+            return {"list": "external_unverified_refs", "target": target,
+                    "detail": {"named_instrument": {"evidence": "history-link", "work_id": work_id}}}
+
+        manifest = {"act_public_1991_38": work("Loaded Act 1991", 1991, 38, "in_force"),
+                    "act_public_1907_40": work("Repealed Act 1907", 1907, 40, "repealed")}
+        rows = [unverified("act_public_1991_38", "DLM229808"), unverified("act_public_1907_40", "DLM1"),
+                unverified("act_public_1907_40", "DLM2"), {"list": "dangling_refs", "target": "DLM3", "detail": {}}]
+        named = build_site.named_works(rows, manifest, {"act_public_1991_38"})
+        self.assertEqual(list(named), ["act_public_1907_40"])
+        self.assertEqual((named["act_public_1907_40"]["citation"], named["act_public_1907_40"]["in_corpus"]),
+                         ("1907 No 40", False))
+        # Before queue 13 the loaded work was named as well.
+        self.assertEqual(sorted(build_site.named_works(rows, manifest, set())),
+                         ["act_public_1907_40", "act_public_1991_38"])
+
+    def test_the_committed_rows_name_24_works_outside_the_corpus(self):
+        corpus = {entry["work_id"] for entry in self.inputs.instruments if entry["in_corpus"]}
+        manifest = {entry["work_id"]: {"title": entry["title"], "type": entry["type"], "year": entry["year"],
+                                       "formats": {"html": entry["url"]}, "status": entry.get("status")}
+                    for entry in self.inputs.instruments}
+        named = build_site.named_works(self.inputs.rows, manifest, corpus)
+        self.assertEqual(len(named), 24)
+        self.assertNotIn("act_public_1991_38", named)
+        self.assertEqual(set(named), {entry["work_id"] for entry in self.inputs.instruments
+                                      if not entry["in_corpus"]} - corpus)
 
     def test_a_work_keeps_its_corpus_entry(self):
         inside = {"work_id": "act_public_1991_38", "id": "DLM229597", "in_corpus": True}

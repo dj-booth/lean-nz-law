@@ -13,7 +13,7 @@
   "command": "python3 tools/build_site.py extract --report R/report.json --index W/ids.json.gz --manifest C/manifest.jsonl --normalized W/norm --report-commit SHA"
  },
  "files": {
-  "instruments.jsonl.gz": "210419e09fa0a7bad046039e8a0a114494d6025b0dedc655027a5c3a12f10499",
+  "instruments.jsonl.gz": "bd448f66dffefc8eb9d7be7788afa7c09d2b0555e9e47bf00d37e7e79c1fd110",
   "nonoperative.jsonl.gz": "ce33cddfbff64fd86d8c573e231510b411084b39d73a3e4b651768fcc4af6f50",
   "rows.jsonl.gz": "dd9668ed3b3c201a3f3828c6db75bf12b3bb81f5756a7072d79c13bc0a5210b4"
  },
@@ -43,7 +43,7 @@
  },
  "instruments": {
   "corpus": 8890,
-  "named_outside_the_corpus": 25,
+  "named_outside_the_corpus": 24,
   "titles_differing_from_the_manifest": 0
  },
  "kind": "explorer-data",

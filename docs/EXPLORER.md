@@ -32,7 +32,7 @@ The rows come from the full corpus report (`report.json`, 16.5 MB), which is not
 | File | Holds |
 |---|---|
 | `rows.jsonl.gz` | one record for each of the report's 30,298 rows, in the report's order: the fields the site shows, and an anchor |
-| `instruments.jsonl.gz` | the 8,890 corpus instruments with their PCO metadata (title, type, year, number, page address), and 25 works named outside the corpus |
+| `instruments.jsonl.gz` | the 8,890 corpus instruments with their PCO metadata (title, type, year, number, page address), and 24 works named outside the corpus |
 | `nonoperative.jsonl.gz` | the 2,726 non-operative provisions and 447 non-operative references |
 | `meta.json` | the inputs' sha256, the counts, how each anchor was found, and the files' sha256 |
 
@@ -45,7 +45,13 @@ The committed data was extracted from the report that `docs/review/report_memory
 
 No XML is kept. Link text is cut at 200 characters and note excerpts at 300; the report's own are shorter. The extract fails if a list's length or a non-operative count differs from the report's, or if a row's anchor is in no corpus file.
 
-One of the 25 works named outside the corpus is in it: two unverified references in the Māori Purposes Act 2017 (report rows 7343 and 7344) name the Māori Purposes (Wi Pere Trust) Act 1991 by history link. Their target id is in no corpus file, but the Act is in the corpus as `DLM229597`, so the committed `instruments.jsonl.gz` lists it twice. Until queue 13 the build let the second entry win. Those two rows then said "that work is not in the corpus", `instruments.csv` listed the Act twice, and the explorer had no root id for it. The build now keeps a work's corpus entry (`works()` in `tools/build_site.py`), so the site names 24 works outside the corpus. An extract run after queue 13 no longer writes the second entry. The committed data is left as extracted, so its checksums still hold.
+Until queue 13, one of the 25 works the extract named outside the corpus was in it. Two unverified references in the Māori Purposes Act 2017 (report rows 7343 and 7344) name the Māori Purposes (Wi Pere Trust) Act 1991 by history link. Their target id is in no corpus file, but the Act is in the corpus as `DLM229597`, so `instruments.jsonl.gz` listed it twice, and the build let the second entry win. As a result:
+
+- those two rows said "that work is not in the corpus";
+- `instruments.csv` listed the Act twice, with its two findings counted twice;
+- the explorer had no root id for the Act, so a search for `DLM229597` found only one of its two rows.
+
+Astra 13 found the same and asked for these fixes. The extract now leaves out works in the corpus (`named_works()`), and the build keeps a work's corpus entry whatever the data (`works()`). Queue 13 re-ran the extract from the same inputs (the d8a75be report, sha256 `f77d7453…`, with the same index, manifest and normalized files, 11.9 s, 1.24 GiB). `rows.jsonl.gz` and `nonoperative.jsonl.gz` came out byte-identical. `instruments.jsonl.gz` drops the second entry, and `meta.json` records its new sha256 and 24 works outside the corpus.
 
 ## Links to legislation.govt.nz
 
