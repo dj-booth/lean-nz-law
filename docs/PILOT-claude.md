@@ -6287,3 +6287,18 @@ mismatch and 5,007 unverified. No headline count changed: the links stay
 counted, not checked. 30 s, peak 0.89 GiB.
 
 These are structural checks, not legal advice.
+
+## Queue 12 item 3: checks at 7d5e55c
+
+- `python3 -m unittest discover -s tests`: `Ran 620 tests`, `OK` (28 s,
+  peak 0.44 GiB). `tests/test_wording.py` is among them.
+- `lake clean && lake build`: `Build completed successfully (12 jobs).`
+  (1.2 s, peak 0.33 GiB). Queue 12 changed no Lean file and no generator.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in any `.lean`
+  file.
+- Queue 12 touched no path in Astra's `OWNED.txt`. It committed no XML file
+  and no archive; the only XML in its diff is the invented test instruments
+  in `tests/test_extract.py` and `tests/test_extract_recount.py`. A scan of
+  its diff for keys, tokens and local paths found none.
+
+These are structural checks, not legal advice.
