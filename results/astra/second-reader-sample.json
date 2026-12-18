@@ -1,0 +1,4595 @@
+{
+  "notice": "Structural checks of published text. Not legal advice. Not an official version.",
+  "commit": "d8a75be182f29f566290007837a5f535651dd863",
+  "xml_files": 8890,
+  "seeds": [
+    20261218,
+    20261219
+  ],
+  "checked": 100,
+  "agreed": 99,
+  "reason_corrections": [
+    "parity#LMS379245#2#label sequence#language headings#LMS379259#None"
+  ],
+  "by_sample": [
+    {
+      "sample": 1,
+      "counts": {
+        "deliberate": 28,
+        "true": 19,
+        "false-positive": 3
+      },
+      "agreed": 49
+    },
+    {
+      "sample": 2,
+      "counts": {
+        "deliberate": 29,
+        "true": 21
+      },
+      "agreed": 50
+    }
+  ],
+  "disagreements": [
+    "repealed-target#DLM433612#4171"
+  ],
+  "rows": [
+    {
+      "sample": 1,
+      "number": 1,
+      "key": "dangling#DLM6635900#12",
+      "file": "secondary-legislation_pco-drafted_2015_256_en_2015-11-02.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:8",
+        "target_id": "DLM6635921",
+        "ref_index": 12
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 12,
+        "source": {
+          "tag": "intref",
+          "id": null,
+          "path": "8",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6635921",
+        "text": "2",
+        "context": "In Schedule 1, replace forms 1 and 2 with the forms 1, 2, and 2A set out in the Schedule of these regulations.",
+        "targets": [
+          {
+            "tag": "form",
+            "id": "DLM6635921",
+            "path": "",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "secondary-legislation_pco-drafted_2015_256_en_2015-11-02.xml",
+            "root": "DLM6635900",
+            "addressable": false
+          }
+        ],
+        "cause": "embedded"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 2,
+      "key": "dangling#LMS1572953#17",
+      "file": "secondary-legislation_pco-drafted_2026_52_en_2026-03-23.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:4",
+        "target_id": "LMS842384",
+        "ref_index": 17
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 17,
+        "source": {
+          "tag": "intref",
+          "id": "LMS1573064",
+          "path": "4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS842384",
+        "text": "Schedule 1",
+        "context": "The transitional, savings, and related provisions (if any) set out in Schedule 1 have effect according to their terms.",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "LMS842384",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2023_190_en_2023-08-07.xml",
+            "root": "LMS842257",
+            "addressable": true
+          }
+        ],
+        "cause": "wrong instrument"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 3,
+      "key": "dangling#LMS511923#6",
+      "file": "secondary-legislation_pco-drafted_2021_177_en_2021-07-08.xml",
+      "type": "dangling",
+      "where": {
+        "site": "sch#LMS511931#empowering-prov",
+        "target_id": "LMS433776",
+        "ref_index": 6
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 6,
+        "source": {
+          "tag": "intref",
+          "id": "LMS511938",
+          "path": "",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS433776",
+        "text": "cl 3(2)",
+        "context": "cl 3(2)",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS433776",
+            "path": "3",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2020_304_en_2020-12-14.xml",
+            "root": "LMS433771",
+            "addressable": true
+          }
+        ],
+        "cause": "wrong instrument"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 4,
+      "key": "dangling#DLM2546300#400",
+      "file": "act_public_2010_109_en_2011-05-01.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:122",
+        "target_id": "DLM2955246",
+        "ref_index": 400
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 400,
+        "source": {
+          "tag": "intref",
+          "id": null,
+          "path": "122",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM2955246",
+        "text": "schedule 2",
+        "context": "Schedule 6, table 1 is replaced by the table set out in schedule 2 of this Act.",
+        "targets": [
+          {
+            "tag": "table",
+            "id": "DLM2955246",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2010_109_en_2011-05-01.xml",
+            "root": "DLM2546300",
+            "addressable": false
+          }
+        ],
+        "cause": "non-target"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 5,
+      "key": "dangling#DLM4771200#38",
+      "file": "secondary-legislation_pco-drafted_2012_305_en_2012-10-01.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:22/1",
+        "target_id": "DLM4771261",
+        "ref_index": 38
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 38,
+        "source": {
+          "tag": "intref",
+          "id": null,
+          "path": "22/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4771261",
+        "text": "Schedule",
+        "context": "Despite clauses 3 and 4 of the Schedule, a transitional fee of $78 for the maintenance of the Register is payable for every aircraft that was registered on 1 July 2012 and which remains registered on 1 November 2012.",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "DLM4771261",
+            "path": "",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "secondary-legislation_pco-drafted_2012_305_en_2012-10-01.xml",
+            "root": "DLM4771200",
+            "addressable": false
+          }
+        ],
+        "cause": "embedded"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 6,
+      "key": "dangling#DLM2378400#59",
+      "file": "secondary-legislation_pco-drafted_2009_286_en_2026-01-01B.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:6/1/a/i",
+        "target_id": "DLM1635632",
+        "ref_index": 59
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 59,
+        "source": {
+          "tag": "intref",
+          "id": "DLM2382834",
+          "path": "6/1/a/i",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1635632",
+        "text": "regulation 4(1)",
+        "context": "relates to owning or purchasing obligation fuel, the class must be a subset of a type of obligation fuel described in regulation 4(1) of the Climate Change (Liquid Fossil Fuels) Regulations 2008:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1635632",
+            "path": "4",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2008_356_en_2025-01-01.xml",
+            "root": "DLM1635600",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1019112",
+                "text": "Regulation 4: replaced, on 1 January 2025, by regulation 4 of the Climate Change (Liquid Fossil Fuels) Amendment Regulations 2024 (SL 2024/204)."
+              }
+            ]
+          }
+        ],
+        "cause": "wrong instrument"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 7,
+      "key": "repealed-target#DLM242535#984",
+      "file": "act_public_1991_70_en_2026-11-02.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:89/3/c",
+        "target_id": "DLM246768",
+        "ref_index": 984
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 984,
+        "source": {
+          "tag": "intref",
+          "id": "LMS1466313",
+          "path": "89/3/c",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM246768",
+        "text": "section 88(2) or (3)",
+        "context": "a notice of expiry of a permit given under section 88(2) or (3).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM246768",
+            "path": "88",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1991_70_en_2026-11-02.xml",
+            "root": "DLM242535",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS122648",
+                "text": "Section 88: repealed, on 12 November 2018, by section 250 of the Land Transfer Act 2017 (2017 No 30)."
+              }
+            ]
+          }
+        ],
+        "reading": "No instruction or dated historical use of this inactive target established."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 8,
+      "key": "repealed-target#DLM1400100#2191",
+      "file": "act_public_2009_34_en_2009-12-08.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:619/1",
+        "target_id": "DLM351039",
+        "ref_index": 2191
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 2191,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "619/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM351039",
+        "text": "section 33A(1)(b)(ixa)",
+        "context": "After section 33A(1)(b)(ixa), the following is inserted:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM351039",
+            "path": "33A",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1994_166_en_2026-10-01.xml",
+            "root": "DLM348342",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM351051",
+                "text": "Section 33A: repealed, on 1 April 2016 (applying for the 2016–17 tax year, or earlier tax year set by Order in Council, and later tax years), by section 179(1) of the Taxation"
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 9,
+      "key": "repealed-target#DLM433612#4171",
+      "file": "act_public_1998_110_en_2026-11-18.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:175A/1",
+        "target_id": "LMS649420",
+        "ref_index": 4171
+      },
+      "astra": "deliberate",
+      "claude": "true",
+      "agree": false,
+      "evidence": {
+        "ref_index": 4171,
+        "source": {
+          "tag": "intref",
+          "id": "LMS649619",
+          "path": "175A/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS649420",
+        "text": "section 175",
+        "context": "The Minister must, not later than 30 June 2024, initiate a review of the targets for reducing carbon dioxide emissions set out in section 175 or prescribed in any regulations made under section 167C(1)(j)(iv).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS649420",
+            "path": "175",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1998_110_en_2026-11-18.xml",
+            "root": "DLM433612",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1567686",
+                "text": "Section 175: repealed, on 1 January 2026, by section 5 of the Land Transport (Clean Vehicle Standard) Amendment Act 2025 (2025 No 73)."
+              }
+            ]
+          }
+        ],
+        "reading": "The stated deadline precedes repeal of the referenced target.",
+        "xml": [
+          "<text>The Minister must, not later than 30 June 2024, initiate a review of the targets for reducing carbon dioxide emissions set out in <citation jurisdiction=\"nz\"><intref href=\"LMS649420\" id=\"LMS649619\">section 175</intref>",
+          "<prov deletion-status=\"repealed\" id=\"LMS649420\" toc=\"yes\"><label denominator=\"yes\">175</label><heading>Targets for reducing carbon dioxide emissions</heading><prov.body/><notes><history><history-note id=\"LMS1567686\"><amended-provision>Section 175</amended-provision>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 January 2026</amendment-date>"
+        ],
+        "source_history": [
+          "Section 175A: inserted, on 23 February 2022, by section 10 of the Land Transport (Clean Vehicles) Amendment Act 2022 (2022 No 2)."
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 10,
+      "key": "repealed-target#DLM4484613#14",
+      "file": "act_public_2012_43_en_2021-10-28.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:13/4",
+        "target_id": "DLM59147",
+        "ref_index": 14
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 14,
+        "source": {
+          "tag": "extref",
+          "id": "DLM4513654",
+          "path": "13/4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM59147",
+        "text": "63(3)",
+        "context": "This section limits which employees may be bound by collective agreements (including collective employment contracts), and the coverage of those agreements, under sections 56(1), 57, 62(3), 63(3), and 243 of the Employment Relations Act 2000.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM59147",
+            "path": "63",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2000_24_en_2026-07-10.xml",
+            "root": "DLM58316",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM6408334",
+                "text": "Section 63: repealed, on 6 March 2015, by section 18 of the Employment Relations Amendment Act 2014 (2014 No 61)."
+              }
+            ]
+          }
+        ],
+        "reading": "No instruction or dated historical use of this inactive target established."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 11,
+      "key": "repealed-target#DLM4687619#16",
+      "file": "secondary-legislation_pco-drafted_2012_227_en_2013-12-18.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:11",
+        "target_id": "DLM2938416",
+        "ref_index": 16
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 16,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "11",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM2938416",
+        "text": "regulation 67(3)",
+        "context": "Replace regulation 67(3) with:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM2938416",
+            "path": "67",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "revoked",
+            "file": "secondary-legislation_pco-drafted_2011_79_en_2026-05-19.xml",
+            "root": "DLM2938300",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS914726",
+                "text": "Regulation 67: revoked, on 1 October 2023, by regulation 15 of the Land Transport (Motor Vehicle Registration and Licensing) Amendment Regulations 2023 (SL 2023/213)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 12,
+      "key": "expired-target#DLM7309400#2052",
+      "file": "secondary-legislation_pco-drafted_2017_131_en_2026-09-23.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "sch1:1",
+        "target_id": "DLM385402",
+        "ref_index": 2052
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 2052,
+        "source": {
+          "tag": "extref",
+          "id": "DLM7502638",
+          "path": "1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM385402",
+        "text": "section 160A",
+        "context": "2006 Transfer Notice means the Hazardous Substances (Chemicals) Transfer Notice 2006 issued by the Environmental Risk Management Authority under section 160A of the HSNO Act as in force on 28 June 2006",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM385402",
+            "path": "160A",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "file": "act_public_1996_30_en_2026-10-09.xml",
+            "root": "DLM381221",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM2221527",
+                "text": "Section 160A: expired, on 2 July 2006, by section 152(1)(b)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 13,
+      "key": "expired-target#DLM4057400#39",
+      "file": "act_public_2011_82_en_2013-07-01.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "body:14",
+        "target_id": "DLM4057411",
+        "ref_index": 39
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 39,
+        "source": {
+          "tag": "intref",
+          "id": null,
+          "path": "14",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4057411",
+        "text": "Sections 7 to 9",
+        "context": "Sections 7 to 9 expire on the date that section 15 comes into force.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM4057411",
+            "path": "7",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "file": "act_public_2011_82_en_2013-07-01.xml",
+            "root": "DLM4057400",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM5305306",
+                "text": "Section 7: expired, on 1 July 2013, by section 14."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 14,
+      "key": "expired-target#DLM324737#645",
+      "file": "act_public_2004_109_en_2023-12-23.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "body:58",
+        "target_id": "DLM325332",
+        "ref_index": 645
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 645,
+        "source": {
+          "tag": "intref",
+          "id": "DLM710594",
+          "path": "58",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM325332",
+        "text": "Section 57",
+        "context": "Section 57 expires on the close of the earlier of the following dates:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM325332",
+            "path": "57",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "file": "act_public_2004_109_en_2023-12-23.xml",
+            "root": "DLM324737",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM1649357",
+                "text": "Section 57: expired, on 1 January 2007, by section 58."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 1,
+      "number": 15,
+      "key": "duplicate-label#DLM3001200#sch#DLM3001209#1./m#,",
+      "file": "secondary-legislation_pco-drafted_2010_156_en_2010-06-08.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "1./m",
+        "ctx": "sch#DLM3001209"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "1./m",
+            "status": "live",
+            "scope": "host",
+            "opening": "mthe term Requested Party means the Contracting Party requested t"
+          },
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "1./m",
+            "status": "live",
+            "scope": "host",
+            "opening": "mthe term Requesting Party means the Contracting Party to this Ag"
+          }
+        ],
+        "pattern": "live",
+        "sibling_labels": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j",
+          "k",
+          "l",
+          "m",
+          "m",
+          "o"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 16,
+      "key": "duplicate-label#DLM87622#body#57ZA#LMS1506101,DLM88798",
+      "file": "act_public_1986_5_en_2026-11-02B.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "LMS1506101",
+          "DLM88798"
+        ],
+        "path": "57ZA",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "prov",
+            "id": "LMS1506101",
+            "path": "57ZA",
+            "status": "live",
+            "scope": "host",
+            "opening": "57ZAInformation disclosure requirements relating to consumer prot"
+          },
+          {
+            "tag": "prov",
+            "id": "DLM88798",
+            "path": "57ZA",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "opening": "57ZAComprehensive audit of asset values of large electricity line"
+          }
+        ],
+        "pattern": "reused-after-repeal",
+        "sibling_labels": null
+      }
+    },
+    {
+      "sample": 1,
+      "number": 17,
+      "key": "duplicate-label#DLM226229#body#65L#LMS1702459,LMS56357,DLM1472479",
+      "file": "act_public_2003_118_en_2026-11-18.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "LMS1702459",
+          "LMS56357",
+          "DLM1472479"
+        ],
+        "path": "65L",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "prov",
+            "id": "LMS1702459",
+            "path": "65L",
+            "status": "live",
+            "scope": "host",
+            "opening": "65LProposal to vary time of use charging scheme1A scheme board ma"
+          },
+          {
+            "tag": "prov",
+            "id": "LMS56357",
+            "path": "65L",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "opening": "65LEarly termination of RFT schemesSection 65L: repealed, on 1 Ju"
+          },
+          {
+            "tag": "prov",
+            "id": "DLM1472479",
+            "path": "65L",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "opening": "65LFunctions of Agency under this subpartSection 65L: repealed, o"
+          }
+        ],
+        "pattern": "reused-after-repeal",
+        "sibling_labels": null
+      }
+    },
+    {
+      "sample": 1,
+      "number": 18,
+      "key": "duplicate-label#DLM5322900#body#8/15#,",
+      "file": "act_public_2014_12_en_2022-04-12.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "8/15",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "8/15",
+            "status": "live",
+            "scope": "host",
+            "opening": "15E whāki ana te Karauna nā te turaki haere i ngā ngahere me ngā "
+          },
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "8/15",
+            "status": "live",
+            "scope": "host",
+            "opening": "15The Crown acknowledges that extensive deforestation and pastora"
+          }
+        ],
+        "pattern": "parallel-text",
+        "sibling_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 19,
+      "key": "shared-id#DLM3134143",
+      "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM3134143",
+        "instruments": [
+          "DLM195259",
+          "DLM3134100"
+        ]
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "table",
+            "id": "DLM3134143",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+            "root": "DLM195259",
+            "addressable": false,
+            "opening": "*Select one."
+          },
+          {
+            "tag": "table",
+            "id": "DLM3134143",
+            "path": "8/5",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "secondary-legislation_pco-drafted_2010_279_en_2010-08-30.xml",
+            "root": "DLM3134100",
+            "addressable": false,
+            "opening": "*Select one."
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 20,
+      "key": "shared-id#DLM10132",
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM10132",
+        "instruments": [
+          "DLM10100",
+          "DLM4094903"
+        ]
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "def-term",
+            "id": "DLM10132",
+            "path": "31/2",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "act_public_2014_46_en_2015-05-01.xml",
+            "root": "DLM4094903",
+            "addressable": false,
+            "opening": "director"
+          },
+          {
+            "tag": "def-term",
+            "id": "DLM10132",
+            "path": "3/1",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+            "root": "DLM10100",
+            "addressable": false,
+            "opening": "director"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 21,
+      "key": "shared-id#DLM3640014",
+      "file": "act_public_1990_108_en_2026-07-10.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM3640014",
+        "instruments": [
+          "DLM223190",
+          "DLM3418502"
+        ]
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "prov",
+            "id": "DLM3640014",
+            "path": "25A",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1990_108_en_2026-07-10.xml",
+            "root": "DLM223190",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS426510",
+                "text": "Section 25A: repealed, on 11 November 2020, by section 27 of the Smokefree Environments and Regulated Products (Vaping) Amendment Act 2020 (2020 No 62)."
+              }
+            ],
+            "opening": "25ASponsoring activity involving exclusive supply arrangementSection 2"
+          },
+          {
+            "tag": "prov",
+            "id": "DLM3640014",
+            "path": "10/25A",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "act_public_2011_53_en_2011-07-22.xml",
+            "root": "DLM3418502",
+            "addressable": false,
+            "opening": "25ASponsoring activity involving exclusive supply arrangement1No perso"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 22,
+      "key": "amendment-chain#DLM1512300#assent#DLM1520575#body:YA 1#LMS199589#2019-04-01##",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM1520575",
+        "note_id": "LMS199589",
+        "holder_path": "body:YA 1"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM1520575",
+          "path": "YA 1",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2026-09-04",
+        "note": "LMS199589",
+        "wording": "Section YA 1 supporting research and development activity: inserted, on 1 April 2019, by section 21(20) (and see section 3 for application) of the Taxation (Research and Development Tax Credits) Act 2019 (2019 No 15).",
+        "dates": [
+          "2019-04-01"
+        ],
+        "source": {
+          "tag": "prov",
+          "id": "LMS110327",
+          "path": "21",
+          "status": "live",
+          "scope": "host",
+          "file": "act_public_2019_15_en_2020-04-01.xml",
+          "root": "LMS110232",
+          "addressable": true
+        },
+        "assent": "2019-05-07",
+        "commencement": "2Commencement1Part 1 of this Act comes into force on 1 April 2019.2Part 2 of this Act comes into force on 1 April 2020.",
+        "part": "1"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 23,
+      "key": "amendment-chain#DLM221336#deleted-unrecorded#DLM221726#body:76####",
+      "file": "act_public_1936_58_en_2007-09-03.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM221726",
+        "note_id": null,
+        "holder_path": "body:76"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM221726",
+          "path": "76",
+          "status": "repealed",
+          "scope": "host",
+          "deletion-status": "repealed"
+        },
+        "as_at": "2007-09-03",
+        "notes_in_file": 7,
+        "addressed": [],
+        "note_subjects": [
+          "Sections 2 and 3 were repealed, as from 1 November 1999, by section 38(1) Interpretation Act 19",
+          "The words Her Majesty have been updated for the words His Majesty.",
+          "Section 3 was amended, as from 1 January 1987, by section 27 Constitution Act 1986 (1986 No 114",
+          "Sections 2 and 3 were repealed, as from 1 November 1999, by section 38(1) Interpretation Act 19",
+          "Section 16 was repealed, as from 1 May 2002, by section 192(1) Personal Property Securities Act",
+          "Section 28 was impliedly repealed, as from 12 October 1978, by section 8 Finance Act 1978 (1978",
+          "Section 33 was impliedly repealed, as from 15 March 1938, by section 15(1) Statutes Amendment A"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 24,
+      "key": "amendment-chain#DLM242153#deleted-unrecorded#DLM242198#body:39####",
+      "file": "act_public_1946_40_en_2007-09-03.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM242198",
+        "note_id": null,
+        "holder_path": "body:39"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM242198",
+          "path": "39",
+          "status": "repealed",
+          "scope": "host",
+          "deletion-status": "repealed"
+        },
+        "as_at": "2007-09-03",
+        "notes_in_file": 7,
+        "addressed": [],
+        "note_subjects": [
+          "Section 12 was repealed, as from 1 January 1980, by section 9(1) Bills of Exchange Amendment Ac",
+          "Section 51 was impliedly repealed, as from 1 April 1990, by section 32 Local Restoration Polls ",
+          "Sections 73 to 75 and the preceding heading were repealed, as from 1 April 1993, by section 28(",
+          "Sections 73 to 75 and the preceding heading were repealed, as from 1 April 1993, by section 28(",
+          "Sections 73 to 75 and the preceding heading were repealed, as from 1 April 1993, by section 28(",
+          "Sections 73 to 75 and the preceding heading were repealed, as from 1 April 1993, by section 28(",
+          "Schedule 2 was impliedly repealed by section 103(1) Local Election and Polls Act 1953"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 25,
+      "key": "amendment-chain#DLM99493#deleted-unrecorded##body:329/1/m####",
+      "file": "act_public_2001_49_en_2026-07-10.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": null,
+        "note_id": null,
+        "holder_path": "body:329/1/m"
+      },
+      "astra": "false-positive",
+      "claude": "false-positive",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "label-para",
+          "id": null,
+          "path": "329/1/m",
+          "status": "repealed",
+          "scope": "host",
+          "deletion-status": "repealed"
+        },
+        "as_at": "2026-07-10",
+        "notes_in_file": 1032,
+        "addressed": [
+          "Section 329(1)(m): editorial change made by the PCO, on 29 April 2026, under sections 86(1) and 87(o) of the Legislation Act 2019 (2019 No 58)."
+        ],
+        "note": "LMS1595078",
+        "authority": "DLM7298379",
+        "clause": "ochanges may be made to show the effect of any amendment or repeal, and changes may be made that are purely consequential on any amendment m"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 26,
+      "key": "amendment-chain#LMS352573#after-version#LMS352581#body:2#LMS622276###",
+      "file": "act_public_2021_8_en_2021-03-30B.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "LMS352581",
+        "note_id": "LMS622276",
+        "holder_path": "body:2"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "LMS352581",
+          "path": "2",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2021-03-30",
+        "note": "LMS622276",
+        "wording": "Section 2(38)(b): sections 135(4) and 192(2) brought into force, on 8 December 2021.",
+        "dates": [
+          "2021-12-08"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 27,
+      "key": "amendment-chain#DLM348342#assent#DLM356481#body:141EC#LMS200896#2019-04-01##",
+      "file": "act_public_1994_166_en_2026-10-01.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM356481",
+        "note_id": "LMS200896",
+        "holder_path": "body:141EC"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM356481",
+          "path": "141EC",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2026-10-01",
+        "note": "LMS200896",
+        "wording": "Section 141EC(1)(a): amended, on 1 April 2019, by section 36(1)(a) (and see section 3 for application) of the Taxation (Research and Development Tax Credits) Act 2019 (2019 No 15).",
+        "dates": [
+          "2019-04-01"
+        ],
+        "source": {
+          "tag": "prov",
+          "id": "LMS110356",
+          "path": "36",
+          "status": "live",
+          "scope": "host",
+          "file": "act_public_2019_15_en_2020-04-01.xml",
+          "root": "LMS110232",
+          "addressable": true
+        },
+        "assent": "2019-05-07",
+        "commencement": "2Commencement1Part 1 of this Act comes into force on 1 April 2019.2Part 2 of this Act comes into force on 1 April 2020.",
+        "part": "1"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 28,
+      "key": "amendment-link#DLM253150#1679",
+      "file": "act_public_1991_142_en_2026-03-31.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:165",
+        "target_id": "DLM1523176",
+        "ref_index": 1679
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1679,
+        "source": {
+          "tag": "amending-provision",
+          "id": "DLM2138551",
+          "path": "165",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM1523176",
+        "text": "section ZA 2(1)",
+        "context": "Section 165(3): amended, on 1 April 2008 (effective for 2008–09 income year and later), by section ZA 2(1) of the Income Tax Act 2007 (2007 No 35).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1523176",
+            "path": "ZA 2",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": true
+          }
+        ],
+        "note": "DLM2138519",
+        "title": "Income Tax Act 2007",
+        "manifest": [
+          {
+            "work": "act_public_2007_97",
+            "status": "in_force",
+            "loaded": true
+          }
+        ],
+        "annual": "(2007 No 35)",
+        "owner_work": "act_public_2007_97",
+        "owner_title": "Income Tax Act 2007"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 29,
+      "key": "amendment-link#DLM106750#578",
+      "file": "act_public_2001_51_en_2026-10-20B.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:79",
+        "target_id": "DLM4639265",
+        "ref_index": 578
+      },
+      "astra": "false-positive",
+      "claude": "false-positive",
+      "agree": true,
+      "evidence": {
+        "ref_index": 578,
+        "source": {
+          "tag": "amending-provision",
+          "id": "LMS11048",
+          "path": "79",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM4639265",
+        "text": "section 109A",
+        "context": "Section 79: this section does not apply on and from 30 November 2012 because of section 109A and the Dairy Industry Restructuring (Trading Among Farmers) Order 2012 (SR 2012/345).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM4639265",
+            "path": "109A",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2001_51_en_2026-10-20B.xml",
+            "root": "DLM106750",
+            "addressable": true
+          }
+        ],
+        "note": "DLM6264053",
+        "title": "",
+        "manifest": []
+      }
+    },
+    {
+      "sample": 1,
+      "number": 30,
+      "key": "amendment-link#DLM3179903#1084",
+      "file": "act_public_2011_62_en_2026-04-01.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:207",
+        "target_id": "DLM7030642",
+        "ref_index": 1084
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1084,
+        "source": {
+          "tag": "amending-provision",
+          "id": "DLM7425104",
+          "path": "207",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM7030642",
+        "text": "section 379(2)",
+        "context": "Section 207(3): repealed, on 31 August 2017, by section 379(2) of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (2007 No 14).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM7030642",
+            "path": "379",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2017_14_en_2018-03-29.xml",
+            "root": "DLM6832300",
+            "addressable": true
+          }
+        ],
+        "note": "DLM7425108",
+        "title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+        "manifest": [
+          {
+            "work": "act_public_2017_14",
+            "status": "in_force",
+            "loaded": true
+          }
+        ],
+        "annual": "(2007 No 14)",
+        "owner_work": "act_public_2017_14",
+        "owner_title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017"
+      }
+    },
+    {
+      "sample": 1,
+      "number": 31,
+      "key": "amendment-link#DLM6746246#9",
+      "file": "secondary-legislation_pco-drafted_2016_44_en_2017-04-01.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:4",
+        "target_id": "DLM7117609",
+        "ref_index": 9
+      },
+      "astra": "false-positive",
+      "claude": "false-positive",
+      "agree": true,
+      "evidence": {
+        "ref_index": 9,
+        "source": {
+          "tag": "amending-provision",
+          "id": null,
+          "path": "4",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM7117609",
+        "text": "regulation 5(b)",
+        "context": "Regulation 4(5): revoked, on 1 April 2017, by regulation 5(b) of the Health Entitlement Cards Amendment Regulations 2017 (2017 No 29).",
+        "targets": [],
+        "note": "DLM7214918",
+        "title": "Health Entitlement Cards Amendment Regulations 2017",
+        "manifest": [
+          {
+            "work": "secondary-legislation_pco-drafted_2017_29",
+            "status": "revoked",
+            "loaded": false
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 32,
+      "key": "parity#DLM7381701#1#headings#number restart#DLM7381741#/",
+      "file": "act_public_2018_55_en_2022-04-12B.xml",
+      "type": "parity",
+      "where": {
+        "site": "DLM7381741",
+        "path": "/",
+        "pair": 1,
+        "category": "headings"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "DLM7381741",
+          "path": "8",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Summary of historical account",
+        "first": [],
+        "second": [
+          {
+            "tag": "subprov.crosshead",
+            "text": "He kupu whakawhāiti i te horopaki o ngā kōrero neherā mō te kokoraho a Ngāti Tūwharetoa"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 1,
+      "number": 33,
+      "key": "parity#LMS493495#2#headings#number restart#LMS493520#/",
+      "file": "act_public_2022_9_en_2022-03-30.xml",
+      "type": "parity",
+      "where": {
+        "site": "LMS493520",
+        "path": "/",
+        "pair": 2,
+        "category": "headings"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "LMS493520",
+          "path": "9",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Acknowledgements",
+        "first": [],
+        "second": [
+          {
+            "tag": "subprov",
+            "text": "He Whakaaetanga"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 1,
+      "number": 34,
+      "key": "parity#DLM6576302#1#paragraph_breaks#number restart#DLM6576313#/",
+      "file": "act_public_2015_77_en_2022-04-12B.xml",
+      "type": "parity",
+      "where": {
+        "site": "DLM6576313",
+        "path": "/",
+        "pair": 1,
+        "category": "paragraph_breaks"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "DLM6576313",
+          "path": "7",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Summary of historical background to claims by Te Aupouri",
+        "first": [
+          {
+            "tag": "subprov",
+            "text": "The historical account recorded in part 3 of the deed of settlement is summarised as follo"
+          }
+        ],
+        "second": [
+          {
+            "tag": "subprov.crosshead",
+            "text": "Ko Tawhitirahi te maunga, ko Te Awapoka te awa, ko Pārengarenga te moana, ko Pōtahi te mar"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 1,
+      "number": 35,
+      "key": "parity#LMS899445#2#empty_elements#number restart#LMS899483#/",
+      "file": "act_public_2025_1_en_2025-02-01B.xml",
+      "type": "parity",
+      "where": {
+        "site": "LMS899483",
+        "path": "/",
+        "pair": 2,
+        "category": "empty_elements"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "LMS899483",
+          "path": "5",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "He tāpaetanga i ngā hē a te Karauna ki Ngā Iwi o Taranaki/ Acknowledgements of the Crown to Ngā Iwi o Taranaki",
+        "first": [],
+        "second": [],
+        "empty": [
+          9
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 36,
+      "key": "defined-term#DLM1512300#38469",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:MZ 3",
+        "target_id": "DLM1520630",
+        "ref_index": 38469
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 38469,
+        "source": {
+          "tag": "term",
+          "id": "DLM2582894",
+          "path": "MZ 3",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1520630",
+        "text": "adverse event deposit",
+        "context": "adverse event deposit",
+        "targets": [
+          {
+            "tag": "def-para",
+            "id": "DLM1520630",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 37,
+      "key": "defined-term#DLM1512300#38494",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:OA 2",
+        "target_id": "DLM4593331",
+        "ref_index": 38494
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 38494,
+        "source": {
+          "tag": "term",
+          "id": "DLM5348983",
+          "path": "OA 2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4593331",
+        "text": "CTR account",
+        "context": "CTR account",
+        "targets": [
+          {
+            "tag": "def-para",
+            "id": "DLM4593331",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 38,
+      "key": "defined-term#DLM1512300#20482",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:EY 48",
+        "target_id": "DLM4593552",
+        "ref_index": 20482
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 20482,
+        "source": {
+          "tag": "term",
+          "id": "DLM6112012",
+          "path": "EY 48",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4593552",
+        "text": "policyholder income formula",
+        "context": "policyholder income formula",
+        "targets": [
+          {
+            "tag": "def-term",
+            "id": "DLM4593552",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": false
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 39,
+      "key": "defined-term#DLM1512300#12873",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:EE 35",
+        "target_id": "DLM3654041",
+        "ref_index": 12873
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 12873,
+        "source": {
+          "tag": "term",
+          "id": "LMS960861",
+          "path": "EE 35",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM3654041",
+        "text": "special excluded depreciable property",
+        "context": "special excluded depreciable property",
+        "targets": [
+          {
+            "tag": "def-term",
+            "id": "DLM3654041",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": false
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 40,
+      "key": "defined-term#DLM1512300#38820",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:OA 18",
+        "target_id": "DLM4593321",
+        "ref_index": 38820
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 38820,
+        "source": {
+          "tag": "term",
+          "id": "DLM5348986",
+          "path": "OA 18",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4593321",
+        "text": "combined imputation and CTR ratio",
+        "context": "combined imputation and CTR ratio",
+        "targets": [
+          {
+            "tag": "def-para",
+            "id": "DLM4593321",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 41,
+      "key": "type-mismatch#DLM356880#1387",
+      "file": "act_public_2005_82_en_2026-10-20.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "sch1AA:37/2",
+        "target_id": "LMS111984",
+        "ref_index": 1387
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1387,
+        "source": {
+          "tag": "extref",
+          "id": "LMS520056",
+          "path": "37/2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS111984",
+        "text": "Part 1",
+        "context": "Part 1 of this schedule applies when determining whether a transaction is entered into before commencement or on or after commencement (see clause 1(4) and (5)).",
+        "targets": [
+          {
+            "tag": "part",
+            "id": "LMS111984",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2005_82_en_2026-10-20.xml",
+            "root": "DLM356880",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 42,
+      "key": "type-mismatch#DLM365015#194",
+      "file": "act_public_1995_27_en_2021-10-28.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:62",
+        "target_id": "DLM388055",
+        "ref_index": 194
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 194,
+        "source": {
+          "tag": "leg-title",
+          "id": "DLM3164765",
+          "path": "62",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM388055",
+        "text": "Act(s)",
+        "context": "Amendment(s) incorporated in the Act(s).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM388055",
+            "path": "10B",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1968_36_en_2021-10-28.xml",
+            "root": "DLM387495",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 43,
+      "key": "type-mismatch#LMS1554084#6",
+      "file": "secondary-legislation_pco-drafted_2025_303_en_2025-12-08.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:6",
+        "target_id": "LMS1554094",
+        "ref_index": 6
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 6,
+        "source": {
+          "tag": "extref",
+          "id": "LMS1554152",
+          "path": "6",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS1554094",
+        "text": "regulation 5",
+        "context": "After regulation 5, insert:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS1554094",
+            "path": "5",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2025_303_en_2025-12-08.xml",
+            "root": "LMS1554084",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 44,
+      "key": "type-mismatch#DLM6292900#3550",
+      "file": "secondary-legislation_pco-drafted_2014_326_en_2026-07-01.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "sch25:1",
+        "target_id": "DLM6293697",
+        "ref_index": 3550
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 3550,
+        "source": {
+          "tag": "extref",
+          "id": "DLM6298902",
+          "path": "1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6293697",
+        "text": "Part 9",
+        "context": "This offer to New Zealand investors is a regulated offer made under Australian and New Zealand law. In Australia, this is Chapter 8 of the Corporations Act 2001 (Aust) and regulations made under that Act. In New Zealand, this is subpart 6 of Part 9 of the Financial Markets Conduct Act 2013 and Part 9 of the Financial Markets Conduct Regulations 2014.",
+        "targets": [
+          {
+            "tag": "part",
+            "id": "DLM6293697",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2014_326_en_2026-07-01.xml",
+            "root": "DLM6292900",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 45,
+      "key": "type-mismatch#DLM63090#625",
+      "file": "act_public_2000_26_en_2021-10-28.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:183",
+        "target_id": "DLM388058",
+        "ref_index": 625
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 625,
+        "source": {
+          "tag": "leg-title",
+          "id": "DLM489058",
+          "path": "183",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM388058",
+        "text": "Act(s)",
+        "context": "Amendment(s) incorporated in the Act(s).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM388058",
+            "path": "10C",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1968_36_en_2021-10-28.xml",
+            "root": "DLM387495",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 46,
+      "key": "subdivision#LMS784020#22#(4)(b)#1",
+      "file": "secondary-legislation_pco-drafted_2022_303_en_2022-11-21.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:9/4",
+        "target_id": "DLM55901",
+        "ref_index": 22
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 22,
+        "source": {
+          "tag": "extref",
+          "id": "LMS784077",
+          "path": "9/4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM55901",
+        "text": "regulation 29(4)(a) and (b)",
+        "context": "Revoke regulation 29(4)(a) and (b).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM55901",
+            "path": "29",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_1977_37_en_2026-10-01.xml",
+            "root": "DLM54839",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS810458",
+                "text": "Regulation 29(4)(b): revoked, on 22 December 2022, by regulation 9(4) of the Misuse of Drugs Amendment Regulations 2022 (SL 2022/303)."
+              },
+              {
+                "id": "LMS810464",
+                "text": "Regulation 29(4)(n): replaced, on 22 December 2022, by regulation 9(8) of the Misuse of Drugs Amendment Regulations 2022 (SL 2022/303)."
+              }
+            ]
+          }
+        ],
+        "designation": "(4)(b)",
+        "members": [
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "29/4/b",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "revoked"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 47,
+      "key": "subdivision#LMS356289#11#(7)#0",
+      "file": "secondary-legislation_pco-drafted_2020_122_en_2020-06-22.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:11/2",
+        "target_id": "DLM210529",
+        "ref_index": 11
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 11,
+        "source": {
+          "tag": "extref",
+          "id": "LMS356343",
+          "path": "11/2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM210529",
+        "text": "regulation 48(7)",
+        "context": "Replace regulation 48(7) with:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM210529",
+            "path": "48",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_1996_93_en_2026-04-20.xml",
+            "root": "DLM209677",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1591759",
+                "text": "Regulation 48: replaced, on 20 April 2026, by regulation 17 of the Electoral Amendment Regulations 2026 (SL 2026/49)."
+              }
+            ]
+          }
+        ],
+        "designation": "(7)",
+        "members": [],
+        "first_level": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 48,
+      "key": "subdivision#DLM6923517#6#(4)(c)#0",
+      "file": "act_public_2016_47_en_2016-09-22.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:6/3",
+        "target_id": "DLM136039",
+        "ref_index": 6
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 6,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "6/3",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM136039",
+        "text": "section 54I(4)(c)",
+        "context": "Repeal section 54I(4)(c).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM136039",
+            "path": "54I",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2002_9_en_2026-09-23.xml",
+            "root": "DLM135341",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM7082340",
+                "text": "Section 54I(4)(c): repealed, on 22 December 2016, by section 6(3) of the Sentencing (Electronic Monitoring of Offenders) Amendment Act 2016 (2016 No 47)."
+              }
+            ]
+          }
+        ],
+        "designation": "(4)(c)",
+        "members": [
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "54I/4/c",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 49,
+      "key": "subdivision#DLM6832300#606#(5)#0",
+      "file": "act_public_2017_14_en_2018-03-29.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:124/4",
+        "target_id": "DLM1517160",
+        "ref_index": 606
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 606,
+        "source": {
+          "tag": "extref",
+          "id": "DLM7200536",
+          "path": "124/4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1517160",
+        "text": "section HA 15(5)",
+        "context": "Repeal section HA 15(5).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1517160",
+            "path": "HA 15",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM7305611",
+                "text": "Section HA 15 list of defined terms FDP rules: repealed, on 1 April 2017, by section 124(9) of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Mat"
+              },
+              {
+                "id": "DLM7305612",
+                "text": "Section HA 15 list of defined terms FDPA company: repealed, on 1 April 2017, by section 124(9) of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial "
+              }
+            ]
+          }
+        ],
+        "designation": "(5)",
+        "members": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "HA 15/5",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 1,
+      "number": 50,
+      "key": "subdivision#LMS1437961#65#(4)#1",
+      "file": "act_public_2026_26_en_2026-06-05D.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:40/2",
+        "target_id": "DLM1777916",
+        "ref_index": 65
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 65,
+        "source": {
+          "tag": "extref",
+          "id": "LMS1619343",
+          "path": "40/2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1777916",
+        "text": "section 67(2) to (4)",
+        "context": "Repeal section 67(2) to (4).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1777916",
+            "path": "67",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2012_123_en_2026-06-06.xml",
+            "root": "DLM1777800",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1621192",
+                "text": "Section 67(3): repealed, on 6 June 2026, by section 40(2) of the Regulatory Systems (Internal Affairs) Amendment Act 2026 (2026 No 26)."
+              },
+              {
+                "id": "LMS1621193",
+                "text": "Section 67(4): repealed, on 6 June 2026, by section 40(2) of the Regulatory Systems (Internal Affairs) Amendment Act 2026 (2026 No 26)."
+              }
+            ]
+          }
+        ],
+        "designation": "(4)",
+        "members": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "67/4",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 1,
+      "key": "dangling#DLM6632700#2",
+      "file": "act_public_2016_39_en_2016-08-29.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:4",
+        "target_id": "DLM212353",
+        "ref_index": 2
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 2,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM212353",
+        "text": "Long Title",
+        "context": "Repeal the Long Title.",
+        "targets": [
+          {
+            "tag": "long-title",
+            "id": "DLM212353",
+            "path": "",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1990_57_en_2022-04-12.xml",
+            "root": "DLM212350",
+            "addressable": false,
+            "history": [
+              {
+                "id": "DLM6949128",
+                "text": "Title: repealed, on 30 August 2016, by section 4 of the Shop Trading Hours Amendment Act 2016 (2016 No 39)."
+              }
+            ]
+          }
+        ],
+        "cause": "non-target"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 2,
+      "key": "dangling#DLM254555#28",
+      "file": "secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
+      "type": "dangling",
+      "where": {
+        "site": "schSchedule#schedule.misc",
+        "target_id": "DLM255812",
+        "ref_index": 28
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 28,
+        "source": {
+          "tag": "intref",
+          "id": "DLM737775",
+          "path": "",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM255812",
+        "text": "clause 26",
+        "context": "Where clause 26 does not apply, the Authority must take into account the extent to which the risks and any costs associated with that substance or organism may be outweighed by benefits.",
+        "targets": [],
+        "cause": "missing"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 3,
+      "key": "dangling#DLM6322406#4",
+      "file": "secondary-legislation_pco-drafted_2014_390_en_2014-12-08.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:4",
+        "target_id": "DLM6233625",
+        "ref_index": 4
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 4,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6233625",
+        "text": "Schedule 2A",
+        "context": "In the Schedule, new Schedule 2A, replace the paragraph below the heading to new Schedule 2A with:",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "DLM6233625",
+            "path": "",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "secondary-legislation_pco-drafted_2014_283_en_2015-01-09.xml",
+            "root": "DLM6233600",
+            "addressable": false
+          }
+        ],
+        "cause": "embedded"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 4,
+      "key": "dangling#DLM5953602#574",
+      "file": "act_public_2014_17_en_2026-07-10.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:152/5",
+        "target_id": "DLM444971",
+        "ref_index": 574
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 574,
+        "source": {
+          "tag": "intref",
+          "id": "DLM6076697",
+          "path": "152/5",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM444971",
+        "text": "section 94",
+        "context": "This section continues to apply despite any subsequent transfer under section 94 that preserves the joint board as the administering body.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM444971",
+            "path": "94",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1977_66_en_2026-10-23.xml",
+            "root": "DLM444304",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM444976",
+                "text": "Section 94(1)(ka): replaced, on 1 July 1996, by section 15(1) of the Reserves Amendment Act 1996 (1996 No 3)."
+              },
+              {
+                "id": "DLM444979",
+                "text": "Section 94(2)(d): replaced, on 27 December 1983, by section 11 of the Reserves Amendment Act 1983 (1983 No 43)."
+              }
+            ]
+          }
+        ],
+        "cause": "wrong instrument"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 5,
+      "key": "dangling#DLM75924#14",
+      "file": "act_public_1985_70_en_1985-04-02.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:4/12",
+        "target_id": "DLM335473",
+        "ref_index": 14
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 14,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "4/12",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM335473",
+        "text": "Act(s)",
+        "context": "Amendment(s) incorporated in the Act(s).",
+        "targets": [
+          {
+            "tag": "body",
+            "id": "DLM335473",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1961_51_en_2020-08-01.xml",
+            "root": "DLM335469",
+            "addressable": false,
+            "history": [
+              {
+                "id": "DLM4283935",
+                "text": "Heading: repealed, on 30 April 1985, pursuant to section 4(12) of the Reserves and Other Lands Disposal Act 1985 (1985 No 70)."
+              },
+              {
+                "id": "DLM4216616",
+                "text": "Heading: repealed, on 1 January 1991, pursuant to section 50(4) of the Education Amendment Act 1990 (1990 No 60)."
+              }
+            ]
+          }
+        ],
+        "cause": "non-target"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 6,
+      "key": "dangling#DLM5616100#59",
+      "file": "act_public_2016_22_en_2017-07-01.xml",
+      "type": "dangling",
+      "where": {
+        "site": "body:42/2/b",
+        "target_id": "DLM3387929",
+        "ref_index": 59
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 59,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "42/2/b",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM3387929",
+        "text": "Schedule 1B",
+        "context": "in new Schedule 1B, clause 1(e), replace section 240 with section 219 or 240 (as applicable); and",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "DLM3387929",
+            "path": "",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "act_public_2012_23_en_2017-07-01.xml",
+            "root": "DLM3387706",
+            "addressable": false
+          }
+        ],
+        "cause": "embedded"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 7,
+      "key": "repealed-target#DLM305839#261",
+      "file": "act_public_1956_65_en_2026-09-10.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:22J",
+        "target_id": "DLM306674",
+        "ref_index": 261
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 261,
+        "source": {
+          "tag": "intref",
+          "id": "DLM795617",
+          "path": "22J",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM306674",
+        "text": "section 22I",
+        "context": "whichever is the earlier, section 22I shall be deemed to have been repealed.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM306674",
+            "path": "22I",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1956_65_en_2026-09-10.xml",
+            "root": "DLM305839",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM306675",
+                "text": "Section 22I: repealed, on 1 January 1997, by section 22J."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 8,
+      "key": "repealed-target#DLM4090503#3816",
+      "file": "act_public_2013_69_en_2026-11-02B.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "sch4:36/1",
+        "target_id": "DLM4091808",
+        "ref_index": 3816
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 3816,
+        "source": {
+          "tag": "intref",
+          "id": "DLM5634915",
+          "path": "36/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4091808",
+        "text": "section 547",
+        "context": "If, before the commencement of this clause, an enactment that is amended by this Act applied, or had an effect, in connection with a specified scheme, the enactment continues to apply, or have the effect, in connection with the specified scheme in accordance with regulations made under section 547 until the end of the transition period.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM4091808",
+            "path": "547",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2013_69_en_2026-11-02B.xml",
+            "root": "DLM4090503",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS87573",
+                "text": "Section 547: repealed, on 15 September 2018, by section 547(3)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 9,
+      "key": "repealed-target#DLM7271600#3",
+      "file": "secondary-legislation_pco-drafted_2017_115_en_2017-05-29.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:4",
+        "target_id": "DLM6630008",
+        "ref_index": 3
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 3,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6630008",
+        "text": "clause 25C",
+        "context": "After clause 25C, insert:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM6630008",
+            "path": "25C",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "revoked",
+            "file": "secondary-legislation_pco-drafted_2001_170_en_2019-03-15.xml",
+            "root": "DLM58763",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS114346",
+                "text": "Clause 25C: revoked, on 29 October 2018, by clause 5 of the Takeovers Code (Class Exemptions) Amendment Notice 2018 (LI 2018/210)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 10,
+      "key": "repealed-target#LMS1453566#47",
+      "file": "act_public_2026_40_en_2026-07-09C.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:29",
+        "target_id": "LMS575544",
+        "ref_index": 47
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 47,
+        "source": {
+          "tag": "extref",
+          "id": "LMS1632162",
+          "path": "29",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS575544",
+        "text": "sections 56 to 58",
+        "context": "Repeal sections 56 to 58 and the cross-heading above section 56.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS575544",
+            "path": "56",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_2022_30_en_2026-10-01.xml",
+            "root": "LMS575399",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1640376",
+                "text": "Section 56: repealed, on 10 July 2026, by section 29 of the Healthy Futures (Pae Ora) Amendment Act 2026 (2026 No 40)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 11,
+      "key": "repealed-target#LMS896221#9",
+      "file": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+      "type": "repealed-target",
+      "where": {
+        "site": "body:4/1",
+        "target_id": "LMS824411",
+        "ref_index": 9
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 9,
+        "source": {
+          "tag": "extref",
+          "id": "LMS914303",
+          "path": "4/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS824411",
+        "text": "section 331B(7)",
+        "context": "culturally significant land has the meaning given in section 331B(7) of the RMA",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS824411",
+            "path": "331B",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "file": "act_public_1991_69_en_2026-11-02.xml",
+            "root": "DLM230264",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS954178",
+                "text": "Section 331B: repealed, on the close of 1 April 2024, by section 331F(1)."
+              }
+            ]
+          }
+        ],
+        "reading": "No instruction or dated historical use of this inactive target established."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 12,
+      "key": "expired-target#DLM4059011#1",
+      "file": "act_public_2011_94_en_2013-07-01.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "body:2/1",
+        "target_id": "DLM4059015",
+        "ref_index": 1
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1,
+        "source": {
+          "tag": "intref",
+          "id": null,
+          "path": "2/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4059015",
+        "text": "Sections 4 to 6",
+        "context": "Sections 4 to 6 come into force on a date appointed by the Governor-General by Order in Council.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM4059015",
+            "path": "4",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "file": "act_public_2011_94_en_2013-07-01.xml",
+            "root": "DLM4059011",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM5315105",
+                "text": "Section 4: expired, on 1 July 2013, by section 6."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 13,
+      "key": "expired-target#DLM314622#2115",
+      "file": "act_public_1993_95_en_2026-11-02.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "body:173",
+        "target_id": "DLM317147",
+        "ref_index": 2115
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 2115,
+        "source": {
+          "tag": "intref",
+          "id": "DLM857200",
+          "path": "173",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM317147",
+        "text": "Schedule 7",
+        "context": "Every regulation specified in Schedule 7 made under an enactment repealed by section 167(1) that is in force at the close of 30 June 1993 shall, so far as it is not inconsistent with this Act, be deemed to have been lawfully made by the Governor-General in Council under this Act and shall continue in force until it is revoked by regulation made under this Act or until the expiry of 2 years after that day whichever is the earlier, and shall then expire.",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "DLM317147",
+            "path": "",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "spent",
+            "file": "act_public_1993_95_en_2026-11-02.xml",
+            "root": "DLM314622",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM3470252",
+                "text": "Schedule 7: spent, on 29 July 1998, pursuant to section 136(c) of the Biosecurity Amendment Act 1997 (1997 No 89)."
+              }
+            ]
+          }
+        ],
+        "reading": "The clause amends, commences, ends or explicitly preserves earlier text."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 14,
+      "key": "expired-target#DLM381221#1255",
+      "file": "act_public_1996_30_en_2026-10-09.xml",
+      "type": "expired-target",
+      "where": {
+        "site": "body:96F/a",
+        "target_id": "DLM385162",
+        "ref_index": 1255
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1255,
+        "source": {
+          "tag": "intref",
+          "id": "DLM917830",
+          "path": "96F/a",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM385162",
+        "text": "Parts 11 to 15",
+        "context": "Parts 11 to 15 do not apply to that hazardous substance on and from the date on which the group standard comes into force; and",
+        "targets": [
+          {
+            "tag": "part",
+            "id": "DLM385162",
+            "path": "",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "file": "act_public_1996_30_en_2026-10-09.xml",
+            "root": "DLM381221",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM385163",
+                "text": "Part 11: expired, on 2 July 2006, by section 152(1)(b)."
+              }
+            ]
+          }
+        ],
+        "reading": "No instruction or dated historical use of this inactive target established."
+      }
+    },
+    {
+      "sample": 2,
+      "number": 15,
+      "key": "duplicate-label#DLM1093338#body#24/2#,",
+      "file": "act_public_2007_113_en_2008-01-11.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "24/2",
+        "ctx": "body"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "24/2",
+            "status": "live",
+            "scope": "host",
+            "opening": "2Section 224(1)(b) is amended by omitting $3,000 and substituting"
+          },
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "24/2",
+            "status": "live",
+            "scope": "host",
+            "opening": "2Nothing in this section applies in relation to a corrupt practic"
+          }
+        ],
+        "pattern": "live",
+        "sibling_labels": [
+          "1",
+          "2",
+          "3",
+          "2"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 16,
+      "key": "duplicate-label#DLM144405#body#22/2#,",
+      "file": "act_public_1908_81_en_2025-03-30.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "22/2",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "22/2",
+            "status": "live",
+            "scope": "host",
+            "opening": "2Regulations under this section are secondary legislation (see Pa"
+          },
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "22/2",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed",
+            "opening": "2"
+          }
+        ],
+        "pattern": "reused-after-repeal",
+        "sibling_labels": [
+          "1",
+          "2",
+          "2"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 17,
+      "key": "duplicate-label#DLM394191#body#369L/3#,",
+      "file": "act_public_1996_88_en_2026-10-01.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "369L/3",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "369L/3",
+            "status": "live",
+            "scope": "host",
+            "opening": "3An order under this section is secondary legislation (see Part 3"
+          },
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "369L/3",
+            "status": "expired",
+            "scope": "host",
+            "deletion-status": "expired",
+            "opening": "3"
+          }
+        ],
+        "pattern": "reused-after-repeal",
+        "sibling_labels": [
+          "1",
+          "2",
+          "3",
+          "3"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 18,
+      "key": "duplicate-label#DLM338760#body#23#,",
+      "file": "act_public_2005_28_en_2025-04-05.xml",
+      "type": "duplicate-label",
+      "where": {
+        "ids": [
+          "",
+          ""
+        ],
+        "path": "23",
+        "ctx": "body"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "23",
+            "status": "live",
+            "scope": "host",
+            "opening": "23I Maketū, i te marama o Āperira o te tau 1864, ka ngana te ope "
+          },
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "23",
+            "status": "live",
+            "scope": "host",
+            "opening": "23The Tai Rawhiti force made a second attempt to break through at"
+          }
+        ],
+        "pattern": "parallel-text",
+        "sibling_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 19,
+      "key": "shared-id#DLM1185088",
+      "file": "act_public_2008_2_en_2008-03-13.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM1185088",
+        "instruments": [
+          "DLM1185002",
+          "DLM1512300"
+        ]
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "ird.aids",
+            "id": "DLM1185088",
+            "path": "HG 9",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": false,
+            "opening": "amountdeductiondisposeentering partnerexcluded incomeexiting partnerin"
+          },
+          {
+            "tag": "ird.aids",
+            "id": "DLM1185088",
+            "path": "19/1/HG 9",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "act_public_2008_2_en_2008-03-13.xml",
+            "root": "DLM1185002",
+            "addressable": false,
+            "opening": "deductiondisposalentering partnerexcluded incomeincome tax liabilitypa"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 20,
+      "key": "shared-id#DLM1213404",
+      "file": "secondary-legislation_pco-drafted_2009_144_en_2024-07-01.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM1213404",
+        "instruments": [
+          "DLM2055711",
+          "DLM999800"
+        ]
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "eqn",
+            "id": "DLM1213404",
+            "path": "31/2",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2008_89_en_2026-11-02.xml",
+            "root": "DLM999800",
+            "addressable": false,
+            "opening": "territorial authority’s share = [(levy collected − levy refunded) ÷ 2]"
+          },
+          {
+            "tag": "eqn",
+            "id": "DLM1213404",
+            "path": "38/3",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2009_144_en_2024-07-01.xml",
+            "root": "DLM2055711",
+            "addressable": false,
+            "opening": "The following table is small in size and contains a formula.quarterly "
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 21,
+      "key": "shared-id#DLM2486551",
+      "file": "secondary-legislation_pco-drafted_2009_334_en_2009-10-27.xml",
+      "type": "shared-id",
+      "where": {
+        "id": "DLM2486551",
+        "instruments": [
+          "DLM2486529",
+          "DLM6959800"
+        ]
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "copies": [
+          {
+            "tag": "table",
+            "id": "DLM2486551",
+            "path": "9/3",
+            "status": "live",
+            "scope": "excluded",
+            "block": "amend",
+            "file": "secondary-legislation_pco-drafted_2009_334_en_2009-10-27.xml",
+            "root": "DLM2486529",
+            "addressable": false,
+            "opening": "“*Select one.”"
+          },
+          {
+            "tag": "table",
+            "id": "DLM2486551",
+            "path": "3",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+            "root": "DLM6959800",
+            "addressable": false,
+            "opening": "*Select one."
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 22,
+      "key": "amendment-chain#LMS1556929#after-version#LMS1556938#body:2#LMS1563311###",
+      "file": "act_public_2025_77_en_2025-12-16B.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "LMS1556938",
+        "note_id": "LMS1563311",
+        "holder_path": "body:2"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "LMS1556938",
+          "path": "2",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2025-12-16",
+        "note": "LMS1563311",
+        "wording": "Section 2: editorial change made by the PCO, on 24 December 2025, under sections 86(1) and 87(m) of the Legislation Act 2019 (2019 No 58).",
+        "dates": [
+          "2025-12-24"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 23,
+      "key": "amendment-chain#DLM246253#deleted-unrecorded#DLM246609#body:45####",
+      "file": "act_public_1947_60_en_2007-09-03.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM246609",
+        "note_id": null,
+        "holder_path": "body:45"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM246609",
+          "path": "45",
+          "status": "repealed",
+          "scope": "host",
+          "deletion-status": "repealed"
+        },
+        "as_at": "2007-09-03",
+        "notes_in_file": 9,
+        "addressed": [],
+        "note_subjects": [
+          "Section 30 was repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No",
+          "In subsection (2) a reference to the Rating Act 1967 was substituted, as from 1 April 1968, for",
+          "In subsection (4) references to the Local Authorities Act 1956 and sections 34 to 38 of that Ac",
+          "Section 35 was repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No",
+          "Section 44 was amended, as from 1 January 2004, by section 48(1) Supreme Court Act 2003 (2003 N",
+          "Section 52 was repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No",
+          "In subsection (2) a reference to the Rating Act 1967 was substituted, as from 1 April 1968, for",
+          "In subsection (4) references to the Local Authorities Act 1956 and sections 34 to 38 of that Ac",
+          "Section 57 was repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 24,
+      "key": "amendment-chain#LMS965256#after-version#LMS965405#body:77#LMS1008605###",
+      "file": "act_public_2024_40_en_2024-09-30B.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "LMS965405",
+        "note_id": "LMS1008605",
+        "holder_path": "body:77"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "LMS965405",
+          "path": "77",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2024-09-30",
+        "note": "LMS1008605",
+        "wording": "Section 77: editorial change made by the PCO, on 21 November 2024, under sections 86(1) and 87(l)(iii) of the Legislation Act 2019 (2019 No 58).",
+        "dates": [
+          "2024-11-21"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 25,
+      "key": "amendment-chain#LMS797516#after-version#LMS797537#body:2#LMS1563308###",
+      "file": "act_public_2025_61_en_2025-11-12B.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "LMS797537",
+        "note_id": "LMS1563308",
+        "holder_path": "body:2"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "LMS797537",
+          "path": "2",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2025-11-12",
+        "note": "LMS1563308",
+        "wording": "Section 2: editorial change made by the PCO, on 24 December 2025, under sections 86(1) and 87(m) of the Legislation Act 2019 (2019 No 58).",
+        "dates": [
+          "2025-12-24"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 26,
+      "key": "amendment-chain#LMS1014274#after-version#LMS1025584#body:19#LMS1551038###",
+      "file": "act_public_2025_25_en_2025-05-21B.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "LMS1025584",
+        "note_id": "LMS1551038",
+        "holder_path": "body:19"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "LMS1025584",
+          "path": "19",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2025-05-21",
+        "note": "LMS1551038",
+        "wording": "Section 19: editorial change made by the PCO, on 20 November 2025, under sections 86(1) and 87(l)(iii) of the Legislation Act 2019 (2019 No 58).",
+        "dates": [
+          "2025-11-20"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 27,
+      "key": "amendment-chain#DLM181593#commencement#DLM183999#body:349A#DLM184207###",
+      "file": "act_public_1915_40_en_2021-10-28.xml",
+      "type": "amendment-chain",
+      "where": {
+        "holder_id": "DLM183999",
+        "note_id": "DLM184207",
+        "holder_path": "body:349A"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "holder": {
+          "tag": "prov",
+          "id": "DLM183999",
+          "path": "349A",
+          "status": "live",
+          "scope": "host"
+        },
+        "as_at": "2021-10-28",
+        "note": "DLM184207",
+        "wording": "In subsection (2)(f) the words in double square brackets have been substituted for the words to sections 31 and 38 of the Mental Health Act 1911 pursuant to section 5(2) and (3) of the Criminal Justice Amendment Act 1969.",
+        "dates": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 28,
+      "key": "amendment-link#DLM347443#35",
+      "file": "act_public_1994_165_en_2025-11-27.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:13",
+        "target_id": "LMS757517",
+        "ref_index": 35
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 35,
+        "source": {
+          "tag": "amending-provision",
+          "id": "LMS976669",
+          "path": "13",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "LMS757517",
+        "text": "section 35",
+        "context": "Section 13(2): inserted, on 5 July 2024, by section 35 of the Charities Amendment Act 2023 (2024 No 34).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS757517",
+            "path": "35",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2023_34_en_2023-07-05.xml",
+            "root": "LMS757416",
+            "addressable": true
+          }
+        ],
+        "note": "LMS976651",
+        "title": "Charities Amendment Act 2023",
+        "manifest": [
+          {
+            "work": "act_public_2023_34",
+            "status": "in_force",
+            "loaded": true
+          }
+        ],
+        "annual": "(2024 No 34)",
+        "owner_work": "act_public_2023_34",
+        "owner_title": "Charities Amendment Act 2023"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 29,
+      "key": "amendment-link#DLM294043#45",
+      "file": "secondary-legislation_pco-drafted_2004_365_en_2020-07-01.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:16A",
+        "target_id": "DLM3601228",
+        "ref_index": 45
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 45,
+        "source": {
+          "tag": "amending-provision",
+          "id": "DLM4024033",
+          "path": "16A",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM3601228",
+        "text": "regulation 7",
+        "context": "Regulation 16A: inserted, on 15 September 2011, by regulation 7 of the Gambling (Class 4 Net Proceeds) Amendment Regulations 2011 (SR 2011/277).",
+        "targets": [],
+        "note": "DLM4024022",
+        "title": "Gambling (Class 4 Net Proceeds) Amendment Regulations 2011",
+        "manifest": [
+          {
+            "work": "secondary-legislation_pco-drafted_2011_277",
+            "status": "in_force",
+            "loaded": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 30,
+      "key": "amendment-link#DLM1452900#32",
+      "file": "secondary-legislation_pco-drafted_2008_253_en_2023-04-01.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:4",
+        "target_id": "LMS777141",
+        "ref_index": 32
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 32,
+        "source": {
+          "tag": "amending-provision",
+          "id": "LMS831011",
+          "path": "4",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "LMS777141",
+        "text": "regulation 5",
+        "context": "Regulation 4(1) rules paragraph (e): inserted, on 1 April 2023, by regulation 5 of the Gas Governance (Compliance) Amendment Regulations 2022 (SL 2023/289).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS777141",
+            "path": "5",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2022_289_en_2022-11-14.xml",
+            "root": "LMS777133",
+            "addressable": true
+          }
+        ],
+        "note": "LMS831009",
+        "title": "Gas Governance (Compliance) Amendment Regulations 2022",
+        "manifest": [
+          {
+            "work": "secondary-legislation_pco-drafted_2022_289",
+            "status": "in_force",
+            "loaded": true
+          }
+        ],
+        "annual": "(SL 2023/289)",
+        "owner_work": "secondary-legislation_pco-drafted_2022_289",
+        "owner_title": "Gas Governance (Compliance) Amendment Regulations 2022"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 31,
+      "key": "amendment-link#DLM35097#28",
+      "file": "act_public_1979_136_en_1998-10-22.xml",
+      "type": "amendment-link",
+      "where": {
+        "site": "body:21",
+        "target_id": "DLM373324",
+        "ref_index": 28
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 28,
+        "source": {
+          "tag": "amending-provision",
+          "id": null,
+          "path": "21",
+          "status": "live",
+          "scope": "excluded",
+          "block": "notes"
+        },
+        "href": "DLM373324",
+        "text": "section 34(1)",
+        "context": "Section 21(7): amended, on 24 April 1996, by section 34(1) of Te Runanga o Ngai Tahu Act 1996 (1996 No 1 (P)).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM373324",
+            "path": "34",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1996_1_en_2025-11-27.xml",
+            "root": "DLM372884",
+            "addressable": true
+          }
+        ],
+        "note": "DLM4107043",
+        "title": "Te Runanga o Ngai Tahu Act 1996",
+        "manifest": [],
+        "annual": "(1996 No 1 (P))",
+        "owner_work": "act_public_1996_1",
+        "owner_title": "Conservation Amendment Act 1996"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 32,
+      "key": "parity#DLM6055201#2#headings#number restart#DLM6055226#/",
+      "file": "act_public_2015_75_en_2022-04-12B.xml",
+      "type": "parity",
+      "where": {
+        "site": "DLM6055226",
+        "path": "/",
+        "pair": 2,
+        "category": "headings"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "DLM6055226",
+          "path": "9",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Apology",
+        "first": [],
+        "second": [
+          {
+            "tag": "subprov.crosshead",
+            "text": "Whakapāhatanga a te Karauna mō Te Kawerau ā Maki"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 33,
+      "key": "parity#DLM6055801#3#headings#number restart#DLM6055893#/",
+      "file": "act_public_2015_76_en_2022-04-12.xml",
+      "type": "parity",
+      "where": {
+        "site": "DLM6055893",
+        "path": "/",
+        "pair": 3,
+        "category": "headings"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "DLM6055893",
+          "path": "10",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Apology",
+        "first": [
+          {
+            "tag": "subprov",
+            "text": "To nga uri o Ngāti Kuri, to the ancestors, those here today, and those who are yet to come"
+          }
+        ],
+        "second": [
+          {
+            "tag": "subprov.crosshead",
+            "text": "Te Whakapāha ā Te Karauna"
+          },
+          {
+            "tag": "subprov",
+            "text": "Ki ngā uri ō Ngāti Kuri, ki ngā mātua tūpuna, ki a koutou kei konei i tēnei rā, ki ērā kāo"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 34,
+      "key": "parity#DLM6577202#1#headings#number restart#DLM6577214#/",
+      "file": "act_public_2015_79_en_2022-04-12.xml",
+      "type": "parity",
+      "where": {
+        "site": "DLM6577214",
+        "path": "/",
+        "pair": 1,
+        "category": "headings"
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "DLM6577214",
+          "path": "8",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Summary of historical account",
+        "first": [],
+        "second": [
+          {
+            "tag": "subprov.crosshead",
+            "text": "Whakarāpototanga ā-hītori"
+          }
+        ],
+        "empty": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 35,
+      "key": "parity#LMS379245#2#label sequence#language headings#LMS379259#None",
+      "file": "act_public_2024_15_en_2024-06-04B.xml",
+      "type": "parity",
+      "where": {
+        "site": "LMS379259",
+        "path": null,
+        "pair": 2,
+        "category": "label sequence"
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "site": {
+          "tag": "prov",
+          "id": "LMS379259",
+          "path": "9",
+          "status": "live",
+          "scope": "host"
+        },
+        "heading": "Acknowledgements",
+        "mi": {
+          "4": {
+            "opening": "4Ka whakaae te Karauna; nāna i tuku hē wōna ope tauā ki te kōkiri whak",
+            "xml_lang": "mi-NZ",
+            "paragraphs": []
+          },
+          "5": {
+            "opening": "5Ka whakaae anō te Karauna i mate tangata, i mate whenua a Te Whakatōh",
+            "xml_lang": "mi-NZ",
+            "paragraphs": [
+              "a",
+              "b"
+            ]
+          },
+          "6": {
+            "opening": "6Ka whakaae te Karauna nā ngā mahi whānako me ngā mahi whakatakakino i",
+            "xml_lang": "mi-NZ",
+            "paragraphs": []
+          },
+          "7": {
+            "opening": "7Ka whakaae te Karauna nā ngā ope tauā o te Karauna i—akōhuru a Tio Te",
+            "xml_lang": "mi-NZ",
+            "paragraphs": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        },
+        "en": {
+          "4": {
+            "opening": "4The Crown acknowledges that it sent forces to attack Ōpōtiki in Septe",
+            "xml_lang": null,
+            "paragraphs": []
+          },
+          "5": {
+            "opening": "5The Crown further acknowledges that Whakatōhea suffered a loss of lif",
+            "xml_lang": "mi-NZ",
+            "paragraphs": [
+              "a",
+              "b"
+            ]
+          },
+          "6": {
+            "opening": "6The Crown acknowledges that a combination of extensive looting and de",
+            "xml_lang": null,
+            "paragraphs": []
+          },
+          "7": {
+            "opening": "7The Crown acknowledges that—aCrown forces—ikilled Tio Te Kāhika despi",
+            "xml_lang": null,
+            "paragraphs": [
+              "a",
+              "i",
+              "ii",
+              "iii",
+              "b"
+            ]
+          }
+        },
+        "reason_correction": "The English run contains (5), tagged mi-NZ. The two (7) structures differ.",
+        "xml": "<subprov xml:lang=\"mi-NZ\"><label denominator=\"yes\">5</label><para><text>The Crown further acknowledges that Whakatōhea"
+      }
+    },
+    {
+      "sample": 2,
+      "number": 36,
+      "key": "defined-term#DLM1512300#6076",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:CZ 13",
+        "target_id": "DLM1522892",
+        "ref_index": 6076
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 6076,
+        "source": {
+          "tag": "term",
+          "id": "DLM1529644",
+          "path": "CZ 13",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1522892",
+        "text": "unit trust",
+        "context": "unit trust",
+        "targets": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 37,
+      "key": "defined-term#DLM1512300#34155",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:IT 1",
+        "target_id": "DLM4593554",
+        "ref_index": 34155
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 34155,
+        "source": {
+          "tag": "term",
+          "id": "DLM6112047",
+          "path": "IT 1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM4593554",
+        "text": "policyholder net loss",
+        "context": "policyholder net loss",
+        "targets": [
+          {
+            "tag": "def-term",
+            "id": "DLM4593554",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": false
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 38,
+      "key": "defined-term#DLM1512300#4024",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:CW 16E",
+        "target_id": "DLM6442269",
+        "ref_index": 4024
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 4024,
+        "source": {
+          "tag": "term",
+          "id": "DLM6444339",
+          "path": "CW 16E",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6442269",
+        "text": "out-of-town secondment",
+        "context": "out-of-town secondment",
+        "targets": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 39,
+      "key": "defined-term#DLM1512300#34096",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:IS 2",
+        "target_id": "DLM1521924",
+        "ref_index": 34096
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 34096,
+        "source": {
+          "tag": "term",
+          "id": "DLM1544731",
+          "path": "IS 2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1521924",
+        "text": "mining permit area",
+        "context": "mining permit area",
+        "targets": [
+          {
+            "tag": "def-term",
+            "id": "DLM1521924",
+            "path": "YA 1",
+            "status": "repealed",
+            "scope": "host",
+            "file": "act_public_2007_97_en_2026-09-04.xml",
+            "root": "DLM1512300",
+            "addressable": false
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 40,
+      "key": "defined-term#DLM1512300#52605",
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "type": "defined-term",
+      "where": {
+        "site": "body:YC 12",
+        "target_id": "DLM1522892",
+        "ref_index": 52605
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 52605,
+        "source": {
+          "tag": "term",
+          "id": "DLM1559210",
+          "path": "YC 12",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1522892",
+        "text": "unit trust",
+        "context": "unit trust",
+        "targets": []
+      }
+    },
+    {
+      "sample": 2,
+      "number": 41,
+      "key": "type-mismatch#DLM211511#1637",
+      "file": "act_public_2003_52_en_2026-07-01B.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "sch1AA:3/2/f",
+        "target_id": "DLM6501318",
+        "ref_index": 1637
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 1637,
+        "source": {
+          "tag": "extref",
+          "id": "DLM6504218",
+          "path": "3/2/f",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6501318",
+        "text": "section 9C(2)",
+        "context": "the lender responsibility principles (see section 9C(2) of the principal Act, as inserted by section 9 of the 2014 Act) apply only to the following:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM6501318",
+            "path": "9C",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2003_52_en_2026-07-01B.xml",
+            "root": "DLM211511",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS352557",
+                "text": "Section 9C(3)(b)(i): replaced, on 1 June 2020, by section 10(2) of the Credit Contracts Legislation Amendment Act 2019 (2019 No 81)."
+              },
+              {
+                "id": "LMS626444",
+                "text": "Section 9C(7): repealed, on 1 December 2021, by section 10(7) of the Credit Contracts Legislation Amendment Act 2019 (2019 No 81)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 42,
+      "key": "type-mismatch#DLM7396610#154",
+      "file": "act_public_2019_3_en_2024-02-22.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:61",
+        "target_id": "LMS89910",
+        "ref_index": 154
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 154,
+        "source": {
+          "tag": "extref",
+          "id": "LMS165428",
+          "path": "61",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "LMS89910",
+        "text": "section 39(1)",
+        "context": "In section 39(1), after social work, insert , including if the Board receives information that reflects adversely on the social worker’s competence, for example, a report under section 38B.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "LMS89910",
+            "path": "39",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2019_3_en_2024-02-22.xml",
+            "root": "DLM7396610",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 43,
+      "key": "type-mismatch#DLM1454720#61",
+      "file": "secondary-legislation_pco-drafted_2008_238_en_2022-06-23.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:44/3",
+        "target_id": "DLM1454704",
+        "ref_index": 61
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 61,
+        "source": {
+          "tag": "extref",
+          "id": "DLM1454941",
+          "path": "44/3",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1454704",
+        "text": "rule 43(1)(b)",
+        "context": "However, if rule 43(1)(b) applies and the appellant or respondent is not represented by a lawyer or person allowed to appear on his or her behalf under subclause (1)(b) of this rule, the appellant or respondent may make submissions to the court in writing.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1454704",
+            "path": "43",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2008_238_en_2022-06-23.xml",
+            "root": "DLM1454720",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 44,
+      "key": "type-mismatch#DLM391105#22",
+      "file": "act_public_2006_61_en_2022-04-12.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "body:7/7/d/ii",
+        "target_id": "DLM435834",
+        "ref_index": 22
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 22,
+        "source": {
+          "tag": "leg-title",
+          "id": "DLM808606",
+          "path": "7/7/d/ii",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM435834",
+        "text": "Treaty of Waitangi (te Tiriti o Waitangi)",
+        "context": "were in breach of the Treaty of Waitangi (te Tiriti o Waitangi) and its principles.",
+        "targets": [
+          {
+            "tag": "schedule",
+            "id": "DLM435834",
+            "path": "",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1975_114_en_2026-09-12.xml",
+            "root": "DLM435367",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 45,
+      "key": "type-mismatch#DLM6623700#173",
+      "file": "act_public_2016_104_en_2016-12-16.xml",
+      "type": "type-mismatch",
+      "where": {
+        "site": "sch1#empowering-prov",
+        "target_id": "DLM6623768",
+        "ref_index": 173
+      },
+      "astra": "true",
+      "claude": "true",
+      "agree": true,
+      "evidence": {
+        "ref_index": 173,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6623768",
+        "text": "s 19",
+        "context": "s 19",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM6623768",
+            "path": "19",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2016_104_en_2016-12-16.xml",
+            "root": "DLM6623700",
+            "addressable": true
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 46,
+      "key": "subdivision#LMS1009407#29#(1)(d)#0",
+      "file": "act_public_2026_7_en_2026-03-16B.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:5/1",
+        "target_id": "DLM7298132",
+        "ref_index": 29
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 29,
+        "source": {
+          "tag": "extref",
+          "id": "LMS1580732",
+          "path": "5/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM7298132",
+        "text": "section 4(1)(d)",
+        "context": "Repeal section 4(1)(d).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM7298132",
+            "path": "4",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2019_58_en_2026-11-18.xml",
+            "root": "DLM7298104",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1581503",
+                "text": "Section 4(1)(d): repealed, on 17 March 2026, by section 5(1) of the Legislation Amendment Act 2026 (2026 No 7)."
+              },
+              {
+                "id": "LMS1696393",
+                "text": "Section 4(3): replaced, on 2 November 2026, by section 5(2) of the Legislation Amendment Act 2026 (2026 No 7)."
+              }
+            ]
+          }
+        ],
+        "designation": "(1)(d)",
+        "members": [
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "4/1/d",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 47,
+      "key": "subdivision#DLM5708801#7#(b)#0",
+      "file": "act_public_2015_93_en_2015-10-22.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:9/1",
+        "target_id": "DLM115416",
+        "ref_index": 7
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 7,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "9/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM115416",
+        "text": "clause 39(b)",
+        "context": "In Schedule 3, after clause 39(b), insert:",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM115416",
+            "path": "39",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_2001_84_en_2026-07-10.xml",
+            "root": "DLM113923",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS299122",
+                "text": "Schedule 3 clause 39: replaced, on 14 December 2019, by section 15 of the New Zealand Superannuation and Retirement Income Amendment Act 2019 (2019 No 77)."
+              }
+            ]
+          }
+        ],
+        "designation": "(b)",
+        "members": [],
+        "first_level": [
+          "1",
+          "2"
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 48,
+      "key": "subdivision#DLM3317300#31#(2)#0",
+      "file": "secondary-legislation_pco-drafted_2010_382_en_2010-10-26.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:18/2",
+        "target_id": "DLM3148142",
+        "ref_index": 31
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 31,
+        "source": {
+          "tag": "extref",
+          "id": null,
+          "path": "18/2",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM3148142",
+        "text": "Regulation 19(2)",
+        "context": "Regulation 19(2) is revoked.",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM3148142",
+            "path": "19",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2010_241_en_2026-10-20.xml",
+            "root": "DLM3148100",
+            "addressable": true,
+            "history": [
+              {
+                "id": "DLM3465263",
+                "text": "Regulation 19(2): revoked, at 2 am on 29 November 2010, by regulation 18(2) of the Immigration (Visa, Entry Permission, and Related Matters) Amendment Regulations 2010 (SR 201"
+              }
+            ]
+          }
+        ],
+        "designation": "(2)",
+        "members": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "19/2",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "revoked"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 49,
+      "key": "subdivision#LMS543945#760#(a)#0",
+      "file": "act_public_2022_10_en_2025-03-31B.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:242/1",
+        "target_id": "DLM6803479",
+        "ref_index": 760
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 760,
+        "source": {
+          "tag": "extref",
+          "id": "LMS670434",
+          "path": "242/1",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM6803479",
+        "text": "section 180D(a) and (b)",
+        "context": "Repeal section 180D(a) and (b).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM6803479",
+            "path": "180D",
+            "status": "live",
+            "scope": "host",
+            "file": "act_public_1991_142_en_2026-03-31.xml",
+            "root": "DLM253150",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS672319",
+                "text": "Section 180D(a): repealed (with effect on 1 April 2021), on 30 March 2022, by section 242(1) of the Taxation (Annual Rates for 2021–22, GST, and Remedial Matters) Act 2022 (20"
+              },
+              {
+                "id": "LMS672320",
+                "text": "Section 180D(b): repealed (with effect on 1 April 2021), on 30 March 2022, by section 242(1) of the Taxation (Annual Rates for 2021–22, GST, and Remedial Matters) Act 2022 (20"
+              }
+            ]
+          }
+        ],
+        "designation": "(a)",
+        "members": [
+          {
+            "tag": "label-para",
+            "id": null,
+            "path": "180D/a",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "repealed"
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "number": 50,
+      "key": "subdivision#LMS1583354#4#(2)#0",
+      "file": "secondary-legislation_pco-drafted_2026_70_en_2026-04-07B.xml",
+      "type": "subdivision",
+      "where": {
+        "site": "body:4",
+        "target_id": "DLM1471807",
+        "ref_index": 4
+      },
+      "astra": "deliberate",
+      "claude": "deliberate",
+      "agree": true,
+      "evidence": {
+        "ref_index": 4,
+        "source": {
+          "tag": "extref",
+          "id": "LMS1583371",
+          "path": "4",
+          "status": "live",
+          "scope": "host"
+        },
+        "href": "DLM1471807",
+        "text": "regulation 14(2)",
+        "context": "Revoke regulation 14(2).",
+        "targets": [
+          {
+            "tag": "prov",
+            "id": "DLM1471807",
+            "path": "14",
+            "status": "live",
+            "scope": "host",
+            "file": "secondary-legislation_pco-drafted_2008_262_en_2026-05-07.xml",
+            "root": "DLM1471563",
+            "addressable": true,
+            "history": [
+              {
+                "id": "LMS1603430",
+                "text": "Clause 14(2): revoked, on 7 May 2026, by clause 4 of the United Nations Sanctions (Lebanon) Amendment Regulations 2026 (SL 2026/70)."
+              }
+            ]
+          }
+        ],
+        "designation": "(2)",
+        "members": [
+          {
+            "tag": "subprov",
+            "id": null,
+            "path": "14/2",
+            "status": "repealed",
+            "scope": "host",
+            "deletion-status": "revoked"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -165,3 +165,12 @@ For the direct comparison, please preserve direct language markers separately fr
 ## ASTRA8 · Duplicate group positions
 
 Please include one-based XML element positions alongside member IDs in future `dup_corpus` output. Empty IDs in live groups prevent a full ID join. Astra's [existing position mapping](REVIEW-CLAUDE-15e0550.md) includes the positions for all 45 groups without a counterpart.
+
+## B12 · Second-reader corrections at d8a75be
+
+Please correct the reason for sample 2 row 35 in the verdict data, scored
+output and FINDINGS-SAMPLE.md. The English text has subsection (5) with
+`xml:lang="mi-NZ"`. The different structures in (7) support the finding.
+Please also record the [second opinion on sample 1 row 9](SECOND-READER.md)
+and update PR open item 7 with the 99/100 exact agreement. Retain both
+original draws and the first reader's verdicts for reproducibility.
