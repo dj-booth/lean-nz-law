@@ -50,7 +50,8 @@ class HygieneTests(unittest.TestCase):
         from verify.scale import corpus_reports
         with tempfile.TemporaryDirectory() as folder:
             files = {"scale.json", "review-claude-bad.json", "stale.json"}
-            for name in files | {"review-claude-bb6f038.json"}:
+            for name in files | {"review-claude-bb6f038.json", "b12-crosscheck.json",
+                                 "second-reader-sample.json"}:
                 (Path(folder) / name).touch()
             self.assertEqual(corpus_reports(Path(folder)), files)
 

@@ -25,7 +25,7 @@ PCO = re.compile(r"(?:DLM|LMS)[1-9][0-9]*")
 METRICS = ("cross_references", "live_sites", "dangling", "expired", "repealed",
            "unverified", "type_mismatch")
 DEFAULT_REVISION = "6094348"
-MATCH_SECTION_STATUS = {DEFAULT_REVISION: False, "73b17bf": True}
+MATCH_SECTION_STATUS = {DEFAULT_REVISION: False, "73b17bf": True, "d8a75be": True}
 
 
 def documents(source):
@@ -202,7 +202,7 @@ def main():
     ap.add_argument("--corpus", type=Path, help="also resolve missing fields separately from the source XML")
     ap.add_argument("--revision", choices=MATCH_SECTION_STATUS, default=DEFAULT_REVISION,
                     help="duplicate rule with --corpus (default %(default)s). "
-                         "73b17bf also requires matching section container status")
+                         "73b17bf and d8a75be also require matching section container status")
     ap.add_argument("-o", "--out", type=Path)
     ap.add_argument("--expect", type=Path, help="compare the full deterministic result with a saved run")
     args = ap.parse_args()

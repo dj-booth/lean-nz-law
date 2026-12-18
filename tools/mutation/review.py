@@ -19,7 +19,7 @@ def provision(ident, label="1", attrs="", body=""):
     return f'<prov id="DLM{ident}" {attrs}><label>{label}</label>{body}</prov>'
 
 
-def scenario(pipeline, folder, loaded, unloaded):
+def scenario(pipeline, folder, loaded, unloaded, *, manifest=None):
     """Exercise ingestion, indexing and report writing in independent directories."""
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         root = Path(tmp)
@@ -29,9 +29,13 @@ def scenario(pipeline, folder, loaded, unloaded):
             (root / "all" / f"{i}.xml").write_text(doc)
             if i < len(loaded):
                 (root / "loaded" / f"{i}.xml").write_text(doc)
+        extra = []
+        if manifest is not None:
+            (root / "works.jsonl").write_text("".join(json.dumps(r) + "\n" for r in manifest))
+            extra = ["--manifest", "works.jsonl"]
         for script, args in [
             ("ingest", ["loaded", "--classification", "pco", "-o", "norm"]),
-            ("corpus_index", ["all", "-o", "index.gz"]),
+            ("corpus_index", ["all", "-o", "index.gz", *extra]),
             ("report", ["norm", "--corpus-index", "index.gz", "-o", "report"]),
         ]:
             subprocess.run([sys.executable, "-B", str(pipeline / "tools" / (script + ".py")), *args],
