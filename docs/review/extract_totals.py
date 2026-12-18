@@ -5,7 +5,9 @@ docs/EXTRACT-FORMAT.md ("Expected totals"), for any parser's extract.
   python3 docs/review/extract_totals.py SOURCE [-o OUT.json]
 
 SOURCE is a manifest.json, a directory of shards or one .jsonl[.gz] file. A
-field an extract does not carry is counted under "(absent)".
+field an extract does not carry is counted under "(absent)": a version 2
+extract has no instrument status, id scope or status, or citation titles
+(format version 3, queue 12).
 
 Structural checks only, not legal advice.
 """
@@ -56,11 +58,19 @@ def totals(source: Path) -> dict:
             files[f"root_lang {label_of(value(row, 'root_lang'))}"] += 1
             files[f"lang {label_of(value(row, 'lang'))}"] += 1
             files["work null" if value(row, "work") is None else "work set"] += 1
+            # Format version 3: the instrument's status (null if refused).
+            files[f"status {label_of(value(row, 'status'))}"] += 1
         elif kind == "id":
             ids["rows"] += 1
             ids[f"class {row.get('class')}"] += 1
             id_kinds[row.get("kind")] += 1
             distinct.add(row.get("id"))
+            # Format version 3: what a reference naming the id lands on.
+            scope, status = value(row, "scope"), value(row, "status")
+            ids[f"{row.get('class')} scope {scope}"] += 1
+            ids[f"{row.get('class')} status {status}"] += 1
+            if row.get("class") == "target" and scope is not ABSENT:
+                ids[f"target {scope} {status}"] += 1
         elif kind == "provision":
             host = "host" if row.get("host") else "non-host"
             provisions["rows"] += 1
@@ -99,6 +109,15 @@ def totals(source: Path) -> dict:
             if value(row, "site_id") is None:
                 refs["site_id null"] += 1
             refs[f"site_status {value(row, 'site_status')}"] += 1
+            # Format version 3: the leg-title hrefs of an extref's citation.
+            titles = value(row, "citation_titles")
+            if titles is ABSENT:
+                refs["citation_titles (absent)"] += 1
+            elif titles:
+                refs[f"with citation titles {row.get('kind')}"] += 1
+                refs["with one citation title" if len(titles) == 1 else "with several citation titles"] += 1
+                refs["citation titles"] += len(titles)
+                refs["citation titles empty"] += titles.count("")
         elif kind == "note":
             notes["rows"] += 1
             if value(row, "id") is not None:

@@ -1,8 +1,8 @@
 {
  "source": "manifest.json",
  "parser": "claude",
- "version": 2,
- "parser_revision": "sha256:932a13576f545b001201408d470fa82eb08f29bd09c80cc4b2d14ce0814db0b8",
+ "version": 3,
+ "parser_revision": "sha256:6cbdf8662a2cab4b938d2b06d60769c33169dc340db624229548f9ade1d798e1",
  "files": {
   "accepted": 8890,
   "files": 8890,
@@ -11,13 +11,37 @@
   "root regulation": 5898,
   "root_lang en-NZ": 7992,
   "root_lang null": 898,
+  "status in-force": 7789,
+  "status not-in-force": 1101,
   "work set": 8890
  },
  "ids": {
   "class non-target": 1051994,
   "class target": 419674,
   "distinct ids": 1471522,
-  "rows": 1471668
+  "non-target scope host": 508629,
+  "non-target scope non-host": 542769,
+  "non-target scope non-operative": 596,
+  "non-target status expired": 409,
+  "non-target status live": 1015694,
+  "non-target status not-in-force": 2,
+  "non-target status repealed": 35889,
+  "rows": 1471668,
+  "target host expired": 219,
+  "target host live": 337349,
+  "target host not-in-force": 1,
+  "target host repealed": 20954,
+  "target non-host live": 60483,
+  "target non-host repealed": 67,
+  "target non-operative live": 597,
+  "target non-operative repealed": 4,
+  "target scope host": 358523,
+  "target scope non-host": 60550,
+  "target scope non-operative": 601,
+  "target status expired": 219,
+  "target status live": 398429,
+  "target status not-in-force": 1,
+  "target status repealed": 21025
  },
  "id_rows_by_kind": {
   "prov": 253485,
@@ -114,6 +138,8 @@
   "rows": 1505119
  },
  "refs": {
+  "citation titles": 4136,
+  "citation titles empty": 0,
   "host": 478260,
   "host kind amending-provision": 127,
   "host kind atidlm:link": 40744,
@@ -154,7 +180,10 @@
   "site_status expired": 205,
   "site_status live": 802232,
   "site_status not-in-force": 1,
-  "site_status repealed": 20035
+  "site_status repealed": 20035,
+  "with citation titles extref": 4068,
+  "with one citation title": 4054,
+  "with several citation titles": 14
  },
  "notes": {
   "dates": 186902,

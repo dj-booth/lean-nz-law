@@ -1,11 +1,14 @@
-# Canonical extract format: `nzlaw-extract`, version 2
+# Canonical extract format: `nzlaw-extract`, version 3
 
 Two parsers read the same New Zealand legislation XML: Claude's
 (`tools/ingest.py`, then `tools/extract.py`) and Astra's independent reader.
 Each writes this format for the whole corpus, so the two readings can be
 compared row by row (`docs/review/compare_extracts.py`). The extract holds
 structure only: ids, element kinds, labels, statuses, languages and links. It
-holds no text of provisions.
+holds no text of provisions. Since version 3 it also holds what the report
+needs to know about the element a reference names, so the report's
+reference counts can be recounted from the extract alone, with no XML
+([Target facts and the recount](#target-facts-and-the-recount-version-3)).
 
 These are structural checks of published markup, not legal advice.
 
@@ -19,9 +22,17 @@ queue 06 addendum A6 asked to settle are in [Decisions](#decisions-queue-06-adde
 |---|---|---|
 | 1 | 3cecb4f (spec), 11eefe3 (Claude's extract) | the first version |
 | 2 | queue 06 addendum A6 item 4 | `non_operative` on `provision` and `ref` records; Claude's `host` leaves out non-operative matter |
+| 3 | queue 12 | the target facts: `status` on `file` records, `status` and `scope` on `id` records, `citation_titles` on `ref` records |
 
-The validator and the comparison read both versions; a record is checked
-against the version its header declares.
+The validator and the comparison read all three versions; a record is
+checked against the version its header declares. Each version only adds
+fields, and keeps every earlier field with the same value. So a version 3
+extract without the fields version 3 added is the version 2 extract of the
+same input, byte for byte, apart from the header's `version`:
+`tools/extract.py --format-version 2` writes that projection (and
+`--format-version 1` the version 1 one), for tools written to an earlier
+version. Astra's extract reader (`tools/verify/extract_report.py`) takes
+version 2 only.
 
 ## The stream
 
@@ -73,7 +84,7 @@ against the version its header declares.
 - `manifest.json` sits beside the shards:
 
   ```json
-  {"format": "nzlaw-extract-manifest", "version": 2, "parser": "claude",
+  {"format": "nzlaw-extract-manifest", "version": 3, "parser": "claude",
    "parser_revision": "sha256:...", "corpus_files": 8890, "rows": 0,
    "rows_by_type": {"file": 0, "header": 1, "id": 0, "lang": 0, "note": 0,
                     "provision": 0, "ref": 0},
@@ -88,6 +99,8 @@ against the version its header declares.
   manifest may be committed, and the extract is checked by regenerating it
   and comparing `jsonl_sha256` shard by shard
   (`tools/extract_check.py NEW/manifest.json --expect results/extract/manifest.json`).
+  The version 2 projection's manifest is committed beside it
+  (`results/extract/manifest-v2.json`), and is checked the same way.
 
 ## Records
 
@@ -101,7 +114,7 @@ of its type in its file, in document order. A file record's ordinal is 1.
 |---|---|
 | `type` | `"header"` |
 | `format` | `"nzlaw-extract"` |
-| `version` | `2` (`1` for an extract of the first version) |
+| `version` | `3` (`2` or `1` for an extract of an earlier version) |
 | `parser` | `"claude"` or `"astra"` |
 | `parser_revision` | identifies the code that wrote the extract. Claude writes `"sha256:"` and the hash of its extract code path (`tools/extract.py`, `tools/ingest.py`, and in `tools/nzlaw/` `__init__.py`, `cite.py`, `extract_format.py`, `ingest.py`, `parse_xml.py`; the `CODE` list in `tools/extract.py`). |
 | `corpus_files` | the number of `file` records |
@@ -119,6 +132,7 @@ The header has no `file` or `ordinal`.
 | `lang` | the root's effective language: `root_lang`, or `"en-NZ"` when the root has none; `null` if the file is not well-formed |
 | `accepted` | `true` if the parser read the file, `false` if it refused it |
 | `reasons` | `[]` for a read file. For a refused file, the parser's reason codes, each once, in the order the parser lists them. Claude's codes are `unseen-markup`, `unread-href`, `unseen-value`, `unclassified-link`, `not-well-formed` and `collision`. |
+| `status` | the instrument's status, read from its root: `repealed` if the root's `date.terminated` (the synthetic fixtures' `terminated`) is set and is neither empty nor `nulldate`; otherwise `not-in-force` if its `stage` is `not-in-force` or `prospective-consolidation`; otherwise `in-force`. `null` for a refused file. Version 3. |
 
 **A refused file has only its file record.** None of its ids, provisions,
 references, notes or language tags are in the extract, because the parser did
@@ -134,11 +148,24 @@ gives two rows.
 | `id` | the id |
 | `kind` | the element's kind |
 | `class` | `"target"` if the element is the root or of a target kind, otherwise `"non-target"` |
+| `status` | the status (see [Status](#status)) at the element itself, its own `deletion-status` included: what a reference that lands on the element finds. The root's is `live`; the instrument's own status is the file record's. Version 3. |
+| `scope` | `"host"`, `"non-operative"` or `"non-host"`: whether the element is the instrument's own operative text, is outside it only because it is in non-operative matter, or is in other non-host text (see [Host](#host) and [Target facts](#target-facts-and-the-recount-version-3)). Version 3. |
 
 The class does not depend on host status. A provision inside quoted text is
 still a target kind. The corpus id index has a third class, `unparsed`, for
 ids in refused files; it cannot occur here, because a refused file has no id
 rows.
+
+`scope` is decided as `host` and `non_operative` are for a provision: by
+the first non-host block met walking down from the root, a non-operative
+block giving way to any other non-host block inside it. One exception: an
+amendment schedule's groups (`schedule.amendments.group1` to `.group3`)
+are the instrument's own structure, though what they hold is amending text.
+A group's scope is read with amendment schedules and non-operative matter
+opening no block: `host` unless quoted, amending or other non-host text
+encloses it, and then `non-host`. A host reference may land on a target
+whose scope is `host` or `non-operative`, never on one whose scope is
+`non-host` (see [Non-operative matter](#non-operative-matter)).
 
 ### `provision`
 
@@ -176,6 +203,7 @@ One per reference element, in document order. **Reference elements** are:
 | `non_operative` | `true` if the reference is not the instrument's own only because it is in non-operative matter (see [Host](#host)); never `true` with `host`. Version 2. |
 | `site_id` | the id of the nearest enclosing element that is the root or of a target kind **and has an id**; `null` only if no enclosing element qualifies |
 | `site_status` | the status (see [Status](#status)) at the reference element itself |
+| `citation_titles` | for an `extref`: the `href` of each `leg-title` in the nearest enclosing `citation`, in document order, each once (`""` for a leg-title with no `href`). `[]` when no citation encloses it, when that citation's `jurisdiction` is other than `nz` (absent or empty counts as `nz`), or when it holds another citation; and `[]` for every other kind of reference. Version 3. |
 
 ### `note`
 
@@ -326,7 +354,139 @@ has a `deletion-status` attribute:
 Any other value of `deletion-status` makes Claude's parser refuse the file.
 
 A provision's `status` is the status at the provision element. A reference's
-`site_status` is the status at the reference element.
+`site_status` is the status at the reference element. An id row's `status`
+(version 3) is the status at its element, so a section inside a repealed
+Part is `repealed` though it carries no `deletion-status` of its own. The
+root's is `live`: the walk starts there, and the instrument's own status is
+the file record's `status`. No root in the corpus carries a
+`deletion-status` (3,003 roots carry a block attribute, all
+`in.amend="false"`).
+
+## Target facts and the recount (version 3)
+
+The report (`tools/report.py` with the corpus index; `nzlaw.faults`)
+decides each reference from facts about the element it names: whether a
+host reference may land there, the status the element has there, the
+instrument's status and, for an extref whose id is nowhere in the corpus,
+the instrument the citation around it names. Version 2 held such facts for
+provisions only. It had none for the other elements a reference may name
+(Parts, schedules, headings, forms, definitions, amendment groups,
+non-targets), no instrument status and no citation. A recount from a
+version 2 extract alone came out short unless it read the XML again: Astra's
+streaming recount (`docs/astra/EXTRACT-REPORT.md`, `docs/PILOT-claude.md`,
+queue 10 item 3) found 296 dangling references against the report's 342,
+91 to expired targets against 109, 7,708 to repealed targets against 8,582
+and 13,613 unverified against 13,608, and matched only with a pass over
+every XML file. Version 3 adds those facts and nothing else: `file.status`,
+`id.status`, `id.scope` and `ref.citation_titles`. They are what Astra's
+"Fields that would remove the XML dependency" asks for, apart from the
+numbering scope of a duplicate label, which the reference counts do not
+need.
+
+Corpus facts the fields rest on (a scan of all 8,890 XML files):
+
+- 17,234 amendment-schedule groups, none in non-operative matter, so no
+  group is both `host` by the group rule and inside non-operative matter.
+- No file holds two target elements with one id, and no element inside an
+  Arbortext link has an id.
+- No extref has a `document` attribute (the synthetic fixtures' way to
+  name an instrument; it is not in the extract).
+
+### The recount
+
+`tools/extract_recount.py SOURCE [-o OUT] [--expect-report REPORT]` reads a
+version 3 extract once, in stream order, one file at a time, and counts
+what the report counts for its reference findings. It reads no XML and no
+normalized JSON. Its rules (`tools/nzlaw/extract_recount.py`) are a second
+implementation of the report's, written from the extract's rows, and it
+imports none of the report's code; `tests/test_extract_recount.py` checks
+that the names and patterns it shares with the report are the report's own.
+
+- An `intref` lands on its own instrument's first target with that id whose
+  scope is `host` or `non-operative`. With none it is dangling; otherwise
+  that target's `status` decides whether it is a reference to a repealed or
+  an expired target.
+- A `term` link reads its own instrument's first target with the id, else
+  its first non-target with it. It is a fault unless that is a `def-term` or
+  `def-para` whose scope is not `non-host`, `live` or `not-in-force`.
+- An `extref` or an Act citation (`leg-title`) is resolved after the last
+  file, against every file. An empty `href` is dangling; a web address is
+  unverified. Otherwise the id decides: the one file holding a copy a host
+  reference may land on (copies in two or more files are a clash, and the
+  reference is unverified); with none, the first file in root-id order that
+  holds any copy. An id no file holds names its instrument only through the
+  citation around it: one `citation_titles` entry that is a read file's root
+  id makes the reference dangling (absent from the instrument it names). An
+  id with no copy and no such citation is dangling if it is not shaped like
+  a PCO id (`DLM` or `LMS` and digits), and unverified if it is. Then a
+  citation whose `href` is not its instrument's root id, or an extref into
+  its own instrument, is a type mismatch; the target's `status` gives a
+  repealed or expired target; the instrument's `status` gives a repealed
+  instrument.
+- Each reference is counted on every list it is on, by kind of reference and
+  by the status of its site, once in `references_with_findings`, and again
+  over live sites. References in non-operative matter are counted apart, as
+  if they were host text, as the report counts them.
+
+It writes, under the report's own names: `summary` (the counts of these
+lists, by kind and by site status, unverified references by reason, host
+clashes, and the same over live sites), `list_lengths` (the lists,
+`shared_ids` and `duplicate_ids`), `reference_counts` (references by kind:
+all, host, host from live sites, non-operative; and the cross-reference
+totals) and `non_operative.if_read_as_host.checks`. With
+`--expect-report` it puts its counts and the report's (a full
+`report.json`, or the committed `results/corpus/report-summary.json`, which
+has no non-operative section) in one shape, serializes both the same way and
+requires equal bytes. It measures its own peak memory and fails at 1 GiB
+(`--max-rss-mib`). Exit status: 0 when equal, 1 when the counts differ or
+the memory limit is reached, 2 when the extract cannot be recounted
+exactly.
+
+It mirrors the corpus report: every file of the extract loaded, a corpus
+index of the same files, PCO input. It refuses an extract of an earlier
+format version; one with a refused file, because the report's corpus index
+still reads a refused file's ids and the extract does not hold them; and
+one in which two read files share a root id (ingest refuses the second as
+a collision).
+
+What it does not reproduce: each row's reason below the list level (that
+needs the name of the block around a non-host target), designations below
+section level, amendment links and chains, duplicate labels, te reo parity,
+coverage warnings, and how many unverified references a history note names
+(that needs the history links). None of these is a fact about a reference's
+target.
+
+On the corpus, the recount of the version 3 extract equals the report byte
+for byte: against a full `report.json` written at this tree (4,252 bytes of
+counts: `summary`, `list_lengths`, `reference_counts` and `non_operative`)
+and against the committed `results/corpus/report-summary.json` (3,962
+bytes; the same less the non-operative section). It took 8.5 s at a peak
+of 0.39 GiB; the report takes 89 s at 2.53 GiB. Its output is
+`results/extract/recount.json`:
+
+| Count | Report | Recount, version 3 alone | Version 2 alone (Astra) |
+|---|---:|---:|---:|
+| dangling | 342 | 342 | 296 |
+| to an expired target | 109 | 109 | 91 |
+| to a repealed target | 8,582 | 8,582 | 7,708 |
+| to a repealed instrument | 0 | 0 | — |
+| type mismatch | 294 | 294 | 294 |
+| unverified external | 13,608 | 13,608 | 13,613 |
+| defined-term faults | 63 | 63 | — |
+| references with findings | 9,319 | 9,319 | — |
+| host cross-references (at live sites) | 414,195 (413,333) | 414,195 (413,333) | 414,195 (413,333) |
+
+```sh
+python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract
+python3 tools/extract_recount.py <scratch>/extract/manifest.json -o <scratch>/recount.json \
+    --expect-report results/corpus/report-summary.json
+```
+
+`tests/test_extract_recount.py` runs invented instruments through ingest,
+the report (with a corpus index) and the extract, one reference for each
+case above, and requires the recount to equal the report byte for byte; it
+also checks that `results/extract/recount.json` equals
+`results/corpus/report-summary.json` and names the committed extract.
 
 ## Checking an extract
 
@@ -340,10 +500,16 @@ and class: a provision's id is a target of its kind, a `ref_id` is an id of
 the reference's kind, a `site_id` is a target, a note's id is a
 `history-note` and its `provision_id` a `prov`, a `lang` id exists, a
 path ends in its own label, and no provision or reference is both `host` and
-`non_operative`. The fields are those of the version the header declares (1
-or 2). With a manifest it checks every shard's rows, size and uncompressed
-hash, and that the manifest's version is the header's. It exits 0 if nothing
-is wrong. `--allow-missing
+`non_operative`. The fields are those of the version the header declares (1,
+2 or 3). In version 3 it also checks that the target facts agree with the
+rows that describe the same element: a read file has an instrument status
+and a refused one has none; the root's id row is `host` and `live`; a
+provision's id row (a target of its kind) has the provision's status and
+the scope its `host` and `non_operative` give; the id row of a reference
+that has an id (a non-target of its kind) has the reference's site status
+and scope; and only an extref has citation titles. With a manifest it
+checks every shard's rows, size and uncompressed hash, and that the
+manifest's version is the header's. It exits 0 if nothing is wrong. `--allow-missing
 TYPE.FIELD` lets an extract written to the draft be checked for everything
 else. `--expect MANIFEST` also requires the extract's manifest to match a
 committed one: the same code revision, counts, and shards with the same
@@ -356,8 +522,10 @@ on purpose: it decides the bytes of an extract and is part of its
 example `tests/golden/extract/example.jsonl` is a hand-built extract of two
 invented files, one read and one refused, with every record type. It is
 written by `docs/review/make_extract_example.py`, whose docstring holds the
-invented XML the rows describe. `tests/test_extract.py` checks that the
-example passes and that each kind of break is caught.
+invented XML the rows describe. `tests/golden/extract/example-v3.jsonl` is
+the same example in version 3; without the version 3 fields it is
+`example.jsonl`, byte for byte. `tests/test_extract.py` checks that both
+examples pass and that each kind of break is caught.
 
 Astra's extract at 41a4de9, checked with `--allow-missing file.lang`, has
 57,557 problems, all of one kind: a `site_id` that names an element that is
@@ -392,10 +560,10 @@ The classes:
 
 | Record | Classes |
 |---|---|
-| file | `file missing` and `file extra` (a file only one extract has; all its rows count there), `accepted-by-one-only`, and `file <field> differs` for `work`, `root`, `root_id`, `root_lang`, `lang`, `reasons` |
-| id | `id missing`, `id extra`, `id kind differs`, `id class differs` |
+| file | `file missing` and `file extra` (a file only one extract has; all its rows count there), `accepted-by-one-only`, and `file <field> differs` for `work`, `root`, `root_id`, `root_lang`, `lang`, `reasons`, `status` |
+| id | `id missing`, `id extra`, and `id <field> differs` for `kind`, `class`, `status`, `scope` |
 | provision | `provision missing`, `provision extra`, and `provision <field> differs` for `id`, `kind`, `label`, `path`, `host`, `non_operative`, `status`, `deletion-status`, `lang` |
-| ref | `ref missing`, `ref extra`, and `ref <field> differs` for `kind`, `ref_id`, `href`, `host`, `non_operative`, `site_id`, `site_status` |
+| ref | `ref missing`, `ref extra`, and `ref <field> differs` for `kind`, `ref_id`, `href`, `host`, `non_operative`, `site_id`, `site_status`, `citation_titles` |
 | note | `note missing`, `note extra`, and `note <field> differs` for `id`, `provision_id`, `identifiers`, `titles`, `dates` |
 | lang | `lang missing`, `lang extra`, and `lang <field> differs` for `id`, `kind`, `lang` |
 
@@ -409,7 +577,10 @@ a field that only some rows of one side carry, a repeated `(file, type,
 ordinal)`. A field that one side's rows of a type never carry is reported
 once, under `schema`, and left out of the comparison of that type: a version
 1 extract against a version 2 one lists `provision.non_operative` and
-`ref.non_operative` there and compares every other field.
+`ref.non_operative` there and compares every other field, and a version 2
+extract against a version 3 one lists `file.status`, `id.scope`,
+`id.status` and `ref.citation_titles`. A field neither side carries (a
+version 3 field, when both are version 2) is left out and not listed.
 
 Totals are given two ways: over all files, and over the files both parsers
 read.
@@ -528,17 +699,20 @@ with a `provision_id`); 3,425 lang rows in 38 files.
 ### Claude's extract (version 2; queue 07 item 2, queue 06 addendum A6 item 4)
 
 Written by `tools/extract.py` from `tools/ingest.py`'s JSON of all 8,890
-files (none refused), with the work ids of the corpus manifest. Its manifest
-is `results/extract/manifest.json`, and the totals below are
-`results/extract/totals.json` (`docs/review/extract_totals.py`, which counts
-any parser's extract the same way). The shards are not committed (parent
-decision of 2026-12-15: commit the manifest with its hashes and the
+files (none refused), with the work ids of the corpus manifest. Until queue
+12 its manifest was `results/extract/manifest.json`; since version 3 that
+is the version 3 extract's, and version 2 is written as its projection, with
+the manifest `results/extract/manifest-v2.json` (below). The totals below
+are in `results/extract/totals.json` (`docs/review/extract_totals.py`, which
+counts any parser's extract the same way). The shards are not committed
+(parent decision of 2026-12-15: commit the manifest with its hashes and the
 generator, and check by regenerating):
 
 ```sh
 python3 tools/ingest.py <corpus>/xml --recursive --classification pco -o <scratch>/norm --quiet
-python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract
-python3 tools/extract_check.py <scratch>/extract/manifest.json --expect results/extract/manifest.json
+python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract-v2 \
+    --format-version 2
+python3 tools/extract_check.py <scratch>/extract-v2/manifest.json --expect results/extract/manifest-v2.json
 ```
 
 - 3,998,343 lines in 788 shards: the header and 3,998,342 records. The
@@ -586,3 +760,37 @@ count per shard; 3,998,343 rows). Astra's comparison at b78bbb0 found 3,172
 host-scope rows apart; those are the rows above. Against Astra's extract at
 41a4de9, before Astra conformed to version 1, `docs/review/EXTRACT-COMPARE.md`
 joins the two extracts row by row and classifies every difference.
+
+### Claude's extract (version 3; queue 12)
+
+Written the same way, with the same code but for the extract's own files
+(`tools/extract.py`, `tools/nzlaw/extract_format.py`); the parser's files
+are unchanged. Its manifest is `results/extract/manifest.json`, its totals
+`results/extract/totals.json`, and the recount from it
+`results/extract/recount.json`:
+
+```sh
+python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract
+python3 tools/extract_check.py <scratch>/extract/manifest.json --expect results/extract/manifest.json
+python3 tools/extract_recount.py <scratch>/extract/manifest.json --expect-report results/corpus/report-summary.json
+```
+
+- 3,998,343 lines in 853 shards: the same rows as version 2, each with the
+  version 3 fields. The validator, with the version 3 checks, finds no
+  problem (38 s, peak 0.28 GiB). The extract takes 39 s (peak 0.78 GiB).
+- Projected to version 2 (`docs/review/match_manifest.py`), it equals the
+  version 2 extract of queue 11 (`parser_revision` 932a1357…, the manifest
+  committed before this version) in all 788 shards, and, with Astra's header
+  line, Astra's committed version 2 extract (`results/astra/extract/`) in
+  all 788. The version 2 projection written by `--format-version 2`
+  (`results/extract/manifest-v2.json`) differs from the queue 11 manifest
+  only in `parser_revision`, and so only in shard 0, which holds the header.
+- Files: `status` `in-force` 7,789, `not-in-force` 1,101, `repealed` 0
+  (no root carries a `date.terminated` other than `nulldate`).
+- Ids by scope: targets `host` 358,523, `non-operative` 601, `non-host`
+  60,550; non-targets `host` 508,629, `non-operative` 596, `non-host`
+  542,769. Host targets by status: `live` 337,349, `repealed` 20,954,
+  `expired` 219, `not-in-force` 1. All ids by status: `live` 1,414,123,
+  `repealed` 56,914, `expired` 628, `not-in-force` 3.
+- References with citation titles: 4,068 extrefs (4,054 with one title, 14
+  with several; 4,136 titles, none empty).

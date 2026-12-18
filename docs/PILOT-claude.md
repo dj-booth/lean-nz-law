@@ -6221,3 +6221,53 @@ pipeline code):
   runs. With the XML pass, every headline number equals the report's.
 
 These are structural checks, not legal advice.
+
+## Queue 12 item 1: extract version 3, and a recount from the extract alone
+
+The brief is `12-extract-v3.md`. Open question 2 of `docs/PR-DESCRIPTION.md`
+said a report from the extract alone needs the target facts in it: Astra's
+streaming recount of the version 2 extract (queue 10 item 3, above) came
+out short (dangling 296 against 342, expired 91 against 109, repealed 7,708
+against 8,582) unless it read every XML file again.
+
+Version 3 (`docs/EXTRACT-FORMAT.md`, "Target facts and the recount") adds
+four fields and changes nothing else: the instrument's `status` on `file`
+records, each id's `status` and `scope` (`host`, `non-operative`,
+`non-host`), and an extref's `citation_titles`. Only the extract's own files
+changed (`tools/extract.py`, `tools/nzlaw/extract_format.py`); the parser's
+did not. `tools/extract.py --format-version 2` writes the version 2
+projection for tools written to version 2, Astra's reader among them.
+
+`tools/extract_recount.py` (rules in `tools/nzlaw/extract_recount.py`)
+reads a version 3 extract once, one file at a time, and counts the
+report's reference findings with no XML and no normalized JSON. It is a
+second implementation of the report's rules and imports none of its code.
+
+Checks, in `work2/q12`, one heavy process at a time:
+
+- Fresh ingest at the queue 11 head: 8,890 JSON, 0 refused. The report at
+  that head (`docs/review/report_memory.py`): rc 0, 89 s, 2.53 GiB, its
+  `report.json` byte-identical to the d8a75be report behind the committed
+  summary.
+- The version 3 extract: 3,998,343 lines, 853 shards, 39 s, 0.78 GiB. The
+  validator with the version 3 checks: 0 problems (38 s, 0.28 GiB).
+- Projected to version 2, it equals the committed queue 11 extract
+  (932a1357…) in 788 of 788 shards, and with Astra's header Astra's
+  committed extract in 788 of 788. The `--format-version 2` extract differs
+  from the queue 11 manifest only in `parser_revision` (shard 0).
+- The recount equals the report byte for byte: the full `report.json`
+  (4,252 bytes of counts, the non-operative section included) and the
+  committed `results/corpus/report-summary.json` (3,962 bytes). 8.5 s, peak
+  0.39 GiB. Dangling 342, expired 109, repealed 8,582, repealed instruments
+  0, type mismatches 294, unverified 13,608, defined-term faults 63.
+- Tests: `tests/test_extract_recount.py` (invented instruments through
+  ingest, the report with a corpus index, and the extract; one reference for
+  each case the recount resolves; the committed recount against the
+  committed summary) and six new tests in `tests/test_extract.py`. Full
+  discovery: 620 tests, OK.
+
+Committed: `results/extract/manifest.json` (version 3),
+`results/extract/manifest-v2.json`, `results/extract/totals.json` and
+`results/extract/recount.json`. No headline count changed.
+
+These are structural checks, not legal advice.

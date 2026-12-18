@@ -1,13 +1,15 @@
-"""The canonical extract format, ``nzlaw-extract`` version 2.
+"""The canonical extract format, ``nzlaw-extract`` version 3.
 
 ``docs/EXTRACT-FORMAT.md`` is the spec. This module holds what the
 emitter (``tools/extract.py``), the validator (``tools/extract_check.py``,
-with ``extract_validate``) and the comparison
-(``docs/review/compare_extracts.py``) share: the fields of each record type,
-the canonical serialization of a line, the sort order, reading an extract (a
-manifest, a directory of shards, or one file) and writing shards with their
-manifest. It decides the bytes of an extract, so its hash is part of the
-extract's ``parser_revision``; the checks live in ``extract_validate``.
+with ``extract_validate``), the comparison
+(``docs/review/compare_extracts.py``) and the recount
+(``tools/extract_recount.py``) share: the fields of each record type in
+each version, a record's projection to an earlier version, the canonical
+serialization of a line, the sort order, reading an extract (a manifest, a
+directory of shards, or one file) and writing shards with their manifest.
+It decides the bytes of an extract, so its hash is part of the extract's
+``parser_revision``; the checks live in ``extract_validate``.
 
 Structural checks only, not legal advice.
 """
@@ -22,10 +24,13 @@ from typing import Iterable, Iterator
 
 FORMAT = "nzlaw-extract"
 MANIFEST_FORMAT = "nzlaw-extract-manifest"
-VERSION = 2
+VERSION = 3
 # Version 2 adds ``non_operative`` to provision and ref records (queue 06
-# addendum A6 item 4). The validator and the comparison still read version 1.
-VERSIONS = (1, 2)
+# addendum A6 item 4). Version 3 adds the target facts a recount needs
+# (queue 12): the instrument's status on file records, each id's status and
+# scope, and an extref's citation titles. The validator and the comparison
+# still read versions 1 and 2, and the emitter writes them as projections.
+VERSIONS = (1, 2, 3)
 NOTICE = "Structural checks only, never legal advice."
 SHARD_LIMIT = 1_000_000
 SHARD_NAME = "extract-{:05d}.jsonl.gz"
@@ -43,6 +48,15 @@ TARGET_KINDS = frozenset({
 STATUSES = ("live", "repealed", "expired", "not-in-force")
 PROVISION_KINDS = ("prov", "subprov", "label-para")
 ID_CLASSES = ("target", "non-target")
+# Version 3. An id's scope: the instrument's own operative text, non-operative
+# matter, or other non-host text (quoted or amending text, notes...). An
+# instrument's status, read from its root (``date.terminated``, ``stage``).
+SCOPES = ("host", "non-operative", "non-host")
+INSTRUMENT_STATUSES = ("in-force", "repealed", "not-in-force")
+# The amendment-schedule groups: the instrument's own structure, though the
+# text they hold is amending text, so their scope has a rule of its own.
+AMEND_GROUP_KINDS = frozenset({"schedule.amendments.group1", "schedule.amendments.group2",
+                               "schedule.amendments.group3"})
 
 # Field value shapes: "str", "str?" (string or null), "int", "bool",
 # "[str]" (list of strings), or a tuple of allowed values.
@@ -64,13 +78,43 @@ FIELDS_V1: dict[str, dict] = {
 # Version 2: ``non_operative`` is true for a provision or reference in
 # non-operative matter (a convention's end matter, a signature block, a
 # provision marked skeleton="yes", struck-out words); never with ``host``.
-FIELDS: dict[str, dict] = {
+FIELDS_V2: dict[str, dict] = {
     **FIELDS_V1,
     "header": {**FIELDS_V1["header"], "version": (2,)},
     "provision": {**FIELDS_V1["provision"], "non_operative": "bool"},
     "ref": {**FIELDS_V1["ref"], "non_operative": "bool"},
 }
-FIELDS_BY_VERSION = {1: FIELDS_V1, 2: FIELDS}
+# Version 3: the target facts. ``file.status`` is the instrument's status
+# (null for a refused file); ``id.status`` and ``id.scope`` say what a
+# reference that names the id lands on; ``ref.citation_titles`` holds the
+# leg-title hrefs of the New Zealand citation around an extref ([] for every
+# other reference). Every version 2 field is kept as it was.
+FIELDS_V3: dict[str, dict] = {
+    **FIELDS_V2,
+    "header": {**FIELDS_V2["header"], "version": (3,)},
+    "file": {**FIELDS_V2["file"], "status": INSTRUMENT_STATUSES + (None,)},
+    "id": {**FIELDS_V2["id"], "status": STATUSES, "scope": SCOPES},
+    "ref": {**FIELDS_V2["ref"], "citation_titles": "[str]"},
+}
+# The current version's fields.
+FIELDS = FIELDS_V3
+FIELDS_BY_VERSION = {1: FIELDS_V1, 2: FIELDS_V2, 3: FIELDS_V3}
+
+
+def project(row: dict, version: int) -> dict:
+    """A record in an earlier ``version`` of the format: the fields that
+    version has, in the same values, and a header that declares it. Every
+    later version only adds fields, so this is how a version 3 extract is
+    read by a tool written for version 1 or 2, and how the emitter writes
+    those versions."""
+
+    fields = FIELDS_BY_VERSION[version].get(row.get("type"))
+    if fields is None:
+        return dict(row)
+    out = {key: value for key, value in row.items() if key in fields}
+    if row.get("type") == "header":
+        out["version"] = version
+    return out
 
 
 def version_of(header: dict | None) -> int:

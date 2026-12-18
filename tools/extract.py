@@ -14,10 +14,18 @@ The same JSON and the same code give byte-identical output. A refused file
 gets only its file record. The JSON must come from this tree's ingest: JSON
 written before the extract fields existed (queue 07 item 2) is refused.
 
+The extract is format version 3 (queue 12): version 2 and the target facts
+a recount needs. ``--format-version 2`` (or 1) writes the same records
+without the fields later versions added, for tools written to that version
+(Astra's extract reader takes version 2 only).
+
 Examples:
   python3 tools/ingest.py <corpus>/xml --recursive --classification pco -o <scratch>/norm --quiet
   python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract
   python3 tools/extract_check.py <scratch>/extract/manifest.json --expect results/extract/manifest.json
+  python3 tools/extract.py <scratch>/norm --manifest <corpus>/manifest.jsonl -o <scratch>/extract-v2 \\
+      --format-version 2
+  python3 tools/extract_check.py <scratch>/extract-v2/manifest.json --expect results/extract/manifest-v2.json
 
 Structural checks only, not legal advice.
 """
@@ -33,8 +41,9 @@ from pathlib import Path, PurePosixPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from nzlaw.extract_format import FORMAT, SHARD_LIMIT, VERSION, canonical_line, write_shards  # noqa: E402
-from nzlaw.parse_xml import non_operative  # noqa: E402
+from nzlaw.extract_format import (AMEND_GROUP_KINDS, FORMAT, INSTRUMENT_STATUSES, SHARD_LIMIT, VERSION,  # noqa: E402
+                                  VERSIONS, canonical_line, project, write_shards)
+from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 # The code that decides what the extract holds; its hash is the header's
@@ -82,6 +91,33 @@ def work_ids(manifest: Path | None) -> dict[str, str]:
     return found
 
 
+def id_scope(item: dict, target: bool) -> str:
+    """An id's scope (format version 3): ``host``, ``non-operative`` or
+    ``non-host``, from its target or non-target record.
+
+    The parser's ``block`` names the block that decides (``operative`` in
+    host text), and its ``host`` says whether a host reference may land on
+    the element (``parse_xml.resolvable``). An amendment-schedule group is
+    read with the amendment schedules and non-operative matter opening no
+    block: it is ``host`` exactly when the parser's ``host`` is true, and
+    ``non-host`` otherwise. For every other element the block decides, and
+    the parser's ``host`` must agree with it."""
+
+    if target and item["kind"] in AMEND_GROUP_KINDS:
+        return "host" if item["host"] else "non-host"
+    block = item["block"]
+    if block == "operative":
+        scope = "host"
+    elif block in NON_OPERATIVE_BLOCKS:
+        scope = "non-operative"
+    else:
+        scope = "non-host"
+    if (scope != "non-host") != bool(item["host"]):
+        raise ExtractError(f"id {item['id']} (kind {item['kind']}): block {block!r} and host {item['host']!r} "
+                           "disagree; the normalized JSON is not this parser's")
+    return scope
+
+
 def numbered(kind: str, name: str, items: list[dict]) -> list[dict]:
     """Records of one type in document order, with their ordinals."""
 
@@ -99,15 +135,24 @@ def document_rows(document: dict, work: str | None) -> list[dict]:
         raise ExtractError(f"{document.get('source_path')}: normalized JSON lacks {missing}; "
                            "it was written before the extract fields existed; run tools/ingest.py again")
     name = file_name(document["source_path"])
+    if document.get("status") not in INSTRUMENT_STATUSES:
+        raise ExtractError(f"{document.get('source_path')}: instrument status {document.get('status')!r} "
+                           f"is not one of {list(INSTRUMENT_STATUSES)}")
     rows = [{
         "type": "file", "file": name, "ordinal": 1, "work": work, "root": document["kind"],
         "root_id": document["id"] or None, "root_lang": document["lang_attr"], "lang": document["lang"],
-        "accepted": True, "reasons": [],
+        "accepted": True, "reasons": [], "status": document["status"],
     }]
-    ids = [{"id": item["id"], "kind": item["kind"], "class": "target", "order": item["order"]}
-           for item in document["targets"]]
-    ids += [{"id": item["id"], "kind": item["kind"], "class": "non-target", "order": item["order"]}
-            for item in document["non_targets"]]
+    try:
+        ids = [{"id": item["id"], "kind": item["kind"], "class": "target", "status": item["status"],
+                "scope": id_scope(item, True), "order": item["order"]}
+               for item in document["targets"]]
+        ids += [{"id": item["id"], "kind": item["kind"], "class": "non-target", "status": item["status"],
+                 "scope": id_scope(item, False), "order": item["order"]}
+                for item in document["non_targets"]]
+    except KeyError as error:
+        raise ExtractError(f"{document.get('source_path')}: an id record lacks {error}; the normalized JSON was "
+                           "written before the version 3 fields existed; run tools/ingest.py again") from error
     lang = [{"id": item["id"], "kind": item["kind"], "lang": "mi-NZ", "order": item["order"]}
             for item in document["maori_tags"]]
     notes = [{key: item[key] for key in ("id", "provision_id", "identifiers", "titles", "dates", "order")}
@@ -122,6 +167,9 @@ def document_rows(document: dict, work: str | None) -> list[dict]:
         "kind": item["kind"], "ref_id": item["ref_id"] or None, "href": item["href"] or None,
         "host": item["host"], "non_operative": non_operative(item), "site_id": item["site_target"],
         "site_status": item["site_status"], "order": item["order"],
+        # Version 3: the leg-title hrefs of the citation around an extref
+        # (parse_xml.citation_titles); the parser reads them for extrefs only.
+        "citation_titles": list(item.get("citation_titles") or []) if item["kind"] == "extref" else [],
     } for item in document["refs"]]
     for kind, items in (("id", ids), ("lang", lang), ("note", notes), ("provision", provisions), ("ref", refs)):
         for row in numbered(kind, name, items):
@@ -140,21 +188,30 @@ def refusal_rows(refusal: dict, work: str | None) -> list[dict]:
         "root": refusal.get("root"), "root_id": refusal.get("root_id"), "root_lang": root_lang,
         "lang": None if refusal.get("root") is None else (root_lang or "en-NZ"),
         "accepted": False, "reasons": list(dict.fromkeys(reasons)),
+        # Version 3: the parser did not read the file, so not its status either.
+        "status": None,
     }]
 
 
 def build(normalized: Path, refusals_path: Path | None, manifest: Path | None, out: Path,
-          limit: int = SHARD_LIMIT) -> dict:
-    """Write the extract and return its manifest."""
+          limit: int = SHARD_LIMIT, version: int = VERSION) -> dict:
+    """Write the extract in format ``version`` (the current one unless an
+    earlier one is asked for: the same records without the later fields)
+    and return its manifest."""
 
+    if version not in VERSIONS:
+        raise ExtractError(f"format version {version} is not one of {list(VERSIONS)}")
     works = work_ids(manifest)
     packed: dict[str, bytes] = {}
+
+    def line(row: dict) -> bytes:
+        return canonical_line(row if version == VERSION else project(row, version))
 
     def keep(rows: list[dict]) -> None:
         name = rows[0]["file"]
         if name in packed:
             raise ExtractError(f"two inputs give the file name {name}")
-        packed[name] = zlib.compress(b"".join(canonical_line(row) for row in rows), 1)
+        packed[name] = zlib.compress(b"".join(line(row) for row in rows), 1)
 
     for path in sorted(Path(normalized).glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
@@ -171,7 +228,7 @@ def build(normalized: Path, refusals_path: Path | None, manifest: Path | None, o
     if files_read is not None and files_read != read + len(refused):
         raise ExtractError(f"the refusal list says {files_read} files were read, but there are {read} JSON "
                            f"files and {len(refused)} refusals; is the JSON directory from the same run?")
-    header = {"type": "header", "format": FORMAT, "version": VERSION, "parser": "claude",
+    header = {"type": "header", "format": FORMAT, "version": version, "parser": "claude",
               "parser_revision": parser_revision(), "corpus_files": len(packed)}
 
     def lines():
@@ -194,11 +251,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--refusals", type=Path,
                         help="the ingest refusal list (default: <normalized>.refusals.json beside it)")
     parser.add_argument("--manifest", type=Path, help="the corpus manifest.jsonl, for work ids")
+    parser.add_argument("--format-version", type=int, choices=VERSIONS, default=VERSION,
+                        help="write this version of the format (default %(default)s); an earlier one is the same "
+                             "records without the fields later versions added")
     parser.add_argument("--shard-bytes", type=int, default=SHARD_LIMIT, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     refusals = args.refusals or args.normalized.with_name(args.normalized.name + ".refusals.json")
     try:
-        manifest = build(args.normalized, refusals, args.manifest, args.out, args.shard_bytes)
+        manifest = build(args.normalized, refusals, args.manifest, args.out, args.shard_bytes, args.format_version)
     except ExtractError as error:
         print(error, file=sys.stderr)
         return 2

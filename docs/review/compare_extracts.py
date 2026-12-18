@@ -27,7 +27,9 @@ unknown record type, a field the type does not have, a field that only some
 rows of one side carry, a repeated (file, type, ordinal), rows out of
 stream order, rows of a file with no file record. It must be zero. A field
 that one side's rows of a type never carry is listed once under ``schema``
-and left out of that type's comparison.
+and left out of that type's comparison. A field that neither side carries
+(a field of a later format version than both) is left out without a
+listing.
 
 Output: OUT/summary.json (the counts, both over all files and over the
 files both sides read) and OUT/rows/diff-NNNNN.jsonl.gz, one row per
@@ -61,7 +63,9 @@ FORMAT = "nzlaw-extract-compare"
 VERSION = 1
 SIDES = ("a", "b")
 BOOK = ("type", "file", "ordinal")
-FILE_FIELDS = ("work", "root", "root_id", "root_lang", "lang", "reasons")
+# status: format version 3, like id status and scope and ref
+# citation_titles; an earlier side never carries them (``schema``).
+FILE_FIELDS = ("work", "root", "root_id", "root_lang", "lang", "reasons", "status")
 IDENTITY = {
     "provision": ("kind", "id", "label"),
     "ref": ("kind", "ref_id", "href"),
@@ -72,11 +76,11 @@ IDENTITY = {
 KEY_FIELDS = {**IDENTITY, "id": ("id",), "file": ()}
 COMPARED = {
     "file": FILE_FIELDS,
-    "id": ("kind", "class"),
+    "id": ("kind", "class", "status", "scope"),
     # non_operative: format version 2; a version 1 side never carries it
     # (``schema``).
     "provision": ("id", "kind", "label", "path", "host", "non_operative", "status", "deletion-status", "lang"),
-    "ref": ("kind", "ref_id", "href", "host", "non_operative", "site_id", "site_status"),
+    "ref": ("kind", "ref_id", "href", "host", "non_operative", "site_id", "site_status", "citation_titles"),
     "note": ("id", "provision_id", "identifiers", "titles", "dates"),
     "lang": ("id", "kind", "lang"),
 }
@@ -359,8 +363,13 @@ class Comparison:
 
 def schema_of(a: Side, b: Side) -> tuple[list[dict], dict[str, set[str]], list[dict]]:
     """Fields one side never carries (reported once, left out of the
-    comparison) and fields only some rows of a side carry (unclassified)."""
+    comparison), fields neither side carries (left out, not reported) and
+    fields only some rows of a side carry (unclassified)."""
 
+    def never(side: Side) -> set[tuple[str, str]]:
+        return {key for key, lacking in side.lacking.items() if lacking == side.rows_by_type.get(key[0], 0)}
+
+    neither = never(a) & never(b)
     schema, skip, partial = [], {}, []
     for side in (a, b):
         for (kind, field), lacking in sorted(side.lacking.items()):
@@ -368,9 +377,10 @@ def schema_of(a: Side, b: Side) -> tuple[list[dict], dict[str, set[str]], list[d
                 continue
             rows = side.rows_by_type.get(kind, 0)
             if lacking == rows:
-                schema.append({"side": side.name, "type": kind, "field": field, "rows": rows,
-                               "note": "never carried; left out of the comparison of this type"})
                 skip.setdefault(kind, set()).add(field)
+                if (kind, field) not in neither:
+                    schema.append({"side": side.name, "type": kind, "field": field, "rows": rows,
+                                   "note": "never carried; left out of the comparison of this type"})
             else:
                 partial.append({"side": side.name, "problem": f"{kind}.{field} missing on {lacking} of {rows} rows",
                                 "rows": lacking})

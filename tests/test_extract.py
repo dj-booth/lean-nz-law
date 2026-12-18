@@ -22,12 +22,14 @@ import extract as extract_cli  # noqa: E402
 import extract_check  # noqa: E402
 import ingest as ingest_cli  # noqa: E402
 import make_extract_golden  # noqa: E402
-from nzlaw.extract_format import canonical_line, iter_lines, write_shards  # noqa: E402
+from nzlaw.extract_format import VERSION, canonical_line, iter_lines, project, write_shards  # noqa: E402
 from nzlaw.extract_validate import Validator, check_manifest, compare_manifests  # noqa: E402
 
 GOLDEN = ROOT / "tests" / "golden" / "extract"
 EXAMPLE = GOLDEN / "example.jsonl"
+EXAMPLE_V3 = GOLDEN / "example-v3.jsonl"
 SYNTHETIC_GOLDEN = GOLDEN / "synthetic.jsonl"
+SYNTHETIC_GOLDEN_V3 = GOLDEN / "synthetic-v3.jsonl"
 
 GOOD = """<?xml version="1.0"?>
 <act id="DLM1"><cover><title>Good Act 2001</title></cover><body>
@@ -113,6 +115,25 @@ NON_OPERATIVE = """<?xml version="1.0"?>
   </schedule.provisions></schedule></schedule.group></conv.end></conv></schedule></end>
 </act>
 """
+# Version 3's target facts (queue 12): an instrument not yet in force, a
+# Part's repeal inherited by its section and by the references in it, an
+# amendment schedule's groups (targets a host reference may land on), and an
+# extref in a citation with one leg-title.
+TARGETS = """<?xml version="1.0"?>
+<act id="DLM300" stage="not-in-force"><cover><title>Targets Act 2001</title></cover><body>
+  <part id="DLM301" deletion-status="repealed"><label>1</label><heading>Old</heading>
+    <prov id="DLM302"><label>1</label><prov.body><para><text>See <intref href="DLM311" id="DLM303">Part 1 of
+      Schedule 1</intref> and the <citation><leg-title href="DLM900">Other Act 2001</leg-title>,
+      <extref href="DLM901" id="DLM304">section 1</extref></citation>.</text></para></prov.body></prov>
+  </part>
+</body>
+<schedule.group><schedule id="DLM310"><label>1</label><heading>Amendments</heading>
+  <schedule.amendments><schedule.amendments.group1 id="DLM311"><heading>Part 1</heading>
+    <schedule.amendments.group2 id="DLM312"><heading>Other Act 2001</heading></schedule.amendments.group2>
+  </schedule.amendments.group1></schedule.amendments>
+</schedule></schedule.group>
+</act>
+"""
 
 
 def problems_of(lines: list[bytes]) -> list[str]:
@@ -125,6 +146,10 @@ def problems_of(lines: list[bytes]) -> list[str]:
 
 def example_rows() -> list[dict]:
     return [json.loads(line) for line in EXAMPLE.read_bytes().splitlines()]
+
+
+def example_v3_rows() -> list[dict]:
+    return [json.loads(line) for line in EXAMPLE_V3.read_bytes().splitlines()]
 
 
 def lines_of(rows: list[dict]) -> list[bytes]:
@@ -253,10 +278,73 @@ class ValidatorTests(unittest.TestCase):
             self.assertIn("extract-00001.jsonl.gz: uncompressed bytes do not match the manifest",
                           check_manifest(out / "manifest.json"))
 
+    def test_the_version_3_example(self):
+        # Version 3 (queue 12) is version 2 and the target facts: the same
+        # rows, and without the new fields the version 2 example, byte for byte.
+        self.assertEqual(VERSION, 3)
+        rows = example_v3_rows()
+        self.assertEqual(problems_of(lines_of(rows)), [])
+        self.assertEqual(b"".join(canonical_line(project(row, 2)) for row in rows), EXAMPLE.read_bytes())
+        self.assertEqual(lines_of([project(row, 1) for row in rows]),
+                         lines_of([project(row, 1) for row in example_rows()]))
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(extract_check.main([str(EXAMPLE_V3)]), 0)
+        self.assertEqual(json.loads(out.getvalue())["rows_by_type"],
+                         {"file": 2, "header": 1, "id": 8, "lang": 2, "note": 1, "provision": 6, "ref": 3})
+        with TemporaryDirectory() as tmp:
+            write_shards(lines_of(rows), Path(tmp) / "x", rows[0], limit=900)
+            self.assertEqual(check_manifest(Path(tmp) / "x" / "manifest.json"), [])
 
-def ingest_and_extract(tmp: Path, files: dict[str, str], manifest: list[dict] | None = None) -> list[dict]:
-    """Ingest XML files written to tmp/xml, extract them and return the rows
-    (the stream is checked against the spec on the way)."""
+    def test_each_version_3_break_is_caught(self):
+        rows = example_v3_rows()
+
+        def changed(index: int, **fields) -> list[dict]:
+            copy = [dict(row) for row in rows]
+            copy[index].update(fields)
+            for key, value in list(copy[index].items()):
+                if value is KeyError:
+                    del copy[index][key]
+            return copy
+
+        def caught(changed_rows: list[dict], fragment: str) -> None:
+            found = problems_of(lines_of(changed_rows))
+            self.assertTrue(any(fragment in text for text in found), f"{fragment!r} not in {found}")
+
+        read = next(n for n, row in enumerate(rows) if row["type"] == "file" and row["accepted"])
+        refused = next(n for n, row in enumerate(rows) if row["type"] == "file" and not row["accepted"])
+        ids = {row["id"]: n for n, row in enumerate(rows) if row["type"] == "id"}
+        refs = [n for n, row in enumerate(rows) if row["type"] == "ref"]
+        caught(changed(ids["EX3"], scope=KeyError), "missing field(s) ['scope']")
+        caught(changed(ids["EX3"], scope="elsewhere"), "field 'scope'")
+        caught(changed(ids["EX3"], status="gone"), "field 'status'")
+        caught(changed(read, status=None), "read, but has no instrument status")
+        caught(changed(refused, status="in-force"), "refused, but has the instrument status")
+        caught(changed(read, status="lapsed"), "field 'status'")
+        # The root is host text and live.
+        caught(changed(ids["EX1"], scope="non-host"), "the root id EX1 has scope 'non-host'")
+        # An id row agrees with the provision and the reference that describe
+        # the same element.
+        caught(changed(ids["EX5"], status="live"),
+               "provision 3 id EX5 has no target id row with its status 'repealed' and scope 'host'")
+        caught(changed(ids["EX3"], scope="non-operative"),
+               "provision 1 id EX3 has no target id row with its status 'live' and scope 'host'")
+        caught(changed(ids["EX7"], scope="host"),
+               "ref 3 ref_id EX7 has no id row with its site status 'live' and scope 'non-host'")
+        caught(changed(ids["EX4"], status="repealed"),
+               "ref 1 ref_id EX4 has no id row with its site status 'live' and scope 'host'")
+        # Only an extref has citation titles.
+        caught(changed(refs[0], citation_titles=["DLM1"]), "ref 1 is a intref with citation titles")
+        # A version 3 header over version 2 rows, and the other way round.
+        old = [project(row, 2) for row in rows]
+        caught([rows[0]] + old[1:], "missing field(s) ['scope', 'status']")
+        caught([old[0]] + rows[1:], "unknown field(s) ['scope', 'status']")
+
+
+def ingest_and_extract(tmp: Path, files: dict[str, str], manifest: list[dict] | None = None,
+                       version: int = 2) -> list[dict]:
+    """Ingest XML files written to tmp/xml, extract them in format
+    ``version`` and return the rows (the stream is checked against the spec
+    on the way). The tests written for version 2 read its projection."""
 
     src = tmp / "xml"
     src.mkdir()
@@ -264,7 +352,7 @@ def ingest_and_extract(tmp: Path, files: dict[str, str], manifest: list[dict] | 
         (src / name).write_text(text, encoding="utf-8")
     with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
         ingest_cli.main([str(src), "-o", str(tmp / "norm"), "--classification", "pco"])
-        args = [str(tmp / "norm"), "-o", str(tmp / "extract")]
+        args = [str(tmp / "norm"), "-o", str(tmp / "extract"), "--format-version", str(version)]
         if manifest is not None:
             (tmp / "manifest.jsonl").write_text("".join(json.dumps(row) + "\n" for row in manifest), encoding="utf-8")
             args += ["--manifest", str(tmp / "manifest.jsonl")]
@@ -426,6 +514,67 @@ class EmitterTests(unittest.TestCase):
         self.assertIn(("DLM211", "prov", "target"), [(row["id"], row["kind"], row["class"])
                                                     for row in of_type(rows, "id", "treaty.xml")])
 
+    def test_version_3_target_facts(self):
+        with TemporaryDirectory() as tmp:
+            rows = ingest_and_extract(Path(tmp), {"edge.xml": EDGE, "targets.xml": TARGETS, "treaty.xml": NON_OPERATIVE},
+                                      version=3)
+        self.assertEqual(rows[0]["version"], 3)
+        self.assertEqual({row["file"]: row["status"] for row in rows if row["type"] == "file"},
+                         {"edge.xml": "in-force", "targets.xml": "not-in-force", "treaty.xml": "in-force"})
+        self.assertEqual([(row["id"], row["status"], row["scope"]) for row in of_type(rows, "id", "edge.xml")], [
+            ("DLM100", "live", "host"), ("DLM101", "live", "host"), ("DLM110", "live", "host"),
+            ("DLM112", "live", "host"), ("DLM103", "live", "host"),
+            # A history note and its link are not host text.
+            ("DLM113", "live", "non-host"), ("DLM114", "live", "non-host"),
+            ("DLM104", "repealed", "host"), ("DLM105", "live", "host"),
+            # The schedule amending text inserts, and its clause.
+            ("DLM106", "live", "non-host"), ("DLM107", "live", "non-host"), ("DLM117", "live", "non-host"),
+            ("DLM108", "live", "host"), ("DLM109", "live", "host"), ("DLM115", "live", "host"),
+            ("DLM116", "live", "non-host")])
+        self.assertEqual([(row["id"], row["kind"], row["status"], row["scope"])
+                          for row in of_type(rows, "id", "targets.xml")], [
+            ("DLM300", "act", "live", "host"),
+            # The Part's repeal is inherited by its section and the references in it.
+            ("DLM301", "part", "repealed", "host"), ("DLM302", "prov", "repealed", "host"),
+            ("DLM303", "intref", "repealed", "host"), ("DLM304", "extref", "repealed", "host"),
+            ("DLM310", "schedule", "live", "host"),
+            # An amendment schedule's groups: targets a host reference may land on.
+            ("DLM311", "schedule.amendments.group1", "live", "host"),
+            ("DLM312", "schedule.amendments.group2", "live", "host")])
+        self.assertEqual([(row["id"], row["scope"]) for row in of_type(rows, "id", "treaty.xml")], [
+            ("DLM200", "host"), ("DLM201", "host"), ("DLM205", "host"), ("DLM206", "host"), ("DLM209", "host"),
+            # The convention's end matter: non-operative.
+            ("DLM210", "non-operative"), ("DLM211", "non-operative")])
+        # Only an extref carries the leg-title hrefs of the citation around it.
+        self.assertEqual([(row["kind"], row["citation_titles"]) for row in of_type(rows, "ref", "targets.xml")],
+                         [("intref", []), ("leg-title", []), ("extref", ["DLM900"])])
+        self.assertFalse(any(row["citation_titles"] for row in rows
+                             if row["type"] == "ref" and row["file"] != "targets.xml"))
+
+    def test_an_earlier_version_is_the_projection_of_version_3(self):
+        with TemporaryDirectory() as tmp:
+            rows = ingest_and_extract(Path(tmp), {"edge.xml": EDGE, "targets.xml": TARGETS, "treaty.xml": NON_OPERATIVE},
+                                      version=3)
+            for version in (2, 1):
+                out = Path(tmp) / f"extract-v{version}"
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(extract_cli.main([str(Path(tmp) / "norm"), "-o", str(out),
+                                                       "--format-version", str(version)]), 0)
+                lines = list(iter_lines(out))
+                self.assertEqual(json.loads(lines[0])["version"], version)
+                self.assertEqual(problems_of(lines), [])
+                self.assertEqual(lines, lines_of([project(row, version) for row in rows]))
+            with self.assertRaisesRegex(extract_cli.ExtractError, "format version 4"):
+                extract_cli.build(Path(tmp) / "norm", None, None, Path(tmp) / "x", version=4)
+
+    def test_the_synthetic_fixtures_give_the_version_3_golden_extract(self):
+        lines = make_extract_golden.synthetic_lines(3)
+        self.assertEqual(problems_of(lines), [])
+        self.assertEqual(b"".join(lines), SYNTHETIC_GOLDEN_V3.read_bytes(),
+                         "run docs/review/make_extract_golden.py and read the diff")
+        self.assertEqual(lines_of([project(json.loads(line), 2) for line in lines]),
+                         SYNTHETIC_GOLDEN.read_bytes().splitlines(keepends=True))
+
     def test_old_json_and_counts_that_do_not_add_up_are_refused(self):
         with TemporaryDirectory() as tmp:
             norm = Path(tmp) / "norm"
@@ -559,6 +708,28 @@ class CompareTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             _, summary, diffs = compared(Path(tmp), rows, flipped)
         self.assertEqual(nonzero(summary), {"ref non_operative differs": 1})
+
+    def test_a_version_2_extract_against_a_version_3_one(self):
+        # The version 3 fields are listed under schema and left out; a field
+        # neither side carries (a version 1 extract against a version 2 one
+        # above) is not listed at all.
+        rows = example_v3_rows()
+        with TemporaryDirectory() as tmp:
+            code, summary, diffs = compared(Path(tmp), rows, [project(row, 2) for row in rows])
+        self.assertEqual((code, nonzero(summary), diffs), (0, {}, []))
+        self.assertEqual([(item["side"], item["type"], item["field"]) for item in summary["schema"]],
+                         [("b", "file", "status"), ("b", "id", "scope"), ("b", "id", "status"),
+                          ("b", "ref", "citation_titles")])
+        # Between two version 3 extracts the target facts are compared.
+        flipped = [dict(row) for row in rows]
+        next(row for row in flipped if row["type"] == "id" and row["id"] == "EX5")["status"] = "live"
+        next(row for row in flipped if row["type"] == "id" and row["id"] == "EX7")["scope"] = "host"
+        next(row for row in flipped if row["type"] == "file" and row["accepted"])["status"] = "repealed"
+        next(row for row in flipped if row["type"] == "ref")["citation_titles"] = ["DLM1"]
+        with TemporaryDirectory() as tmp:
+            _, summary, _ = compared(Path(tmp), rows, flipped)
+        self.assertEqual(nonzero(summary), {"file status differs": 1, "id status differs": 1, "id scope differs": 1,
+                                            "ref citation_titles differs": 1})
 
     def test_an_input_that_cannot_be_read_exits_2(self):
         rows = example_rows()

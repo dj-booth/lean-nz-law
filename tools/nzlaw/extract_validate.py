@@ -38,7 +38,8 @@ class Validator:
     found (each a string) and the row counts by type. Problems are capped at
     ``limit`` (the count of all problems is still kept). The records are
     checked against the format version their header declares (version 1
-    has no ``non_operative`` field).
+    has no ``non_operative`` field; version 3 adds the target facts, and
+    their agreement with the rows that name the same element is checked).
     """
 
     def __init__(self, limit: int = 200, allow_missing: frozenset = frozenset()):
@@ -124,7 +125,11 @@ class Validator:
                 self.problem(f"{name}: refused, but has {others} records")
             if not record.get("reasons"):
                 self.problem(f"{name}: refused with no reasons")
+            if self.version >= 3 and record.get("status") is not None:
+                self.problem(f"{name}: refused, but has the instrument status {record['status']!r}")
             return
+        if self.version >= 3 and record.get("status") is None:
+            self.problem(f"{name}: read, but has no instrument status")
         if record.get("reasons"):
             self.problem(f"{name}: read, but lists reasons {record['reasons']}")
         if "lang" in record and record.get("lang") != (record.get("root_lang") or "en-NZ"):
@@ -171,6 +176,42 @@ class Validator:
         for item in rows.get("lang", []):
             if item["id"] is not None and not has(item["id"]):
                 self.problem(f"{name}: lang {item['ordinal']} id {item['id']} has no id row")
+        if self.version >= 3:
+            self._check_target_facts(name, record, rows, ids)
+
+    def _check_target_facts(self, name: str, record: dict, rows: dict[str, list[dict]],
+                            ids: dict[str, list[dict]]) -> None:
+        """Version 3: an id row's status and scope agree with the other rows
+        that describe the same element. The root is host text and live (the
+        parser reads an instrument's status from its root's attributes, into
+        the file record). A provision's id row has the provision's status and
+        the scope its host and non_operative fields give; so does the id row
+        of a reference element that has an id, with the reference's site
+        status. Only an extref has citation titles."""
+
+        def scope(item: dict) -> str:
+            return "host" if item["host"] else "non-operative" if item.get("non_operative") else "non-host"
+
+        def agrees(ident: str, kind: str, status: str, where: str, target: bool) -> bool:
+            return any(row["kind"] == kind and row["status"] == status and row["scope"] == where
+                       and (row["class"] == "target") == target for row in ids.get(ident, []))
+
+        first = rows.get("id", [None])[0]
+        if first is not None and first["ordinal"] == 1 and first["id"] == record.get("root_id") \
+                and first["kind"] == record.get("root") and (first["scope"], first["status"]) != ("host", "live"):
+            self.problem(f"{name}: the root id {first['id']} has scope {first['scope']!r} and status "
+                         f"{first['status']!r}, not host and live")
+        for item in rows.get("provision", []):
+            if item["id"] is not None and not agrees(item["id"], item["kind"], item["status"], scope(item), True):
+                self.problem(f"{name}: provision {item['ordinal']} id {item['id']} has no target id row with its "
+                             f"status {item['status']!r} and scope {scope(item)!r}")
+        for item in rows.get("ref", []):
+            if item["ref_id"] is not None and not agrees(item["ref_id"], item["kind"], item["site_status"],
+                                                         scope(item), False):
+                self.problem(f"{name}: ref {item['ordinal']} ref_id {item['ref_id']} has no id row with its site "
+                             f"status {item['site_status']!r} and scope {scope(item)!r}")
+            if item["citation_titles"] and item["kind"] != "extref":
+                self.problem(f"{name}: ref {item['ordinal']} is a {item['kind']} with citation titles")
 
     def finish(self) -> tuple[list[str], dict[str, int]]:
         self._close_file()

@@ -1,0 +1,203 @@
+{
+ "extract": {
+  "corpus_files": 8890,
+  "format": "nzlaw-extract",
+  "parser": "claude",
+  "parser_revision": "sha256:6cbdf8662a2cab4b938d2b06d60769c33169dc340db624229548f9ade1d798e1",
+  "version": 3
+ },
+ "format": "nzlaw-extract-recount",
+ "list_lengths": {
+  "dangling_refs": 342,
+  "defined_term_faults": 63,
+  "duplicate_ids": 0,
+  "expired_provision_refs": 109,
+  "external_unverified_refs": 13608,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8582,
+  "shared_ids": 146,
+  "type_mismatch_refs": 294
+ },
+ "non_operative": {
+  "if_read_as_host": {
+   "checks": {
+    "dangling_refs": 0,
+    "defined_term_faults": 0,
+    "expired_provision_refs": 0,
+    "external_unverified_refs": 2,
+    "repealed_instrument_refs": 0,
+    "repealed_provision_refs": 2,
+    "type_mismatch_refs": 0
+   }
+  }
+ },
+ "notice": "Structural checks only, never legal advice.",
+ "reference_counts": {
+  "by_kind": {
+   "amending-provision": {
+    "all": 176618,
+    "host": 127,
+    "host_live_site": 127,
+    "non_operative": 0
+   },
+   "atidlm:link": {
+    "all": 51609,
+    "host": 40744,
+    "host_live_site": 40664,
+    "non_operative": 13
+   },
+   "extref": {
+    "all": 294893,
+    "host": 170471,
+    "host_live_site": 170397,
+    "non_operative": 65
+   },
+   "intref": {
+    "all": 214244,
+    "host": 208621,
+    "host_live_site": 207841,
+    "non_operative": 307
+   },
+   "leg-title": {
+    "all": 59211,
+    "host": 35103,
+    "host_live_site": 35095,
+    "non_operative": 11
+   },
+   "pageref": {
+    "all": 340,
+    "host": 278,
+    "host_live_site": 278,
+    "non_operative": 51
+   },
+   "quote.in": {
+    "all": 1,
+    "host": 0,
+    "host_live_site": 0,
+    "non_operative": 0
+   },
+   "resourcepair": {
+    "all": 1,
+    "host": 1,
+    "host_live_site": 0,
+    "non_operative": 0
+   },
+   "term": {
+    "all": 25556,
+    "host": 22915,
+    "host_live_site": 22915,
+    "non_operative": 0
+   }
+  },
+  "host_cross_references": 414195,
+  "host_cross_references_live_site": 413333,
+  "non_operative_cross_references": 383
+ },
+ "summary": {
+  "by_reference_kind": {
+   "dangling_refs": {
+    "act-citation": 12,
+    "external": 61,
+    "internal": 269
+   },
+   "expired_provision_refs": {
+    "external": 35,
+    "internal": 74
+   },
+   "external_unverified_refs": {
+    "act-citation": 3343,
+    "external": 10265
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "act-citation": 4,
+    "external": 6488,
+    "internal": 2090
+   },
+   "type_mismatch_refs": {
+    "act-citation": 45,
+    "external": 249
+   }
+  },
+  "by_site_status": {
+   "dangling_refs": {
+    "live": 341,
+    "repealed": 1
+   },
+   "expired_provision_refs": {
+    "expired": 3,
+    "live": 106
+   },
+   "external_unverified_refs": {
+    "live": 13606,
+    "repealed": 2
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "expired": 1,
+    "live": 8198,
+    "repealed": 383
+   },
+   "type_mismatch_refs": {
+    "live": 294
+   }
+  },
+  "dangling_refs": 342,
+  "defined_term_faults": 63,
+  "expired_provision_refs": 109,
+  "external_unverified_by_reason": {
+   "target id in an unloaded corpus instrument": 0,
+   "target id is a host target of several instruments": 0,
+   "target id nowhere in the corpus": 13410,
+   "web address, not a legislation id": 198
+  },
+  "external_unverified_refs": 13608,
+  "host_id_clashes": 1,
+  "live_sites": {
+   "by_reference_kind": {
+    "dangling_refs": {
+     "act-citation": 12,
+     "external": 61,
+     "internal": 268
+    },
+    "expired_provision_refs": {
+     "external": 35,
+     "internal": 71
+    },
+    "external_unverified_refs": {
+     "act-citation": 3342,
+     "external": 10264
+    },
+    "repealed_instrument_refs": {},
+    "repealed_provision_refs": {
+     "act-citation": 4,
+     "external": 6485,
+     "internal": 1709
+    },
+    "type_mismatch_refs": {
+     "act-citation": 45,
+     "external": 249
+    }
+   },
+   "dangling_refs": 341,
+   "defined_term_faults": 63,
+   "expired_provision_refs": 106,
+   "external_unverified_by_reason": {
+    "target id in an unloaded corpus instrument": 0,
+    "target id is a host target of several instruments": 0,
+    "target id nowhere in the corpus": 13408,
+    "web address, not a legislation id": 198
+   },
+   "external_unverified_refs": 13606,
+   "references_with_findings": 8931,
+   "repealed_instrument_refs": 0,
+   "repealed_provision_refs": 8198,
+   "type_mismatch_refs": 294
+  },
+  "references_with_findings": 9319,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8582,
+  "type_mismatch_refs": 294
+ },
+ "version": 1
+}
