@@ -24,7 +24,7 @@ class OfflineSuiteTests(unittest.TestCase):
         names = [name for group in run_all.GROUPS for name in group]
         tools = {p.stem for p in (ROOT / "tools/verify").glob("*.py")
                  if 'add_argument("--check"' in p.read_text()}
-        self.assertEqual((set(names), len(names)), (tools, 18))
+        self.assertEqual((set(names), len(names)), (tools, 19))
         self.assertEqual({revision(r) for group in run_all.NEEDS.values() for r in group}, set(PINS))
 
     def test_full_sha_without_git_or_sidecars(self):
@@ -55,14 +55,14 @@ class OfflineSuiteTests(unittest.TestCase):
                 self.assertEqual(check.call_count, 6)
             for name, keys in run_all.NEEDS.items():
                 self.assertIn(f'SKIPPED {name} needs pinned tree {", ".join(keys)}', log.getvalue())
-            self.assertIn("6 of 18 passed, 0 failed, 12 skipped", log.getvalue())
+            self.assertIn("6 of 19 passed, 0 failed, 13 skipped", log.getvalue())
 
     def test_strict_complete_suite(self):
         with patch.object(run_all, "availability", return_value="available"), \
                 patch.object(run_all, "check") as check, redirect_stdout(StringIO()) as log:
             self.assertEqual(run_all.suite(None, None, self.path, strict=True), 0)
-        self.assertEqual(check.call_count, 18)
-        self.assertIn("18 of 18 passed, 0 failed, 0 skipped", log.getvalue())
+        self.assertEqual(check.call_count, 19)
+        self.assertIn("19 of 19 passed, 0 failed, 0 skipped", log.getvalue())
 
     def test_bad_tree_and_child_failure_cannot_skip(self):
         (self.path / revision("79fb26a")).mkdir()
@@ -75,7 +75,7 @@ class OfflineSuiteTests(unittest.TestCase):
         with patch.object(run_all, "check", check), redirect_stdout(log):
             self.assertEqual(run_all.suite(None, None, self.path, jobs=2), 1)
         lines = log.getvalue().splitlines()
-        self.assertEqual(len(lines), 19)
+        self.assertEqual(len(lines), 20)
         self.assertIn("FAIL scale bad release", lines)
         self.assertIn("FAIL timeline invalid pinned tree 79fb26a", lines)
         self.assertIn("PASS reuse", lines)

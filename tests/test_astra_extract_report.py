@@ -98,6 +98,7 @@ class ExtractReportTests(unittest.TestCase):
         self.assertEqual(original, recount(out, self.folder, revision="6094348"))
         self.assertEqual(original["duplicate_labels_with_xml"]["host"], {"parallel-text": 14})
         updated = recount(out, self.folder, revision="73b17bf")
+        self.assertEqual(updated, recount(out, self.folder, revision="d8a75be"))
         self.assertEqual(updated["duplicate_labels_with_xml"]["host"],
                          {"reused-after-repeal": 4, "parallel-text": 8, "all-repealed": 2})
         with self.assertRaisesRegex(ValueError, "revision"):

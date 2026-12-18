@@ -20,7 +20,7 @@ from verify.archives import PINS, extract, revision, supplied_tree, tree_hash
 # Each group runs in order, sharing only its own temporary inputs.
 GROUPS = (
     ("scale",), ("round6",), ("extract_adapter", "extract_review"),
-    ("extract", "extract_control", "extract_compare"), ("queue",), ("failclosed",),
+    ("extract", "extract_control", "extract_compare", "b12"), ("queue",), ("failclosed",),
     ("review",), ("amendments",), ("timeline",), ("alignment",), ("round5",),
     ("evidence",), ("repealed",), ("reuse",), ("memory",),
 )
@@ -30,6 +30,7 @@ NEEDS = {
     "review": (review.BASE[:7], *review.STEPS), "failclosed": ("79fb26a", "1edf99b"),
     "memory": ("79fb26a", "1edf99b", "c88297e"), "extract_adapter": ("82bed04",),
     "extract_review": ("82bed04", "41a4de9", "1b280c2"), "extract_compare": ("6094348",),
+    "b12": ("d8a75be",),
 }
 
 
@@ -86,6 +87,11 @@ def check(name, tmp, corpus, pilot, archives):
         run(source, "tools/extract.py", norm, "--manifest", corpus / "manifest.jsonl", "-o", other)
         run(source, "tools/extract_check.py", other, "--expect", "results/extract/manifest.json")
         verify(other, astra)
+    elif name == "b12":
+        args = [corpus, "--pilot-xml", pilot, "--astra", astra]
+        if archives is not None:
+            args.extend(["--archives", archives])
+        verify(*args)
     elif name == "extract_adapter":
         ingest(tree("82bed04"), norm, 2)  # one historical unread-href refusal
         run(ROOT, "tools/verify/extract_adapter.py", norm, "-o", adapter)

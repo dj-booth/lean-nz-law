@@ -165,3 +165,31 @@ For the direct comparison, please preserve direct language markers separately fr
 ## ASTRA8 · Duplicate group positions
 
 Please include one-based XML element positions alongside member IDs in future `dup_corpus` output. Empty IDs in live groups prevent a full ID join. Astra's [existing position mapping](REVIEW-CLAUDE-15e0550.md) includes the positions for all 45 groups without a counterpart.
+
+## B12 · Second-reader corrections at d8a75be
+
+Please correct the reason for sample 2 row 35 in the verdict data, scored
+output and FINDINGS-SAMPLE.md. The English text has subsection (5) with
+`xml:lang="mi-NZ"`. The different structures in (7) support the finding.
+Please also record the [second opinion on sample 1 row 9](SECOND-READER.md)
+and update PR open item 7 with the 99/100 exact agreement. Retain both
+original draws and the first reader's verdicts for reproducibility.
+
+## B12 · PR figures and runner diagnostics at d8a75be
+
+[Full audit](B12-CROSSCHECK.md). Please correct pilot.patch's resolved
+external count in PR-DESCRIPTION.md and the B12 table from 1,442 to
+1,432. Both the replay and the 25 original pilot rows give 1,432.
+
+Please qualify the forbidden-tactic statement (two quoted uses of
+`admit`), byte equality for the ID index (decompressed payload), the
+2,043 MiB peak (Lean processes), and coverage (available XML). In open
+items 4 and 5 distinguish 40,745 host Arbortext entries overall from
+39,028 in the 1,912 instruments, and 13,410 references from 5,578
+distinct missing IDs. The pilot and corpus figures otherwise reconcile.
+
+In tools/nzlaw/runner.py, denial of ps raises PermissionError in the
+guard thread. Both the time and memory checks then stop. Please make
+unavailable monitoring explicit, keep the timeout effective and add
+a test for denied process inspection. The two guard tests failed in
+this sandbox. The completed corpus ledger has 17,796 successful jobs.
