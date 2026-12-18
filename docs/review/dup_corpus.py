@@ -27,6 +27,13 @@ live rows, `where` is a rough location read from the numbering scope
 (form, preamble, table cell, schedule, body). It only locates a pattern;
 it does not decide whether a number is wrong.
 
+Each row also has `positions`: where its members are among all the file's
+elements in document order, one-based with the root as 1, so member `p` is
+`list(root.iter())[p - 1]` (the parser's `order` plus 1). Many members have
+no id, so ids alone cannot join two runs' groups; Astra asked for these
+positions (docs/astra/REQUESTS.md, "ASTRA8 · Duplicate group positions").
+Code from before the parser recorded `order` gives `positions: null`.
+
 `--commit SHA` runs the parser and check of an earlier commit of this
 repository instead of the working tree's: its `tools/` is taken with
 `git archive` into a temporary folder (nothing is checked out). Code from
@@ -97,6 +104,28 @@ def read(path: Path, parse_xml) -> tuple[dict | None, bool, str | None]:
         return None, False, f"{error.reason}: {str(error)[:160]}"
 
 
+def member_positions(document: dict, rows: list[dict]) -> None:
+    """Give each duplicate row of ``document`` its members' ``positions``:
+    one-based places among all the file's elements in document order (the
+    root is 1), the parser's ``order`` plus 1.
+
+    A row's members are found again by the check's own key (context,
+    language and numbering scope, ``nzlaw.faults.duplicate_labels``); their
+    ids must be the row's ids, in order, or this stops."""
+
+    groups: dict[tuple, list[dict]] = {}
+    for prov in document["provisions"]:
+        key = (prov["ctx"], prov.get("lang") or "", "/".join(prov.get("scope") or prov["path"]))
+        groups.setdefault(key, []).append(prov)
+    for row in rows:
+        members = groups.get((row["ctx"], row["lang"], row["scope"]), [])
+        if [prov["id"] for prov in members] != row["ids"]:
+            raise ValueError(f"{row['instrument_id']} {row['ctx']} {row['scope']}: "
+                             f"the members found are not the row's ({row['ids']})")
+        row["positions"] = ([prov["order"] + 1 for prov in members]
+                            if all("order" in prov for prov in members) else None)
+
+
 def totals(rows: list[dict], kinds_in_order: tuple[str, ...]) -> dict:
     kinds = collections.Counter(row["kind"] for row in rows)
     return {"rows": len(rows), "by_kind": {kind: kinds.get(kind, 0) for kind in kinds_in_order}}
@@ -130,7 +159,9 @@ def run(args: argparse.Namespace, faults, parse_xml) -> None:
             refused.append([path.name, refusal or ""])
             continue
         admitted_files += admitted
-        for row in faults.duplicate_labels([document]):
+        found = faults.duplicate_labels([document])
+        member_positions(document, found)
+        for row in found:
             row["file"] = path.name
             row["admitted"] = admitted
             if row["kind"] == "live":
