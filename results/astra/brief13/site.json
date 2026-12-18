@@ -1,0 +1,244 @@
+{
+  "categories": {
+    "amendment-link": {
+      "denominator": 175374,
+      "evidence": {
+        "mechanical": 62
+      },
+      "instruments": 37,
+      "live_sites": 57,
+      "rows": 62
+    },
+    "below-section": {
+      "denominator": 127205,
+      "evidence": {
+        "mechanical": 4618
+      },
+      "instruments": 1161,
+      "live_sites": 4549,
+      "rows": 4618
+    },
+    "chain": {
+      "denominator": 166699,
+      "evidence": {
+        "mechanical": 1510
+      },
+      "instruments": 399,
+      "live_sites": null,
+      "rows": 1510
+    },
+    "dangling": {
+      "denominator": 414195,
+      "evidence": {
+        "mechanical": 1,
+        "proved": 341
+      },
+      "instruments": 199,
+      "live_sites": 341,
+      "rows": 342
+    },
+    "defined-term": {
+      "denominator": 22915,
+      "evidence": {
+        "mechanical": 63
+      },
+      "instruments": 1,
+      "live_sites": 63,
+      "rows": 63
+    },
+    "duplicate": {
+      "denominator": 1142506,
+      "evidence": {
+        "mechanical": 1052
+      },
+      "instruments": 236,
+      "live_sites": null,
+      "rows": 1052
+    },
+    "expired": {
+      "denominator": 400245,
+      "evidence": {
+        "proved": 109
+      },
+      "instruments": 36,
+      "live_sites": 106,
+      "rows": 109
+    },
+    "repealed": {
+      "denominator": 400245,
+      "evidence": {
+        "proved": 8582
+      },
+      "instruments": 1592,
+      "live_sites": 8198,
+      "rows": 8582
+    },
+    "te-reo": {
+      "denominator": 115,
+      "evidence": {
+        "mechanical": 58
+      },
+      "instruments": 24,
+      "live_sites": null,
+      "rows": 58
+    },
+    "type": {
+      "denominator": 191893,
+      "evidence": {
+        "mechanical": 294
+      },
+      "instruments": 166,
+      "live_sites": 294,
+      "rows": 294
+    },
+    "unverified": {
+      "denominator": 205574,
+      "evidence": {
+        "mechanical": 13608
+      },
+      "instruments": 1911,
+      "live_sites": 13606,
+      "rows": 13608
+    }
+  },
+  "checks": {
+    "bytes": 46767754,
+    "markup_or_credential_flags": 0,
+    "outputs": 19,
+    "visible_notices": [
+      "amendment-chains",
+      "data",
+      "explorer",
+      "index",
+      "methodology",
+      "non-operative",
+      "te-reo"
+    ]
+  },
+  "commit": "1cdeb579d9e96f4f6a2ab9ca7bb8cfae359df31a",
+  "findings": 16690,
+  "headlines": {
+    "acts": 2992,
+    "chain_checks": {
+      "after-version": 375,
+      "assent": 250,
+      "commencement": 206,
+      "deleted-unrecorded": 543,
+      "deletion-live": 49,
+      "deletion-missing": 25,
+      "identifier-mismatch": 50,
+      "not-monotone": 9,
+      "signature": 3
+    },
+    "claims": {
+      "ExtRef": 191965,
+      "IntRef": 208621
+    },
+    "deleted_checked": 24185,
+    "history_notes": 166699,
+    "instruments": 8890,
+    "lean_modules": 17796,
+    "methodology": {
+      "compared_rows": 3998342,
+      "controls": 29,
+      "forged": {
+        "accepted": 6,
+        "not applicable: no such claim in this instrument": 8,
+        "rejected": 22
+      },
+      "sample_rows_after_fixes": 97
+    },
+    "secondary": 5898,
+    "te_reo_lean_claims": 95,
+    "te_reo_pairs": 115
+  },
+  "instruments_csv": {
+    "also_in_corpus": {
+      "act_public_1991_38": "DLM229597"
+    },
+    "column_sums": {
+      "findings": 16692,
+      "not_findings": 13608
+    },
+    "corpus": 8890,
+    "distinct_works": 8914,
+    "outside_flags": 25,
+    "outside_only": 24,
+    "rows": 8915
+  },
+  "javascript": {
+    "categories": {
+      "amendment-link": 62,
+      "below-section": 4618,
+      "chain": 1510,
+      "dangling": 342,
+      "defined-term": 63,
+      "duplicate": 1052,
+      "expired": 109,
+      "repealed": 8582,
+      "te-reo": 58,
+      "type": 294,
+      "unverified": 13608
+    },
+    "evidence": {
+      "mechanical": 7658,
+      "proved": 9032
+    },
+    "examples": 10,
+    "facets": 42,
+    "fixed_chain": 1510,
+    "linkedom": "0.18.12",
+    "links": 45319,
+    "node": "v25.6.1",
+    "pages": 309,
+    "root_search_differences": [
+      {
+        "expected": 2,
+        "id": "DLM229597",
+        "missing": [
+          [
+            "below-section",
+            535
+          ]
+        ],
+        "observed": 1
+      }
+    ],
+    "rows": 30298,
+    "runtime_errors": 0,
+    "searches": {
+      "2001/397": 1,
+      "DLM106477": 1,
+      "Income TAX 2007": 1470,
+      "LMS1572385": 1,
+      "M\u0101ori": 801,
+      "Takeovers Code": 42,
+      "maori": 801,
+      "no-match-9999999999": 0,
+      "statement of reasons": 12
+    },
+    "secondary_live_2000_2005": 246
+  },
+  "non_operative": {
+    "files": 66,
+    "files_with_provisions": 50,
+    "files_with_references": 31,
+    "provisions": 2726,
+    "reference_only_files": 16,
+    "references": 447,
+    "rows": 3173
+  },
+  "notice": "Structural checks of published text. Not legal advice. Not an official version.",
+  "unverified": 13608,
+  "urls": {
+    "absent_from_current_xml": {
+      "act_public_1991_38": [
+        "DLM229808"
+      ]
+    },
+    "distinct_in_corpus_fragments": 25162,
+    "link": 33471,
+    "outside_corpus_fragments": 103,
+    "target_link": 15021
+  }
+}

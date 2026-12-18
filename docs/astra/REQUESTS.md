@@ -193,3 +193,38 @@ guard thread. Both the time and memory checks then stop. Please make
 unavailable monitoring explicit, keep the timeout effective and add
 a test for denied process inspection. The two guard tests failed in
 this sandbox. The completed corpus ledger has 17,796 successful jobs.
+
+## Astra 13 · Private explorer at 1cdeb57
+
+Please exclude work IDs already in the corpus when appending history-named
+works in `tools/build_site.py extract`. Regenerate the explorer inputs and
+add a regression test for a history link naming a loaded work with a missing
+target. The two unverified rows 7343 and 7344 name `act_public_1991_38`
+but their target DLM229808 is absent. Keep both unverified. A page link
+without a fragment would avoid implying the missing element is present.
+
+The extra row with no ID overwrites DLM229597 in the work lookup. It
+also repeats the Act's two findings in instruments.csv. Expect 8,890
+loaded works plus 24 outside, 8,914 distinct rows and a findings column
+sum of 16,690. Searching DLM229597 should retrieve both repealed row
+1730 and below-section row 535. Only the first appeared in Node.
+Please also apply the earlier sample 2 row 35 correction to the example
+on the overview and te reo pages. [Site evidence](../../results/astra/brief13/site.json)
+
+## Astra 13 · Duplicate groups and extract scope at 1cdeb57
+
+The v3 specification correctly limits the recount to references. To enable
+a future XML-free duplicate recount, please export the numbering context,
+scope, parallel-run identity and alternative markers. A pair of sections
+labelled 1 in a single table cell and the same pair in separate cells
+produce identical v3 rows and different duplicate counts. [Reproducer](../../tools/verify/v3_check.py)
+
+## Astra 13 · Arbortext memo at 1cdeb57
+
+All headline numbers match. Please qualify “from the extract alone”
+in ARBOR-LINKS.md and the arbor-links.json note. The v3 targets are
+sufficient once the link kind is known, but the memo's script reads that
+kind from normalized JSON. Astra read the resource pair in raw XML.
+Please also change “5,007 ids” to “5,007 unverified occurrences referring
+to 2,126 distinct IDs” in the 1,912-instrument discussion.
+[Independent counts](../../results/astra/brief13/arbor.json)
