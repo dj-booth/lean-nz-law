@@ -39,8 +39,8 @@
    "pages": ["overview", "te-reo"],
    "match": {"list": "te_reo_parity", "work_id": "act_public_2024_15", "site": "pair 2", "reason": "label sequence"},
    "title": "Whakatōhea Claims Settlement Act 2024, section 9",
-   "headline": "The English text has no subsection (5); the Māori text has one",
-   "explanation": "In section 9 the English text runs from subsection (4) to (6) with no (5), while the Māori text has a (5) with paragraphs (a) and (b). In (7) the English text has (a)(i) to (iii) and (b); the Māori text has (a) to (d). Labels and structure are compared, never meaning.",
+   "headline": "The two texts of section 9 label the paragraphs of subsections (7) and (11) differently",
+   "explanation": "In section 9, subsection (7) has paragraphs (a) to (d) in the Māori text, and paragraph (a), with subparagraphs (i) to (iii), and paragraph (b) in the English text. Subsection (11) has paragraphs (a) to (c) in the Māori text and (a) and (b) in the English. The other subsections carry the same labels in both texts; the English subsection (5) is tagged as Māori text (xml:lang mi-NZ), though its words are English. Labels and structure are compared, never meaning.",
    "site_label": "Section 9",
    "target_label": null,
    "checked": "sample 2, row 35"

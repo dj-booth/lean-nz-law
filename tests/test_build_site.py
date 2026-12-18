@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import csv
 import gzip
+import hashlib
+import html
 import html.parser
 import io
 import json
@@ -29,7 +32,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import build_site  # noqa: E402
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER  # noqa: E402
-from test_wording import LAW_PHRASES, LICENCE_WORDS  # noqa: E402
+from test_wording import COPYRIGHT, HEADER, LAW_PHRASES, LICENCE_WORDS  # noqa: E402
 
 CORPUS = ROOT / "results" / "corpus"
 COMMIT = "abc1234"
@@ -54,16 +57,118 @@ REQUESTS = re.compile(r"https?:|fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|
 PCO_PAGE = re.compile(r"https://www\.legislation\.govt\.nz/(?:act|secondary-legislation)/[a-z-]+/\d{4}/"
                       r"[0-9A-Za-z]+/en/latest/(?:#[A-Za-z0-9][A-Za-z0-9_.-]*)?")
 
+# The explorer's script, read as text: queue 13 checks it against the pages
+# and the data without running it (no node).
+SCRIPT = (ROOT / "tools" / "site_assets" / "explorer.js").read_text(encoding="utf-8")
+SCRIPT_IDS = re.compile(r'(?:\$|document\.getElementById)\(\s*"([^"]+)"\s*\)')
+# The category filter is the one element the script may find missing: a page
+# that fixes the category leaves it out, and the script checks for it.
+OPTIONAL_IDS = {"f-cat"}
+# The element each id must be, for what the script does with it (.value,
+# .options, .disabled, .innerHTML, .textContent, submit and click events).
+ID_TAGS = {"explorer": "div", "filters": "form", "f-q": "input", "f-cat": "select", "f-facet": "select",
+           "f-ev": "select", "f-type": "select", "f-from": "input", "f-to": "input", "f-site": "select",
+           "f-sort": "select", "f-size": "select", "f-reset": "button", "download-view": "button",
+           "f-facet-label": "label", "status": "p", "pager": "nav"}
+
 
 def quietly(function, *args, **kwargs):
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         return function(*args, **kwargs)
 
 
+def strict_json(text: str):
+    """JSON with no NaN or Infinity and no key given twice in one object."""
+
+    def constant(name):
+        raise ValueError(f"not JSON: {name}")
+
+    def pairs(items):
+        keys = [key for key, _ in items]
+        if len(keys) != len(set(keys)):
+            raise ValueError(f"a key given twice: {keys}")
+        return dict(items)
+
+    return json.loads(text, parse_constant=constant, object_pairs_hook=pairs)
+
+
 def explorer_payload(site: Path) -> dict:
     text = (site / "data" / "explorer-data.js").read_text(encoding="utf-8")
     start = text.index("window.NZLAW_DATA = ") + len("window.NZLAW_DATA = ")
     return json.loads(text[start:text.rindex(";")])
+
+
+def script_array(name: str) -> list:
+    """A list literal the script assigns to ``name``."""
+
+    match = re.search(rf"\b{name} = (\[[^\]]*\])", SCRIPT)
+    if match is None:
+        raise AssertionError(f"the script assigns no list to {name}")
+    return json.loads(match.group(1))
+
+
+def work_page(work_id: str) -> str:
+    """A work's page on legislation.govt.nz, from its work id alone."""
+
+    return "https://www.legislation.govt.nz/" + work_id.replace("_", "/") + "/en/latest/"
+
+
+def js_link(instrument: list, element: str) -> str:
+    """The script's link(): the instrument's page, with the element's id as
+    the fragment unless it is the instrument's root."""
+
+    return instrument[6] + "#" + element if element and element != instrument[0] else instrument[6]
+
+
+def strings_in(value):
+    """Every string in a JSON value, keys included."""
+
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings_in(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield key
+            yield from strings_in(item)
+
+
+class Elements(html.parser.HTMLParser):
+    """Each element with an id (in order, so repeats show), the scripts a page
+    loads, the options of each select, the attributes of the explorer's root
+    and the tags inside it."""
+
+    def __init__(self):
+        super().__init__()
+        self.ids, self.scripts, self.options, self.hrefs = [], [], {}, []
+        self.root, self.inside, self._select, self._depth = None, collections.Counter(), None, 0
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append((attrs["id"], tag))
+        if tag == "script" and "src" in attrs:
+            self.scripts.append(attrs["src"])
+        if tag == "a" and "href" in attrs:
+            self.hrefs.append(attrs["href"])
+        if tag == "select":
+            self._select = attrs.get("id")
+            self.options[self._select] = []
+        if tag == "option" and self._select is not None:
+            self.options[self._select].append((attrs.get("value"), "selected" in attrs))
+        if attrs.get("id") == "explorer":
+            self.root, self._depth = attrs, 1
+        elif self._depth:
+            self.inside[tag] += 1
+            if tag == "div":
+                self._depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == "select":
+            self._select = None
+        if tag == "div" and self._depth:
+            self._depth -= 1
 
 
 class Links(html.parser.HTMLParser):
@@ -363,6 +468,458 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn("#", example["link"])
         for example in on_overview:
             self.assertIn(f'id="example-{example["id"]}"', index)
+
+    # ------------------------------------------------------------ queue 13: the script, checked without running it
+
+    def parsed(self, page: str) -> Elements:
+        parser = Elements()
+        parser.feed((self.site / page).read_text(encoding="utf-8"))
+        return parser
+
+    def script_pages(self) -> list[str]:
+        pages = [page for page in PAGES if "assets/explorer.js" in self.parsed(page).scripts]
+        self.assertEqual(pages, ["explorer.html", "amendment-chains.html"])
+        return pages
+
+    def test_every_element_id_the_script_reads_is_on_each_page_that_loads_it(self):
+        wanted = set(SCRIPT_IDS.findall(SCRIPT))
+        self.assertEqual(wanted, set(ID_TAGS))
+        self.assertIn("if (!f.cat)", SCRIPT)            # the script copes with a page without the filter
+        for page in self.script_pages():
+            parser = self.parsed(page)
+            # The data first: the script reads window.NZLAW_DATA as it loads.
+            self.assertEqual(parser.scripts, ["data/explorer-data.js", "assets/explorer.js"], page)
+            ids = [ident for ident, _ in parser.ids]
+            self.assertEqual(len(ids), len(set(ids)), f"{page}: an id used twice")
+            tags = dict(parser.ids)
+            fixed = parser.root.get("data-category")
+            self.assertIsNotNone(fixed, page)
+            for ident in sorted(wanted):
+                if ident in OPTIONAL_IDS and fixed:
+                    self.assertNotIn(ident, tags, page)
+                    continue
+                self.assertIn(ident, tags, f"{page}: the script reads #{ident}")
+                self.assertEqual(tags[ident], ID_TAGS[ident], f"{page}: #{ident}")
+            # root.querySelector("tbody") must find the rows' body, and only it.
+            self.assertIn('querySelector("tbody")', SCRIPT)
+            self.assertEqual(parser.inside["tbody"], 1, page)
+        for page in set(PAGES) - set(self.script_pages()):
+            self.assertNotIn("explorer", dict(self.parsed(page).ids), page)
+
+    def test_the_options_the_script_compares_are_the_pages_options(self):
+        evidence, types, sizes = script_array("EV"), script_array("TYPE_CODES"), script_array("SIZES")
+        default_size = re.search(r'\bsize: "(\d+)"', SCRIPT).group(1)
+        sorts = set(re.findall(r'sort === "(\w+)"', SCRIPT))
+        payload = explorer_payload(self.site)
+        self.assertEqual(len(types), len(payload["types"]))
+        for page in self.script_pages():
+            options = self.parsed(page).options
+            values = {name: [value for value, _ in found] for name, found in options.items()}
+            self.assertEqual(values["f-ev"], [""] + evidence, page)
+            self.assertEqual(values["f-type"], [""] + types, page)
+            self.assertEqual(values["f-size"], sizes, page)
+            self.assertEqual([value for value, selected in options["f-size"] if selected], [default_size], page)
+            self.assertEqual(values["f-site"], ["", "live"], page)
+            self.assertIn('S[r[5]] !== "live"', SCRIPT)
+            self.assertEqual(values["f-sort"][0], "", page)
+            self.assertEqual(set(values["f-sort"][1:]), sorts, page)
+            # The script fills these in from the data.
+            self.assertEqual(values["f-facet"], [], page)
+            self.assertEqual(values.get("f-cat", []), [], page)
+
+    def test_every_link_into_the_explorer_names_rows_it_has(self):
+        keys = set(script_array("KEYS"))
+        payload = explorer_payload(self.site)
+        codes = {category["code"]: number for number, category in enumerate(payload["categories"])}
+        rows = {(row[0], row[12]) for row in payload["rows"]}
+        checked = 0
+        for page in PAGES:
+            parser = self.parsed(page)
+            fixed = parser.root.get("data-category") if parser.root else None
+            for href in parser.hrefs:
+                path, _, fragment = href.partition("#")
+                if "=" not in fragment:
+                    continue
+                self.assertIn(path, ("", "explorer.html"), f"{page}: {href}")
+                if path == "":
+                    self.assertTrue(fixed, f"{page}: {href} filters a page with no explorer")
+                params = dict(urllib.parse.parse_qsl(fragment, keep_blank_values=True, strict_parsing=True))
+                self.assertLessEqual(set(params), keys, f"{page}: {href}")
+                category = params.get("cat", fixed if path == "" else "")
+                self.assertIn(category, codes, f"{page}: {href}")
+                if "facet" in params:
+                    facets = {name for name, _ in payload["categories"][codes[category]]["facets"]}
+                    self.assertIn(params["facet"], facets, f"{page}: {href}")
+                if "n" in params:
+                    self.assertRegex(params["n"], r"^\d{1,5}$")
+                    self.assertIn((codes[category], int(params["n"])), rows, f"{page}: {href}")
+                checked += 1
+        self.assertGreater(checked, 20)
+
+    def test_every_page_fragment_names_an_element_of_the_page_it_opens(self):
+        ids = {page: {ident for ident, _ in self.parsed(page).ids} for page in PAGES}
+        for page in PAGES:
+            for href in self.parsed(page).hrefs:
+                parts = urllib.parse.urlsplit(href)
+                if parts.scheme or not parts.fragment or "=" in parts.fragment:
+                    continue
+                self.assertIn(parts.fragment, ids[parts.path or page], f"{page}: {href}")
+
+    # ------------------------------------------------------------ queue 13: every data file, parsed strictly
+
+    def test_the_explorer_data_is_one_assignment_of_strict_json(self):
+        lines = (self.site / "data" / "explorer-data.js").read_text(encoding="utf-8").split("\n")
+        self.assertEqual(lines[0], f"/* {build_site.HEADER} Written by tools/build_site.py; do not edit. */")
+        self.assertEqual(lines[2:], [""])
+        self.assertTrue(lines[1].startswith("window.NZLAW_DATA = ") and lines[1].endswith(";"))
+        payload = strict_json(lines[1][len("window.NZLAW_DATA = "):-1])
+        self.assertEqual(payload, explorer_payload(self.site))
+        self.assertEqual(set(payload), {"schema_version", "header", "categories", "types", "strings", "instruments",
+                                        "rows"})
+        self.assertEqual(payload["header"], build_site.HEADER)
+        # Every field the script reads is there.
+        self.assertLessEqual(set(re.findall(r"\bD\.([A-Za-z_]\w*)", SCRIPT)), set(payload))
+        fields = set(re.findall(r"\bcategory\.([A-Za-z_]\w*)", SCRIPT)) | set(
+            re.findall(r"\bC\[(?:[^\[\]]|\[[^\]]*\])*\]\.([A-Za-z_]\w*)", SCRIPT))
+        self.assertIn("finding", set(re.findall(r"\bC\[(?:[^\[\]]|\[[^\]]*\])*\]\.([A-Za-z_]\w*)", SCRIPT)))
+        self.assertEqual(fields, {"code", "label", "short", "finding", "facet", "facets", "rows"})
+        for category in payload["categories"]:
+            self.assertLessEqual(fields, set(category), category["code"])
+
+    def test_the_explorer_rows_have_the_shape_the_script_reads(self):
+        payload = explorer_payload(self.site)
+        strings, instruments = payload["strings"], payload["instruments"]
+        self.assertEqual(len(strings), len(set(strings)))
+        self.assertTrue(all(isinstance(value, str) for value in strings))
+        string_at = (5, 9, 11, 13)
+        kinds = (int, int, int, str, str, int, str, str, int, int, str, int, int, int)
+        for row in payload["rows"]:
+            self.assertEqual([type(value) for value in row], list(kinds), row)
+            self.assertLess(row[0], len(payload["categories"]))
+            self.assertIn(row[1], (0, 1))
+            self.assertLess(row[2], len(instruments))
+            self.assertTrue(-1 <= row[8] < len(instruments), row)
+            self.assertTrue(all(0 <= row[index] < len(strings) for index in string_at), row)
+            self.assertGreaterEqual(row[12], 0)
+        for instrument in instruments:
+            self.assertEqual([type(value) for value in instrument], [str, str, str, str, int, int, str], instrument)
+            self.assertIn(instrument[4], (0, 1))
+        self.assertEqual(len({instrument[1] for instrument in instruments}), len(instruments))
+        codes = [category["code"] for category in payload["categories"]]
+        self.assertEqual(len(codes), len(set(codes)))
+
+    def test_every_download_parses_and_the_csv_and_json_lines_agree(self):
+        def cell(value):
+            return "" if value is None else "yes" if value is True else "no" if value is False else str(value)
+
+        def csv_rows(name):
+            text = (self.site / "data" / name).read_text(encoding="utf-8")
+            self.assertTrue(text.startswith("﻿"), name)
+            return list(csv.reader(io.StringIO(text[1:], newline="")))
+
+        strict_json((self.site / "data" / "summary.json").read_text(encoding="utf-8"))
+        pairs = (("findings", build_site.ROW_FIELDS), ("unverified-external-refs", build_site.ROW_FIELDS),
+                 ("non-operative", build_site.NONOP_FIELDS))
+        for stem, fields in pairs:
+            with open(self.site / "data" / f"{stem}.jsonl", encoding="utf-8") as handle:
+                records = [strict_json(line) for line in handle]
+            table = csv_rows(f"{stem}.csv")
+            self.assertEqual(table[0], list(fields), stem)
+            self.assertEqual(len(table) - 1, len(records), stem)
+            for record, row in zip(records, table[1:]):
+                self.assertEqual(list(record), list(fields), stem)
+                self.assertEqual([cell(record[field]) for field in fields], row, stem)
+        instruments = csv_rows("instruments.csv")
+        self.assertEqual(instruments[0], list(build_site.INSTRUMENT_FIELDS))
+        summary = csv_rows("summary.csv")
+        self.assertEqual([row[0] for row in summary[1:]], [entry["code"] for entry in self.summary["categories"]])
+        self.assertEqual([int(row[3]) for row in summary[1:]], [entry["rows"] for entry in self.summary["categories"]])
+
+    def test_the_data_page_lists_each_download_as_it_is(self):
+        listed = re.findall(r'<tr><td><a href="data/([^"]+)" download>[^<]*</a></td><td>[^<]*</td>'
+                            r'<td class="num">([\d,]+)</td><td class="num">([\d,]+)</td>'
+                            r'<td><code class="hash">([0-9a-f]{64})</code></td></tr>',
+                            (self.site / "data.html").read_text(encoding="utf-8"))
+        self.assertEqual([name for name, *_ in listed], list(DOWNLOADS))
+        for name, rows, size, digest in listed:
+            data = (self.site / "data" / name).read_bytes()
+            self.assertEqual(int(size.replace(",", "")), len(data), name)
+            self.assertEqual(digest, hashlib.sha256(data).hexdigest(), name)
+            if name == "summary.json":
+                count = len(json.loads(data)["categories"])
+            elif name.endswith(".jsonl"):
+                count = data.count(b"\n")
+            else:
+                count = len(list(csv.reader(io.StringIO(data.decode("utf-8")[1:], newline="")))) - 1
+            self.assertEqual(int(rows.replace(",", "")), count, name)
+
+    # ------------------------------------------------------------ queue 13: counts and addresses, against results/corpus
+
+    def test_the_explorer_data_matches_results_corpus_with_no_drift(self):
+        payload = explorer_payload(self.site)
+        summary, lists = self.report["summary"], self.report["list_lengths"]
+        by_code = {category.code: category for category in build_site.CATEGORIES}
+        self.assertEqual([category["code"] for category in payload["categories"]],
+                         [category.code for category in build_site.CATEGORIES])
+        counted = collections.defaultdict(collections.Counter)
+        for row in payload["rows"]:
+            counts = counted[row[0]]
+            counts["rows"] += 1
+            counts[("proved", "mechanical")[row[1]]] += 1
+            counts["live"] += payload["strings"][row[5]] == "live"
+            counts[("facet", payload["strings"][row[11]])] += 1
+        for number, category in enumerate(payload["categories"]):
+            key = by_code[category["code"]].key
+            if key == "te_reo_parity":
+                expected, evidence = len(self.tereo["findings"]), summary["evidence"]["te_reo_parity/findings"]
+            else:
+                expected, evidence = lists[key], summary["evidence"][key]
+            counts = counted[number]
+            self.assertEqual((category["rows"], counts["rows"]), (expected, expected), key)
+            self.assertEqual({name: counts[name] for name in ("proved", "mechanical") if counts[name]}, evidence, key)
+            if summary["live_sites"].get(key) is not None:
+                self.assertEqual(counts["live"], summary["live_sites"][key], key)
+            self.assertEqual({name: count for name, count in category["facets"]},
+                             {name[1]: count for name, count in counts.items() if isinstance(name, tuple)}, key)
+        self.assertEqual(sum(1 for row in payload["rows"] if payload["categories"][row[0]]["finding"]),
+                         self.summary["findings"])
+
+    def test_every_address_is_its_work_page_with_the_element_as_the_fragment(self):
+        payload = explorer_payload(self.site)
+        instruments = payload["instruments"]
+        for instrument in instruments:
+            self.assertEqual(instrument[6], work_page(instrument[1]), instrument)
+            self.assertTrue(PCO_PAGE.fullmatch(instrument[6]), instrument)
+        self.assertEqual(len({instrument[6] for instrument in instruments}), len(instruments))
+        # The rows the downloads hold are the explorer's rows, in its order,
+        # and their links are the links the script makes.
+        rows = {True: [], False: []}
+        for row in payload["rows"]:
+            rows[payload["categories"][row[0]]["finding"]].append(row)
+        for name, finding in (("findings.jsonl", True), ("unverified-external-refs.jsonl", False)):
+            with open(self.site / "data" / name, encoding="utf-8") as handle:
+                records = [json.loads(line) for line in handle]
+            self.assertEqual(len(records), len(rows[finding]), name)
+            for row, record in zip(rows[finding], records):
+                instrument = instruments[row[2]]
+                self.assertEqual((record["work_id"], record["report_row"], record["anchor"]),
+                                 (instrument[1], row[12], row[4]), name)
+                self.assertEqual(record["link"], js_link(instrument, row[4]), name)
+                self.assertTrue(record["link"].startswith(work_page(record["work_id"])), name)
+                target = instruments[row[8]] if row[8] >= 0 else None
+                self.assertEqual(record["target_link"], js_link(target, row[7]) if target and row[7] else "", name)
+                if record["target_link"]:
+                    self.assertTrue(PCO_PAGE.fullmatch(record["target_link"]), record["target_link"])
+        with open(self.site / "data" / "non-operative.jsonl", encoding="utf-8") as handle:
+            for line in handle:
+                record = json.loads(line)
+                anchor = record["anchor"]
+                self.assertEqual(record["link"], work_page(record["work_id"]) + (
+                    "#" + anchor if anchor and anchor != record["instrument_id"] else ""), record)
+        # Every page of the site links only to pages of works it lists.
+        with open(self.site / "data" / "instruments.csv", encoding="utf-8") as handle:
+            listed = {row["url"] for row in csv.DictReader(io.StringIO(handle.read()[1:]))}
+        for page in PAGES:
+            for href in self.parsed(page).hrefs:
+                if href.startswith("https:"):
+                    self.assertIn(href.partition("#")[0], listed, f"{page}: {href}")
+
+    def test_a_work_in_the_corpus_is_never_called_outside_it(self):
+        with open(self.site / "data" / "instruments.csv", encoding="utf-8") as handle:
+            works = list(csv.DictReader(io.StringIO(handle.read()[1:])))
+        self.assertEqual(len({work["work_id"] for work in works}), len(works))
+        in_corpus = {work["url"] for work in works if work["in_corpus"] == "yes"}
+        self.assertEqual(len(in_corpus), self.summary["corpus"]["instruments"])
+        self.assertEqual(len(works) - len(in_corpus), self.summary["corpus"]["named_outside_the_corpus"])
+        said = 0
+        with open(self.site / "data" / "unverified-external-refs.jsonl", encoding="utf-8") as handle:
+            for line in handle:
+                record = json.loads(line)
+                if record["detail"].endswith("that work is not in the corpus"):
+                    said += 1
+                    self.assertNotIn(record["target_link"].partition("#")[0], in_corpus, record["report_row"])
+        self.assertGreater(said, 0)
+        # The Māori Purposes (Wi Pere Trust) Act 1991 is in the corpus; queue
+        # 11's extract also lists it as named outside it.
+        payload = explorer_payload(self.site)
+        wi_pere = [instrument for instrument in payload["instruments"] if instrument[1] == "act_public_1991_38"]
+        self.assertEqual([instrument[0] for instrument in wi_pere], ["DLM229597"])
+
+    # ------------------------------------------------------------ queue 13: notices, XML and secrets
+
+    def test_every_html_file_carries_the_notices_word_for_word(self):
+        self.assertEqual(COPYRIGHT_NOTE, COPYRIGHT)
+        self.assertEqual(build_site.HEADER, HEADER + ".")
+        self.assertEqual(DISCLAIMER, HEADER + " of New Zealand legislation.")
+        written = sorted(path.relative_to(self.site).as_posix() for path in self.site.rglob("*.html"))
+        self.assertEqual(written, sorted(PAGES))
+        for page in written:
+            text = (self.site / page).read_text(encoding="utf-8")
+            banner = text[text.index('<div class="banner"'):text.index('<header class="masthead">')]
+            footer = text[text.index('<footer class="site-footer">'):text.index("</footer>")]
+            self.assertIn(f'<p class="banner-lead">{HEADER}.</p>', banner, page)
+            self.assertIn(f'<p class="banner-notice">{COPYRIGHT}</p>', banner, page)
+            self.assertIn(f"<p>{DISCLAIMER}</p>", footer, page)
+            self.assertIn(f"<p>{COPYRIGHT}</p>", footer, page)
+            self.assertEqual(text.count(COPYRIGHT), 2, page)
+
+    def test_no_xml_or_secret_hides_behind_an_escape(self):
+        for page in PAGES:
+            text = html.unescape((self.site / page).read_text(encoding="utf-8"))
+            for label, pattern in (("XML", XML_MARKS), ("PCO markup", PCO_TAGS), ("secret or contact", SECRETS)):
+                match = pattern.search(text)
+                self.assertIsNone(match, f"{page}: {label}: {match and text[max(0, match.start() - 40):match.end() + 40]}")
+        sources = [explorer_payload(self.site), json.loads((self.site / "data" / "summary.json").read_text("utf-8")),
+                   json.loads((build_site.ASSETS / "examples.json").read_text(encoding="utf-8"))]
+        for name in ("rows.jsonl.gz", "instruments.jsonl.gz", "nonoperative.jsonl.gz"):
+            sources.append(build_site.read_jsonl_gz(build_site.DATA / name))
+        sources.append(json.loads((build_site.DATA / "meta.json").read_text(encoding="utf-8")))
+        scanned = 0
+        for source in sources:
+            for value in strings_in(source):
+                scanned += 1
+                for label, pattern in (("XML", XML_MARKS), ("PCO markup", PCO_TAGS), ("markup", MARKUP),
+                                       ("secret or contact", SECRETS)):
+                    match = pattern.search(value)
+                    self.assertIsNone(match, f"{label}: {value[:200]!r}")
+                self.assertNotIn(str(ROOT), value)
+        self.assertGreater(scanned, 100_000)
+        for name in ("explorer.js", "site.css", "examples.json"):
+            text = (build_site.ASSETS / name).read_text(encoding="utf-8")
+            match = SECRETS.search(text)
+            self.assertIsNone(match, f"{name}: {match and match.group(0)}")
+
+    def test_the_site_stays_a_local_preview(self):
+        for page in PAGES:
+            text = (self.site / page).read_text(encoding="utf-8")
+            self.assertIn('<meta name="robots" content="noindex, nofollow">', text, page)
+            self.assertIn('<meta name="referrer" content="no-referrer">', text, page)
+            self.assertIn(f'<p class="banner-preview">{build_site.PREVIEW}</p>', text, page)
+        # Nothing in the repository publishes it: no Pages files, and no
+        # workflow that deploys anything.
+        for name in ("CNAME", ".nojekyll", "docs/CNAME", "docs/.nojekyll", "docs/index.html"):
+            self.assertFalse((ROOT / name).exists(), name)
+        workflows = ROOT / ".github" / "workflows"
+        for path in sorted(workflows.glob("*")) if workflows.is_dir() else []:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"deploy-pages|upload-pages-artifact|gh-pages|github-pages", path.name)
+
+    # ------------------------------------------------------------ queue 13: what the methodology states
+
+    def test_the_methodology_states_the_cross_check_the_recount_and_the_second_reading(self):
+        crosscheck = json.loads((ROOT / "results" / "astra" / "b12-crosscheck.json").read_text(encoding="utf-8"))
+        second = json.loads((ROOT / "results" / "astra" / "second-reader-sample.json").read_text(encoding="utf-8"))
+        recount = json.loads((ROOT / "results" / "extract" / "recount.json").read_text(encoding="utf-8"))
+        rows = sum(crosscheck["comparison"]["both_matched_keys"].values())
+        same_decision = sum((row["astra"] == "false-positive") == (row["claude"] == "false-positive")
+                            for row in second["rows"])
+        # The figures of Astra 12 (queue 13 brief).
+        self.assertEqual((rows, sum(crosscheck["comparison"]["counts_all"].values())), (3998342, 0))
+        self.assertEqual((second["checked"], second["agreed"], same_decision), (100, 99, 100))
+        verification = self.summary["verification"]
+        self.assertEqual((verification["crosscheck"]["rows"], verification["crosscheck"]["differences"]), (rows, 0))
+        self.assertEqual(verification["crosscheck"]["lean_modules"], self.lean["modules_generated"])
+        self.assertEqual((verification["second_reader"]["same_verdict"], verification["second_reader"]["same_decision"]),
+                         (99, 100))
+        self.assertTrue(verification["extract_v3"]["equal_to_the_report"])
+        page = (self.site / "methodology.html").read_text(encoding="utf-8")
+        for text in (f"agree on {rows:,} of {rows:,} rows over the 8,890 files",
+                     "17,796 of 17,796 module records", "for 100 of 100 rows", "the same verdict for 99 of 100",
+                     "The one difference is sample 1, row 9: true for the first reader and deliberate for the second",
+                     "corrected the written reason of sample 2, row 35; its verdict stands",
+                     "“notice to admit documents” and “notice to admit facts”", "equals the report's counts byte for byte",
+                     "The PCO's manifest lists 35,913 works", "The largest Lean process used 2,043 MiB"):
+            self.assertIn(text, page)
+        for category in build_site.CATEGORIES:
+            if category.key in recount["list_lengths"]:
+                count = f"{recount['list_lengths'][category.key]:,}"
+                self.assertIn(f'<tr><td>{category.label}</td><td class="num">{count}</td><td class="num">{count}</td></tr>',
+                              page)
+
+    def test_the_whakatohea_example_has_the_second_readings_correction(self):
+        examples = {example["id"]: example for example in
+                    json.loads((build_site.ASSETS / "examples.json").read_text(encoding="utf-8"))["examples"]}
+        example = examples["whakatohea-9"]
+        self.assertNotIn("no subsection (5)", example["headline"] + example["explanation"])
+        self.assertNotIn("with no (5)", example["explanation"])
+        self.assertIn("(7)", example["headline"])
+        for page in ("index.html", "te-reo.html"):
+            text = (self.site / page).read_text(encoding="utf-8")
+            self.assertIn(html.escape(example["headline"], quote=True), text, page)
+            self.assertNotIn("has no subsection (5)", text, page)
+
+
+class VerificationInputTests(unittest.TestCase):
+    """The build refuses a methodology its committed files do not bear out
+    (queue 13). Each test changes one input in memory."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inputs = build_site.load_inputs()
+
+    def changed(self, name: str, change) -> build_site.Inputs:
+        value = json.loads(json.dumps(self.inputs.review[name]))
+        change(value)
+        return self.inputs._replace(review={**self.inputs.review, name: value})
+
+    def test_the_committed_inputs_have_no_problems(self):
+        self.assertEqual(build_site.verification_problems(self.inputs), [])
+        by_work = build_site.works(self.inputs.instruments)
+        self.assertEqual(build_site.example_sample_problems(self.inputs.examples, self.inputs.review, by_work), [])
+        self.assertEqual(build_site.check_inputs(self.inputs), [])
+
+    def test_a_recount_that_drifts_from_the_report_is_refused(self):
+        inputs = self.changed("extract_v3", lambda value: value["list_lengths"].update(dangling_refs=341))
+        problems = build_site.verification_problems(inputs)
+        self.assertTrue(any("results/extract/recount.json differs" in problem for problem in problems), problems)
+
+    def test_a_first_reading_the_second_reader_did_not_see_is_refused(self):
+        def change(value):
+            value["rows"][0]["verdict"] = "false-positive"
+
+        problems = build_site.verification_problems(self.changed("sample_1", change))
+        self.assertTrue(any("the first reading of sample 1 differs" in problem for problem in problems), problems)
+
+    def test_a_second_reading_that_does_not_add_up_is_refused(self):
+        problems = build_site.verification_problems(self.changed("second_reader", lambda value: value.update(agreed=100)))
+        self.assertTrue(any("do not add up" in problem for problem in problems), problems)
+
+    def test_a_cross_check_of_this_run_that_differs_from_results_corpus_is_refused(self):
+        def change(value):
+            value["corpus"]["claims"]["IntRef"] -= 1
+
+        problems = build_site.verification_problems(self.changed("proof_audit", change))
+        self.assertTrue(any("cross-check of this run differs" in problem for problem in problems), problems)
+
+    def test_an_example_must_be_a_row_both_readers_judged_true(self):
+        by_work = build_site.works(self.inputs.instruments)
+        example = next(item for item in self.inputs.examples if item["id"] == "crown-minerals-89")
+        # Sample 1, row 9 is in another instrument, and the second reader
+        # judged it deliberate.
+        moved = {**example, "checked": "sample 1, row 9"}
+        problems = build_site.example_sample_problems([moved], self.inputs.review, by_work)
+        self.assertEqual(len(problems), 2, problems)
+        self.assertIn("is in another instrument", problems[0])
+        self.assertIn("the second reader did not judge sample 1, row 9 true", problems[1])
+        self.assertEqual(build_site.example_sample_problems([{**example, "checked": "row 7"}], self.inputs.review,
+                                                            by_work), ["example crown-minerals-89: names no sample row ('row 7')"])
+
+    def test_an_address_that_is_not_its_works_page_is_refused(self):
+        entry = next(item for item in self.inputs.instruments if item["work_id"] == "act_public_1991_70")
+        wrong = {**entry, "url": "https://www.legislation.govt.nz/act/public/1991/71/en/latest/"}
+        self.assertEqual(build_site.link_problems([], [], [wrong]),
+                         ["act_public_1991_70: address 'https://www.legislation.govt.nz/act/public/1991/71/en/latest/'"
+                          " is not the page of its work id"])
+        self.assertEqual(build_site.link_problems([], [], [entry]), [])
+        self.assertEqual(build_site.pco_page("secondary-legislation_pco-drafted_2015_256"),
+                         "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2015/256/en/latest/")
+
+    def test_a_work_keeps_its_corpus_entry(self):
+        inside = {"work_id": "act_public_1991_38", "id": "DLM229597", "in_corpus": True}
+        outside = {"work_id": "act_public_1991_38", "id": None, "in_corpus": False}
+        other = {"work_id": "act_public_1907_40", "id": None, "in_corpus": False}
+        for order in ([inside, outside, other], [outside, other, inside]):
+            self.assertEqual(build_site.works(order), {"act_public_1991_38": inside, "act_public_1907_40": other})
 
 
 class HelperTests(unittest.TestCase):

@@ -54,6 +54,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from nzlaw import COPYRIGHT_NOTE, DISCLAIMER  # noqa: E402
+from nzlaw.extract_recount import compare as compare_recount  # noqa: E402
 from nzlaw.parse_xml import NON_OPERATIVE_BLOCKS, non_operative  # noqa: E402
 
 CORPUS = ROOT / "results" / "corpus"
@@ -447,12 +448,14 @@ def extract(args) -> int:
         elif row["list"] == "amendment_chain_findings" and row["target"]:
             row["target_instrument"] = row["instrument"]
 
-    # Works the unverified rows name by history link (not in the corpus).
+    # Works the unverified rows name by history link that are not in the
+    # corpus (a work in the corpus keeps its one entry; queue 13).
+    corpus_works = {entry["work_id"] for entry in instruments}
     named = {}
     for row in rows:
         work_id = ((row["detail"].get("named_instrument") or {}).get("work_id")
                    if row["list"] == "external_unverified_refs" else None)
-        if work_id and work_id not in named:
+        if work_id and work_id not in named and work_id not in corpus_works:
             work = manifest.get(work_id)
             if work and (work.get("formats") or {}).get("html"):
                 number = work_id.rsplit("_", 1)[-1]
@@ -569,7 +572,14 @@ REVIEW_FILES = {
     "runner_equiv": "results/review/runner-equiv-corpus.json",
     "extract_v2": "results/astra/extract-direct-v2/diff-summary.json",
     "extract_v2_control": "results/astra/extract-direct-v2/control.json",
+    # Queue 13: the version 3 recount, Astra 12's cross-check of the corpus
+    # run, its audit of the Lean build records and its second reading.
+    "extract_v3": "results/extract/recount.json",
+    "crosscheck": "results/astra/b12-crosscheck.json",
+    "proof_audit": "results/astra/brief12/proof-audit.json",
+    "second_reader": "results/astra/second-reader-sample.json",
 }
+SAMPLE_ROW = re.compile(r"sample ([12]), row (\d+)")
 
 
 def load_inputs(data_dir: Path = DATA) -> Inputs:
@@ -601,6 +611,120 @@ def chain_keys(rows: list[dict]) -> list[str]:
         seen[base] += 1
         keys.append(base if seen[base] == 1 else f"{base}#{seen[base]}")
     return keys
+
+
+def works(instruments: list[dict]) -> dict:
+    """Each work id's one entry. A work in the corpus keeps its corpus entry
+    when the data also lists it as named by a history note: the extract of
+    queue 11 lists the Māori Purposes (Wi Pere Trust) Act 1991 both ways, and
+    the site must not call that Act outside the corpus (queue 13)."""
+
+    by_work = {entry["work_id"]: entry for entry in instruments if not entry["in_corpus"]}
+    by_work.update((entry["work_id"], entry) for entry in instruments if entry["in_corpus"])
+    return by_work
+
+
+def second_reading(review: dict) -> dict:
+    """Astra 12's second reading of the two findings samples, with how often
+    it agrees with the first: on the verdict, and on the decision between a
+    finding (true or deliberate) and a false positive."""
+
+    second = review["second_reader"]
+    rows = second["rows"]
+    by_key = {row["key"]: row for row in rows}
+
+    def decision(verdict: str) -> bool:
+        return verdict == "false-positive"
+
+    def agreement(chosen: list[dict]) -> dict:
+        return {"rows": len(chosen), "same_verdict": sum(1 for row in chosen if row["astra"] == row["claude"]),
+                "same_decision": sum(1 for row in chosen if decision(row["astra"]) == decision(row["claude"]))}
+
+    samples = []
+    for entry in second["by_sample"]:
+        counts = entry["counts"]
+        samples.append({"sample": entry["sample"], "true": counts.get("true", 0),
+                        "deliberate": counts.get("deliberate", 0), "false_positive": counts.get("false-positive", 0),
+                        **agreement([row for row in rows if row["sample"] == entry["sample"]])})
+    return {
+        "commit": second["commit"][:7], **agreement(rows), "samples": samples,
+        "differences": [{"sample": row["sample"], "row": row["number"], "first": row["claude"],
+                         "second": row["astra"]} for row in rows if row["astra"] != row["claude"]],
+        "differences_both_findings": all(not decision(row["astra"]) and not decision(row["claude"])
+                                         for row in rows if row["astra"] != row["claude"]),
+        "reasons_corrected": [{"sample": by_key[key]["sample"], "row": by_key[key]["number"]}
+                              for key in second["reason_corrections"] if key in by_key],
+    }
+
+
+def crosscheck(review: dict) -> dict:
+    """Astra 12's cross-check of the corpus run and its audit of the Lean
+    build records, as the site states them."""
+
+    found, audit = review["crosscheck"], review["proof_audit"]
+    comparison, corpus = found["comparison"], audit["corpus"]
+    proof = found["observations"]["verification"]["proof_audit"]
+    forged = found["observations"]["lean"]
+    return {
+        "commit": found["commit"][:7], "audit_commit": audit["commit"][:7],
+        "files": comparison["agreement"]["core"], "rows": sum(comparison["both_matched_keys"].values()),
+        "differences": sum(comparison["counts_all"].values()),
+        "files_with_differences": len(comparison["files_with_diffs"]),
+        "recount_discrepancies": len(found["recount"]["discrepancies"]),
+        "lean_modules": corpus["modules"], "lean_modules_built": corpus["rc_zero"],
+        "lean_modules_killed": corpus["killed"], "claims": corpus["claims"],
+        "recompiled": proof["full_corpus_recompiled"], "repository_lean_files": len(audit["repository"]),
+        "repository_hits": len(audit["repo_hits"]), "forbidden_tactic_uses": proof["forbidden_tactic_uses"],
+        "admit_strings": [{"file": hit["file"], "literal": hit["literal"].strip('"')} for hit in corpus["hits"]],
+        "forgeries_rejected": sum(case["forgeries_rejected"] for case in forged),
+        "forgeries_run": sum(case["forgeries_run"] for case in forged),
+        "controls_accepted": sum(case["controls_accepted"] for case in forged),
+        "controls_run": sum(case["controls_run"] for case in forged),
+    }
+
+
+def recount_lists(review: dict) -> list[str]:
+    """The site's categories the version 3 recount counts, in the site's order."""
+
+    return [category.key for category in CATEGORIES if category.key in review["extract_v3"]["list_lengths"]]
+
+
+def verification_problems(inputs: Inputs) -> list[str]:
+    """The figures the methodology states from Astra's files and the
+    recount, against results/corpus/ and against each other (queue 13)."""
+
+    problems, review = [], inputs.review
+    recount = compare_recount(review["extract_v3"], inputs.summary)
+    if not recount["equal"]:
+        problems.append("results/extract/recount.json differs from results/corpus/report-summary.json: "
+                        + "; ".join(recount["differences"][:5]))
+    second = review["second_reader"]
+    reading = second_reading(review)
+    if (reading["rows"], reading["same_verdict"]) != (second["checked"], second["agreed"]):
+        problems.append("the second reader's rows do not add up to its own totals")
+    stated = review["crosscheck"]["observations"]["verification"]["second_reader"]
+    if (stated["checked"], stated["agreed"], stated["structural_agreement"]) != (
+            reading["rows"], reading["same_verdict"], reading["same_decision"]):
+        problems.append("the second reading differs from Astra's cross-check of it")
+    if second["seeds"] != [review["sample_1"]["seed"], review["sample_2"]["seed"]]:
+        problems.append("the second reader read samples with other seeds")
+    for number in (1, 2):
+        first = {row["key"]: row["verdict"] for row in review[f"sample_{number}"]["rows"]}
+        copied = {row["key"]: row["claude"] for row in second["rows"] if row["sample"] == number}
+        if first != copied:
+            problems.append(f"the first reading of sample {number} differs from the copy the second reader "
+                            f"compared with ({REVIEW_FILES[f'sample_{number}']})")
+    checked = crosscheck(review)
+    report_commit = inputs.meta["inputs"]["report"]["commit"] or ""
+    if report_commit and checked["commit"] == report_commit[:7]:
+        # The run the site shows: Astra's figures must be its figures.
+        if (checked["files"], checked["lean_modules"], checked["claims"]) != (
+                inputs.summary["corpus"]["loaded"], inputs.lean["modules_generated"],
+                inputs.lean["claims_in_fully_checked_instruments"]):
+            problems.append("Astra's cross-check of this run differs from results/corpus/")
+    if checked["audit_commit"] != checked["commit"]:
+        problems.append("Astra's proof audit and its cross-check name different commits")
+    return problems
 
 
 def check_inputs(inputs: Inputs, data_dir: Path = DATA) -> list[str]:
@@ -670,7 +794,17 @@ def check_inputs(inputs: Inputs, data_dir: Path = DATA) -> list[str]:
     deleted = deletions_checked(inputs.summary)
     if f" {deleted} deleted host provisions" not in summary["denominators"]["amendment_chain_findings"]["of"]:
         problems.append(f"{deleted} deleted provisions checked is not the chain denominator's figure")
-    return problems
+    in_corpus = [entry for entry in inputs.instruments if entry["in_corpus"]]
+    for field in ("id", "work_id"):
+        repeated = sorted(value for value, count in collections.Counter(entry[field] for entry in in_corpus).items()
+                          if count > 1)
+        if repeated:
+            problems.append(f"corpus instruments share a {field}: {repeated[:5]}")
+    if len(in_corpus) != inputs.summary["corpus"]["loaded"]:
+        problems.append(f"{len(in_corpus)} corpus instruments, results/corpus has {inputs.summary['corpus']['loaded']}")
+    if inputs.meta["inputs"]["pco_manifest"]["with_xml"] != len(in_corpus):
+        problems.append("the manifest's works with XML are not the corpus instruments")
+    return problems + verification_problems(inputs)
 
 
 def deletions_checked(report_summary: dict) -> int:
@@ -720,6 +854,7 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
     tereo = inputs.tereo["summary"]
     chain_checks = inputs.summary["amendment_chains"]["chain_checks"]
     extract_v2 = inputs.review["extract_v2"]
+    recount = compare_recount(inputs.review["extract_v3"], inputs.summary)
     run = inputs.corpus_run["invocations_logged"]
     return {
         "kind": "explorer-summary",
@@ -738,8 +873,9 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
             "secondary_legislation": corpus_types["secondary_legislation"],
             "date": inputs.meta["inputs"]["pco_manifest"]["corpus_date"],
             "works_listed": inputs.meta["inputs"]["pco_manifest"]["works"],
+            "works_with_xml": inputs.meta["inputs"]["pco_manifest"]["with_xml"],
             "refused": inputs.summary["corpus"]["index"]["refused"],
-            "named_outside_the_corpus": sum(1 for entry in inputs.instruments if not entry["in_corpus"]),
+            "named_outside_the_corpus": sum(1 for entry in works(inputs.instruments).values() if not entry["in_corpus"]),
             "ids": inputs.summary["corpus"]["index"]["ids"],
             "host_cross_references": refs["host_cross_references"],
             "host_cross_references_live_site": refs["host_cross_references_live_site"],
@@ -785,6 +921,13 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
                 "normalized_json": inputs.review["runner_equiv"]["normalized_json"]["byte_identical"],
                 "lean_modules": inputs.review["runner_equiv"]["lean_modules"]["runner"],
                 "all_equal": inputs.review["runner_equiv"]["all_equal"]},
+            "extract_v3": {
+                "version": inputs.review["extract_v3"]["extract"]["version"],
+                "files": inputs.review["extract_v3"]["extract"]["corpus_files"],
+                "equal_to_the_report": recount["equal"], "bytes_compared": recount["bytes"],
+                "lists": {key: inputs.review["extract_v3"]["list_lengths"][key] for key in recount_lists(inputs.review)}},
+            "crosscheck": crosscheck(inputs.review),
+            "second_reader": second_reading(inputs.review),
         },
     }
 
@@ -817,6 +960,15 @@ SCHEDULE_CTX = re.compile(r"sch(\d+[A-Z]*)")
 PCO_URL = re.compile(r"https://www\.legislation\.govt\.nz/(?:act|secondary-legislation)/[a-z-]+/\d{4}/"
                      r"[0-9A-Za-z]+/en/latest/")
 ELEMENT_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+
+
+def pco_page(work_id: str) -> str:
+    """The page legislation.govt.nz has for a work: the parts of its work id
+    as the path (act_public_1991_70 is /act/public/1991/70/en/latest/). The
+    PCO's metadata gives every address; the build checks each is this one,
+    so a link depends on nothing but the work and the element's id."""
+
+    return f"https://www.legislation.govt.nz/{work_id.replace('_', '/')}/en/latest/"
 EVIDENCE_NAMES = {"proved": "Proved", "mechanical": "Mechanical"}
 KIND_NAMES = {"prov": "provision", "explnote": "explanatory note", "long-title": "long title",
               "def-term": "defined term", "def-para": "definition paragraph", "act": "Act", "conv": "convention",
@@ -1134,6 +1286,8 @@ def link_problems(records: list[dict], nonop: list[dict], instruments: list[dict
     for entry in instruments:
         if not PCO_URL.fullmatch(entry["url"] or ""):
             problems.append(f"{entry['work_id']}: address {entry['url']!r} is not a PCO page")
+        elif entry["url"] != pco_page(entry["work_id"]):
+            problems.append(f"{entry['work_id']}: address {entry['url']!r} is not the page of its work id")
     for rec in records + nonop:
         for key in ("link", "target_link"):
             url = rec.get(key)
@@ -1171,6 +1325,36 @@ def resolve_examples(examples: list[dict], records: list[dict], by_work: dict) -
             problems.append(f"example {example['id']}: names a target the site cannot link")
         resolved.append({**example, "record": found[0]})
     return resolved, problems
+
+
+def example_sample_problems(examples: list[dict], review: dict, by_work: dict) -> list[str]:
+    """Each example's sample row, as its "checked" names it: a row of the same
+    instrument that the first reader and the second both judged a true
+    structural finding (queue 13)."""
+
+    problems = []
+    second = {(row["sample"], row["number"]): row for row in review["second_reader"]["rows"]}
+    for example in examples:
+        match = SAMPLE_ROW.fullmatch(example.get("checked") or "")
+        if not match:
+            problems.append(f"example {example['id']}: names no sample row ({example.get('checked')!r})")
+            continue
+        sample, number = int(match.group(1)), int(match.group(2))
+        rows = review[f"sample_{sample}"]["rows"]
+        if not 1 <= number <= len(rows):
+            problems.append(f"example {example['id']}: sample {sample} has no row {number}")
+            continue
+        row, entry = rows[number - 1], by_work.get(example["match"]["work_id"])
+        if entry is None or row["key"].split("#")[1] != entry["id"]:
+            problems.append(f"example {example['id']}: sample {sample}, row {number} is in another instrument")
+        if row["verdict"] != "true":
+            problems.append(f"example {example['id']}: the first reader judged sample {sample}, row {number} "
+                            f"{row['verdict']}")
+        other = second.get((sample, number))
+        if other is None or other["key"] != row["key"] or other["astra"] != "true":
+            problems.append(f"example {example['id']}: the second reader did not judge sample {sample}, "
+                            f"row {number} true")
+    return problems
 
 
 # ----------------------------------------------------------------- build: data files
@@ -1362,7 +1546,7 @@ def example_html(example: dict) -> str:
 <p class="example-where">{esc(example['title'])}</p>
 <p>{esc(example['explanation'])}</p>
 <ul class="example-links">{''.join(links)}</ul>
-<p class="example-check">Checked by hand in the findings samples ({esc(example['checked'])}).</p>
+<p class="example-check">Checked by hand by two readers in the findings samples ({esc(example['checked'])}).</p>
 </article>"""
 
 
@@ -1418,7 +1602,7 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
 
 <section aria-labelledby="examples-title">
 <h2 id="examples-title">{capitalised(NUMBER_WORDS[len(shown_examples)])} examples, checked by hand</h2>
-<p class="section-lede">Each is a report row that was read in the published XML and judged a true structural finding. The links open the provision on legislation.govt.nz.</p>
+<p class="section-lede">Each is a report row that two readers read in the published XML, and both judged a true structural finding. The links open the provision on legislation.govt.nz.</p>
 <div class="examples">
 {chr(10).join(example_html(example) for example in shown_examples)}
 </div>
@@ -1606,6 +1790,61 @@ def nonop_main(summary: dict, nonop_records: list[dict], by_work: dict) -> str:
 <p>Every row is in the <a href="data.html">downloads</a> (<code>non-operative.csv</code> and <code>non-operative.jsonl</code>).</p>"""
 
 
+def crosscheck_html(summary: dict, info: dict) -> str:
+    """Astra 12's cross-check and the version 3 recount (queue 13)."""
+
+    verify = summary["verification"]
+    checked, v3 = verify["crosscheck"], verify["extract_v3"]
+    run = ("the run this site shows" if checked["commit"] == (info["report_commit"] or "")[:7]
+           else "an earlier run than the one this site shows")
+    tactics = ("<code>sorry</code>, <code>admit</code>, <code>native_decide</code> or <code>decide +native</code>")
+    uses = checked["forbidden_tactic_uses"] + checked["repository_hits"]
+    found = f"no use of {tactics} as a tactic" if uses == 0 else f"{num(uses)} uses of {tactics}"
+    strings = checked["admit_strings"]
+    places = sorted({item["file"] for item in strings})
+    how_many = NUMBER_WORDS[len(strings)] if len(strings) < len(NUMBER_WORDS) else num(len(strings))
+    killed = ("none was killed" if checked["lean_modules_killed"] == 0
+              else f"{num(checked['lean_modules_killed'])} were killed")
+    admits = ("" if not strings else
+              f" The word <code>admit</code> appears only in {how_many} English "
+              f"{'string' if len(strings) == 1 else 'strings'} of "
+              + " and ".join(f"<code>{esc(place)}</code>" for place in places) + ": "
+              + " and ".join(f"“{esc(item['literal'])}”" for item in strings) + ".")
+    rebuilt = "and recompiled the corpus" if checked["recompiled"] else "without recompiling the corpus"
+    rows = {entry["key"]: entry["rows"] for entry in summary["categories"]}
+    recount_rows = [[esc(BY_KEY[key].label), num(rows[key]), num(count)] for key, count in v3["lists"].items()]
+    return f"""<h3 id="crosscheck">Astra's cross-check of the corpus run</h3>
+<p>Astra cross-checked the corpus run of commit <code>{esc(checked['commit'])}</code>, {run}, with tools of its own. Its extract writer and this project's agree on {num(checked['rows'])} of {num(checked['rows'])} rows over the {num(checked['files'])} files (file records, ids, language records, history notes, provisions and references), with {num(checked['differences'])} differences, and its recount of the report's headline counts found {num(checked['recount_discrepancies'])} discrepancies.</p>
+<p>Astra also audited the records of the Lean build, {rebuilt}: {num(checked['lean_modules_built'])} of {num(checked['lean_modules'])} module records show a build that exited 0, {killed}, and every module's proof key, recomputed from its source and the keys of its imports, matched its record. In those modules and the repository's {num(checked['repository_lean_files'])} Lean files it found {found}.{admits} The kernel rejected {num(checked['forgeries_rejected'])} of {num(checked['forgeries_run'])} forged claims written into generated modules and accepted {num(checked['controls_accepted'])} of {num(checked['controls_run'])} controls.</p>
+<h3 id="recount">The report's counts, recounted from the extract</h3>
+<p>The report's reference counts were recounted from this project's version {num(v3['version'])} extract of the {num(v3['files'])} files alone, with no XML and no normalized JSON read (<code>tools/extract_recount.py</code>; the counts are in <code>results/extract/recount.json</code>). The recount equals the report's counts byte for byte: {num(v3['bytes_compared'])} bytes of counts, put in one shape on both sides. The build of this site checks it again.</p>
+{table(["Count", "Report", "Recount from the extract"], recount_rows, numeric=(1, 2))}"""
+
+
+def second_reading_html(second: dict) -> str:
+    """Astra 12's second reading of the samples (queue 13)."""
+
+    rows = [[f"Sample {entry['sample']}", num(entry["true"]), num(entry["deliberate"]), num(entry["false_positive"]),
+             f"{num(entry['same_verdict'])} of {num(entry['rows'])}",
+             f"{num(entry['same_decision'])} of {num(entry['rows'])}"] for entry in second["samples"]]
+    differences = second["differences"]
+    listed = "; ".join(f"sample {item['sample']}, row {item['row']}: {esc(item['first'])} for the first reader and "
+                       f"{esc(item['second'])} for the second" for item in differences)
+    text = ""
+    if differences:
+        text = (" The one difference is " if len(differences) == 1 else " The differences are ") + listed + "."
+        if second["differences_both_findings"]:
+            text += f" Both readers count {'it' if len(differences) == 1 else 'each'} right."
+    corrected = second["reasons_corrected"]
+    if corrected:
+        text += (" The second reading also corrected the written reason of "
+                 + "; ".join(f"sample {item['sample']}, row {item['row']}" for item in corrected)
+                 + ("; its verdict stands." if len(corrected) == 1 else "; their verdicts stand."))
+    return f"""<h3 id="second-reader">A second reader</h3>
+<p>Astra later read the same {num(second['rows'])} rows again in the XML, at commit <code>{esc(second['commit'])}</code>. It made the same choice as the first reader between a finding (true or deliberate) and a false positive for {num(second['same_decision'])} of {num(second['rows'])} rows, and gave the same verdict for {num(second['same_verdict'])} of {num(second['rows'])}.{text}</p>
+{table(["Sample", "True", "Deliberate", "False positive", "Same verdict", "Same finding or false positive"], rows, numeric=(1, 2, 3, 4, 5), caption="The second reader's verdicts")}"""
+
+
 def methodology_main(summary: dict, info: dict) -> str:
     corpus, lean, verify = summary["corpus"], summary["lean"], summary["verification"]
     version = lean["toolchain"].lstrip("v")
@@ -1624,34 +1863,38 @@ def methodology_main(summary: dict, info: dict) -> str:
                     num(result["caught"])] for case, result in verify["subdivision_mutations"].items()]
     v2, runner = verify["extract_v2"], verify["runner_equivalence"]
     forged = verify["forged_claims"]
+    outside = corpus["works_listed"] - corpus["works_with_xml"]
     return f"""<h1>Methodology</h1>
 <p class="lede">How the findings are made, what the Lean kernel proves and what it does not, how the findings were checked, and how to rebuild this site from the repository.</p>
 <nav class="toc" aria-label="On this page"><ul>
 <li><a href="#source">The source</a></li><li><a href="#evidence">Proved and mechanical</a></li>
-<li><a href="#readers">Two independent readers</a></li><li><a href="#samples">Hand-checked samples</a></li>
+<li><a href="#readers">Independent checks</a></li><li><a href="#samples">Hand-checked samples</a></li>
 <li><a href="#mutation">Mutation tests</a></li><li><a href="#limits">Limits</a></li><li><a href="#reproduce">Reproduce</a></li>
 </ul></nav>
 
 <h2 id="source">The source</h2>
-<p>The corpus is the published XML of every in-force public Act and PCO-drafted instrument the Parliamentary Counsel Office listed, downloaded on {esc(date_text(corpus['date']))}: {num(corpus['instruments'])} files, {num(corpus['acts'])} Acts and {num(corpus['secondary_legislation'])} pieces of secondary legislation. The download planned 8,891 files and 8,890 arrived; the missing one is a short regulation. The parser read every file and refused {"none" if corpus['refused'] == 0 else num(corpus['refused'])}; it refuses a file with markup it has not been checked against, rather than guess. It read {num(corpus['host_cross_references'])} host cross-references and {num(corpus['history_notes_read'])} history notes on host provisions.</p>
+<p>The corpus is the published XML of every in-force public Act and PCO-drafted instrument the Parliamentary Counsel Office listed, downloaded on {esc(date_text(corpus['date']))}: {num(corpus['instruments'])} files, {num(corpus['acts'])} Acts and {num(corpus['secondary_legislation'])} pieces of secondary legislation. The download planned 8,891 files and 8,890 arrived; the missing one is a short regulation. The PCO's manifest lists {num(corpus['works_listed'])} works in all; the {num(outside)} outside the corpus are not in force, are drafted by agencies rather than the PCO, or (that one regulation) could not be downloaded. The parser read every file and refused {"none" if corpus['refused'] == 0 else num(corpus['refused'])}; it refuses a file with markup it has not been checked against, rather than guess. It read {num(corpus['host_cross_references'])} host cross-references and {num(corpus['history_notes_read'])} history notes on host provisions.</p>
 <p>Building this site makes no request to legislation.govt.nz or any other server. The links to legislation.govt.nz are made from the PCO's metadata for each work (its page address) and the id of the element in the published XML. They were not checked against the live site.</p>
 
 <h2 id="evidence">What the Lean kernel proves, and what is mechanical</h2>
-<p>Each instrument becomes Lean {esc(version)} modules: its targets as data, and a check module whose theorems state the status of each internal reference (an <code>IntRef</code> claim), of each external reference or Act citation whose target the corpus holds (an <code>ExtRef</code> claim), and the instrument's lists of dangling references and of references to repealed or expired provisions. The kernel recomputes each status from the data when the module is built. Over the corpus: {num(lean['modules'])} modules, {num(lean['failures'])} failures, {num(lean['claims']['IntRef'])} <code>IntRef</code> and {num(lean['claims']['ExtRef'])} <code>ExtRef</code> claims. The largest Lean process used {num(lean['largest_process_mb'])} MB.</p>
+<p>Each instrument becomes Lean {esc(version)} modules: its targets as data, and a check module whose theorems state the status of each internal reference (an <code>IntRef</code> claim), of each external reference or Act citation whose target the corpus holds (an <code>ExtRef</code> claim), and the instrument's lists of dangling references and of references to repealed or expired provisions. The kernel recomputes each status from the data when the module is built. Over the corpus: {num(lean['modules'])} modules, {num(lean['failures'])} failures, {num(lean['claims']['IntRef'])} <code>IntRef</code> and {num(lean['claims']['ExtRef'])} <code>ExtRef</code> claims. The largest Lean process used {num(lean['largest_process_mb'])} MiB.</p>
 <ul class="defs">
 <li>{badge('proved')} A row that is an entry of a fault list one of those theorems states. The row names its theorem.</li>
 <li>{badge('mechanical')} A row from deterministic Python code, not a Lean claim: duplicate labels, type mismatches, references below section level, defined-term links, amendment links, amendment chains and te reo parity.</li>
 </ul>
 <p>The kernel does not prove that the parser chose the right instrument, extracted every reference or read the XML correctly, or that the corpus is complete. Those are checked in other ways, below.</p>
 
-<h2 id="readers">Two independent readers</h2>
+<h2 id="readers">Independent checks</h2>
+<h3>Two parsers</h3>
 <p>This project's parser (Claude) and Astra's direct extractor were written independently. Over all {num(v2['files'])} files their extracts (file records, ids, provisions, references, history notes and language records: {num(v2['rows'])} rows) agree with {num(v2['differences'])} differences. A positive control of {num(v2['control_changes_detected'])} isolated changes found every one as a true disagreement. The comparison ran with this project's parser at commit <code>6094348</code> of 15 December 2026; later changes to the parser are outside it.</p>
 <p>The corpus runner and the separate tools were compared on the same {num(runner['normalized_json'])} files: the normalized JSON is byte-identical for every file, and so are all {num(runner['lean_modules'])} Lean modules.</p>
+{crosscheck_html(summary, info)}
 
 <h2 id="samples">Hand-checked samples</h2>
 <p>Two seeded, stratified samples of 50 report rows each were read by hand in the XML. A row is right when it is a true structural finding or a deliberate one (an amending provision that names what it repealed is both deliberate and right). The first sample found three false-positive patterns, which were then fixed; the second was drawn after the fixes.</p>
-{table(["Sample", "Seed", "True", "Deliberate", "False positive", "Right"], sample_rows, numeric=(1, 2, 3, 4))}
+{table(["Sample", "Seed", "True", "Deliberate", "False positive", "Right"], sample_rows, numeric=(1, 2, 3, 4), caption="The first reader's verdicts")}
 <p>Pooled after the fixes: {num(pooled['correct'])} of {num(pooled['of'])} right, Wilson 95% interval {low * 100:.1f}–{high * 100:.0f}%. With a few rows of each category in a sample, each category's own interval is wide.</p>
+{second_reading_html(verify['second_reader'])}
 
 <h2 id="mutation">Mutation tests</h2>
 <p>Two of the checks were run on deliberately changed copies of real files, to see that each notices the change and nothing else, and the kernel was given forged claims.</p>
@@ -1669,7 +1912,7 @@ def methodology_main(summary: dict, info: dict) -> str:
 <li>Meaning is never compared, in either language.</li>
 <li>An external reference whose target is in no in-force instrument cannot be checked; those {num(next(entry['rows'] for entry in summary['categories'] if not entry['finding']))} references are counted and listed, not treated as findings.</li>
 <li>The site's links were made, not visited. A link's fragment is the id of the element in the published XML.</li>
-<li>Only the sampled rows were read by hand: two samples of 50, which hold the examples. The rest are as the checks report them.</li>
+<li>Only the sampled rows were read by hand: two samples of 50, which hold the examples, each row read by two readers. The rest are as the checks report them.</li>
 </ul>
 
 <h2 id="reproduce">Reproduce</h2>
@@ -1728,7 +1971,7 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
     problems = check_inputs(inputs, data_dir)
     summary = site_summary(inputs, commit)
     by_root = {entry["id"]: entry for entry in inputs.instruments if entry["in_corpus"]}
-    by_work = {entry["work_id"]: entry for entry in inputs.instruments}
+    by_work = works(inputs.instruments)
     order = {category.key: number for number, category in enumerate(CATEGORIES)}
     rows = sorted(inputs.rows, key=lambda row: (order[row["list"]], row["n"]))
     records = [record(row, by_root, by_work) for row in rows]
@@ -1737,7 +1980,7 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
     problems += [f"evidence label {label!r} is neither proved nor mechanical"
                  for label in sorted({rec["evidence"] for rec in records} - set(EVIDENCE_NAMES))]
     examples, example_problems = resolve_examples(inputs.examples, records, by_work)
-    problems += example_problems
+    problems += example_problems + example_sample_problems(inputs.examples, inputs.review, by_work)
     if problems:
         for problem in problems[:40]:
             print("problem:", problem, file=sys.stderr)
@@ -1756,7 +1999,7 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
         counts[rec["work_id"]]["findings" if rec["is_finding"] else "not_findings"] += 1
     instrument_rows = [{**entry, "findings": counts[entry["work_id"]]["findings"],
                         "not_findings": counts[entry["work_id"]]["not_findings"]}
-                       for entry in sorted(inputs.instruments, key=lambda entry: entry["work_id"])]
+                       for entry in sorted(by_work.values(), key=lambda entry: entry["work_id"])]
     summary["examples"] = [{"id": example["id"], "category": example["record"]["category"],
                             "report_row": example["record"]["report_row"], "title": example["title"],
                             "headline": example["headline"], "link": example["record"]["link"]}
