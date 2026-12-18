@@ -6271,3 +6271,19 @@ Committed: `results/extract/manifest.json` (version 3),
 `results/extract/recount.json`. No headline count changed.
 
 These are structural checks, not legal advice.
+
+## Queue 12 item 2: the Arbortext links, triaged
+
+Open question 4: `docs/ARBOR-LINKS.md` is the memo. `docs/review/arbor_links.py`
+reads the version 3 extract (and each link's markupType from the normalized
+JSON) and writes `results/review/arbor-links.json`. Its placement tables
+equal `results/review/atidlm-targets.json` entry for entry, and its baseline
+recount equals `results/extract/recount.json`. Of the 39,028 host links in
+the 1,912 instruments with no other host cross-reference, 77.2% point at a
+live element, 9.9% at a repealed or expired one and 12.8% at an id nowhere
+in the corpus. Read as the references they stand for, they would add 3,818
+references to repealed targets, 64 to expired ones, 26 dangling, 1 type
+mismatch and 5,007 unverified. No headline count changed: the links stay
+counted, not checked. 30 s, peak 0.89 GiB.
+
+These are structural checks, not legal advice.

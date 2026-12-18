@@ -241,12 +241,13 @@ Not verified, or only in part:
    David to confirm.
 2. **Extract v3.** A report computed from the extract alone needs the
    target facts in it (PILOT-claude.md, queue 10 item 3): a format
-   decision.
+   decision. Queue 12 added them as version 3; the recount from the extract
+   alone equals the report byte for byte (`docs/EXTRACT-FORMAT.md`).
 3. **Expired targets.** Listed and proved apart from repealed ones; whether
    they are faults at all is open (DESIGN.md question 2).
 4. **Arbortext links.** 1,912 corpus instruments have no host
    cross-reference other than Arbortext links (40,745). Checking them would
-   be a new list.
+   be a new list. Queue 12 triaged them in `docs/ARBOR-LINKS.md`.
 5. **Repealed works.** The corpus has in-force works only, so 13,410
    external target ids are nowhere in it, and 7,598 of those references
    cannot be tied to a manifest work. A corpus of repealed and revoked

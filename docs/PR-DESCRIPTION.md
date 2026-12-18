@@ -45,7 +45,7 @@ For each instrument, Lean proves that the reference statuses and fault lists agr
 
 - `docs/BACKLOG-claude.md`: every backlog item with its commits; section B12 has the final checks, before and after counts, the mutation tables, what is verified and what is not, and the open questions.
 - `docs/CORPUS-RUNNER.md`: the incremental corpus runner, its measurements, the extrapolation from the pilot and a budget.
-- `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/DESIGN.md`.
+- `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/ARBOR-LINKS.md`, `docs/DESIGN.md`.
 - `results/corpus/`: committed summaries of the corpus runs. No XML is committed.
 
 ## Open for David
@@ -53,7 +53,7 @@ For each instrument, Lean proves that the reference statuses and fault lists agr
 1. Licence wording in the plan (outside the repository; `docs/REPORT-POLISH.md` proposes the row).
 2. Extract v3 (queue 12): the target facts are now in the extract (version 3), and a recount from the extract alone equals the report's reference counts byte for byte, with no XML read (8.5 s, 0.39 GiB; `docs/EXTRACT-FORMAT.md`). Still open: whether Astra's reader moves to version 3 (it reads the version 2 projection, `--format-version 2`), and whether duplicate labels should get their numbering scope in a later version.
 3. Expired targets: listed and proved apart from repealed ones; whether they are faults is open.
-4. Arbortext links: 1,912 corpus instruments have no other host cross-reference (40,745 links, counted, not checked).
+4. Arbortext links: 1,912 corpus instruments have no other host cross-reference (39,028 of the 40,745 host links; counted, not checked). Triaged in `docs/ARBOR-LINKS.md` (queue 12): 77.2% point at a live element, 9.9% at a repealed or expired one, 12.8% nowhere in the corpus. Checking them is feasible as a separate list; a hand-checked sample should come first.
 5. Repealed works: 13,410 external target ids are nowhere in the in-force corpus; their works' XML would let them be checked.
 6. The Electoral Amendment Regulations 2001 are in force but their XML returned HTTP 404.
 7. A second reader for the hand-checked samples.
