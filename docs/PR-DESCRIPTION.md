@@ -19,7 +19,7 @@ The 25 pilot Acts, before and now:
 | Duplicate labels | 1,717 | 1,038 | 0 | 72, none live |
 | References to repealed provisions | 231 | 231 | 247 | 276 repealed and 7 expired (the 247 plus 36 schedule-level sites) |
 | Lean | fails from 500 provisions (synthetic) | unchanged | not measured here | 25 of 25 Acts, 56 modules |
-| Python tests | 18 | 28 | 18, 3 failing | 640 |
+| Python tests | 18 | 28 | 18, 3 failing | 669 |
 
 The 8,890-file corpus (all host sites; evidence label in brackets):
 - dangling references 342 (341 proved, 1 mechanical: an empty `href`);
@@ -47,13 +47,30 @@ Since then:
 - **A second reader** (Astra 12, `docs/astra/SECOND-READER.md`) read the 100 sampled rows in the XML. It made the same finding-or-false-positive decision in 100 of 100 rows and gave the same verdict in 99 of 100. The one difference is sample 1 row 9: "true" for the first reader, "deliberate" for the second, both counted correct. It also corrected one written reason (sample 2 row 35, now fixed in `docs/FINDINGS-SAMPLE.md`).
 - **Extract version 3** (queue 12): `tools/extract_recount.py` recounts the report's reference findings from the extract alone, with no XML read, and equals the report byte for byte (8.5 s, 0.39 GiB). `docs/ARBOR-LINKS.md` triages the Arbortext links (open item 4).
 - **The runner's guard** (queue 13): where `ps` is denied, the timeout still kills and each record says the memory guard was unavailable (`docs/CORPUS-RUNNER.md`). Astra's sandbox had found that a denied `ps` stopped both limits.
+- **Duplicate groups** (queue 13): `docs/review/dup_corpus.py` gives each member of a group its XML element position, as Astra asked (ASTRA8).
+- **The private explorer** (queue 13, `docs/EXPLORER.md`):
+  - Its methodology page states the cross-check, the recount and the second reading from their committed files, and the build refuses inputs that disagree with `results/corpus/` or with each other.
+  - The Whakatōhea example now carries the second reader's correction.
+  - The Māori Purposes (Wi Pere Trust) Act 1991 was listed both in the corpus and outside it. The build now keeps its corpus entry, and the explorer data was re-extracted without the second entry, with rows unchanged byte for byte.
+  - 26 new tests check the explorer's script and data without running the script. They check every element id it reads, its options and address keys, strict JSON, zero drift from `results/corpus/`, each address as its work id's page, the notices word for word, and no XML or secret behind an escape. Against the site as built before queue 13, the three that pin this queue's corrections fail. Against 15 copies of the current site, each broken in one way, every break was caught. The script itself has still not been run in any engine.
+
+Queue 13's final checks:
+- `python3 -m unittest discover -s tests`: `Ran 669 tests`, `OK`, none skipped.
+- `lake clean && lake build`: `Build completed successfully (12 jobs).`
+- `tests/test_wording.py` passes.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in the repository's 10 Lean files.
+
+Not merged yet: Astra 13 (`209136a`, three commits after the `9b125ee` this queue merged). It found the same two explorer faults, now fixed. Its other requests are open for the next queue:
+- link the two rows' missing target without a fragment;
+- give the extract the numbering context duplicate groups need;
+- qualify "from the extract alone" and one count in `docs/ARBOR-LINKS.md`.
 
 ## Where to look
 
 - `docs/BACKLOG-claude.md`: every backlog item with its commits; section B12 has the final checks, before and after counts, the mutation tables, what is verified and what is not, and the open questions.
 - `docs/CORPUS-RUNNER.md`: the incremental corpus runner, its measurements, the extrapolation from the pilot and a budget.
 - `docs/astra/B12-CROSSCHECK.md` and `docs/astra/SECOND-READER.md`: Astra's cross-check of `d8a75be` and its second reading of the samples.
-- `docs/EXPLORER.md`: a private static explorer of the corpus findings, built and opened locally; nothing is published.
+- `docs/EXPLORER.md`: a private static explorer of the corpus findings, built and opened locally; nothing is published. Its tests are static: the script has not been run.
 - `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/ARBOR-LINKS.md`, `docs/DESIGN.md`.
 - `results/corpus/`: committed summaries of the corpus runs. No XML is committed.
 

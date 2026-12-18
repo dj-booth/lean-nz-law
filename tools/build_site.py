@@ -1850,7 +1850,7 @@ def second_reading_html(second: dict) -> str:
                  + "; ".join(f"sample {item['sample']}, row {item['row']}" for item in corrected)
                  + ("; its verdict stands." if len(corrected) == 1 else "; their verdicts stand."))
     return f"""<h3 id="second-reader">A second reader</h3>
-<p>Astra later read the same {num(second['rows'])} rows again in the XML, at commit <code>{esc(second['commit'])}</code>. It made the same choice as the first reader between a finding (true or deliberate) and a false positive for {num(second['same_decision'])} of {num(second['rows'])} rows, and gave the same verdict for {num(second['same_verdict'])} of {num(second['rows'])}.{text}</p>
+<p>Astra later read the same {num(second['rows'])} rows again in the XML, at commit <code>{esc(second['commit'])}</code>. It made the same choice as the first reader between a finding (true or deliberate) and a false positive for {num(second['same_decision'])} of {num(second['rows'])} rows, and gave the same verdict for {num(second['same_verdict'])} of {num(second['rows'])}.{text} The second reading was independent of this project's parser and normalized data, but the first reader's verdicts were in view during it, so the two are not blind readings. The agreement is on these two stratified samples; it does not estimate the precision of the whole report (docs/astra/SECOND-READER.md).</p>
 {table(["Sample", "True", "Deliberate", "False positive", "Same verdict", "Same finding or false positive"], rows, numeric=(1, 2, 3, 4, 5), caption="The second reader's verdicts")}"""
 
 

@@ -6302,3 +6302,208 @@ These are structural checks, not legal advice.
   its diff for keys, tokens and local paths found none.
 
 These are structural checks, not legal advice.
+
+## Queue 13 item 1: Astra 12 merged (47288b9)
+
+`git fetch` moved `origin/codex/astra-tooling` from 50df51b to 9b125ee:
+Astra 12's commits a3d6ebe, fbaa39c, ef56695 and 9b125ee. 47288b9 merges
+9b125ee with a normal merge commit, with no conflicts. The merge changes 20
+paths from Claude's side, all Astra-owned and each byte for byte as at
+9b125ee:
+
+- three documents in `docs/astra/` (B12-CROSSCHECK, REQUESTS, SECOND-READER);
+- three results in `results/astra/`;
+- six `tests/test_astra_*` files;
+- `tools/mutation/review.py`;
+- seven files in `tools/verify/`.
+
+**Checks.**
+
+- Full discovery on the merged tree: 634 tests, OK, none skipped (31.8 s,
+  peak 0.45 GiB).
+- `docs/review/merge_check.py OWNED.txt 47288b9` says the 20 paths are all
+  Astra-owned. It still exits 1, because the merge differs from Astra's
+  side in two Astra-owned files that are not shared:
+  `docs/astra/WORDING.md` and `tests/test_astra_wording.py`. Backlog B8
+  (43bd6cd) changed both on this branch before the merge, and Astra has not
+  changed them since. The merge carried B8's version forward and did not
+  make the difference. Both were left as they are, since the brief allows
+  Astra's files no edit beyond resolving a conflict. The script has no way
+  to accept a known difference, so it reports the same on any later merge
+  until Astra takes or replaces B8's change.
+
+These are structural checks, not legal advice.
+
+## Queue 13 item 2: Astra 12's corrections and requests
+
+Astra 12's cross-check (`docs/astra/B12-CROSSCHECK.md`), second reading
+(`docs/astra/SECOND-READER.md`) and requests (`docs/astra/REQUESTS.md`)
+asked for these, all in Claude's files:
+
+- **The runner's guard (d4f10c1).** In Astra's sandbox `ps` is denied. The
+  guard thread then died on the first `PermissionError`, which stopped
+  both limits. Now a reading that cannot be had is an error, not a zero.
+  If the runner cannot read its own process either, the guard stops
+  polling memory but keeps the timeout. Each record says
+  `"memory_guard": "unavailable"`, `prove()` counts such runs, and
+  `corpus_run.py` warns. The four new tests patch `subprocess.run` to deny
+  `ps`. Run against the old guard, they fail: one failure and three
+  errors, and the timeout test got `(None, 0)`, not `('timeout', -9)`. A
+  census of the b9d run's `proofs.jsonl` backs the change. Of 17,796
+  records, 233 polled 0, all short (at most 0.32 s, peak at most 380 MiB).
+  The largest polled figure is 2,042 MiB against a peak of 2,043. Full
+  suite: 638 OK.
+- **The findings samples (cc0dd46).** Sample 2 row 35 (Whakatōhea Claims
+  Settlement Act 2024, s 9) keeps its verdict, but its reason is
+  corrected. Read again in the XML, the English run has a (5), with
+  paragraphs (a) and (b), in English words tagged `xml:lang` mi-NZ. The
+  runs first differ in (7): Māori (a) to (d), English (a)(i) to (iii) and
+  (b). They differ again in (11): Māori (a) to (c), English (a) and (b).
+  The other subsections carry the same labels. Sample 1 row 9 (Land
+  Transport Act 1998, s 175A(1)) keeps "true". The second reader's
+  "deliberate" is recorded with its reason: s 175A, inserted on 23
+  February 2022, set a 30 June 2024 deadline, and s 175 was repealed on 1
+  January 2026. `docs/FINDINGS-SAMPLE.md` has a new section 12 with both
+  readers' counts. Full suite: 640 OK.
+- **The figures (92baeb4).** The pilot.patch column of the PR description
+  and the backlog now reads 1,432, which is what its rows sum to. The
+  description now notes the two `admit` strings in `Gen/Data/Dlm142994.lean`,
+  with zero tactic uses. It says the id index matches as decompressed data:
+  the gzip files differ only at bytes 4 and 5, and both decompress to
+  sha256 `03730ad5…`. Open items 4 and 5 are restated:
+  - 40,745 host Arbortext entries, 39,028 of them in the 1,912 instruments
+    with no other host cross-reference;
+  - 13,410 occurrences of 5,578 distinct target ids, plus 198 web
+    addresses.
+
+  The corpus is 8,890 files of the manifest's 35,913 works. Of the 27,023
+  without XML, 18,765 are not in force, 8,257 are agency-drafted, and 1
+  returned HTTP 404. `work2/q13/verify_figures.py` recomputed each figure
+  from the run's files.
+- **Duplicate member positions (6a19b6e)**, Astra's older ASTRA8 request.
+  `docs/review/dup_corpus.py` gives each member of a group its XML
+  element's position, in Astra's convention: one-based, with the root as
+  1. A rerun over the corpus gave 1,052 rows and 2,571 positions. Each of
+  the 1,031 members with an id is the `prov` with that id. The 1,540
+  members without an id are 645 `subprov` and 895 `label-para`, each
+  carrying its label. 171 s, peak 0.59 GiB. Full suite: 643 OK.
+
+These are structural checks, not legal advice.
+
+## Queue 13 item 3: the private explorer, hardened
+
+**What the site says (c6e2917).** The methodology page now states, from
+their committed files, three more checks:
+
+- Astra 12's cross-check of the run at d8a75be: 3,998,342 of 3,998,342
+  rows, 0 differences, 0 headline discrepancies. Its audit of the Lean
+  build records found 17,796 of 17,796 modules built and none killed,
+  every proof key matched, and no forbidden tactic. `admit` appears only
+  in the two English strings.
+- The recount from the version 3 extract alone, equal to the report byte
+  for byte, with its table.
+- The second reading: 100 of 100 on finding against false positive, 99 of
+  100 on the verdict. The page says it was not blind, since the first
+  reader's verdicts were in view, and that it does not estimate the
+  report's precision.
+
+The build refuses inputs that do not bear these out (`verification_problems`,
+`example_sample_problems`):
+
+- a recount that differs from the report;
+- a second reading whose rows do not add up, or whose copy of the first
+  reading is not the committed one;
+- a cross-check of this run whose counts are not `results/corpus/`;
+- an example whose sample row is in another instrument or was not judged
+  true by both readers;
+- an address that is not its work id's page.
+
+**Two things the site had wrong.**
+
+- The Whakatōhea example on the overview and te reo pages still said the
+  English text has no (5). It now gives the second reading's account.
+- The Māori Purposes (Wi Pere Trust) Act 1991 is in the corpus
+  (`DLM229597`). The extract also listed it as named outside the corpus,
+  because two unverified references in the Māori Purposes Act 2017
+  (report rows 7343 and 7344) name it by history link while their target,
+  DLM229808, is absent. The build's work lookup let that entry win, with
+  three effects:
+  - those two rows said "that work is not in the corpus";
+  - `instruments.csv` listed the Act twice;
+  - the explorer had no root id for it, so a search for `DLM229597` found
+    only the row whose particulars name its theorem.
+
+  `works()` keeps a work's corpus entry.
+
+**The data (2b90db3).** Astra 13 (209136a, not merged here) found the same
+two faults and asked for the extract to be fixed, the data regenerated and
+a regression test. `named_works()` now leaves out works in the corpus. The
+extract was re-run from queue 11's inputs:
+
+- the d8a75be report, sha256 `f77d7453…`, in `work2/q11/corpus-rep/`;
+- the b9d id index (`d0658757…`) and normalized files;
+- the corpus manifest (`de9a4742…`).
+
+It took 11.9 s at a peak of 1.24 GiB. `rows.jsonl.gz` and
+`nonoperative.jsonl.gz` came out byte-identical. `instruments.jsonl.gz`
+drops the second entry, and `meta.json` records 24 works outside the
+corpus. The site now has Astra 13's expected figures: 8,914 works,
+findings summing to 16,690, and a search for `DLM229597` finding rows 1730
+and 535.
+
+**Static checks (no `node`).** `tests/test_build_site.py` has 26 new tests,
+50 in all. In outline:
+
+- the element ids, options and address keys the script uses are on its
+  pages;
+- the data parses as strict JSON, has the shape and fields the script
+  reads, and its counts equal `results/corpus/`;
+- each download's links are the links the script makes, and each address
+  is its work id's page;
+- the CSV and JSON Lines downloads agree, and the data page lists their
+  bytes and sha256;
+- the notices are on every page word for word, and no XML, markup or
+  secret is in any page (with its entities decoded) or in any data string.
+
+Run through `work2/q13/mutate_site.py`, the three tests that pin this
+queue's corrections fail on the site built before it. 15 copies of the
+current site, each broken in one way, were each caught by the check
+written for that break. `docs/EXPLORER.md` lists the checks and says what
+they cannot show: the script has still not run in any engine.
+
+**Left for the next queue.** Astra 13 also asks for three more changes:
+
+- a target link without a fragment for rows 7343 and 7344, whose target is
+  missing from a loaded work. This changes the script, which these runs
+  cannot execute.
+- the numbering context in a later extract version, so duplicate groups
+  can be recounted without XML.
+- two qualifications in `docs/ARBOR-LINKS.md`.
+
+The brief names 9b125ee, so 209136a is not merged.
+
+These are structural checks, not legal advice.
+
+## Queue 13 item 4: final checks
+
+On the tree of the commit that adds this section:
+
+- `python3 -m unittest discover -s tests`: `Ran 669 tests`, `OK`, none
+  skipped (32.9 s, peak 0.52 GiB). `tests/test_wording.py` also passes on
+  its own (5 tests).
+- `lake clean && lake build`: `Build completed successfully (12 jobs).`
+  (1.2 s, peak 0.33 GiB). Queue 13 changed no Lean file and no generator.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in the
+  repository's 10 Lean files.
+- Since the merge, queue 13 changed 19 paths, none in Astra's `OWNED.txt`.
+  It committed no XML file. Its one compressed file is the re-extracted
+  `results/corpus/explorer/instruments.jsonl.gz`, whose every string the
+  site tests scan for markup and secrets. A scan of its added lines for
+  keys, tokens, email addresses and local paths found none.
+- The site stays private: `site/` is git-ignored, every page is
+  `noindex, nofollow`, nothing was deployed and GitHub Pages is not
+  enabled. No request went to legislation.govt.nz.
+- `gh pr edit` is not available to these runs, so the pull request's body
+  on GitHub was not updated. `docs/PR-DESCRIPTION.md` holds its text.
+
+These are structural checks, not legal advice.

@@ -839,6 +839,7 @@ class BuildSiteTests(unittest.TestCase):
                      "17,796 of 17,796 module records", "for 100 of 100 rows", "the same verdict for 99 of 100",
                      "The one difference is sample 1, row 9: true for the first reader and deliberate for the second",
                      "corrected the written reason of sample 2, row 35; its verdict stands",
+                     "the first reader's verdicts were in view during it, so the two are not blind readings",
                      "“notice to admit documents” and “notice to admit facts”", "equals the report's counts byte for byte",
                      "The PCO's manifest lists 35,913 works", "The largest Lean process used 2,043 MiB"):
             self.assertIn(text, page)
