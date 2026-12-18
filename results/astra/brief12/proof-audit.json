@@ -1,0 +1,147 @@
+{
+  "notice": "Structural checks of published text. Not legal advice. Not an official version.",
+  "commit": "d8a75be182f29f566290007837a5f535651dd863",
+  "runner_commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+  "repository": [
+    "Gen/Check/DlmSynHost.lean",
+    "Gen/Check/DlmSynOther.lean",
+    "Gen/Check/DlmSynRepealed.lean",
+    "Gen/Data/DlmSynHost.lean",
+    "Gen/Data/DlmSynOther.lean",
+    "Gen/Data/DlmSynRepealed.lean",
+    "NzLaw.lean",
+    "NzLaw/Basic.lean",
+    "NzLaw/Checked.lean",
+    "NzLaw/TeReo.lean"
+  ],
+  "repo_hits": [],
+  "corpus": {
+    "modules": 17796,
+    "roots": 8890,
+    "files_digest": "19dd791893e4c00e5e2c146f7675bc55ef33d6a47f2d9dc6cd12f6a402780479",
+    "hits": [
+      {
+        "file": "Gen/Data/Dlm142994.lean",
+        "line": 1170,
+        "token": "admit",
+        "literal": "\"notice to admit documents\""
+      },
+      {
+        "file": "Gen/Data/Dlm142994.lean",
+        "line": 1171,
+        "token": "admit",
+        "literal": "\"notice to admit facts\""
+      }
+    ],
+    "counts": {
+      "check": 8890,
+      "check-part": 16,
+      "data": 8890
+    },
+    "claims": {
+      "IntRef": 208621,
+      "ExtRef": 191965
+    },
+    "rc_zero": 17796,
+    "killed": 0,
+    "peak_mib": 2043,
+    "limit_mib": 6144,
+    "lean": "Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)"
+  },
+  "equivalence": {
+    "equal_normalized": 8890,
+    "compressed_index_identical": false,
+    "equal_except_gzip_time": true,
+    "payload_sha256": "03730ad565d5273f180222217f1fd5ab5b910ce7c26147345de1fddde5591c13",
+    "host_arbortext": 40745,
+    "no_host_cross_reference": 1912,
+    "arbortext_in_these_files": 39028
+  },
+  "evidence": {
+    "dangling_refs": {
+      "mechanical": 1,
+      "proved": 341
+    },
+    "repealed_provision_refs": {
+      "proved": 8582
+    },
+    "expired_provision_refs": {
+      "proved": 109
+    },
+    "type_mismatch_refs": {
+      "mechanical": 294
+    },
+    "external_unverified_refs": {
+      "mechanical": 13608
+    },
+    "defined_term_faults": {
+      "mechanical": 63
+    },
+    "amendment_faults": {
+      "mechanical": 62
+    },
+    "amendment_chain_findings": {
+      "mechanical": 1510
+    },
+    "duplicate_labels": {
+      "mechanical": 1052
+    },
+    "subdivision_refs": {
+      "mechanical": 4618
+    },
+    "te_reo_parity_findings": {
+      "mechanical": 58
+    }
+  },
+  "cold_seconds": 4035.7,
+  "warm_seconds": 7.7,
+  "pilot": {
+    "checked": 25,
+    "modules": 56,
+    "expired": 7,
+    "matched": 247,
+    "extra": 36,
+    "count": {
+      "Internal dangling references": 1,
+      "External references": 7471,
+      "Duplicate labels": 72,
+      "References to repealed provisions": 276
+    },
+    "unverified": {
+      "target id in an unloaded corpus instrument": 6439,
+      "target id is a host target of several instruments": 0,
+      "target id nowhere in the corpus": 1003,
+      "web address, not a legislation id": 29
+    },
+    "patch": {
+      "totals": {
+        "host": 34381,
+        "internal": 28620,
+        "resolved": 1432,
+        "outside": 4329,
+        "dangling": 1,
+        "repealed": 247,
+        "duplicates": 0
+      },
+      "pr_resolved": 1442,
+      "excess": 10
+    }
+  },
+  "sample_rows_missing_from_final": [
+    [
+      1,
+      25
+    ],
+    [
+      1,
+      29
+    ],
+    [
+      1,
+      31
+    ]
+  ],
+  "work_bytes": 7220708609,
+  "missing_external_occurrences": 13410,
+  "distinct_missing_external_ids": 5578
+}
