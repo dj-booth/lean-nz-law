@@ -1,0 +1,60 @@
+{
+  "archive_tests": {
+    "extract_passed": 30,
+    "reason": "git check-ignore in a history-free archive",
+    "site_passed": 23,
+    "site_skipped": 1
+  },
+  "astra_tests": {
+    "exit": 0,
+    "failures": 0,
+    "run": 226,
+    "skipped": 0
+  },
+  "commit": "1cdeb579d9e96f4f6a2ab9ca7bb8cfae359df31a",
+  "independent_cli_check": {
+    "canonical_count_bytes": 4252,
+    "exit": 0,
+    "time_wrapper": "clock-rate query denied after completion",
+    "wait4_rss_bytes": 423919616
+  },
+  "notice": "Structural checks of published text. Not legal advice. Not an official version.",
+  "strict_replay": {
+    "exit": 0,
+    "failed": 0,
+    "jobs": 7,
+    "passed": 19,
+    "skipped": 0
+  },
+  "temporary_control": {
+    "DLM229597_hits": 2,
+    "changed_unverified_descriptions": [
+      7343,
+      7344
+    ],
+    "control": {
+      "finding_sum": 16690,
+      "rows": 8914,
+      "works": 8914
+    },
+    "original": {
+      "finding_sum": 16692,
+      "rows": 8915,
+      "works": 8914
+    },
+    "removed_outside_record": "act_public_1991_38",
+    "unchanged_downloads": [
+      "findings.csv",
+      "findings.jsonl",
+      "non-operative.csv",
+      "non-operative.jsonl",
+      "summary.csv"
+    ]
+  },
+  "validator_problems": {
+    "astra_v2": 0,
+    "claude_v1": 0,
+    "claude_v2": 0,
+    "claude_v3": 0
+  }
+}
