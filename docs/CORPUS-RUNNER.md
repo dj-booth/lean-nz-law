@@ -68,6 +68,13 @@ The 25 pilot Acts (54.0 MB of XML), in four invocations, with the pilot's
 own id index (no `--manifest`). Peak memory is the largest of the runner
 and every `lean` process it ran (`docs/review/run_logged.py`).
 
+Units (Astra 12, [B12-CROSSCHECK.md](astra/B12-CROSSCHECK.md)): the runner
+and `run_logged.py` give resident memory as bytes divided by 1,048,576. So
+each "MB" of memory they give here, the 2,043 MB largest `lean` process and
+the 3,112 MB runner among them, is a MiB, and the 6,144 MB guard is 6 GiB.
+Sizes on disk are decimal: the corpus work folder's 7.22 GB is
+7,220,708,609 bytes.
+
 | Invocation | Options | What it did | Exit | Wall | Peak memory |
 |---|---|---|---:|---:|---:|
 | A | (none) | ingest 25 files, 10.9 s; index of 183,669 ids, 11.2 s | 0 | 22.8 s | 1,516 MB |

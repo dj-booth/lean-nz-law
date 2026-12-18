@@ -98,7 +98,7 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B4 references to repealed, expired, not-in-force | done (mechanical, sampled) | [`docs/INACTIVE-REFS.md`](INACTIVE-REFS.md), `nzlaw/inactive.py`, `tools/inactive_refs.py`, `tests/test_inactive.py` (29 tests). Classes (a) to (e) from 15 ordered rules over the sentence, its list, the headings, the citing instrument's repeal words and the target's history; repealed, expired and revoked targets and internal, external and act-citation reported apart; not-in-force targets 0 (counts.json); instruments outside the corpus named through the manifest (corpus 5,812 named, 7,598 status unknown). Corpus 14,428 rows: (a) 2,874, (b) 9,165, (c) 1,928, (d) 388, (e) 73; pilot 751. Two seeded stratified samples of 50, read in full: the first rules scored 31/50 ((a) 4/16), so they were changed (skeleton outline counted as live, recital, commencement-pivot words, repealed-here, list-level old-and-new) and a fresh sample from 50 other instruments scored 43/50 (86%, Wilson 74% to 93%; (a) 13/18, (b) 14/14, (c) 6/6, (d) 4/4, (e) 6/8; about 94% population-weighted). The pilot's 247 all match ours one to one; our 36 more are schedule-level sites pilot.patch did not read (`docs/review/pilot247_join.py`). Earlier: 286bae0, cce47e2; Astra's heading screen (`docs/astra/REPEALED.md`) | (a) is a list of candidates (13/18 stale on reading); words outside the link's block and list are not read; expired rows not sampled |
 | B5 amendment chains | done (mechanical) | 6bdae76 (`nzlaw/chains.py`), queue 09 bug fixes 6094348, f48ea59, 875610f, 8989427, 875ed88; 3 rule mutations (8419e8e); corpus 1,511 findings, each labelled `mechanical` (B3). The brief's three mutations, on real XML: [`docs/CHAIN-MUTATIONS.md`](CHAIN-MUTATIONS.md), `docs/review/chain_mutation.py`, `tests/test_chain_mutation.py` (6 tests). 317 corpus instruments (159 Acts, 158 secondary), seed 20261217. Every mutation was caught: control 317/317; fake link id 147/147 (dangling fault); repeal note removed 40/40 (`deleted-unrecorded`); date one day before assent or signature 165/165; and on the boundary day, no row 165/165. The 3 other rows are true consequences (1 identifier-mismatch, 2 not-monotone). A check switched off shows as missed | C2 covers only deletions one note on the provision records; C3 only single-event notes |
 | B6 te reo parity | done | Astra `tools/parity.py` (heuristic, Treaty, Schedule 5, mutations delete/renumber/heading in `tests/test_astra_parity.py`); a9f789c (95 `labelsMatch` Lean claims, controls rejected); corpus 38 instruments, 115 pairs | — |
-| B7 hand-checked sample of 50 | done | [`docs/FINDINGS-SAMPLE.md`](FINDINGS-SAMPLE.md); `docs/review/findings_sample.py` (seeded stratified draw over 11 report lists, score with Wilson intervals, per-row table; `tests/test_findings_sample.py`); results in `results/review/findings-sample-{1,2}*.json`. Sample 1 (seed 20261218): 47/50 (94.0%, 83.8–97.9%); amendment links 2/4 and amendment chains 5/6 were below 90%. Three causes fixed, 4 tests (each fails with its fix off): a link to the citing instrument's own provision, a regulation's Act-form number read as secondary legislation, a s 87(o) editorial change recording a repeal. Corpus report: amendment faults 91 → 62, chain findings 1,511 → 1,510, no other list changed. Sample 2 (seed 20261219, after the fixes): 50/50 (100%, 92.9–100%); pooled 97/97. Mutation suites rerun, all as before | 3 to 6 rows per type a sample, so per-type lower bounds stay at 61–76% pooled; one reader |
+| B7 hand-checked sample of 50 | done | [`docs/FINDINGS-SAMPLE.md`](FINDINGS-SAMPLE.md); `docs/review/findings_sample.py` (seeded stratified draw over 11 report lists, score with Wilson intervals, per-row table; `tests/test_findings_sample.py`); results in `results/review/findings-sample-{1,2}*.json`. Sample 1 (seed 20261218): 47/50 (94.0%, 83.8–97.9%); amendment links 2/4 and amendment chains 5/6 were below 90%. Three causes fixed, 4 tests (each fails with its fix off): a link to the citing instrument's own provision, a regulation's Act-form number read as secondary legislation, a s 87(o) editorial change recording a repeal. Corpus report: amendment faults 91 → 62, chain findings 1,511 → 1,510, no other list changed. Sample 2 (seed 20261219, after the fixes): 50/50 (100%, 92.9–100%); pooled 97/97. Mutation suites rerun, all as before | 3 to 6 rows per type a sample, so per-type lower bounds stay at 61–76% pooled. A second reader (Astra 12) read all 100 rows: the same finding-or-false-positive decision in 100/100, the same verdict in 99/100 (FINDINGS-SAMPLE.md section 12) |
 | B8 report polish | done | [`docs/REPORT-POLISH.md`](REPORT-POLISH.md). Already there: disclaimer and copyright header on every report, denominators beside every summary count (item 9), README "What the kernel proves", evidence labels (B3). New: "How to read this report"; coverage warnings (`tools/nzlaw/coverage.py`, `tests/test_coverage.py`): ingest refusals (read beside the normalized folder or `--refusals`), reference kinds with no description, deletion-status values outside the parser's table, host references without a result, host elements no check reads, instruments with no host reference or no host cross-reference, by class. Also new: counts.json totals as tables in report.md (parsed, host, excluded by block, by site kind, results). Corpus: 0 refused, 0 unknown kinds, 0 unknown deletion-status values, 0 references without a result; 184 instruments with no host reference, 2,099 with no host cross-reference (1,912 of them because their host references are Arbortext links, which no check reads; their 40,745 targets measured in `results/review/atidlm-targets.json`). Copyright sentence word for word everywhere (`tests/test_wording.py`); plan licence row proposed. Lists and counts.json unchanged on the corpus; 2.52 GiB | Arbortext links are counted, not checked (a new list, not in B8); the disclaimer keeps "of New Zealand legislation" after the backlog's words |
 | B9 corpus runner | done | bf3e3b0: `tools/corpus_run.py` (`nzlaw/runner.py`), one XML file and one `lean` process at a time. Keys: each file's sha256 with the ingest code and classification; the index by every path and sha256, the index code and the corpus manifest; generate by every JSON sha256, the index content, the generator code and its chunk sizes; a proof by the module's text, its imports' keys and the toolchain. `manifest.jsonl` with version_id, sha256, code commit and counts. 3bb32d6: pilot change scenarios (each run proves exactly the modules whose key changed) and equivalence (25/25 JSON, the index, 56/56 Lean). 90a3174: exit 2 on every run while a file is refused (N01), `runs.jsonl`. 6edbd5e: corpus equivalence (8,890/8,890 JSON, the index, 17,796/17,796 Lean); a `bill` root refused. fa84df0: the guard timing fault fixed (a 0.12 s module had been recorded at 0.2 to 0.5 s). ce465dd: scenarios and equivalence rerun. adbcc8b: [`docs/CORPUS-RUNNER.md`](CORPUS-RUNNER.md), the corpus in batches: 17,796 modules all rc 0, none killed, largest 2,043 MB, warm 7.7 s, a stopped batch resumed; the pilot measured and extrapolated, with assumptions; budget cold 67 min and 7.22 GB; `results/corpus/corpus-run.json`; 184 element names, all in the vocabulary; `bench_pilot.py` given the fixed guard; 582 tests (7 new) | the corpus not measured on Linux (an estimate in CORPUS-RUNNER.md); a cached JSON file is checked by its size |
 | B10 fetch hardening | done | Astra 504b551 (N35 to N44, N46, N18; `docs/astra/FETCH.md`), tests with injected transports | — |
@@ -139,7 +139,7 @@ code has not changed since.
 | Count | Skeleton base | PR #2 after review run 1 | pilot.patch | This tree |
 |---|---:|---:|---:|---|
 | Internal dangling references | 2,600 | 2,600 | 1 | 1, proved: the Employment Relations Act 2000 Schedule 1AA link to "sections 22 to 30", marked `intref`, whose target DLM5160239 is in another corpus instrument (a direction mismatch) |
-| External references | 12,007 "instrument-absent" | 12,007 unverified, all "no-target-document" | 1,442 resolved by global id, the rest outside the 25 | 7,471 unverified, not findings: 6,439 target ids in a corpus instrument outside the 25, 1,003 nowhere in the corpus, 29 web addresses; 5,190 `extref` and 2,281 Act citations |
+| External references | 12,007 "instrument-absent" | 12,007 unverified, all "no-target-document" | 1,432 resolved by global id, the rest outside the 25 | 7,471 unverified, not findings: 6,439 target ids in a corpus instrument outside the 25, 1,003 nowhere in the corpus, 29 web addresses; 5,190 `extref` and 2,281 Act citations |
 | Reference element type mismatches | not listed | not listed | not listed | 8: an `extref` whose target is in its own Act |
 | Duplicate labels | 1,717 | 1,038 | 0 | 72 rows, none live: 61 reused after repeal, 11 all repealed |
 | References to repealed provisions | 231 | 231 | 247 (243 internal: 237 repealed and 6 expired; 4 external) | 276 repealed (272 internal, 4 external; 261 from live sites) and 7 expired (6), each proved; the pilot's 247 all match ours, and our 36 more are schedule-level sites pilot.patch did not read |
@@ -213,9 +213,11 @@ host sites / live sites only.
   the XML where they cite; for their 19 proved or mechanical faults the
   structural fact holds in the XML in all 19, and 8 of them are our false
   negatives (we read link text and do not compare title words).
-- **Equivalence:** the runner's JSON, id index and Lean modules equal the
-  separate tools' output byte for byte, on the pilot and on all 8,890
-  corpus files; the corpus modules equal the 7a5ab05 full build's sources.
+- **Equivalence:** the runner's JSON and Lean modules equal the separate
+  tools' output byte for byte, and its id index equals theirs as
+  decompressed data (the gzip files differ only in the header's timestamp,
+  bytes 4 and 5), on the pilot and on all 8,890 corpus files; the corpus
+  modules equal the 7a5ab05 full build's sources.
 
 Not verified, or only in part:
 
@@ -245,23 +247,58 @@ Not verified, or only in part:
    alone equals the report byte for byte (`docs/EXTRACT-FORMAT.md`).
 3. **Expired targets.** Listed and proved apart from repealed ones; whether
    they are faults at all is open (DESIGN.md question 2).
-4. **Arbortext links.** 1,912 corpus instruments have no host
-   cross-reference other than Arbortext links (40,745). Checking them would
-   be a new list. Queue 12 triaged them in `docs/ARBOR-LINKS.md`.
-5. **Repealed works.** The corpus has in-force works only, so 13,410
-   external target ids are nowhere in it, and 7,598 of those references
-   cannot be tied to a manifest work. A corpus of repealed and revoked
-   works' XML would let them be checked.
+4. **Arbortext links.** The corpus has 40,745 host Arbortext entries
+   (40,744 links and one `resourcepair` outside a link). 1,912 corpus
+   instruments have no host cross-reference other than these, and hold
+   39,028 of them. Checking them would be a new list. Queue 12 triaged them
+   in `docs/ARBOR-LINKS.md`.
+5. **Repealed works.** The corpus has in-force works only. So 13,410
+   external reference occurrences point at ids in no corpus file (5,578
+   distinct target ids; the other 198 unverified references are web
+   addresses), and 7,598 of those references cannot be tied to a manifest
+   work. The report alone does not show why an id is absent. A corpus of
+   repealed and revoked works' XML would let them be checked.
 6. **The missing file.** The Electoral Amendment Regulations 2001 are in
    force, but their XML returned HTTP 404 when the corpus was fetched.
 7. **A second reader** for the hand-checked samples, if the per-type
-   intervals are to narrow.
+   intervals are to narrow. Astra 12 has since read all 100 rows: the same
+   finding-or-false-positive decision in 100 of 100, the same verdict in 99
+   of 100 ([FINDINGS-SAMPLE.md](FINDINGS-SAMPLE.md) section 12). Larger
+   samples are still needed for narrower intervals.
 8. **Reprinted text in schedules** (DESIGN.md question 7, still open). A
    reprinted Act that is not in one of the excluded blocks is still counted
    as host text.
 9. **The live server's version policy** (DESIGN.md question 6). Astra's
    fetch tests run offline; the server's suffix and paging behaviour is
    unconfirmed, and this project makes no request to legislation.govt.nz.
+
+### Corrections after Astra 12's cross-check (queue 13)
+
+Astra 12 checked this section's figures at `d8a75be`
+([docs/astra/B12-CROSSCHECK.md](astra/B12-CROSSCHECK.md)). Every corpus
+figure agrees. Each correction below was checked again against the local
+data, and the text above now has it:
+
+- pilot.patch resolved 1,432 external references by global id, not 1,442:
+  the 25 rows of `pilot_table.md` sum to 1,432. It was a transcription
+  error, and no other figure rests on it.
+- The id index matches the separate tool's as decompressed data. The two
+  gzip files differ at bytes 4 and 5 (the header's timestamp); both
+  decompress to sha256 `03730ad5…`.
+- The memory figures here are the runner's: bytes divided by 1,048,576. So
+  the largest `lean` process's 2,043 MB is 2,043 MiB, under a 6 GiB guard,
+  and the runner's 3,112 MiB while generating was the run's largest
+  process.
+- The forbidden-tactic row already had its caveat: two string literals in
+  the Family Court Rules 2002 data module, lines 1170 and 1171 of
+  `Gen/Data/Dlm142994.lean`. The PR description lacked it and now has it.
+- Open questions 4, 5 and 7 now give the two Arbortext populations, the
+  occurrences and distinct ids of the unverified targets, and the second
+  reading.
+
+Astra's runner request (a denied `ps` stopped the guard's timeout) is fixed
+in `tools/nzlaw/runner.py` ([CORPUS-RUNNER.md](CORPUS-RUNNER.md), "When
+memory cannot be read").
 
 ## B1(f). Mutations, and false claims fed through the generator
 

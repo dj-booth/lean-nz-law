@@ -6,7 +6,7 @@ New Zealand legislation is not subject to copyright under section 27 of the Copy
 
 ## What this branch is now
 
-It began as Claude's review of the skeleton: 49 findings in `docs/REVIEW-claude.md`, with 9 bugs fixed in its first commits. Queue briefs 01 to 10 and the standing backlog (B0 to B12) then took the skeleton to a pipeline that reads the real PCO XML of all 8,890 in-force public Acts and PCO-drafted instruments. It kernel-checks every reference claim in Lean and reports structural findings, each with its denominator and an evidence label. Astra's tooling (`codex/astra-tooling`) was merged twice, as Astra wrote it (88e0985, 17a7b83). It gives an independent XML reader, recount and mutation suite. `tools/corpus_run.py` runs the whole pipeline incrementally, one file and one `lean` process at a time.
+It began as Claude's review of the skeleton: 49 findings in `docs/REVIEW-claude.md`, with 9 bugs fixed in its first commits. Queue briefs 01 to 13 and the standing backlog (B0 to B12) then turned the skeleton into a pipeline. It reads the real PCO XML of all 8,890 in-force public Acts and PCO-drafted instruments that have XML: 2,992 Acts and 5,898 instruments. PCO's manifest lists 35,913 works. The 27,023 without XML here are 18,765 works not in force, 8,257 agency-drafted instruments, which have no XML, and one in-force instrument whose XML returned HTTP 404 (open item 6). The pipeline kernel-checks every reference claim in Lean and reports structural findings, each with its denominator and an evidence label. Astra's tooling (`codex/astra-tooling`) was merged three times, as Astra wrote it (88e0985, 17a7b83, 47288b9). It gives an independent XML reader, recount and mutation suite, and (Astra 12) an independent cross-check of this branch at d8a75be. `tools/corpus_run.py` runs the whole pipeline incrementally, one file and one `lean` process at a time.
 
 ## Headline numbers
 
@@ -15,36 +15,45 @@ The 25 pilot Acts, before and now:
 | | Skeleton base | PR head after review run 1 | pilot.patch | Now |
 |---|---:|---:|---:|---|
 | Internal dangling references | 2,600 | 2,600 | 1 | 1: the ERA Schedule 1AA link marked `intref` whose target is in another Act |
-| External references | 12,007 "instrument-absent" | 12,007 unverified, all "no-target-document" | 1,442 resolved by global id, the rest set aside as outside the 25 | 7,471 unverified, with reasons (6,439 in a corpus instrument outside the 25, 1,003 nowhere in the corpus, 29 web addresses) |
+| External references | 12,007 "instrument-absent" | 12,007 unverified, all "no-target-document" | 1,432 resolved by global id, the rest set aside as outside the 25 | 7,471 unverified, with reasons (6,439 in a corpus instrument outside the 25, 1,003 nowhere in the corpus, 29 web addresses) |
 | Duplicate labels | 1,717 | 1,038 | 0 | 72, none live |
 | References to repealed provisions | 231 | 231 | 247 | 276 repealed and 7 expired (the 247 plus 36 schedule-level sites) |
 | Lean | fails from 500 provisions (synthetic) | unchanged | not measured here | 25 of 25 Acts, 56 modules |
-| Python tests | 18 | 28 | 18, 3 failing | 582 |
+| Python tests | 18 | 28 | 18, 3 failing | 640 |
 
 The 8,890-file corpus (all host sites; evidence label in brackets):
 - dangling references 342 (341 proved, 1 mechanical: an empty `href`);
 - references to repealed provisions 8,582 and to expired provisions 109 (proved);
 - reference element type mismatches 294; external references the corpus cannot check 13,608, not findings (mechanical);
 - defined-term link faults 63, amendment-link faults 62, amendment-chain findings 1,510, duplicate labels 1,052 (141 live), references below section level 4,618, te reo parity findings 58 (mechanical);
-- Lean: 17,796 modules, all rc 0, none killed, 208,621 `IntRef` and 191,965 `ExtRef` claims; the largest process 2,043 MB under a 6 GB guard. A cold run of the whole corpus takes 67 minutes and 7.22 GB on this Mac, a warm run 7.7 s (`docs/CORPUS-RUNNER.md`).
+- Lean: 17,796 modules, all rc 0, none killed, 208,621 `IntRef` and 191,965 `ExtRef` claims. The largest `lean` process used 2,043 MiB under a 6 GiB guard; the runner's own generate step, at 3,112 MiB, was the largest process of the run. A cold run of the whole corpus takes 67 minutes and fills a 7.22 GB work folder on this Mac; a warm run takes 7.7 s (`docs/CORPUS-RUNNER.md`).
 
 ## What the kernel proves, and what it does not
 
 For each instrument, Lean proves that the reference statuses and fault lists agree with the target rows Python extracted. If a position hint misses, the kernel searches the whole list, so a claimed absence holds against every row given. False claims fed through the generator are rejected: 22 of 22. The kernel does not prove that Python read the XML correctly or chose the right instrument. It also cannot show that the corpus is complete, or that a citation is legally wrong. Duplicates, amendment chains, defined-term links, references below section level and te reo parity are mechanical checks, not Lean claims. Every report row says which it is (`proved`, `mechanical`).
 
-## Verification at adbcc8b
+## Verification
 
+At `adbcc8b` (backlog B12):
 - `python3 -m unittest discover -s tests`: `Ran 582 tests`, `OK`.
 - `lake clean && lake build`: `Build completed successfully (12 jobs).`
 - Mutations (Astra's suites against this tree): runner 13 of 14 (M13 missed by design; caught on real data), probes 20 of 20, numbering 16 of 16. Amendment-chain mutations on real XML: 147/147, 40/40, 165/165, and no row on the boundary day 165/165.
-- The corpus runner's output equals the separate tools' output byte for byte: 8,890 of 8,890 JSON files, the id index, 17,796 of 17,796 Lean modules.
+- The corpus runner's output equals the separate tools' output. The 8,890 JSON files and the 17,796 Lean modules match byte for byte. The id index matches as decompressed data: the two gzip files differ only in the timestamp in the gzip header, at bytes 4 and 5.
 - Two hand-checked samples of 50 report rows: 47 of 50, three causes fixed, then 50 of 50.
-- No `sorry`, `native_decide`, `admit` or `decide +native` in the repository or the corpus modules.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in the repository's Lean files. In the 17,796 corpus modules, `admit` appears only as a word inside two string entries of the Family Court Rules 2002 data module (`Gen/Data/Dlm142994.lean`: `"notice to admit documents"`, `"notice to admit facts"`). These are words of the rules, not tactics: there are zero tactic uses.
+
+Since then:
+- **Astra 12 cross-checked `d8a75be` independently** (`docs/astra/B12-CROSSCHECK.md`). Its extract writer and ours agree on 3,998,342 of 3,998,342 body rows over the 8,890 files, with 0 diff rows. All 17,796 Lean module records and `.olean` proof keys check, and every corpus headline figure agrees. It found one transcription error (1,442 for 1,432 in the pilot.patch column, now fixed) and asked for the qualifications above and in open items 4, 5 and 7.
+- **A second reader** (Astra 12, `docs/astra/SECOND-READER.md`) read the 100 sampled rows in the XML. It made the same finding-or-false-positive decision in 100 of 100 rows and gave the same verdict in 99 of 100. The one difference is sample 1 row 9: "true" for the first reader, "deliberate" for the second, both counted correct. It also corrected one written reason (sample 2 row 35, now fixed in `docs/FINDINGS-SAMPLE.md`).
+- **Extract version 3** (queue 12): `tools/extract_recount.py` recounts the report's reference findings from the extract alone, with no XML read, and equals the report byte for byte (8.5 s, 0.39 GiB). `docs/ARBOR-LINKS.md` triages the Arbortext links (open item 4).
+- **The runner's guard** (queue 13): where `ps` is denied, the timeout still kills and each record says the memory guard was unavailable (`docs/CORPUS-RUNNER.md`). Astra's sandbox had found that a denied `ps` stopped both limits.
 
 ## Where to look
 
 - `docs/BACKLOG-claude.md`: every backlog item with its commits; section B12 has the final checks, before and after counts, the mutation tables, what is verified and what is not, and the open questions.
 - `docs/CORPUS-RUNNER.md`: the incremental corpus runner, its measurements, the extrapolation from the pilot and a budget.
+- `docs/astra/B12-CROSSCHECK.md` and `docs/astra/SECOND-READER.md`: Astra's cross-check of `d8a75be` and its second reading of the samples.
+- `docs/EXPLORER.md`: a private static explorer of the corpus findings, built and opened locally; nothing is published.
 - `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/ARBOR-LINKS.md`, `docs/DESIGN.md`.
 - `results/corpus/`: committed summaries of the corpus runs. No XML is committed.
 
@@ -53,10 +62,10 @@ For each instrument, Lean proves that the reference statuses and fault lists agr
 1. Licence wording in the plan (outside the repository; `docs/REPORT-POLISH.md` proposes the row).
 2. Extract v3 (queue 12): the target facts are now in the extract (version 3), and a recount from the extract alone equals the report's reference counts byte for byte, with no XML read (8.5 s, 0.39 GiB; `docs/EXTRACT-FORMAT.md`). Still open: whether Astra's reader moves to version 3 (it reads the version 2 projection, `--format-version 2`), and whether duplicate labels should get their numbering scope in a later version.
 3. Expired targets: listed and proved apart from repealed ones; whether they are faults is open.
-4. Arbortext links: 1,912 corpus instruments have no other host cross-reference (39,028 of the 40,745 host links; counted, not checked). Triaged in `docs/ARBOR-LINKS.md` (queue 12): 77.2% point at a live element, 9.9% at a repealed or expired one, 12.8% nowhere in the corpus. Checking them is feasible as a separate list; a hand-checked sample should come first.
-5. Repealed works: 13,410 external target ids are nowhere in the in-force corpus; their works' XML would let them be checked.
-6. The Electoral Amendment Regulations 2001 are in force but their XML returned HTTP 404.
-7. A second reader for the hand-checked samples.
+4. Arbortext links: the corpus has 40,745 host Arbortext entries (40,744 links and one `resourcepair` outside a link), counted, not checked. 1,912 instruments have no other host cross-reference; they hold 39,028 of the entries. `docs/ARBOR-LINKS.md` (queue 12) triages those 39,028: 77.2% point at a live element, 9.9% at a repealed or expired one, 12.8% nowhere in the corpus. Checking them is feasible as a separate list; a hand-checked sample should come first.
+5. Targets outside the corpus: of the 13,608 unverified external references, 13,410 reference occurrences point at ids in no corpus file (5,578 distinct target ids); the other 198 are web addresses. B4 ties 5,812 of the 13,410 to a manifest work, most of them repealed or revoked. The report alone does not show why an id is absent. The XML of repealed and revoked works would let them be checked.
+6. The Electoral Amendment Regulations 2001 are in force, but their XML returned HTTP 404, so the corpus has 8,890 of the 8,891 XML files expected.
+7. Second reader: done by Astra 12. It agrees on finding versus false positive in 100 of 100 rows and on the exact verdict in 99 of 100. It read with the first reader's verdicts in view. Still open: larger samples, if the per-type intervals (3 to 6 rows per type in each sample) are to narrow.
 8. Reprinted text in schedules outside the excluded blocks (DESIGN.md question 7).
 9. The live server's version and paging policy (tested offline only; no request was made).
 
