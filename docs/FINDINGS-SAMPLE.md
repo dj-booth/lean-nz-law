@@ -35,6 +35,11 @@ type is below 90%, find the cause and fix it, then resample."
   the per-type lower bounds are 61.0% to 75.7%. So the per-type counts are
   the evidence. They are not proof that any one type is above 90%. Over all
   types the pooled lower bound is 96.2%.
+- **A second reader** (Astra 12, section 12) read all 100 rows in the XML.
+  It made the same finding-or-false-positive decision in 100 of 100 rows and
+  gave the same verdict in 99 of 100. Sample 1 row 9 is "deliberate" for the
+  second reader and "true" for the first; both count as correct. One reason
+  was wrong and is corrected (sample 2 row 35). Its verdict stands.
 
 ## 2. Method
 
@@ -91,7 +96,8 @@ or a provision.
 
 Precision counts true and deliberate rows as correct, because the checks
 report structure. The true share is given as well. The intervals are Wilson
-95% intervals. One person read every row; there was no second reader.
+95% intervals. One person read every row for the verdicts below. A second
+reader, Astra, read all 100 rows later, at `d8a75be` (section 12).
 
 ## 3. Sample 1: before the fixes
 
@@ -356,7 +362,7 @@ Every row of sample 2:
 | 32 | parity | Te Kawerau ā Maki Claims Settlement Act 2015 | DLM6055226 (pair 2) | headings (number restart) | `act_public_2015_75_en_2022-04-12B.xml` (prov DLM6055226) | deliberate | the Māori run of s 9 carries its Māori heading as a crosshead ('Whakapāhatanga a te Karauna mō Te Kawerau ā Maki'); the English heading is the provision's own |
 | 33 | parity | Ngāti Kuri Claims Settlement Act 2015 | DLM6055893 (pair 3) | headings (number restart) | `act_public_2015_76_en_2022-04-12.xml` (prov DLM6055893) | deliberate | the Māori run of s 10 carries its Māori heading as a crosshead ('Te Whakapāha ā Te Karauna'); the English heading is the provision's own |
 | 34 | parity | Te Rarawa Claims Settlement Act 2015 | DLM6577214 (pair 1) | headings (number restart) | `act_public_2015_79_en_2022-04-12.xml` (prov DLM6577214) | deliberate | the Māori run of s 8 carries its Māori heading as a crosshead ('Whakarāpototanga ā-hītori'); the English heading is the provision's own |
-| 35 | parity | Whakatōhea Claims Settlement Act 2024 | LMS379259 (pair 2) | label sequence (language headings) | `act_public_2024_15_en_2024-06-04B.xml` (prov LMS379259) | true | the English text of s 9 runs (4) to (6) with no (5), while the Māori text has (5)(a)-(b); (7) is (a)(i)-(iii), (b) in English and (a)-(d) in Māori |
+| 35 | parity | Whakatōhea Claims Settlement Act 2024 | LMS379259 (pair 2) | label sequence (language headings) | `act_public_2024_15_en_2024-06-04B.xml` (prov LMS379259) | true | s 9's two runs first differ in (7), (a)(i)-(iii), (b) in English against (a)-(d) in Māori, and again in (11), (a)-(b) against (a)-(c); the English run does have (5)(a)-(b), in English words tagged xml:lang mi-NZ (reason corrected after the second reading) |
 | 36 | defined-term | Income Tax Act 2007 | body:CZ 13 | DLM1522892 'unit trust' | `act_public_2007_97_en_2026-09-04.xml` (ref 6076 at body:CZ 13) | true | CZ 13's 'unit trust' links to DLM1522892, an id in no corpus file; the definition in YA 1 is LMS448031 (also DLM1522918) |
 | 37 | defined-term | Income Tax Act 2007 | body:IT 1 | DLM4593554 'policyholder net loss' | `act_public_2007_97_en_2026-09-04.xml` (ref 34155 at body:IT 1) | true | IT 1's 'policyholder net loss' links to its definition, marked repealed in YA 1 |
 | 38 | defined-term | Income Tax Act 2007 | body:CW 16E | DLM6442269 'out-of-town secondment' | `act_public_2007_97_en_2026-09-04.xml` (ref 4024 at body:CW 16E) | true | CW 16E's 'out-of-town secondment' links to DLM6442269, an id in no corpus file; the term is defined in CW 16B (DLM6439783) and YA 1 |
@@ -416,14 +422,21 @@ Sample 1 rows the report no longer lists after the fixes: 3, amendment-chain (fa
   - Biosecurity Act 1993 s 173, row 13: deliberate, a 2-year saving;
   - Hazardous Substances and New Organisms Act 1996 s 96F(a), row 14: true,
     a continuing provision citing an expired Part;
-  - the Severe Weather Emergency Recovery Order's definition, row 11: true.
+  - the Severe Weather Emergency Recovery Order's definition, row 11: true;
+  - Land Transport Act 1998 s 175A(1), sample 1 row 9: true. The second
+    reader reads it as deliberate, because the review it requires was due
+    "not later than 30 June 2024", before s 175's repeal on 1 January 2026
+    (section 12).
 
   Either way these rows count as correct.
 - **True findings worth a look** (sample 2):
   - the Ngati Toa Rangatira Claims Settlement Act 2014 s 152(5) "section 94"
     links to the Reserves Act 1977 s 94 instead of the Act's own s 94;
-  - the English text of the Whakatōhea Claims Settlement Act 2024 s 9 has
-    no subsection (5), which the Māori text has;
+  - the Whakatōhea Claims Settlement Act 2024 s 9 numbers its English and
+    Māori texts differently in (7) ((a)(i)–(iii), (b) against (a)–(d)) and
+    in (11) ((a)–(b) against (a)–(c)). The first reading said the English
+    text has no (5). It has one, in English words but tagged as Māori text
+    (section 12);
   - the Electoral Amendment Act 2007 s 24 marks up the new s 224(2) it
     substitutes as its own second subsection (2);
   - the Waste Minimisation Act 2008 s 31(2) and the levy regulations r
@@ -493,10 +506,82 @@ Scratch scripts in `S`:
 
 - 50 rows a sample, 3 to 6 per type. The per-type intervals are wide
   (section 6).
-- One reader, the same person who wrote the checks.
+- The first reader is the same person who wrote the checks. The second
+  reader (section 12) worked independently of this pipeline's code, but saw
+  the first reader's verdicts.
 - Sample 1's 47 remaining rows were drawn from the report before the fixes.
   Pooling them treats them as a sample of the rows that remain. They are
   one, since the fixes removed a fixed set of rows, but the strata sizes
   differ slightly.
 - A row counted as correct is a correct structural fact about the published
   XML. It is not a statement about the law.
+
+## 12. A second reading (Astra 12)
+
+Astra read both draws again in the XML, at `d8a75be`. The write-up is
+[docs/astra/SECOND-READER.md](astra/SECOND-READER.md); the reader is
+`tools/verify/second_reader.py`; the 100 rows with both verdicts are in
+`results/astra/second-reader-sample.json`. The second reading took its
+evidence from the XML and the corpus manifest only, not from this
+pipeline's parser or normalized JSON. The first reader's verdicts were in
+view while it read.
+
+| Draw | First reader: true / deliberate / false positive | Second reader | Same verdict |
+|---|---:|---:|---:|
+| Sample 1, seed 20261218, before the fixes | 20 / 27 / 3 | 19 / 28 / 3 | 49 of 50 |
+| Sample 2, seed 20261219, after the fixes | 21 / 29 / 0 | 21 / 29 / 0 | 50 of 50 |
+| Both | 41 / 56 / 3 | 40 / 57 / 3 | 99 of 100 |
+
+- **Finding or false positive:** the same decision in 100 of 100 rows. The
+  three false positives are the same: sample 1 rows 25, 29 and 31.
+  Precision does not change: 47 of 50, then 50 of 50.
+- **Sample 1 row 9, a different verdict.** In the Land Transport Act 1998,
+  s 175A(1) links "section 175" to s 175, which was repealed on 1 January
+  2026. The first reading says true: a live provision cites a repealed one.
+  The second says deliberate. s 175A, inserted on 23 February 2022, requires
+  the Minister to start a review of the s 175 targets "not later than 30
+  June 2024", a date before the repeal. So the text itself dates the link.
+  This queue read the XML again, and both facts hold. It is a judgement call
+  of the kind section 7 lists. The row stays a repealed-target finding and
+  counts as correct either way. The verdicts file keeps the first reading's
+  "true", so that the score and the table reproduce; this section records
+  the second opinion.
+- **Sample 2 row 35, the same verdict and a corrected reason.** The first
+  reading said that the English text of the Whakatōhea Claims Settlement Act
+  2024 s 9 runs from (4) to (6) with no (5). That is wrong. Under the
+  English heading the run has a (5), with paragraphs (a) and (b), in
+  English words ("The Crown further acknowledges that Whakatōhea suffered
+  …"), but the subsection carries `xml:lang="mi-NZ"`. This queue read the
+  XML again:
+  - the finding stands on (7), where the English run has (a)(i)–(iii) and
+    (b), and the Māori run (a)–(d). The report records its first difference
+    there: English (i) against Māori (b), at position 13 of the label run;
+  - (11) differs too: (a)–(b) in English, (a)–(c) in Māori;
+  - every other subsection has the same labels in both runs.
+
+  The verdict, true, is unchanged. The reason is corrected in
+  `results/review/findings-sample-2-verdicts.json`, in
+  `findings-sample-2-scored.json` (written again by `findings_sample.py
+  score`, which changes only that reason) and in the table in section 5.
+  The first reading's words were: "the English text of s 9 runs (4) to (6)
+  with no (5), while the Māori text has (5)(a)-(b); (7) is (a)(i)-(iii),
+  (b) in English and (a)-(d) in Māori".
+- **Unchanged:** both draws (`findings-sample-1.json`,
+  `findings-sample-2.json`) and every first-reader verdict. Only that one
+  reason's wording changed. `tests/test_findings_sample.py` checks that each
+  table and score is what the committed verdicts give.
+- **What it shows.** These 100 rows were read twice, the second time by a
+  reader who saw the first reader's verdicts. That does not narrow the
+  per-type intervals: each sample has 3 to 6 rows per type.
+
+An English subsection tagged as Māori text is itself a structural point.
+No list reports it: the parity check compares the label runs under each
+language's heading, and does not compare a subsection's words with its
+language tag.
+
+Reproduce the second reading (`C` holds the corpus `manifest.jsonl` and
+`xml/`):
+
+```sh
+python3 -B tools/verify/second_reader.py "$C" --expect results/astra/second-reader-sample.json
+```

@@ -11,6 +11,8 @@ Structural checks of published text, not legal advice.
 
 from __future__ import annotations
 
+import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -105,6 +107,42 @@ class ScoreTests(unittest.TestCase):
         self.assertTrue(lines[0].startswith("| # | Type | Instrument | Site | Target | XML location | Verdict |"))
         self.assertIn("a \\| b", lines[2])
         self.assertIn("DLM", lines[2])
+
+
+class CommittedSampleTests(unittest.TestCase):
+    """The committed draws, verdicts and scores, and docs/FINDINGS-SAMPLE.md,
+    say the same. Queue 13 corrected sample 2 row 35's reason after Astra's
+    second reading, in the verdicts, the scored file and the doc's table
+    together; this keeps the three from drifting apart."""
+
+    def test_each_table_and_score_is_what_the_committed_verdicts_give(self):
+        folder = ROOT / "results" / "review"
+        doc = (ROOT / "docs" / "FINDINGS-SAMPLE.md").read_text(encoding="utf-8")
+        numbered = re.compile(r"^\| \d+ \| ")
+        rows = [line for line in doc.splitlines() if numbered.match(line)]
+        # Astra's reader (tools/verify/second_reader.py) expects exactly the
+        # two tables of 50 rows: no other table row may start with a number.
+        self.assertEqual(len(rows), 100)
+        for number in (1, 2):
+            prefix = f"findings-sample-{number}"
+            sample = json.loads((folder / f"{prefix}.json").read_text(encoding="utf-8"))
+            verdicts = json.loads((folder / f"{prefix}-verdicts.json").read_text(encoding="utf-8"))
+            scored = json.loads((folder / f"{prefix}-scored.json").read_text(encoding="utf-8"))
+            made = [line for line in F.table(sample, verdicts).splitlines() if numbered.match(line)]
+            self.assertEqual(made, rows[(number - 1) * 50:number * 50], prefix)
+            self.assertEqual(F.score(sample, verdicts), scored, prefix)
+
+    def test_the_corrected_reason_and_both_readers_verdicts(self):
+        verdicts = json.loads((ROOT / "results/review/findings-sample-2-verdicts.json").read_text(encoding="utf-8"))
+        row35 = verdicts["parity#LMS379245#2#label sequence#language headings#LMS379259#None"]
+        self.assertEqual(row35["verdict"], "true")
+        self.assertIn("first differ in (7)", row35["reason"])
+        self.assertNotIn("with no (5)", row35["reason"])
+        # Sample 1 row 9 keeps the first reader's verdict; the second
+        # reader's "deliberate" is recorded in the doc, section 12.
+        sample1 = json.loads((ROOT / "results/review/findings-sample-1.json").read_text(encoding="utf-8"))
+        first = json.loads((ROOT / "results/review/findings-sample-1-verdicts.json").read_text(encoding="utf-8"))
+        self.assertEqual(first[sample1["rows"][8]["key"]]["verdict"], "true")
 
 
 if __name__ == "__main__":

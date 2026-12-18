@@ -137,7 +137,7 @@
  },
  "parity#LMS379245#2#label sequence#language headings#LMS379259#None": {
   "verdict": "true",
-  "reason": "the English text of s 9 runs (4) to (6) with no (5), while the Māori text has (5)(a)-(b); (7) is (a)(i)-(iii), (b) in English and (a)-(d) in Māori"
+  "reason": "s 9's two runs first differ in (7), (a)(i)-(iii), (b) in English against (a)-(d) in Māori, and again in (11), (a)-(b) against (a)-(c); the English run does have (5)(a)-(b), in English words tagged xml:lang mi-NZ (reason corrected after the second reading)"
  },
  "defined-term#DLM1512300#6076": {
   "verdict": "true",
