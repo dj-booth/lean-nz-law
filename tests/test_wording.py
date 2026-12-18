@@ -26,6 +26,10 @@ COPYRIGHT = ("New Zealand legislation is not subject to copyright under section 
              "Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.")
 HEADER = "Structural checks of published text. Not legal advice. Not an official version"
 TEXT_SUFFIXES = {".md", ".py", ".lean", ".xml", ".json", ".txt", ".toml", ".jsonl"}
+# The backlog's two phrases no file may hold, not even negated, and the
+# licence words; tests/test_build_site.py checks the generated site with them.
+LAW_PHRASES = re.compile(r"law is wrong|error in the law", re.IGNORECASE)
+LICENCE_WORDS = re.compile(r"crown copyright|\bcc[ -]by\b", re.IGNORECASE)
 # Files with a line naming Crown copyright or CC BY, and why each may.
 LICENCE_LINES = {
     "docs/review/PCO-MARKUP-SPEC.md": "the PCO's DTD and the site's material other than legislation",
@@ -87,7 +91,7 @@ class WordingTests(unittest.TestCase):
         stray = []
         for name in self.files:
             text = (ROOT / name).read_text(encoding="utf-8", errors="replace")
-            if re.search(r"crown copyright|\bcc[ -]by\b", text, re.IGNORECASE) and name not in LICENCE_LINES:
+            if LICENCE_WORDS.search(text) and name not in LICENCE_LINES:
                 stray.append(name)
         self.assertEqual(stray, [])
 
@@ -95,9 +99,8 @@ class WordingTests(unittest.TestCase):
         # The backlog's rule: never write either phrase, not even negated.
         # Only the tests that look for them may hold them.
         allowed = {"tests/test_wording.py", "tests/test_coverage.py"}
-        found = [name for name in self.files if name not in allowed and re.search(
-            r"law is wrong|error in the law", (ROOT / name).read_text(encoding="utf-8", errors="replace"),
-            re.IGNORECASE)]
+        found = [name for name in self.files if name not in allowed and LAW_PHRASES.search(
+            (ROOT / name).read_text(encoding="utf-8", errors="replace"))]
         self.assertEqual(found, [])
 
     def test_report_headers(self):
