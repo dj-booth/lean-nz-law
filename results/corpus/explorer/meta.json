@@ -1,0 +1,125 @@
+{
+ "anchors": {
+  "a duplicate's own id": 421,
+  "none": 6,
+  "the citing reference's nearest target": 27678,
+  "the nearest enclosing provision, schedule or form": 749,
+  "the note's holder": 1392,
+  "the pair's site": 48,
+  "the start of the pair's first run with an id": 4
+ },
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "extracted_by": {
+  "command": "python3 tools/build_site.py extract --report R/report.json --index W/ids.json.gz --manifest C/manifest.jsonl --normalized W/norm --report-commit SHA"
+ },
+ "files": {
+  "instruments.jsonl.gz": "210419e09fa0a7bad046039e8a0a114494d6025b0dedc655027a5c3a12f10499",
+  "nonoperative.jsonl.gz": "ce33cddfbff64fd86d8c573e231510b411084b39d73a3e4b651768fcc4af6f50",
+  "rows.jsonl.gz": "dd9668ed3b3c201a3f3828c6db75bf12b3bb81f5756a7072d79c13bc0a5210b4"
+ },
+ "inputs": {
+  "corpus_index": {
+   "files": 8890,
+   "ids": 1471522,
+   "sha256": "d0658757599717bfbddbefccffb72d785ba85b1e7e55da696c1a02660110f6f8"
+  },
+  "normalized": {
+   "files": 8890
+  },
+  "parity": {
+   "sha256": "9d0fa46d5349d2e6d5a0ca878b8c02abb8b8c79a53fdab2e4d34219222e147b7"
+  },
+  "pco_manifest": {
+   "corpus_date": "2026-12-14",
+   "sha256": "de9a4742c6edc55d252a1b83ddd528b91eae99b13cdf0cebaa6ac70e38322f00",
+   "with_xml": 8890,
+   "works": 35913
+  },
+  "report": {
+   "command": "python3 tools/report.py W/norm --corpus-index W/ids.json.gz --parity results/corpus/tereo-parity.json -o R",
+   "commit": "d8a75be",
+   "sha256": "f77d7453c35a38decac4dedffd7ac6f359be3eefaa46e664eadd984df8c4969b"
+  }
+ },
+ "instruments": {
+  "corpus": 8890,
+  "named_outside_the_corpus": 25,
+  "titles_differing_from_the_manifest": 0
+ },
+ "kind": "explorer-data",
+ "non_operative": {
+  "if_read_as_host": {
+   "amendment_chain_findings_by_check": {},
+   "checks": {
+    "amendment_chain_findings": 0,
+    "dangling_refs": 0,
+    "defined_term_faults": 0,
+    "duplicate_labels": 5,
+    "expired_provision_refs": 0,
+    "external_unverified_refs": 2,
+    "repealed_instrument_refs": 0,
+    "repealed_provision_refs": 2,
+    "type_mismatch_refs": 0
+   },
+   "duplicate_labels_by_kind": {
+    "all-repealed": 0,
+    "alternatives": 0,
+    "live": 2,
+    "note-mark": 3,
+    "parallel-text": 0,
+    "reused-after-repeal": 0,
+    "unlabelled": 0
+   },
+   "history_notes_on_provisions": 96
+  },
+  "instruments": 66,
+  "instruments_with_provisions": 50,
+  "note": "Non-operative matter: a convention's end matter (conv.end), a signature block, a provision marked skeleton=\"yes\", and words an amendment struck out. It is not host text, so the lists above leave it out. These are its own counts, and the counts the same checks give when they read it alone, as if it were host text. A host reference may still land on a target inside it (the Takeovers Code in SR 2000/210 cites its own schedules, which sit in its conv.end).",
+  "provisions": 2726,
+  "provisions_by_block": {
+   "convention-end": 2696,
+   "signature-block": 27,
+   "skeletonised": 3,
+   "struck-out": 0
+  },
+  "provisions_by_kind": {
+   "label-para": 2407,
+   "prov": 142,
+   "subprov": 177
+  },
+  "references": 447,
+  "references_by_block": {
+   "convention-end": 394,
+   "signature-block": 52,
+   "skeletonised": 0,
+   "struck-out": 1
+  },
+  "references_by_kind": {
+   "atidlm:link": 13,
+   "extref": 65,
+   "intref": 307,
+   "leg-title": 11,
+   "pageref": 51
+  }
+ },
+ "note": "Compact rows of the corpus report for the static explorer, written by tools/build_site.py extract from local files that are not committed. Rows keep the report's fields the site shows and an anchor: the id of the nearest element with an id at the row's site, from the normalized instrument. Link text is cut at 200 characters and note excerpts at 300. No XML is kept. Structural checks of published text, not legal advice.",
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "rows": {
+  "amendment_chain_findings": 1510,
+  "amendment_faults": 62,
+  "dangling_refs": 342,
+  "defined_term_faults": 63,
+  "duplicate_labels": 1052,
+  "expired_provision_refs": 109,
+  "external_unverified_refs": 13608,
+  "repealed_provision_refs": 8582,
+  "subdivision_refs": 4618,
+  "te_reo_parity": 58,
+  "type_mismatch_refs": 294
+ },
+ "schema_version": 1,
+ "targets": {
+  "held by a corpus file": 13958,
+  "in no corpus file": 13717
+ }
+}

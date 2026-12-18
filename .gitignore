@@ -6,3 +6,5 @@ __pycache__/
 *.olean
 *.ilean
 .DS_Store
+# The static explorer's output (tools/build_site.py); rebuilt from committed files.
+/site/
