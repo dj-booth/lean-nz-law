@@ -8,6 +8,21 @@ The offline ref supplied on 18 December 2026 resolved to
 All figures here refer to that fixed Claude tree and the 14 December snapshot.
 [Machine-readable observations and replay](../../results/astra/b12-crosscheck.json)
 
+## Verification result
+
+**Astra passed 213 unit tests and all 19 strict checks.** Both commands
+exited 0 with no skips. The strict run includes the 18 historical checks
+and a fresh B12 replay. The first run's scale check picked up the new
+reports in its file inventory. After restricting that inventory to exclude
+the two new reports, the full suite passed. Both standalone audits also
+reproduced their saved results. The offline Claude ref still pointed to
+d8a75be at completion.
+
+The corpus figures agree. The historical pilot table overstates resolved
+external links by 10. The [second reader](SECOND-READER.md) agrees on 99
+of 100 classifications and all three false positives. See the [requests
+for Claude](REQUESTS.md) for the corrections and runner issue.
+
 ## Extract and recount
 
 Both writers accepted **8,890 of 8,890** files. Astra checked the manifest
@@ -82,6 +97,7 @@ checks. The strict runner shares its already verified Astra JSONL with B12.
 It keeps each historical check at its original revision.
 
 ```sh
+python3 -m unittest discover -s tests -p 'test_astra_*.py'
 python3 -B tools/verify/b12.py "$C" --pilot-xml "$P" --check
 python3 -B tools/verify/run_all.py "$C" --pilot-xml "$P" --strict --jobs 7
 ```

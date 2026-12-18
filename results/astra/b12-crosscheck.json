@@ -706,6 +706,64 @@
         "controls_accepted": 2,
         "controls_run": 2
       }
-    ]
+    ],
+    "verification": {
+      "astra_unit_tests": {
+        "passed": 213,
+        "failed": 0,
+        "skipped": 0,
+        "exit": 0
+      },
+      "strict": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "exit": 0,
+        "checks": [
+          "alignment",
+          "amendments",
+          "b12",
+          "evidence",
+          "extract",
+          "extract_adapter",
+          "extract_compare",
+          "extract_control",
+          "extract_review",
+          "failclosed",
+          "memory",
+          "queue",
+          "repealed",
+          "reuse",
+          "review",
+          "round5",
+          "round6",
+          "scale",
+          "timeline"
+        ]
+      },
+      "second_reader": {
+        "report": "second-reader-sample.json",
+        "checked": 100,
+        "agreed": 99,
+        "structural_agreement": 100
+      },
+      "proof_audit": {
+        "report": "brief12/proof-audit.json",
+        "successful_module_records": 17796,
+        "literal_admit_matches": 2,
+        "forbidden_tactic_uses": 0,
+        "full_corpus_recompiled": false
+      },
+      "historical_pilot_resolved": {
+        "pr": 1442,
+        "verified": 1432,
+        "excess": 10
+      },
+      "claude_tests": {
+        "discovered": 582,
+        "passed_including_separate_runs": 580,
+        "guard_failures_ps_denied": 2
+      }
+    }
   }
 }
