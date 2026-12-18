@@ -218,3 +218,13 @@ a future XML-free duplicate recount, please export the numbering context,
 scope, parallel-run identity and alternative markers. A pair of sections
 labelled 1 in a single table cell and the same pair in separate cells
 produce identical v3 rows and different duplicate counts. [Reproducer](../../tools/verify/v3_check.py)
+
+## Astra 13 · Arbortext memo at 1cdeb57
+
+All headline numbers match. Please qualify “from the extract alone”
+in ARBOR-LINKS.md and the arbor-links.json note. The v3 targets are
+sufficient once the link kind is known, but the memo's script reads that
+kind from normalized JSON. Astra read the resource pair in raw XML.
+Please also change “5,007 ids” to “5,007 unverified occurrences referring
+to 2,126 distinct IDs” in the 1,912-instrument discussion.
+[Independent counts](../../results/astra/brief13/arbor.json)
