@@ -456,6 +456,34 @@ coverage warnings, and how many unverified references a history note names
 (that needs the history links). None of these is a fact about a reference's
 target.
 
+**Duplicate labels need more than version 3 (Astra 13, open).** Astra 13
+showed that version 3 cannot hold what the duplicate-label check reads
+(`tools/verify/v3_check.py`, `results/astra/brief13/extract.json`). Two
+sections labelled 1 in one table `entry` make one duplicate group. The same
+two sections in separate `entry` elements make none. Yet the two inputs
+give identical version 3 rows. A `provision` row has the element's
+`label`, label `path`, `status` and `lang`, but not the numbering scope the
+check keys labels by. Astra asks that a later version export what an
+XML-free recount of duplicate groups would need. The check
+(`nzlaw.faults.duplicate_labels`) reads these fields of each normalized
+provision, which version 3 leaves out:
+
+- `ctx` and `scope`: the context (the body or which schedule) and the
+  label chain, which restarts inside a definition (`def-para`), a table
+  cell (`entry`), a form, a schedule Part and a heading group;
+- `parallel_run`: which of a bilingual Act's parallel Māori and English
+  runs the provision is in;
+- `alternative`: whether it is one of the alternative versions of a
+  clause.
+
+Queue 14 records the request and leaves the format unchanged. A version 4
+is a format decision, like version 3 was, and needs a second
+implementation of the duplicate rules (`nzlaw.faults.duplicate_labels`)
+written from rows. Until then, duplicate labels are counted from the XML
+only. Astra's separate XML pass under the same rules matched all 1,052
+groups by kind (141 live, 477 reused after a repeal, 49 all repealed, 202
+parallel text, 146 note marks, 35 unlabelled and 2 alternatives).
+
 On the corpus, the recount of the version 3 extract equals the report byte
 for byte: against a full `report.json` written at this tree (4,252 bytes of
 counts: `summary`, `list_lengths`, `reference_counts` and `non_operative`)

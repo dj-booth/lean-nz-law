@@ -24,8 +24,15 @@ corpus manifest.jsonl, the instruments named are given their titles.
    report's existing rules would count for the links. The three
    amending-provision links stay unread: the amendment-link check reads
    history notes.
+4. The links counted as unverified, by occurrence and by distinct target id
+   (queue 14, after Astra 13): links read as extref or leg-title whose
+   target id no corpus file holds, which must equal the recounts' added
+   unverified references.
 
-Two streaming passes over the extract; no file's rows are kept once read.
+The target facts come from the extract; each link's kind comes from the
+normalized JSON, as version 3 does not carry it, so none of this is a count
+from the extract alone. Two streaming passes over the extract; no file's
+rows are kept once read.
 Structural checks of published text, not legal advice. Not an official
 version.
 """
@@ -189,13 +196,26 @@ def measure(extract: Path, norm: Path, titles: dict[str, str]) -> dict:
 
     counts = {"base": base.finish(), "every": every.finish(), "subset": subset.finish()}
     committed = json.loads((ROOT / "results/extract/recount.json").read_text(encoding="utf-8"))
+    added = {"all_instruments": deltas(counts["every"], counts["base"]),
+             "those_instruments_only": deltas(counts["subset"], counts["base"])}
+
+    def unverified(group: str) -> dict:
+        idents = [ident for name, _, _, ident, kind in links
+                  if kind in ("extref", "leg-title") and ident and not holders.get(ident)
+                  and (group == "all_instruments" or name in only_links)]
+        return {"occurrences": len(idents), "distinct_ids": len(set(idents)),
+                "occurrences_equal_the_added_unverified_references":
+                    len(idents) == added[group]["external_unverified_refs"]}
+
     return {
         "kind": "arbortext-links-read-as-references",
         "disclaimer": DISCLAIMER,
         "note": ("Host Arbortext links (atidlm:link, and one resourcepair outside a link) read as the reference "
-                 "kind their resource pair names, under the report's existing rules, from the version 3 extract "
-                 "alone. A measurement of what no check reads: not findings, not a Lean claim, and no headline "
-                 "count changes."),
+                 "kind their resource pair names, under the report's existing rules: the targets' facts from the "
+                 "version 3 extract, and each link's kind (link_kind, the pair's markupType) from the normalized "
+                 "JSON, since version 3 does not carry it, so this is not a count from the extract alone. A "
+                 "measurement of what no check reads: not findings, not a Lean claim, and no headline count "
+                 "changes."),
         "extract": {key: header[key] for key in ("version", "parser_revision", "corpus_files")},
         "base_recount_equals_results_extract_recount": R.compare(counts["base"], committed)["equal"],
         "instruments_with_host_links": len(with_links),
@@ -207,8 +227,8 @@ def measure(extract: Path, norm: Path, titles: dict[str, str]) -> dict:
         "those_instruments_by_kind_place_and_holder": dict(sorted(subset_by_holder.items())),
         "read_as_references": {
             "links_read": dict(sorted(read.items())),
-            "all_instruments": deltas(counts["every"], counts["base"]),
-            "those_instruments_only": deltas(counts["subset"], counts["base"]),
+            "all_instruments": added["all_instruments"],
+            "those_instruments_only": added["those_instruments_only"],
         },
         "those_instruments_by_holding_instrument_status": dict(sorted(holder_status.items())),
         "those_instruments_external_links_into": {
@@ -216,6 +236,12 @@ def measure(extract: Path, norm: Path, titles: dict[str, str]) -> dict:
             "links": sum(into.values()),
             "most": [{"file": name, "title": titles.get(name), "links": number}
                      for name, number in into.most_common(15)],
+        },
+        "unverified_links": {
+            "note": ("Links read as extref or leg-title whose target id no corpus file holds: occurrences, and the "
+                     "distinct target ids they refer to (queue 14, after Astra 13)."),
+            "all_instruments": unverified("all_instruments"),
+            "those_instruments_only": unverified("those_instruments_only"),
         },
     }
 

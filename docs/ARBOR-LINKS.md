@@ -24,12 +24,13 @@ measurement. It changes no count, no list and no Lean claim.
   under the report's existing rules, the links would add:
   - 3,818 references to repealed targets and 64 to expired ones;
   - 26 dangling references and 1 type mismatch;
-  - 5,007 references that cannot be checked, because their id is nowhere
-    in the corpus.
+  - 5,007 unverified occurrences, referring to 2,126 distinct ids, that
+    cannot be checked because their id is nowhere in the corpus.
 - **Feasibility.** Checking them is feasible. The parser already reads each
   link's kind and target, and the version 3 extract holds every target
-  fact. This measurement read all the links with the report's rules from
-  the extract, in 30 s. Three things are not settled yet:
+  fact, but not the link's kind. This measurement read all the links with
+  the report's rules in 30 s, with the targets from the extract and each
+  link's kind from the normalized JSON. Three things are not settled yet:
   - links are link-manager metadata, not the markup's own references, so a
     hand-checked sample should come first;
   - most of the repealed targets are in amending Acts, which name what they
@@ -61,7 +62,9 @@ Each host link's target id was looked up across the corpus. The table shows
 where the id is, and what the first element that holds it is. The
 measurement for all 1,922 instruments with links is unchanged from
 `results/review/atidlm-targets.json`, which was made from the corpus id
-index; this run reproduces it from the extract.
+index; this run reproduces it from the extract's target facts. The tables
+by link kind below also need each link's kind, which this run read from the
+normalized JSON (the extract does not carry it).
 
 | Target id | 1,912 instruments | % | All 1,922 |
 |---|---:|---:|---:|
@@ -109,7 +112,7 @@ nowhere in the corpus (open question 5).
 
 `docs/review/arbor_links.py` runs the recount from the version 3 extract
 (`tools/extract_recount.py`, which equals the report byte for byte) three
-times in one pass:
+times in one pass, reading each link's kind from the normalized JSON:
 
 - on the extract as it is;
 - with every host link of kind `intref`, `extref` or `leg-title` read as
@@ -129,7 +132,7 @@ history notes, not text.
 | dangling | 26 (internal 17, external 9) | 29 | 342 |
 | type mismatch | 1 (an extref into its own instrument) | 1 | 294 |
 | to a repealed instrument | 0 | 0 | 0 |
-| unverified: id nowhere in the corpus | 5,007 (Act citations 1,010) | 5,445 | 13,608 |
+| unverified: id nowhere in the corpus | 5,007 (Act citations 1,010), 2,126 distinct ids | 5,445, 2,276 distinct ids | 13,608 |
 | references with findings | 3,909 | 4,014 | 9,319 |
 
 The 26 dangling references are the 23 links whose target is a non-target
@@ -142,9 +145,13 @@ instrument's root.
 ## Feasibility, and what is not settled
 
 - **The data is there.** No parser change is needed to read the links. The
-  run above read all 40,742 checkable links under the report's rules, from
-  the extract alone. It took 30 s at 0.9 GiB, and the baseline recount
-  inside it equals `results/extract/recount.json`.
+  run above read all 40,742 checkable links under the report's rules. It
+  took 30 s at 0.9 GiB, and the baseline recount inside it equals
+  `results/extract/recount.json`. It is not a count from the extract
+  alone: the version 3 targets are enough once each link's kind is known,
+  but the kind came from the normalized JSON. A later extract version with
+  `link_kind` would make it one (below). Astra 13 read the kind from the
+  resource pairs in the raw XML instead and got the same counts.
 - **The target is metadata.** A link's target comes from the link manager,
   not from a reference the markup states (`docs/DESIGN.md`). Before any of
   it becomes a finding, a hand-checked sample should show whether the
@@ -155,8 +162,9 @@ instrument's root.
   repealed. A link to them records the amendment's history; it is not a
   broken reference. So the 3,818 belong in a descriptive list, with the
   citing instrument's kind, rather than in the findings beside today's 8,582.
-- **Ids nowhere in the corpus.** The 5,007 ids need the repealed works'
-  XML (open question 5). Some of them could be tied to an instrument by
+- **Ids nowhere in the corpus.** The 5,007 unverified occurrences,
+  referring to 2,126 distinct ids, need the repealed works' XML (open
+  question 5). Some of them could be tied to an instrument by
   the citation around the link, as the report's cited-root rule does for
   extrefs. The parser records that citation for extrefs only.
 - **Lean cost.**
@@ -200,3 +208,13 @@ The output is `results/review/arbor-links.json`. Its placement tables equal
 `results/review/atidlm-targets.json`, which `docs/review/atidlm_targets.py`
 made from the corpus id index, entry for entry. The run took 30 s at a peak
 of 0.89 GiB.
+
+Queue 14 checked that the unchanged script still reproduces the committed
+file byte for byte from the same extract and normalized files (36 s,
+0.90 GiB). It then made two changes after Astra 13. The note now says
+where the link kinds come from. The script now counts the unverified links
+by distinct target id: 2,126 for the 1,912 instruments and 2,276 for all
+1,922. Every other field is unchanged. Each occurrence count equals the
+unverified references the recount adds. Astra 13 counted the same
+populations from the raw XML (`results/astra/brief13/arbor.json`). Its
+headline figures and its distinct ids, 2,126 and 2,276, are the same.
