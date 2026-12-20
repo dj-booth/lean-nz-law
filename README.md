@@ -4,9 +4,99 @@ Structural checks of New Zealand legislation, in Lean 4.
 
 **Structural checks of published text. Not legal advice. Not an official version.**
 
+**The explorer: <https://dj-booth.github.io/lean-nz-law/>.** Every finding, a guide to reading them, a link from each row to its provision on legislation.govt.nz, and CSV and JSON Lines downloads. The same site builds from this repository with `python3 tools/build_site.py`; open `site/index.html`.
+
 New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.
 
-The corpus is published by the Parliamentary Counsel Office (PCO) on legislation.govt.nz and is not committed here: the only legislation XML in this repository is a few short excerpts used as test fixtures (`tests/golden/pco/`, `fixtures/astra/parity/`), and the results quote only titles and short excerpts, such as history notes. Where the copyright statement comes from: section 27 of the Copyright Act 1994, and the PCO's API terms of use (clauses 10 and 11) and copyright page (www.legislation.govt.nz/copyright), as the project's pilot notes record them; this repository fetched neither page. Section 27 does not cover works incorporated by reference.
+This project reads the Parliamentary Counsel Office's published XML of New Zealand's in-force public Acts and PCO-drafted secondary legislation, and checks the cross-references, history notes and provision labels in it for structural consistency. It is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and for anyone who wants to check how that was found. A finding is a fact about the published text and its markup. Many findings are deliberate drafting, and none is a statement of what the law means or how it applies.
+
+## Scope
+
+- **The corpus:** 8,890 instruments, the in-force public Acts (2,992) and PCO-drafted secondary legislation (5,898) published on legislation.govt.nz, as downloaded on 14 December 2026 (one planned file, a short regulation, did not download). The parser read all 8,890 files and refused none.
+- **What was read:** 1,471,522 element ids indexed across the 8,890 files, 414,195 cross-references in the instruments' own text, and 166,699 history notes on their provisions.
+- **What is outside it:** works not in force, instruments drafted by agencies rather than the PCO, text that is not an instrument's own operative text (counted apart), and the Arbortext link-manager links that no check reads yet (`docs/ARBOR-LINKS.md`).
+
+## Headline numbers
+
+These are the explorer's numbers. The site's build checks each of them against `results/corpus/`, and `tests/test_build_site.py` checks that this file states them.
+
+| | |
+|---|---|
+| Instruments | 8,890: 2,992 Acts and 5,898 pieces of secondary legislation |
+| Element ids indexed | 1,471,522 |
+| Lean 4.23 modules | 17,796, built with 0 failures |
+| Claims checked by the Lean kernel | 400,586: 208,621 `IntRef` (internal references) and 191,965 `ExtRef` (external references and Act citations whose target the corpus holds) |
+| `sorry`, `admit` or `native_decide` used as a tactic | none, in the corpus modules or the repository |
+| Findings | 16,690, in ten categories |
+| External references the corpus cannot check (not findings) | 13,608 |
+| Non-operative text, counted apart | 2,726 provisions in 50 instruments, and 447 references |
+
+| Category | Rows | Evidence |
+|---|---:|---|
+| Dangling references | 342 | proved 341, mechanical 1 |
+| References to repealed provisions | 8,582 | proved |
+| References to expired provisions | 109 | proved |
+| Reference type mismatches | 294 | mechanical |
+| Duplicate labels | 1,052 (141 with two or more live copies) | mechanical |
+| Amendment-chain findings | 1,510 | mechanical |
+| Amendment-link faults | 62 | mechanical |
+| Defined-term link faults | 63 | mechanical |
+| Te reo Māori parity findings | 58 | mechanical |
+| References below section level | 4,618 | mechanical |
+
+Many rows are deliberate drafting: an amending provision names what it repealed, a transitional provision keeps an old reference, a label is reused after a repeal. The explorer's guide (`guide.html`) says, category by category, what is checked and how to tell a row worth a look from deliberate drafting.
+
+## Two kinds of evidence
+
+- **Proved (Lean).** Each instrument becomes Lean 4.23 modules: its reference targets as data, and a check module whose theorems state the status of every internal reference, of every external reference or Act citation whose target the corpus holds, and the instrument's lists of dangling references and of references to repealed or expired provisions. The Lean kernel recomputes every status from the data when the module is built. A proved row is an entry of one of those lists, and it names its theorem. 9,032 of the 16,690 findings are proved.
+- **Mechanical.** The other checks are deterministic Python code over the same parsed text: type mismatches, duplicate labels, amendment chains, amendment links, defined-term links, te reo Māori parity and references below section level. They are tested and reproducible, and they are not Lean claims.
+
+What the kernel does not prove is set out below, under "What the kernel proves and what it does not". Every row carries its label (`docs/EVIDENCE-LABELS.md`).
+
+## How the findings were checked
+
+- **Two parsers.** This project's parser and Astra's independent extractor were written independently. Over all 8,890 files their extracts (ids, provisions, references, history notes and language records: 3,998,342 rows) agree with 0 differences, and a positive control of 29 isolated changes was caught every time.
+- **The Lean build, audited.** Astra's audit of the build records found 17,796 of 17,796 module records with a build that exited 0, every proof key matching its recomputed value, and no use of `sorry`, `admit` or `native_decide` as a tactic. The kernel rejected 22 of 22 forged claims written into generated modules and accepted 6 of 6 controls.
+- **The counts, recounted.** The report's counts were recounted from the canonical extract alone, with no XML read, and equal the report's byte for byte (`docs/EXTRACT-FORMAT.md`).
+- **Read by hand.** Two seeded, stratified samples of 50 report rows were read in the XML (`docs/FINDINGS-SAMPLE.md`). The first found 3 false positives, whose causes were fixed, so those rows left the report; the second, drawn after the fixes, found none. After the fixes, 97 of 97 sampled rows are true or deliberate findings. A second reader made the same choice between a finding and a false positive for 100 of 100 rows, and gave the same verdict for 99 of 100 (`docs/astra/SECOND-READER.md`). With a few rows of each category in a sample, a category's own rate is not measured.
+
+## Disclaimer and attribution
+
+These are structural checks of published text, made by deterministic code and the Lean kernel. They are not legal advice, and this project is not an official version of New Zealand legislation: read the instruments themselves on legislation.govt.nz, where the PCO publishes them. The source XML is published by the Parliamentary Counsel Office.
+
+The corpus is not committed here: the only legislation XML in this repository is a few short excerpts used as test fixtures (`tests/golden/pco/`, `fixtures/astra/parity/`), and the results quote only titles and short excerpts, such as history notes. Where the copyright statement comes from: section 27 of the Copyright Act 1994, and the PCO's API terms of use (clauses 10 and 11) and copyright page (www.legislation.govt.nz/copyright), as the project's pilot notes record them; this repository fetched neither page. Section 27 does not cover works incorporated by reference.
+
+## Documents
+
+| Document | What it holds |
+|---|---|
+| [docs/FINDINGS-SAMPLE.md](docs/FINDINGS-SAMPLE.md) | The two hand-checked samples of 50 rows, row by row, and the fixes the first one led to |
+| [docs/ARBOR-LINKS.md](docs/ARBOR-LINKS.md) | The 40,745 Arbortext links no check reads: where they point, and what checking them would take |
+| [docs/CORPUS-RUNNER.md](docs/CORPUS-RUNNER.md) | The incremental corpus runner, its measurements on the pilot and the corpus, and a budget |
+| [docs/EXTRACT-FORMAT.md](docs/EXTRACT-FORMAT.md) | The canonical extract of the corpus, and the recount from it alone |
+| [docs/astra/](docs/astra/) | Astra's independent reports: the cross-check of the corpus run ([B12-CROSSCHECK.md](docs/astra/B12-CROSSCHECK.md)), the second reading ([SECOND-READER.md](docs/astra/SECOND-READER.md)), the check of the extract and the site ([EXTRACT-V3-AND-SITE-CHECK.md](docs/astra/EXTRACT-V3-AND-SITE-CHECK.md)) and others |
+| [docs/EVIDENCE-LABELS.md](docs/EVIDENCE-LABELS.md) | What proved and mechanical mean, list by list |
+| [docs/INACTIVE-REFS.md](docs/INACTIVE-REFS.md) | The citations of repealed, expired and revoked targets, sorted by the words around them, with hand-checked samples |
+| [docs/CHAIN-MUTATIONS.md](docs/CHAIN-MUTATIONS.md) | The amendment-chain checks run on deliberately changed copies of real files |
+| [docs/EXPLORER.md](docs/EXPLORER.md) | How the explorer is built and tested, and how it would be published |
+| [docs/DESIGN.md](docs/DESIGN.md) | The design rules and the open questions |
+| [docs/PR-DESCRIPTION.md](docs/PR-DESCRIPTION.md) | The state of the work, its checks and its open items |
+
+The development journals (`docs/PILOT-claude.md`, `docs/BACKLOG-claude.md`, `docs/review/`, and Astra's `REVIEW-CLAUDE-*` notes) are internal working notes, kept for the record; the documents above are the ones to read.
+
+## Check it yourself
+
+Python 3.11 or newer, standard library only, and the Lean toolchain named in `lean-toolchain` (`leanprover/lean4:v4.23.0`). No step needs an account or a key, and none makes a request to legislation.govt.nz.
+
+```sh
+lake build                              # the Lean library and its synthetic check modules, checked by the kernel
+python3 -m unittest discover -s tests   # every test of the parser, the checks, the report and the site
+python3 tools/build_site.py             # the explorer, from the committed results, into site/
+```
+
+The corpus itself is not in the repository. To run the checks on it, download the PCO's XML and manifest and follow `docs/CORPUS-RUNNER.md`; the commands are under "Run", below.
+
+## About the code
 
 The pipeline follows [lean-canadian-law](https://github.com/richardsondx/lean-canadian-law) (MIT). Each instrument is a list of provisions plus reference lists. Each reference carries a position hint for looking up its target. Fault lists are proved with `decide`. The kernel uses core Lean only. There is no Mathlib.
 
@@ -27,7 +117,8 @@ The Lean examples in this repository use **synthetic** text. Separate offline Py
 | `tools/extract.py`, `tools/extract_check.py` | The canonical extract of the corpus and its validator (`docs/EXTRACT-FORMAT.md`) |
 | `fixtures/synthetic/` | Synthetic XML in the shape of the PCO LENZ DTD |
 | `docs/DESIGN.md` | Rules and open questions |
-| `docs/PILOT-claude.md`, `docs/review/` | Claude's runs on the pilot and the corpus, and the scripts behind them |
+| `tools/build_site.py`, `tools/site_assets/` | The static explorer and its data (`docs/EXPLORER.md`) |
+| `docs/PILOT-claude.md`, `docs/review/` | Development journals of the pilot and corpus runs (internal working notes), and the scripts behind them |
 | `tools/nzlaw/fetch.py` | Astra's optional API client (below) |
 | `tools/verify/`, `tools/mutation/`, `tools/parity.py`, `tools/amend.py` | Astra's independent XML reader, extract, comparisons and checks; the mutation runs; parallel-structure and amendment scans |
 | `docs/astra/`, `results/astra/`, `fixtures/astra/` | Astra's reports, results and fixtures |

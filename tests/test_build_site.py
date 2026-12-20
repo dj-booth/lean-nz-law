@@ -1071,6 +1071,24 @@ class BuildSiteTests(unittest.TestCase):
                 expected = "NzLaw/Basic.lean" if record["evidence"] == "proved" else build_site.GUIDE[key].code[0][0]
                 self.assertEqual(record["checked_by"], build_site.repo_url(expected), record["report_row"])
 
+    def test_the_readme_and_the_pr_description_state_the_sites_numbers(self):
+        corpus, lean = self.summary["corpus"], self.summary["lean"]
+        figures = (corpus["instruments"], corpus["acts"], corpus["secondary_legislation"], corpus["ids"],
+                   lean["modules"], lean["claims_total"], lean["claims"]["IntRef"], lean["claims"]["ExtRef"],
+                   self.summary["findings"], self.summary["not_findings"])
+        for name in ("README.md", "docs/PR-DESCRIPTION.md"):
+            text = (ROOT / name).read_text(encoding="utf-8")
+            for figure in figures:
+                self.assertIn(f"{figure:,}", text, f"{name}: {figure:,}")
+            self.assertIn(build_site.SITE_URL, text, name)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertLess(readme.index(build_site.SITE_URL), 600, "the README leads with the explorer")
+        self.assertIn(COPYRIGHT, readme)
+        # The category table states each category's rows.
+        for entry in self.summary["categories"]:
+            if entry["finding"]:
+                self.assertRegex(readme, rf"\| {re.escape(entry['label'])} \| {entry['rows']:,}\b", entry["key"])
+
     # ------------------------------------------------------------ queue 13: what the methodology states
 
     def test_the_methodology_states_the_cross_check_the_recount_and_the_second_reading(self):
