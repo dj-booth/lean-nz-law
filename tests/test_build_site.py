@@ -1,9 +1,11 @@
-"""Tests of the private static explorer, tools/build_site.py (queue 11).
+"""Tests of the static explorer, tools/build_site.py (queue 11; made ready to
+publish at queue 15).
 
 Structural checks of published text. Not legal advice. Not an official version.
 
 The site is built from committed files only (results/corpus/ and
-tools/site_assets/), into temporary folders. Nothing is fetched.
+tools/site_assets/), into temporary folders. Nothing is fetched, and nothing
+is published.
 """
 
 from __future__ import annotations
@@ -38,7 +40,7 @@ from test_wording import COPYRIGHT, HEADER, LAW_PHRASES, LICENCE_WORDS  # noqa: 
 
 CORPUS = ROOT / "results" / "corpus"
 COMMIT = "abc1234"
-PAGES = ("index.html", "explorer.html", "te-reo.html", "amendment-chains.html", "non-operative.html",
+PAGES = ("index.html", "guide.html", "explorer.html", "te-reo.html", "amendment-chains.html", "non-operative.html",
          "methodology.html", "data.html")
 DOWNLOADS = ("summary.json", "summary.csv", "findings.csv", "findings.jsonl", "unverified-external-refs.csv",
              "unverified-external-refs.jsonl", "non-operative.csv", "non-operative.jsonl", "instruments.csv")
@@ -58,6 +60,22 @@ REQUESTS = re.compile(r"https?:|fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|
                       r"|serviceWorker|//\s*[a-z0-9.-]+\.[a-z]{2,}/")
 PCO_PAGE = re.compile(r"https://www\.legislation\.govt\.nz/(?:act|secondary-legislation)/[a-z-]+/\d{4}/"
                       r"[0-9A-Za-z]+/en/latest/(?:#[A-Za-z0-9][A-Za-z0-9_.-]*)?")
+# The repository's files on GitHub (queue 15): a link names the repository or
+# one of its files on the branch the site is published from.
+REPO_FILE = re.compile(re.escape(build_site.REPO_URL) + r"(?:/blob/" + re.escape(build_site.REPO_BRANCH)
+                       + r"/([A-Za-z0-9_./-]+))?")
+
+
+def tracked_files() -> set | None:
+    """The files git tracks, or None outside a git checkout."""
+
+    try:
+        result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=False)
+    except OSError:
+        return None
+    if result.returncode != 0:
+        return None
+    return {name for name in result.stdout.decode("utf-8").split("\0") if name}
 
 # The explorer's script, read as text: queue 13 checks it against the pages
 # and the data without running it (no node).
@@ -290,7 +308,8 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn(name, files)
         for name in DOWNLOADS:
             self.assertIn(f"data/{name}", files)
-        self.assertEqual(len(files), len(PAGES) + 3 + len(DOWNLOADS))
+        self.assertIn(".nojekyll", files)
+        self.assertEqual(len(files), len(PAGES) + 3 + len(DOWNLOADS) + 1)
 
     def test_the_same_commit_gives_the_same_bytes(self):
         with tempfile.TemporaryDirectory() as other:
@@ -350,7 +369,14 @@ class BuildSiteTests(unittest.TestCase):
             self.assertEqual(build_site.HEADER,
                              "Structural checks of published text. Not legal advice. Not an official version.")
             self.assertIn(DISCLAIMER, text, page)
-            self.assertIn('<meta name="robots" content="noindex, nofollow">', text, page)
+            # Queue 15: the banner states the scope and the snapshot date.
+            self.assertIn(f'<p class="banner-scope">{html.escape(build_site.scope_sentence(self.summary), quote=True)}'
+                          '</p>', banner, page)
+            for figure in (self.summary["corpus"]["instruments"], self.summary["corpus"]["acts"],
+                           self.summary["corpus"]["secondary_legislation"]):
+                self.assertIn(f"{figure:,}", banner[banner.index("banner-scope"):], page)
+            self.assertIn(build_site.date_text(self.summary["corpus"]["date"]), banner, page)
+            self.assertNotIn("noindex", text, page)
 
     def test_the_data_files_carry_the_notices_too(self):
         self.assertEqual(self.summary["header"], build_site.HEADER)
@@ -377,7 +403,9 @@ class BuildSiteTests(unittest.TestCase):
 
     # ------------------------------------------------------------ links and assets
 
-    def test_pages_link_only_to_the_site_and_to_legislation_govt_nz(self):
+    def test_pages_link_only_to_the_site_legislation_govt_nz_and_the_repository(self):
+        tracked = tracked_files()
+        repository_links = 0
         for page in PAGES:
             parser = Links()
             parser.feed((self.site / page).read_text(encoding="utf-8"))
@@ -386,20 +414,37 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertEqual(parser.tags[tag], 0, f"{page}: {tag}")
             for tag, key, value, attrs in parser.found:
                 parts = urllib.parse.urlsplit(value)
+                if tag == "link" and attrs.get("rel") == "canonical":
+                    # The page's own address once published (queue 15); nothing loads it.
+                    self.assertEqual(value, build_site.canonical(page), page)
+                    continue
                 if parts.scheme:
-                    self.assertEqual((tag, key, parts.scheme, parts.netloc),
-                                     ("a", "href", "https", "www.legislation.govt.nz"), f"{page}: {value}")
-                    self.assertTrue(PCO_PAGE.fullmatch(value), f"{page}: {value}")
+                    self.assertEqual((tag, key, parts.scheme), ("a", "href", "https"), f"{page}: {value}")
                     self.assertEqual((attrs.get("target"), attrs.get("rel")), ("_blank", "noopener noreferrer"))
+                    if parts.netloc == "www.legislation.govt.nz":
+                        self.assertTrue(PCO_PAGE.fullmatch(value), f"{page}: {value}")
+                        continue
+                    # Otherwise the repository, or one of its files (queue 15).
+                    match = REPO_FILE.fullmatch(value)
+                    self.assertIsNotNone(match, f"{page}: {value}")
+                    repository_links += 1
+                    if match.group(1):
+                        self.assertTrue((ROOT / match.group(1)).is_file(), f"{page}: {value}")
+                        if tracked is not None:
+                            self.assertIn(match.group(1), tracked, f"{page}: {value} is not tracked by git")
                     continue
                 self.assertNotIn(":", parts.path, f"{page}: {value}")
+                # Relative, so the site works from disk and under a sub-path.
+                self.assertFalse(value.startswith("/"), f"{page}: {value}")
                 if parts.path:
                     self.assertTrue((self.site / parts.path).is_file(), f"{page}: {value}")
                 elif parts.fragment and "=" not in parts.fragment:
                     self.assertIn(parts.fragment, parser.ids, f"{page}: {value}")
             for tag, key, value, attrs in parser.found:
-                if tag in ("script", "link"):
+                if tag == "script" or (tag == "link" and attrs.get("rel") != "canonical"):
                     self.assertFalse(urllib.parse.urlsplit(value).scheme, f"{page}: {value}")
+                    self.assertFalse(value.startswith("/"), f"{page}: {value}")
+        self.assertGreater(repository_links, 20)
 
     def test_every_link_in_the_data_is_a_pco_page(self):
         payload = explorer_payload(self.site)
@@ -524,7 +569,11 @@ class BuildSiteTests(unittest.TestCase):
         self.assertEqual([example["id"] for example in self.summary["examples"]],
                          [example["id"] for example in examples])
         on_overview = [example for example in examples if "overview" in example["pages"]]
-        self.assertTrue(5 <= len(on_overview) <= 8)
+        self.assertTrue(5 <= len(on_overview) <= 10)
+        # Queue 15: the overview's examples cover the brief's kinds.
+        self.assertLessEqual({"dangling", "repealed", "te-reo", "chain", "duplicate"},
+                             {example["category"] for example in self.summary["examples"]
+                              if example["id"] in {item["id"] for item in on_overview}})
         index = (self.site / "index.html").read_text(encoding="utf-8")
         for example in self.summary["examples"]:
             self.assertTrue(PCO_PAGE.fullmatch(example["link"]), example)
@@ -638,14 +687,14 @@ class BuildSiteTests(unittest.TestCase):
         payload = strict_json(lines[1][len("window.NZLAW_DATA = "):-1])
         self.assertEqual(payload, explorer_payload(self.site))
         self.assertEqual(set(payload), {"schema_version", "header", "categories", "types", "strings", "instruments",
-                                        "rows"})
+                                        "rows", "lean_source"})
         self.assertEqual(payload["header"], build_site.HEADER)
         # Every field the script reads is there.
         self.assertLessEqual(set(re.findall(r"\bD\.([A-Za-z_]\w*)", SCRIPT)), set(payload))
         fields = set(re.findall(r"\bcategory\.([A-Za-z_]\w*)", SCRIPT)) | set(
             re.findall(r"\bC\[(?:[^\[\]]|\[[^\]]*\])*\]\.([A-Za-z_]\w*)", SCRIPT))
         self.assertIn("finding", set(re.findall(r"\bC\[(?:[^\[\]]|\[[^\]]*\])*\]\.([A-Za-z_]\w*)", SCRIPT)))
-        self.assertEqual(fields, {"code", "label", "short", "finding", "facet", "facets", "rows"})
+        self.assertEqual(fields, {"code", "label", "short", "finding", "facet", "facets", "rows", "guide", "source"})
         for category in payload["categories"]:
             self.assertLessEqual(fields, set(category), category["code"])
 
@@ -784,7 +833,7 @@ class BuildSiteTests(unittest.TestCase):
             listed = {row["url"] for row in csv.DictReader(io.StringIO(handle.read()[1:]))}
         for page in PAGES:
             for href in self.parsed(page).hrefs:
-                if href.startswith("https:"):
+                if href.startswith("https://www.legislation.govt.nz/"):
                     self.assertIn(href.partition("#")[0], listed, f"{page}: {href}")
 
     def test_a_work_in_the_corpus_is_never_called_outside_it(self):
@@ -915,20 +964,112 @@ class BuildSiteTests(unittest.TestCase):
             match = SECRETS.search(text)
             self.assertIsNone(match, f"{name}: {match and match.group(0)}")
 
-    def test_the_site_stays_a_local_preview(self):
+    def test_the_site_is_ready_to_publish_and_nothing_here_publishes_it(self):
+        # Queue 15: each page has its title, description, canonical address,
+        # Open Graph and Twitter Card tags, and nothing asks search engines to
+        # keep away. The built folder has .nojekyll, so GitHub Pages serves the
+        # files as they are.
+        self.assertEqual(build_site.SITE_URL, "https://dj-booth.github.io/lean-nz-law/")
+        titles = set()
         for page in PAGES:
             text = (self.site / page).read_text(encoding="utf-8")
-            self.assertIn('<meta name="robots" content="noindex, nofollow">', text, page)
-            self.assertIn('<meta name="referrer" content="no-referrer">', text, page)
-            self.assertIn(f'<p class="banner-preview">{build_site.PREVIEW}</p>', text, page)
+            head = text[:text.index("</head>")]
+            self.assertNotRegex(head, r"(?i)noindex|nofollow|name=\"robots\"", page)
+            self.assertIn('<meta name="referrer" content="no-referrer">', head, page)
+            url = build_site.canonical(page)
+            self.assertEqual(url, build_site.SITE_URL + ("" if page == "index.html" else page))
+            title = re.search(r"<title>([^<]+)</title>", head).group(1)
+            titles.add(title)
+            description = re.search(r'<meta name="description" content="([^"]+)">', head).group(1)
+            self.assertLessEqual(len(html.unescape(description)), 300, page)
+            for tag in (f'<link rel="canonical" href="{url}">', '<meta property="og:type" content="website">',
+                        f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{title}">',
+                        f'<meta property="og:description" content="{description}">',
+                        '<meta name="twitter:card" content="summary">',
+                        f'<meta name="twitter:title" content="{title}">',
+                        f'<meta name="twitter:description" content="{description}">'):
+                self.assertIn(tag, head, page)
+            self.assertEqual(head.count('rel="canonical"'), 1, page)
+            # No address that would break under a sub-path or on disk.
+            self.assertNotRegex(text, r'(?:href|src)="/', page)
+        self.assertEqual(len(titles), len(PAGES))
+        self.assertEqual((self.site / ".nojekyll").read_bytes(), b"")
+        # The script's links within the site are relative too.
+        payload = explorer_payload(self.site)
+        guide_ids = {ident for ident, _ in self.parsed("guide.html").ids}
+        for category in payload["categories"]:
+            path, _, fragment = category["guide"].partition("#")
+            self.assertEqual(path, "guide.html", category["code"])
+            self.assertIn(fragment, guide_ids, category["code"])
         # Nothing in the repository publishes it: no Pages files, and no
-        # workflow that deploys anything.
+        # workflow that deploys anything. Publishing is a separate, manual
+        # step (docs/EXPLORER.md).
         for name in ("CNAME", ".nojekyll", "docs/CNAME", "docs/.nojekyll", "docs/index.html"):
             self.assertFalse((ROOT / name).exists(), name)
         workflows = ROOT / ".github" / "workflows"
         for path in sorted(workflows.glob("*")) if workflows.is_dir() else []:
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, r"deploy-pages|upload-pages-artifact|gh-pages|github-pages", path.name)
+
+    # ------------------------------------------------------------ queue 15: the reading guide and the links to the code
+
+    def test_the_guide_covers_every_category_with_its_samples_and_code(self):
+        page = (self.site / "guide.html").read_text(encoding="utf-8")
+        ids = {ident for ident, _ in self.parsed("guide.html").ids}
+        samples = self.summary["samples_by_category"]
+        read = 0
+        for category in build_site.CATEGORIES:
+            self.assertIn(f"guide-{category.code}", ids, category.key)
+            start = page.index(f'id="guide-{category.code}"')
+            entry = page[start:page.index("</section>", start)]
+            guide = build_site.GUIDE[category.key]
+            for path, _ in guide.code + guide.docs:
+                self.assertIn(f'href="{build_site.repo_url(path)}"', entry, f"{category.key}: {path}")
+            self.assertIn(html.escape(guide.checked, quote=True), entry, category.key)
+            self.assertIn(f'href="explorer.html#cat={category.code}"', entry, category.key)
+            if category.finding:
+                counts = samples[category.key]
+                read += counts["read"]
+                self.assertEqual(counts["read"], sum(counts[verdict] for verdict in build_site.VERDICTS))
+                self.assertIn(f"read {counts['read']:,} row", entry, category.key)
+        read += sum(counts["read"] for counts in self.summary["samples_other_types"].values())
+        self.assertEqual(read, 100)
+        self.assertEqual(samples["amendment_faults"]["false_positive_by_sample"], [2, 0])
+        # The figures of the scope section, from the committed files.
+        scope = self.summary["scope"]
+        self.assertEqual((scope["unverified"]["nowhere"], scope["unverified"]["web_addresses"],
+                          scope["unverified"]["named"], scope["unverified"]["not_named"]), (13410, 198, 5812, 7598))
+        self.assertEqual((scope["arbor"]["host_links"], scope["arbor"]["links_in_those_instruments"],
+                          scope["arbor"]["places"]), (40745, 39028, {"live": 30112, "repealed or expired": 3875,
+                                                                     "nowhere": 5011, "other": 30}))
+        self.assertEqual((scope["inactive"]["repealed"]["a"], scope["inactive"]["sample"]["overall"]["correct"],
+                          scope["inactive"]["sample"]["stale"]["correct"]), (1423, 43, 13))
+        for figure in ("13,410", "5,578", "5,812", "7,598", "40,745", "39,028", "30,112", "1,423", "43 of 50",
+                       "13 of 18", "2,726"):
+            self.assertIn(figure, page)
+
+    def test_every_row_and_category_names_its_guide_and_its_code(self):
+        tracked = tracked_files()
+        paths = build_site.repository_paths()
+        for path in paths:
+            self.assertTrue((ROOT / path).is_file(), path)
+            if tracked is not None:
+                self.assertIn(path, tracked, path)
+        payload = explorer_payload(self.site)
+        self.assertEqual(payload["lean_source"], build_site.repo_url("NzLaw/Basic.lean"))
+        for category in payload["categories"]:
+            match = REPO_FILE.fullmatch(category["source"])
+            self.assertIsNotNone(match, category["code"])
+            self.assertIn(match.group(1), paths, category["code"])
+        self.assertIn("r[1] === 0 ? D.lean_source : category.source", SCRIPT)
+        self.assertIn('<a href=\\"" + esc(category.guide) + "\\">How it is checked</a>', SCRIPT)
+        with open(self.site / "data" / "findings.jsonl", encoding="utf-8") as handle:
+            for line in handle:
+                record = json.loads(line)
+                self.assertEqual(record["guide"], build_site.SITE_URL + "guide.html#guide-" + record["category"])
+                key = next(category.key for category in build_site.CATEGORIES if category.code == record["category"])
+                expected = "NzLaw/Basic.lean" if record["evidence"] == "proved" else build_site.GUIDE[key].code[0][0]
+                self.assertEqual(record["checked_by"], build_site.repo_url(expected), record["report_row"])
 
     # ------------------------------------------------------------ queue 13: what the methodology states
 

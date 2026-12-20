@@ -1,7 +1,10 @@
 /* Structural checks of published text. Not legal advice. Not an official version.
-   The explorer of the private static site (tools/build_site.py): filters, search,
-   pages and CSV export over window.NZLAW_DATA, which data/explorer-data.js sets.
-   It makes no network request and stores nothing.
+   The explorer of the static site (tools/build_site.py): filters, search, pages
+   and CSV export over window.NZLAW_DATA, which data/explorer-data.js sets.
+   It makes no network request and stores nothing. Each row links to its
+   provision, its target, its category's guide (a page of the site) and the code
+   that made it (D.lean_source for a proved row, the category's source otherwise:
+   files of the repository, whose addresses the data gives).
 
    A row is an array:
      0 category  1 evidence (0 proved, 1 mechanical)  2 instrument  3 where
@@ -75,6 +78,18 @@
   function extLink(url, html) {
     return "<a class=\"ext\" href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + html +
       "<span class=\"visually-hidden\"> (legislation.govt.nz, opens in a new tab)</span></a>";
+  }
+
+  // A file of the repository, at the address the data gives.
+  function repoLink(url, html) {
+    return "<a class=\"ext\" href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + html +
+      "<span class=\"visually-hidden\"> (GitHub, opens in a new tab)</span></a>";
+  }
+
+  // How a row is checked: its category's guide, and the code that made it.
+  function checkLinks(r, category) {
+    return "<span class=\"cell-links\"><a href=\"" + esc(category.guide) + "\">How it is checked</a>" +
+      repoLink(r[1] === 0 ? D.lean_source : category.source, "The code") + "</span>";
   }
 
   // ------------------------------------------------------------ search and order
@@ -296,7 +311,7 @@
       "<td data-label=\"Where\">" + where + "</td><td data-label=\"Finding\">" + (finding || "\u2014") + "</td>" +
       "<td data-label=\"Text\">" + text + "</td><td data-label=\"Target\">" + target + "</td>" +
       "<td data-label=\"Evidence\"><span class=\"badge badge-" + EV[r[1]] + "\">" + EV_NAMES[r[1]] +
-      "</span></td></tr>";
+      "</span>" + checkLinks(r, category) + "</td></tr>";
   }
 
   function pageList(page, pages) {

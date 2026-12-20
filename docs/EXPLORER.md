@@ -1,10 +1,19 @@
-# The static explorer (private preview)
+# The static explorer
 
 **Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.**
 
 New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.
 
-`tools/build_site.py` builds a static site of the corpus findings for private review: seven HTML pages, a style sheet and a script, with no web fonts, no external scripts or styles, and no build step beyond Python's standard library. The site is not published. GitHub Pages is not enabled, every page asks search engines not to index it (`noindex, nofollow`), and the built folder, `site/`, is git-ignored. Open `site/index.html` from disk.
+`tools/build_site.py` builds a static site of the corpus findings: eight HTML pages, a style sheet and a script, with no web fonts, no external scripts or styles, and no build step beyond Python's standard library. It is written for lawyers, parliamentary drafters and legislators as well as for reviewers of the code.
+
+Since queue 15 the build is ready to publish on GitHub Pages at `https://dj-booth.github.io/lean-nz-law/`:
+
+- every page has a title, a description, its canonical address, and Open Graph and Twitter Card tags (`og:title`, `og:description`, `og:url`, `og:type`, `twitter:card`);
+- nothing asks search engines to keep away (queue 11's `noindex, nofollow` and its "private preview" line are gone);
+- every link within the site is relative, so it works from disk and under the `/lean-nz-law/` sub-path;
+- the built folder has an empty `.nojekyll`, so GitHub Pages serves the files as they are.
+
+The site is **not published**. The repository is private, GitHub Pages is not enabled, no `gh-pages` branch exists, and the built folder, `site/`, is git-ignored. Open `site/index.html` from disk. Publishing is a manual step for the repository's owner ([Publishing](#publishing-not-done-here), below).
 
 ## Build
 
@@ -84,13 +93,18 @@ A target's link is the page of the instrument that holds the target id, with the
 
 ## The pages
 
-- Overview: the corpus, the Lean build, one card for each category with its count, evidence labels and denominator, the unverified references apart, the non-operative text apart, and eight hand-checked examples (`tools/site_assets/examples.json`, each a row of `docs/FINDINGS-SAMPLE.md` that both readers judged true; the build fails if an example does not match exactly one row, a count it states is wrong, or its sample row is not that row). In queue 13 the Whakatōhea example (sample 2, row 35) was corrected as the second reading corrected the sample's reason. The two texts of section 9 first differ in subsection (7) and again in (11). The English (5) is there, tagged `mi-NZ`.
-- Explorer: every row, with filters for category, kind, evidence label, instrument type, year, live sites and free text (title, citation, DLM id, link words), ordering, pages, and a CSV of the rows the filters match. Filters are kept in the address's fragment, so a filtered view can be linked.
+Every page has the banner: the queue 11 header, a sentence of scope (the 8,890 instruments, 2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation, and the snapshot date, 14 December 2026, computed from the committed data) and the section 27 sentence. The footer repeats the disclaimer and the section 27 sentence, says the findings are structural checks to be read against legislation.govt.nz, and links to the repository.
+
+- Overview: the corpus and the headline figures (16,690 findings, 17,796 Lean modules, 208,621 `IntRef` and 191,965 `ExtRef` claims, 400,586 in all, 1,471,522 element ids indexed), a "Read this first" panel (a finding is a structural fact, the two kinds of evidence, the independent checks with their figures, what is not a finding, and how to check a row), nine hand-checked examples, then one card for each category with its count, evidence labels, denominator and a link to its guide, the unverified references apart, and the non-operative text apart. The examples are `tools/site_assets/examples.json`, each a row of `docs/FINDINGS-SAMPLE.md` that both readers judged true; the build fails if an example does not match exactly one row, a count it states is wrong, or its sample row is not that row. Queue 15 put the amendment-chain example (Statutes Amendment Act 1947 s 45) on the overview too, so the examples there cover dangling and repealed targets, te reo parity, amendment chains and duplicate labels, among others. In queue 13 the Whakatōhea example (sample 2, row 35) was corrected as the second reading corrected the sample's reason. The two texts of section 9 first differ in subsection (7) and again in (11). The English (5) is there, tagged `mi-NZ`.
+- How to read the findings (`guide.html`, queue 15): the two kinds of evidence and what the kernel does and does not prove, how to read a row, the two samples' verdicts by category, then one entry for each category: what is checked, when a row is worth a look, when it is deliberate drafting (with examples from the sample rows), the samples' verdicts for it, its rows by kind (each linked to the explorer), and its code and write-up in the repository. The repealed and expired entries add the rule-based classes of `tools/nzlaw/inactive.py` (backlog B4) with their sample (43 of 50 right, 13 of 18 in class (a)). A scope section covers what the findings leave out: the 13,608 unverified references (13,410 to an id in no corpus file, of which 5,812 name a work the manifest gives a status for, and 198 web addresses), non-operative text, the 40,745 Arbortext links no check reads (`docs/ARBOR-LINKS.md`), the history notes outside provisions, and other limits. The guide's prose is in `GUIDE` in `tools/build_site.py`; its figures come from committed files, and the build checks them (`guide_problems()`).
+- Explorer: every row, with filters for category, kind, evidence label, instrument type, year, live sites and free text (title, citation, DLM id, link words), ordering, pages, and a CSV of the rows the filters match. Filters are kept in the address's fragment, so a filtered view can be linked. Since queue 15 each row also links to its category's guide and to the code that made it on GitHub: `NzLaw/Basic.lean` for a proved row, the category's check (such as `tools/nzlaw/chains.py`) for a mechanical one.
 - Te reo Māori parity: the 58 findings by class and by instrument.
 - Amendment chains: the nine checks, two examples and the 1,510 rows in the explorer.
 - Non-operative text: the 3,173 rows counted apart, by block, element and instrument.
-- Methodology: what the kernel proves and what is mechanical, and the independent checks: the two parsers, Astra 12's cross-check of the corpus run and its audit of the Lean build records, and the recount from the version 3 extract alone. Then the samples and their second reading, the mutation tests, the limits, and how to reproduce.
-- Data: the downloads (CSV with a byte-order mark, and JSON Lines) with their sizes and sha256, and the fields.
+- Methodology: what the kernel proves and what is mechanical, with links to the Lean library and the generator, and the independent checks: the two parsers, Astra 12's cross-check of the corpus run and its audit of the Lean build records, and the recount from the version 3 extract alone. Then the samples and their second reading, the mutation tests, the limits, how to reproduce, and (queue 15) how to check it yourself: `lake build`, `python3 -m unittest discover -s tests` and the site build.
+- Data: the downloads (CSV with a byte-order mark, and JSON Lines) with their sizes and sha256, the fields, and where the counts come from. Since queue 15 each row of `findings` and `unverified-external-refs` has two more fields: `guide`, its category's entry in the guide at the site's published address, and `checked_by`, the file of the repository whose code makes it.
+
+Links leave the site for two places only: pages of legislation.govt.nz made from the PCO's metadata, and the repository on GitHub (`https://github.com/dj-booth/lean-nz-law`, or a file on its `main` branch). The build fails if a repository file the pages name is not there, and the tests check each one is tracked by git. Both kinds open in a new tab with `rel="noopener noreferrer"`, and the pages send no referrer.
 
 ## Tests and their limits
 
@@ -105,6 +119,36 @@ Queue 13 added static checks, in Python with no `node`, of what the script needs
 - **Target links and the search (queue 14).** A target link drops its fragment exactly where the target's work is in the corpus and the target id is in no corpus file: rows 7343 and 7344. Both of the script's target links come from `targetLink()`. The script's search (`haystack()` and `filtered()`) is done again in Python, and the test checks its field list, separator, folding and word split against the script's text. A search for `DLM229597` finds rows 1730 and 535.
 - **The methodology.** The page states Astra 12's figures (3,998,342 rows with 0 differences, 17,796 module records, 100 of 100 and 99 of 100). It also says the second reading was not blind, since the first reader's verdicts were in view. It gives the recount's table and the corrected Whakatōhea example. In-memory changes to the recount, the first reading, the second reading, Astra's audit, an example's sample row and an address each make the build refuse its inputs.
 
+- **Ready to publish (queue 15).** Every page has its own title, a description of at most 300 characters, one canonical link to its address under `https://dj-booth.github.io/lean-nz-law/`, and the Open Graph and Twitter Card tags with the same title, description and address. No page has `noindex`, `nofollow` or a robots tag, and no `href` or `src` starts with `/`. The folder has an empty `.nojekyll`. Every link out of the site is a PCO page or the repository; every repository file named is in the checkout and tracked by git. The banner states the scope and the snapshot date. Each category's guide link in the script's data names an element of `guide.html`. The guide has an entry for every category with its code and write-up links, its sample counts (the samples' 100 rows in all) and the scope section's figures. Every row of the downloads names its guide and its code. `README.md` and `docs/PR-DESCRIPTION.md` state the site's headline numbers and its address, and the README leads with the address.
+
 The site checks among these were run against the site as built before queue 13: the three that pin queue 13's corrections fail on it and the rest pass. They were also run against 15 copies of the current site, each broken in one way: an id renamed, the rows' body removed, the scripts swapped, an option renamed, a link to a missing row, a fragment naming no element, `NaN` in the data, a row one value short, a CSV cell changed, a count one short, an instrument given another work's page, a footer without the notice, escaped markup and an indexable page. Every break was caught by the check written for it, and the unbroken copy passed.
 
-The tests still do not run the explorer's script: the standard library has no JavaScript engine, and `node` needs approval these runs cannot give. They check what the script reads and what it is given, not what it does with them; the search is done again in Python, not run. The script is plain JavaScript in ES5 syntax with no dependencies, and in queue 11 it was read line by line and checked lexically. Astra 13 ran the queue 11 script in Node 25.6.1 with LinkeDOM, on its branch: all 30,298 rows, the filters, page sizes, ordering, the fragment and real searches ran with no runtime error, and layout and the live pages were not tested (`docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`). Queue 14's change to the script (`targetLink()` and its two calls) was reviewed line by line and checked by the tests above. It has not run in any engine. Opening the explorer in a browser is still the first review step.
+The tests still do not run the explorer's script: the standard library has no JavaScript engine, and `node` needs approval these runs cannot give. They check what the script reads and what it is given, not what it does with them; the search is done again in Python, not run. The script is plain JavaScript in ES5 syntax with no dependencies, and in queue 11 it was read line by line and checked lexically. Astra 13 ran the queue 11 script in Node 25.6.1 with LinkeDOM, on its branch: all 30,298 rows, the filters, page sizes, ordering, the fragment and real searches ran with no runtime error, and layout and the live pages were not tested (`docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`). Queue 14's change to the script (`targetLink()` and its two calls) was reviewed line by line and checked by the tests above. It has not run in any engine. Queue 15's change (`repoLink()` and `checkLinks()`, which add the guide and code links to each row's evidence cell) was reviewed the same way and is checked by the tests above: the fields it reads are in the data, the guide links name elements of `guide.html`, and the code links are repository files. It has not run in any engine either: `node` still needs approval in these runs. Opening the explorer in a browser is still the first review step.
+
+Astra's audit of the private preview, `tools/verify/site_check.py` (queue 13, Astra-owned), checks the queue 13 build: it requires `content="noindex, nofollow"`, exactly the seven queue 13 pages, and links to PCO pages or the site's own files only. It fails on the queue 15 build by design, at all three: the pages are now indexable, `guide.html` is an eighth page, and the pages link to the repository on GitHub and name their canonical address. Its other checks (notices, markup, credentials, counts and links to legislation.govt.nz) still apply. It is left unchanged for Astra to update; `tests/test_astra_site.py` reads only Astra's committed results and is not affected.
+
+## Publishing (not done here)
+
+The repository is private and the site is not published. No run on this machine merges branches, pushes a `gh-pages` branch, changes the repository's visibility or enables GitHub Pages: those steps are for the repository's owner. Before them, the audit that queue 15 asked for must be clear (`docs/PR-DESCRIPTION.md`, queue 15). Making a repository public cannot be undone in effect, since copies and caches remain, and the audit found that the commit history carries a machine-local author address, which only a history rewrite would remove.
+
+When the owner decides to publish, from a clean checkout of `main` with the release merged:
+
+```sh
+python3 -m unittest discover -s tests          # must pass
+lake build                                     # must pass
+python3 tools/build_site.py                    # writes site/, with .nojekyll
+# Publish site/ as the root of a gh-pages branch (a worktree keeps main untouched):
+git worktree add --orphan -b gh-pages ../lean-nz-law-pages
+cp -a site/. ../lean-nz-law-pages/
+git -C ../lean-nz-law-pages add -A
+git -C ../lean-nz-law-pages commit -m "Publish the static explorer"
+git -C ../lean-nz-law-pages push origin gh-pages
+# Then, if the owner chooses: make the repository public and serve gh-pages at its root.
+gh repo edit dj-booth/lean-nz-law --visibility public --accept-visibility-change-consequences
+gh api -X POST repos/dj-booth/lean-nz-law/pages -f "source[branch]=gh-pages" -f "source[path]=/"
+# Check the published site:
+curl -sI https://dj-booth.github.io/lean-nz-law/ | head -1
+curl -s https://dj-booth.github.io/lean-nz-law/ | grep -c "section 27 of the Copyright Act 1994"
+```
+
+`git worktree add --orphan` needs git 2.42 or later. The site needs nothing else: no build step on GitHub's side, no Jekyll, and no file outside `site/`.

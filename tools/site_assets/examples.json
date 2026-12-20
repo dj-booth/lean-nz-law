@@ -92,7 +92,7 @@
   },
   {
    "id": "statutes-amendment-1947-45",
-   "pages": ["chains"],
+   "pages": ["overview", "chains"],
    "match": {"list": "amendment_chain_findings", "work_id": "act_public_1947_60", "site": "body:45"},
    "title": "Statutes Amendment Act 1947, section 45",
    "headline": "Section 45 is marked repealed, and no history note records the repeal",

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the private static explorer of the corpus findings (queue 11).
+"""Build the static explorer of the corpus findings (queue 11; made ready to
+publish at queue 15).
 
 Structural checks of published text. Not legal advice. Not an official version.
 
@@ -19,11 +20,15 @@ extract
 
 build (the default)
     Reads committed files only and writes a self-contained static site to
-    site/ (git-ignored): seven HTML pages, a style sheet, a script, the
-    explorer's rows as JavaScript (so the pages work when opened from disk)
-    and CSV and JSON Lines downloads. No external fonts, scripts or styles,
-    and no request to any server. The build fails if any count it renders
-    differs from results/corpus/. The same commit gives the same bytes.
+    site/ (git-ignored): eight HTML pages, a style sheet, a script, the
+    explorer's rows as JavaScript (so the pages work when opened from disk),
+    CSV and JSON Lines downloads, and an empty .nojekyll so GitHub Pages
+    serves the folder as it is. Every link within the site is relative, so
+    it works from disk and under a sub-path such as SITE_URL. No external
+    fonts, scripts or styles, and no request to any server. The build fails
+    if any count it renders differs from results/corpus/, or if a link to a
+    file of the repository names a file that is not there. The same commit
+    gives the same bytes.
 
 usage:
   python3 tools/build_site.py extract --report R/report.json --index W/ids.json.gz \\
@@ -64,9 +69,20 @@ DEFAULT_OUT = ROOT / "site"
 
 # The banner's first line, word for word (queue 11 brief), on every page.
 HEADER = "Structural checks of published text. Not legal advice. Not an official version."
-PREVIEW = "Private preview for review. Not published, and not for sharing."
 SITE_NAME = "Structural findings in New Zealand legislation"
+# Where the site and its repository are to be published (queue 15). The pages
+# name the site's address in their metadata (canonical address, Open Graph and
+# Twitter Card tags) and link to files of the repository; nothing is fetched
+# from either, and every link within the site stays relative.
+SITE_URL = "https://dj-booth.github.io/lean-nz-law/"
+REPO_URL = "https://github.com/dj-booth/lean-nz-law"
+REPO_BRANCH = "main"
+# The committed explorer data's format (meta.json), unchanged since queue 11.
 SCHEMA_VERSION = 1
+# The site's own outputs (summary.json, the explorer's data). Version 2
+# (queue 15): each category has its guide and its code, the data names the
+# Lean library that proved rows come from, and the downloads have both.
+SITE_SCHEMA_VERSION = 2
 TEXT_CAP = 200
 EXCERPT_CAP = 300
 
@@ -122,6 +138,239 @@ CATEGORIES = (
              "repealed or revoked works, which the corpus does not hold."),
 )
 BY_KEY = {category.key: category for category in CATEGORIES}
+
+# ----------------------------------------------------------------- the reading guide (queue 15)
+
+# Each category's type in the two hand-checked samples (docs/FINDINGS-SAMPLE.md).
+# The samples have one more type, an id that two instruments share, which is a
+# list of the report that the site does not show.
+SAMPLE_TYPES = {
+    "dangling_refs": "dangling", "repealed_provision_refs": "repealed-target",
+    "expired_provision_refs": "expired-target", "type_mismatch_refs": "type-mismatch",
+    "duplicate_labels": "duplicate-label", "amendment_chain_findings": "amendment-chain",
+    "amendment_faults": "amendment-link", "defined_term_faults": "defined-term",
+    "te_reo_parity": "parity", "subdivision_refs": "subdivision",
+}
+UNSHOWN_SAMPLE_TYPES = {"shared-id": "ids that two instruments share"}
+
+# The classes tools/nzlaw/inactive.py gives the citations of repealed, expired
+# and revoked targets, as docs/INACTIVE-REFS.md sets them out (backlog B4).
+INACTIVE_CLASS_NOTES = {
+    "a": "live text cites the target, and no word or heading marks the citation as transitional, saved or "
+         "historical",
+    "b": "a transitional, savings or commencement provision, a spent amending provision, enacting words, a recital "
+         "or a historical table; the old law named beside the new; or a target the citing instrument itself repealed",
+    "c": "the words acknowledge the repeal, expiry or revocation, or cite the earlier text (“as it read before”, "
+         "“despite the repeal of”)",
+    "d": "the citing provision is itself repealed, expired or not in force",
+    "e": "a live provision in the same Part, subpart or schedule has the cited label, so the words may mean that "
+         "provision and only the link be stale",
+}
+# The report's lists that the Arbortext links would add to, if read as
+# references (docs/ARBOR-LINKS.md), in the guide's words.
+ARBOR_NAMES = {
+    "dangling_refs": ("dangling reference", "dangling references"),
+    "repealed_provision_refs": ("reference to a repealed provision", "references to repealed provisions"),
+    "expired_provision_refs": ("reference to an expired provision", "references to expired provisions"),
+    "type_mismatch_refs": ("type mismatch", "type mismatches"),
+    "external_unverified_refs": ("reference the corpus cannot check", "references the corpus cannot check"),
+}
+# The non-operative blocks, as the guide lists them.
+BLOCK_PLURALS = {"convention-end": "the end matter of conventions set out in schedules",
+                 "signature-block": "signature blocks", "skeletonised": "provisions marked as skeletons",
+                 "struck-out": "words an amendment struck out"}
+
+# The Lean side of every proved row, in the repository.
+LEAN_CODE = (
+    ("NzLaw/Basic.lean", "the types, the lookup and the agreement checks the kernel runs"),
+    ("tools/nzlaw/generate.py", "writes each instrument's data and check modules, with its fault lists as theorems"),
+    ("Gen/Check/DlmSynHost.lean", "a generated check module, on synthetic text, as lake build checks it"),
+)
+# The repository's documents the pages link to, besides the guide's own.
+DOC_LINKS = {
+    "README.md": "the repository's overview, and how to run the checks",
+    "docs/FINDINGS-SAMPLE.md": "the two hand-checked samples of 50 rows, and the fixes the first one led to",
+    "docs/astra/SECOND-READER.md": "the second reader's reading of the same 100 rows",
+    "docs/astra/B12-CROSSCHECK.md": "Astra's independent cross-check of the corpus run",
+    "docs/astra/EXTRACT-V3-AND-SITE-CHECK.md": "Astra's check of extract version 3 and of this explorer",
+    "docs/EVIDENCE-LABELS.md": "what proved and mechanical mean, row by row",
+    "docs/INACTIVE-REFS.md": "the citations of repealed, expired and revoked targets, sorted by their words",
+    "docs/ARBOR-LINKS.md": "the Arbortext links, where they point and what checking them would take",
+    "docs/EXTRACT-FORMAT.md": "the canonical extract of the corpus, and the recount from it alone",
+    "docs/CORPUS-RUNNER.md": "the incremental corpus runner, its measurements and a budget",
+    "docs/CHAIN-MUTATIONS.md": "the amendment-chain checks run on deliberately changed copies of real files",
+    "docs/EXPLORER.md": "how this site is built and tested",
+    "docs/DESIGN.md": "the design rules and the open questions",
+}
+# The committed results the data page links to.
+RESULT_LINKS = ("results/corpus/report-summary.json", "results/corpus/lean-build-summary.json")
+
+
+class Guide(NamedTuple):
+    checked: str      # what is checked in the XML
+    defect: str       # when a row is a drafting or markup defect worth a look
+    deliberate: str   # when it is deliberate drafting or a convention
+    code: tuple       # (repository path, what it does): the check's own code
+    docs: tuple       # (repository path, what it holds): where it is written up
+
+
+GUIDE = {
+    "dangling_refs": Guide(
+        "Every cross-reference in an instrument's own text (an internal reference, an external reference or an "
+        "Act citation) carries in its link the PCO id of the element it cites. The id is looked up among the "
+        "reference targets of the instrument the link goes to; for an internal reference, that is the citing "
+        "instrument itself. A row is a link that reaches no element it could cite: the id is in no file of the "
+        "corpus; it is the id of an element that is not a reference target, such as text inside an amending "
+        "block, a table, an explanatory note or a long title; or an internal reference's id is in another "
+        "instrument.",
+        "A link to an id in no file, or an internal reference that lands in another instrument. In the samples, "
+        "“subsequent transfer under section 94” in the Ngati Toa Rangatira Claims Settlement Act 2014 s 152(5) "
+        "links to s 94 of the Reserves Act 1977, not to the Act's own s 94; and “schedule 2” in the Taxation "
+        "(Annual Rates, Trans-Tasman Savings Portability, KiwiSaver, and Remedial Matters) Act 2010 links to the "
+        "table inside schedule 2 rather than the schedule.",
+        "Amending instruments link to the text they insert, which sits inside an amending block (“replace forms "
+        "1 and 2 with the forms 1, 2, and 2A set out in the Schedule”), and “Repeal the Long Title.” links to the "
+        "long title it repeals, which is not a reference target. These rows are true structural facts, and "
+        "expected drafting.",
+        (("tools/nzlaw/faults.py", "resolves each reference by id, before Lean checks it"),),
+        (("docs/EVIDENCE-LABELS.md", "which theorem each proved row names"),),
+    ),
+    "repealed_provision_refs": Guide(
+        "The link's target exists in the corpus, and the published XML marks that provision, Part, schedule or "
+        "form repealed or revoked. The kernel reads the status from the target instrument's own data.",
+        "Live operative text that cites a repealed provision with nothing in its words to date or save the "
+        "reference, above all where a live successor exists. In the samples, the Crown Minerals Act 1991 "
+        "s 89(3)(c), inserted in 2025, links to the old s 88, repealed in 2018, while the live s 88 has another "
+        "id; and a live definition in the Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport "
+        "Agency) Order 2023 cites a section of the Resource Management Act 1991 repealed in 2024.",
+        "Most are deliberate. An amending provision names what it repealed (“Repeal sections 56 to 58”). A "
+        "transitional or savings provision keeps an old reference on purpose (“regulations made under section "
+        "547 until the end of the transition period”, Financial Markets Conduct Act 2013 Schedule 4). An "
+        "amending instruction made before the target's own later repeal still names it (“After section "
+        "33A(1)(b)(ixa), the following is inserted”). The words around each citation are sorted by rule below, "
+        "to show where the stale ones are likely to be.",
+        (("tools/nzlaw/faults.py", "resolves each reference and reads its target's status"),
+         ("tools/nzlaw/inactive.py", "sorts the citations by the words around them")),
+        (("docs/INACTIVE-REFS.md", "the classes, their rules and their hand-checked samples"),
+         ("docs/EVIDENCE-LABELS.md", "which theorem each proved row names")),
+    ),
+    "expired_provision_refs": Guide(
+        "As for repealed targets, with the target marked expired or spent. Expired targets are proved and "
+        "listed apart from repealed ones.",
+        "A continuing provision that cites an expired Part with nothing to date the reference: the Hazardous "
+        "Substances and New Organisms Act 1996 s 96F(a) disapplies “Parts 11 to 15” for a substance under a "
+        "group standard, and Part 11 expired in 2006.",
+        "Expiry and commencement provisions name what they end or bring into force (“Sections 7 to 9 expire on "
+        "the date that section 15 comes into force”), and a dated reference (“as in force on 28 June 2006”) "
+        "cites the old text on purpose.",
+        (("tools/nzlaw/faults.py", "resolves each reference and reads its target's status"),
+         ("tools/nzlaw/inactive.py", "sorts the citations by the words around them")),
+        (("docs/INACTIVE-REFS.md", "the classes, their rules and their hand-checked samples"),),
+    ),
+    "type_mismatch_refs": Guide(
+        "The reference element the drafter chose does not fit where its link goes: an external reference (an "
+        "element for a reference to another instrument) whose target is in its own instrument, or an Act "
+        "citation that links to a provision rather than to an Act.",
+        "“Part 1 of this schedule” in the Overseas Investment Act 2005, marked as a reference to another "
+        "instrument; and amending instructions whose link goes to the amending instrument's own provision "
+        "rather than the one it amends (“After regulation 5, insert:” in the Education (School Attendance) "
+        "Amendment Regulations 2025).",
+        "By convention the reprint note “Amendment(s) incorporated in the Act(s)” links its Act citation to the "
+        "provision that received the amendment. Transitional words enacted in an amendment Act name “the "
+        "principal Act”, now the same Act. A citation of the Treaty of Waitangi links to the schedule that sets "
+        "out its text.",
+        (("tools/nzlaw/faults.py", "compares each reference element with its target"),),
+        (("docs/EVIDENCE-LABELS.md", "the evidence label of each list"),),
+    ),
+    "duplicate_labels": Guide(
+        "Two or more provisions carry one label path, such as two subsections (2) of one section, in one context "
+        "(the body or one schedule), one language and one numbering scope: numbering restarts inside a "
+        "definition, a schedule Part, a form or a table cell, for example, so paragraph (a) of two definitions "
+        "is not a duplicate. Each duplicated number is one row, with the status of each copy, and its kind says "
+        "why the copies may share the label.",
+        "Two or more live copies are the kind most worth a look. The Electoral Amendment Act 2007 s 24 has two "
+        "live subsections (2), because the new s 224(2) it substitutes is marked up as its own second "
+        "subsection; Article 4(1) of the agreement reproduced in the Double Tax Agreements (Turks and Caicos "
+        "Islands) Order 2010 has two paragraphs (m).",
+        "A label reused after a repeal or expiry (a live s 57ZA of the Commerce Act 1986 beside the s 57ZA "
+        "repealed in 2004), and Māori and English texts that carry the same numbers, are expected.",
+        (("tools/nzlaw/faults.py", "groups provisions by label path, language and numbering scope"),),
+        (("docs/DESIGN.md", "the numbering scopes and the kinds"),),
+    ),
+    "amendment_chain_findings": Guide(
+        "Each history note on a host provision is read against dates and the text: a note dated before the "
+        "amending Act's assent or the amending instrument's signature; a note dated after the version's as-at "
+        "date; a note with no commencement date; a deleted provision no note records; a note that records the "
+        "deletion of a provision the text has in force, or does not have; a note whose identifier names "
+        "another instrument; one provision's notes out of date order.",
+        "A provision marked repealed that no history note records (the Statutes Amendment Act 1947 s 45), and a "
+        "note that gives no date for the change it records (the Cook Islands Act 1915 s 349A).",
+        "A note dated after the version's as-at date is most often an editorial change that the PCO made and "
+        "shows in a republished version whose as-at date stays the same. A note dated before assent is often a "
+        "retrospective start, such as a tax change from the start of the tax year (Income Tax Act 2007 s YA 1).",
+        (("tools/nzlaw/chains.py", "the nine checks of history notes"),),
+        (("docs/CHAIN-MUTATIONS.md", "the checks run on deliberately changed copies of real files"),),
+    ),
+    "amendment_faults": Guide(
+        "A history note names the amending instrument by its identifier, such as “(2019 No 4)”, and links to "
+        "the amending provision. The link's id is resolved, and the instrument that holds it is compared with "
+        "the instrument the note names. A row is a link that lands in a different instrument, or in no file.",
+        "Every row read after the fixes was true: identifier typos (“(2024 No 34)” for 2023 No 34 in the "
+        "Taxation Review Authorities Act 1994; “(SL 2023/289)” for SL 2022/289 in the Gas Governance "
+        "(Compliance) Regulations 2008), a private Act's identifier on a link to the public Act of the same "
+        "number (Maori Purposes Act 1979), and a link to an id in no file.",
+        "None was found. The first sample found two false positives, a link to the citing Act's own section "
+        "and a regulation's Act-form number; both causes were fixed, and the list fell from 91 to 62 rows.",
+        (("tools/nzlaw/faults.py", "resolves each history link and compares it with the note"),),
+        (("docs/FINDINGS-SAMPLE.md", "the false positives of the first sample and their fixes"),),
+    ),
+    "defined_term_faults": Guide(
+        "A defined term's link (a term element, as in a section's “Defined in this Act” list) is checked "
+        "against the definitions of its own instrument. A row is a link to an id that holds no definition, to a "
+        "definition marked repealed, to a definition outside the instrument's own text, or to an element of "
+        "another instrument.",
+        "Every row read was true. In the Income Tax Act 2007, “unit trust” links to an id in no file from 19 "
+        "places, and “Defined in this Act” lists link terms whose definitions in s YA 1 are marked repealed.",
+        "None was found.",
+        (("tools/nzlaw/faults.py", "resolves each defined-term link in its own instrument"),),
+        (("docs/FINDINGS-SAMPLE.md", "the rows read by hand"),),
+    ),
+    "te_reo_parity": Guide(
+        "Where an Act sets out its text in Māori and in English as paired runs, the two runs' structure is "
+        "compared: their label sequences, headings, paragraph breaks, empty elements and numbered structure. "
+        "Meaning is never compared, and a difference in wording is invisible to this check.",
+        "The Whakatōhea Claims Settlement Act 2024 s 9 labels the paragraphs of subsections (7) and (11) "
+        "differently in its two texts; the English run of the Te Aupouri Claims Settlement Act 2015 s 7 opens "
+        "with an introductory sentence the Māori run does not have.",
+        "Most rows are presentational: the Māori run carries its heading as a cross-heading where the English "
+        "heading is the provision's own, or an empty subsection separates the two runs.",
+        (("tools/tereo_parity.py", "compares the two runs' labels and writes a Lean claim for each match"),
+         ("tools/nzlaw/tereo.py", "reads the labels of a run"),
+         ("NzLaw/TeReo.lean", "the Lean claim that a pair's labels match"),
+         ("tools/verify/parallels.py", "Astra's pairing of the runs and its other structure classes")),
+        (("docs/DESIGN.md", "what the parity check compares, and what it cannot show (item 10)"),),
+    ),
+    "subdivision_refs": Guide(
+        "Subsections and paragraphs have no ids of their own, so a reference such as “section 14(2)(b)” links "
+        "to the section. The words after the section's label are read and looked up in that section's labels. "
+        "A row is a designation the section does not have, or one marked repealed or expired. The words never "
+        "resolve the reference itself: the link does.",
+        "None of the rows read was a defect. Each is a structural fact, and most are amending instructions.",
+        "Instructions that name what they repealed or revoked (“Repeal section 180D(a) and (b).”), and "
+        "instructions to a provision that was later replaced, so that its labels changed.",
+        (("tools/nzlaw/subdiv.py", "reads the designation and looks it up"),),
+        (("docs/FINDINGS-SAMPLE.md", "the rows read by hand"),),
+    ),
+    "external_unverified_refs": Guide(
+        "An external reference or Act citation whose target id is in no in-force instrument's XML, or whose link "
+        "is a web address. The corpus cannot check these, so they are listed and counted, and never treated as "
+        "findings.",
+        "Not findings: the corpus holds no target to compare them with.",
+        "Most cite repealed or revoked works, which the corpus of in-force XML does not hold.",
+        (("tools/nzlaw/faults.py", "resolves each reference and gives an unverified one its reason"),),
+        (("docs/INACTIVE-REFS.md", "how the cited instrument is named, and its status in the manifest"),),
+    ),
+}
 
 # Report lists of reference rows: each row has ref_index into its instrument's refs.
 REF_LISTS = (
@@ -586,6 +835,12 @@ REVIEW_FILES = {
     "crosscheck": "results/astra/b12-crosscheck.json",
     "proof_audit": "results/astra/brief12/proof-audit.json",
     "second_reader": "results/astra/second-reader-sample.json",
+    # Queue 15: the reading guide's sources. The rule-based classes of the
+    # citations of repealed and expired targets (backlog B4) and their
+    # hand-checked sample, and the Arbortext triage (queue 12).
+    "inactive": "results/corpus/inactive.json",
+    "inactive_sample": "results/review/inactive-sample-2.json",
+    "arbor": "results/review/arbor-links.json",
 }
 SAMPLE_ROW = re.compile(r"sample ([12]), row (\d+)")
 
@@ -696,6 +951,160 @@ def recount_lists(review: dict) -> list[str]:
     """The site's categories the version 3 recount counts, in the site's order."""
 
     return [category.key for category in CATEGORIES if category.key in review["extract_v3"]["list_lengths"]]
+
+
+VERDICTS = ("true", "deliberate", "false_positive")
+
+
+def samples_by_type(review: dict) -> dict:
+    """The rows of each type in the two hand-checked samples, by the first
+    reader's verdict, and how many the second reader gave the same verdict."""
+
+    by_type: dict = {}
+    for name in ("sample_1", "sample_2"):
+        for kind, counts in review[name]["types"].items():
+            entry = by_type.setdefault(kind, {"read": 0, **{verdict: 0 for verdict in VERDICTS},
+                                              "second_reader_rows": 0, "second_reader_same_verdict": 0})
+            entry["read"] += counts["sampled"]
+            for verdict in VERDICTS:
+                entry[verdict] += counts[verdict]
+            entry.setdefault("false_positive_by_sample", [0, 0])[int(name[-1]) - 1] += counts["false_positive"]
+    for row in review["second_reader"]["rows"]:
+        entry = by_type.setdefault(row["type"], {"read": 0, **{verdict: 0 for verdict in VERDICTS},
+                                                 "second_reader_rows": 0, "second_reader_same_verdict": 0,
+                                                 "false_positive_by_sample": [0, 0]})
+        entry["second_reader_rows"] += 1
+        entry["second_reader_same_verdict"] += row["astra"] == row["claude"]
+    return by_type
+
+
+def arbor_places(arbor: dict) -> dict:
+    """Where the Arbortext links of the instruments that have no other host
+    cross-reference point: at a live element, at a repealed or expired one,
+    or at an id in no corpus file (docs/ARBOR-LINKS.md)."""
+
+    places = collections.Counter()
+    for key, count in arbor["those_instruments_by_kind_place_and_holder"].items():
+        holder = key.rsplit(" | ", 1)[-1]
+        places["nowhere" if holder == "none" else "live" if holder == "host, live" else
+               "repealed or expired" if holder in ("host, repealed", "host, expired") else "other"] += count
+    return dict(places)
+
+
+def scope_figures(inputs: Inputs) -> dict:
+    """The figures of the guide's scope section (queue 15), from committed files:
+    the external references the corpus cannot check, the citations of repealed
+    and expired targets sorted by the words around them, and the Arbortext
+    links that no check reads."""
+
+    review, summary = inputs.review, inputs.summary["summary"]
+    reasons = summary["external_unverified_by_reason"]
+    unverified = [row for row in inputs.rows if row["list"] == "external_unverified_refs"]
+    nowhere = [row for row in unverified if row.get("reason") == "target id nowhere in the corpus"]
+    inactive = review["inactive"]["summary"]
+    named = inactive["named_work_status"]
+    arbor = review["arbor"]
+    added = arbor["read_as_references"]["those_instruments_only"]
+    precision = review["inactive_sample"]["precision"]
+    return {
+        "unverified": {
+            "rows": len(unverified),
+            "nowhere": reasons["target id nowhere in the corpus"],
+            "web_addresses": reasons["web address, not a legislation id"],
+            "distinct_ids_nowhere": len({row.get("target") for row in nowhere}),
+            "named": sum(named.values()), "named_status": dict(sorted(named.items())),
+            "not_named": reasons["target id nowhere in the corpus"] - sum(named.values()),
+        },
+        "inactive": {
+            "classes": review["inactive"]["classes"],
+            "repealed": inactive["by_list"]["repealed provision"],
+            "expired": inactive["by_list"]["expired provision"],
+            "manifest": inactive["by_list"]["inactive instrument (manifest)"],
+            "sample": {"seed": review["inactive_sample"]["seed"], "overall": precision["overall"],
+                       "stale": precision["a"]},
+        },
+        "arbor": {
+            "host_links": arbor["host_links"],
+            "instruments_with_host_links": arbor["instruments_with_host_links"],
+            "instruments_with_links_only": arbor["instruments_whose_host_cross_references_are_all_links"],
+            "links_in_those_instruments": arbor["host_links_in_those_instruments"],
+            "places": arbor_places(arbor),
+            "if_read": {key: added.get(key, 0) for key in ARBOR_NAMES},
+            "distinct_unverified_ids": arbor["unverified_links"]["those_instruments_only"]["distinct_ids"],
+        },
+    }
+
+
+def repository_paths() -> list[str]:
+    """Every file of the repository the site links to."""
+
+    paths = [path for path, _ in LEAN_CODE] + list(RESULT_LINKS)
+    for guide in GUIDE.values():
+        paths += [path for path, _ in guide.code + guide.docs]
+    return sorted(set(paths) | set(DOC_LINKS))
+
+
+def guide_problems(inputs: Inputs) -> list[str]:
+    """The reading guide against its sources and the counts the site shows
+    (queue 15): every category has its guide, the samples' types are the
+    categories', the classes of the citations of repealed and expired targets
+    count the site's rows, the Arbortext triage counts the report's links, and
+    every file of the repository the site links to is there."""
+
+    problems = []
+    review, summary, lists = inputs.review, inputs.summary["summary"], inputs.summary["list_lengths"]
+    if set(GUIDE) != set(BY_KEY):
+        problems.append(f"the guide covers {sorted(GUIDE)}, the categories are {sorted(BY_KEY)}")
+    findings = {category.key for category in CATEGORIES if category.finding}
+    if set(SAMPLE_TYPES) != findings:
+        problems.append("the samples' types do not map onto the finding categories")
+    by_type = samples_by_type(review)
+    if set(by_type) != set(SAMPLE_TYPES.values()) | set(UNSHOWN_SAMPLE_TYPES):
+        problems.append(f"the samples have the types {sorted(by_type)}")
+    for kind, entry in by_type.items():
+        if entry["read"] != sum(entry[verdict] for verdict in VERDICTS) or entry["read"] != entry["second_reader_rows"]:
+            problems.append(f"sample type {kind}: its verdicts and the second reader's rows do not add up")
+    inactive = review["inactive"]["summary"]
+    for key, name in (("repealed_provision_refs", "repealed provision"), ("expired_provision_refs", "expired provision")):
+        classes = inactive["by_list"][name]
+        if classes["total"] != lists[key] or sum(classes[c] for c in "abcde") != classes["total"]:
+            problems.append(f"results/corpus/inactive.json: its {name} classes do not count the site's {lists[key]:,} rows")
+    naming, named = inactive["unverified_naming"], inactive["named_work_status"]
+    nowhere = summary["external_unverified_by_reason"]["target id nowhere in the corpus"]
+    if sum(naming.values()) != nowhere:
+        problems.append(f"results/corpus/inactive.json names {sum(naming.values()):,} unverified references, "
+                        f"the report has {nowhere:,} whose id is nowhere in the corpus")
+    if sum(named.values()) != sum(naming.get(way, 0) for way in ("leg-title text", "citation words", "history-link")):
+        problems.append("results/corpus/inactive.json: its named works do not add up")
+    sample = review["inactive_sample"]["precision"]
+    if sample["overall"]["sampled"] != sum(sample[c]["sampled"] for c in "abcde"):
+        problems.append("results/review/inactive-sample-2.json: its classes do not add up")
+    if set(INACTIVE_CLASS_NOTES) != set(review["inactive"]["classes"]):
+        problems.append("the guide's classes of citations differ from results/corpus/inactive.json")
+    manifest = inactive["by_list"]["inactive instrument (manifest)"]
+    if manifest["total"] != named.get("repealed", 0) + named.get("revoked", 0):
+        problems.append("results/corpus/inactive.json: its classes of references to repealed or revoked works do "
+                        "not count the named works with that status")
+    arbor, coverage = review["arbor"], inputs.summary["coverage"]["summary"]
+    links = sum(coverage["host_references_no_check_reads"][kind]["host"] for kind in ("atidlm:link", "resourcepair"))
+    if arbor["host_links"] != links:
+        problems.append(f"results/review/arbor-links.json counts {arbor['host_links']:,} host Arbortext entries, "
+                        f"the report's coverage {links:,}")
+    if arbor["instruments_whose_host_cross_references_are_all_links"] != coverage[
+            "instruments_without_host_cross_references_by_class"]["arbortext-links"]:
+        problems.append("results/review/arbor-links.json and the report's coverage differ on the instruments "
+                        "whose only host references are Arbortext links")
+    if sum(arbor_places(arbor).values()) != arbor["host_links_in_those_instruments"] or not arbor[
+            "base_recount_equals_results_extract_recount"]:
+        problems.append("results/review/arbor-links.json does not add up")
+    if not set(ARBOR_NAMES) <= set(arbor["read_as_references"]["those_instruments_only"]):
+        problems.append("results/review/arbor-links.json does not count the lists the guide names")
+    if set(BLOCK_PLURALS) != set(BLOCK_NAMES):
+        problems.append("the guide's names of the non-operative blocks differ from the site's")
+    for path in repository_paths():
+        if not (ROOT / path).is_file():
+            problems.append(f"the site links to {path}, which is not in the repository")
+    return problems
 
 
 def verification_problems(inputs: Inputs) -> list[str]:
@@ -813,7 +1222,7 @@ def check_inputs(inputs: Inputs, data_dir: Path = DATA) -> list[str]:
         problems.append(f"{len(in_corpus)} corpus instruments, results/corpus has {inputs.summary['corpus']['loaded']}")
     if inputs.meta["inputs"]["pco_manifest"]["with_xml"] != len(in_corpus):
         problems.append("the manifest's works with XML are not the corpus instruments")
-    return problems + verification_problems(inputs)
+    return problems + verification_problems(inputs) + guide_problems(inputs)
 
 
 def deletions_checked(report_summary: dict) -> int:
@@ -865,9 +1274,10 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
     extract_v2 = inputs.review["extract_v2"]
     recount = compare_recount(inputs.review["extract_v3"], inputs.summary)
     run = inputs.corpus_run["invocations_logged"]
+    by_type = samples_by_type(inputs.review)
     return {
         "kind": "explorer-summary",
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": SITE_SCHEMA_VERSION,
         "header": HEADER,
         "disclaimer": DISCLAIMER,
         "notice": COPYRIGHT_NOTE,
@@ -897,6 +1307,7 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
             "failures": inputs.lean["failure_count"],
             "instruments_fully_checked": inputs.lean["instruments_fully_checked"],
             "claims": inputs.lean["claims_in_fully_checked_instruments"],
+            "claims_total": sum(inputs.lean["claims_in_fully_checked_instruments"].values()),
             "largest_process_mb": run["C1"]["peak_rss_mb"],
             "cold_proof_seconds": run["C1"]["wall_s"],
         },
@@ -938,6 +1349,12 @@ def site_summary(inputs: Inputs, commit: str) -> dict:
             "crosscheck": crosscheck(inputs.review),
             "second_reader": second_reading(inputs.review),
         },
+        # Queue 15: the reading guide's figures.
+        "samples_by_category": {key: by_type.get(kind) for key, kind in SAMPLE_TYPES.items()},
+        "samples_other_types": {kind: by_type.get(kind) for kind in UNSHOWN_SAMPLE_TYPES},
+        "scope": scope_figures(inputs),
+        "site_url": SITE_URL,
+        "repository": REPO_URL,
     }
 
 
@@ -1032,7 +1449,7 @@ SUBDIV_MUTATIONS = {
 ROW_FIELDS = ("category", "category_label", "is_finding", "evidence", "report_row", "instrument_title",
               "citation", "instrument_type", "year", "work_id", "instrument_id", "site", "site_label",
               "site_status", "anchor", "link", "text", "target", "target_title", "target_state", "target_link",
-              "reason", "facet", "detail")
+              "reason", "facet", "detail", "guide", "checked_by")
 FIELD_NOTES = {
     "category": "the category's short code, as in the explorer's address",
     "category_label": "the category's name",
@@ -1060,6 +1477,9 @@ FIELD_NOTES = {
     "reason": "the checker's reason, where the kind does not already say it",
     "facet": "the row's kind within its category",
     "detail": "particulars: the Lean theorem, the dates compared, the labels that differ",
+    "guide": "the site's guide to the row's category: what is checked, and when a row is deliberate",
+    "checked_by": ("the repository file whose code makes the row: the Lean library for a proved row, the "
+                   "category's check for a mechanical one"),
 }
 NONOP_FIELDS = ("row", "block", "block_label", "element", "instrument_title", "citation", "instrument_type",
                 "year", "work_id", "instrument_id", "site", "site_label", "label", "status", "anchor", "link",
@@ -1111,6 +1531,25 @@ def deep_link(entry, element=None) -> str:
     if not entry:
         return ""
     return f"{entry['url']}#{element}" if element and element != entry.get("id") else entry["url"]
+
+
+def guide_anchor(code: str) -> str:
+    """A category's entry in the reading guide, relative to the site."""
+
+    return f"guide.html#guide-{code}"
+
+
+def repo_url(path: str) -> str:
+    """A file of the repository on GitHub, on the branch the site is published from."""
+
+    return f"{REPO_URL}/blob/{REPO_BRANCH}/{path}"
+
+
+def checked_by(key: str, evidence: str) -> str:
+    """The repository file whose code makes a row: the Lean library the kernel
+    runs for a proved row, the category's own check for a mechanical one."""
+
+    return repo_url(LEAN_CODE[0][0] if evidence == "proved" else GUIDE[key].code[0][0])
 
 
 def capitalised(text: str) -> str:
@@ -1286,6 +1725,8 @@ def record(row: dict, by_root: dict, by_work: dict) -> dict:
         "reason": "" if row.get("reason") == facet else (row.get("reason") or ""),
         "facet": facet_name(row["list"], facet),
         "detail": describe(row, by_work),
+        "guide": SITE_URL + guide_anchor(category.code),
+        "checked_by": checked_by(row["list"], row["evidence"]),
         "_list": row["list"], "_reason": row.get("reason"), "_inst": inst["work_id"],
         "_tinst": tinst["work_id"] if tinst else None, "_absent": absent,
     }
@@ -1440,10 +1881,11 @@ def explorer_payload(records: list[dict], by_work: dict, summary: dict) -> dict:
             "code": category.code, "label": category.label, "short": category.short, "finding": category.finding,
             "facet": category.facet, "summary": category.summary, "rows": counts["rows"],
             "facets": [[name, count] for name, count in sorted(facets.items(), key=lambda item: (-item[1], item[0]))],
+            "guide": guide_anchor(category.code), "source": checked_by(category.key, "mechanical"),
         })
-    return {"schema_version": SCHEMA_VERSION, "header": HEADER, "categories": categories,
+    return {"schema_version": SITE_SCHEMA_VERSION, "header": HEADER, "categories": categories,
             "types": [TYPE_NAMES["act"], TYPE_NAMES["secondary_legislation"]], "strings": list(strings),
-            "instruments": instruments, "rows": rows}
+            "instruments": instruments, "rows": rows, "lean_source": repo_url(LEAN_CODE[0][0])}
 
 
 def instrument_rows(records: list[dict], by_work: dict) -> list[dict]:
@@ -1501,6 +1943,7 @@ def summary_csv(summary: dict) -> bytes:
 
 NAV = (
     ("index.html", "Overview"),
+    ("guide.html", "How to read"),
     ("explorer.html", "Explorer"),
     ("te-reo.html", '<span lang="mi">Te reo Māori</span> parity'),
     ("amendment-chains.html", "Amendment chains"),
@@ -1525,6 +1968,36 @@ def ext_link(url: str, text_html: str) -> str:
             '<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>')
 
 
+def gh_link(url: str, text_html: str) -> str:
+    """A link to the repository on GitHub, opened in a new tab."""
+
+    return (f'<a class="ext" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{text_html}'
+            '<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>')
+
+
+def repo_link(path: str, text_html: str = "") -> str:
+    """A link to a file of the repository, named by its path unless told otherwise."""
+
+    return gh_link(repo_url(path), text_html or f"<code>{esc(path)}</code>")
+
+
+def canonical(page: str) -> str:
+    """A page's address once published: the site's own address for the overview."""
+
+    return SITE_URL if page == "index.html" else SITE_URL + page
+
+
+def scope_sentence(summary: dict) -> str:
+    """What the site covers and when, in one plain sentence, for the banner."""
+
+    corpus = summary["corpus"]
+    return (f"The checks read the Parliamentary Counsel Office's published XML of {num(corpus['instruments'])} "
+            f"in-force New Zealand instruments ({num(corpus['acts'])} public Acts and "
+            f"{num(corpus['secondary_legislation'])} pieces of PCO-drafted secondary legislation), as downloaded "
+            f"from legislation.govt.nz on {date_text(corpus['date'])}. A finding is a fact about that text and its "
+            "markup, often deliberate drafting, and never a statement of what the law means.")
+
+
 def badge(evidence: str, count=None) -> str:
     text = EVIDENCE_NAMES[evidence] + ("" if count is None else " " + num(count))
     return f'<span class="badge badge-{evidence}">{text}</span>'
@@ -1536,22 +2009,38 @@ def hash_link(page: str = "", **params) -> str:
     return page + "#" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
 
 
-def shell(page: str, title: str, main: str, info: dict, scripts=()) -> str:
+def shell(page: str, title: str, main: str, info: dict, scripts=(), description: str = "") -> str:
+    """A page: its metadata (description, canonical address, Open Graph and
+    Twitter Card tags, for a link's preview), the banner, the sections, the
+    page itself and the footer. Every link within the site is relative."""
+
     items = []
     for href, label in NAV:
         current = ' aria-current="page"' if href == page else ""
         items.append(f'<li><a href="{href}"{current}>{label}</a></li>')
     nav = "".join(items)
     script_tags = "".join(f'<script src="{esc(src)}"></script>\n' for src in scripts)
+    full_title = SITE_NAME if page == "index.html" else f"{title} · {SITE_NAME}"
+    description = description or HEADER
+    url = canonical(page)
     return f"""<!DOCTYPE html>
 <html lang="en-NZ">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="{esc(HEADER)}">
-<title>{esc(title)} · {esc(SITE_NAME)}</title>
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(url)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{esc(full_title)}">
+<meta name="twitter:description" content="{esc(description)}">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -1559,8 +2048,8 @@ def shell(page: str, title: str, main: str, info: dict, scripts=()) -> str:
 <div class="banner" role="note" aria-label="About these findings">
 <div class="wrap">
 <p class="banner-lead">{esc(HEADER)}</p>
+<p class="banner-scope">{esc(info['scope'])}</p>
 <p class="banner-notice">{esc(COPYRIGHT_NOTE)}</p>
-<p class="banner-preview">{esc(PREVIEW)}</p>
 </div>
 </div>
 <header class="masthead">
@@ -1576,8 +2065,8 @@ def shell(page: str, title: str, main: str, info: dict, scripts=()) -> str:
 <div class="wrap">
 <p>{esc(DISCLAIMER)}</p>
 <p>{esc(COPYRIGHT_NOTE)}</p>
-<p>Built by <code>tools/build_site.py</code> at commit <code>{esc(info['commit'])}</code> from the corpus report of commit <code>{esc(info['report_commit'])}</code> (report sha256 <code>{esc(info['report_sha256'][:16])}</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
-<p>{esc(PREVIEW)}</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: {gh_link(REPO_URL, "the lean-nz-law repository on GitHub")}. Built by <code>tools/build_site.py</code> at commit <code>{esc(info['commit'])}</code> from the corpus report of commit <code>{esc(info['report_commit'])}</code> (report sha256 <code>{esc(info['report_sha256'][:16])}</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
 </div>
 </footer>
 {script_tags}</body>
@@ -1601,7 +2090,8 @@ def category_card(entry: dict, category: Category, extra: str = "") -> str:
 {flag}<p class="count">{num(entry['rows'])}</p>
 <p class="badges">{badges}</p>
 <p class="card-text">{esc(category.summary)}</p>
-{extra}<p class="card-meta">{' · '.join(meta)}</p>
+{extra}<p class="card-links"><a href="{guide_anchor(category.code)}">How to read this category</a> · <a href="explorer.html#cat={category.code}">The rows</a></p>
+<p class="card-meta">{' · '.join(meta)}</p>
 </article>"""
 
 
@@ -1622,8 +2112,16 @@ def example_html(example: dict) -> str:
 </article>"""
 
 
+def tactics_text(checked: dict) -> str:
+    """Whether any forbidden tactic is used, in a phrase."""
+
+    uses = checked["forbidden_tactic_uses"] + checked["repository_hits"]
+    names = "<code>sorry</code>, <code>admit</code> or <code>native_decide</code>"
+    return f"no use of {names} as a tactic" if uses == 0 else f"{num(uses)} uses of {names} as a tactic"
+
+
 def overview_main(summary: dict, examples: list[dict]) -> str:
-    corpus, lean = summary["corpus"], summary["lean"]
+    corpus, lean, verify = summary["corpus"], summary["lean"], summary["verification"]
     version = ".".join(lean["toolchain"].lstrip("v").split(".")[:2])
     findings = [entry for entry in summary["categories"] if entry["finding"]]
     cards = []
@@ -1637,24 +2135,53 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
     nonop = summary["non_operative"]
     shown_examples = [example for example in examples if "overview" in example["pages"]]
     refused = "none refused" if corpus["refused"] == 0 else f"{num(corpus['refused'])} refused"
+    proved = [entry for entry in findings if entry["evidence"].get("proved")]
+    proved_rows = sum(entry["evidence"].get("proved", 0) for entry in findings)
+    proved_names = " and ".join([", ".join(BY_KEY[entry["key"]].label.lower() for entry in proved[:-1]),
+                                 BY_KEY[proved[-1]["key"]].label.lower()])
+    checked, second = verify["crosscheck"], verify["second_reader"]
+    pooled = verify["pooled_after_fixes"]
+    first_fp = verify["samples"][0]["false_positive"]
     return f"""<section class="intro" aria-labelledby="page-title">
 <p class="eyebrow">Published XML as downloaded on {esc(date_text(corpus['date']))}</p>
 <h1 id="page-title">{esc(SITE_NAME)}</h1>
-<p class="lede">Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted instruments, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The status of every internal reference, and of every external reference whose target the corpus holds, is a claim the Lean {esc(version)} kernel checks. The other checks are mechanical.</p>
+<p class="lede">Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
 <div class="hero">
 <p class="hero-number">{num(corpus['instruments'])}</p>
 <p class="hero-label">in-force public Acts and PCO-drafted instruments: {num(corpus['acts'])} Acts and {num(corpus['secondary_legislation'])} pieces of secondary legislation, every file read, {refused}.</p>
 </div>
 <dl class="stats">
+<div class="stat"><dt>Findings</dt><dd class="stat-number">{num(summary['findings'])}</dd><dd class="stat-note">in {NUMBER_WORDS[len(findings)]} categories; many are deliberate drafting</dd></div>
 <div class="stat"><dt>Lean {esc(version)} modules</dt><dd class="stat-number">{num(lean['modules'])}</dd><dd class="stat-note">built with {num(lean['failures'])} failures</dd></div>
-<div class="stat"><dt><code>IntRef</code> claims</dt><dd class="stat-number">{num(lean['claims']['IntRef'])}</dd><dd class="stat-note">one for each internal reference, kernel-checked</dd></div>
+<div class="stat"><dt><code>IntRef</code> claims</dt><dd class="stat-number">{num(lean['claims']['IntRef'])}</dd><dd class="stat-note">one for each internal cross-reference, kernel-checked</dd></div>
 <div class="stat"><dt><code>ExtRef</code> claims</dt><dd class="stat-number">{num(lean['claims']['ExtRef'])}</dd><dd class="stat-note">external references and Act citations whose target the corpus holds, kernel-checked</dd></div>
+<div class="stat"><dt>Kernel-checked claims in all</dt><dd class="stat-number">{num(lean['claims_total'])}</dd><dd class="stat-note">with {tactics_text(checked)}, in the modules or the repository</dd></div>
+<div class="stat"><dt>Element ids indexed</dt><dd class="stat-number">{num(corpus['ids'])}</dd><dd class="stat-note">every PCO id in the {num(corpus['instruments'])} files, so a link to an id in no file is told apart</dd></div>
 </dl>
+</section>
+
+<section class="read-first" aria-labelledby="read-first-title">
+<h2 id="read-first-title">Read this first</h2>
+<ul>
+<li><strong>A finding is a structural fact about the published text, not a statement about the law.</strong> Each row says something checkable about the published XML: a link whose target id is in no file, a history note dated before its amending Act's assent, two live subsections with one number. Many rows are deliberate drafting: an amending provision names what it repealed. <a href="guide.html">How to read the findings</a> says, category by category, what is checked and how to tell a defect from deliberate drafting.</li>
+<li><strong>Two kinds of evidence.</strong> {badge('proved')} rows ({num(proved_rows)}: {esc(proved_names)}) are entries of fault lists that Lean {esc(version)} theorems state and the Lean kernel checks. {badge('mechanical')} rows ({num(summary['findings'] - proved_rows)}, among them every row of the other {NUMBER_WORDS[len(findings) - len(proved)]} categories) come from deterministic code and are not Lean claims. Each row says which it is.</li>
+<li><strong>Checked independently.</strong> Two parsers, written independently, extract {num(checked['rows'])} rows from the {num(checked['files'])} files (ids, provisions, references, history notes) and differ on {num(checked['differences'])} of them. Two seeded samples of 50 rows were read by hand in the XML. The first found {plural(first_fp, 'false positive')}, whose causes were fixed, so they are no longer in the report; each of the other {num(pooled['correct'])} rows is a true or a deliberate finding. A second reader made the same choice between a finding and a false positive for {num(second['same_decision'])} of {num(second['rows'])} rows, and gave the same verdict for {num(second['same_verdict'])} of {num(second['rows'])}.</li>
+<li><strong>Not findings.</strong> {num(unverified[0]['rows'])} external references cite an id in no in-force instrument's XML, or a web address, so the corpus cannot check them; they are counted and listed apart. Non-operative text (the end matter of conventions, signature blocks) is counted apart too, so the counts cover operative text only. <a href="guide.html#scope">What the findings do not cover</a> sets out the rest.</li>
+<li><strong>Check any row yourself.</strong> Every row links to its provision on legislation.govt.nz, to its target, to its category's guide and to the code that made it. Every row is in the <a href="data.html">downloads</a>, as CSV and JSON Lines.</li>
+</ul>
+</section>
+
+<section aria-labelledby="examples-title">
+<h2 id="examples-title">{capitalised(NUMBER_WORDS[len(shown_examples)])} examples, checked by hand</h2>
+<p class="section-lede">Each is a report row that two readers read in the published XML, and both judged a true structural finding. The links open the provision on legislation.govt.nz.</p>
+<div class="examples">
+{chr(10).join(example_html(example) for example in shown_examples)}
+</div>
 </section>
 
 <section aria-labelledby="findings-title">
 <h2 id="findings-title">Findings by category</h2>
-<p class="section-lede">{num(summary['findings'])} rows in {NUMBER_WORDS[len(findings)]} categories, counted exactly from the corpus report. Each row is a structural fact about the published text, and many are deliberate drafting: an amending provision names what it repealed. {badge('proved')} rows are entries of fault lists that Lean theorems state and the kernel checks. {badge('mechanical')} rows come from deterministic code and are not Lean claims.</p>
+<p class="section-lede">{num(summary['findings'])} rows in {NUMBER_WORDS[len(findings)]} categories, counted exactly from the corpus report. Each row is a structural fact about the published text, and many are deliberate drafting. {badge('proved')} rows are entries of fault lists that Lean theorems state and the kernel checks. {badge('mechanical')} rows come from deterministic code and are not Lean claims.</p>
 <div class="cards">
 {chr(10).join(cards)}
 </div>
@@ -1670,15 +2197,199 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
 <section aria-labelledby="nonop-title">
 <h2 id="nonop-title">Non-operative text, counted apart</h2>
 <p class="section-lede">{num(nonop['provisions'] + nonop['references'])} rows of non-operative text are counted on their own, and the counts above leave them out: {num(nonop['provisions'])} provisions in {num(nonop['instruments_with_provisions'])} instruments and {num(nonop['references'])} references, {num(nonop['instruments'])} instruments in all. They are the end matter of conventions set out in schedules, signature blocks, provisions marked as skeletons and words an amendment struck out. <a href="non-operative.html">Non-operative text</a> has its own page.</p>
+</section>"""
+
+
+def sample_sentence(entry) -> str:
+    """What the two hand-checked samples found in one category."""
+
+    if not entry or not entry["read"]:
+        return "The hand-checked samples read no row of this category."
+    false = entry["false_positive"]
+    text = (f"The two hand-checked samples read {plural(entry['read'], 'row')} of this category: "
+            f"{num(entry['true'])} true, {num(entry['deliberate'])} deliberate and {plural(false, 'false positive')}")
+    if false and not entry["false_positive_by_sample"][1]:
+        text += (" (in the first sample; the fix it led to took that row out of the report)" if false == 1 else
+                 " (in the first sample; the fixes they led to took those rows out of the report)")
+    return (text + f". The second reader gave the same verdict for {num(entry['second_reader_same_verdict'])} "
+            f"of {num(entry['second_reader_rows'])}.")
+
+
+def kinds_table(entry: dict, category: Category) -> str:
+    """A category's rows by kind, each kind linked to its rows in the explorer."""
+
+    facets = sorted(entry["facets"].items(), key=lambda item: (-item[1], item[0]))
+    if len(facets) < 2:
+        return ""
+    rows = [[f'<a href="{esc(hash_link("explorer.html", cat=category.code, facet=facet_name(category.key, value)))}">'
+             f'{esc(facet_name(category.key, value))}</a>', num(count)] for value, count in facets]
+    return table([esc(category.facet), "Rows"], rows, numeric=(1,), cls="data data-compact")
+
+
+def code_and_docs(guide: Guide) -> str:
+    """A category's code and write-ups in the repository, as links to GitHub."""
+
+    def items(pairs):
+        return "".join(f"<li>{repo_link(path)}: {esc(what)}</li>" for path, what in pairs)
+
+    return (f'<div class="guide-sources"><div><h4>The code</h4><ul>{items(guide.code)}</ul></div>'
+            f'<div><h4>Written up</h4><ul>{items(guide.docs)}</ul></div></div>')
+
+
+def inactive_html(summary: dict) -> str:
+    """The classes of the citations of repealed and expired targets, and their sample."""
+
+    info = summary["scope"]["inactive"]
+    overall, stale = info["sample"]["overall"], info["sample"]["stale"]
+    low, high = overall["wilson95"]
+    rows = [[f"({key}) {esc(info['classes'][key])}", esc(INACTIVE_CLASS_NOTES[key]), num(info["repealed"][key]),
+             num(info["expired"][key])] for key in INACTIVE_CLASS_NOTES]
+    rows.append(["All", "", num(info["repealed"]["total"]), num(info["expired"]["total"])])
+    return f"""<h4 id="classes">The words around each citation, sorted by rule</h4>
+<p>{repo_link('tools/nzlaw/inactive.py')} sorts each citation of a repealed or expired target into one of five classes by the words and headings around it. The first rule that fires decides. The classes are mechanical, a reading aid and not a finding of their own.</p>
+{table(["Class", "What the words show", "Repealed targets", "Expired targets"], rows, numeric=(2, 3), caption="Citations of repealed and expired targets, by class")}
+<p>A seeded sample of {num(overall['sampled'])} rows (seed {esc(info['sample']['seed'])}), drawn away from the instruments the rules were developed on, was read by hand: the class was right for {num(overall['correct'])} of {num(overall['sampled'])} ({overall['precision'] * 100:.0f}%, Wilson 95% interval {low * 100:.0f}–{high * 100:.0f}%), and for {num(stale['correct'])} of {num(stale['sampled'])} rows of class (a). Class (a) is where a stale reference is most likely, and it still holds deliberate citations: read each row before drawing anything from it.</p>"""
+
+
+def guide_entry(entry: dict, summary: dict, chain_checks: dict) -> str:
+    """One category of the reading guide."""
+
+    category, guide = BY_KEY[entry["key"]], GUIDE[entry["key"]]
+    badges = " ".join(badge(key, entry["evidence"][key]) for key in ("proved", "mechanical")
+                      if entry["evidence"].get(key))
+    flag = "" if category.finding else '<p class="not-finding">Not findings</p>\n'
+    extra = ""
+    if entry["key"] in ("repealed_provision_refs", "expired_provision_refs"):
+        extra = ('<p>The words around these citations are sorted by rule into five classes: see '
+                 '<a href="#classes">the classes</a>, below the references to expired provisions.</p>'
+                 if entry["key"] == "repealed_provision_refs" else inactive_html(summary))
+    if entry["key"] == "amendment_chain_findings":
+        versions = chain_checks["checks"]["versions"]
+        extra = (f"<p>Of the {num(versions['after_version_date'])} notes dated after their version's as-at date, "
+                 f"{num(versions['after_version_date_editorial'])} record an editorial change. The "
+                 '<a href="amendment-chains.html">amendment chains</a> page sets out every check.</p>')
+    if entry["key"] == "te_reo_parity":
+        extra = '<p>The <a href="te-reo.html">te reo Māori parity</a> page lists every finding by instrument.</p>'
+    sample = (f"<p>{sample_sentence(summary['samples_by_category'][entry['key']])}</p>" if category.finding else "")
+    return f"""<section class="guide-entry" id="guide-{category.code}" aria-labelledby="guide-{category.code}-title">
+<h3 id="guide-{category.code}-title">{esc(category.label)} <span class="guide-count">{num(entry['rows'])}</span></h3>
+{flag}<p class="badges">{badges}</p>
+<p class="card-text">{esc(category.summary)}</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>{esc(guide.checked)}</dd>
+<dt>{'When a row is worth a look' if category.finding else 'Why these are not findings'}</dt><dd>{esc(guide.defect)}</dd>
+<dt>{'When it is deliberate' if category.finding else 'What most of them cite'}</dt><dd>{esc(guide.deliberate)}</dd>
+</dl>
+{sample}
+{kinds_table(entry, category)}
+{extra}
+{code_and_docs(guide)}
+<p class="card-links"><a href="explorer.html#cat={category.code}">The {num(entry['rows'])} rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>"""
+
+
+def guide_main(summary: dict, chain_checks: dict) -> str:
+    lean, verify, scope = summary["lean"], summary["verification"], summary["scope"]
+    version = ".".join(lean["toolchain"].lstrip("v").split(".")[:2])
+    findings = [entry for entry in summary["categories"] if entry["finding"]]
+    unverified = next(entry for entry in summary["categories"] if not entry["finding"])
+    proved = [entry for entry in findings if entry["evidence"].get("proved")]
+    second, pooled = verify["second_reader"], verify["pooled_after_fixes"]
+    samples = verify["samples"]
+    toc = "".join(f'<li><a href="#guide-{entry["code"]}">{esc(entry["label"])}</a></li>' for entry in findings)
+    sample_rows = []
+    for entry in findings:
+        counts = summary["samples_by_category"][entry["key"]]
+        sample_rows.append([f'<a href="#guide-{entry["code"]}">{esc(entry["label"])}</a>', num(entry["rows"]),
+                            num(counts["read"]), num(counts["true"]), num(counts["deliberate"]),
+                            num(counts["false_positive"]),
+                            f"{num(counts['second_reader_same_verdict'])} of {num(counts['second_reader_rows'])}"])
+    for kind, counts in summary["samples_other_types"].items():
+        sample_rows.append([esc(capitalised(UNSHOWN_SAMPLE_TYPES[kind])) + " (a list of the report this site does "
+                            "not show)", "", num(counts["read"]), num(counts["true"]), num(counts["deliberate"]),
+                            num(counts["false_positive"]),
+                            f"{num(counts['second_reader_same_verdict'])} of {num(counts['second_reader_rows'])}"])
+    lean_items = "".join(f"<li>{repo_link(path)}: {esc(what)}</li>" for path, what in LEAN_CODE)
+    u, arbor, nonop = scope["unverified"], scope["arbor"], summary["non_operative"]
+    status = ", ".join(f"{esc(name.replace('_', ' '))} {num(count)}"
+                       for name, count in sorted(u["named_status"].items(), key=lambda item: -item[1]))
+    places = arbor["places"]
+    added = [f"{num(count)} {esc(ARBOR_NAMES[key][0] if count == 1 else ARBOR_NAMES[key][1])}"
+             for key, count in arbor["if_read"].items() if count]
+    added_text = ", ".join(added[:-1]) + " and " + added[-1] if len(added) > 1 else "".join(added)
+    manifest = scope["inactive"]["manifest"]
+    outside = chain_checks["notes_outside_provisions"]
+    blocks = [f"{esc(BLOCK_PLURALS[block])} ({num(nonop['provisions_by_block'][block])})"
+              for block in BLOCK_ORDER if nonop["provisions_by_block"].get(block)]
+    blocks_text = ", ".join(blocks[:-1]) + " and " + blocks[-1] if len(blocks) > 1 else "".join(blocks)
+    docs = "".join(f"<li>{repo_link(path)}: {esc(what)}</li>" for path, what in DOC_LINKS.items())
+    return f"""<h1>How to read the findings</h1>
+<p class="lede">What each category checks in the published XML, how to tell a row worth a drafter's attention from deliberate drafting, what the hand-checked samples found, and what the checks leave out. A finding is a structural fact about the published text and its markup. It is never a statement of what the law means or how it applies, and many findings are deliberate drafting.</p>
+<nav class="toc" aria-label="On this page"><ul>
+<li><a href="#tiers">Proved and mechanical</a></li><li><a href="#reading">Reading a row</a></li>
+<li><a href="#samples">What the samples found</a></li><li><a href="#categories">The categories</a></li>
+<li><a href="#scope">What the findings do not cover</a></li><li><a href="#sources">Code and documents</a></li>
+</ul></nav>
+
+<h2 id="tiers">Two kinds of evidence</h2>
+<div class="tiers">
+<div class="tier"><h3>{badge('proved')} The Lean kernel</h3>
+<p>Each instrument becomes Lean {esc(version)} modules: its reference targets as data, and a check module whose theorems state the status of every internal reference (an <code>IntRef</code> claim), of every external reference or Act citation whose target the corpus holds (an <code>ExtRef</code> claim), and the instrument's lists of dangling references and of references to repealed or expired provisions. The kernel recomputes every status from the data when the module is built: {num(lean['claims']['IntRef'])} <code>IntRef</code> and {num(lean['claims']['ExtRef'])} <code>ExtRef</code> claims in {num(lean['modules'])} modules, with {tactics_text(verify['crosscheck'])}. A proved row is an entry of one of those lists ({esc(', '.join(BY_KEY[entry['key']].label.lower() for entry in proved))}), and it names its theorem.</p>
+<p>What the kernel does not prove: that the parser read the XML correctly, extracted every reference or chose the right target instrument, or that the corpus is complete. Those are checked another way: by a second, independently written parser, by recounts and by reading rows by hand (<a href="methodology.html#readers">independent checks</a>).</p>
+<ul>{lean_items}</ul></div>
+<div class="tier"><h3>{badge('mechanical')} Deterministic code</h3>
+<p>The other checks are deterministic Python code, run over the same parsed text: type mismatches, duplicate labels, amendment chains, amendment links, defined-term links, te reo Māori parity and references below section level. Their rows are reproducible and tested, and they are not Lean claims. Each category below names the file whose code makes its rows.</p></div>
+</div>
+
+<h2 id="reading">Reading a row</h2>
+<dl class="guide-points">
+<dt>Instrument and where</dt><dd>The instrument, and where in it the row is: a provision path such as 89(3)(c), or the checker's locator for other places (schedule items, forms, enacting words). The link opens legislation.govt.nz at the nearest element with an id, which may be the section rather than its paragraph.</dd>
+<dt>Finding</dt><dd>The category, the row's kind within it, and the checker's reason.</dd>
+<dt>Link text or note</dt><dd>The words of the link, or the text of the history note, as published.</dd>
+<dt>Target</dt><dd>The id the link points at, the instrument that holds it, and that element's kind and status. A target in no corpus file has no instrument.</dd>
+<dt>Evidence</dt><dd>Proved or mechanical, as above.</dd>
+<dt>How it is checked, and the code</dt><dd>This guide's entry for the category, and the file of the repository on GitHub whose code makes the row.</dd>
+</dl>
+<p>To check a row: open the provision on legislation.govt.nz, find the words, and follow the link the published text gives. Compare where it lands with what the words say, and read the target's own history note. The status of a provision (repealed, expired, in force) is the status the PCO's XML gives it on {esc(date_text(summary['corpus']['date']))}.</p>
+
+<h2 id="samples">What the samples found</h2>
+<p>Two seeded, stratified samples of 50 report rows each (seeds {esc(samples[0]['seed'])} and {esc(samples[1]['seed'])}) were read by hand in the XML. Each row was judged <strong>true</strong> (the structural fact holds and is worth a look), <strong>deliberate</strong> (the fact holds and is expected drafting, such as an amending provision naming what it repealed) or a <strong>false positive</strong> (the fact does not hold). The first sample found {plural(samples[0]['false_positive'], 'false positive')}; their causes were fixed and the rows left the report, and the second sample, drawn after the fixes, found {plural(samples[1]['false_positive'], 'false positive')}: {num(pooled['correct'])} of {num(pooled['of'])} rows true or deliberate after the fixes. A second reader made the same choice between a finding and a false positive for {num(second['same_decision'])} of {num(second['rows'])} rows, and gave the same verdict for {num(second['same_verdict'])} of {num(second['rows'])}.</p>
+{table(["Category", "Rows in the report", "Read", "True", "Deliberate", "False positive", "Second reader, same verdict"], sample_rows, numeric=(1, 2, 3, 4, 5, 6), caption="The two samples' rows by category (the first reader's verdicts)")}
+<p class="small">A sample holds a few rows of each category, so a category's own figures show what kinds of row it holds, not a rate. The samples are written up in {repo_link('docs/FINDINGS-SAMPLE.md')} and {repo_link('docs/astra/SECOND-READER.md')}.</p>
+
+<h2 id="categories">The categories</h2>
+<nav class="toc" aria-label="Categories"><ul>{toc}<li><a href="#guide-{unverified['code']}">{esc(unverified['label'])}</a></li></ul></nav>
+{chr(10).join(guide_entry(entry, summary, chain_checks) for entry in findings)}
+
+<h2 id="scope">What the findings do not cover</h2>
+<p>The checks read the operative text of the in-force XML. Four things are counted apart from the findings, or not read at all, and the site says so rather than leave them out silently.</p>
+{guide_entry(unverified, summary, chain_checks)}
+<section class="guide-entry" aria-labelledby="scope-unverified-title">
+<h3 id="scope-unverified-title">What the unverified references cite</h3>
+<p>{num(u['nowhere'])} cite an id in no corpus file ({num(u['distinct_ids_nowhere'])} distinct ids), and {num(u['web_addresses'])} are web addresses. For {num(u['named'])} of the {num(u['nowhere'])}, the cited work can be named (by the text of an Act citation, by the Act named in the words after the link, or by a history note's link), and the PCO's manifest gives its status: {status}. The repealed and revoked ones ({num(manifest['total'])}) are sorted into the classes above: (a) {num(manifest['a'])}, (b) {num(manifest['b'])}, (c) {num(manifest['c'])}, (d) {num(manifest['d'])}, (e) {num(manifest['e'])}. The other {num(u['not_named'])} cannot be named that way, so the status of what they cite is unknown ({repo_link('docs/INACTIVE-REFS.md')}).</p>
+</section>
+<section class="guide-entry" id="scope-non-operative" aria-labelledby="scope-non-operative-title">
+<h3 id="scope-non-operative-title">Non-operative text</h3>
+<p>{num(nonop['provisions'])} provisions in {num(nonop['instruments_with_provisions'])} instruments, and {num(nonop['references'])} references, are not the instrument's own operative text. The provisions are {blocks_text}. The checker does not read them as host text, so no count of findings includes them. They are counted and listed on <a href="non-operative.html">their own page</a>.</p>
+</section>
+<section class="guide-entry" id="scope-arbortext" aria-labelledby="scope-arbortext-title">
+<h3 id="scope-arbortext-title">Arbortext links</h3>
+<p>Some instruments, most of them amending instruments, record their cross-references only as links of the Arbortext link manager (<code>atidlm:link</code>), with no reference element. No check reads these {num(arbor['host_links'])} links in {num(arbor['instruments_with_host_links'])} instruments, so none of them is a finding or in any count here. In the {num(arbor['instruments_with_links_only'])} instruments whose only host cross-references are such links, the {num(arbor['links_in_those_instruments'])} links point at a live element ({num(places.get('live', 0))}), at a repealed or expired one ({num(places.get('repealed or expired', 0))}), at an id in no corpus file ({num(places.get('nowhere', 0))}) or elsewhere ({num(places.get('other', 0))}: a history note, a defined term or text outside host text). Read as references under the report's rules, they would add {added_text}, the last citing {num(arbor['distinct_unverified_ids'])} distinct ids. A hand-checked sample should come before any of that is counted; what reading them would take is in {repo_link('docs/ARBOR-LINKS.md')}.</p>
+</section>
+<section class="guide-entry" id="scope-notes" aria-labelledby="scope-notes-title">
+<h3 id="scope-notes-title">History notes outside provisions, and other limits</h3>
+<p>The amendment-chain checks read the {num(outside['on_provisions'])} history notes on host provisions. The other {num(outside['outside_provisions'])} of the {num(outside['history_notes'])} notes, on Parts, schedules, forms and front matter, are not read.</p>
+<ul>
+<li>Meaning is never compared, in English or in Māori. A te reo Māori parity finding is about structure.</li>
+<li>The corpus is the in-force public Acts and PCO-drafted secondary legislation as published on {esc(date_text(summary['corpus']['date']))}. Works that are not in force, and instruments drafted by agencies rather than the PCO, are not in it, so a reference to them cannot be checked.</li>
+<li>The links to legislation.govt.nz were made from the PCO's metadata and the published ids, not visited.</li>
+<li>Only the sampled rows were read by hand. The others are as the checks report them.</li>
+</ul>
 </section>
 
-<section aria-labelledby="examples-title">
-<h2 id="examples-title">{capitalised(NUMBER_WORDS[len(shown_examples)])} examples, checked by hand</h2>
-<p class="section-lede">Each is a report row that two readers read in the published XML, and both judged a true structural finding. The links open the provision on legislation.govt.nz.</p>
-<div class="examples">
-{chr(10).join(example_html(example) for example in shown_examples)}
-</div>
-</section>"""
+<h2 id="sources">Code and documents</h2>
+<p>Everything the site states comes from files of the {gh_link(REPO_URL, 'lean-nz-law repository')}: the checks, the Lean library, the committed results and these write-ups.</p>
+<ul class="doc-links">{docs}</ul>"""
 
 
 def explorer_markup(fixed: str = "") -> str:
@@ -1719,7 +2430,7 @@ def explorer_main(summary: dict) -> str:
     unverified = next(entry for entry in summary["categories"] if not entry["finding"])
     return f"""<h1>Explorer</h1>
 <p class="lede">Every row of the corpus report: {num(summary['findings'])} findings in {NUMBER_WORDS[sum(1 for entry in summary['categories'] if entry['finding'])]} categories, and {num(unverified['rows'])} external references the corpus cannot check, which are not findings. Filter and search the rows, and open each provision on legislation.govt.nz.</p>
-<p class="help">“Where” is the provision path, as 89(3)(c), or the checker's locator for other places (schedule items, forms, enacting words). Its link goes to the nearest element with an id. Rows in non-operative text are not here; they are on <a href="non-operative.html">their own page</a>.</p>
+<p class="help">“Where” is the provision path, as 89(3)(c), or the checker's locator for other places (schedule items, forms, enacting words). Its link goes to the nearest element with an id. Each row links to its category's entry in <a href="guide.html">How to read the findings</a>, which says what is checked and when a row is deliberate drafting, and to the code that made it, on GitHub. Rows in non-operative text are not here; they are on <a href="non-operative.html">their own page</a>.</p>
 {explorer_markup()}"""
 
 
@@ -1937,11 +2648,12 @@ def methodology_main(summary: dict, info: dict) -> str:
     forged = verify["forged_claims"]
     outside = corpus["works_listed"] - corpus["works_with_xml"]
     return f"""<h1>Methodology</h1>
-<p class="lede">How the findings are made, what the Lean kernel proves and what it does not, how the findings were checked, and how to rebuild this site from the repository.</p>
+<p class="lede">How the findings are made, what the Lean kernel proves and what it does not, how the findings were checked, and how to rebuild this site from the repository. <a href="guide.html">How to read the findings</a> takes the categories one by one.</p>
 <nav class="toc" aria-label="On this page"><ul>
 <li><a href="#source">The source</a></li><li><a href="#evidence">Proved and mechanical</a></li>
 <li><a href="#readers">Independent checks</a></li><li><a href="#samples">Hand-checked samples</a></li>
 <li><a href="#mutation">Mutation tests</a></li><li><a href="#limits">Limits</a></li><li><a href="#reproduce">Reproduce</a></li>
+<li><a href="#verify">Check it yourself</a></li>
 </ul></nav>
 
 <h2 id="source">The source</h2>
@@ -1955,6 +2667,7 @@ def methodology_main(summary: dict, info: dict) -> str:
 <li>{badge('mechanical')} A row from deterministic Python code, not a Lean claim: duplicate labels, type mismatches, references below section level, defined-term links, amendment links, amendment chains and te reo parity.</li>
 </ul>
 <p>The kernel does not prove that the parser chose the right instrument, extracted every reference or read the XML correctly, or that the corpus is complete. Those are checked in other ways, below.</p>
+<p>The Lean side is in the repository: {repo_link('NzLaw/Basic.lean')} holds the types, the lookup and the checks the kernel runs; {repo_link('tools/nzlaw/generate.py')} writes each instrument's modules; {repo_link('Gen/Check/DlmSynHost.lean')} is a generated check module, on synthetic text, that <code>lake build</code> checks. The {num(lean['modules'])} corpus modules are generated from the corpus and not committed; {repo_link('docs/CORPUS-RUNNER.md')} says how they are made and checked. What each row's evidence label means is in {repo_link('docs/EVIDENCE-LABELS.md')}.</p>
 
 <h2 id="readers">Independent checks</h2>
 <h3>Two parsers</h3>
@@ -2002,7 +2715,19 @@ python3 tools/build_site.py extract --report R/report.json --index W/ids.json.gz
 # 4. Build the site into site/ (not committed), and test it
 python3 tools/build_site.py
 python3 -m unittest tests.test_build_site</code></pre>
-<p>Step 4 needs only the repository. The same commit gives the same bytes.</p>"""
+<p>Step 4 needs only the repository. The same commit gives the same bytes.</p>
+
+<h2 id="verify">Check it yourself</h2>
+<p>Everything here can be checked from a clone of the {gh_link(REPO_URL, 'repository')}, with Python 3 and the Lean toolchain the repository names (<code>lean-toolchain</code>, {esc(lean['toolchain'])}). None of these steps needs an account or a key, or makes a request to legislation.govt.nz.</p>
+<pre><code># The Lean library and its synthetic check modules, checked by the kernel
+lake build
+
+# Every test of the parser, the checks, the report and this site
+python3 -m unittest discover -s tests
+
+# This site, from the committed results
+python3 tools/build_site.py</code></pre>
+<p>To check a single finding, open its row in the <a href="explorer.html">explorer</a>, follow the link to the provision on legislation.govt.nz and read it there. Its category's entry in <a href="guide.html">How to read the findings</a> says what was checked, and the row links to the code that made it. The committed results the site is built from are in {gh_link(repo_url('results/corpus/report-summary.json'), '<code>results/corpus/</code>')}; the {repo_link('README.md', 'README')} explains the rest.</p>"""
 
 
 def data_main(summary: dict, downloads: list[dict]) -> str:
@@ -2021,8 +2746,41 @@ def data_main(summary: dict, downloads: list[dict]) -> str:
 <h2>Counts</h2>
 {table(["Category", "Rows", "Proved", "Mechanical", "At live sites", "Instruments"], summary_rows, numeric=(1, 2, 3, 4, 5))}
 <h2>Row fields</h2>
-<p>Findings and unverified references have these fields; the non-operative rows have most of them. <code>link</code> and <code>target_link</code> are pages on legislation.govt.nz made from the PCO's metadata, with the element's id as the fragment. A target link is the page alone where the corpus holds the work a history note names but none of its elements has the target id. They were not checked against the live site.</p>
-{table(["Field", "What it holds"], fields)}"""
+<p>Findings and unverified references have these fields; the non-operative rows have most of them. <code>link</code> and <code>target_link</code> are pages on legislation.govt.nz made from the PCO's metadata, with the element's id as the fragment. A target link is the page alone where the corpus holds the work a history note names but none of its elements has the target id. They were not checked against the live site. <code>guide</code> is the row's category in <a href="guide.html">How to read the findings</a>, at the site's published address, and <code>checked_by</code> is a file of the {gh_link(REPO_URL, 'repository')} on GitHub.</p>
+{table(["Field", "What it holds"], fields)}
+<h2>Where the counts come from</h2>
+<p>Every count on this site is checked, when the site is built, against the committed results in the repository: {repo_link('results/corpus/report-summary.json')} (the corpus report's counts), {repo_link('results/corpus/lean-build-summary.json')} (the Lean build) and the explorer's data in <code>results/corpus/explorer/</code>, with the reviews in <code>results/review/</code> and <code>results/astra/</code>. The build stops if any differs. <code>summary.json</code> above holds every count the pages show.</p>"""
+
+
+def page_descriptions(summary: dict) -> dict:
+    """Each page's description, for search results and a link's preview."""
+
+    corpus, lean = summary["corpus"], summary["lean"]
+    version = ".".join(lean["toolchain"].lstrip("v").split(".")[:2])
+    findings = sum(1 for entry in summary["categories"] if entry["finding"])
+    chains = next(entry for entry in summary["categories"] if entry["key"] == "amendment_chain_findings")
+    nonop = summary["non_operative"]
+    lead = (f"Structural checks of the published XML of {num(corpus['instruments'])} in-force New Zealand Acts and "
+            "PCO-drafted secondary legislation")
+    return {
+        "index.html": (f"{lead}: {num(summary['findings'])} findings in {NUMBER_WORDS[findings]} categories, "
+                       f"{num(lean['claims_total'])} claims checked by the Lean {version} kernel. Not legal advice. "
+                       "Not an official version."),
+        "guide.html": ("How to read the findings: what each category checks, when a row is deliberate drafting, what "
+                       "the hand-checked samples found, and what the checks leave out."),
+        "explorer.html": (f"Search and filter all {num(summary['findings'] + summary['not_findings'])} rows of the "
+                          "corpus report, each linked to its provision on legislation.govt.nz."),
+        "te-reo.html": (f"Te reo Māori parity: the structure of {num(summary['te_reo']['pairs'])} paired Māori and "
+                        f"English texts in {num(summary['te_reo']['instruments'])} instruments compared. Meaning is "
+                        "never compared."),
+        "amendment-chains.html": (f"Amendment-chain consistency: {num(corpus['history_notes_read'])} history notes "
+                                  f"checked against dates and the text, {num(chains['rows'])} findings."),
+        "non-operative.html": (f"Non-operative text, counted apart: {num(nonop['provisions'])} provisions and "
+                               f"{num(nonop['references'])} references in {num(nonop['instruments'])} instruments."),
+        "methodology.html": (f"How the findings are made and checked: {num(lean['modules'])} Lean {version} modules, two "
+                             "independent parsers, hand-checked samples, mutation tests, and how to reproduce it."),
+        "data.html": ("Every row and count as CSV and JSON Lines, with the fields explained and each file's sha256."),
+    }
 
 
 # ----------------------------------------------------------------- build
@@ -2064,8 +2822,11 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
     clear_site(out)
     for name in ("site.css", "explorer.js"):
         shutil.copyfile(ASSETS / name, out / "assets" / name)
+    # GitHub Pages runs Jekyll on a folder unless it holds .nojekyll; the site
+    # is plain files, served as they are.
+    (out / ".nojekyll").write_bytes(b"")
     info = {"commit": commit, "report_commit": summary["build"]["report_commit"] or "unknown",
-            "report_sha256": summary["build"]["report_sha256"]}
+            "report_sha256": summary["build"]["report_sha256"], "scope": scope_sentence(summary)}
 
     findings = [rec for rec in records if rec["is_finding"]]
     unverified = [rec for rec in records if not rec["is_finding"]]
@@ -2103,6 +2864,7 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
     data_scripts = ("data/explorer-data.js", "assets/explorer.js")
     pages = {
         "index.html": ("Overview", overview_main(summary, examples), ()),
+        "guide.html": ("How to read the findings", guide_main(summary, chain_checks), ()),
         "explorer.html": ("Explorer", explorer_main(summary), data_scripts),
         "te-reo.html": ("Te reo Māori parity", tereo_main(summary, records, inputs.tereo, examples, by_work), ()),
         "amendment-chains.html": ("Amendment chains", chains_main(summary, chain_checks, examples), data_scripts),
@@ -2110,8 +2872,9 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
         "methodology.html": ("Methodology", methodology_main(summary, info), ()),
         "data.html": ("Data", data_main(summary, downloads), ()),
     }
+    descriptions = page_descriptions(summary)
     for page, (title, main, scripts) in pages.items():
-        (out / page).write_text(shell(page, title, main, info, scripts), encoding="utf-8")
+        (out / page).write_text(shell(page, title, main, info, scripts, descriptions[page]), encoding="utf-8")
     print(f"site written to {out}: {len(pages)} pages, {len(records)} rows "
           f"({len(findings)} findings, {len(unverified)} not findings), {len(nonop)} non-operative rows; "
           f"commit {commit}")

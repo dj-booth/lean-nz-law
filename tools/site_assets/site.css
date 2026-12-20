@@ -1,6 +1,6 @@
 /* Structural checks of published text. Not legal advice. Not an official version.
-   Style sheet of the private static explorer (tools/build_site.py). No web fonts,
-   no images, nothing loaded from another server. */
+   Style sheet of the static explorer (tools/build_site.py). No web fonts, no
+   images, nothing loaded from another server. */
 
 :root {
   color-scheme: light;
@@ -63,7 +63,7 @@ a.ext::after { content: "\2197"; content: "\2197" / ""; display: inline-block; m
 .banner .wrap { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 .banner p { margin: 0.1rem 0; }
 .banner-lead { font-weight: 650; color: var(--ink); font-size: 0.875rem; }
-.banner-preview { font-style: italic; }
+.banner-scope { max-width: 62rem; }
 
 /* Masthead */
 .masthead { border-bottom: 1px solid var(--rule); background: var(--paper); }
@@ -116,6 +116,7 @@ pre code { background: none; padding: 0; overflow-wrap: normal; }
 .card .badges { margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .card-text { font-size: 0.96875rem; margin: 0 0 0.6rem; }
 .card-extra { font-family: var(--sans); font-size: 0.875rem; font-weight: 600; margin: 0 0 0.5rem; color: var(--ink-soft); }
+.card-links { font-family: var(--sans); font-size: 0.875rem; margin: 0 0 0.6rem; }
 .card-meta { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin: auto 0 0; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
 .card-muted { background: transparent; border-style: dashed; border-color: var(--rule-strong); }
 .not-finding { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet-ink); margin: 0 0 0.2rem; }
@@ -187,6 +188,29 @@ button[disabled] { border-color: var(--rule-strong); color: var(--muted); cursor
 .pager button { min-width: 2.4rem; }
 .pager button[aria-current="page"] { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .pager .gap { padding: 0 0.25rem; color: var(--muted); }
+
+.cell-links { display: block; margin-top: 0.4rem; font-family: var(--sans); font-size: 0.75rem; }
+.cell-links a { display: block; margin: 0.1rem 0; }
+
+/* Read this first, and the reading guide */
+.read-first { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 6px; padding: 0.25rem 1.25rem 0.5rem; margin: 1.5rem 0; }
+.read-first h2 { border-top: 0; margin-top: 0.75rem; padding-top: 0; }
+.read-first ul { max-width: 52rem; padding-left: 1.1rem; }
+.read-first li { margin: 0.6rem 0; }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1rem 1.5rem; }
+.tier { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 0.25rem 1.15rem 0.75rem; }
+.tier h3 { display: flex; align-items: center; gap: 0.5rem; }
+.guide-entry { border-top: 3px solid var(--accent); margin: 2rem 0 0; padding-top: 0.25rem; }
+.guide-entry h3 { font-size: 1.3rem; margin-top: 0.75rem; }
+.guide-count { font-family: var(--sans); font-weight: 600; font-size: 1rem; color: var(--muted); margin-left: 0.35rem; }
+.guide-points { max-width: var(--measure); }
+.guide-points dt { font-family: var(--sans); font-size: 0.875rem; font-weight: 650; color: var(--ink-soft); margin-top: 0.85rem; }
+.guide-points dd { margin: 0.2rem 0 0; }
+.guide-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 1.5rem; font-size: 0.9375rem; }
+.guide-sources h4, .tier h4 { font-family: var(--sans); font-size: 0.8125rem; font-weight: 650; color: var(--muted); margin: 0.75rem 0 0.25rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.guide-sources ul, .doc-links { padding-left: 1.1rem; margin-top: 0.25rem; }
+.guide-sources li, .doc-links li { margin: 0.25rem 0; }
+h4 { font-family: var(--sans); font-size: 1rem; margin: 1.25rem 0 0.4rem; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule); background: var(--band); font-family: var(--sans); font-size: 0.8125rem; color: var(--ink-soft); }
