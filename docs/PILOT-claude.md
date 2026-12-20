@@ -6682,3 +6682,91 @@ On the tree of the commit that adds this section:
   the pull request's body on GitHub was not updated.
 
 These are structural checks, not legal advice.
+
+## Queue 15: the public launch, prepared and stopped
+
+The brief asked for five steps. Steps 1 to 4 are done. Step 5, publishing,
+was not done.
+
+- **Step 1, the explorer made ready to publish (2c1fc79).**
+  - Metadata and files:
+    - the `noindex` tag is gone;
+    - every page has a title, description, canonical address, and Open
+      Graph and Twitter tags;
+    - `.nojekyll` is written;
+    - links stay relative.
+  - A banner and a footer carry the notices, the scope and the snapshot
+    date.
+  - A new guide page (`guide.html`, making 8 pages) is written for lawyers,
+    drafters and legislators. It covers the two kinds of evidence, how to
+    read a row, the samples, each category with its code and documents,
+    and the scope.
+  - Every row and category links to its guide entry and to its code on
+    GitHub.
+  - The overview shows nine curated examples before the category cards.
+  - `docs/EXPLORER.md` describes it all.
+- **Step 2, the README (86bf61a).** It now opens with the explorer's
+  address. Then come:
+  - the scope and the headline numbers;
+  - the two kinds of evidence, and how the findings were checked;
+  - the notices, a document index and how to check the work yourself.
+
+  A new test checks that the README and `docs/PR-DESCRIPTION.md` state the
+  site's numbers.
+- **Step 3, the checks.** These are listed below.
+- **Step 4, the pre-public audit (d2ef7f6, 7ea651c;
+  `docs/PRE-PUBLIC-AUDIT.md`).** `docs/review/public_audit.py` read the
+  tracked files, all 2,369 blobs on the four branches, every commit message
+  and the built site. It prints counts and file names only.
+  - It found no credential, no phone number and no email address other
+    than the noreply attribution, in any file or any version.
+  - No downloaded corpus file was ever committed. The 12 XML files are
+    fixtures and one pruned 46 kB excerpt.
+  - This branch's files now write local paths as placeholders.
+  - Every commit made on this Mac stores a machine-local author and
+    committer address. Only rewriting the history removes it, which is the
+    brief's stop case.
+- **Step 5, publishing: not done.** There was no merge, no `gh-pages`
+  push, no change of visibility, no Pages setting and no request to
+  github.io. There are three reasons:
+  - the standing rules of these runs keep the repository private and the
+    work on the `claude/` branch, with no merges;
+  - the audit's finding is the case the brief said to stop on;
+  - a change of visibility cannot be taken back.
+
+  The owner's commands are in `docs/EXPLORER.md`, "Publishing (not done
+  here)". The choices about the address are in the audit note.
+
+Queue 15's final checks, on the tree of 4848e66:
+
+- `python3 -m unittest discover -s tests`: `Ran 693 tests`, `OK`, none
+  skipped (38.8 s, peak 0.73 GiB). That is 690 plus this queue's 3.
+  `tests/test_wording.py` also passes on its own (5 tests).
+- `lake clean && lake build`: `Build completed successfully (12 jobs).`
+  (1.2 s, peak 0.33 GiB). Queue 15 changed no Lean file and no generator.
+- No `sorry`, `native_decide`, `admit` or `decide +native` in the
+  repository's 10 Lean files.
+- Queue 15 changed 31 paths. The only one on Astra's `OWNED.txt` is
+  `README.md`, which the brief asked this run to edit. It added two files,
+  `docs/PRE-PUBLIC-AUDIT.md` and `docs/review/public_audit.py`, and no XML
+  file or archive.
+- `site/` was rebuilt at 7ea651c; the site's inputs last changed in
+  2c1fc79. The build has 8 pages, 30,298 rows (16,690 findings and 13,608
+  that are not findings) and 3,173 non-operative rows. Its own checks of
+  what it writes found nothing.
+- A separate static check of `site/` found:
+  - 21 files, including `.nojekyll`;
+  - no `noindex` or robots tag;
+  - no broken relative link or anchor;
+  - valid CSV, JSON Lines and JSON;
+  - an explorer payload of 30,298 rows, each with 15 values.
+
+  The explorer script was not run. `node --check` needs approval too, so
+  no JavaScript engine parsed it either.
+- A rerun of the audit at 7ea651c matched the note, apart from the two
+  new commits and their blobs.
+- No request went to legislation.govt.nz. `gh pr edit` is not available,
+  so the pull request's body on GitHub was not updated.
+  `docs/PR-DESCRIPTION.md` has the text.
+
+These are structural checks, not legal advice.
