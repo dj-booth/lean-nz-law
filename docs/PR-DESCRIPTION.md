@@ -73,6 +73,35 @@ Queue 14's final checks:
 - `tests/test_wording.py` passes.
 - No `sorry`, `native_decide`, `admit` or `decide +native` in the repository's 10 Lean files.
 
+Queue 15:
+- **Ready to publish** (2c1fc79 and 86bf61a; `docs/EXPLORER.md`):
+  - The explorer no longer carries `noindex`. It gains:
+    - a title, description, canonical address and Open Graph and Twitter tags on every page;
+    - a `.nojekyll` file;
+    - a banner and footer with the notices, the scope and the snapshot date;
+    - links from every row and category to the guide and to the code on GitHub.
+  - A new guide page for lawyers, drafters and legislators covers how to read a row, the two kinds of evidence, and each category with its samples, its code and its documents.
+  - The README now leads with the explorer's address and the scope. It then gives the headline numbers, the two kinds of evidence, how the findings were checked, the notices, a document index and how to check the work yourself. A test checks that the README and this description state the site's numbers.
+- **The pre-public audit** (d2ef7f6 and 7ea651c; `docs/PRE-PUBLIC-AUDIT.md`):
+  - It found no credential, no phone number and no email address other than the noreply attribution, in any file or any version on any branch.
+  - No downloaded corpus file was ever committed.
+  - This branch's notes and scripts now write local paths as placeholders.
+  - It stops publishing: every commit made on this Mac stores a machine-local author and committer address, which only a history rewrite removes (open item 10).
+
+Queue 15's final checks, at 7ea651c:
+- `python3 -m unittest discover -s tests`: `Ran 693 tests`, `OK`, none skipped.
+- `tests/test_wording.py` passes (5 tests).
+- `lake build`: `Build completed successfully (12 jobs).`
+- `python3 tools/build_site.py`: 8 pages, 30,298 rows (16,690 findings and 13,608 that are not findings), 3,173 non-operative rows. The build's own checks of what it writes found nothing.
+- A separate static check of the built site found:
+  - 21 files, including `.nojekyll`;
+  - no `noindex` or robots tag;
+  - no broken relative link or anchor, and no root-absolute link;
+  - every CSV rectangular, and every JSON Lines row and JSON file valid, with the row counts above;
+  - an explorer payload that parses as JSON, with 30,298 rows of 15 values each;
+  - outside links only to legislation.govt.nz, github.com and the site's own address.
+- The explorer script was not run, or parsed, by a JavaScript engine: the unattended run cannot start Node. The tests check it statically.
+
 ## Where to look
 
 - `docs/BACKLOG-claude.md`: every backlog item with its commits; section B12 has the final checks, before and after counts, the mutation tables, what is verified and what is not, and the open questions.
@@ -80,6 +109,7 @@ Queue 14's final checks:
 - `docs/astra/B12-CROSSCHECK.md` and `docs/astra/SECOND-READER.md`: Astra's cross-check of `d8a75be` and its second reading of the samples. `docs/astra/EXTRACT-V3-AND-SITE-CHECK.md`: Astra 13's check of extract version 3, the explorer and the Arbortext memo.
 - `docs/EXPLORER.md`: the static explorer of the corpus findings, ready to publish at <https://dj-booth.github.io/lean-nz-law/> since queue 15 but not published; build it and open it locally. This branch's tests of it are static. Astra 13 ran the queue 11 script in Node. The changes of queues 14 and 15 to the script have not been run, so open the site in a browser before relying on it. The section "Publishing (not done here)" has the commands for the owner.
 - `docs/PILOT-claude.md`, `docs/EVIDENCE-LABELS.md`, `docs/INACTIVE-REFS.md`, `docs/CHAIN-MUTATIONS.md`, `docs/FINDINGS-SAMPLE.md`, `docs/REPORT-POLISH.md`, `docs/PRIOR-ART-djcopp.md`, `docs/EXTRACT-FORMAT.md`, `docs/ARBOR-LINKS.md`, `docs/DESIGN.md`.
+- `docs/PRE-PUBLIC-AUDIT.md`: the privacy, secret and hygiene audit before publishing, with what blocks it.
 - `results/corpus/`: committed summaries of the corpus runs. No XML is committed.
 
 ## Open for David
@@ -93,6 +123,10 @@ Queue 14's final checks:
 7. Second reader: done by Astra 12. It agrees on finding versus false positive in 100 of 100 rows and on the exact verdict in 99 of 100. It read with the first reader's verdicts in view. Still open: larger samples, if the per-type intervals (3 to 6 rows per type in each sample) are to narrow.
 8. Reprinted text in schedules outside the excluded blocks (DESIGN.md question 7).
 9. The live server's version and paging policy (tested offline only; no request was made).
-10. Publishing (queue 15). The explorer is ready to publish. The merge to `main`, the `gh-pages` branch, the change of visibility and GitHub Pages were not done by the unattended run, whose standing rules keep the repository private and its work on the `claude/` branch, and a change of visibility cannot be taken back. The commands are in `docs/EXPLORER.md`, "Publishing (not done here)".
+10. Publishing (queue 15). The explorer is ready to publish, but the history is not:
+    - The audit (`docs/PRE-PUBLIC-AUDIT.md`) found that every commit made on this Mac stores a machine-local author and committer address (`<account>@<host>.local`). Only rewriting the history, or starting a new repository, removes it. The note sets out the choices.
+    - The unattended run did not merge to `main`, push a `gh-pages` branch, change the visibility or turn on GitHub Pages. Its standing rules keep the repository private and its work on the `claude/` branch, and a change of visibility cannot be taken back.
+    - The commands are in `docs/EXPLORER.md`, "Publishing (not done here)".
+    - Before publishing, Astra's files need work. Its notes and tests still hold local paths (listed in the audit note). Its `tools/verify/site_check.py` still expects the private preview (`noindex` and seven pages), so it fails on the public build.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -129,14 +129,18 @@ Astra's audit of the private preview, `tools/verify/site_check.py` (queue 13, As
 
 ## Publishing (not done here)
 
-The repository is private and the site is not published. No run on this machine merges branches, pushes a `gh-pages` branch, changes the repository's visibility or enables GitHub Pages: those steps are for the repository's owner. Before them, the audit that queue 15 asked for must be clear (`docs/PR-DESCRIPTION.md`, queue 15). Making a repository public cannot be undone in effect, since copies and caches remain, and the audit found that the commit history carries a machine-local author address, which only a history rewrite would remove.
+The repository is private and the site is not published. No run on this machine merges branches, pushes a `gh-pages` branch, changes the repository's visibility or enables GitHub Pages: those steps are for the repository's owner. Before them, the audit that queue 15 asked for must be clear (`docs/PRE-PUBLIC-AUDIT.md`). Making a repository public cannot be undone in effect, since copies and caches remain, and the audit found that the commit history carries a machine-local author address, which only a history rewrite would remove. The audit note sets out the owner's choices.
 
-When the owner decides to publish, from a clean checkout of `main` with the release merged:
+When the owner decides to publish, merge the release and work from a clean checkout of `main`:
 
 ```sh
+gh pr merge 2 --repo dj-booth/lean-nz-law --merge    # this branch into main
+gh pr close 1 --repo dj-booth/lean-nz-law --comment "Superseded by #2, now in main"
+git switch main && git pull --ff-only
 python3 -m unittest discover -s tests          # must pass
 lake build                                     # must pass
 python3 tools/build_site.py                    # writes site/, with .nojekyll
+python3 docs/review/public_audit.py --site site  # counts only; compare with docs/PRE-PUBLIC-AUDIT.md
 # Publish site/ as the root of a gh-pages branch (a worktree keeps main untouched):
 git worktree add --orphan -b gh-pages ../lean-nz-law-pages
 cp -a site/. ../lean-nz-law-pages/

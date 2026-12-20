@@ -8,7 +8,7 @@ The script is [review/public_audit.py](review/public_audit.py). It prints counts
 
 ## Result
 
-**Not clear to publish while the history stays as it is.** No credential appears in any file, in any earlier version of any file, or in any commit message. But 205 of the 207 commits store an author and committer address at the Mac's local network name (`<account>@<host>.local`), which names the computer's account and host. The address is part of each commit, and changing it changes the commit's hash, so only rewriting the history removes it. The brief said to stop in exactly that case. The repository therefore stays private. Nothing was merged, no gh-pages branch was pushed, and the repository's visibility and Pages settings were not changed.
+**Not clear to publish while the history stays as it is.** No credential appears in any file, in any earlier version of any file, or in any commit message. But every commit made on this Mac stores an author and committer address at the Mac's local network name (`<account>@<host>.local`), which names the computer's account and host. That was 205 of the 207 commits when the audit ran, and every commit since adds one. The address is part of each commit, and changing it changes the commit's hash, so only rewriting the history removes it. The brief said to stop in exactly that case. The repository therefore stays private. Nothing was merged, no gh-pages branch was pushed, and the repository's visibility and Pages settings were not changed.
 
 ## What was checked
 
@@ -25,12 +25,12 @@ The script is [review/public_audit.py](review/public_audit.py). It prints counts
 A path counts once in the history column if any of its versions matched. The scan read all 2,369 blobs on all branches.
 
 - **Downloaded legislation.** 12 XML files are tracked, 72,914 bytes in all; the largest is 46,291 bytes. They are the only XML paths ever added, and none has been removed. They are the synthetic, mutation and chain-mutation fixtures, Astra's parity, amend and recount fixtures, and one pruned excerpt of the Crimes Act 1961 (`tests/golden/pco/crimes-act-1961-excerpt.xml`). 25 paths have a version holding the root element or doctype of a whole act or regulation. They are those fixtures, the excerpt, and tests and review scripts that build small documents in memory. 74 paths have a version with any PCO markup: tests, fixtures, review notes that quote excerpts, and results. No downloaded corpus file was ever committed.
-- **Commit metadata.** Of the 207 commits on all branches:
+- **Commit metadata.** Of the 207 commits on all branches when the audit ran:
   - 205 name David Booth as author and committer, with the machine-local address;
   - 1 is by the Cursor Agent, with its own address;
   - 1 is the initial commit, by dj-booth with the GitHub noreply address, committed by GitHub.
 - **Notes on how the work was run.** After the clean-up, only two of Astra's review notes still mention how the unattended runs were scheduled: docs/astra/REVIEW-CLAUDE-bb6f038.md (twice) and docs/astra/REVIEW-CLAUDE-fcf050a.md (once).
-- **The site.** The 21 files of a site built from this branch hold no credential, local path, address, phone number, XML, or notes on how the work was run.
+- **The site.** The 21 files of the site built from this branch at 7ea651c hold no credential, local path, address, phone number, XML, or notes on how the work was run. A rerun after these two commits found the same results, apart from the new commits and blobs.
 
 ## What the audit changed
 
