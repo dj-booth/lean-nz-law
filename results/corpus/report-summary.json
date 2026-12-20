@@ -1,0 +1,1562 @@
+{
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "kind": "defect-report",
+ "classification": "pco",
+ "schema_version": 1,
+ "corpus": {
+  "index": {
+   "amending_leg_titles": 30,
+   "files": 8890,
+   "history_links": 43391,
+   "ids": 1471522,
+   "parsed": 8890,
+   "refused": 0,
+   "refused_but_classified": 0,
+   "shared_ids": 146,
+   "source": "xml",
+   "unparsed_copies": 0
+  },
+  "loaded": 8890
+ },
+ "coverage": {
+  "note": "What the checks could not see. A list can be empty because its check found nothing, or because it had nothing to read; these warnings count the second kind. Mechanical counts, not Lean claims and not findings.",
+  "instruments": 8890,
+  "summary": {
+   "deletion_status": {
+    "known_values": [
+     "expired",
+     "not-in-force",
+     "repealed",
+     "revoked",
+     "spent"
+    ],
+    "records_read": 2976787,
+    "unknown": 0,
+    "values": {
+     "non_host_provisions": {
+      "repealed": 114,
+      "revoked": 8
+     },
+     "non_targets": {},
+     "provision_bodies": {
+      "expired": 2,
+      "repealed": 6,
+      "revoked": 3
+     },
+     "provisions": {
+      "expired": 189,
+      "not-in-force": 2,
+      "repealed": 21102,
+      "revoked": 2917,
+      "spent": 3
+     },
+     "targets": {
+      "expired": 194,
+      "not-in-force": 2,
+      "repealed": 18304,
+      "revoked": 2603,
+      "spent": 7
+     }
+    }
+   },
+   "host_references_no_check_reads": {
+    "amending-provision": {
+     "checked": "checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked",
+     "host": 127,
+     "instruments": 45,
+     "role": "history link"
+    },
+    "atidlm:link": {
+     "checked": "Arbortext link metadata (link_kind, target id); not a cross-reference, not checked",
+     "host": 40744,
+     "instruments": 1921,
+     "role": "link metadata"
+    },
+    "pageref": {
+     "checked": "page link in a contents table; not a cross-reference",
+     "host": 278,
+     "instruments": 6,
+     "role": "navigation"
+    },
+    "resourcepair": {
+     "checked": "Arbortext link metadata outside a link; not a cross-reference, not checked",
+     "host": 1,
+     "instruments": 1,
+     "role": "link metadata"
+    }
+   },
+   "host_references_without_a_result": {
+    "extref": {
+     "host": 170471,
+     "with_a_result": 170471,
+     "without_a_result": 0
+    },
+    "intref": {
+     "host": 208621,
+     "with_a_result": 208621,
+     "without_a_result": 0
+    },
+    "leg-title": {
+     "host": 35103,
+     "with_a_result": 35103,
+     "without_a_result": 0
+    },
+    "term": {
+     "host": 22915,
+     "with_a_result": 22915,
+     "without_a_result": 0
+    }
+   },
+   "ingest_refusals": {
+    "file": "norm.refusals.json",
+    "files_read": 8890,
+    "normalized": 8890,
+    "refused": 0,
+    "refused_by_reason": {},
+    "refused_for_deletion_status": 0,
+    "refused_for_reference_like_markup": 0,
+    "status": "read"
+   },
+   "instruments_without_host_cross_references": 2099,
+   "instruments_without_host_cross_references_by_class": {
+    "arbortext-links": 1912,
+    "no-reference-parsed": 21,
+    "non-host-references-only": 163,
+    "other-host-references": 3
+   },
+   "instruments_without_host_cross_references_by_host_provisions": {
+    "0": 20,
+    "1-3": 351,
+    "11-50": 618,
+    "4-10": 929,
+    "over 50": 181
+   },
+   "instruments_without_host_references": 184,
+   "unknown_reference_kinds": []
+  },
+  "classes": {
+   "arbortext-links": "Arbortext links in host text, which no check reads",
+   "no-reference-parsed": "no reference parsed, host or not",
+   "non-host-references-only": "references in non-host text only",
+   "other-host-references": "other host references only (defined-term, page or amending-provision links)"
+  },
+  "instruments_without_host_references": [
+   "DLM1002260",
+   "DLM1002300",
+   "DLM100712",
+   "DLM1034655",
+   "DLM1034928",
+   "DLM1061013",
+   "DLM1061112",
+   "DLM1061122",
+   "DLM1061132",
+   "DLM1061143",
+   "DLM1061344",
+   "DLM1061537",
+   "DLM1061639",
+   "DLM1093321",
+   "DLM1093338",
+   "DLM1100",
+   "DLM1107111",
+   "DLM1120000",
+   "DLM1131493",
+   "DLM1164700",
+   "DLM1165310",
+   "DLM1166300",
+   "DLM118239",
+   "DLM119162",
+   "DLM125451",
+   "DLM126963",
+   "DLM127382",
+   "DLM12765",
+   "DLM128449",
+   "DLM128464",
+   "DLM129206",
+   "DLM129361",
+   "DLM129672",
+   "DLM130008",
+   "DLM130067",
+   "DLM130082",
+   "DLM130464",
+   "DLM133381",
+   "DLM133406",
+   "DLM133442",
+   "DLM133476",
+   "DLM134246",
+   "DLM135251",
+   "DLM135260",
+   "DLM135268",
+   "DLM139059",
+   "DLM139077",
+   "DLM139095",
+   "DLM13941",
+   "DLM13955",
+   "DLM13992",
+   "DLM140222",
+   "DLM14115",
+   "DLM1465800",
+   "DLM154624",
+   "DLM15734",
+   "DLM165427",
+   "DLM1658300",
+   "DLM1658400",
+   "DLM1659000",
+   "DLM167121",
+   "DLM173078",
+   "DLM174160",
+   "DLM180660",
+   "DLM182228",
+   "DLM190141",
+   "DLM190169",
+   "DLM190743",
+   "DLM1932",
+   "DLM195167",
+   "DLM196831",
+   "DLM197244",
+   "DLM198146",
+   "DLM198155",
+   "DLM198172",
+   "DLM198547",
+   "DLM205544",
+   "DLM205653",
+   "DLM2094",
+   "DLM212145",
+   "DLM212161",
+   "DLM216062",
+   "DLM216685",
+   "DLM218861",
+   "DLM220014",
+   "DLM221336",
+   "DLM223388",
+   "DLM226740",
+   "DLM229502",
+   "DLM234178",
+   "DLM236906",
+   "DLM238027",
+   "DLM2386",
+   "DLM247522",
+   "DLM2582400",
+   "DLM262660",
+   "DLM2673",
+   "DLM286784",
+   "DLM28780",
+   "DLM291110",
+   "DLM291941",
+   "DLM295096",
+   "DLM320047",
+   "DLM32117",
+   "DLM3794",
+   "DLM408722",
+   "DLM408872",
+   "DLM409743",
+   "DLM42632",
+   "DLM436311",
+   "DLM45148",
+   "DLM45164",
+   "DLM45188",
+   "DLM47521",
+   "DLM52667",
+   "DLM58440",
+   "DLM61533",
+   "DLM61548",
+   "DLM6317",
+   "DLM66624",
+   "DLM6727",
+   "DLM6766",
+   "DLM6804",
+   "DLM6838",
+   "DLM6881",
+   "DLM77695",
+   "DLM78912",
+   "DLM78936",
+   "DLM82309",
+   "DLM8598",
+   "DLM8722",
+   "DLM88090",
+   "DLM90194",
+   "DLM90804",
+   "DLM967895",
+   "DLM967906",
+   "DLM967994",
+   "DLM968019",
+   "DLM968030",
+   "DLM968099",
+   "DLM968110",
+   "DLM968120",
+   "DLM968130",
+   "DLM968140",
+   "DLM968172",
+   "DLM968218",
+   "DLM968230",
+   "DLM968250",
+   "DLM968261",
+   "DLM968282",
+   "DLM968292",
+   "DLM968308",
+   "DLM968322",
+   "DLM968336",
+   "DLM968347",
+   "DLM968357",
+   "DLM968381",
+   "DLM968402",
+   "DLM968418",
+   "DLM968448",
+   "DLM968482",
+   "DLM968494",
+   "DLM968504",
+   "DLM968514",
+   "DLM968565",
+   "DLM968593",
+   "DLM968607",
+   "DLM970193",
+   "DLM972114",
+   "DLM972149",
+   "DLM972162",
+   "DLM972178",
+   "DLM972193",
+   "DLM972315",
+   "DLM972325",
+   "DLM973483",
+   "DLM974019",
+   "DLM974031",
+   "DLM974322",
+   "DLM981000",
+   "DLM981315",
+   "DLM981433",
+   "DLM981493",
+   "LMS1493974"
+  ],
+  "largest_without_host_cross_references": [
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 1074,
+    "host_references_by_element": {
+     "atidlm:link": 767
+    },
+    "instrument_id": "DLM325336",
+    "references_parsed": 899,
+    "title": "Taxation (Venture Capital and Miscellaneous Provisions) Act 2004"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 965,
+    "host_references_by_element": {
+     "atidlm:link": 1012
+    },
+    "instrument_id": "DLM398969",
+    "references_parsed": 1712,
+    "title": "Taxation (Savings Investment and Miscellaneous Provisions) Act 2006"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 668,
+    "host_references_by_element": {
+     "atidlm:link": 374
+    },
+    "instrument_id": "DLM198412",
+    "references_parsed": 520,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 500,
+    "host_references_by_element": {
+     "atidlm:link": 264
+    },
+    "instrument_id": "DLM115492",
+    "references_parsed": 452,
+    "title": "Taxation (Taxpayer Assessment and Miscellaneous Provisions) Act 2001"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 499,
+    "host_references_by_element": {
+     "atidlm:link": 182
+    },
+    "instrument_id": "DLM195725",
+    "references_parsed": 273,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1922"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 460,
+    "host_references_by_element": {
+     "atidlm:link": 360
+    },
+    "instrument_id": "DLM353754",
+    "references_parsed": 501,
+    "title": "Taxation (Base Maintenance and Miscellaneous Provisions) Act 2005"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 408,
+    "host_references_by_element": {
+     "atidlm:link": 330
+    },
+    "instrument_id": "DLM186018",
+    "references_parsed": 410,
+    "title": "Taxation (Maori Organisations, Taxpayer Compliance and Miscellaneous Provisions) Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 393,
+    "host_references_by_element": {
+     "atidlm:link": 100
+    },
+    "instrument_id": "DLM200651",
+    "references_parsed": 165,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1925"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 387,
+    "host_references_by_element": {
+     "atidlm:link": 282
+    },
+    "instrument_id": "DLM69691",
+    "references_parsed": 351,
+    "title": "Taxation (GST and Miscellaneous Provisions) Act 2000"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 351,
+    "host_references_by_element": {
+     "atidlm:link": 319
+    },
+    "instrument_id": "DLM231360",
+    "references_parsed": 421,
+    "title": "Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 348,
+    "host_references_by_element": {
+     "atidlm:link": 31
+    },
+    "instrument_id": "DLM180338",
+    "references_parsed": 58,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1913"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 331,
+    "host_references_by_element": {
+     "atidlm:link": 382
+    },
+    "instrument_id": "DLM415483",
+    "references_parsed": 388,
+    "title": "Biosecurity Amendment Act 1997"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 304,
+    "host_references_by_element": {
+     "atidlm:link": 190
+    },
+    "instrument_id": "DLM28287",
+    "references_parsed": 255,
+    "title": "Taxation (Accrual Rules and Other Remedial Matters) Act 1999"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 302,
+    "host_references_by_element": {
+     "atidlm:link": 86
+    },
+    "instrument_id": "DLM191305",
+    "references_parsed": 126,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1919"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 298,
+    "host_references_by_element": {
+     "atidlm:link": 513
+    },
+    "instrument_id": "DLM351787",
+    "references_parsed": 543,
+    "title": "Land Transport Amendment Act 2005"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 286,
+    "host_references_by_element": {
+     "atidlm:link": 90
+    },
+    "instrument_id": "DLM180921",
+    "references_parsed": 146,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1914"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 266,
+    "host_references_by_element": {
+     "atidlm:link": 73
+    },
+    "instrument_id": "DLM188737",
+    "references_parsed": 123,
+    "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1916"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 257,
+    "host_references_by_element": {
+     "atidlm:link": 150
+    },
+    "instrument_id": "DLM149037",
+    "references_parsed": 226,
+    "title": "Taxation (Relief, Refunds and Miscellaneous Provisions) Act 2002"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 256,
+    "host_references_by_element": {
+     "atidlm:link": 49
+    },
+    "instrument_id": "DLM177672",
+    "references_parsed": 72,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1910"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 256,
+    "host_references_by_element": {
+     "atidlm:link": 429
+    },
+    "instrument_id": "DLM194996",
+    "references_parsed": 432,
+    "title": "Resource Management Amendment Act 2003"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 254,
+    "host_references_by_element": {
+     "atidlm:link": 272
+    },
+    "instrument_id": "DLM39248",
+    "references_parsed": 274,
+    "title": "Fisheries Act 1996 Amendment Act 1999"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 252,
+    "host_references_by_element": {
+     "atidlm:link": 174
+    },
+    "instrument_id": "DLM412336",
+    "references_parsed": 262,
+    "title": "Taxation (Remedial Provisions) Act 1997"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 250,
+    "host_references_by_element": {
+     "atidlm:link": 243
+    },
+    "instrument_id": "DLM302692",
+    "references_parsed": 283,
+    "title": "Resource Management Amendment Act 1993"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 227,
+    "host_references_by_element": {
+     "atidlm:link": 506
+    },
+    "instrument_id": "DLM128673",
+    "references_parsed": 507,
+    "title": "Electoral Amendment Act 2002"
+   },
+   {
+    "class": "arbortext-links",
+    "evidence": "mechanical",
+    "host_provisions": 227,
+    "host_references_by_element": {
+     "atidlm:link": 46
+    },
+    "instrument_id": "DLM178562",
+    "references_parsed": 72,
+    "title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1912"
+   }
+  ],
+  "unknown_deletion_statuses": [],
+  "refused_files": []
+ },
+ "list_lengths": {
+  "amendment_chain_findings": 1510,
+  "amendment_faults": 62,
+  "dangling_refs": 342,
+  "defined_term_faults": 63,
+  "duplicate_ids": 0,
+  "duplicate_labels": 1052,
+  "expired_provision_refs": 109,
+  "external_unverified_refs": 13608,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8582,
+  "shared_ids": 146,
+  "subdivision_readings": 720,
+  "subdivision_refs": 4618,
+  "synthetic_instruments": 0,
+  "type_mismatch_refs": 294
+ },
+ "summary": {
+  "amendment_chain_findings": 1510,
+  "amendment_chain_findings_by_check": {
+   "after-version": 375,
+   "assent": 250,
+   "commencement": 206,
+   "deleted-unrecorded": 543,
+   "deletion-live": 49,
+   "deletion-missing": 25,
+   "identifier-mismatch": 50,
+   "not-monotone": 9,
+   "signature": 3
+  },
+  "amendment_faults": 62,
+  "by_reference_kind": {
+   "dangling_refs": {
+    "act-citation": 12,
+    "external": 61,
+    "internal": 269
+   },
+   "expired_provision_refs": {
+    "external": 35,
+    "internal": 74
+   },
+   "external_unverified_refs": {
+    "act-citation": 3343,
+    "external": 10265
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "act-citation": 4,
+    "external": 6488,
+    "internal": 2090
+   },
+   "subdivision_refs": {
+    "external": 4046,
+    "internal": 572
+   },
+   "type_mismatch_refs": {
+    "act-citation": 45,
+    "external": 249
+   }
+  },
+  "by_site_status": {
+   "dangling_refs": {
+    "live": 341,
+    "repealed": 1
+   },
+   "expired_provision_refs": {
+    "expired": 3,
+    "live": 106
+   },
+   "external_unverified_refs": {
+    "live": 13606,
+    "repealed": 2
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "expired": 1,
+    "live": 8198,
+    "repealed": 383
+   },
+   "subdivision_refs": {
+    "live": 4549,
+    "repealed": 69
+   },
+   "type_mismatch_refs": {
+    "live": 294
+   }
+  },
+  "dangling_refs": 342,
+  "defined_term_faults": 63,
+  "defined_term_faults_by_reason": {
+   "absent": 27,
+   "definition is in non-host text (schedule-amendments)": 1,
+   "direction mismatch: term link to an element of another instrument": 1,
+   "repealed definition": 34
+  },
+  "denominators": {
+   "amendment_chain_findings": {
+    "all": 166699,
+    "live_sites": null,
+    "of": "history notes on host provisions read; and 24185 deleted host provisions checked for a note recording the deletion"
+   },
+   "amendment_faults": {
+    "all": 175374,
+    "live_sites": 159184,
+    "of": "history-note amendment links checked"
+   },
+   "dangling_refs": {
+    "all": 414195,
+    "live_sites": 413333,
+    "of": "host cross-references checked (intref, extref, leg-title)"
+   },
+   "defined_term_faults": {
+    "all": 22915,
+    "live_sites": 22915,
+    "of": "host defined-term links (term)"
+   },
+   "duplicate_ids": {
+    "all": 1471668,
+    "live_sites": null,
+    "of": "elements with an id read"
+   },
+   "duplicate_labels": {
+    "all": 1142506,
+    "live_sites": null,
+    "of": "host provisions read (prov, and subprov and label-para with a label)"
+   },
+   "expired_provision_refs": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "external_unverified_refs": {
+    "all": 205574,
+    "live_sites": 205492,
+    "of": "host external references and Act citations (extref, leg-title)"
+   },
+   "references_with_findings": {
+    "all": 414195,
+    "live_sites": 413333,
+    "of": "host cross-references checked (intref, extref, leg-title)"
+   },
+   "repealed_instrument_refs": {
+    "all": 191893,
+    "live_sites": 191813,
+    "of": "host external references and Act citations that resolve in a loaded instrument"
+   },
+   "repealed_provision_refs": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "subdivision_refs": {
+    "all": 127205,
+    "live_sites": 127011,
+    "of": "designations below section level read from link text and looked up"
+   },
+   "te_reo_parity_findings": {
+    "all": 115,
+    "live_sites": null,
+    "of": "Māori and English run pairs compared"
+   },
+   "type_mismatch_refs": {
+    "all": 191893,
+    "live_sites": 191813,
+    "of": "host external references and Act citations that resolve in a loaded instrument"
+   }
+  },
+  "duplicate_ids": 0,
+  "duplicate_labels": 1052,
+  "duplicate_labels_by_kind": {
+   "all-repealed": 49,
+   "alternatives": 2,
+   "live": 141,
+   "note-mark": 146,
+   "parallel-text": 202,
+   "reused-after-repeal": 477,
+   "unlabelled": 35
+  },
+  "evidence": {
+   "amendment_chain_findings": {
+    "mechanical": 1510
+   },
+   "amendment_chains/format_variants": {
+    "mechanical": 3
+   },
+   "amendment_chains/format_variants_outside": {
+    "mechanical": 5
+   },
+   "amendment_chains/own_instrument_links": {
+    "mechanical": 24
+   },
+   "amendment_chains/undetermined": {},
+   "amendment_faults": {
+    "mechanical": 62
+   },
+   "dangling_refs": {
+    "mechanical": 1,
+    "proved": 341
+   },
+   "defined_term_faults": {
+    "mechanical": 63
+   },
+   "duplicate_ids": {},
+   "duplicate_labels": {
+    "mechanical": 1052
+   },
+   "expired_provision_refs": {
+    "proved": 109
+   },
+   "external_unverified_refs": {
+    "mechanical": 13608
+   },
+   "repealed_instrument_refs": {},
+   "repealed_provision_refs": {
+    "proved": 8582
+   },
+   "shared_ids": {
+    "mechanical": 146
+   },
+   "subdivision_readings": {
+    "mechanical": 720
+   },
+   "subdivision_refs": {
+    "mechanical": 4618
+   },
+   "te_reo_parity/findings": {
+    "mechanical": 58
+   },
+   "te_reo_parity/undetermined": {
+    "mechanical": 2
+   },
+   "type_mismatch_refs": {
+    "mechanical": 294
+   }
+  },
+  "expired_provision_refs": 109,
+  "external_unverified_by_reason": {
+   "target id in an unloaded corpus instrument": 0,
+   "target id is a host target of several instruments": 0,
+   "target id nowhere in the corpus": 13410,
+   "web address, not a legislation id": 198
+  },
+  "external_unverified_refs": 13608,
+  "host_id_clashes": 1,
+  "live_sites": {
+   "amendment_faults": 57,
+   "by_reference_kind": {
+    "dangling_refs": {
+     "act-citation": 12,
+     "external": 61,
+     "internal": 268
+    },
+    "expired_provision_refs": {
+     "external": 35,
+     "internal": 71
+    },
+    "external_unverified_refs": {
+     "act-citation": 3342,
+     "external": 10264
+    },
+    "repealed_instrument_refs": {},
+    "repealed_provision_refs": {
+     "act-citation": 4,
+     "external": 6485,
+     "internal": 1709
+    },
+    "subdivision_refs": {
+     "external": 4046,
+     "internal": 503
+    },
+    "type_mismatch_refs": {
+     "act-citation": 45,
+     "external": 249
+    }
+   },
+   "dangling_refs": 341,
+   "defined_term_faults": 63,
+   "defined_term_faults_by_reason": {
+    "absent": 27,
+    "definition is in non-host text (schedule-amendments)": 1,
+    "direction mismatch: term link to an element of another instrument": 1,
+    "repealed definition": 34
+   },
+   "expired_provision_refs": 106,
+   "external_unverified_by_reason": {
+    "target id in an unloaded corpus instrument": 0,
+    "target id is a host target of several instruments": 0,
+    "target id nowhere in the corpus": 13408,
+    "web address, not a legislation id": 198
+   },
+   "external_unverified_refs": 13606,
+   "references_with_findings": 8931,
+   "repealed_instrument_refs": 0,
+   "repealed_provision_refs": 8198,
+   "subdivision_refs": 4549,
+   "type_mismatch_refs": 294,
+   "unresolved_external": 13302
+  },
+  "references_with_findings": 9319,
+  "repealed_instrument_refs": 0,
+  "repealed_provision_refs": 8582,
+  "subdivision_references_with_findings": 4072,
+  "subdivision_refs": 4618,
+  "subdivision_refs_by_outcome": {
+   "absent": 1374,
+   "present, expired": 1,
+   "present, repealed": 3205,
+   "under (N), expired": 1,
+   "under (N), repealed": 37
+  },
+  "te_reo_parity_findings": 58,
+  "type_mismatch_refs": 294,
+  "unresolved_external": 13304
+ },
+ "reference_counts": {
+  "by_kind": {
+   "amending-provision": {
+    "all": 176618,
+    "checked": "checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked",
+    "host": 127,
+    "host_live_site": 127,
+    "non_operative": 0,
+    "role": "history link"
+   },
+   "atidlm:link": {
+    "all": 51609,
+    "checked": "Arbortext link metadata (link_kind, target id); not a cross-reference, not checked",
+    "host": 40744,
+    "host_live_site": 40664,
+    "non_operative": 13,
+    "role": "link metadata"
+   },
+   "extref": {
+    "all": 294893,
+    "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
+    "host": 170471,
+    "host_live_site": 170397,
+    "non_operative": 65,
+    "role": "cross-reference"
+   },
+   "intref": {
+    "all": 214244,
+    "checked": "checked against the citing instrument's host targets",
+    "host": 208621,
+    "host_live_site": 207841,
+    "non_operative": 307,
+    "role": "cross-reference"
+   },
+   "leg-title": {
+    "all": 59211,
+    "checked": "Act citation: checked like an extref; the href should be an instrument's root id",
+    "host": 35103,
+    "host_live_site": 35095,
+    "non_operative": 11,
+    "role": "cross-reference"
+   },
+   "pageref": {
+    "all": 340,
+    "checked": "page link in a contents table; not a cross-reference",
+    "host": 278,
+    "host_live_site": 278,
+    "non_operative": 51,
+    "role": "navigation"
+   },
+   "quote.in": {
+    "all": 1,
+    "checked": "a quoted title that links to an instrument; inside quoted text, so not the host's own reference; not checked",
+    "host": 0,
+    "host_live_site": 0,
+    "non_operative": 0,
+    "role": "quoted citation"
+   },
+   "resourcepair": {
+    "all": 1,
+    "checked": "Arbortext link metadata outside a link; not a cross-reference, not checked",
+    "host": 1,
+    "host_live_site": 0,
+    "non_operative": 0,
+    "role": "link metadata"
+   },
+   "term": {
+    "all": 25556,
+    "checked": "checked against the citing instrument's definitions (report only)",
+    "host": 22915,
+    "host_live_site": 22915,
+    "non_operative": 0,
+    "role": "defined-term link"
+   }
+  },
+  "host_cross_references": 414195,
+  "host_cross_references_live_site": 413333,
+  "non_operative_by_block": {
+   "convention-end": 394,
+   "signature-block": 52,
+   "skeletonised": 0,
+   "struck-out": 1
+  },
+  "non_operative_cross_references": 383
+ },
+ "amendment_chains": {
+  "by_series": {
+   "Act": {
+    "dangling": 4,
+    "format variant": 3,
+    "mismatch": 35,
+    "nowhere": 5362,
+    "other": 18,
+    "resolved": 137784
+   },
+   "Act (L)": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 76,
+    "other": 0,
+    "resolved": 0
+   },
+   "Act (P)": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 3,
+    "nowhere": 70,
+    "other": 0,
+    "resolved": 0
+   },
+   "LI": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 4,
+    "nowhere": 193,
+    "other": 0,
+    "resolved": 9764
+   },
+   "SL": {
+    "dangling": 1,
+    "format variant": 0,
+    "mismatch": 7,
+    "nowhere": 20,
+    "other": 2,
+    "resolved": 11167
+   },
+   "SR": {
+    "dangling": 3,
+    "format variant": 0,
+    "mismatch": 5,
+    "nowhere": 261,
+    "other": 6,
+    "resolved": 9160
+   },
+   "amending-leg title": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 4,
+    "other": 0,
+    "resolved": 49
+   },
+   "nothing": {
+    "dangling": 0,
+    "format variant": 0,
+    "mismatch": 0,
+    "nowhere": 10,
+    "other": 0,
+    "resolved": 1363
+   }
+  },
+  "chain_checks": {
+   "check_text": {
+    "after-version": "the note's commencement date is after the version's as-at date",
+    "assent": "the earliest date of the note's events by the amending Act is before that Act's assent",
+    "commencement": "the note has no commencement date",
+    "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
+    "deletion-live": "a note records the provision's deletion, and the text has it in force",
+    "deletion-missing": "a note records a deletion of a provision the text does not have",
+    "identifier-mismatch": "the note's identifier names a corpus instrument that neither its link nor its text names, so no date is compared",
+    "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
+    "signature": "the earliest date of the note's events by the amending instrument is before it was signed"
+   },
+   "checks": {
+    "assent": {
+     "before": 253,
+     "before_by_date": {
+      "assent": 250,
+      "signature": 3
+     },
+     "checked": 150941,
+     "checked_against": {
+      "assent": 129464,
+      "signature": 21477
+     },
+     "confirmed_by": {
+      "link": 147988,
+      "title": 2007
+     },
+     "found_by": {
+      "format variant": 0,
+      "identifier": 149995,
+      "link holder": 946
+     },
+     "not_checked": {
+      "an earlier event of the note has the same amending instrument (compared once)": 5,
+      "format variant: the secondary legislation of the note's Act-form number is outside the corpus": 5,
+      "identifier outside the corpus": 12638,
+      "identifier-mismatch: the note's identifier names a corpus instrument that neither its link nor its text names": 50,
+      "no identifier and no link": 477,
+      "no identifier, and the link has no single corpus holder": 9,
+      "several identifiers": 408,
+      "the amending instrument has no signature date": 2319
+     }
+    },
+    "commencement": {
+     "dated": 166493,
+     "dated_events": 166852,
+     "notes_with_several_dates": 260,
+     "undated": 206
+    },
+    "deletion_notes": {
+     "deleted_in_text": 22720,
+     "live": 49,
+     "missing_in_a_deleted_provision": 26,
+     "not_checked": {
+      "the amended provision is not a label path": 4548,
+      "the note names a provision other than its holder": 49,
+      "the note names a schedule Part, which is not on the label path": 119,
+      "two provisions have that label path": 793
+     },
+     "not_in_text": 25,
+     "notes": 28307,
+     "partial_deletions_words_removed": 10,
+     "restored_later": 4
+    },
+    "deletions": {
+     "deleted_provisions": 24222,
+     "marked_on_its_body": 11,
+     "not_checked_inside_a_deleted_part_or_schedule": 37,
+     "recorded": 23642,
+     "recorded_by_an_editorial_change": 1,
+     "recorded_elsewhere": 1,
+     "recorded_on_it_or_above": 23640,
+     "unrecorded": 543,
+     "unrecorded_with_a_deletion_note_not_read": 52,
+     "unrecorded_with_no_note_above": 444
+    },
+    "versions": {
+     "after_version_date": 375,
+     "after_version_date_editorial": 281,
+     "as_at_checked": 166493,
+     "constant": 1436,
+     "falling": 5837,
+     "not_monotone": 9,
+     "rising": 88,
+     "sequences": 7370
+    }
+   },
+   "findings": 1510,
+   "findings_by_check": {
+    "after-version": 375,
+    "assent": 250,
+    "commencement": 206,
+    "deleted-unrecorded": 543,
+    "deletion-live": 49,
+    "deletion-missing": 25,
+    "identifier-mismatch": 50,
+    "not-monotone": 9,
+    "signature": 3
+   },
+   "note": "Descriptive structural findings, not defects: a note dated before the amending Act's assent is usually a retrospective provision, and PCO lists the note that made a provision's text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.",
+   "notes": 166699,
+   "notes_outside_provisions": {
+    "history_notes": 186767,
+    "instruments_without_a_notes_list": 0,
+    "note": "These checks read the history notes the parser keeps on a host provision record (on_provisions). The rest (outside_provisions) are not read: the notes of Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of end-matter copies of other instruments, of the front matter (cover, long title, preamble), and of non-host text. history_notes counts every history note, as the extract does.",
+    "on_provisions": 166699,
+    "outside_provisions": 20068
+   }
+  },
+  "findings": 62,
+  "format_variants": 3,
+  "format_variants_outside": 5,
+  "links": 175374,
+  "named_by": {
+   "amending-leg title": 53,
+   "cited root": 0,
+   "identifier": 173948,
+   "nothing": 1373
+  },
+  "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. With neither, a note with one amending-leg element whose title exactly one manifest work has names that work: the title route, counted apart as \"amending-leg title\", never as an identifier match. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
+  "outcomes": {
+   "fault": 62,
+   "host target of several instruments": 0,
+   "in a corpus instrument that is not loaded": 0,
+   "nowhere; the note names an instrument that is not in the corpus": 5982,
+   "nowhere; the note names no single instrument": 10,
+   "nowhere; the note's one amending-leg title names an instrument that is not in the corpus": 4,
+   "on a non-host or non-target copy only": 26,
+   "resolved in a loaded instrument": 169290,
+   "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
+  },
+  "outside_history_notes": 24,
+  "own_instrument_links": 24,
+  "status": "checked",
+  "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. The chain checks never name an amending instrument by its title alone; the amendment links' title route is counted apart.",
+  "undetermined": 0
+ },
+ "rows_by_scope_reason_and_site": {
+  "dangling_refs": {
+   "act-citation": {
+    "href points at a non-target element (kind cover)": {
+     "live": 6
+    },
+    "href points at a non-target element (kind body)": {
+     "live": 2
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 2
+    },
+    "empty-href": {
+     "live": 1
+    },
+    "href points at a non-target element (kind long-title)": {
+     "live": 1
+    }
+   },
+   "external": {
+    "target is quoted/amending text": {
+     "live": 28
+    },
+    "href points at a non-target element (kind body)": {
+     "live": 15
+    },
+    "href points at a non-target element (kind long-title)": {
+     "live": 11
+    },
+    "href points at a non-target element (kind front)": {
+     "live": 3
+    },
+    "href points at a non-target element (kind cover)": {
+     "live": 2
+    },
+    "absent-from-named-instrument": {
+     "live": 1
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 1
+    }
+   },
+   "internal": {
+    "direction mismatch: intref target is in another loaded instrument": {
+     "live": 107,
+     "repealed": 1
+    },
+    "absent": {
+     "live": 73
+    },
+    "target is quoted/amending text": {
+     "live": 55
+    },
+    "href points at a non-target element (kind explnote)": {
+     "live": 17
+    },
+    "href points at a non-target element (kind figure)": {
+     "live": 5
+    },
+    "href points at a non-target element (kind conv)": {
+     "live": 4
+    },
+    "href points at a non-target element (kind table)": {
+     "live": 3
+    },
+    "empty-href": {
+     "live": 2
+    },
+    "href points at a non-target element (kind def-term)": {
+     "live": 1
+    },
+    "href points at a non-target element (kind end)": {
+     "live": 1
+    }
+   }
+  },
+  "repealed_provision_refs": {
+   "act-citation": {
+    "repealed-provision": {
+     "live": 4
+    }
+   },
+   "external": {
+    "repealed-provision": {
+     "live": 6485,
+     "repealed": 2,
+     "expired": 1
+    }
+   },
+   "internal": {
+    "repealed-provision": {
+     "live": 1709,
+     "repealed": 381
+    }
+   }
+  },
+  "expired_provision_refs": {
+   "external": {
+    "expired-provision": {
+     "live": 35
+    }
+   },
+   "internal": {
+    "expired-provision": {
+     "live": 71,
+     "expired": 3
+    }
+   }
+  },
+  "repealed_instrument_refs": {},
+  "type_mismatch_refs": {
+   "act-citation": {
+    "act citation points at a prov element, not an instrument": {
+     "live": 26
+    },
+    "act citation points at a schedule element, not an instrument": {
+     "live": 16
+    },
+    "act citation points at a def-para element, not an instrument": {
+     "live": 1
+    },
+    "act citation points at a form element, not an instrument": {
+     "live": 1
+    },
+    "act citation points at a head1 element, not an instrument": {
+     "live": 1
+    }
+   },
+   "external": {
+    "extref target is in its own instrument": {
+     "live": 249
+    }
+   }
+  },
+  "external_unverified_refs": {
+   "act-citation": {
+    "target id nowhere in the corpus": {
+     "live": 3342,
+     "repealed": 1
+    }
+   },
+   "external": {
+    "target id nowhere in the corpus": {
+     "live": 10066,
+     "repealed": 1
+    },
+    "web address, not a legislation id": {
+     "live": 198
+    }
+   }
+  },
+  "defined_term_faults": {
+   "defined-term": {
+    "repealed definition": {
+     "live": 34
+    },
+    "absent": {
+     "live": 27
+    },
+    "definition is in non-host text (schedule-amendments)": {
+     "live": 1
+    },
+    "direction mismatch: term link to an element of another instrument": {
+     "live": 1
+    }
+   }
+  },
+  "amendment_faults": {
+   "amendment-link": {
+    "dangling: the instrument the note names is loaded and carries no element with this id": {
+     "live": 6,
+     "repealed": 2
+    },
+    "the note names Act 2007 No 14, but its link's target is in act_public_2017_14": {
+     "live": 4
+    },
+    "the note names LI 2021/247, but its link's target is in act_public_2019_59": {
+     "live": 4
+    },
+    "the note names Act 1996 No 1 (P), but its link's target is in act_public_1996_1": {
+     "live": 3
+    },
+    "the note names Act 2020 No 45, but its link's target is in act_public_2023_45": {
+     "live": 3
+    },
+    "the note names Act 2023 No 30, but its link's target is in act_public_2024_30": {
+     "live": 3
+    },
+    "the note names Act 2024 No 34, but its link's target is in act_public_2023_34": {
+     "live": 3
+    },
+    "the note names Act 2011 No 22, but its link's target is in act_public_2010_22": {
+     "live": 2
+    },
+    "the note names Act 2018 No 48, but its link's target is in act_public_2018_47": {
+     "live": 2
+    },
+    "the note names Act 2026 No 72, but its link's target is in act_public_2025_72": {
+     "live": 2
+    },
+    "the note names SL 2023/289, but its link's target is in secondary-legislation_pco-drafted_2022_289": {
+     "live": 2
+    },
+    "the note names SL 2023/83, but its link's target is in secondary-legislation_pco-drafted_2023_82": {
+     "live": 2
+    },
+    "the note names SR 2013/49, but its link's target is in secondary-legislation_pco-drafted_2003_187": {
+     "live": 2
+    },
+    "the note names Act 1933 No 46, but its link's target is in act_public_1964_27": {
+     "live": 1
+    },
+    "the note names Act 1959 No 90, but its link's target is in act_public_1956_43": {
+     "live": 1,
+     "repealed": 1
+    },
+    "the note names Act 1991 No 30, but its link's target is in act_public_1991_70": {
+     "repealed": 1
+    },
+    "the note names Act 2003 No 6, but its link's target is in act_public_2002_6": {
+     "live": 1
+    },
+    "the note names Act 2005 No 17, but its link's target is in secondary-legislation_pco-drafted_2005_171": {
+     "live": 1
+    },
+    "the note names Act 2007 No 35, but its link's target is in act_public_2007_97": {
+     "live": 1
+    },
+    "the note names Act 2009 No 34, but its link's target is in act_public_2009_63": {
+     "live": 1
+    },
+    "the note names Act 2010 No 93, but its link's target is in act_public_1999_142": {
+     "live": 1
+    },
+    "the note names Act 2012 No 119, but its link's target is in act_public_2021_7": {
+     "live": 1
+    },
+    "the note names Act 2012 No 69, but its link's target is in act_public_2013_69": {
+     "repealed": 1
+    },
+    "the note names Act 2013 No 81, but its link's target is in act_public_2011_81": {
+     "live": 1
+    },
+    "the note names Act 2018 No 31, but its link's target is in act_public_2018_32": {
+     "live": 1
+    },
+    "the note names Act 2020 No 7, but its link's target is in act_public_2021_7": {
+     "live": 1
+    },
+    "the note names Act 2025 No 11, but its link's target is in act_public_2024_11": {
+     "live": 1
+    },
+    "the note names Act 2026 No 75, but its link's target is in act_public_2026_7": {
+     "live": 1
+    },
+    "the note names SL 2022/77, but its link's target is in secondary-legislation_pco-drafted_2022_79": {
+     "live": 1
+    },
+    "the note names SL 2024/181, but its link's target is in secondary-legislation_pco-drafted_2022_203": {
+     "live": 1
+    },
+    "the note names SL 2025/189, but its link's target is in secondary-legislation_pco-drafted_2024_54": {
+     "live": 1
+    },
+    "the note names SR 2002/15, but its link's target is in secondary-legislation_pco-drafted_2002_155": {
+     "live": 1
+    },
+    "the note names SR 2008/221, but its link's target is in act_public_2008_62": {
+     "live": 1
+    },
+    "the note names SR 2010/451, but its link's target is in secondary-legislation_pco-drafted_2004_138": {
+     "live": 1
+    }
+   }
+  }
+ },
+ "te_reo_parity": {
+  "astra_classes": {
+   "empty_elements": {
+    "instruments": 5,
+    "records": 8
+   },
+   "headings": {
+    "instruments": 17,
+    "records": 35
+   },
+   "numbered_structure": {
+    "instruments": 3,
+    "records": 6
+   },
+   "paragraph_breaks": {
+    "instruments": 5,
+    "records": 5
+   }
+  },
+  "astra_commit": "8600dd4cdfd788a252f3afd573c1480e14389afe",
+  "instruments": 38,
+  "instruments_in_parity_results": 38,
+  "labels_by_astra_group": {
+   "differences in other classes only": {
+    "labels differ": 0,
+    "labels match": 44,
+    "labels match; definitions in another order": 0,
+    "no labels on either side": 0
+   },
+   "numbered-structure differences": {
+    "labels differ": 4,
+    "labels match": 0,
+    "labels match; definitions in another order": 0,
+    "no labels on either side": 0
+   },
+   "same structure": {
+    "labels differ": 0,
+    "labels match": 49,
+    "labels match; definitions in another order": 2,
+    "no labels on either side": 16
+   }
+  },
+  "lean_claims": {
+   "differences in other classes only": 44,
+   "numbered-structure differences": 0,
+   "same structure": 51
+  },
+  "note": "Pairs of a Māori run and its English run, as Astra's pairing (tools/verify/parallels.py) finds them. Labels are compared, never text: Māori and English texts may differ in meaning. Each pair whose labels match has a Lean claim (`labelsMatch`, NzLaw/TeReo.lean) for the kernel. The findings are Astra's difference records, with Astra's classes, and the pairs whose labels differ.",
+  "pairs": 115,
+  "rule": "Every element with a non-empty label child, in document order, with its depth (labelled ancestors in the run), tag and label (NFC, spaces collapsed). Compared: depth, tag and number. The number is the label, less a container word (Te Wāhanga, Wāhanga, Te Āpitihanga, Āpitihanga, Part, Schedule); a language label (Whakaritenga ki te reo Māori, Provisions in English) is one shared number; and a subsection or paragraph label shown as written (denominator=\"no\") with its brackets, \"(b)\", is the bare \"b\" the stylesheet brackets. Labels inside a definition (def-para) are compared per definition, in any order. Notes, history, contents, footnotes and editorial notes are skipped.",
+  "status": "checked",
+  "undetermined": [
+   {
+    "evidence": "mechanical",
+    "title": "Public Audit Act 2001",
+    "work_id": "act_public_2001_10"
+   },
+   {
+    "evidence": "mechanical",
+    "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+    "work_id": "act_public_2017_7"
+   }
+  ],
+  "findings": 58,
+  "findings_by_source_and_category": {
+   "Astra 8600dd4: empty_elements": 8,
+   "Astra 8600dd4: headings": 35,
+   "Astra 8600dd4: numbered_structure": 6,
+   "Astra 8600dd4: paragraph_breaks": 5,
+   "labels: label sequence": 4
+  }
+ }
+}

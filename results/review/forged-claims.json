@@ -1,0 +1,771 @@
+{
+ "notice": "Structural checks only, not legal advice.",
+ "command": "python3 docs/review/forged_claims.py WORK OUT --instrument DLM58316 --instrument DLM64784 --instrument DLM6830821",
+ "runs": [
+  {
+   "instrument": {
+    "id": "DLM58316",
+    "title": "Employment Relations Act 2000",
+    "int_claims": 1022,
+    "ext_claims": 48
+   },
+   "cases": [
+    {
+     "case": "C1",
+     "what": "honest module (control)",
+     "expect": "accepted",
+     "ref": null,
+     "rc": 0,
+     "wall_s": 3.9,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "C2",
+     "what": "wrong position hint, true status (control: hints are advisory)",
+     "expect": "accepted",
+     "ref": {
+      "kind": "int",
+      "site": "body:4A",
+      "target": "DLM58328",
+      "before": {
+       "position": 6
+      },
+      "after": {
+       "position": 7
+      }
+     },
+     "rc": 0,
+     "wall_s": 3.8,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "F1",
+     "what": "live target claimed absent (false dangling)",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:4A",
+      "target": "DLM58328",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.2,
+     "errors": 1,
+     "first_error_line": 1112,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F2",
+     "what": "absent target claimed live (dangling hidden)",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "sch1AA:2/4",
+      "target": "DLM5160239",
+      "before": {
+       "status": "absent"
+      },
+      "after": {
+       "status": "live"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.5,
+     "errors": 1,
+     "first_error_line": 1121,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_i3_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F3",
+     "what": "live target claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:4A",
+      "target": "DLM58328",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.2,
+     "errors": 1,
+     "first_error_line": 1112,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F4",
+     "what": "repealed target claimed live (repeal hidden)",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:82AA/a",
+      "target": "DLM6408433",
+      "before": {
+       "status": "repealed"
+      },
+      "after": {
+       "status": "live"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.2,
+     "errors": 1,
+     "first_error_line": 1115,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_i1_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F5",
+     "what": "expired target claimed live",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F6",
+     "what": "AUDIT-1 A7 probe: live target claimed absent at an out-of-range position",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:4A",
+      "target": "DLM58328",
+      "before": {
+       "status": "live",
+       "position": 6
+      },
+      "after": {
+       "status": "absent",
+       "position": 1000000
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.3,
+     "errors": 1,
+     "first_error_line": 1112,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F7",
+     "what": "external: live target claimed absent",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:4/1C/a/i",
+      "target": "DLM64784",
+      "instrument": "DLM64784",
+      "before": {
+       "prov_status": "live"
+      },
+      "after": {
+       "prov_status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.7,
+     "errors": 1,
+     "first_error_line": 1127,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F8",
+     "what": "external: repealed target claimed live",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F9",
+     "what": "external: live instrument claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:4/1C/a/i",
+      "target": "DLM64784",
+      "instrument": "DLM64784",
+      "before": {
+       "instr_status": "live"
+      },
+      "after": {
+       "instr_status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 3.8,
+     "errors": 1,
+     "first_error_line": 1127,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F10",
+     "what": "honest claims, wrong internal dangling list in the theorem statement",
+     "expect": "rejected",
+     "ref": null,
+     "rc": 1,
+     "wall_s": 3.8,
+     "errors": 1,
+     "first_error_line": 1138,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm58316_int_dangling",
+     "result": "rejected",
+     "as_expected": true
+    }
+   ],
+   "forgeries_rejected": 8,
+   "forgeries_run": 8,
+   "controls_accepted": 2,
+   "controls_run": 2
+  },
+  {
+   "instrument": {
+    "id": "DLM64784",
+    "title": "Official Information Act 1982",
+    "int_claims": 162,
+    "ext_claims": 10
+   },
+   "cases": [
+    {
+     "case": "C1",
+     "what": "honest module (control)",
+     "expect": "accepted",
+     "ref": null,
+     "rc": 0,
+     "wall_s": 0.4,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "C2",
+     "what": "wrong position hint, true status (control: hints are advisory)",
+     "expect": "accepted",
+     "ref": {
+      "kind": "int",
+      "site": "body:2/1/b",
+      "target": "DLM65921",
+      "before": {
+       "position": 91
+      },
+      "after": {
+       "position": 92
+      }
+     },
+     "rc": 0,
+     "wall_s": 0.5,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "F1",
+     "what": "live target claimed absent (false dangling)",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:2/1/b",
+      "target": "DLM65921",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.3,
+     "errors": 1,
+     "first_error_line": 199,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F2",
+     "what": "absent target claimed live (dangling hidden)",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F3",
+     "what": "live target claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:2/1/b",
+      "target": "DLM65921",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.3,
+     "errors": 1,
+     "first_error_line": 199,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F4",
+     "what": "repealed target claimed live (repeal hidden)",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F5",
+     "what": "expired target claimed live",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:1/3",
+      "target": "DLM65685",
+      "before": {
+       "status": "expired"
+      },
+      "after": {
+       "status": "live"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.3,
+     "errors": 1,
+     "first_error_line": 199,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F6",
+     "what": "AUDIT-1 A7 probe: live target claimed absent at an out-of-range position",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:2/1/b",
+      "target": "DLM65921",
+      "before": {
+       "status": "live",
+       "position": 91
+      },
+      "after": {
+       "status": "absent",
+       "position": 1000000
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.3,
+     "errors": 1,
+     "first_error_line": 199,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F7",
+     "what": "external: live target claimed absent",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:2/1/j",
+      "target": "LMS23193",
+      "instrument": "LMS23193",
+      "before": {
+       "prov_status": "live"
+      },
+      "after": {
+       "prov_status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.4,
+     "errors": 1,
+     "first_error_line": 202,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F8",
+     "what": "external: repealed target claimed live",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F9",
+     "what": "external: live instrument claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:2/1/j",
+      "target": "LMS23193",
+      "instrument": "LMS23193",
+      "before": {
+       "instr_status": "live"
+      },
+      "after": {
+       "instr_status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.4,
+     "errors": 1,
+     "first_error_line": 202,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F10",
+     "what": "honest claims, wrong internal dangling list in the theorem statement",
+     "expect": "rejected",
+     "ref": null,
+     "rc": 1,
+     "wall_s": 0.4,
+     "errors": 1,
+     "first_error_line": 213,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm64784_int_dangling",
+     "result": "rejected",
+     "as_expected": true
+    }
+   ],
+   "forgeries_rejected": 7,
+   "forgeries_run": 7,
+   "controls_accepted": 2,
+   "controls_run": 2
+  },
+  {
+   "instrument": {
+    "id": "DLM6830821",
+    "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+    "int_claims": 199,
+    "ext_claims": 91
+   },
+   "cases": [
+    {
+     "case": "C1",
+     "what": "honest module (control)",
+     "expect": "accepted",
+     "ref": null,
+     "rc": 0,
+     "wall_s": 0.9,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "C2",
+     "what": "wrong position hint, true status (control: hints are advisory)",
+     "expect": "accepted",
+     "ref": {
+      "kind": "int",
+      "site": "body:7",
+      "target": "DLM6831747",
+      "before": {
+       "position": 270
+      },
+      "after": {
+       "position": 271
+      }
+     },
+     "rc": 0,
+     "wall_s": 1.1,
+     "errors": 0,
+     "first_error_line": null,
+     "first_error": null,
+     "rejected_at": null,
+     "result": "accepted",
+     "as_expected": true
+    },
+    {
+     "case": "F1",
+     "what": "live target claimed absent (false dangling)",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:7",
+      "target": "DLM6831747",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.5,
+     "errors": 1,
+     "first_error_line": 322,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F2",
+     "what": "absent target claimed live (dangling hidden)",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F3",
+     "what": "live target claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:7",
+      "target": "DLM6831747",
+      "before": {
+       "status": "live"
+      },
+      "after": {
+       "status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.5,
+     "errors": 1,
+     "first_error_line": 322,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F4",
+     "what": "repealed target claimed live (repeal hidden)",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F5",
+     "what": "expired target claimed live",
+     "expect": "n/a",
+     "ref": null,
+     "result": "not applicable: no such claim in this instrument"
+    },
+    {
+     "case": "F6",
+     "what": "AUDIT-1 A7 probe: live target claimed absent at an out-of-range position",
+     "expect": "rejected",
+     "ref": {
+      "kind": "int",
+      "site": "body:7",
+      "target": "DLM6831747",
+      "before": {
+       "status": "live",
+       "position": 270
+      },
+      "after": {
+       "status": "absent",
+       "position": 1000000
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.7,
+     "errors": 1,
+     "first_error_line": 322,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_i0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F7",
+     "what": "external: live target claimed absent",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:7",
+      "target": "DLM230272",
+      "instrument": "DLM230264",
+      "before": {
+       "prov_status": "live"
+      },
+      "after": {
+       "prov_status": "absent"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.7,
+     "errors": 1,
+     "first_error_line": 325,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F8",
+     "what": "external: repealed target claimed live",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:38/1/b",
+      "target": "DLM233814",
+      "instrument": "DLM230264",
+      "before": {
+       "prov_status": "repealed"
+      },
+      "after": {
+       "prov_status": "live"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.8,
+     "errors": 1,
+     "first_error_line": 325,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F9",
+     "what": "external: live instrument claimed repealed",
+     "expect": "rejected",
+     "ref": {
+      "kind": "ext",
+      "site": "body:7",
+      "target": "DLM230272",
+      "instrument": "DLM230264",
+      "before": {
+       "instr_status": "live"
+      },
+      "after": {
+       "instr_status": "repealed"
+      }
+     },
+     "rc": 1,
+     "wall_s": 0.7,
+     "errors": 1,
+     "first_error_line": 325,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_e0_agrees",
+     "result": "rejected",
+     "as_expected": true
+    },
+    {
+     "case": "F10",
+     "what": "honest claims, wrong internal dangling list in the theorem statement",
+     "expect": "rejected",
+     "ref": null,
+     "rc": 1,
+     "wall_s": 0.9,
+     "errors": 1,
+     "first_error_line": 336,
+     "first_error": "Tactic `decide` proved that the proposition",
+     "rejected_at": "dlm6830821_int_dangling",
+     "result": "rejected",
+     "as_expected": true
+    }
+   ],
+   "forgeries_rejected": 7,
+   "forgeries_run": 7,
+   "controls_accepted": 2,
+   "controls_run": 2
+  }
+ ],
+ "by_case": {
+  "C1": [
+   "accepted"
+  ],
+  "C2": [
+   "accepted"
+  ],
+  "F1": [
+   "rejected"
+  ],
+  "F2": [
+   "not applicable: no such claim in this instrument",
+   "rejected"
+  ],
+  "F3": [
+   "rejected"
+  ],
+  "F4": [
+   "not applicable: no such claim in this instrument",
+   "rejected"
+  ],
+  "F5": [
+   "not applicable: no such claim in this instrument",
+   "rejected"
+  ],
+  "F6": [
+   "rejected"
+  ],
+  "F7": [
+   "rejected"
+  ],
+  "F8": [
+   "not applicable: no such claim in this instrument",
+   "rejected"
+  ],
+  "F9": [
+   "rejected"
+  ],
+  "F10": [
+   "rejected"
+  ]
+ }
+}

@@ -1,0 +1,574 @@
+{
+  "counts": {
+    "all_labelled_deleted": 6,
+    "single_unlabelled": 11
+  },
+  "files": 8890,
+  "note": "Structural checks only, not legal advice.",
+  "rows": [
+    {
+      "body_children": [
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1951_60_en_2007-09-03.xml",
+      "id": "DLM263692",
+      "kind": "all_labelled_deleted",
+      "label": "10",
+      "notes": [
+        {
+          "id": "DLM263693",
+          "text": "Subsections (1)-(2) were repealed, as from 1 January 1971, by section 7(4) Land Amendment Act 1970 (1970 No 122)."
+        },
+        {
+          "id": "DLM263694",
+          "text": "Subsections (3)-(4) were repealed, as from 1 January 1971, by section 12(2) Land Amendment Act 1970 (1970 No 122)."
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "body_children": [
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1955_106_en_2007-09-03.xml",
+      "id": "DLM293849",
+      "kind": "all_labelled_deleted",
+      "label": "5",
+      "notes": [
+        {
+          "id": "DLM293850",
+          "text": "Subsection (1) was repealed by section 2(2) of the Maori Purposes Act 1957."
+        },
+        {
+          "id": "DLM293851",
+          "text": "Subsection (2) was repealed by section 23(b) of the Maori Affairs Amendment Act 1974."
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1
+      ]
+    },
+    {
+      "body_children": [
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1976_16_en_2007-09-03.xml",
+      "id": "DLM438748",
+      "kind": "all_labelled_deleted",
+      "label": "3",
+      "notes": [
+        {
+          "id": "DLM438749",
+          "text": "Subsection (1) was repealed, as from 1 October 1986, by section 21(3)(a) of the Racing Amendment Act 1986 (1986 No 68)."
+        },
+        {
+          "id": "DLM438750",
+          "text": "Subsection (2) was repealed, as from 1 August 2003, by section 70(2) Racing Act 2003 (2003 No 3). See sections 71 to 81 of that Act as to the transitional provi"
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1
+      ]
+    },
+    {
+      "body_children": [
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1991_49_en_2007-09-03.xml",
+      "id": "DLM229860",
+      "kind": "all_labelled_deleted",
+      "label": "9",
+      "notes": [
+        {
+          "id": "DLM229861",
+          "text": "Subsection (1) was repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No 84). See sections 273 to 314 of that Act as to the savings a"
+        },
+        {
+          "id": "DLM229862",
+          "text": "Subsection (2) was repealed, as from 10 October 1992, by section 8(2)(c) Local Government Amendment Act 1992 (1992 No 42)."
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1
+      ]
+    },
+    {
+      "body_children": [
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1992_42_en_2010-11-01.xml",
+      "id": "DLM261821",
+      "kind": "all_labelled_deleted",
+      "label": "58",
+      "notes": [
+        {
+          "id": "DLM261822",
+          "text": "Subsections (1) to (4) were repealed, as from 1 July 2003, by section 266 Local Government Act 2002 (2002 No 84). See sections 273 to 314 of that Act as to the "
+        },
+        {
+          "id": "DLM261823",
+          "text": "Subsection (5) was repealed, as from 28 June 2006, by section 6 Local Local Government Act 1974 Amendment Act 2006 (2006 No 27)."
+        },
+        {
+          "id": "DLM261824",
+          "text": "Subsection (6)(b) was repealed, as from 1 April 2000, by section 7 Children's Health Camps Board Dissolution Act 1999 (1999 No 141)."
+        },
+        {
+          "id": "DLM261825",
+          "text": "Subsection (6)(c) was repealed, as from 1 July 1996, by section 80 Dog Control Act 1996 (1996 No 13)."
+        },
+        {
+          "id": "DLM261826",
+          "text": "Subsections (6) to (10) were repealed, as from 28 June 2006, by section 6 Local Local Government Act 1974 Amendment Act 2006 (2006 No 27)."
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "body_children": [
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov",
+        "subprov"
+      ],
+      "file": "act_public_1993_82_en_2025-11-27B.xml",
+      "id": "DLM304295",
+      "kind": "all_labelled_deleted",
+      "label": "10",
+      "notes": [
+        {
+          "id": "DLM304296",
+          "text": "Section 10: substituted, on 1 January 2002, by section 5 of the Human Rights Amendment Act 2001 (2001 No 96)."
+        },
+        {
+          "id": "DLM304297",
+          "text": "Section 10(1): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        },
+        {
+          "id": "DLM6874791",
+          "text": "Section 10(2): repealed, on 15 June 2016, by section 8 of the Human Rights Amendment Act 2016 (2016 No 28)."
+        },
+        {
+          "id": "DLM6874792",
+          "text": "Section 10(3): repealed, on 15 June 2016, by section 8 of the Human Rights Amendment Act 2016 (2016 No 28)."
+        },
+        {
+          "id": "DLM3453616",
+          "text": "Section 10(4): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        },
+        {
+          "id": "DLM3453614",
+          "text": "Section 10(5): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        },
+        {
+          "id": "DLM304400",
+          "text": "Section 10(6): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        },
+        {
+          "id": "DLM3453618",
+          "text": "Section 10(7): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        },
+        {
+          "id": "DLM3453620",
+          "text": "Section 10(8): repealed, on 25 January 2005, by section 200 of the Crown Entities Act 2004 (2004 No 115)."
+        }
+      ],
+      "subprov_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "subprov_statuses": [
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed",
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_1999_142_en_2026-09-23.xml",
+      "id": "DLM51977",
+      "kind": "single_unlabelled",
+      "label": "201",
+      "notes": [
+        {
+          "id": "DLM1859822",
+          "text": "Section 201: expired, on 1 January 2006, by section 202."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "expired"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2002_12_en_2021-10-28.xml",
+      "id": "DLM142602",
+      "kind": "single_unlabelled",
+      "label": "50",
+      "notes": [
+        {
+          "id": "DLM2392902",
+          "text": "Section 50: expired, on 2 June 2003, by section 51."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "expired"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2003_118_en_2026-11-18.xml",
+      "id": "DLM5285411",
+      "kind": "single_unlabelled",
+      "label": "114",
+      "notes": [
+        {
+          "id": "LMS1607383",
+          "text": "Section 114: repealed, on 7 May 2026, by section 23 of the Local Government (Auckland Council) (Transport Governance) Amendment Act 2026 (2026 No 15)."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2003_17_en_2026-02-28.xml",
+      "id": "DLM190215",
+      "kind": "single_unlabelled",
+      "label": "43",
+      "notes": [
+        {
+          "id": "LMS636361",
+          "text": "Section 43: repealed, on 28 October 2021, by section 3 of the Secondary Legislation Act 2021 (2021 No 7)."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "id": "DLM7221906",
+      "kind": "single_unlabelled",
+      "label": "MB 14",
+      "notes": [
+        {
+          "id": "DLM7225561",
+          "text": "Section MB 14: inserted (with effect on 1 April 2014 and applying for discharges from bankruptcy after 1 April 2014), on 30 March 2017, by section 166(1) of the"
+        },
+        {
+          "id": "DLM7225562",
+          "text": "Section MB 14: repealed, on 30 March 2017, by section 167 of the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017 (201"
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2013_38_en_2022-04-12B.xml",
+      "id": "DLM5072308",
+      "kind": "single_unlabelled",
+      "label": "55",
+      "notes": [
+        {
+          "id": "LMS635563",
+          "text": "Section 55: repealed, on 28 October 2021, by section 3 of the Secondary Legislation Act 2021 (2021 No 7)."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2014_32_en_2026-11-02.xml",
+      "id": "DLM2996324",
+      "kind": "single_unlabelled",
+      "label": "214",
+      "notes": [
+        {
+          "id": "LMS564344",
+          "text": "Section 214: repealed, on 28 October 2021, by section 3 of the Secondary Legislation Act 2021 (2021 No 7)."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "act_public_2021_55_en_2021-12-21.xml",
+      "id": "LMS479582",
+      "kind": "single_unlabelled",
+      "label": "29",
+      "notes": [
+        {
+          "id": "LMS631896",
+          "text": "Section 29: repealed, on 21 December 2021, by section 36 of the Sexual Violence Legislation Act 2021 (2021 No 60)."
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "repealed"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "secondary-legislation_pco-drafted_2017_174_en_2026-06-04B.xml",
+      "id": "LMS923114",
+      "kind": "single_unlabelled",
+      "label": "77A",
+      "notes": [
+        {
+          "id": "LMS1624698",
+          "text": "Regulation 77A: revoked, on 4 June 2026, by regulation 36 of the Resource Management (National Environmental Standards for Commercial Forestry) Amendment Regula"
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "revoked"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "secondary-legislation_pco-drafted_2017_174_en_2026-06-04B.xml",
+      "id": "DLM7372463",
+      "kind": "single_unlabelled",
+      "label": "3",
+      "notes": [
+        {
+          "id": "LMS1624805",
+          "text": "Schedule 3 clause 3: revoked, on 4 June 2026, by regulation 41(9) of the Resource Management (National Environmental Standards for Commercial Forestry) Amendmen"
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "revoked"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    },
+    {
+      "body_children": [
+        "subprov"
+      ],
+      "file": "secondary-legislation_pco-drafted_2017_174_en_2026-06-04B.xml",
+      "id": "DLM7372126",
+      "kind": "single_unlabelled",
+      "label": "4",
+      "notes": [
+        {
+          "id": "LMS1624806",
+          "text": "Schedule 3 clause 4: revoked, on 4 June 2026, by regulation 41(9) of the Resource Management (National Environmental Standards for Commercial Forestry) Amendmen"
+        }
+      ],
+      "subprov_labels": [
+        ""
+      ],
+      "subprov_statuses": [
+        "revoked"
+      ],
+      "subprov_text_chars": [
+        0
+      ]
+    }
+  ]
+}

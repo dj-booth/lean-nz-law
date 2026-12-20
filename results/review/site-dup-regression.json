@@ -1,0 +1,159 @@
+{
+ "kind": "site-duplicate-work-regression",
+ "note": "usage (repo root): python3 docs/review/site_dup_regression.py OUT.json",
+ "class": "tests.test_build_site.DuplicateWorkRegressionTests",
+ "copy_of_queue_11_data": {
+  "entries": 8915,
+  "queue_11_entries": 8915,
+  "entries_equal": true,
+  "file_bytes_equal": true
+ },
+ "versions": {
+  "1cdeb57": {
+   "what": "the build Astra 13 checked",
+   "tests": {
+    "test_a_search_for_the_acts_root_id_finds_both_its_rows": "FAIL",
+    "test_instruments_csv_lists_each_work_once_and_sums_to_the_sites_totals": "FAIL",
+    "test_rows_naming_the_act_link_its_page_without_the_id_it_lacks": "FAIL",
+    "test_the_build_refuses_downloads_that_count_a_work_twice": "ERROR",
+    "test_the_copy_lists_the_act_twice_as_queue_11_did": "ok",
+    "test_the_second_entry_changes_nothing_the_build_writes": "FAIL"
+   },
+   "tests_passed": 1,
+   "tests_run": 6,
+   "unittest_exit": 1,
+   "first_reasons": [
+    "module 'build_site' has no attribute 'output_problems'",
+    "Lists differ: [''] != ['DLM229597']",
+    "Tuples differ: (8915, 8914) != (8914, 8914)",
+    "Tuples differ: ('DLM[20 chars]w.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808') != ('DLM[20 chars]w.legislation.govt.nz/act/public/1991/38/en/latest/')",
+    "b'<!D[2390 chars]ash\">dbdd3fe3ef65b1cd43bb5baed7293545927203b6c[8365 chars]l>\\n' != b'<!D[2390 chars]ash\">9b19f7c1e023902a39ccaeb9efebb9649dfc037f9[8365 chars]l>\\n' : data.html"
+   ],
+   "site_from_the_copy": {
+    "instruments_csv_rows": 8915,
+    "distinct_works": 8914,
+    "findings_column_sum": 16692,
+    "findings_shown": 16690,
+    "not_findings_column_sum": 13608,
+    "not_findings_shown": 13608,
+    "named_outside_the_corpus_shown": 25,
+    "explorer_root_ids_of_the_act": [
+     ""
+    ],
+    "search_DLM229597": [
+     [
+      "repealed",
+      1730
+     ]
+    ],
+    "rows_7343_7344": {
+     "7343": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38); that work is not in the corpus"
+     },
+     "7344": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38); that work is not in the corpus"
+     }
+    }
+   }
+  },
+  "3a1f449": {
+   "what": "the last commit of queue 13",
+   "tests": {
+    "test_a_search_for_the_acts_root_id_finds_both_its_rows": "ok",
+    "test_instruments_csv_lists_each_work_once_and_sums_to_the_sites_totals": "ok",
+    "test_rows_naming_the_act_link_its_page_without_the_id_it_lacks": "FAIL",
+    "test_the_build_refuses_downloads_that_count_a_work_twice": "ERROR",
+    "test_the_copy_lists_the_act_twice_as_queue_11_did": "ok",
+    "test_the_second_entry_changes_nothing_the_build_writes": "ok"
+   },
+   "tests_passed": 4,
+   "tests_run": 6,
+   "unittest_exit": 1,
+   "first_reasons": [
+    "module 'build_site' has no attribute 'output_problems'",
+    "Tuples differ: ('DLM[20 chars]w.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808') != ('DLM[20 chars]w.legislation.govt.nz/act/public/1991/38/en/latest/')"
+   ],
+   "site_from_the_copy": {
+    "instruments_csv_rows": 8914,
+    "distinct_works": 8914,
+    "findings_column_sum": 16690,
+    "findings_shown": 16690,
+    "not_findings_column_sum": 13608,
+    "not_findings_shown": 13608,
+    "named_outside_the_corpus_shown": 24,
+    "explorer_root_ids_of_the_act": [
+     "DLM229597"
+    ],
+    "search_DLM229597": [
+     [
+      "repealed",
+      1730
+     ],
+     [
+      "below-section",
+      535
+     ]
+    ],
+    "rows_7343_7344": {
+     "7343": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38)"
+     },
+     "7344": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/#DLM229808",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38)"
+     }
+    }
+   }
+  },
+  "working tree": {
+   "what": "queue 14",
+   "tests": {
+    "test_a_search_for_the_acts_root_id_finds_both_its_rows": "ok",
+    "test_instruments_csv_lists_each_work_once_and_sums_to_the_sites_totals": "ok",
+    "test_rows_naming_the_act_link_its_page_without_the_id_it_lacks": "ok",
+    "test_the_build_refuses_downloads_that_count_a_work_twice": "ok",
+    "test_the_copy_lists_the_act_twice_as_queue_11_did": "ok",
+    "test_the_second_entry_changes_nothing_the_build_writes": "ok"
+   },
+   "tests_passed": 6,
+   "tests_run": 6,
+   "unittest_exit": 0,
+   "first_reasons": [],
+   "site_from_the_copy": {
+    "instruments_csv_rows": 8914,
+    "distinct_works": 8914,
+    "findings_column_sum": 16690,
+    "findings_shown": 16690,
+    "not_findings_column_sum": 13608,
+    "not_findings_shown": 13608,
+    "named_outside_the_corpus_shown": 24,
+    "explorer_root_ids_of_the_act": [
+     "DLM229597"
+    ],
+    "search_DLM229597": [
+     [
+      "repealed",
+      1730
+     ],
+     [
+      "below-section",
+      535
+     ]
+    ],
+    "rows_7343_7344": {
+     "7343": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38); that work is in the corpus but has no element with this id"
+     },
+     "7344": {
+      "target_link": "https://www.legislation.govt.nz/act/public/1991/38/en/latest/",
+      "detail": "A history note's structure names Māori Purposes (Wi Pere Trust) Act 1991 (1991 No 38); that work is in the corpus but has no element with this id"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2506 @@
+{
+ "a": "astra",
+ "b": "claude",
+ "classes": {
+  "lang id differs": {
+   "rows": 3133,
+   "verdicts": {
+    "claude agrees with the spec": 3133
+   },
+   "reasons": {
+    "no own id; astra null; claude the nearest ancestor's": 3133
+   }
+  },
+  "provision host differs": {
+   "rows": 2726,
+   "verdicts": {
+    "astra agrees with the spec": 2726
+   },
+   "reasons": {
+    "non-operative block only: non-operative: conv.end": 2696,
+    "non-operative block only: non-operative: signature-block": 27,
+    "non-operative block only: non-operative: skeleton=yes": 3
+   }
+  },
+  "provision path differs": {
+   "rows": 640,
+   "verdicts": {
+    "claude agrees with the spec": 640
+   },
+   "reasons": {
+    "astra the literal nesting; claude the spec's path (restarted at the schedule)": 640
+   }
+  },
+  "ref extra": {
+   "rows": 1,
+   "verdicts": {
+    "the spec lists this element as a reference": 1
+   },
+   "reasons": {
+    "quote.in only in claude": 1
+   }
+  },
+  "ref host differs": {
+   "rows": 446,
+   "verdicts": {
+    "astra agrees with the spec": 446
+   },
+   "reasons": {
+    "non-operative block only: non-operative: conv.end": 394,
+    "non-operative block only: non-operative: signature-block": 52
+   }
+  },
+  "ref site_id differs": {
+   "rows": 380117,
+   "verdicts": {
+    "claude agrees with the spec": 380117
+   },
+   "reasons": {
+    "astra null; nearest target-kind element is subprov without an id": 180505,
+    "astra null; nearest target-kind element is label-para without an id": 125052,
+    "astra names end.reprint-note (an ancestor), not a target kind": 31843,
+    "astra names explnote (an ancestor), not a target kind": 21824,
+    "astra null; nearest target-kind element is regulation with an id, in front > pursuant": 11208,
+    "astra null; nearest target-kind element is regulation with an id, in end > promulgation": 5729,
+    "astra names cover (an ancestor), not a target kind": 3048,
+    "astra names long-title (an ancestor), not a target kind": 455,
+    "astra names body (an ancestor), not a target kind": 383,
+    "astra null; nearest target-kind element is regulation with an id, in end > end.reprint-note": 30,
+    "astra null; nearest target-kind element is regulation with an id, in end > skeletons": 11,
+    "astra null; nearest target-kind element is act with an id, in end > end.reprint-note": 9,
+    "astra null; nearest target-kind element is prov without an id": 7,
+    "astra null; nearest target-kind element is head5 without an id": 7,
+    "astra names end (an ancestor), not a target kind": 4,
+    "astra null; nearest target-kind element is def-para without an id": 2
+   }
+  }
+ },
+ "unmatched": {
+  "count": 0,
+  "first": []
+ },
+ "samples": {
+  "lang id differs": [
+   {
+    "file": "act_public_2022_78_en_2022-12-16.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 31,
+     "b": "LMS15013",
+     "b_ordinal": 31,
+     "class": "lang id differs",
+     "field": "id",
+     "file": "act_public_2022_78_en_2022-12-16.xml",
+     "key": {
+      "id": null,
+      "kind": "subprov"
+     },
+     "type": "lang"
+    },
+    "matched": true,
+    "element": "subprov",
+    "ordinal_side": "astra",
+    "reason": "no own id; astra null; claude the nearest ancestor's",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS14999', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'LMS15373'}",
+     "part [1] {'id': 'LMS15109'}",
+     "prov [9] {'id': 'LMS15013'}",
+     "prov.body",
+     "subprov [7] {'xml:lang': 'mi-NZ'}"
+    ]
+   },
+   {
+    "file": "act_public_2019_40_en_2026-10-01.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 81,
+     "b": "LMS47966",
+     "b_ordinal": 81,
+     "class": "lang id differs",
+     "field": "id",
+     "file": "act_public_2019_40_en_2026-10-01.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para"
+     },
+     "type": "lang"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "no own id; astra null; claude the nearest ancestor's",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS47924', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'LMS48528'}",
+     "part [1] {'id': 'LMS48136'}",
+     "prov [9] {'id': 'LMS47966'}",
+     "prov.body",
+     "subprov [30] {'xml:lang': 'mi-NZ'}",
+     "para",
+     "label-para [b] {'xml:lang': 'mi-NZ'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2023_210_en_2023-08-28.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 329,
+     "b": "LMS883474",
+     "b_ordinal": 329,
+     "class": "lang id differs",
+     "field": "id",
+     "file": "secondary-legislation_pco-drafted_2023_210_en_2023-08-28.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para"
+     },
+     "type": "lang"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "no own id; astra null; claude the nearest ancestor's",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS883402', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'LMS883608'}",
+     "part [Wāhanga 3] {'id': 'LMS883480', 'xml:lang': 'mi-NZ'}",
+     "prov [28] {'id': 'LMS883474', 'xml:lang': 'mi-NZ'}",
+     "prov.body",
+     "subprov [3] {'xml:lang': 'mi-NZ'}",
+     "para",
+     "label-para [a] {'xml:lang': 'mi-NZ'}"
+    ]
+   }
+  ],
+  "provision host differs": [
+   {
+    "file": "act_public_1996_88_en_2026-10-01.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 5913,
+     "b": true,
+     "b_ordinal": 5913,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "act_public_1996_88_en_2026-10-01.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "2."
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM394191', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [1A] {'id': 'DLM401101', 'xml:lang': 'en-NZ'}",
+     "conv {'id': 'DLM401103', 'xml:lang': 'en-NZ'}",
+     "conv.end {'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [II] {'id': 'DLM401189', 'xml:lang': 'en-NZ'}",
+     "schedule.misc",
+     "para {'xml:lang': 'en-NZ'}",
+     "label-para [2.] {'xml:lang': 'en-NZ'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 154,
+     "b": true,
+     "b_ordinal": 154,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "5."
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM92681', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [Schedule] {'id': 'DLM92688', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "conv {'id': 'DLM92689', 'xml:lang': 'en-NZ'}",
+     "conv.end {'xml:lang': 'en-NZ'}",
+     "conv {'id': 'DLM2020873'}",
+     "conv.body {'id': 'DLM2020874'}",
+     "para",
+     "label-para [5.] {'skeleton': 'no'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2014_209_en_2014-06-23.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 151,
+     "b": true,
+     "b_ordinal": 151,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2014_209_en_2014-06-23.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "g)"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM6161652', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [] {'id': 'DLM6161601'}",
+     "conv {'id': 'DLM6161660'}",
+     "conv.end",
+     "conv {'id': 'DLM6161665'}",
+     "conv.body {'id': 'DLM6161666'}",
+     "head1 {'id': 'DLM6161667'}",
+     "para",
+     "label-para [B.] {'skeleton': 'no'}",
+     "para",
+     "label-para [1.] {'skeleton': 'no'}",
+     "para",
+     "label-para [g)] {'skeleton': 'no'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 85,
+     "b": true,
+     "b_ordinal": 85,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "2"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM2377615', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [2] {'id': 'DLM2375710'}",
+     "schedule.forms",
+     "form {'id': 'DLM2375733'}",
+     "form.body",
+     "signature-block",
+     "para",
+     "label-para [2]"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1970_84_en_1970-02-05.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 1,
+     "b": true,
+     "b_ordinal": 1,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_1970_84_en_1970-02-05.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "i"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM32117', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM32151', 'xml:lang': 'en-NZ'}",
+     "signature-block",
+     "para {'xml:lang': 'en-NZ'}",
+     "label-para [i] {'skeleton': 'no', 'xml:lang': 'en-NZ'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 76,
+     "b": true,
+     "b_ordinal": 76,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "1"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM2377615', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [2] {'id': 'DLM2375710'}",
+     "schedule.forms",
+     "form {'id': 'DLM2375729'}",
+     "form.body",
+     "signature-block",
+     "para",
+     "label-para [1]"
+    ]
+   },
+   {
+    "file": "act_public_2007_97_en_2026-09-04.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 15995,
+     "b": true,
+     "b_ordinal": 15995,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "act_public_2007_97_en_2026-09-04.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "cd"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: skeleton=yes",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM1512300', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM1512303'}",
+     "part [F] {'id': 'DLM1516252'}",
+     "subpart {'id': 'DLM1516396'}",
+     "prov [FE 2] {'id': 'DLM1516400'}",
+     "prov.body",
+     "subprov [1]",
+     "para",
+     "label-para [cd] {'skeleton': 'yes'}"
+    ]
+   },
+   {
+    "file": "act_public_2004_90_en_2026-02-17.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 1325,
+     "b": true,
+     "b_ordinal": 1325,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "act_public_2004_90_en_2026-02-17.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "b"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: skeleton=yes",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM317232', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM317235'}",
+     "part [3] {'id': 'DLM317950'}",
+     "prov [139] {'id': 'DLM317970'}",
+     "prov.body",
+     "subprov []",
+     "para",
+     "label-para [b] {'skeleton': 'yes'}"
+    ]
+   },
+   {
+    "file": "act_public_2004_90_en_2026-02-17.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 1324,
+     "b": true,
+     "b_ordinal": 1324,
+     "class": "provision host differs",
+     "field": "host",
+     "file": "act_public_2004_90_en_2026-02-17.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "a"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: skeleton=yes",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM317232', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM317235'}",
+     "part [3] {'id': 'DLM317950'}",
+     "prov [139] {'id': 'DLM317970'}",
+     "prov.body",
+     "subprov []",
+     "para",
+     "label-para [a] {'skeleton': 'yes'}"
+    ]
+   }
+  ],
+  "provision path differs": [
+   {
+    "file": "act_public_2022_16_en_2022-04-20.xml",
+    "row": {
+     "a": [
+      "4",
+      "4",
+      "2",
+      "a"
+     ],
+     "a_ordinal": 190,
+     "b": [
+      "4",
+      "2",
+      "a"
+     ],
+     "b_ordinal": 190,
+     "class": "provision path differs",
+     "field": "path",
+     "file": "act_public_2022_16_en_2022-04-20.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "a"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "astra the literal nesting; claude the spec's path (restarted at the schedule)",
+    "schedule": "LMS654927",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS654832', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [3] {'id': 'LMS654951'}",
+     "schedule.provisions",
+     "part [1] {'id': 'LMS654929'}",
+     "prov [4] {'id': 'LMS654928'}",
+     "prov.body",
+     "subprov []",
+     "para",
+     "amend",
+     "schedule [2] {'id': 'LMS654927'}",
+     "schedule.provisions",
+     "prov [4] {'id': 'LMS654895'}",
+     "prov.body",
+     "subprov [2]",
+     "para",
+     "label-para [a]"
+    ]
+   },
+   {
+    "file": "act_public_1998_115_en_2010-10-01.xml",
+    "row": {
+     "a": [
+      "2",
+      "2",
+      "1"
+     ],
+     "a_ordinal": 10,
+     "b": [
+      "1"
+     ],
+     "b_ordinal": 10,
+     "class": "provision path differs",
+     "field": "path",
+     "file": "act_public_1998_115_en_2010-10-01.xml",
+     "key": {
+      "id": "DLM18066",
+      "kind": "prov",
+      "label": "1"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "prov",
+    "ordinal_side": "astra",
+    "reason": "astra the literal nesting; claude the spec's path (restarted at the schedule)",
+    "schedule": "DLM18065",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM18057', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM18061', 'xml:lang': 'en-NZ'}",
+     "prov [2] {'id': 'DLM18063', 'xml:lang': 'en-NZ'}",
+     "prov.body",
+     "subprov [2] {'xml:lang': 'en-NZ'}",
+     "para {'xml:lang': 'en-NZ'}",
+     "amend {'quote': '1'}",
+     "schedule [M] {'id': 'DLM18065', 'quote': '1', 'xml:lang': 'en-NZ'}",
+     "schedule.misc",
+     "prov [1] {'id': 'DLM18066', 'xml:lang': 'en-NZ'}"
+    ]
+   },
+   {
+    "file": "act_public_2022_16_en_2022-04-20.xml",
+    "row": {
+     "a": [
+      "4",
+      "5",
+      "2",
+      "b",
+      "i"
+     ],
+     "a_ordinal": 212,
+     "b": [
+      "5",
+      "2",
+      "b",
+      "i"
+     ],
+     "b_ordinal": 212,
+     "class": "provision path differs",
+     "field": "path",
+     "file": "act_public_2022_16_en_2022-04-20.xml",
+     "key": {
+      "id": null,
+      "kind": "label-para",
+      "label": "i"
+     },
+     "type": "provision"
+    },
+    "matched": true,
+    "element": "label-para",
+    "ordinal_side": "astra",
+    "reason": "astra the literal nesting; claude the spec's path (restarted at the schedule)",
+    "schedule": "LMS654927",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS654832', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [3] {'id': 'LMS654951'}",
+     "schedule.provisions",
+     "part [1] {'id': 'LMS654929'}",
+     "prov [4] {'id': 'LMS654928'}",
+     "prov.body",
+     "subprov []",
+     "para",
+     "amend",
+     "schedule [2] {'id': 'LMS654927'}",
+     "schedule.provisions",
+     "prov [5] {'id': 'LMS654896'}",
+     "prov.body",
+     "subprov [2]",
+     "para",
+     "label-para [b]",
+     "para",
+     "label-para [i]"
+    ]
+   }
+  ],
+  "ref extra": [
+   {
+    "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+    "row": {
+     "b": {
+      "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+      "host": false,
+      "href": "DLM6174502",
+      "kind": "quote.in",
+      "ordinal": 2384,
+      "ref_id": "DLM6955623",
+      "site_id": "DLM6953109",
+      "site_status": "live",
+      "type": "ref"
+     },
+     "class": "ref extra",
+     "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "quote.in",
+    "ordinal_side": "claude",
+    "reason": "quote.in only in claude",
+    "verdict": "the spec lists this element as a reference",
+    "blocks": [
+     "quoted text"
+    ],
+    "chain": [
+     "regulation {'id': 'DLM6959800', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [1] {'id': 'DLM6953078', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM6953109'}",
+     "form.body",
+     "para",
+     "label-para [1]",
+     "para",
+     "text",
+     "insertwords",
+     "citation",
+     "quote.in {'id': 'DLM6955623', 'href': 'DLM6174502'}"
+    ]
+   }
+  ],
+  "ref host differs": [
+   {
+    "file": "act_public_1991_38_en_2022-04-12.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 274,
+     "b": true,
+     "b_ordinal": 274,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "act_public_1991_38_en_2022-04-12.xml",
+     "key": {
+      "href": "DLM7262599",
+      "kind": "intref",
+      "ref_id": "DLM7263541"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM229597', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [1] {'id': 'DLM7262098'}",
+     "conv {'id': 'DLM7262099'}",
+     "conv.end",
+     "schedule.group",
+     "schedule [Appendix 4] {'id': 'DLM7262597'}",
+     "schedule.provisions",
+     "prov [3] {'id': 'DLM7262600'}",
+     "prov.body",
+     "subprov [3.2]",
+     "para",
+     "text",
+     "citation",
+     "intref {'id': 'DLM7263541', 'href': 'DLM7262599'}"
+    ]
+   },
+   {
+    "file": "act_public_1996_37_en_2022-12-15.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 172,
+     "b": true,
+     "b_ordinal": 172,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "act_public_1996_37_en_2022-12-15.xml",
+     "key": {
+      "href": "DLM2210465",
+      "kind": "pageref",
+      "ref_id": "DLM3060749"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "pageref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM386863'}",
+     "schedule.group",
+     "schedule [] {'id': 'DLM388317'}",
+     "conv {'id': 'DLM388318'}",
+     "conv.end",
+     "schedule.group",
+     "schedule [] {'id': 'DLM3057619'}",
+     "contents",
+     "legtable",
+     "table {'id': 'DLM3057686'}",
+     "tgroup",
+     "tbody",
+     "row",
+     "entry",
+     "pageref {'id': 'DLM3060749', 'href': 'DLM2210465'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 697,
+     "b": true,
+     "b_ordinal": 697,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+     "key": {
+      "href": "DLM10742",
+      "kind": "intref",
+      "ref_id": "DLM6359420"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: conv.end",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM10100', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [] {'id': 'DLM10106'}",
+     "conv {'id': 'DLM10107'}",
+     "conv.end",
+     "schedule.group",
+     "schedule [2] {'id': 'DLM10736'}",
+     "schedule.provisions",
+     "prov [6C] {'id': 'DLM6358992'}",
+     "prov.body",
+     "subprov [1]",
+     "para",
+     "text",
+     "citation",
+     "intref {'id': 'DLM6359420', 'href': 'DLM10742'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 870,
+     "b": true,
+     "b_ordinal": 870,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+     "key": {
+      "href": "DLM239099",
+      "kind": "extref",
+      "ref_id": "DLM7475846"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM195259', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [1] {'id': 'DLM195846', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM196418', 'xml:lang': 'en-NZ'}",
+     "form.body",
+     "signature-block",
+     "sig.para",
+     "insertwords",
+     "citation",
+     "extref {'id': 'DLM7475846', 'href': 'DLM239099'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 506,
+     "b": true,
+     "b_ordinal": 506,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+     "key": {
+      "href": "DLM239099",
+      "kind": "extref",
+      "ref_id": "LMS413026"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM195259', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [1] {'id': 'DLM195846', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM7445852', 'xml:lang': 'en-NZ'}",
+     "form.body",
+     "signature-block",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS413026', 'href': 'DLM239099'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+    "row": {
+     "a": false,
+     "a_ordinal": 580,
+     "b": true,
+     "b_ordinal": 580,
+     "class": "ref host differs",
+     "field": "host",
+     "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+     "key": {
+      "href": "DLM239099",
+      "kind": "extref",
+      "ref_id": "DLM7446809"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "non-operative block only: non-operative: signature-block",
+    "verdict": "astra agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM195259', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [1] {'id': 'DLM195846', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM7445856', 'xml:lang': 'en-NZ'}",
+     "form.body",
+     "signature-block",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'DLM7446809', 'href': 'DLM239099'}"
+    ]
+   }
+  ],
+  "ref site_id differs": [
+   {
+    "file": "act_public_1953_95_en_2021-10-28.xml",
+    "row": {
+     "a": "DLM282041",
+     "a_ordinal": 194,
+     "b": "DLM282037",
+     "b_ordinal": 194,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1953_95_en_2021-10-28.xml",
+     "key": {
+      "href": "DLM1583888",
+      "kind": "amending-provision",
+      "ref_id": "DLM2204454"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names body (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM282037', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM282041', 'xml:lang': 'en-NZ'}",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM2204185'}",
+     "amending-provision {'id': 'DLM2204454', 'href': 'DLM1583888'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1999_202_en_2024-10-01.xml",
+    "row": {
+     "a": "DLM288427",
+     "a_ordinal": 49,
+     "b": "DLM288424",
+     "b_ordinal": 49,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1999_202_en_2024-10-01.xml",
+     "key": {
+      "href": "LMS367713",
+      "kind": "amending-provision",
+      "ref_id": "LMS395794"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names body (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM288424', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM288427', 'xml:lang': 'en-NZ'}",
+     "notes",
+     "history",
+     "history-note {'id': 'LMS395742'}",
+     "amending-provision {'id': 'LMS395794', 'href': 'LMS367713'}"
+    ]
+   },
+   {
+    "file": "act_public_1998_70_en_2005-01-25.xml",
+    "row": {
+     "a": "DLM427755",
+     "a_ordinal": 18,
+     "b": "DLM427751",
+     "b_ordinal": 18,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1998_70_en_2005-01-25.xml",
+     "key": {
+      "href": "DLM333210",
+      "kind": "amending-provision",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names body (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM427751', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM427755', 'xml:lang': 'en-NZ'}",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM2838408'}",
+     "amending-provision {'href': 'DLM333210'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1999_392_en_2019-01-01.xml",
+    "row": {
+     "a": "DLM1045",
+     "a_ordinal": 1,
+     "b": "DLM1044",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1999_392_en_2019-01-01.xml",
+     "key": {
+      "href": "DLM2998524",
+      "kind": "extref",
+      "ref_id": "LMS152798"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names cover (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM1044', 'xml:lang': 'en-NZ'}",
+     "cover {'id': 'DLM1045'}",
+     "cover.reprint-note",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS152798', 'href': 'DLM2998524'}"
+    ]
+   },
+   {
+    "file": "act_public_2008_66_en_2026-07-10.xml",
+    "row": {
+     "a": "DLM1151921",
+     "a_ordinal": 1,
+     "b": "DLM1151900",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2008_66_en_2026-07-10.xml",
+     "key": {
+      "href": "DLM7298371",
+      "kind": "extref",
+      "ref_id": "LMS636147"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names cover (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM1151900', 'xml:lang': 'en-NZ'}",
+     "cover {'id': 'DLM1151921'}",
+     "cover.reprint-note",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS636147', 'href': 'DLM7298371'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2016_54_en_2018-12-21.xml",
+    "row": {
+     "a": "DLM6741307",
+     "a_ordinal": 1,
+     "b": "DLM6741306",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2016_54_en_2018-12-21.xml",
+     "key": {
+      "href": "DLM2998524",
+      "kind": "extref",
+      "ref_id": "LMS150921"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names cover (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM6741306', 'xml:lang': 'en-NZ'}",
+     "cover {'id': 'DLM6741307'}",
+     "cover.reprint-note",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS150921', 'href': 'DLM2998524'}"
+    ]
+   },
+   {
+    "file": "act_public_1935_34_en_2021-10-28.xml",
+    "row": {
+     "a": "DLM1127905",
+     "a_ordinal": 156,
+     "b": "DLM219026",
+     "b_ordinal": 156,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1935_34_en_2021-10-28.xml",
+     "key": {
+      "href": "DLM440504",
+      "kind": "amending-provision",
+      "ref_id": "DLM5208784"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names end (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM219026', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM1127905'}",
+     "skeletons {'id': 'DLM5207625'}",
+     "skeleton.act {'id': 'DLM5207626'}",
+     "skeleton.act.body",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM5205425'}",
+     "amending-provision {'id': 'DLM5208784', 'href': 'DLM440504'}"
+    ]
+   },
+   {
+    "file": "act_public_2017_30_en_2025-11-27.xml",
+    "row": {
+     "a": "DLM6962733",
+     "a_ordinal": 2477,
+     "b": "DLM6731002",
+     "b_ordinal": 2477,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2017_30_en_2025-11-27.xml",
+     "key": {
+      "href": "DLM214773",
+      "kind": "amending-provision",
+      "ref_id": "LMS127266"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names end (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM6731002', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM6962733'}",
+     "skeletons {'id': 'LMS127153'}",
+     "skeleton.act {'id': 'LMS127241'}",
+     "skeleton.act.body",
+     "notes",
+     "history",
+     "history-note {'id': 'LMS127184'}",
+     "amending-provision {'id': 'LMS127266', 'href': 'DLM214773'}"
+    ]
+   },
+   {
+    "file": "act_public_2017_30_en_2025-11-27.xml",
+    "row": {
+     "a": "DLM6962733",
+     "a_ordinal": 2488,
+     "b": "DLM6731002",
+     "b_ordinal": 2488,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2017_30_en_2025-11-27.xml",
+     "key": {
+      "href": "DLM245843",
+      "kind": "amending-provision",
+      "ref_id": "LMS127277"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names end (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM6731002', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM6962733'}",
+     "skeletons {'id': 'LMS127153'}",
+     "skeleton.act {'id': 'LMS127241'}",
+     "skeleton.act.body",
+     "notes",
+     "history",
+     "history-note {'id': 'LMS127216'}",
+     "amending-provision {'id': 'LMS127277', 'href': 'DLM245843'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2001_248_en_2024-06-30.xml",
+    "row": {
+     "a": "LMS721974",
+     "a_ordinal": 16,
+     "b": "DLM73676",
+     "b_ordinal": 16,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2001_248_en_2024-06-30.xml",
+     "key": {
+      "href": "DLM7298371",
+      "kind": "extref",
+      "ref_id": "LMS721979"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names end.reprint-note (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM73676', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM73691', 'xml:lang': 'en-NZ'}",
+     "end.reprint-note {'id': 'LMS721974'}",
+     "reprint.notes",
+     "reprint.note",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS721979', 'href': 'DLM7298371'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1991_133_en_1991-07-26.xml",
+    "row": {
+     "a": "DLM3624537",
+     "a_ordinal": 9,
+     "b": "DLM147898",
+     "b_ordinal": 9,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1991_133_en_1991-07-26.xml",
+     "key": {
+      "href": "DLM195439",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names end.reprint-note (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM147898', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM148309', 'xml:lang': 'en-NZ'}",
+     "end.reprint-note {'id': 'DLM3624537'}",
+     "reprint.notes",
+     "reprint.note",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'DLM195439'}"
+    ]
+   },
+   {
+    "file": "act_public_1994_165_en_2025-11-27.xml",
+    "row": {
+     "a": "LMS138582",
+     "a_ordinal": 121,
+     "b": "DLM347443",
+     "b_ordinal": 121,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1994_165_en_2025-11-27.xml",
+     "key": {
+      "href": "DLM6942680",
+      "kind": "extref",
+      "ref_id": "DLM7178601"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names end.reprint-note (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM347443', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM1205702'}",
+     "end.reprint-note {'id': 'LMS138582'}",
+     "reprint.notes",
+     "reprint.note",
+     "reprint.amend",
+     "citation",
+     "extref {'id': 'DLM7178601', 'href': 'DLM6942680'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2018_231_en_2018-11-12.xml",
+    "row": {
+     "a": "LMS118302",
+     "a_ordinal": 15,
+     "b": "LMS118284",
+     "b_ordinal": 15,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2018_231_en_2018-11-12.xml",
+     "key": {
+      "href": "LMS118290",
+      "kind": "intref",
+      "ref_id": "LMS118340"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "astra names explnote (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS118284', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS118303'}",
+     "explnote {'id': 'LMS118302'}",
+     "para",
+     "text",
+     "emphasis",
+     "citation",
+     "intref {'id': 'LMS118340', 'href': 'LMS118290'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2019_44_en_2019-02-25.xml",
+    "row": {
+     "a": "LMS156075",
+     "a_ordinal": 23,
+     "b": "LMS156063",
+     "b_ordinal": 23,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2019_44_en_2019-02-25.xml",
+     "key": {
+      "href": "DLM6316680",
+      "kind": "extref",
+      "ref_id": "LMS156098"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra names explnote (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS156063', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS156076'}",
+     "explnote {'id': 'LMS156075'}",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS156098', 'href': 'DLM6316680'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2024_42_en_2024-04-09.xml",
+    "row": {
+     "a": "LMS938628",
+     "a_ordinal": 3,
+     "b": "LMS938619",
+     "b_ordinal": 3,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2024_42_en_2024-04-09.xml",
+     "key": {
+      "href": "LMS938626",
+      "kind": "intref",
+      "ref_id": "LMS938633"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "astra names explnote (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS938619', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS938629'}",
+     "explnote {'id': 'LMS938628'}",
+     "para",
+     "text",
+     "emphasis",
+     "citation",
+     "intref {'id': 'LMS938633', 'href': 'LMS938626'}"
+    ]
+   },
+   {
+    "file": "act_public_1990_49_en_2007-09-03.xml",
+    "row": {
+     "a": "DLM210982",
+     "a_ordinal": 1,
+     "b": "DLM210979",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1990_49_en_2007-09-03.xml",
+     "key": {
+      "href": "DLM97376",
+      "kind": "atidlm:link",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "atidlm:link",
+    "ordinal_side": "astra",
+    "reason": "astra names long-title (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM210979', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'DLM210981', 'xml:lang': 'en-NZ'}",
+     "long-title {'id': 'DLM210982', 'xml:lang': 'en-NZ'}",
+     "para {'xml:lang': 'en-NZ'}",
+     "text",
+     "citation",
+     "atidlm:link"
+    ]
+   },
+   {
+    "file": "act_public_1984_11_en_2007-09-03.xml",
+    "row": {
+     "a": "DLM75169",
+     "a_ordinal": 1,
+     "b": "DLM75166",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1984_11_en_2007-09-03.xml",
+     "key": {
+      "href": "DLM250585",
+      "kind": "atidlm:link",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "atidlm:link",
+    "ordinal_side": "astra",
+    "reason": "astra names long-title (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM75166', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'DLM75168', 'xml:lang': 'en-NZ'}",
+     "long-title {'id': 'DLM75169', 'xml:lang': 'en-NZ'}",
+     "para {'xml:lang': 'en-NZ'}",
+     "text",
+     "citation",
+     "atidlm:link"
+    ]
+   },
+   {
+    "file": "act_public_1999_115_en_2026-09-23.xml",
+    "row": {
+     "a": "DLM43066",
+     "a_ordinal": 3,
+     "b": "DLM43063",
+     "b_ordinal": 3,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1999_115_en_2026-09-23.xml",
+     "key": {
+      "href": "DLM7371541",
+      "kind": "amending-provision",
+      "ref_id": "LMS134380"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra names long-title (an ancestor), not a target kind",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM43063', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'DLM43065', 'xml:lang': 'en-NZ'}",
+     "long-title {'id': 'DLM43066', 'xml:lang': 'en-NZ'}",
+     "notes",
+     "history",
+     "history-note {'id': 'LMS134341'}",
+     "amending-provision {'id': 'LMS134380', 'href': 'DLM7371541'}"
+    ]
+   },
+   {
+    "file": "act_public_2019_50_en_2021-10-28.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 375,
+     "b": "LMS169171",
+     "b_ordinal": 375,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2019_50_en_2021-10-28.xml",
+     "key": {
+      "href": "LMS291480",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is act with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS169171', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS250833'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "reprint.amend",
+     "citation",
+     "extref {'href': 'LMS291480'}"
+    ]
+   },
+   {
+    "file": "act_public_2019_50_en_2021-10-28.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 376,
+     "b": "LMS169171",
+     "b_ordinal": 376,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2019_50_en_2021-10-28.xml",
+     "key": {
+      "href": "LMS23706",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is act with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS169171', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS250833'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "reprint.amend",
+     "citation",
+     "extref {'href': 'LMS23706'}"
+    ]
+   },
+   {
+    "file": "act_public_2019_50_en_2021-10-28.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 372,
+     "b": "LMS169171",
+     "b_ordinal": 372,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2019_50_en_2021-10-28.xml",
+     "key": {
+      "href": "http://www.pco.govt.nz/editorial-conventions/",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is act with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS169171', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'LMS250833'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'http://www.pco.govt.nz/editorial-conventions/'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 36,
+     "b": "DLM1597952",
+     "b_ordinal": 36,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+     "key": {
+      "href": "DLM127554",
+      "kind": "extref",
+      "ref_id": "DLM7189229"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is def-para without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM1597943', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [] {'id': 'DLM1597901'}",
+     "schedule.forms",
+     "form {'id': 'DLM1597952'}",
+     "form.body",
+     "para",
+     "def-para",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'DLM7189229', 'href': 'DLM127554'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 35,
+     "b": "DLM1597952",
+     "b_ordinal": 35,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+     "key": {
+      "href": "DLM126527",
+      "kind": "leg-title",
+      "ref_id": "DLM7189228"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "leg-title",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is def-para without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM1597943', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [] {'id': 'DLM1597901'}",
+     "schedule.forms",
+     "form {'id': 'DLM1597952'}",
+     "form.body",
+     "para",
+     "def-para",
+     "para",
+     "text",
+     "citation",
+     "leg-title {'id': 'DLM7189228', 'href': 'DLM126527'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1998_253_en_2007-09-03.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 8,
+     "b": "DLM258067",
+     "b_ordinal": 8,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1998_253_en_2007-09-03.xml",
+     "key": {
+      "href": "DLM376809",
+      "kind": "atidlm:link",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "atidlm:link",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is head5 without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM258059', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [Schedule] {'id': 'DLM258066', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM258067', 'xml:lang': 'en-NZ'}",
+     "form.body",
+     "head5 {'xml:lang': 'en-NZ'}",
+     "heading {'xml:lang': 'en-NZ'}",
+     "citation",
+     "atidlm:link"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2000_17_en_2007-09-03.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 73,
+     "b": "DLM3161",
+     "b_ordinal": 73,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2000_17_en_2007-09-03.xml",
+     "key": {
+      "href": "DLM262175",
+      "kind": "atidlm:link",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "atidlm:link",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is head5 without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM3130', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "schedule.group {'xml:lang': 'en-NZ'}",
+     "schedule [Schedule] {'id': 'DLM3140', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "schedule.forms",
+     "form {'id': 'DLM3161', 'xml:lang': 'en-NZ'}",
+     "form.body",
+     "head5 {'xml:lang': 'en-NZ'}",
+     "heading {'xml:lang': 'en-NZ'}",
+     "citation",
+     "atidlm:link"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2011_374_en_2026-04-30.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1434,
+     "b": "DLM4073162",
+     "b_ordinal": 1434,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2011_374_en_2026-04-30.xml",
+     "key": {
+      "href": "DLM289881",
+      "kind": "leg-title",
+      "ref_id": "DLM4080321"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "leg-title",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is head5 without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM4072718', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [1] {'id': 'DLM4073147'}",
+     "schedule.forms",
+     "form {'id': 'DLM4073162'}",
+     "form.body",
+     "head5",
+     "heading",
+     "emphasis",
+     "citation",
+     "leg-title {'id': 'DLM4080321', 'href': 'DLM289881'}"
+    ]
+   },
+   {
+    "file": "act_public_2015_76_en_2022-04-12.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 585,
+     "b": "DLM6056474",
+     "b_ordinal": 585,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2015_76_en_2022-04-12.xml",
+     "key": {
+      "href": "DLM46307",
+      "kind": "extref",
+      "ref_id": "DLM6597794"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is label-para without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM6055801', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM6055879'}",
+     "part [3] {'id': 'DLM6056351'}",
+     "subpart {'id': 'DLM6056408'}",
+     "prov [166] {'id': 'DLM6056474'}",
+     "prov.body",
+     "subprov [1]",
+     "para",
+     "label-para [b]",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'DLM6597794', 'href': 'DLM46307'}"
+    ]
+   },
+   {
+    "file": "act_public_1998_110_en_2026-11-18.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1193,
+     "b": "DLM434679",
+     "b_ordinal": 1193,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1998_110_en_2026-11-18.xml",
+     "key": {
+      "href": "DLM435045",
+      "kind": "intref",
+      "ref_id": "LMS941189"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is label-para without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM433612', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM433616'}",
+     "part [5] {'id': 'DLM434634'}",
+     "prov [49] {'id': 'DLM434679'}",
+     "prov.body",
+     "subprov [1]",
+     "para",
+     "label-para [a]",
+     "para",
+     "text",
+     "insertwords",
+     "citation",
+     "intref {'id': 'LMS941189', 'href': 'DLM435045'}"
+    ]
+   },
+   {
+    "file": "act_public_2020_38_en_2026-10-01.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 4802,
+     "b": "LMS302310",
+     "b_ordinal": 4802,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2020_38_en_2026-10-01.xml",
+     "key": {
+      "href": "DLM59172",
+      "kind": "extref",
+      "ref_id": "LMS396705"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is label-para without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS170674', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [1] {'id': 'LMS172609', 'xml:lang': 'en-NZ'}",
+     "schedule.provisions",
+     "part [1] {'id': 'LMS193895'}",
+     "subpart {'id': 'LMS275890'}",
+     "prov [58] {'id': 'LMS302310'}",
+     "prov.body",
+     "subprov [6]",
+     "para",
+     "label-para [a]",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS396705', 'href': 'DLM59172'}"
+    ]
+   },
+   {
+    "file": "act_public_1908_15_en_2017-03-01.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 48,
+     "b": "DLM137810",
+     "b_ordinal": 48,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1908_15_en_2017-03-01.xml",
+     "key": {
+      "href": "DLM366899",
+      "kind": "amending-provision",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is prov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM137810', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM5801903'}",
+     "skeletons {'id': 'DLM6510826'}",
+     "skeleton.act {'id': 'DLM6510827'}",
+     "skeleton.act.body",
+     "prov [7A]",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM6510831'}",
+     "amending-provision {'href': 'DLM366899'}"
+    ]
+   },
+   {
+    "file": "act_public_1908_15_en_2017-03-01.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 50,
+     "b": "DLM137810",
+     "b_ordinal": 50,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1908_15_en_2017-03-01.xml",
+     "key": {
+      "href": "DLM366899",
+      "kind": "amending-provision",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is prov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM137810', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM5801903'}",
+     "skeletons {'id': 'DLM6510826'}",
+     "skeleton.act {'id': 'DLM6510827'}",
+     "skeleton.act.body",
+     "prov [7C]",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM6510833'}",
+     "amending-provision {'href': 'DLM366899'}"
+    ]
+   },
+   {
+    "file": "act_public_1908_15_en_2017-03-01.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 47,
+     "b": "DLM137810",
+     "b_ordinal": 47,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_1908_15_en_2017-03-01.xml",
+     "key": {
+      "href": "DLM163176",
+      "kind": "amending-provision",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "amending-provision",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is prov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM137810', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM5801903'}",
+     "skeletons {'id': 'DLM6510826'}",
+     "skeleton.act {'id': 'DLM6510827'}",
+     "skeleton.act.body",
+     "prov [5]",
+     "notes",
+     "history",
+     "history-note {'id': 'DLM6510829'}",
+     "amending-provision {'href': 'DLM163176'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2011_127_en_2020-02-03.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 23,
+     "b": "DLM3644036",
+     "b_ordinal": 23,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2011_127_en_2020-02-03.xml",
+     "key": {
+      "href": "DLM2998516",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM3644036', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM3644079'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'DLM2998516'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2011_127_en_2020-02-03.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 27,
+     "b": "DLM3644036",
+     "b_ordinal": 27,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2011_127_en_2020-02-03.xml",
+     "key": {
+      "href": "LMS189946",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM3644036', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM3644079'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "reprint.amend",
+     "citation",
+     "extref {'href': 'LMS189946'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1994_201_en_2018-11-12.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 15,
+     "b": "DLM195183",
+     "b_ordinal": 15,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1994_201_en_2018-11-12.xml",
+     "key": {
+      "href": "DLM2998515",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > end.reprint-note",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM195183', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM195603', 'xml:lang': 'en-NZ'}",
+     "end.reprint-note",
+     "reprint.notes",
+     "reprint.note",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'DLM2998515'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2014_43_en_2014-02-24.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 21,
+     "b": "DLM5935426",
+     "b_ordinal": 21,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2014_43_en_2014-02-24.xml",
+     "key": {
+      "href": "DLM2997643",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > promulgation",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM5935426', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM5935440'}",
+     "promulgation",
+     "issue-authority",
+     "citation",
+     "extref {'href': 'DLM2997643'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2012_58_en_2012-03-26.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 11,
+     "b": "DLM4362700",
+     "b_ordinal": 11,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2012_58_en_2012-03-26.xml",
+     "key": {
+      "href": "DLM195097",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > promulgation",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM4362700', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM4362711'}",
+     "promulgation",
+     "issue-authority",
+     "citation",
+     "extref {'href': 'DLM195097'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2026_26_en_2026-02-23.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 9,
+     "b": "LMS1572191",
+     "b_ordinal": 9,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2026_26_en_2026-02-23.xml",
+     "key": {
+      "href": "DLM7298104",
+      "kind": "leg-title",
+      "ref_id": "LMS1572209"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "leg-title",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > promulgation",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS1572191'}",
+     "end {'id': 'LMS1572201'}",
+     "promulgation",
+     "issue-authority",
+     "citation",
+     "leg-title {'id': 'LMS1572209', 'href': 'DLM7298104'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 266,
+     "b": "DLM162569",
+     "b_ordinal": 266,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+     "key": {
+      "href": "DLM309071",
+      "kind": "extref",
+      "ref_id": "DLM2008503"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > skeletons",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM162569', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM165406', 'xml:lang': 'en-NZ'}",
+     "skeletons {'id': 'DLM1130485'}",
+     "skeleton.reg {'id': 'DLM2008417'}",
+     "skeleton.reg.front",
+     "pursuant",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'DLM2008503', 'href': 'DLM309071'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 260,
+     "b": "DLM162569",
+     "b_ordinal": 260,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+     "key": {
+      "href": "DLM309067",
+      "kind": "extref",
+      "ref_id": "DLM1130801"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > skeletons",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM162569', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM165406', 'xml:lang': 'en-NZ'}",
+     "skeletons {'id': 'DLM1130485'}",
+     "skeleton.reg {'id': 'DLM1130486', 'xml:lang': 'en-NZ'}",
+     "skeleton.reg.front",
+     "pursuant",
+     "para {'xml:lang': 'en-NZ'}",
+     "text",
+     "citation",
+     "extref {'id': 'DLM1130801', 'href': 'DLM309067'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 258,
+     "b": "DLM162569",
+     "b_ordinal": 258,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_1992_150_en_2026-01-15.xml",
+     "key": {
+      "href": "DLM309069",
+      "kind": "extref",
+      "ref_id": "DLM1927001"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in end > skeletons",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM162569', 'xml:lang': 'en-NZ'}",
+     "end {'id': 'DLM165406', 'xml:lang': 'en-NZ'}",
+     "skeletons {'id': 'DLM1130485'}",
+     "skeleton.reg {'id': 'DLM1926533'}",
+     "skeleton.reg.front",
+     "pursuant",
+     "para {'xml:lang': 'en-NZ'}",
+     "text",
+     "citation",
+     "extref {'id': 'DLM1927001', 'href': 'DLM309069'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2012_404_en_2012-12-10.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1,
+     "b": "DLM4894407",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2012_404_en_2012-12-10.xml",
+     "key": {
+      "href": "DLM146607",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in front > pursuant",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM4894407', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'DLM4894409'}",
+     "pursuant",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'DLM146607'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2020_310_en_2020-12-14.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1,
+     "b": "LMS437150",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2020_310_en_2020-12-14.xml",
+     "key": {
+      "href": "DLM51943",
+      "kind": "extref",
+      "ref_id": "LMS437165"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in front > pursuant",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'LMS437150', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'LMS437152'}",
+     "pursuant",
+     "para",
+     "text",
+     "citation",
+     "extref {'id': 'LMS437165', 'href': 'DLM51943'}"
+    ]
+   },
+   {
+    "file": "secondary-legislation_pco-drafted_2013_168_en_2013-05-20.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1,
+     "b": "DLM5193900",
+     "b_ordinal": 1,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "secondary-legislation_pco-drafted_2013_168_en_2013-05-20.xml",
+     "key": {
+      "href": "DLM4058705",
+      "kind": "extref",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "extref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is regulation with an id, in front > pursuant",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "regulation {'id': 'DLM5193900', 'xml:lang': 'en-NZ'}",
+     "front {'id': 'DLM5193902'}",
+     "pursuant",
+     "para",
+     "text",
+     "citation",
+     "extref {'href': 'DLM4058705'}"
+    ]
+   },
+   {
+    "file": "act_public_2001_64_en_2007-09-03.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 5,
+     "b": "DLM112167",
+     "b_ordinal": 5,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2001_64_en_2007-09-03.xml",
+     "key": {
+      "href": "DLM283361",
+      "kind": "atidlm:link",
+      "ref_id": null
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "atidlm:link",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is subprov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'DLM112160', 'in.amend': 'false', 'xml:lang': 'en-NZ'}",
+     "body {'id': 'DLM112163', 'xml:lang': 'en-NZ'}",
+     "prov [4] {'id': 'DLM112167', 'skeleton': 'no', 'xml:lang': 'en-NZ'}",
+     "prov.body",
+     "subprov [2] {'skeleton': 'no', 'xml:lang': 'en-NZ'}",
+     "para {'xml:lang': 'en-NZ'}",
+     "text",
+     "citation",
+     "atidlm:link"
+    ]
+   },
+   {
+    "file": "act_public_2024_56_en_2026-11-26.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 1207,
+     "b": "LMS1562935",
+     "b_ordinal": 1207,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2024_56_en_2026-11-26.xml",
+     "key": {
+      "href": "LMS1001830",
+      "kind": "intref",
+      "ref_id": "LMS1563188"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is subprov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS943184', 'xml:lang': 'en-NZ'}",
+     "schedule.group",
+     "schedule [1] {'id': 'LMS943324'}",
+     "schedule.provisions",
+     "part [2] {'id': 'LMS1562943'}",
+     "prov [10] {'id': 'LMS1562935'}",
+     "prov.body",
+     "subprov [5]",
+     "para",
+     "text",
+     "citation",
+     "intref {'id': 'LMS1563188', 'href': 'LMS1001830'}"
+    ]
+   },
+   {
+    "file": "act_public_2026_2_en_2026-07-10B.xml",
+    "row": {
+     "a": null,
+     "a_ordinal": 635,
+     "b": "LMS1006906",
+     "b_ordinal": 635,
+     "class": "ref site_id differs",
+     "field": "site_id",
+     "file": "act_public_2026_2_en_2026-07-10B.xml",
+     "key": {
+      "href": "LMS1006897",
+      "kind": "intref",
+      "ref_id": "LMS1008546"
+     },
+     "type": "ref"
+    },
+    "matched": true,
+    "element": "intref",
+    "ordinal_side": "astra",
+    "reason": "astra null; nearest target-kind element is subprov without an id",
+    "verdict": "claude agrees with the spec",
+    "chain": [
+     "act {'id': 'LMS987702'}",
+     "body {'id': 'LMS988354'}",
+     "part [3] {'id': 'LMS988217'}",
+     "subpart {'id': 'LMS1005820'}",
+     "prov [184] {'id': 'LMS1006906'}",
+     "prov.body",
+     "subprov [4]",
+     "para",
+     "text",
+     "citation",
+     "intref {'id': 'LMS1008546', 'href': 'LMS1006897'}"
+    ]
+   }
+  ]
+ },
+ "notice": "Structural checks only, never legal advice."
+}

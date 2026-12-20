@@ -1,0 +1,534 @@
+{
+ "notice": "Structural checks of published text, not legal advice. Not an official version.",
+ "command": "python3 docs/review/subdiv_mutation.py OUT act_public_1961_43_en_2026-09-23.xml act_public_1993_105_en_2026-11-18.xml act_public_2000_24_en_2026-07-10.xml --per-act 4 --seed 20261215",
+ "controls_unchanged": true,
+ "table": {
+  "S1": {
+   "applied": 12,
+   "caught": 12
+  },
+  "S2": {
+   "applied": 12,
+   "caught": 12
+  },
+  "S3": {
+   "applied": 12,
+   "caught": 12
+  }
+ },
+ "acts": [
+  {
+   "act": "act_public_1961_43_en_2026-09-23.xml",
+   "title": "Crimes Act 1961",
+   "control_unchanged": true,
+   "present_live_designations": 66,
+   "leaf_subdivisions": 27,
+   "runs": [
+    {
+     "case": "S1",
+     "target": "DLM329264",
+     "designation": "(1)(c)",
+     "references": [
+      614
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM329264",
+     "designation": "(1)(c)",
+     "references": [
+      614
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM329264",
+     "designation": "(1)(c)",
+     "references": [
+      614
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM329203",
+     "designation": "(1)",
+     "references": [
+      601
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM329203",
+     "designation": "(1)",
+     "references": [
+      601
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM329203",
+     "designation": "(1)",
+     "references": [
+      601
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM329264",
+     "designation": "(3)(a)",
+     "references": [
+      617
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM329264",
+     "designation": "(3)(a)",
+     "references": [
+      617
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM329264",
+     "designation": "(3)(a)",
+     "references": [
+      617
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM329212",
+     "designation": "(3)",
+     "references": [
+      606
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM329212",
+     "designation": "(3)",
+     "references": [
+      606
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM329212",
+     "designation": "(3)",
+     "references": [
+      606
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    }
+   ]
+  },
+  {
+   "act": "act_public_1993_105_en_2026-11-18.xml",
+   "title": "Companies Act 1993",
+   "control_unchanged": true,
+   "present_live_designations": 728,
+   "leaf_subdivisions": 279,
+   "runs": [
+    {
+     "case": "S1",
+     "target": "DLM321938",
+     "designation": "(1)(b)",
+     "references": [
+      1828,
+      1835
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM321938",
+     "designation": "(1)(b)",
+     "references": [
+      1828,
+      1835
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM321938",
+     "designation": "(1)(b)",
+     "references": [
+      1828,
+      1835
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM320447",
+     "designation": "(4)(b)",
+     "references": [
+      2697
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM320447",
+     "designation": "(4)(b)",
+     "references": [
+      2697
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM320447",
+     "designation": "(4)(b)",
+     "references": [
+      2697
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM323546",
+     "designation": "(1)(a)",
+     "references": [
+      1839
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM323546",
+     "designation": "(1)(a)",
+     "references": [
+      1839
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM323546",
+     "designation": "(1)(a)",
+     "references": [
+      1839
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM321540",
+     "designation": "(1)(b)",
+     "references": [
+      1282,
+      1287
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM321540",
+     "designation": "(1)(b)",
+     "references": [
+      1282,
+      1287
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM321540",
+     "designation": "(1)(b)",
+     "references": [
+      1282,
+      1287
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    }
+   ]
+  },
+  {
+   "act": "act_public_2000_24_en_2026-07-10.xml",
+   "title": "Employment Relations Act 2000",
+   "control_unchanged": true,
+   "present_live_designations": 309,
+   "leaf_subdivisions": 124,
+   "runs": [
+    {
+     "case": "S1",
+     "target": "DLM60322",
+     "designation": "(1)(c)",
+     "references": [
+      360,
+      949,
+      1061
+     ],
+     "expected_new": 3,
+     "observed_new": 3,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM60322",
+     "designation": "(1)(c)",
+     "references": [
+      360,
+      949,
+      1061
+     ],
+     "expected_new": 3,
+     "observed_new": 3,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM60322",
+     "designation": "(1)(c)",
+     "references": [
+      360,
+      949,
+      1061
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM58662",
+     "designation": "(1)(a)",
+     "references": [
+      2374,
+      2400
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM58662",
+     "designation": "(1)(a)",
+     "references": [
+      2374,
+      2400
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM58662",
+     "designation": "(1)(a)",
+     "references": [
+      2374,
+      2400
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM60364",
+     "designation": "(1)(b)",
+     "references": [
+      1105,
+      1107
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM60364",
+     "designation": "(1)(b)",
+     "references": [
+      1105,
+      1107
+     ],
+     "expected_new": 2,
+     "observed_new": 2,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM60364",
+     "designation": "(1)(b)",
+     "references": [
+      1105,
+      1107
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    },
+    {
+     "case": "S1",
+     "target": "DLM59671",
+     "designation": "(5)",
+     "references": [
+      1265
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S2",
+     "target": "DLM59671",
+     "designation": "(5)",
+     "references": [
+      1265
+     ],
+     "expected_new": 1,
+     "observed_new": 1,
+     "gone": 0,
+     "caught": true,
+     "result": "caught"
+    },
+    {
+     "case": "S3",
+     "target": "DLM59671",
+     "designation": "(5)",
+     "references": [
+      1265
+     ],
+     "expected_new": 0,
+     "observed_new": 0,
+     "gone": 0,
+     "caught": true,
+     "result": "unchanged findings, as expected"
+    }
+   ]
+  }
+ ]
+}

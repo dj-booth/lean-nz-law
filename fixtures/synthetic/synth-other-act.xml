@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture. Not an official version. Not PCO output. -->
+<act id="DLM-SYN-OTHER" year="2010" act.no="9002" act.type="public" stage="in-force" xml:lang="en-NZ">
+  <cover>
+    <title>Synthetic Other Act 2010</title>
+  </cover>
+  <body>
+    <prov id="DLM-C-4" deletion-status="repealed">
+      <label>4</label>
+      <heading>Repealed</heading>
+      <prov.body>
+        <para>
+          <text>Repealed.</text>
+        </para>
+      </prov.body>
+    </prov>
+    <prov id="DLM-C-9">
+      <label>9</label>
+      <heading>Still in force</heading>
+      <prov.body>
+        <para>
+          <text>Live.</text>
+        </para>
+      </prov.body>
+    </prov>
+  </body>
+</act>

@@ -1,0 +1,1677 @@
+{
+ "notice": "Structural checks only, never legal advice.",
+ "files": 8890,
+ "joined_files": 8889,
+ "unread_files": [
+  "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml"
+ ],
+ "misaligned_files": [],
+ "claude_host_site_status": {
+  "live": 376677,
+  "repealed": 838,
+  "expired": 9
+ },
+ "astra_deletion_status": {
+  "repealed": 698,
+  "spent": 6,
+  "expired": 7,
+  "revoked": 410
+ },
+ "metrics": {
+  "host intref": {
+   "claude": 206739,
+   "astra": 207710,
+   "astra_on_claude_scope": 206739,
+   "astra_baseline_8600dd4": 207710,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra non-host (conv.end)": {
+     "count": 291,
+     "target_tags": {
+      "prov": 139,
+      "head1": 95,
+      "head2": 45,
+      "head3": 9,
+      "schedule": 3
+     },
+     "claude_sites": {
+      "sch#entry": 77,
+      "sch:<label>": 47,
+      "sch1:<label>": 39,
+      "sch2:<label>": 39,
+      "schAppendix2:<label>": 17,
+      "schSchedule:<label>": 16,
+      "sch#head1": 14,
+      "schAppendix4:<label>": 11,
+      "schSchedule#entry": 10,
+      "sch1AA:<label>": 3,
+      "schSchedule#head1": 2,
+      "sch3#empowering-prov": 2,
+      "sch3:<label>": 2,
+      "sch#empowering-prov": 1,
+      "sch#schedule.misc": 1,
+      "schAppendix1": 1,
+      "schFirstSchedule—WaitutuBlock#schedule.misc": 1,
+      "sch1AA#empowering-prov": 1,
+      "sch1#empowering-prov": 1,
+      "sch2#empowering-prov": 1,
+      "sch4#empowering-prov": 1,
+      "sch4#schedule.misc": 1,
+      "sch5#empowering-prov": 1,
+      "sch5#schedule.misc": 1,
+      "sch5:<label>": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_1937_37_en_2023-12-23.xml",
+       "ref_id": "DLM5081129",
+       "href": "DLM5080701",
+       "claude_site": "schSchedule#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "act_public_1937_37_en_2023-12-23.xml",
+       "ref_id": "DLM5081130",
+       "href": "DLM5080802",
+       "claude_site": "schSchedule#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "act_public_1937_37_en_2023-12-23.xml",
+       "ref_id": "DLM5081131",
+       "href": "DLM5080803",
+       "claude_site": "schSchedule#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Astra non-host (front)": {
+     "count": 131,
+     "target_tags": {
+      "schedule": 48,
+      "prov": 37,
+      "part": 18,
+      "explnote": 17,
+      "subpart": 5,
+      "form": 3,
+      "conv": 2,
+      "end": 1
+     },
+     "claude_sites": {
+      "body:<label>": 60,
+      "body#pursuant": 51,
+      "body#preamble": 20
+     },
+     "front_parts": {
+      "pursuant": 85,
+      "preamble": 46
+     },
+     "examples": [
+      {
+       "file": "act_public_1871_23_en_2017-06-03.xml",
+       "ref_id": null,
+       "href": "DLM128908",
+       "claude_site": "body#preamble",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "schedule"
+      },
+      {
+       "file": "act_public_1871_23_en_2017-06-03.xml",
+       "ref_id": null,
+       "href": "DLM128911",
+       "claude_site": "body#preamble",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "schedule"
+      },
+      {
+       "file": "act_public_1871_23_en_2017-06-03.xml",
+       "ref_id": null,
+       "href": "DLM128908",
+       "claude_site": "body#preamble",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "schedule"
+      }
+     ]
+    },
+    "Astra non-host (signature-block)": {
+     "count": 16,
+     "target_tags": {
+      "prov": 15,
+      "part": 1
+     },
+     "claude_sites": {
+      "sch1#entry": 7,
+      "sch2:<label>": 4,
+      "sch2#form:<label>": 4,
+      "sch1#form:<label>": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_2000_48_en_2023-06-15.xml",
+       "ref_id": "DLM2086078",
+       "href": "DLM74656",
+       "claude_site": "sch1#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "act_public_2000_48_en_2023-06-15.xml",
+       "ref_id": "DLM2086079",
+       "href": "DLM74657",
+       "claude_site": "sch1#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "act_public_2000_48_en_2023-06-15.xml",
+       "ref_id": "DLM2086080",
+       "href": "DLM74661",
+       "claude_site": "sch1#entry",
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "file not read by Claude (the gate refuses it)": {
+     "count": 1409,
+     "target_tags": {
+      "prov": 1096,
+      "form": 189,
+      "part": 80,
+      "subpart": 26,
+      "schedule": 18
+     },
+     "claude_sites": {
+      "unread": 1409
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS1566404",
+       "href": "DLM6951105",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS1566405",
+       "href": "DLM6951598",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS1566406",
+       "href": "DLM6951725",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   }
+  },
+  "host intref: truly absent": {
+   "claude": 73,
+   "astra": 73,
+   "astra_on_claude_scope": 73,
+   "astra_baseline_8600dd4": 73,
+   "astra_reproduces_baseline": true,
+   "only_claude": {},
+   "only_astra": {}
+  },
+  "host intref: absent locally, found elsewhere": {
+   "claude": 107,
+   "astra": 110,
+   "astra_on_claude_scope": 110,
+   "astra_baseline_8600dd4": 110,
+   "astra_reproduces_baseline": true,
+   "only_claude": {},
+   "only_astra": {
+    "Claude finding: dangling: target is quoted/amending text": {
+     "count": 3,
+     "target_tags": {
+      "none": 3
+     },
+     "claude_sites": {
+      "body:<label>": 3
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_1953_100_en_2021-10-28.xml",
+       "ref_id": "DLM2094922",
+       "href": "DLM1001826",
+       "claude_site": "body:20/2",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_2002_9_en_2026-09-23.xml",
+       "ref_id": "DLM2603201",
+       "href": "DLM2470237",
+       "claude_site": "body:137C/1",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_2002_9_en_2026-09-23.xml",
+       "ref_id": "DLM2603202",
+       "href": "DLM2470238",
+       "claude_site": "body:137C/1",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      }
+     ]
+    }
+   }
+  },
+  "host intref: repealed target": {
+   "claude": 1700,
+   "astra": 1501,
+   "astra_on_claude_scope": 1501,
+   "astra_baseline_8600dd4": 1501,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra finding: revoked (id)": {
+     "count": 198,
+     "target_tags": {
+      "prov": 177,
+      "schedule": 8,
+      "part": 7,
+      "form": 5,
+      "subpart": 1
+     },
+     "claude_sites": {
+      "body:<label>": 90,
+      "sch1:<label>": 48,
+      "sch1AA:<label>": 13,
+      "sch3:<label>": 12,
+      "sch1#empowering-prov": 9,
+      "sch1A#empowering-prov": 5,
+      "sch6#empowering-prov": 4,
+      "sch2#empowering-prov": 3,
+      "sch1A#entry": 2,
+      "sch1A:<label>": 2,
+      "schSchedule#empowering-prov": 2,
+      "sch:<label>": 2,
+      "sch#empowering-prov": 2,
+      "sch2A#empowering-prov": 2,
+      "sch6#form:<label>": 1,
+      "sch9A:<label>": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_1936_80_en_2021-04-01.xml",
+       "ref_id": "DLM448280",
+       "href": "DLM2036",
+       "claude_site": "body:10/2",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1955_28_en_2021-10-28.xml",
+       "ref_id": "DLM1965608",
+       "href": "DLM8766",
+       "claude_site": "body:3",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1955_28_en_2021-10-28.xml",
+       "ref_id": "DLM1965613",
+       "href": "DLM8928",
+       "claude_site": "body:3",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Astra non-host (front)": {
+     "count": 1,
+     "target_tags": {
+      "prov": 1
+     },
+     "claude_sites": {
+      "body:<label>": 1
+     },
+     "front_parts": {
+      "pursuant": 1
+     },
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_1998_254_en_2013-07-01.xml",
+       "ref_id": null,
+       "href": "DLM258337",
+       "claude_site": "body:a",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "revoked (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   },
+   "only_astra": {}
+  },
+  "host intref: repealed or revoked target": {
+   "claude": 1700,
+   "astra": 1708,
+   "astra_on_claude_scope": 1700,
+   "only_claude": {
+    "Astra non-host (front)": {
+     "count": 1,
+     "target_tags": {
+      "prov": 1
+     },
+     "claude_sites": {
+      "body:<label>": 1
+     },
+     "front_parts": {
+      "pursuant": 1
+     },
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_1998_254_en_2013-07-01.xml",
+       "ref_id": null,
+       "href": "DLM258337",
+       "claude_site": "body:a",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "revoked (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "file not read by Claude (the gate refuses it)": {
+     "count": 9,
+     "target_tags": {
+      "prov": 9
+     },
+     "claude_sites": {
+      "unread": 9
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6954138",
+       "href": "DLM6951276",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6955137",
+       "href": "DLM6951274",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS1570049",
+       "href": "DLM7438351",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   }
+  },
+  "host intref: expired or spent target": {
+   "claude": 71,
+   "astra": 71,
+   "astra_on_claude_scope": 71,
+   "only_claude": {},
+   "only_astra": {}
+  },
+  "host intref: quoted or amending target": {
+   "claude": 55,
+   "astra": 320,
+   "astra_on_claude_scope": 320,
+   "astra_baseline_8600dd4": 320,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra finding: absent_locally_found_elsewhere (other_work)": {
+     "count": 3,
+     "target_tags": {
+      "none": 3
+     },
+     "claude_sites": {
+      "body:<label>": 3
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_1953_100_en_2021-10-28.xml",
+       "ref_id": "DLM2094922",
+       "href": "DLM1001826",
+       "claude_site": "body:20/2",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_2002_9_en_2026-09-23.xml",
+       "ref_id": "DLM2603201",
+       "href": "DLM2470237",
+       "claude_site": "body:137C/1",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_2002_9_en_2026-09-23.xml",
+       "ref_id": "DLM2603202",
+       "href": "DLM2470238",
+       "claude_site": "body:137C/1",
+       "claude_findings": "dangling: target is quoted/amending text",
+       "astra": "absent_locally_found_elsewhere (other_work)",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "Claude finding: no finding": {
+     "count": 268,
+     "target_tags": {
+      "schedule.amendments.group1 (embedded)": 268
+     },
+     "claude_sites": {
+      "body:<label>": 259,
+      "sch1:<label>": 9
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_1986_121_en_2026-07-01.xml",
+       "ref_id": "DLM5841118",
+       "href": "DLM97355",
+       "claude_site": "body:49/2",
+       "claude_findings": "no finding",
+       "astra": "quoted_or_amending (id)",
+       "astra_place": "Astra host",
+       "target_tags": "schedule.amendments.group1 (embedded)"
+      },
+      {
+       "file": "act_public_1986_121_en_2026-07-01.xml",
+       "ref_id": "DLM5841119",
+       "href": "DLM97358",
+       "claude_site": "body:49/3",
+       "claude_findings": "no finding",
+       "astra": "quoted_or_amending (id)",
+       "astra_place": "Astra host",
+       "target_tags": "schedule.amendments.group1 (embedded)"
+      },
+      {
+       "file": "act_public_1987_15_en_2025-03-30.xml",
+       "ref_id": "DLM3864327",
+       "href": "DLM3864322",
+       "claude_site": "body:43/1",
+       "claude_findings": "no finding",
+       "astra": "quoted_or_amending (id)",
+       "astra_place": "Astra host",
+       "target_tags": "schedule.amendments.group1 (embedded)"
+      }
+     ]
+    }
+   }
+  },
+  "host intref: non-target element": {
+   "claude": 31,
+   "astra": 17,
+   "astra_on_claude_scope": 37,
+   "astra_baseline_8600dd4": 17,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra non-host (front)": {
+     "count": 20,
+     "target_tags": {
+      "explnote": 17,
+      "conv": 2,
+      "end": 1
+     },
+     "claude_sites": {
+      "body#pursuant": 20
+     },
+     "front_parts": {
+      "pursuant": 20
+     },
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_1938_177_en_1938-12-22.xml",
+       "ref_id": null,
+       "href": "DLM2322",
+       "claude_site": "body#pursuant",
+       "claude_findings": "dangling: href points at a non-target element (kind conv)",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "conv"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1992_38_en_2014-11-01.xml",
+       "ref_id": null,
+       "href": "DLM152642",
+       "claude_site": "body#pursuant",
+       "claude_findings": "dangling: href points at a non-target element (kind end)",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "end"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1992_69_en_1992-04-10.xml",
+       "ref_id": null,
+       "href": "DLM153846",
+       "claude_site": "body#pursuant",
+       "claude_findings": "dangling: href points at a non-target element (kind conv)",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "conv"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "Claude finding: no finding": {
+     "count": 6,
+     "target_tags": {
+      "act": 3,
+      "regulation": 3
+     },
+     "claude_sites": {
+      "body:<label>": 5,
+      "sch1#form:<label>": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_2011_32_en_2012-08-01.xml",
+       "ref_id": null,
+       "href": "DLM3557941",
+       "claude_site": "body:47/1",
+       "claude_findings": "no finding",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra host",
+       "target_tags": "act"
+      },
+      {
+       "file": "act_public_2012_59_en_2012-08-30.xml",
+       "ref_id": null,
+       "href": "DLM4443702",
+       "claude_site": "body:18",
+       "claude_findings": "no finding",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra host",
+       "target_tags": "act"
+      },
+      {
+       "file": "act_public_2014_4_en_2014-02-27.xml",
+       "ref_id": null,
+       "href": "DLM5198101",
+       "claude_site": "body:20/2/a",
+       "claude_findings": "no finding",
+       "astra": "non_target_id (id)",
+       "astra_place": "Astra host",
+       "target_tags": "act"
+      }
+     ]
+    }
+   }
+  },
+  "host extref": {
+   "claude": 169938,
+   "astra": 162444,
+   "astra_on_claude_scope": 169938,
+   "astra_baseline_8600dd4": 162444,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra non-host (front)": {
+     "count": 7951,
+     "target_tags": {
+      "prov": 7129,
+      "none": 571,
+      "schedule": 65,
+      "regulation": 53,
+      "head1": 52,
+      "act": 49,
+      "part": 18,
+      "subpart": 13,
+      "preamble": 1
+     },
+     "claude_sites": {
+      "body#pursuant": 6289,
+      "body:<label>": 1647,
+      "body#preamble": 10,
+      "body#entry": 4,
+      "body#long-title": 1
+     },
+     "front_parts": {
+      "pursuant": 7824,
+      "preamble": 126,
+      "long-title": 1
+     },
+     "examples": [
+      {
+       "file": "act_public_1992_121_en_2021-10-28.xml",
+       "ref_id": "DLM826241",
+       "href": "DLM69881",
+       "claude_site": "body:b",
+       "claude_findings": "unverified: target id nowhere in the corpus",
+       "astra": "outside.repealed (suffix), href absent from the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_1992_121_en_2021-10-28.xml",
+       "ref_id": "DLM826243",
+       "href": "DLM69881",
+       "claude_site": "body:c",
+       "claude_findings": "unverified: target id nowhere in the corpus",
+       "astra": "outside.repealed (suffix), href absent from the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_1993_4_en_2026-10-01.xml",
+       "ref_id": "DLM3413007",
+       "href": "DLM435834",
+       "claude_site": "body#preamble",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "schedule"
+      }
+     ]
+    },
+    "Astra non-host (signature-block)": {
+     "count": 35,
+     "target_tags": {
+      "prov": 34,
+      "act": 1
+     },
+     "claude_sites": {
+      "sch1#form:<label>": 29,
+      "sch#form:<label>": 4,
+      "sch5#form": 1,
+      "sch#entry": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_1981_35_en_2026-10-23.xml",
+       "ref_id": "LMS1700082",
+       "href": "DLM142402",
+       "claude_site": "sch5#form",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1996_223_en_2015-07-01.xml",
+       "ref_id": null,
+       "href": "DLM374409",
+       "claude_site": "sch#DLM218943#entry",
+       "claude_findings": "no finding",
+       "astra": "non_target_id (id), href in the corpus",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "act"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2003_153_en_2026-10-23.xml",
+       "ref_id": "DLM7474817",
+       "href": "DLM239099",
+       "claude_site": "sch1#form:3",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (signature-block)",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Astra non-host (conv.end)": {
+     "count": 29,
+     "target_tags": {
+      "prov": 25,
+      "subpart": 4
+     },
+     "claude_sites": {
+      "sch2:<label>": 10,
+      "sch:<label>": 9,
+      "sch1:<label>": 6,
+      "sch#head1": 4
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ref_id": "DLM6358975",
+       "href": "DLM4091832",
+       "claude_site": "sch1:7C/1/c",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "subpart"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ref_id": "DLM6358976",
+       "href": "DLM6293379",
+       "claude_site": "sch1:7C/1/c",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ref_id": "DLM6358977",
+       "href": "DLM6293406",
+       "claude_site": "sch1:7C/2/c",
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "file not read by Claude (the gate refuses it)": {
+     "count": 521,
+     "target_tags": {
+      "prov": 434,
+      "part": 25,
+      "none": 24,
+      "schedule": 21,
+      "subpart": 15,
+      "form": 2
+     },
+     "claude_sites": {
+      "unread": 521
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6953408",
+       "href": "DLM2576234",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6953409",
+       "href": "DLM2576333",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6953410",
+       "href": "DLM2576339",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "structural (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   }
+  },
+  "host extref: absent from corpus": {
+   "claude": 10241,
+   "astra": 9694,
+   "astra_on_claude_scope": 10241,
+   "astra_baseline_8600dd4": 9694,
+   "astra_reproduces_baseline": true,
+   "only_claude": {
+    "Astra non-host (front)": {
+     "count": 571,
+     "target_tags": {
+      "none": 571
+     },
+     "claude_sites": {
+      "body#pursuant": 515,
+      "body:<label>": 55,
+      "body#preamble": 1
+     },
+     "front_parts": {
+      "pursuant": 562,
+      "preamble": 9
+     },
+     "examples": [
+      {
+       "file": "act_public_1992_121_en_2021-10-28.xml",
+       "ref_id": "DLM826241",
+       "href": "DLM69881",
+       "claude_site": "body:b",
+       "claude_findings": "unverified: target id nowhere in the corpus",
+       "astra": "outside.repealed (suffix), href absent from the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_1992_121_en_2021-10-28.xml",
+       "ref_id": "DLM826243",
+       "href": "DLM69881",
+       "claude_site": "body:c",
+       "claude_findings": "unverified: target id nowhere in the corpus",
+       "astra": "outside.repealed (suffix), href absent from the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "none"
+      },
+      {
+       "file": "act_public_1998_97_en_2026-07-10B.xml",
+       "ref_id": "DLM934373",
+       "href": "DLM117241",
+       "claude_site": "body:Q",
+       "claude_findings": "unverified: target id nowhere in the corpus",
+       "astra": "undetermined (undetermined), href absent from the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "none"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "file not read by Claude (the gate refuses it)": {
+     "count": 24,
+     "target_tags": {
+      "none": 24
+     },
+     "claude_sites": {
+      "unread": 24
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6953921",
+       "href": "DLM146424",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "undetermined (undetermined), href absent from the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS237412",
+       "href": "DLM146479",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "undetermined (undetermined), href absent from the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "LMS237414",
+       "href": "DLM146479",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "undetermined (undetermined), href absent from the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "none"
+      }
+     ]
+    }
+   }
+  },
+  "host extref: repealed or revoked target": {
+   "claude": 6466,
+   "astra": 6345,
+   "astra_on_claude_scope": 6494,
+   "only_claude": {
+    "Astra non-host (front)": {
+     "count": 149,
+     "target_tags": {
+      "prov": 149
+     },
+     "claude_sites": {
+      "body#pursuant": 101,
+      "body:<label>": 48
+     },
+     "front_parts": {
+      "pursuant": 149
+     },
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_1947_22_en_1971-01-01.xml",
+       "ref_id": null,
+       "href": "DLM242440",
+       "claude_site": "body#pursuant",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1961_93_en_1961-08-18.xml",
+       "ref_id": null,
+       "href": "DLM255087",
+       "claude_site": "body#pursuant",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_1962_69_en_1962-05-25.xml",
+       "ref_id": null,
+       "href": "DLM255087",
+       "claude_site": "body#pursuant",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra non-host (front)",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Astra non-host (conv.end)": {
+     "count": 2,
+     "target_tags": {
+      "prov": 2
+     },
+     "claude_sites": {
+      "sch:<label>": 2
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2014_209_en_2014-06-23.xml",
+       "ref_id": null,
+       "href": "DLM199886",
+       "claude_site": "sch#DLM6161601:A./4./g)",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2014_209_en_2014-06-23.xml",
+       "ref_id": null,
+       "href": "DLM199887",
+       "claude_site": "sch#DLM6161601:A./4./g)",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra non-host (conv.end)",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Astra finding: quoted_or_amending (id), href in the corpus": {
+     "count": 1,
+     "target_tags": {
+      "schedule.amendments.group1 (embedded)": 1
+     },
+     "claude_sites": {
+      "body:<label>": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_2011_13_en_2017-08-11.xml",
+       "ref_id": null,
+       "href": "DLM2245539",
+       "claude_site": "body:97",
+       "claude_findings": "repealed: repealed-provision",
+       "astra": "quoted_or_amending (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "schedule.amendments.group1 (embedded)"
+      }
+     ]
+    }
+   },
+   "only_astra": {
+    "Claude finding: unverified: target id in an unloaded corpus instrument": {
+     "count": 18,
+     "target_tags": {
+      "prov": 16,
+      "subpart": 1,
+      "schedule": 1
+     },
+     "claude_sites": {
+      "body:<label>": 17,
+      "sch#entry": 1
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_2025_85_en_2025-12-19.xml",
+       "ref_id": "LMS1562303",
+       "href": "DLM7438351",
+       "claude_site": "body:28",
+       "claude_findings": "unverified: target id in an unloaded corpus instrument",
+       "astra": "revoked (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2013_226_en_2026-08-05.xml",
+       "ref_id": "DLM5196971",
+       "href": "DLM6951264",
+       "claude_site": "sch#DLM5196180#entry",
+       "claude_findings": "unverified: target id in an unloaded corpus instrument",
+       "astra": "revoked (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2017_191_en_2017-08-07B.xml",
+       "ref_id": "DLM7374074",
+       "href": "DLM6951589",
+       "claude_site": "body:13",
+       "claude_findings": "unverified: target id in an unloaded corpus instrument",
+       "astra": "revoked (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    },
+    "Claude finding: dangling: href points at a non-target element (kind long-title)": {
+     "count": 11,
+     "target_tags": {
+      "long-title": 11
+     },
+     "claude_sites": {
+      "body:<label>": 11
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "act_public_2006_34_en_2007-09-03.xml",
+       "ref_id": null,
+       "href": "DLM269430",
+       "claude_site": "body:4",
+       "claude_findings": "dangling: href points at a non-target element (kind long-title)",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "long-title"
+      },
+      {
+       "file": "act_public_2008_59_en_2010-12-01.xml",
+       "ref_id": "DLM1602338",
+       "href": "DLM199366",
+       "claude_site": "body:4",
+       "claude_findings": "dangling: href points at a non-target element (kind long-title)",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "long-title"
+      },
+      {
+       "file": "act_public_2011_53_en_2011-07-22.xml",
+       "ref_id": null,
+       "href": "DLM223193",
+       "claude_site": "body:5",
+       "claude_findings": "dangling: href points at a non-target element (kind long-title)",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "long-title"
+      }
+     ]
+    },
+    "file not read by Claude (the gate refuses it)": {
+     "count": 2,
+     "target_tags": {
+      "part": 1,
+      "prov": 1
+     },
+     "claude_sites": {
+      "unread": 2
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6954627",
+       "href": "DLM170036",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "part"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6954920",
+       "href": "DLM336211",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "repealed (id), href in the corpus",
+       "astra_place": "Astra host",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   }
+  },
+  "deleted-site intref": {
+   "claude": 773,
+   "astra": 780,
+   "astra_on_claude_scope": 773,
+   "astra_baseline_8600dd4": 780,
+   "astra_reproduces_baseline": true,
+   "only_claude": {},
+   "only_astra": {
+    "file not read by Claude (the gate refuses it)": {
+     "count": 7,
+     "target_tags": {
+      "prov": 7
+     },
+     "claude_sites": {
+      "unread": 7
+     },
+     "front_parts": {},
+     "examples": [
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6955778",
+       "href": "DLM6952951",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra deleted site (revoked)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6955781",
+       "href": "DLM6952951",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra deleted site (revoked)",
+       "target_tags": "prov"
+      },
+      {
+       "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+       "ref_id": "DLM6955782",
+       "href": "DLM6952965",
+       "claude_site": null,
+       "claude_findings": "no finding",
+       "astra": "revoked (id)",
+       "astra_place": "Astra deleted site (revoked)",
+       "target_tags": "prov"
+      }
+     ]
+    }
+   }
+  },
+  "deleted-site extref": {
+   "claude": 74,
+   "astra": 74,
+   "astra_on_claude_scope": 74,
+   "astra_baseline_8600dd4": 74,
+   "astra_reproduces_baseline": true,
+   "only_claude": {},
+   "only_astra": {}
+  }
+ },
+ "truly_absent": {
+  "both": [
+   [
+    "act_public_1931_32_en_2021-10-28.xml",
+    "DLM5041100",
+    "DLM210854",
+    1
+   ],
+   [
+    "act_public_1932_46_en_1949-04-01.xml",
+    null,
+    "DLM213841",
+    1
+   ],
+   [
+    "act_public_1932_46_en_1949-04-01.xml",
+    null,
+    "DLM213843",
+    1
+   ],
+   [
+    "act_public_1963_23_en_2012-06-30.xml",
+    null,
+    "DLM348548",
+    1
+   ],
+   [
+    "act_public_1963_23_en_2012-06-30.xml",
+    null,
+    "DLM348742",
+    1
+   ],
+   [
+    "act_public_2001_48_en_2008-04-01.xml",
+    null,
+    "DLM2587813",
+    1
+   ],
+   [
+    "act_public_2001_48_en_2008-04-01.xml",
+    null,
+    "DLM2587814",
+    2
+   ],
+   [
+    "act_public_2004_20_en_2013-07-01.xml",
+    null,
+    "DLM243481",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1955_67_en_1955-05-20.xml",
+    null,
+    "DLM9259",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1980_215_en_2004-07-22.xml",
+    null,
+    "DLM71432",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1980_215_en_2004-07-22.xml",
+    null,
+    "DLM71610",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1983_207_en_2010-08-05.xml",
+    null,
+    "DLM90226",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1989_270_en_1989-09-23.xml",
+    null,
+    "DLM131482",
+    2
+   ],
+   [
+    "secondary-legislation_pco-drafted_1989_270_en_1989-09-23.xml",
+    null,
+    "DLM131483",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1989_33_en_2014-04-01.xml",
+    null,
+    "DLM128337",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1990_313_en_1990-10-26.xml",
+    null,
+    "DLM142850",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1990_313_en_1990-10-26.xml",
+    null,
+    "DLM142863",
+    3
+   ],
+   [
+    "secondary-legislation_pco-drafted_1993_227_en_2013-07-01.xml",
+    null,
+    "DLM179621",
+    2
+   ],
+   [
+    "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+    null,
+    "DLM171133",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
+    "DLM737770",
+    "DLM255801",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
+    "DLM737775",
+    "DLM255812",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_1998_217_en_2011-07-01.xml",
+    "DLM737777",
+    "DLM255812",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+    null,
+    "DLM2017511",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+    null,
+    "DLM2017513",
+    3
+   ],
+   [
+    "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+    null,
+    "DLM2017517",
+    3
+   ],
+   [
+    "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+    null,
+    "DLM2017519",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2004_185_en_2012-10-01.xml",
+    null,
+    "DLM268773",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2004_185_en_2012-10-01.xml",
+    null,
+    "DLM268776",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2010_36_en_2026-10-02.xml",
+    "DLM2769948",
+    "DLM229744",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2017_131_en_2026-09-23.xml",
+    "DLM7323177",
+    "DLM38840",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2018_273_en_2018-12-17.xml",
+    "LMS131468",
+    "LMS131119",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2018_273_en_2018-12-17.xml",
+    "LMS131467",
+    "LMS131129",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2019_242_en_2020-12-12.xml",
+    "LMS258974",
+    "DLM6313725",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2019_26_en_2019-02-25.xml",
+    "LMS158125",
+    "LMS157873",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
+    "LMS564544",
+    "DLM7045955",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
+    "LMS564546",
+    "DLM7045955",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
+    "LMS564545",
+    "DLM7045957",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2021_319_en_2026-12-01.xml",
+    "LMS564547",
+    "DLM7045957",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2023_129_en_2023-06-12.xml",
+    "LMS852150",
+    "LMS852020",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2023_194_en_2023-08-07.xml",
+    "LMS873551",
+    "DLM5548203",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2023_194_en_2023-08-07.xml",
+    "LMS873550",
+    "DLM5548290",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553877",
+    "LMS1548656",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553865",
+    "LMS1548658",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553870",
+    "LMS1548663",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553869",
+    "LMS1548664",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553878",
+    "LMS1548682",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553868",
+    "LMS1548684",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_286_en_2025-12-01.xml",
+    "LMS1553866",
+    "LMS1548686",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2025_59_en_2025-12-20.xml",
+    "LMS1032194",
+    "LMS180714",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_175_en_2026-05-29B.xml",
+    "LMS1617900",
+    "LMS508404",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618010",
+    "LMS500765",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618012",
+    "LMS500765",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618015",
+    "LMS500765",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618017",
+    "LMS500765",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618021",
+    "LMS500765",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618016",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618018",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618022",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618027",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618028",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618029",
+    "LMS500768",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618023",
+    "LMS500775",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618024",
+    "LMS500776",
+    1
+   ],
+   [
+    "secondary-legislation_pco-drafted_2026_211_en_2026-07-20B.xml",
+    "LMS1618025",
+    "LMS500776",
+    1
+   ]
+  ],
+  "only_claude": [],
+  "only_astra": [],
+  "rows": {
+   "claude": 73,
+   "astra": 73,
+   "both": 73
+  }
+ },
+ "seconds": 54
+}

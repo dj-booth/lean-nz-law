@@ -1,0 +1,22 @@
+{
+ "other": {
+  "parser": "astra",
+  "parser_revision": "sha256:597891e0367f609914805f3e40fc01b48ad55b9cd5024f6d6bf3eff8f7a99d0c",
+  "version": 1,
+  "rows": 3998343
+ },
+ "version_compared": 1,
+ "shards": {
+  "this": 736,
+  "other": 736,
+  "equal": 736,
+  "differ": 0
+ },
+ "rows": {
+  "this": 3998343,
+  "other": 3998343
+ },
+ "rows_by_type_equal": true,
+ "first_differences": [],
+ "notice": "Structural checks only, never legal advice."
+}

@@ -1,0 +1,1240 @@
+{
+ "findings_by_check": {
+  "after-version": 375,
+  "assent": 255,
+  "commencement": 210,
+  "deleted-unrecorded": 538,
+  "deletion-live": 61,
+  "deletion-missing": 24,
+  "not-monotone": 9,
+  "signature": 3
+ },
+ "plan": [
+  [
+   "assent",
+   "all",
+   3
+  ],
+  [
+   "signature",
+   "all",
+   2
+  ],
+  [
+   "commencement",
+   "all",
+   2
+  ],
+  [
+   "after-version",
+   "not editorial",
+   2
+  ],
+  [
+   "after-version",
+   "editorial",
+   1
+  ],
+  [
+   "deleted-unrecorded",
+   "no note above",
+   2
+  ],
+  [
+   "deleted-unrecorded",
+   "notes above",
+   2
+  ],
+  [
+   "deletion-live",
+   "all",
+   2
+  ],
+  [
+   "deletion-missing",
+   "all",
+   2
+  ],
+  [
+   "not-monotone",
+   "all",
+   2
+  ]
+ ],
+ "checked": [
+  {
+   "check": "assent",
+   "selection": "all",
+   "finding": {
+    "amending_assent_date": "1989-07-26",
+    "amending_found_by": "identifier",
+    "amending_title": "Public Finance Act 1989",
+    "amending_work_id": "act_public_1989_44",
+    "check": "assent",
+    "excerpt": "Section 33(1): amended, on 1 July 1989, by section 86(1) of the Public Finance Act 1989 (1989 No 44).",
+    "holder_id": "DLM106628",
+    "holder_path": "body:33",
+    "holder_status": "live",
+    "instrument_id": "DLM103609",
+    "instrument_title": "Conservation Act 1987",
+    "note_date": "1989-07-01",
+    "note_id": "DLM106629",
+    "reason": "the note's commencement date is before the amending Act's assent"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1987_65_en_2026-11-02.xml",
+    "root_date_as_at": "2026-11-02",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "6",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "33",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM106629",
+      "found": true,
+      "text": "Section 33(1): amended, on 1 July 1989, by section 86(1) of the Public Finance Act 1989 (1989 No 44).",
+      "amendment_date": "1 July 1989"
+     }
+    ],
+    "amending_xml_file": "act-public/act_public_1989_44_en_2026-09-04.xml",
+    "amending_date.assent": "1989-07-26",
+    "amending_title": "Public Finance Act 1989"
+   }
+  },
+  {
+   "check": "assent",
+   "selection": "all",
+   "finding": {
+    "amending_assent_date": "2003-11-25",
+    "amending_found_by": "identifier",
+    "amending_title": "Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003",
+    "amending_work_id": "act_public_2003_122",
+    "check": "assent",
+    "excerpt": "Subsection (24) was repealed, as from 26 March 2003, by section 172 Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003 (2003 No 122) with application as from the 2003-04 income year.",
+    "holder_id": "DLM186570",
+    "holder_path": "body:75",
+    "holder_status": "repealed",
+    "instrument_id": "DLM186018",
+    "instrument_title": "Taxation (Maori Organisations, Taxpayer Compliance and Miscellaneous Provisions) Act 2003",
+    "note_date": "2003-03-26",
+    "note_id": "DLM186571",
+    "reason": "the note's commencement date is before the amending Act's assent"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2003_5_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "75",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM186571",
+      "found": true,
+      "text": "Subsection (24) was repealed, as from 26 March 2003, by section 172 Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003 (2003 No 122) with application as from the 2003-04 income year.",
+      "amendment_date": "26 March 2003"
+     }
+    ],
+    "amending_xml_file": "act-public/act_public_2003_122_en_2007-09-03.xml",
+    "amending_date.assent": "2003-11-25",
+    "amending_title": "Taxation (GST, Trans-Tasman Imputation and Miscellaneous Provisions) Act 2003"
+   }
+  },
+  {
+   "check": "assent",
+   "selection": "all",
+   "finding": {
+    "amending_assent_date": "1996-09-02",
+    "amending_found_by": "identifier",
+    "amending_title": "Taxation (Remedial Provisions) Act 1996",
+    "amending_work_id": "act_public_1996_159",
+    "check": "assent",
+    "excerpt": "Subsection (3) was substituted, as from 11 August 1995, by section 49(1) Taxation (Remedial Provisions) Act 1996 (1996 No 159).",
+    "holder_id": "DLM371275",
+    "holder_path": "body:3",
+    "holder_status": "live",
+    "instrument_id": "DLM371267",
+    "instrument_title": "Goods and Services Tax Amendment Act (No 2) 1995",
+    "note_date": "1995-08-11",
+    "note_id": "DLM371277",
+    "reason": "the note's commencement date is before the amending Act's assent"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1995_75_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "3",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM371277",
+      "found": true,
+      "text": "Subsection (3) was substituted, as from 11 August 1995, by section 49(1) Taxation (Remedial Provisions) Act 1996 (1996 No 159).",
+      "amendment_date": "11 August 1995"
+     }
+    ],
+    "amending_xml_file": "act-public/act_public_1996_159_en_2005-04-01.xml",
+    "amending_date.assent": "1996-09-02",
+    "amending_title": "Taxation (Remedial Provisions) Act 1996"
+   }
+  },
+  {
+   "check": "signature",
+   "selection": "all",
+   "finding": {
+    "amending_found_by": "identifier",
+    "amending_signature_date": "2008-09-25",
+    "amending_title": "Retirement Villages Act Commencement Order (No 2) 2006",
+    "amending_work_id": "secondary-legislation_pco-drafted_2006_296",
+    "check": "signature",
+    "excerpt": "Section 2(1): Part 2, sections 38–47, 94–100, 107–110, and Schedules 1–4 brought into force, on 1 May 2007, by the Retirement Villages Act Commencement Order (No 2) 2006 (SR 2006/296).",
+    "holder_id": "DLM220370",
+    "holder_path": "body:2",
+    "holder_status": "live",
+    "instrument_id": "DLM220364",
+    "instrument_title": "Retirement Villages Act 2003",
+    "note_date": "2007-05-01",
+    "note_id": "LMS628217",
+    "reason": "the note's commencement date is before the amending instrument was signed"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2003_112_en_2026-01-24B.xml",
+    "root_date_as_at": "2026-01-24",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "2",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "LMS628217",
+      "found": true,
+      "text": "Section 2(1): Part 2, sections 38–47, 94–100, 107–110, and Schedules 1–4 brought into force, on 1 May 2007, by the Retirement Villages Act Commencement Order (No 2) 2006 (SR 2006/296).",
+      "amendment_date": "1 May 2007"
+     }
+    ],
+    "amending_xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2006_296_en_2007-09-04.xml",
+    "amending_date.signed": "2008-09-25",
+    "amending_title": "Retirement Villages Act Commencement Order (No 2) 2006"
+   }
+  },
+  {
+   "check": "signature",
+   "selection": "all",
+   "finding": {
+    "amending_found_by": "identifier",
+    "amending_signature_date": "1955-04-04",
+    "amending_title": "Courts-Martial Appeals Act Commencement Order 1955",
+    "amending_work_id": "secondary-legislation_pco-drafted_1955_41",
+    "check": "signature",
+    "excerpt": "Section 1(2): Court Martial Appeals Act 1953 brought into force, on 1 March 1955, by the Courts Martial Appeals Act Commencement Order 1955 (SR 1955/41).",
+    "holder_id": "DLM282972",
+    "holder_path": "body:1",
+    "holder_status": "live",
+    "instrument_id": "DLM282966",
+    "instrument_title": "Court Martial Appeals Act 1953",
+    "note_date": "1955-03-01",
+    "note_id": "DLM1947600",
+    "reason": "the note's commencement date is before the amending instrument was signed"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1953_100_en_2021-10-28.xml",
+    "root_date_as_at": "2021-10-28",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "1",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM1947600",
+      "found": true,
+      "text": "Section 1(2): Court Martial Appeals Act 1953 brought into force, on 1 March 1955, by the Courts Martial Appeals Act Commencement Order 1955 (SR 1955/41).",
+      "amendment_date": "1 March 1955"
+     }
+    ],
+    "amending_xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1955_41_en_2007-09-03.xml",
+    "amending_date.signed": "1955-04-04",
+    "amending_title": "Courts-Martial Appeals Act Commencement Order 1955"
+   }
+  },
+  {
+   "check": "commencement",
+   "selection": "all",
+   "finding": {
+    "check": "commencement",
+    "excerpt": "Subsection (1) was repealed by section 57(2) of the Local Government Official Information and Meetings Act 1987. See section 1(2) of that Act.",
+    "holder_id": "DLM101331",
+    "holder_path": "body:7",
+    "holder_status": "live",
+    "instrument_id": "DLM101320",
+    "instrument_title": "Official Information Amendment Act 1987",
+    "note_date": null,
+    "note_id": "DLM101332",
+    "reason": "the note has no commencement date"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1987_8_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "7",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM101332",
+      "found": true,
+      "text": "Subsection (1) was repealed by section 57(2) of the Local Government Official Information and Meetings Act 1987. See section 1(2) of that Act.",
+      "amendment_date": null
+     }
+    ]
+   }
+  },
+  {
+   "check": "commencement",
+   "selection": "all",
+   "finding": {
+    "check": "commencement",
+    "excerpt": "The words Her Majesty have been updated for the words His Majesty.",
+    "holder_id": "DLM221345",
+    "holder_path": "body:3",
+    "holder_status": "repealed",
+    "instrument_id": "DLM221336",
+    "instrument_title": "Statutes Amendment Act 1936",
+    "note_date": null,
+    "note_id": "DLM221346",
+    "reason": "the note has no commencement date"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1936_58_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "3",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM221346",
+      "found": true,
+      "text": "The words Her Majesty have been updated for the words His Majesty.",
+      "amendment_date": null
+     }
+    ]
+   }
+  },
+  {
+   "check": "after-version",
+   "selection": "not editorial",
+   "finding": {
+    "check": "after-version",
+    "excerpt": "Regulation 7(a): replaced, on 1 January 1971, by regulation 2(1) of the Fireguards Regulations 1958, Amendment No 1 (SR 1969/238).",
+    "holder_id": "DLM11058",
+    "holder_path": "body:7",
+    "holder_status": "live",
+    "instrument_id": "DLM11038",
+    "instrument_title": "Fireguards Regulations 1958",
+    "note_date": "1971-01-01",
+    "note_id": "DLM11059",
+    "operation": "replaced",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "1970-12-31"
+   },
+   "xml": {
+    "xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1958_21_en_1970-12-31.xml",
+    "root_date_as_at": "1970-12-31",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "7",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM11059",
+      "found": true,
+      "text": "Regulation 7(a): replaced, on 1 January 1971, by regulation 2(1) of the Fireguards Regulations 1958, Amendment No 1 (SR 1969/238).",
+      "amendment_date": "1 January 1971"
+     }
+    ]
+   }
+  },
+  {
+   "check": "after-version",
+   "selection": "not editorial",
+   "finding": {
+    "check": "after-version",
+    "excerpt": "Part 1 (sections 3 to 71) was repealed, as from 1 April 2005, by section YA 2 Income Tax Act 2004 (2004 No 35).",
+    "holder_id": "DLM149543",
+    "holder_path": "body:52",
+    "holder_status": "repealed",
+    "instrument_id": "DLM149037",
+    "instrument_title": "Taxation (Relief, Refunds and Miscellaneous Provisions) Act 2002",
+    "note_date": "2005-04-01",
+    "note_id": "DLM149544",
+    "operation": "repealed",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2002-10-17"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2002_32_en_2002-10-17.xml",
+    "root_date_as_at": "2002-10-17",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "52",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM149544",
+      "found": true,
+      "text": "Part 1 (sections 3 to 71) was repealed, as from 1 April 2005, by section YA 2 Income Tax Act 2004 (2004 No 35).",
+      "amendment_date": "1 April 2005"
+     }
+    ]
+   }
+  },
+  {
+   "check": "after-version",
+   "selection": "editorial",
+   "finding": {
+    "check": "after-version",
+    "excerpt": "Clause 2 gorge flow paragraph (b): editorial change made by the PCO, on 24 September 2025, under sections 86(1) and 87(c) of the Legislation Act 2019 (2019 No 58).",
+    "holder_id": "DLM126948",
+    "holder_path": "body:2",
+    "holder_status": "live",
+    "instrument_id": "DLM126943",
+    "instrument_title": "National Water Conservation (Rakaia River) Order 1988",
+    "note_date": "2025-09-24",
+    "note_id": "LMS1520301",
+    "operation": "editorial change",
+    "reason": "the note's commencement date is after the version's as-at date",
+    "version_as_at": "2023-12-23"
+   },
+   "xml": {
+    "xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1988_241_en_2023-12-23.xml",
+    "root_date_as_at": "2023-12-23",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "2",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "LMS1520301",
+      "found": true,
+      "text": "Clause 2 gorge flow paragraph (b): editorial change made by the PCO, on 24 September 2025, under sections 86(1) and 87(c) of the Legislation Act 2019 (2019 No 58).",
+      "amendment_date": "24 September 2025"
+     }
+    ]
+   }
+  },
+  {
+   "check": "deleted-unrecorded",
+   "selection": "no note above",
+   "finding": {
+    "check": "deleted-unrecorded",
+    "deletion_notes_above": 0,
+    "deletion_notes_not_read": 0,
+    "deletion_status": "revoked",
+    "holder_id": "DLM1437859",
+    "holder_path": "sch#DLM1437811:",
+    "holder_status": "repealed",
+    "instrument_id": "DLM1437805",
+    "instrument_title": "Lawyers and Conveyancers Act (Lawyers: Conduct and Client Care) Rules 2008",
+    "notes_above": 0,
+    "reason": "the provision is marked deleted, and no note records its deletion"
+   },
+   "xml": {
+    "xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_2008_214_en_2021-07-01.xml",
+    "root_date_as_at": "2021-07-01",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "schedule",
+      "label": "",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "",
+      "deletion_status": "revoked"
+     }
+    ],
+    "notes": [],
+    "notes_on_holder_and_above": []
+   }
+  },
+  {
+   "check": "deleted-unrecorded",
+   "selection": "no note above",
+   "finding": {
+    "check": "deleted-unrecorded",
+    "deletion_notes_above": 0,
+    "deletion_notes_not_read": 0,
+    "deletion_status": "repealed",
+    "holder_id": "DLM242192",
+    "holder_path": "body:33",
+    "holder_status": "repealed",
+    "instrument_id": "DLM242153",
+    "instrument_title": "Statutes Amendment Act 1946",
+    "notes_above": 0,
+    "reason": "the provision is marked deleted, and no note records its deletion"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1946_40_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "33",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [],
+    "notes_on_holder_and_above": []
+   }
+  },
+  {
+   "check": "deleted-unrecorded",
+   "selection": "notes above",
+   "finding": {
+    "check": "deleted-unrecorded",
+    "deletion_notes_above": 0,
+    "deletion_notes_not_read": 0,
+    "deletion_status": "repealed",
+    "holder_id": null,
+    "holder_path": "body:98/1/b",
+    "holder_status": "repealed",
+    "instrument_id": "DLM106750",
+    "instrument_title": "Dairy Industry Restructuring Act 2001",
+    "notes_above": 3,
+    "reason": "the provision is marked deleted, and no note records its deletion"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2001_51_en_2026-10-20B.xml",
+    "root_date_as_at": "2026-10-20",
+    "holder_found_by": "label path",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "2",
+      "deletion_status": null
+     },
+     {
+      "tag": "subpart",
+      "label": "5",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "98",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "para",
+      "label": "",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [],
+    "notes_on_holder_and_above": [
+     "Section 98: this section does not apply on and from 30 November 2012 because of section 109A and the Dairy Industry Restructuring (Trading Among Farmers) Order 2012 (SR 2012/345).",
+     "Section 98 heading: amended, on 27 July 2012, by section 18 of the Dairy Industry Restructuring Amendment Act 2012 (2012 No 51).",
+     "Section 98(1)﻿(b): replaced, on 27 July 2012, by section 18 of the Dairy Industry Restructuring Amendment Act 2012 (2012 No 51).",
+     "Heading: amended, on 1 June 2023, by section 23 of the Dairy Industry Restructuring Amendment Act 2020 (2020 No 46).",
+     "Heading: repealed, on 1 June 2023, by section 28 of the Dairy Industry Restructuring Amendment Act 2020 (2020 No 46).",
+     "Heading: inserted, on 27 July 2012, by section 7 of the Dairy Industry Restructuring Amendment Act 2012 (2012 No 51).",
+     "Heading: repealed, on 27 July 2012, by section 18 of the Dairy Industry Restructuring Amendment Act 2012 (2012 No 51).",
+     "Heading: repealed, on 1 June 2023, by section 11 of the Dairy Industry Restructuring (Fonterra Capital Restructuring) Amendment Act 2022 (2022 No 67).",
+     "Heading: inserted, on 1 June 2021, by section 34 of the Dairy Industry Restructuring Amendment Act 2020 (2020 No 46).",
+     "Heading: repealed, on 20 February 2018, by section 4 of the Dairy Industry Restructuring Amendment Act 2018 (2018 No 2)."
+    ]
+   }
+  },
+  {
+   "check": "deleted-unrecorded",
+   "selection": "notes above",
+   "finding": {
+    "check": "deleted-unrecorded",
+    "deletion_notes_above": 1,
+    "deletion_notes_not_read": 1,
+    "deletion_status": "repealed",
+    "holder_id": "DLM290759",
+    "holder_path": "body:30A",
+    "holder_status": "repealed",
+    "instrument_id": "DLM289881",
+    "instrument_title": "Te Ture Whenua Maori Act 1993",
+    "notes_above": 2,
+    "reason": "the provision is marked deleted, and no note records its deletion"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1993_4_en_2026-10-01.xml",
+    "root_date_as_at": "2026-10-01",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "30A",
+      "deletion_status": "repealed"
+     }
+    ],
+    "notes": [],
+    "notes_on_holder_and_above": [
+     "Second section 30A: repealed, on 26 September 2004, by section 5(2) of Te Ture Whenua Maori Amendment Act (No 2) 2004 (2004 No 79).",
+     "Heading: inserted, on 26 September 2004, by section 3 of Te Ture Whenua Maori Amendment Act (No 2) 2004 (2004 No 79).",
+     "Heading: inserted, on 1 January 2005, by section 3 of Te Ture Whenua Maori Amendment Act (No 3) 2004 (2004 No 108).",
+     "Heading: inserted, on 16 September 2011, by section 5 of Te Ture Whenua Maori Amendment Act 2011 (2011 No 76).",
+     "Heading: inserted, on 13 December 2006, by section 10 of Te Ture Whenua Maori Amendment Act 2006 (2006 No 76).",
+     "Heading: inserted, on 13 December 2006, by section 11 of Te Ture Whenua Maori Amendment Act 2006 (2006 No 76)."
+    ]
+   }
+  },
+  {
+   "check": "deletion-live",
+   "selection": "all",
+   "finding": {
+    "check": "deletion-live",
+    "excerpt": "Section 50: expired, on 2 June 2003, by section 51.",
+    "holder_id": "DLM142602",
+    "holder_path": "body:50",
+    "holder_status": "live",
+    "instrument_id": "DLM141994",
+    "instrument_title": "Cadastral Survey Act 2002",
+    "named_path": "body:50",
+    "named_status": "live",
+    "note_date": "2003-06-02",
+    "note_id": "DLM2392902",
+    "reason": "a note records the provision's deletion, and the text has it in force"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2002_12_en_2021-10-28.xml",
+    "root_date_as_at": "2021-10-28",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "5",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "50",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM2392902",
+      "found": true,
+      "text": "Section 50: expired, on 2 June 2003, by section 51.",
+      "amendment_date": "2 June 2003"
+     }
+    ],
+    "labelled_descendants": []
+   }
+  },
+  {
+   "check": "deletion-live",
+   "selection": "all",
+   "finding": {
+    "check": "deletion-live",
+    "excerpt": "Section 45: repealed, on 18 July 2013, by section 110 of the Psychoactive Substances Act 2013 (2013 No 53).",
+    "holder_id": "DLM356823",
+    "holder_path": "body:45",
+    "holder_status": "live",
+    "instrument_id": "DLM356223",
+    "instrument_title": "Misuse of Drugs Amendment Act 2005",
+    "named_path": "body:45",
+    "named_status": "live",
+    "note_date": "2013-07-18",
+    "note_id": "DLM5495231",
+    "reason": "a note records the provision's deletion, and the text has it in force"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2005_81_en_2013-07-18.xml",
+    "root_date_as_at": "2013-07-18",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "3",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "45",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM5495231",
+      "found": true,
+      "text": "Section 45: repealed, on 18 July 2013, by section 110 of the Psychoactive Substances Act 2013 (2013 No 53).",
+      "amendment_date": "18 July 2013"
+     }
+    ],
+    "labelled_descendants": []
+   }
+  },
+  {
+   "check": "deletion-missing",
+   "selection": "all",
+   "finding": {
+    "check": "deletion-missing",
+    "excerpt": "Section EX 20C(9B): repealed (with effect on 30 June 2009), on 2 November 2012 (applying for income years beginning on or after 1 July 2009), by section 42(2) of the Taxation (Annual Rates, Returns Filing, and Remedial Matters) Act 2012 (20",
+    "holder_id": "DLM2547215",
+    "holder_path": "body:EX 20C",
+    "holder_status": "live",
+    "instrument_id": "DLM1512300",
+    "instrument_title": "Income Tax Act 2007",
+    "named_path": "body:EX 20C/9B",
+    "note_date": "2012-11-02",
+    "note_id": "DLM4951444",
+    "reason": "a note records a deletion of a provision the text does not have"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_2007_97_en_2026-09-04.xml",
+    "root_date_as_at": "2026-09-04",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "E",
+      "deletion_status": null
+     },
+     {
+      "tag": "subpart",
+      "label": "EX",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "EX 20C",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM4951444",
+      "found": true,
+      "text": "Section EX 20C(9B): repealed (with effect on 30 June 2009), on 2 November 2012 (applying for income years beginning on or after 1 July 2009), by section 42(2) of the Taxation (Annual Rates, Returns Filing, and Remedial Matters) Act 2012 (2012 No 88).",
+      "amendment_date": "2 November 2012"
+     }
+    ],
+    "labelled_descendants": [
+     {
+      "tag": "subprov",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "2",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "3",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": "repealed"
+     },
+     {
+      "tag": "label-para",
+      "label": "c",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "d",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "4",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "5",
+      "deletion_status": "repealed"
+     },
+     {
+      "tag": "subprov",
+      "label": "6",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "c",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "7",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "8",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "9",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "c",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "10",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "11",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "12",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "13",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "iii",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "c",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "i",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "ii",
+      "deletion_status": null
+     }
+    ]
+   }
+  },
+  {
+   "check": "deletion-missing",
+   "selection": "all",
+   "finding": {
+    "check": "deletion-missing",
+    "excerpt": "Section 87(b) was repealed, as from 17 December 1997, by section 36(3) Resource Management Amendment Act 1997 (1997 No 104).",
+    "holder_id": "DLM303509",
+    "holder_path": "body:87",
+    "holder_status": "live",
+    "instrument_id": "DLM302692",
+    "instrument_title": "Resource Management Amendment Act 1993",
+    "named_path": "body:87/b",
+    "note_date": "1997-12-17",
+    "note_id": "DLM303510",
+    "reason": "a note records a deletion of a provision the text does not have"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1993_65_en_2007-09-03.xml",
+    "root_date_as_at": "2007-09-03",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "7",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "87",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM303510",
+      "found": true,
+      "text": "Section 87(b) was repealed, as from 17 December 1997, by section 36(3) Resource Management Amendment Act 1997 (1997 No 104).",
+      "amendment_date": "17 December 1997"
+     }
+    ],
+    "labelled_descendants": []
+   }
+  },
+  {
+   "check": "not-monotone",
+   "selection": "all",
+   "finding": {
+    "amended_provision": "Regulation 12A(3)(c)",
+    "check": "not-monotone",
+    "holder_id": "DLM108865",
+    "holder_path": "body:12A",
+    "holder_status": "live",
+    "instrument_id": "DLM107954",
+    "instrument_title": "Fisheries (Challenger Area Commercial Fishing) Regulations 1986",
+    "notes": [
+     {
+      "excerpt": "Regulation 12A(3)(c): amended, on 29 January 2020, by regulation 4 of the Fisheries (Co-ordinates) Amendment Regulations 2019 (LI 2019/292).",
+      "note_date": "2020-01-29",
+      "note_id": "LMS308570"
+     },
+     {
+      "excerpt": "Regulation 12A(3)(c): amended, on 20 November 1992, by regulation 2(1) of the Fisheries (Challenger Area Commercial Fishing) Regulations 1986, Amendment No 13 (SR 1992/321).",
+      "note_date": "1992-11-20",
+      "note_id": "DLM3946123"
+     },
+     {
+      "excerpt": "Regulation 12A(3)(c): amended, on 1 October 2008, by regulation 22(4) of the Fisheries (Challenger Area Commercial Fishing) Amendment Regulations 2008 (SR 2008/271).",
+      "note_date": "2008-10-01",
+      "note_id": "DLM1654954"
+     }
+    ],
+    "reason": "the commencement dates of the notes for one amended provision are not monotone"
+   },
+   "xml": {
+    "xml_file": "secondary-legislation-pco-drafted/secondary-legislation_pco-drafted_1986_218_en_2026-07-10.xml",
+    "root_date_as_at": "2026-07-10",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "prov",
+      "label": "12A",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "LMS308570",
+      "found": true,
+      "text": "Regulation 12A(3)﻿(c): amended, on 29 January 2020, by regulation 4 of the Fisheries (Co-ordinates) Amendment Regulations 2019 (LI 2019/292).",
+      "amendment_date": "29 January 2020"
+     },
+     {
+      "id": "DLM3946123",
+      "found": true,
+      "text": "Regulation 12A(3)﻿(c): amended, on 20 November 1992, by regulation 2(1) of the Fisheries (Challenger Area Commercial Fishing) Regulations 1986, Amendment No 13 (SR 1992/321).",
+      "amendment_date": "20 November 1992"
+     },
+     {
+      "id": "DLM1654954",
+      "found": true,
+      "text": "Regulation 12A(3)﻿(c): amended, on 1 October 2008, by regulation 22(4) of the Fisheries (Challenger Area Commercial Fishing) Amendment Regulations 2008 (SR 2008/271).",
+      "amendment_date": "1 October 2008"
+     }
+    ]
+   }
+  },
+  {
+   "check": "not-monotone",
+   "selection": "all",
+   "finding": {
+    "amended_provision": "Section 64(5)",
+    "check": "not-monotone",
+    "holder_id": "DLM256475",
+    "holder_path": "body:64",
+    "holder_status": "live",
+    "instrument_id": "DLM255625",
+    "instrument_title": "Forests Act 1949",
+    "notes": [
+     {
+      "excerpt": "Section 64(5): amended on 1 July 1993, pursuant to section 362(2) of Te Ture Whenua Maori Act 1993 (1993 No 4).",
+      "note_date": "1993-07-01",
+      "note_id": "DLM256481"
+     },
+     {
+      "excerpt": "Section 64(5): amended, on 31 May 1996, by clause 3 of the State-Owned Enterprises (Crown Forestry Management Limited) Order 1996 (SR 1996/122).",
+      "note_date": "1996-05-31",
+      "note_id": "DLM256483"
+     },
+     {
+      "excerpt": "Section 64(5): amended, on 1 April 1987, by section 32(1) of the State-Owned Enterprises Act 1986 (1986 No 124).",
+      "note_date": "1987-04-01",
+      "note_id": "DLM256482"
+     }
+    ],
+    "reason": "the commencement dates of the notes for one amended provision are not monotone"
+   },
+   "xml": {
+    "xml_file": "act-public/act_public_1949_19_en_2026-10-01.xml",
+    "root_date_as_at": "2026-10-01",
+    "holder_found_by": "id",
+    "holder_and_above": [
+     {
+      "tag": "part",
+      "label": "3",
+      "deletion_status": null
+     },
+     {
+      "tag": "prov",
+      "label": "64",
+      "deletion_status": null
+     }
+    ],
+    "notes": [
+     {
+      "id": "DLM256481",
+      "found": true,
+      "text": "Section 64(5): amended on 1 July 1993, pursuant to section 362(2) of Te Ture Whenua Maori Act 1993 (1993 No 4).",
+      "amendment_date": "1 July 1993"
+     },
+     {
+      "id": "DLM256483",
+      "found": true,
+      "text": "Section 64(5): amended, on 31 May 1996, by clause 3 of the State-Owned Enterprises (Crown Forestry Management Limited) Order 1996 (SR 1996/122).",
+      "amendment_date": "31 May 1996"
+     },
+     {
+      "id": "DLM256482",
+      "found": true,
+      "text": "Section 64(5): amended, on 1 April 1987, by section 32(1) of the State-Owned Enterprises Act 1986 (1986 No 124).",
+      "amendment_date": "1 April 1987"
+     }
+    ]
+   }
+  }
+ ]
+}

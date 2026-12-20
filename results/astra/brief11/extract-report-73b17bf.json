@@ -1,0 +1,1037 @@
+{
+  "changed": {
+    "host act-citation type_mismatch to type_mismatch+repealed": 1,
+    "host external clear to dangling": 7,
+    "host external clear to expired": 1,
+    "host external clear to repealed": 662,
+    "host external type_mismatch to type_mismatch+repealed": 1,
+    "host external unverified to clear": 2,
+    "host external unverified to dangling": 1,
+    "host external unverified to repealed": 2,
+    "host internal clear to dangling": 38,
+    "host internal clear to expired": 17,
+    "host internal clear to repealed": 208,
+    "nonhost act-citation type_mismatch to type_mismatch+repealed": 1,
+    "nonhost external clear to dangling": 5,
+    "nonhost external clear to repealed": 253,
+    "nonhost internal clear to dangling": 33,
+    "nonhost internal clear to expired": 1,
+    "nonhost internal clear to repealed": 3
+  },
+  "distinct_ids": 1471522,
+  "duplicate_labels_with_xml": {
+    "host": {
+      "all-repealed": 49,
+      "alternatives": 2,
+      "live": 141,
+      "note-mark": 146,
+      "parallel-text": 202,
+      "reused-after-repeal": 477,
+      "unlabelled": 35
+    },
+    "non_operative": {
+      "live": 2,
+      "note-mark": 3
+    }
+  },
+  "examples": {
+    "host act-citation type_mismatch to type_mismatch+repealed": [
+      {
+        "cited": "DLM211029",
+        "file": "act_public_2010_137_en_2010-12-20.xml",
+        "href": "DLM211029",
+        "ref": 79,
+        "targets": [
+          "secondary-legislation_pco-drafted_1996_93_en_2026-04-20.xml"
+        ]
+      }
+    ],
+    "host external clear to dangling": [
+      {
+        "cited": null,
+        "file": "act_public_2016_22_en_2017-07-01.xml",
+        "href": "DLM3387928",
+        "ref": 59,
+        "targets": [
+          "act_public_2012_23_en_2017-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_22_en_2017-07-01.xml",
+        "href": "DLM3387929",
+        "ref": 60,
+        "targets": [
+          "act_public_2012_23_en_2017-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_22_en_2017-07-01.xml",
+        "href": "DLM3387930",
+        "ref": 61,
+        "targets": [
+          "act_public_2012_23_en_2017-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_22_en_2017-07-01.xml",
+        "href": "DLM3387931",
+        "ref": 62,
+        "targets": [
+          "act_public_2012_23_en_2017-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2006_161_en_2025-07-01.xml",
+        "href": "DLM5201537",
+        "ref": 296,
+        "targets": [
+          "secondary-legislation_pco-drafted_2013_150_en_2013-05-16.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2014_390_en_2014-12-08.xml",
+        "href": "DLM6233625",
+        "ref": 5,
+        "targets": [
+          "secondary-legislation_pco-drafted_2014_283_en_2015-01-09.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2023_213_en_2023-08-28.xml",
+        "href": "DLM4687655",
+        "ref": 29,
+        "targets": [
+          "secondary-legislation_pco-drafted_2012_227_en_2013-12-18.xml"
+        ]
+      }
+    ],
+    "host external clear to expired": [
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2001_121_en_2017-12-01.xml",
+        "href": "DLM385663",
+        "ref": 15,
+        "targets": [
+          "act_public_1996_30_en_2026-10-09.xml"
+        ]
+      }
+    ],
+    "host external clear to repealed": [
+      {
+        "cited": null,
+        "file": "act_public_1950_54_en_2025-04-05.xml",
+        "href": "DLM219816",
+        "ref": 109,
+        "targets": [
+          "act_public_1936_31_en_2017-03-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1968_147_en_2026-10-01.xml",
+        "href": "DLM421958",
+        "ref": 17,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1977_110_en_2026-10-01.xml",
+        "href": "DLM447352",
+        "ref": 93,
+        "targets": [
+          "act_public_1956_47_en_2025-11-13.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1977_110_en_2026-10-01.xml",
+        "href": "DLM447352",
+        "ref": 96,
+        "targets": [
+          "act_public_1956_47_en_2025-11-13.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1977_66_en_2026-10-23.xml",
+        "href": "DLM419973",
+        "ref": 230,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1977_66_en_2026-10-23.xml",
+        "href": "DLM419973",
+        "ref": 341,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1988_91_en_2022-11-30.xml",
+        "href": "DLM416138",
+        "ref": 131,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1990_31_en_2013-07-01.xml",
+        "href": "DLM67034",
+        "ref": 92,
+        "targets": [
+          "secondary-legislation_pco-drafted_1979_214_en_2013-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1991_104_en_2021-10-28.xml",
+        "href": "DLM416690",
+        "ref": 6,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1991_69_en_2026-11-02.xml",
+        "href": "DLM419973",
+        "ref": 7663,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      }
+    ],
+    "host external type_mismatch to type_mismatch+repealed": [
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2021_174_en_2026-11-01.xml",
+        "href": "LMS671714",
+        "ref": 203,
+        "targets": [
+          "secondary-legislation_pco-drafted_2021_174_en_2026-11-01.xml"
+        ]
+      }
+    ],
+    "host external unverified to clear": [
+      {
+        "cited": null,
+        "file": "act_public_2016_21_en_2016-05-13.xml",
+        "href": "DLM1172927",
+        "ref": 88,
+        "targets": [
+          "act_public_2007_109_en_2009-10-06.xml",
+          "act_public_2007_97_en_2026-09-04.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2025_9_en_2026-03-31B.xml",
+        "href": "DLM1172927",
+        "ref": 537,
+        "targets": [
+          "act_public_2007_109_en_2009-10-06.xml",
+          "act_public_2007_97_en_2026-09-04.xml"
+        ]
+      }
+    ],
+    "host external unverified to dangling": [
+      {
+        "cited": "DLM202921",
+        "file": "act_public_1981_112_en_1996-06-24.xml",
+        "href": "DLM202952",
+        "ref": 14,
+        "targets": []
+      }
+    ],
+    "host external unverified to repealed": [
+      {
+        "cited": null,
+        "file": "act_public_2011_24_en_2011-05-24.xml",
+        "href": "DLM1172820",
+        "ref": 21,
+        "targets": [
+          "act_public_2007_109_en_2009-10-06.xml",
+          "act_public_2007_97_en_2026-09-04.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_1_en_2016-02-24.xml",
+        "href": "DLM1172666",
+        "ref": 675,
+        "targets": [
+          "act_public_2007_109_en_2009-10-06.xml",
+          "act_public_2007_97_en_2026-09-04.xml"
+        ]
+      }
+    ],
+    "host internal clear to dangling": [
+      {
+        "cited": null,
+        "file": "act_public_2010_113_en_2010-09-07.xml",
+        "href": "DLM2389117",
+        "ref": 10,
+        "targets": [
+          "act_public_2010_113_en_2010-09-07.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2010_36_en_2010-06-14.xml",
+        "href": "DLM3016185",
+        "ref": 53,
+        "targets": [
+          "act_public_2010_36_en_2010-06-14.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2010_95_en_2010-10-01.xml",
+        "href": "DLM1990613",
+        "ref": 160,
+        "targets": [
+          "act_public_2010_95_en_2010-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2010_95_en_2010-10-01.xml",
+        "href": "DLM1990614",
+        "ref": 161,
+        "targets": [
+          "act_public_2010_95_en_2010-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_10_en_2017-03-01.xml",
+        "href": "DLM6773827",
+        "ref": 21,
+        "targets": [
+          "act_public_2016_10_en_2017-03-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_11_en_2016-03-17.xml",
+        "href": "DLM6773448",
+        "ref": 9,
+        "targets": [
+          "act_public_2016_11_en_2016-03-17.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_19_en_2016-05-09.xml",
+        "href": "DLM6696515",
+        "ref": 7,
+        "targets": [
+          "act_public_2016_19_en_2016-05-09.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_47_en_2016-09-22.xml",
+        "href": "DLM6923538",
+        "ref": 12,
+        "targets": [
+          "act_public_2016_47_en_2016-09-22.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_87_en_2016-11-15.xml",
+        "href": "DLM7017415",
+        "ref": 6,
+        "targets": [
+          "act_public_2016_87_en_2016-11-15.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_2016_99_en_2016-12-12.xml",
+        "href": "DLM6675721",
+        "ref": 55,
+        "targets": [
+          "act_public_2016_99_en_2016-12-12.xml"
+        ]
+      }
+    ],
+    "host internal clear to expired": [
+      {
+        "cited": null,
+        "file": "act_public_1982_156_en_2025-04-05.xml",
+        "href": "DLM65685",
+        "ref": 2,
+        "targets": [
+          "act_public_1982_156_en_2025-04-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1982_156_en_2025-04-05.xml",
+        "href": "DLM66502",
+        "ref": 3,
+        "targets": [
+          "act_public_1982_156_en_2025-04-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1982_156_en_2025-04-05.xml",
+        "href": "DLM66502",
+        "ref": 132,
+        "targets": [
+          "act_public_1982_156_en_2025-04-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1982_156_en_2025-04-05.xml",
+        "href": "DLM65685",
+        "ref": 489,
+        "targets": [
+          "act_public_1982_156_en_2025-04-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1982_156_en_2025-04-05.xml",
+        "href": "DLM66502",
+        "ref": 491,
+        "targets": [
+          "act_public_1982_156_en_2025-04-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_95_en_2026-11-02.xml",
+        "href": "DLM317147",
+        "ref": 2101,
+        "targets": [
+          "act_public_1993_95_en_2026-11-02.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_95_en_2026-11-02.xml",
+        "href": "DLM317147",
+        "ref": 2116,
+        "targets": [
+          "act_public_1993_95_en_2026-11-02.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1996_30_en_2026-10-09.xml",
+        "href": "DLM385162",
+        "ref": 392,
+        "targets": [
+          "act_public_1996_30_en_2026-10-09.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1996_30_en_2026-10-09.xml",
+        "href": "DLM385162",
+        "ref": 1203,
+        "targets": [
+          "act_public_1996_30_en_2026-10-09.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1996_30_en_2026-10-09.xml",
+        "href": "DLM385162",
+        "ref": 1204,
+        "targets": [
+          "act_public_1996_30_en_2026-10-09.xml"
+        ]
+      }
+    ],
+    "host internal clear to repealed": [
+      {
+        "cited": null,
+        "file": "act_public_1908_105_en_2021-10-28.xml",
+        "href": "DLM170768",
+        "ref": 79,
+        "targets": [
+          "act_public_1908_105_en_2021-10-28.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1908_194_en_2013-08-05.xml",
+        "href": "DLM175094",
+        "ref": 2,
+        "targets": [
+          "act_public_1908_194_en_2013-08-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1936_31_en_2017-03-01.xml",
+        "href": "DLM219568",
+        "ref": 3,
+        "targets": [
+          "act_public_1936_31_en_2017-03-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1936_31_en_2017-03-01.xml",
+        "href": "DLM219816",
+        "ref": 8,
+        "targets": [
+          "act_public_1936_31_en_2017-03-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1936_31_en_2017-03-01.xml",
+        "href": "DLM219568",
+        "ref": 30,
+        "targets": [
+          "act_public_1936_31_en_2017-03-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1949_19_en_2026-10-01.xml",
+        "href": "LMS727591",
+        "ref": 495,
+        "targets": [
+          "act_public_1949_19_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1951_75_en_2011-09-16.xml",
+        "href": "DLM264199",
+        "ref": 2,
+        "targets": [
+          "act_public_1951_75_en_2011-09-16.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1955_108_en_2026-06-06.xml",
+        "href": "DLM294258",
+        "ref": 7,
+        "targets": [
+          "act_public_1955_108_en_2026-06-06.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1956_34_en_2021-10-28.xml",
+        "href": "DLM294751",
+        "ref": 38,
+        "targets": [
+          "act_public_1956_34_en_2021-10-28.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1956_47_en_2025-11-13.xml",
+        "href": "DLM447352",
+        "ref": 325,
+        "targets": [
+          "act_public_1956_47_en_2025-11-13.xml"
+        ]
+      }
+    ],
+    "nonhost act-citation type_mismatch to type_mismatch+repealed": [
+      {
+        "cited": "DLM421899",
+        "file": "act_public_2008_89_en_2026-11-02.xml",
+        "href": "DLM421899",
+        "ref": 183,
+        "targets": [
+          "act_public_1974_66_en_2026-10-01.xml"
+        ]
+      }
+    ],
+    "nonhost external clear to dangling": [
+      {
+        "cited": null,
+        "file": "act_public_2011_81_en_2026-08-08.xml",
+        "href": "DLM2172500",
+        "ref": 3134,
+        "targets": [
+          "act_public_2000_24_en_2026-07-10.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2010_429_en_2010-11-22.xml",
+        "href": "DLM3317358",
+        "ref": 8,
+        "targets": [
+          "secondary-legislation_pco-drafted_2010_382_en_2010-10-26.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2010_429_en_2010-11-22.xml",
+        "href": "DLM3317358",
+        "ref": 11,
+        "targets": [
+          "secondary-legislation_pco-drafted_2010_382_en_2010-10-26.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2011_341_en_2011-10-07.xml",
+        "href": "DLM2290056",
+        "ref": 7,
+        "targets": [
+          "act_public_2011_71_en_2013-04-29.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2024_161_en_2024-08-05.xml",
+        "href": "DLM404656",
+        "ref": 10,
+        "targets": [
+          "act_public_2006_86_en_2007-09-03.xml"
+        ]
+      }
+    ],
+    "nonhost external clear to repealed": [
+      {
+        "cited": null,
+        "file": "act_public_1908_81_en_2025-03-30.xml",
+        "href": "DLM400062",
+        "ref": 108,
+        "targets": [
+          "act_public_1971_51_en_2025-04-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1961_43_en_2026-09-23.xml",
+        "href": "DLM314549",
+        "ref": 1445,
+        "targets": [
+          "act_public_1957_87_en_2026-09-23.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1962_133_en_2022-11-29.xml",
+        "href": "DLM259765",
+        "ref": 109,
+        "targets": [
+          "act_public_1949_46_en_1991-08-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1978_61_en_2021-10-28.xml",
+        "href": "DLM16430",
+        "ref": 89,
+        "targets": [
+          "act_public_1977_110_en_2026-10-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1981_23_en_2026-11-26.xml",
+        "href": "DLM332406",
+        "ref": 361,
+        "targets": [
+          "act_public_1961_43_en_2026-09-23.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_23_en_2026-07-10.xml",
+        "href": "DLM90400",
+        "ref": 333,
+        "targets": [
+          "act_public_1986_5_en_2026-11-02B.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_4_en_2026-10-01.xml",
+        "href": "DLM353418",
+        "ref": 1841,
+        "targets": [
+          "act_public_1964_46_en_1993-07-01.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_4_en_2026-10-01.xml",
+        "href": "DLM380544",
+        "ref": 1843,
+        "targets": [
+          "act_public_1966_106_en_1996-04-24.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_4_en_2026-10-01.xml",
+        "href": "DLM393398",
+        "ref": 1846,
+        "targets": [
+          "act_public_1969_127_en_2009-08-05.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "act_public_1993_4_en_2026-10-01.xml",
+        "href": "DLM410888",
+        "ref": 1850,
+        "targets": [
+          "act_public_1973_106_en_1993-07-01B.xml"
+        ]
+      }
+    ],
+    "nonhost internal clear to dangling": [
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml",
+        "href": "DLM2219803",
+        "ref": 8,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml",
+        "href": "DLM2219809",
+        "ref": 10,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml",
+        "href": "DLM2219807",
+        "ref": 11,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_212_en_2009-08-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml",
+        "href": "DLM2625705",
+        "ref": 87,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml",
+        "href": "DLM2625707",
+        "ref": 88,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml",
+        "href": "DLM2625712",
+        "ref": 91,
+        "targets": [
+          "secondary-legislation_pco-drafted_2009_398_en_2009-12-14.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml",
+        "href": "DLM4047926",
+        "ref": 23,
+        "targets": [
+          "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml",
+        "href": "DLM4047928",
+        "ref": 24,
+        "targets": [
+          "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml",
+        "href": "DLM4047930",
+        "ref": 25,
+        "targets": [
+          "secondary-legislation_pco-drafted_2011_351_en_2011-10-03.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2015_13_en_2015-02-02.xml",
+        "href": "DLM6377522",
+        "ref": 21,
+        "targets": [
+          "secondary-legislation_pco-drafted_2015_13_en_2015-02-02.xml"
+        ]
+      }
+    ],
+    "nonhost internal clear to expired": [
+      {
+        "cited": null,
+        "file": "act_public_2007_21_en_2021-10-28.xml",
+        "href": "DLM409087",
+        "ref": 28,
+        "targets": [
+          "act_public_2007_21_en_2021-10-28.xml"
+        ]
+      }
+    ],
+    "nonhost internal clear to repealed": [
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2016_128_en_2025-07-02.xml",
+        "href": "DLM6856294",
+        "ref": 146,
+        "targets": [
+          "secondary-legislation_pco-drafted_2016_128_en_2025-07-02.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2016_128_en_2025-07-02.xml",
+        "href": "LMS220759",
+        "ref": 147,
+        "targets": [
+          "secondary-legislation_pco-drafted_2016_128_en_2025-07-02.xml"
+        ]
+      },
+      {
+        "cited": null,
+        "file": "secondary-legislation_pco-drafted_2023_193_en_2026-05-01.xml",
+        "href": "LMS912657",
+        "ref": 63,
+        "targets": [
+          "secondary-legislation_pco-drafted_2023_193_en_2026-05-01.xml"
+        ]
+      }
+    ]
+  },
+  "extract": {
+    "host": {
+      "cross_references": {
+        "act-citation": 35103,
+        "external": 170471,
+        "internal": 208621
+      },
+      "dangling": {
+        "act-citation": 12,
+        "external": 53,
+        "internal": 231
+      },
+      "expired": {
+        "external": 34,
+        "internal": 57
+      },
+      "live_sites": {
+        "act-citation": 35095,
+        "external": 170397,
+        "internal": 207841
+      },
+      "repealed": {
+        "act-citation": 3,
+        "external": 5823,
+        "internal": 1882
+      },
+      "type_mismatch": {
+        "act-citation": 45,
+        "external": 249
+      },
+      "unverified": {
+        "act-citation": 3343,
+        "external": 10270
+      }
+    },
+    "non_operative": {
+      "cross_references": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "dangling": {},
+      "expired": {},
+      "live_sites": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "repealed": {
+        "external": 2
+      },
+      "type_mismatch": {},
+      "unverified": {
+        "act-citation": 2
+      }
+    },
+    "nonhost": {
+      "cross_references": {
+        "act-citation": 24097,
+        "external": 124357,
+        "internal": 5316
+      },
+      "dangling": {
+        "act-citation": 6,
+        "external": 137,
+        "internal": 303
+      },
+      "expired": {
+        "external": 14,
+        "internal": 19
+      },
+      "live_sites": {
+        "act-citation": 23296,
+        "external": 124128,
+        "internal": 5278
+      },
+      "repealed": {
+        "act-citation": 21,
+        "external": 4212,
+        "internal": 231
+      },
+      "type_mismatch": {
+        "act-citation": 86,
+        "external": 112
+      },
+      "unverified": {
+        "act-citation": 4049,
+        "external": 39943
+      }
+    }
+  },
+  "notice": "Structural checks only, never legal advice.",
+  "references_to_targets_without_scope_or_status": {
+    "host": 83574,
+    "non_operative": 167,
+    "nonhost": 35153
+  },
+  "rows": {
+    "file": 8890,
+    "header": 1,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822473
+  },
+  "with_xml": {
+    "host": {
+      "cross_references": {
+        "act-citation": 35103,
+        "external": 170471,
+        "internal": 208621
+      },
+      "dangling": {
+        "act-citation": 12,
+        "external": 61,
+        "internal": 269
+      },
+      "expired": {
+        "external": 35,
+        "internal": 74
+      },
+      "live_sites": {
+        "act-citation": 35095,
+        "external": 170397,
+        "internal": 207841
+      },
+      "repealed": {
+        "act-citation": 4,
+        "external": 6488,
+        "internal": 2090
+      },
+      "type_mismatch": {
+        "act-citation": 45,
+        "external": 249
+      },
+      "unverified": {
+        "act-citation": 3343,
+        "external": 10265
+      }
+    },
+    "non_operative": {
+      "cross_references": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "dangling": {},
+      "expired": {},
+      "live_sites": {
+        "act-citation": 11,
+        "external": 65,
+        "internal": 307
+      },
+      "repealed": {
+        "external": 2
+      },
+      "type_mismatch": {},
+      "unverified": {
+        "act-citation": 2
+      }
+    },
+    "nonhost": {
+      "cross_references": {
+        "act-citation": 24097,
+        "external": 124357,
+        "internal": 5316
+      },
+      "dangling": {
+        "act-citation": 6,
+        "external": 142,
+        "internal": 336
+      },
+      "expired": {
+        "external": 14,
+        "internal": 20
+      },
+      "live_sites": {
+        "act-citation": 23296,
+        "external": 124128,
+        "internal": 5278
+      },
+      "repealed": {
+        "act-citation": 22,
+        "external": 4465,
+        "internal": 234
+      },
+      "type_mismatch": {
+        "act-citation": 86,
+        "external": 112
+      },
+      "unverified": {
+        "act-citation": 4049,
+        "external": 39943
+      }
+    }
+  }
+}

@@ -1,0 +1,5140 @@
+{
+ "note": "Structural checks of published text, not legal advice. Names and ids only, no XML.",
+ "steps": [
+  {
+   "astra_classes": {
+    "files": {
+     "body": 28,
+     "explnote": 5,
+     "form": 18,
+     "note-mark": 33,
+     "other": 2,
+     "schedule": 36
+    },
+    "joined_to_live_rows": 412,
+    "rows": 412,
+    "table": {
+     "body": {
+      "live": 44
+     },
+     "explnote": {
+      "live": 44
+     },
+     "form": {
+      "live": 74
+     },
+     "note-mark": {
+      "live": 148
+     },
+     "other": {
+      "live": 7
+     },
+     "schedule": {
+      "live": 95
+     }
+    },
+    "unmatched": []
+   },
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 412
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 50
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 50,
+     "live": 412,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "fcf050a",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 50,
+     "live": 412,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "c88297e",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 50,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "live": 412,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "live": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 412
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 50
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 50,
+     "live": 412,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "53123f5",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 50,
+     "live": 412,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "fcf050a",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 50,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "live": 412,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "live": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 410
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 50
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "live",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 50,
+     "alternatives": 2,
+     "live": 410,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "faede67",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 50,
+     "live": 412,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "53123f5",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 50,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 410,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 410
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 50
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 50,
+     "alternatives": 2,
+     "live": 410,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "1edf99b",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 50,
+     "alternatives": 2,
+     "live": 410,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "faede67",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 50,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 410,
+     "parallel-text": 0,
+     "reused-after-repeal": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 228
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "live",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "live",
+     "rows": 34
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "all-repealed",
+     "rows": 1
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 228,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "4e3f1b3",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 50,
+     "alternatives": 2,
+     "live": 410,
+     "parallel-text": 213,
+     "reused-after-repeal": 459
+    },
+    "name": "1edf99b",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 1
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 228,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 34
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 687,
+     "new only": 0,
+     "old": 687,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 228
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 228,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "35e8ac5",
+    "rows": 1134
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 228,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "4e3f1b3",
+    "rows": 1134
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 228,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 670,
+     "new only": 1,
+     "old": 687,
+     "old only": 18
+    },
+    "rows": {
+     "new only": 4,
+     "old only": 47
+    }
+   },
+   "detail": [
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "act_public_1932_47_en_2003-07-01.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "30/a",
+       "scope": "30/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "act_public_1932_47_en_2003-07-01.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "30/b",
+       "scope": "30/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "act_public_1970_137_en_2021-10-28.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "2",
+       "scope": "2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "act_public_1970_137_en_2021-10-28.xml",
+       "ids": [
+        "DLM396861",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "3",
+       "scope": "3"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "act_public_1991_38_en_2022-04-12.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "1/a",
+       "scope": "1/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "act_public_1991_38_en_2022-04-12.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "1/b",
+       "scope": "1/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "act_public_1999_56_en_2026-08-08.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "d",
+       "scope": "head2:LMS47124/d"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "act_public_1999_56_en_2026-08-08.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "e",
+       "scope": "head2:LMS47124/e"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch12",
+       "file": "act_public_2002_36_en_2022-04-12.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/a",
+       "scope": "head5:DLM2476290/4/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch12",
+       "file": "act_public_2002_36_en_2022-04-12.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/b",
+       "scope": "head5:DLM2476290/4/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "act_public_2026_18_en_2026-05-18B.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "10/b",
+       "scope": "10/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "act_public_2026_18_en_2026-05-18B.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "10/c",
+       "scope": "10/c"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "act_public_2026_18_en_2026-05-18B.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "10/“(a)",
+       "scope": "10/“(a)"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/“1",
+       "scope": "4/“1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/“2",
+       "scope": "4/“2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/“3",
+       "scope": "4/“3"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4/“4",
+       "scope": "4/“4"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM131783",
+       "file": "secondary-legislation_pco-drafted_2002_178_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:DLM3075512/head5:#71/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM131783",
+       "file": "secondary-legislation_pco-drafted_2002_178_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:DLM3075512/head5:#71/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch5",
+       "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:LMS228687/head4:#690/head5:#701/a"
+      },
+      {
+       "ctx": "sch5",
+       "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:LMS228689/head4:#753/head5:#764/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch5",
+       "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:LMS228687/head4:#690/head5:#701/b"
+      },
+      {
+       "ctx": "sch5",
+       "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:LMS228689/head4:#753/head5:#764/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2007_76_en_2024-08-29.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "head1:LMS985582/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2007_76_en_2024-08-29.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "head1:LMS985582/b"
+      }
+     ]
+    },
+    {
+     "event": "split",
+     "new": [
+      {
+       "ctx": "sch#DLM1597901",
+       "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "□",
+       "scope": "form:DLM1597955/head5:#154/unnumbered:155/□"
+      },
+      {
+       "ctx": "sch#DLM1597901",
+       "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "□",
+       "scope": "form:DLM1597955/head5:#157/unnumbered:158/□"
+      }
+     ],
+     "old": [
+      {
+       "ctx": "sch#DLM1597901",
+       "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+       "ids": [
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "□",
+       "scope": "form:DLM1597951/head4:#13/head5:#18/□"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM2438602",
+       "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:DLM2439300/head5:#135/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM2438602",
+       "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:DLM2439300/head5:#135/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM2438602",
+       "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "c",
+       "scope": "form:DLM2439300/head5:#135/c"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM2997607",
+       "file": "secondary-legislation_pco-drafted_2010_123_en_2010-05-24.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "*(a)",
+       "scope": "form:DLM2997609/head5:#6/head6:#9/*(a)"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch#DLM2997607",
+       "file": "secondary-legislation_pco-drafted_2010_123_en_2010-05-24.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "*(b)",
+       "scope": "form:DLM2997609/head5:#6/head6:#9/*(b)"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+       "ids": [
+        "",
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:DLM3076402/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+       "ids": [
+        "",
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:DLM3076402/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+       "ids": [
+        "",
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "c",
+       "scope": "form:DLM3076402/c"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "d",
+       "scope": "form:DLM3076402/d"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:DLM6124970/head4:#1165/head5:#1166/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:DLM6124970/head4:#1165/head5:#1166/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "c",
+       "scope": "form:DLM4873901/head4:#224/head5:#225/c"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2015_228_en_2017-12-01.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:DLM6593953/head5:#83/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2015_228_en_2017-12-01.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:DLM6593953/head5:#83/b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2019_96_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "form:LMS194804/head5:#52/a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch2",
+       "file": "secondary-legislation_pco-drafted_2019_96_en_2026-09-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "form:LMS194804/head5:#52/b"
+      }
+     ]
+    },
+    {
+     "event": "split",
+     "new": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+       "ids": [
+        "",
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "8./□",
+       "scope": "head1:LMS514488/head2:LMS514487/8./unnumbered:23/□"
+      },
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+       "ids": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "8./□",
+       "scope": "head1:LMS514488/head2:LMS514487/8./unnumbered:22/□"
+      }
+     ],
+     "old": [
+      {
+       "ctx": "sch1",
+       "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+       "ids": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ],
+       "kind": "note-mark",
+       "lang": "en-NZ",
+       "path": "8./□",
+       "scope": "head1:LMS514488/head2:LMS514487/8./□"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2023_278_en_2023-10-02.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7/1",
+       "scope": "7/1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2023_278_en_2023-10-02.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7/2",
+       "scope": "7/2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7/1",
+       "scope": "7/1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "sch3",
+       "file": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7/2",
+       "scope": "7/2"
+      }
+     ]
+    }
+   ],
+   "groups": {
+    "split": 2
+   },
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 185
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 144
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "no longer a duplicate",
+     "new": "no longer a duplicate",
+     "old": "live",
+     "rows": 43
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "split",
+     "new": "note-mark",
+     "old": "(split part)",
+     "rows": 2
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    },
+    {
+     "join": "no longer a duplicate",
+     "new": "no longer a duplicate",
+     "old": "note-mark",
+     "rows": 2
+    },
+    {
+     "join": "split",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "e54163c",
+    "rows": 1091
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 228,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "35e8ac5",
+    "rows": 1134
+   },
+   "table": {
+    "(split part)": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 2,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 185,
+     "no longer a duplicate": 43,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 2,
+     "note-mark": 146,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 670,
+     "new only": 0,
+     "old": 670,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 185
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "3a6ed75",
+    "rows": 1091
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "e54163c",
+    "rows": 1091
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 185,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 670,
+     "new only": 0,
+     "old": 670,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 185
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "1b280c2",
+    "rows": 1091
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "3a6ed75",
+    "rows": 1091
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 185,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 629,
+     "new only": 0,
+     "old": 670,
+     "old only": 41
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 44
+    }
+   },
+   "detail": [
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "b"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "c",
+       "scope": "c"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS76972",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "1",
+       "scope": "1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77052",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "10",
+       "scope": "10"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77054",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "11",
+       "scope": "11"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77056",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "12",
+       "scope": "12"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77088",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "13",
+       "scope": "13"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77096",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "14",
+       "scope": "14"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77098",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "15",
+       "scope": "15"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77100",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "16",
+       "scope": "16"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77102",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "17",
+       "scope": "17"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77223",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "18",
+       "scope": "18"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77228",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "19",
+       "scope": "19"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS76973",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "2",
+       "scope": "2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77229",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "20",
+       "scope": "20"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77230",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "21",
+       "scope": "21"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS76975",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "3",
+       "scope": "3"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS76978",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4",
+       "scope": "4"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS76980",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "5",
+       "scope": "5"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77006",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "6",
+       "scope": "6"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77009",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7",
+       "scope": "7"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77011",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "8",
+       "scope": "8"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+       "ids": [
+        "LMS77014",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "9",
+       "scope": "9"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345186",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "1",
+       "scope": "1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345187",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "2",
+       "scope": "2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345189",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "3",
+       "scope": "3"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345429",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4",
+       "scope": "4"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345190",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "5",
+       "scope": "5"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345212",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "6",
+       "scope": "6"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345222",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7",
+       "scope": "7"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+       "ids": [
+        "LMS345215",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "8",
+       "scope": "8"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353101",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "1",
+       "scope": "1"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353135",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "10",
+       "scope": "10"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353102",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "2",
+       "scope": "2"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353104",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "3",
+       "scope": "3"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS368191",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "4",
+       "scope": "4"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353105",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "5",
+       "scope": "5"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353111",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "6",
+       "scope": "6"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353126",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "7",
+       "scope": "7"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353128",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "8",
+       "scope": "8"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+       "ids": [
+        "LMS353539",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "9",
+       "scope": "9"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2023_70_en_2023-05-08.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "a",
+       "scope": "a"
+      }
+     ]
+    },
+    {
+     "event": "no longer a duplicate",
+     "new": [],
+     "old": [
+      {
+       "ctx": "body",
+       "file": "secondary-legislation_pco-drafted_2023_70_en_2023-05-08.xml",
+       "ids": [
+        "",
+        ""
+       ],
+       "kind": "live",
+       "lang": "en-NZ",
+       "path": "b",
+       "scope": "b"
+      }
+     ]
+    }
+   ],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 141
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "no longer a duplicate",
+     "new": "no longer a duplicate",
+     "old": "live",
+     "rows": 44
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 141,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "82bed04",
+    "rows": 1047
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 185,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "1b280c2",
+    "rows": 1091
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 141,
+     "no longer a duplicate": 44,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  },
+  {
+   "astra_classes": null,
+   "by_file_and_ids": {
+    "distinct keys": {
+     "new": 629,
+     "new only": 0,
+     "old": 629,
+     "old only": 0
+    },
+    "rows": {
+     "new only": 0,
+     "old only": 0
+    }
+   },
+   "detail": [],
+   "groups": {},
+   "moves": [
+    {
+     "join": "same group",
+     "new": "reused-after-repeal",
+     "old": "reused-after-repeal",
+     "rows": 459
+    },
+    {
+     "join": "same group",
+     "new": "parallel-text",
+     "old": "parallel-text",
+     "rows": 213
+    },
+    {
+     "join": "same group",
+     "new": "note-mark",
+     "old": "note-mark",
+     "rows": 148
+    },
+    {
+     "join": "same group",
+     "new": "live",
+     "old": "live",
+     "rows": 141
+    },
+    {
+     "join": "same group",
+     "new": "all-repealed",
+     "old": "all-repealed",
+     "rows": 49
+    },
+    {
+     "join": "same group",
+     "new": "unlabelled",
+     "old": "unlabelled",
+     "rows": 35
+    },
+    {
+     "join": "same group",
+     "new": "alternatives",
+     "old": "alternatives",
+     "rows": 2
+    }
+   ],
+   "new": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 141,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "40f0660",
+    "rows": 1047
+   },
+   "old": {
+    "by_kind": {
+     "all-repealed": 49,
+     "alternatives": 2,
+     "live": 141,
+     "note-mark": 148,
+     "parallel-text": 213,
+     "reused-after-repeal": 459,
+     "unlabelled": 35
+    },
+    "name": "82bed04",
+    "rows": 1047
+   },
+   "table": {
+    "all-repealed": {
+     "all-repealed": 49,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "alternatives": {
+     "all-repealed": 0,
+     "alternatives": 2,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "live": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 141,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 148,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "parallel-text": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 213,
+     "reused-after-repeal": 0,
+     "unlabelled": 0
+    },
+    "reused-after-repeal": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 459,
+     "unlabelled": 0
+    },
+    "unlabelled": {
+     "all-repealed": 0,
+     "alternatives": 0,
+     "live": 0,
+     "note-mark": 0,
+     "parallel-text": 0,
+     "reused-after-repeal": 0,
+     "unlabelled": 35
+    }
+   }
+  }
+ ],
+ "whole": {
+  "astra_classes": {
+   "files": {
+    "body": 28,
+    "explnote": 5,
+    "form": 18,
+    "note-mark": 33,
+    "other": 2,
+    "schedule": 36
+   },
+   "joined_to_live_rows": 412,
+   "rows": 412,
+   "table": {
+    "body": {
+     "alternatives": 0,
+     "live": 39,
+     "no longer a duplicate": 5,
+     "note-mark": 0,
+     "unlabelled": 0
+    },
+    "explnote": {
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 44,
+     "note-mark": 0,
+     "unlabelled": 0
+    },
+    "form": {
+     "alternatives": 1,
+     "live": 53,
+     "no longer a duplicate": 20,
+     "note-mark": 0,
+     "unlabelled": 0
+    },
+    "note-mark": {
+     "alternatives": 0,
+     "live": 0,
+     "no longer a duplicate": 2,
+     "note-mark": 146,
+     "unlabelled": 0
+    },
+    "other": {
+     "alternatives": 0,
+     "live": 7,
+     "no longer a duplicate": 0,
+     "note-mark": 0,
+     "unlabelled": 0
+    },
+    "schedule": {
+     "alternatives": 1,
+     "live": 42,
+     "no longer a duplicate": 18,
+     "note-mark": 0,
+     "unlabelled": 34
+    }
+   },
+   "unmatched": []
+  },
+  "by_file_and_ids": {
+   "distinct keys": {
+    "new": 629,
+    "new only": 1,
+    "old": 687,
+    "old only": 59
+   },
+   "rows": {
+    "new only": 4,
+    "old only": 91
+   }
+  },
+  "detail": [
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "act_public_1932_47_en_2003-07-01.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "30/a",
+      "scope": "30/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "act_public_1932_47_en_2003-07-01.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "30/b",
+      "scope": "30/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "act_public_1970_137_en_2021-10-28.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "2",
+      "scope": "2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "act_public_1970_137_en_2021-10-28.xml",
+      "ids": [
+       "DLM396861",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "3",
+      "scope": "3"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "act_public_1991_38_en_2022-04-12.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "1/a",
+      "scope": "1/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "act_public_1991_38_en_2022-04-12.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "1/b",
+      "scope": "1/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "act_public_1999_56_en_2026-08-08.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "d",
+      "scope": "head2:LMS47124/d"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "act_public_1999_56_en_2026-08-08.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "e",
+      "scope": "head2:LMS47124/e"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch12",
+      "file": "act_public_2002_36_en_2022-04-12.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/a",
+      "scope": "head5:DLM2476290/4/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch12",
+      "file": "act_public_2002_36_en_2022-04-12.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/b",
+      "scope": "head5:DLM2476290/4/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "act_public_2026_18_en_2026-05-18B.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "10/b",
+      "scope": "10/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "act_public_2026_18_en_2026-05-18B.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "10/c",
+      "scope": "10/c"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "act_public_2026_18_en_2026-05-18B.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "10/“(a)",
+      "scope": "10/“(a)"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_1993_34_en_1993-03-19.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "c",
+      "scope": "c"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/“1",
+      "scope": "4/“1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/“2",
+      "scope": "4/“2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/“3",
+      "scope": "4/“3"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4/“4",
+      "scope": "4/“4"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM131783",
+      "file": "secondary-legislation_pco-drafted_2002_178_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:DLM3075512/head5:#71/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM131783",
+      "file": "secondary-legislation_pco-drafted_2002_178_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:DLM3075512/head5:#71/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch5",
+      "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:LMS228687/head4:#690/head5:#701/a"
+     },
+     {
+      "ctx": "sch5",
+      "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:LMS228689/head4:#753/head5:#764/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch5",
+      "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:LMS228687/head4:#690/head5:#701/b"
+     },
+     {
+      "ctx": "sch5",
+      "file": "secondary-legislation_pco-drafted_2002_261_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:LMS228689/head4:#753/head5:#764/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2007_76_en_2024-08-29.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "head1:LMS985582/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2007_76_en_2024-08-29.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "head1:LMS985582/b"
+     }
+    ]
+   },
+   {
+    "event": "split",
+    "new": [
+     {
+      "ctx": "sch#DLM1597901",
+      "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "note-mark",
+      "lang": "en-NZ",
+      "path": "□",
+      "scope": "form:DLM1597955/head5:#155/unnumbered:156/□"
+     },
+     {
+      "ctx": "sch#DLM1597901",
+      "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "note-mark",
+      "lang": "en-NZ",
+      "path": "□",
+      "scope": "form:DLM1597955/head5:#158/unnumbered:159/□"
+     }
+    ],
+    "old": [
+     {
+      "ctx": "sch#DLM1597901",
+      "file": "secondary-legislation_pco-drafted_2008_310_en_2021-01-30.xml",
+      "ids": [
+       "",
+       "",
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "□",
+      "scope": "form:DLM1597951/head4:#13/head5:#18/□"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM2438602",
+      "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:DLM2439300/head5:#135/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM2438602",
+      "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:DLM2439300/head5:#135/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM2438602",
+      "file": "secondary-legislation_pco-drafted_2009_311_en_2023-07-27.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "c",
+      "scope": "form:DLM2439300/head5:#135/c"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM2997607",
+      "file": "secondary-legislation_pco-drafted_2010_123_en_2010-05-24.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "*(a)",
+      "scope": "form:DLM2997609/head5:#6/head6:#9/*(a)"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch#DLM2997607",
+      "file": "secondary-legislation_pco-drafted_2010_123_en_2010-05-24.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "*(b)",
+      "scope": "form:DLM2997609/head5:#6/head6:#9/*(b)"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+      "ids": [
+       "",
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:DLM3076402/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+      "ids": [
+       "",
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:DLM3076402/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+      "ids": [
+       "",
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "c",
+      "scope": "form:DLM3076402/c"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2010_394_en_2010-11-01.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "d",
+      "scope": "form:DLM3076402/d"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:DLM6124970/head4:#1165/head5:#1166/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:DLM6124970/head4:#1165/head5:#1166/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2014_179_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "c",
+      "scope": "form:DLM4873901/head4:#224/head5:#225/c"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2015_228_en_2017-12-01.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:DLM6593953/head5:#83/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2015_228_en_2017-12-01.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:DLM6593953/head5:#83/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS76972",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "1",
+      "scope": "1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77052",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "10",
+      "scope": "10"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77054",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "11",
+      "scope": "11"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77056",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "12",
+      "scope": "12"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77088",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "13",
+      "scope": "13"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77096",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "14",
+      "scope": "14"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77098",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "15",
+      "scope": "15"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77100",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "16",
+      "scope": "16"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77102",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "17",
+      "scope": "17"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77223",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "18",
+      "scope": "18"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77228",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "19",
+      "scope": "19"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS76973",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "2",
+      "scope": "2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77229",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "20",
+      "scope": "20"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77230",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "21",
+      "scope": "21"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS76975",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "3",
+      "scope": "3"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS76978",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4",
+      "scope": "4"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS76980",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "5",
+      "scope": "5"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77006",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "6",
+      "scope": "6"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77009",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7",
+      "scope": "7"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77011",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "8",
+      "scope": "8"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2018_154_en_2018-09-03.xml",
+      "ids": [
+       "LMS77014",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "9",
+      "scope": "9"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2019_96_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "form:LMS194804/head5:#52/a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch2",
+      "file": "secondary-legislation_pco-drafted_2019_96_en_2026-09-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "form:LMS194804/head5:#52/b"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345186",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "1",
+      "scope": "1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345187",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "2",
+      "scope": "2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345189",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "3",
+      "scope": "3"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345429",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4",
+      "scope": "4"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345190",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "5",
+      "scope": "5"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345212",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "6",
+      "scope": "6"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345222",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7",
+      "scope": "7"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_110_en_2020-06-02.xml",
+      "ids": [
+       "LMS345215",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "8",
+      "scope": "8"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353101",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "1",
+      "scope": "1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353135",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "10",
+      "scope": "10"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353102",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "2",
+      "scope": "2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353104",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "3",
+      "scope": "3"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS368191",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "4",
+      "scope": "4"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353105",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "5",
+      "scope": "5"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353111",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "6",
+      "scope": "6"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353126",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7",
+      "scope": "7"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353128",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "8",
+      "scope": "8"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2020_162_en_2020-07-27.xml",
+      "ids": [
+       "LMS353539",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "9",
+      "scope": "9"
+     }
+    ]
+   },
+   {
+    "event": "split",
+    "new": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+      "ids": [
+       "",
+       "",
+       ""
+      ],
+      "kind": "note-mark",
+      "lang": "en-NZ",
+      "path": "8./□",
+      "scope": "head1:LMS514488/head2:LMS514487/8./unnumbered:24/□"
+     },
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+      "ids": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "kind": "note-mark",
+      "lang": "en-NZ",
+      "path": "8./□",
+      "scope": "head1:LMS514488/head2:LMS514487/8./unnumbered:23/□"
+     }
+    ],
+    "old": [
+     {
+      "ctx": "sch1",
+      "file": "secondary-legislation_pco-drafted_2021_188_en_2021-07-12.xml",
+      "ids": [
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "8./□",
+      "scope": "head1:LMS514488/head2:LMS514487/8./□"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2023_278_en_2023-10-02.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7/1",
+      "scope": "7/1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2023_278_en_2023-10-02.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7/2",
+      "scope": "7/2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7/1",
+      "scope": "7/1"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "sch3",
+      "file": "secondary-legislation_pco-drafted_2023_279_en_2026-10-23.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "7/2",
+      "scope": "7/2"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2023_70_en_2023-05-08.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "a",
+      "scope": "a"
+     }
+    ]
+   },
+   {
+    "event": "no longer a duplicate",
+    "new": [],
+    "old": [
+     {
+      "ctx": "body",
+      "file": "secondary-legislation_pco-drafted_2023_70_en_2023-05-08.xml",
+      "ids": [
+       "",
+       ""
+      ],
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "b",
+      "scope": "b"
+     }
+    ]
+   }
+  ],
+  "groups": {
+   "split": 2
+  },
+  "moves": [
+   {
+    "join": "same group",
+    "new": "reused-after-repeal",
+    "old": "reused-after-repeal",
+    "rows": 459
+   },
+   {
+    "join": "same group",
+    "new": "parallel-text",
+    "old": "parallel-text",
+    "rows": 213
+   },
+   {
+    "join": "same group",
+    "new": "note-mark",
+    "old": "live",
+    "rows": 144
+   },
+   {
+    "join": "same group",
+    "new": "live",
+    "old": "live",
+    "rows": 141
+   },
+   {
+    "join": "no longer a duplicate",
+    "new": "no longer a duplicate",
+    "old": "live",
+    "rows": 89
+   },
+   {
+    "join": "same group",
+    "new": "all-repealed",
+    "old": "all-repealed",
+    "rows": 49
+   },
+   {
+    "join": "same group",
+    "new": "unlabelled",
+    "old": "live",
+    "rows": 34
+   },
+   {
+    "join": "split",
+    "new": "note-mark",
+    "old": "(split part)",
+    "rows": 2
+   },
+   {
+    "join": "same group",
+    "new": "alternatives",
+    "old": "live",
+    "rows": 2
+   },
+   {
+    "join": "split",
+    "new": "note-mark",
+    "old": "live",
+    "rows": 2
+   },
+   {
+    "join": "same group",
+    "new": "unlabelled",
+    "old": "all-repealed",
+    "rows": 1
+   }
+  ],
+  "new": {
+   "by_kind": {
+    "all-repealed": 49,
+    "alternatives": 2,
+    "live": 141,
+    "note-mark": 148,
+    "parallel-text": 213,
+    "reused-after-repeal": 459,
+    "unlabelled": 35
+   },
+   "name": "40f0660",
+   "rows": 1047
+  },
+  "old": {
+   "by_kind": {
+    "all-repealed": 50,
+    "live": 412,
+    "parallel-text": 213,
+    "reused-after-repeal": 459
+   },
+   "name": "c88297e",
+   "rows": 1134
+  },
+  "table": {
+   "(split part)": {
+    "all-repealed": 0,
+    "alternatives": 0,
+    "live": 0,
+    "no longer a duplicate": 0,
+    "note-mark": 2,
+    "parallel-text": 0,
+    "reused-after-repeal": 0,
+    "unlabelled": 0
+   },
+   "all-repealed": {
+    "all-repealed": 49,
+    "alternatives": 0,
+    "live": 0,
+    "no longer a duplicate": 0,
+    "note-mark": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 0,
+    "unlabelled": 1
+   },
+   "live": {
+    "all-repealed": 0,
+    "alternatives": 2,
+    "live": 141,
+    "no longer a duplicate": 89,
+    "note-mark": 146,
+    "parallel-text": 0,
+    "reused-after-repeal": 0,
+    "unlabelled": 34
+   },
+   "parallel-text": {
+    "all-repealed": 0,
+    "alternatives": 0,
+    "live": 0,
+    "no longer a duplicate": 0,
+    "note-mark": 0,
+    "parallel-text": 213,
+    "reused-after-repeal": 0,
+    "unlabelled": 0
+   },
+   "reused-after-repeal": {
+    "all-repealed": 0,
+    "alternatives": 0,
+    "live": 0,
+    "no longer a duplicate": 0,
+    "note-mark": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 459,
+    "unlabelled": 0
+   }
+  }
+ }
+}

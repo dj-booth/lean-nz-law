@@ -1,0 +1,146 @@
+{
+  "broad_only": 0,
+  "broad_only_notes": [],
+  "note": "Structural checks only, not legal advice.",
+  "notes_on_provisions": 166699,
+  "omitted_not_words": 2,
+  "omitted_not_words_notes": [
+    {
+      "ctx": "body",
+      "excerpt": "Minister: omitted, as from 20 October 1972, by section 2(2) Life Insurance Amendment Act 1972 (1972 No 78).",
+      "instrument_id": "DLM193405",
+      "instrument_title": "Life Insurance Amendment Act 1920",
+      "note_id": "DLM193433",
+      "operations": [
+        "omitted"
+      ],
+      "path": "7"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "Administering authority: inserted, as from 7 June 1965, by section 3(2) Cook Islands Amendment Act 1965 (1965 No 1), and omitted as from 1 January 1967, by sect",
+      "instrument_id": "DLM316550",
+      "instrument_title": "Cook Islands Amendment Act 1957",
+      "note_id": "DLM316930",
+      "operations": [
+        "inserted",
+        "omitted"
+      ],
+      "path": "76"
+    }
+  ],
+  "partial": 10,
+  "partial_notes": [
+    {
+      "ctx": "body",
+      "excerpt": "The expression subsections (2) to (6) of was omitted, as from 16 December 1989, by section 26 of the Local Government Reform (Transitional Provisions) Act 1990 ",
+      "instrument_id": "DLM142034",
+      "instrument_title": "Local Government Amendment Act 1989",
+      "note_id": "DLM142084",
+      "operations": [
+        "omitted"
+      ],
+      "path": "25D"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "In paragraph (c)(iii) the words with or without hard labour were omitted, as from 1 January 1955, pursuant to section 40(1) Criminal Justice Act 1954 (1954 No 5",
+      "instrument_id": "DLM144405",
+      "instrument_title": "Industrial and Provident Societies Act 1908",
+      "note_id": "DLM144637",
+      "operations": [
+        "omitted"
+      ],
+      "path": "15"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "The words returnable in the said Court were omitted by section 2 Declaratory Judgments Amendment Act 1966 (1966 No 57).",
+      "instrument_id": "DLM176192",
+      "instrument_title": "Declaratory Judgments Act 1908",
+      "note_id": "DLM176500",
+      "operations": [
+        "omitted"
+      ],
+      "path": "3"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "In subsection (1) the words the Corporation or (as amended by section 11 of the Rural Intermediate Credit Amendment Act 1946) were omitted by section 45(2) of t",
+      "instrument_id": "DLM209563",
+      "instrument_title": "Rural Intermediate Credit Amendment Act 1931",
+      "note_id": "DLM209573",
+      "operations": [
+        "omitted",
+        "substituted"
+      ],
+      "path": "3"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "The words by any Maori Land Board or were omitted, as from , by section 3 Maori Land Amendment Act 1952.",
+      "instrument_id": "DLM224191",
+      "instrument_title": "Maori Housing Amendment Act 1938",
+      "note_id": "DLM224977",
+      "operations": [
+        "omitted"
+      ],
+      "path": "27"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "The word Islands was omitted from the Short Titles of the Tokelau Act 1948 and the Tokelau Amendment Act 1963 by section 2(3) and section 2(2) respectively of t",
+      "instrument_id": "DLM348202",
+      "instrument_title": "Tokelau Amendment Act 1963",
+      "note_id": "DLM348208",
+      "operations": [
+        "omitted"
+      ],
+      "path": "1"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "In subsection (4) the expression or section 46 was omitted by section 22(2) of the Government Superannuation Fund Amendment Act 1985.",
+      "instrument_id": "DLM406574",
+      "instrument_title": "Government Superannuation Fund Amendment Act 1972",
+      "note_id": "DLM406591",
+      "operations": [
+        "omitted"
+      ],
+      "path": "6"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "In subsection (5) the expression or section 46 was omitted by section 22(2) of the Government Superannuation Fund Amendment Act 1985.",
+      "instrument_id": "DLM406574",
+      "instrument_title": "Government Superannuation Fund Amendment Act 1972",
+      "note_id": "DLM406593",
+      "operations": [
+        "omitted"
+      ],
+      "path": "6"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "In subsection (6)(b) the expression or section 46 was omitted by section 22(2) of the Government Superannuation Fund Amendment Act 1985.",
+      "instrument_id": "DLM406574",
+      "instrument_title": "Government Superannuation Fund Amendment Act 1972",
+      "note_id": "DLM406595",
+      "operations": [
+        "omitted"
+      ],
+      "path": "6"
+    },
+    {
+      "ctx": "body",
+      "excerpt": "The word Islands was omitted from the Short Titles of the Tokelau Act 1948 and the Tokelau Amendment Act 1974 by section 2(3) and (2) respectively of the Tokela",
+      "instrument_id": "DLM425924",
+      "instrument_title": "Tokelau Amendment Act 1974",
+      "note_id": "DLM425930",
+      "operations": [
+        "omitted"
+      ],
+      "path": "1"
+    }
+  ]
+}

@@ -1,0 +1,782 @@
+{
+  "amendment_chain_findings": [
+    {
+      "check": "deleted-unrecorded",
+      "deletion_notes_above": 0,
+      "deletion_notes_not_read": 0,
+      "deletion_status": "repealed",
+      "evidence": "mechanical",
+      "holder_id": "DLM-H-7",
+      "holder_path": "body:7",
+      "holder_status": "repealed",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "notes_above": 0,
+      "reason": "the provision is marked deleted, and no note records its deletion"
+    },
+    {
+      "check": "deleted-unrecorded",
+      "deletion_notes_above": 0,
+      "deletion_notes_not_read": 0,
+      "deletion_status": "repealed",
+      "evidence": "mechanical",
+      "holder_id": "DLM-C-4",
+      "holder_path": "body:4",
+      "holder_status": "repealed",
+      "instrument_id": "DLM-SYN-OTHER",
+      "instrument_title": "Synthetic Other Act 2010",
+      "notes_above": 0,
+      "reason": "the provision is marked deleted, and no note records its deletion"
+    }
+  ],
+  "amendment_chains": {
+    "by_series": {
+      "Act": {
+        "dangling": 0,
+        "format variant": 0,
+        "mismatch": 0,
+        "nowhere": 1,
+        "other": 0,
+        "resolved": 0
+      }
+    },
+    "chain_checks": {
+      "check_text": {
+        "after-version": "the note's commencement date is after the version's as-at date",
+        "assent": "the earliest date of the note's events by the amending Act is before that Act's assent",
+        "commencement": "the note has no commencement date",
+        "deleted-unrecorded": "the provision is marked deleted, and no note records its deletion",
+        "deletion-live": "a note records the provision's deletion, and the text has it in force",
+        "deletion-missing": "a note records a deletion of a provision the text does not have",
+        "identifier-mismatch": "the note's identifier names a corpus instrument that neither its link nor its text names, so no date is compared",
+        "not-monotone": "the commencement dates of the notes for one amended provision are not monotone",
+        "signature": "the earliest date of the note's events by the amending instrument is before it was signed"
+      },
+      "checks": {
+        "assent": {
+          "before": 0,
+          "before_by_date": {
+            "assent": 0,
+            "signature": 0
+          },
+          "checked": 0,
+          "checked_against": {
+            "assent": 0,
+            "signature": 0
+          },
+          "confirmed_by": {
+            "link": 0,
+            "title": 0
+          },
+          "found_by": {
+            "format variant": 0,
+            "identifier": 0,
+            "link holder": 0
+          },
+          "not_checked": {
+            "no corpus index": 1
+          }
+        },
+        "commencement": {
+          "dated": 1,
+          "dated_events": 1,
+          "notes_with_several_dates": 0,
+          "undated": 0
+        },
+        "deletion_notes": {
+          "deleted_in_text": 0,
+          "live": 0,
+          "missing_in_a_deleted_provision": 0,
+          "not_checked": {},
+          "not_in_text": 0,
+          "notes": 0,
+          "partial_deletions_words_removed": 0,
+          "restored_later": 0
+        },
+        "deletions": {
+          "deleted_provisions": 2,
+          "marked_on_its_body": 0,
+          "not_checked_inside_a_deleted_part_or_schedule": 0,
+          "recorded": 0,
+          "recorded_by_an_editorial_change": 0,
+          "recorded_elsewhere": 0,
+          "recorded_on_it_or_above": 0,
+          "unrecorded": 2,
+          "unrecorded_with_a_deletion_note_not_read": 0,
+          "unrecorded_with_no_note_above": 2
+        },
+        "versions": {
+          "after_version_date": 0,
+          "after_version_date_editorial": 0,
+          "as_at_checked": 1,
+          "constant": 0,
+          "falling": 0,
+          "not_monotone": 0,
+          "rising": 0,
+          "sequences": 0
+        }
+      },
+      "findings": 2,
+      "findings_by_check": {
+        "deleted-unrecorded": 2
+      },
+      "note": "Descriptive structural findings, not defects: a note dated before the amending Act's assent is usually a retrospective provision, and PCO lists the note that made a provision's text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.",
+      "notes": 1,
+      "notes_outside_provisions": {
+        "history_notes": 1,
+        "instruments_without_a_notes_list": 0,
+        "note": "These checks read the history notes the parser keeps on a host provision record (on_provisions). The rest (outside_provisions) are not read: the notes of Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of end-matter copies of other instruments, of the front matter (cover, long title, preamble), and of non-host text. history_notes counts every history note, as the extract does.",
+        "on_provisions": 1,
+        "outside_provisions": 0
+      }
+    },
+    "findings": 0,
+    "format_variants": [],
+    "format_variants_outside": [],
+    "links": 1,
+    "named_by": {
+      "amending-leg title": 0,
+      "cited root": 0,
+      "identifier": 1,
+      "nothing": 0
+    },
+    "note": "History-note amending-provision links, resolved by id and compared with the instrument the note names by structure: its one instrument identifier or, with none, the one instrument whose root id its leg-title or citation elements link. With neither, a note with one amending-leg element whose title exactly one manifest work has names that work: the title route, counted apart as \"amending-leg title\", never as an identifier match. A regulation's note may give its amending regulation's number in Act form (\"(2005 No 171)\" for SR 2005/171); when the link's holder is that regulation, the link is a format variant, not a mismatch. A local or private Act's \"(L)\" or \"(P)\" stays in its identifier and never names the public Act of that number. Not Lean claims.",
+    "outcomes": {
+      "fault": 0,
+      "host target of several instruments": 0,
+      "in a corpus instrument that is not loaded": 0,
+      "nowhere; the note names an instrument that is not in the corpus": 1,
+      "nowhere; the note names no single instrument": 0,
+      "nowhere; the note's one amending-leg title names an instrument that is not in the corpus": 0,
+      "on a non-host or non-target copy only": 0,
+      "resolved in a loaded instrument": 0,
+      "undetermined: the note names another instrument; the copy is in markup the parser refuses": 0
+    },
+    "outside_history_notes": 0,
+    "own_instrument_links": [],
+    "status": "checked",
+    "todo": "Not checked: notes on a Part or schedule itself (the parser keeps the notes of provisions), so a deleted provision in a deleted Part or schedule with no note of its own is counted as not checked; deletion notes whose name is not a label path, list, range or Part with its sections (a definition, a heading, \"This Act\"); the date of an amending instrument outside the corpus, or with no corpus index that has dates. The chain checks never name an amending instrument by its title alone; the amendment links' title route is counted apart.",
+    "undetermined": []
+  },
+  "amendment_faults": [],
+  "classification": "synthetic",
+  "corpus": {
+    "index": null,
+    "loaded": 3,
+    "note": "no corpus index: the loaded instruments are the whole corpus"
+  },
+  "coverage": {
+    "classes": {
+      "arbortext-links": "Arbortext links in host text, which no check reads",
+      "no-reference-parsed": "no reference parsed, host or not",
+      "non-host-references-only": "references in non-host text only",
+      "other-host-references": "other host references only (defined-term, page or amending-provision links)"
+    },
+    "instruments": 3,
+    "instruments_without_host_cross_references": [
+      {
+        "class": "no-reference-parsed",
+        "evidence": "mechanical",
+        "host_provisions": 2,
+        "host_references_by_element": {},
+        "instrument_id": "DLM-SYN-OTHER",
+        "references_parsed": 0,
+        "title": "Synthetic Other Act 2010"
+      },
+      {
+        "class": "no-reference-parsed",
+        "evidence": "mechanical",
+        "host_provisions": 1,
+        "host_references_by_element": {},
+        "instrument_id": "DLM-SYN-REPEALED",
+        "references_parsed": 0,
+        "title": "Synthetic Principal Act 1999"
+      }
+    ],
+    "note": "What the checks could not see. A list can be empty because its check found nothing, or because it had nothing to read; these warnings count the second kind. Mechanical counts, not Lean claims and not findings.",
+    "refused_files": [],
+    "summary": {
+      "deletion_status": {
+        "known_values": [
+          "expired",
+          "not-in-force",
+          "repealed",
+          "revoked",
+          "spent"
+        ],
+        "records_read": 58,
+        "unknown": 0,
+        "values": {
+          "non_host_provisions": {},
+          "non_targets": {},
+          "provision_bodies": {},
+          "provisions": {
+            "not-in-force": 1,
+            "repealed": 2
+          },
+          "targets": {
+            "not-in-force": 1,
+            "repealed": 2
+          }
+        }
+      },
+      "host_references_no_check_reads": {},
+      "host_references_without_a_result": {
+        "extref": {
+          "host": 5,
+          "with_a_result": 5,
+          "without_a_result": 0
+        },
+        "intref": {
+          "host": 7,
+          "with_a_result": 7,
+          "without_a_result": 0
+        },
+        "leg-title": {
+          "host": 0,
+          "with_a_result": 0,
+          "without_a_result": 0
+        },
+        "term": {
+          "host": 0,
+          "with_a_result": 0,
+          "without_a_result": 0
+        }
+      },
+      "ingest_refusals": {
+        "note": "not counted: no refusal list from the ingest was given or found beside the instruments. The parser refuses a whole file with markup outside its vocabulary, an href on an element it does not read as a reference, link metadata it cannot classify, or an unseen deletion-status value; such a file is not in this report.",
+        "status": "not given"
+      },
+      "instruments_without_host_cross_references": 2,
+      "instruments_without_host_cross_references_by_class": {
+        "arbortext-links": 0,
+        "no-reference-parsed": 2,
+        "non-host-references-only": 0,
+        "other-host-references": 0
+      },
+      "instruments_without_host_cross_references_by_host_provisions": {
+        "0": 0,
+        "1-3": 2,
+        "11-50": 0,
+        "4-10": 0,
+        "over 50": 0
+      },
+      "instruments_without_host_references": 2,
+      "unknown_reference_kinds": []
+    },
+    "unknown_deletion_statuses": []
+  },
+  "dangling_refs": [
+    {
+      "document": null,
+      "evidence": "proved",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-NOPE",
+      "lean_theorem": "dlmSynHost_int_dangling",
+      "reason": "absent",
+      "ref_index": 5,
+      "scope": "internal",
+      "site": "body:6/1/a/ii",
+      "site_status": "live",
+      "target_id": "DLM-NOPE",
+      "text": "section 99"
+    },
+    {
+      "document": null,
+      "evidence": "proved",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-SCH1-9",
+      "lean_theorem": "dlmSynHost_int_dangling",
+      "reason": "absent",
+      "ref_index": 16,
+      "scope": "internal",
+      "site": "sch1:2",
+      "site_status": "live",
+      "target_id": "DLM-H-SCH1-9",
+      "text": "clause 9"
+    },
+    {
+      "basis": "document-attribute",
+      "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
+      "holder": "DLM-SYN-OTHER",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-MISSING",
+      "lean_theorem": "dlmSynHost_ext_dangling",
+      "reason": "absent-from-named-instrument",
+      "ref_index": 10,
+      "scope": "external",
+      "site": "body:10",
+      "site_status": "live",
+      "target_id": "DLM-C-MISSING",
+      "text": "section 99 of that Act"
+    }
+  ],
+  "defined_term_faults": [],
+  "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+  "duplicate_ids": [],
+  "duplicate_labels": [
+    {
+      "cascade": [],
+      "ctx": "body",
+      "evidence": "mechanical",
+      "ids": [
+        "DLM-H-8",
+        "DLM-H-8-DUP"
+      ],
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "kind": "live",
+      "lang": "en-NZ",
+      "path": "8",
+      "scope": "8",
+      "statuses": [
+        "live",
+        "live"
+      ]
+    }
+  ],
+  "expired_provision_refs": [],
+  "external_unverified_refs": [
+    {
+      "basis": "document-attribute",
+      "document": "DLM-NOT-IN-CORPUS",
+      "evidence": "mechanical",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "named_instrument": {
+        "evidence": "document-attribute",
+        "identifier": "DLM-NOT-IN-CORPUS"
+      },
+      "reason": "target id nowhere in the corpus",
+      "ref_index": 12,
+      "scope": "external",
+      "site": "body:10",
+      "site_status": "live",
+      "target_id": "DLM-GHOST",
+      "text": "section 1 of an unknown Act"
+    }
+  ],
+  "kind": "defect-report",
+  "non_operative": {
+    "blocks": [
+      "convention-end",
+      "signature-block",
+      "skeletonised",
+      "struck-out"
+    ],
+    "if_read_as_host": {
+      "amendment_chain_findings_by_check": {},
+      "checks": {
+        "amendment_chain_findings": 0,
+        "dangling_refs": 0,
+        "defined_term_faults": 0,
+        "duplicate_labels": 0,
+        "expired_provision_refs": 0,
+        "external_unverified_refs": 0,
+        "repealed_instrument_refs": 0,
+        "repealed_provision_refs": 0,
+        "type_mismatch_refs": 0
+      },
+      "duplicate_labels_by_kind": {},
+      "history_notes_on_provisions": 0
+    },
+    "instruments": 0,
+    "note": "Non-operative matter: a convention's end matter (conv.end), a signature block, a provision marked skeleton=\"yes\", and words an amendment struck out. It is not host text, so the lists above leave it out. These are its own counts, and the counts the same checks give when they read it alone, as if it were host text. A host reference may still land on a target inside it (the Takeovers Code in SR 2000/210 cites its own schedules, which sit in its conv.end).",
+    "provisions": 0,
+    "provisions_by_block": {
+      "convention-end": 0,
+      "signature-block": 0,
+      "skeletonised": 0,
+      "struck-out": 0
+    },
+    "provisions_by_kind": {},
+    "references": 0,
+    "references_by_block": {
+      "convention-end": 0,
+      "signature-block": 0,
+      "skeletonised": 0,
+      "struck-out": 0
+    },
+    "references_by_kind": {}
+  },
+  "notice": "Inputs are synthetic fixtures written for this repository. They are not an extract of the New Zealand statute book, and they are not findings about New Zealand law.",
+  "provision_counts": {
+    "all": 25,
+    "by_kind": {
+      "label-para": {
+        "all": 5,
+        "host": 5,
+        "non_operative": 0,
+        "other_non_host": 0
+      },
+      "prov": {
+        "all": 18,
+        "host": 16,
+        "non_operative": 0,
+        "other_non_host": 2
+      },
+      "subprov": {
+        "all": 2,
+        "host": 2,
+        "non_operative": 0,
+        "other_non_host": 0
+      }
+    },
+    "host": 23,
+    "non_operative": 0,
+    "non_operative_by_block": {
+      "convention-end": 0,
+      "signature-block": 0,
+      "skeletonised": 0,
+      "struck-out": 0
+    },
+    "other_non_host": 2
+  },
+  "reference_counts": {
+    "by_kind": {
+      "amending-provision": {
+        "all": 1,
+        "checked": "checked in history notes against the instrument the note names (identifier, cited root, or one amending-leg title, counted apart; report only); elsewhere, host text included, counted but not checked",
+        "host": 0,
+        "host_live_site": 0,
+        "non_operative": 0,
+        "role": "history link"
+      },
+      "extref": {
+        "all": 5,
+        "checked": "checked when the target id is in a loaded instrument; otherwise unverified",
+        "host": 5,
+        "host_live_site": 5,
+        "non_operative": 0,
+        "role": "cross-reference"
+      },
+      "intref": {
+        "all": 12,
+        "checked": "checked against the citing instrument's host targets",
+        "host": 7,
+        "host_live_site": 7,
+        "non_operative": 0,
+        "role": "cross-reference"
+      }
+    },
+    "host_cross_references": 12,
+    "host_cross_references_live_site": 12,
+    "non_operative_by_block": {
+      "convention-end": 0,
+      "signature-block": 0,
+      "skeletonised": 0,
+      "struck-out": 0
+    },
+    "non_operative_cross_references": 0
+  },
+  "repealed_instrument_refs": [
+    {
+      "basis": "id",
+      "document": "DLM-SYN-REPEALED",
+      "evidence": "proved",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-REPEALED",
+      "lean_theorem": "dlmSynHost_ext_repealed_instr",
+      "reason": "repealed-instrument",
+      "ref_index": 11,
+      "scope": "external",
+      "site": "body:10",
+      "site_status": "live",
+      "target_id": "DLM-P-3",
+      "text": "section 3 of the Synthetic Principal Act 1999"
+    }
+  ],
+  "repealed_provision_refs": [
+    {
+      "document": null,
+      "evidence": "proved",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-H-7",
+      "lean_theorem": "dlmSynHost_int_repealed",
+      "reason": "repealed-provision",
+      "ref_index": 7,
+      "scope": "internal",
+      "site": "body:8",
+      "site_status": "live",
+      "target_id": "DLM-H-7",
+      "text": "section 7"
+    },
+    {
+      "basis": "id",
+      "document": "DLM-SYN-OTHER",
+      "evidence": "proved",
+      "instrument_id": "DLM-SYN-HOST",
+      "instrument_title": "Synthetic Host Act 2020",
+      "lean_target": "DLM-SYN-OTHER#DLM-C-4",
+      "lean_theorem": "dlmSynHost_ext_repealed",
+      "reason": "repealed-provision",
+      "ref_index": 9,
+      "scope": "external",
+      "site": "body:10",
+      "site_status": "live",
+      "target_id": "DLM-C-4",
+      "text": "section 4 of that Act"
+    }
+  ],
+  "schema_version": 1,
+  "shared_ids": [],
+  "subdivision_counts": {
+    "designations": {
+      "list": {},
+      "range": {},
+      "single": {}
+    },
+    "designations_from_live_sites": 0,
+    "evidence": "mechanical",
+    "findings": 0,
+    "findings_by_outcome": {},
+    "not_looked_up": 0,
+    "not_looked_up_targets": [],
+    "readings": 0,
+    "references_read": {
+      "external": {
+        "label not in text": 0,
+        "no designation": 2,
+        "not read": 0,
+        "read": 0
+      },
+      "internal": {
+        "label not in text": 0,
+        "no designation": 3,
+        "not read": 0,
+        "read": 0
+      }
+    },
+    "references_with_findings": 0
+  },
+  "subdivision_readings": [],
+  "subdivision_refs": [],
+  "summary": {
+    "amendment_chain_findings": 2,
+    "amendment_chain_findings_by_check": {
+      "deleted-unrecorded": 2
+    },
+    "amendment_faults": 0,
+    "by_reference_kind": {
+      "dangling_refs": {
+        "external": 1,
+        "internal": 2
+      },
+      "expired_provision_refs": {},
+      "external_unverified_refs": {
+        "external": 1
+      },
+      "repealed_instrument_refs": {
+        "external": 1
+      },
+      "repealed_provision_refs": {
+        "external": 1,
+        "internal": 1
+      },
+      "subdivision_refs": {},
+      "type_mismatch_refs": {}
+    },
+    "by_site_status": {
+      "dangling_refs": {
+        "live": 3
+      },
+      "expired_provision_refs": {},
+      "external_unverified_refs": {
+        "live": 1
+      },
+      "repealed_instrument_refs": {
+        "live": 1
+      },
+      "repealed_provision_refs": {
+        "live": 2
+      },
+      "subdivision_refs": {},
+      "type_mismatch_refs": {}
+    },
+    "dangling_refs": 3,
+    "defined_term_faults": 0,
+    "defined_term_faults_by_reason": {},
+    "denominators": {
+      "amendment_chain_findings": {
+        "all": 1,
+        "live_sites": null,
+        "of": "history notes on host provisions read; and 2 deleted host provisions checked for a note recording the deletion"
+      },
+      "amendment_faults": {
+        "all": 1,
+        "live_sites": 1,
+        "of": "history-note amendment links checked"
+      },
+      "dangling_refs": {
+        "all": 12,
+        "live_sites": 12,
+        "of": "host cross-references checked (intref, extref, leg-title)"
+      },
+      "defined_term_faults": {
+        "all": 0,
+        "live_sites": 0,
+        "of": "host defined-term links (term)"
+      },
+      "duplicate_ids": {
+        "all": 33,
+        "live_sites": null,
+        "of": "elements with an id read"
+      },
+      "duplicate_labels": {
+        "all": 23,
+        "live_sites": null,
+        "of": "host provisions read (prov, and subprov and label-para with a label)"
+      },
+      "expired_provision_refs": {
+        "all": 8,
+        "live_sites": 8,
+        "of": "host cross-references that resolve to a target in a loaded instrument"
+      },
+      "external_unverified_refs": {
+        "all": 5,
+        "live_sites": 5,
+        "of": "host external references and Act citations (extref, leg-title)"
+      },
+      "references_with_findings": {
+        "all": 12,
+        "live_sites": 12,
+        "of": "host cross-references checked (intref, extref, leg-title)"
+      },
+      "repealed_instrument_refs": {
+        "all": 3,
+        "live_sites": 3,
+        "of": "host external references and Act citations that resolve in a loaded instrument"
+      },
+      "repealed_provision_refs": {
+        "all": 8,
+        "live_sites": 8,
+        "of": "host cross-references that resolve to a target in a loaded instrument"
+      },
+      "subdivision_refs": {
+        "all": 0,
+        "live_sites": 0,
+        "of": "designations below section level read from link text and looked up"
+      },
+      "type_mismatch_refs": {
+        "all": 3,
+        "live_sites": 3,
+        "of": "host external references and Act citations that resolve in a loaded instrument"
+      }
+    },
+    "duplicate_ids": 0,
+    "duplicate_labels": 1,
+    "duplicate_labels_by_kind": {
+      "all-repealed": 0,
+      "alternatives": 0,
+      "live": 1,
+      "note-mark": 0,
+      "parallel-text": 0,
+      "reused-after-repeal": 0,
+      "unlabelled": 0
+    },
+    "evidence": {
+      "amendment_chain_findings": {
+        "mechanical": 2
+      },
+      "amendment_chains/format_variants": {},
+      "amendment_chains/format_variants_outside": {},
+      "amendment_chains/own_instrument_links": {},
+      "amendment_chains/undetermined": {},
+      "amendment_faults": {},
+      "dangling_refs": {
+        "proved": 3
+      },
+      "defined_term_faults": {},
+      "duplicate_ids": {},
+      "duplicate_labels": {
+        "mechanical": 1
+      },
+      "expired_provision_refs": {},
+      "external_unverified_refs": {
+        "mechanical": 1
+      },
+      "repealed_instrument_refs": {
+        "proved": 1
+      },
+      "repealed_provision_refs": {
+        "proved": 2
+      },
+      "shared_ids": {},
+      "subdivision_readings": {},
+      "subdivision_refs": {},
+      "type_mismatch_refs": {}
+    },
+    "expired_provision_refs": 0,
+    "external_unverified_by_reason": {
+      "target id in an unloaded corpus instrument": 0,
+      "target id is a host target of several instruments": 0,
+      "target id nowhere in the corpus": 1,
+      "web address, not a legislation id": 0
+    },
+    "external_unverified_refs": 1,
+    "host_id_clashes": 0,
+    "live_sites": {
+      "amendment_faults": 0,
+      "by_reference_kind": {
+        "dangling_refs": {
+          "external": 1,
+          "internal": 2
+        },
+        "expired_provision_refs": {},
+        "external_unverified_refs": {
+          "external": 1
+        },
+        "repealed_instrument_refs": {
+          "external": 1
+        },
+        "repealed_provision_refs": {
+          "external": 1,
+          "internal": 1
+        },
+        "subdivision_refs": {},
+        "type_mismatch_refs": {}
+      },
+      "dangling_refs": 3,
+      "defined_term_faults": 0,
+      "defined_term_faults_by_reason": {},
+      "expired_provision_refs": 0,
+      "external_unverified_by_reason": {
+        "target id in an unloaded corpus instrument": 0,
+        "target id is a host target of several instruments": 0,
+        "target id nowhere in the corpus": 1,
+        "web address, not a legislation id": 0
+      },
+      "external_unverified_refs": 1,
+      "references_with_findings": 6,
+      "repealed_instrument_refs": 1,
+      "repealed_provision_refs": 2,
+      "subdivision_refs": 0,
+      "type_mismatch_refs": 0,
+      "unresolved_external": 0
+    },
+    "references_with_findings": 6,
+    "repealed_instrument_refs": 1,
+    "repealed_provision_refs": 2,
+    "subdivision_references_with_findings": 0,
+    "subdivision_refs": 0,
+    "subdivision_refs_by_outcome": {},
+    "type_mismatch_refs": 0,
+    "unresolved_external": 0
+  },
+  "synthetic_instruments": [
+    "DLM-SYN-HOST",
+    "DLM-SYN-OTHER",
+    "DLM-SYN-REPEALED"
+  ],
+  "te_reo_parity": {
+    "note": "Not run for this report. tools/tereo_parity.py checks te reo parity over the corpus (results/corpus/tereo-parity.json); pass --parity with its output to include the loaded instruments. Labels are compared, never text: Māori and English texts may differ in meaning.",
+    "status": "not run"
+  },
+  "type_mismatch_refs": []
+}

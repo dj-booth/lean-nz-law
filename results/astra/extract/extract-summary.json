@@ -1,0 +1,190 @@
+{
+  "accepted": 8890,
+  "annotation": {
+    "no_prov_id": 19347,
+    "prov": 167420
+  },
+  "distinct_ids": 1471522,
+  "effective_languages": {
+    "en-NZ": 8890
+  },
+  "elements": {
+    "amending-provision": 176618,
+    "atidlm:link": 51609,
+    "extref": 294893,
+    "intref": 214244,
+    "label-para": 781144,
+    "leg-title": 59211,
+    "pageref": 340,
+    "prov": 253532,
+    "quote.in": 1,
+    "resourcepair": 1,
+    "subprov": 580866,
+    "term": 25556
+  },
+  "empty_labels": {
+    "host.prov": 369,
+    "nonhost.prov": 37
+  },
+  "files": {
+    "atidlm": 2025,
+    "direct_mi": 38,
+    "mi_provision": 36
+  },
+  "header": {
+    "corpus_files": 8890,
+    "format": "nzlaw-extract",
+    "parser": "astra",
+    "parser_revision": "sha256:a27d5c0f6a1d9740e51eace26ce511e9429c58e28235784653948cf6f8bc9bde",
+    "type": "header",
+    "version": 2
+  },
+  "host_languages": {
+    "en-NZ": 1139546,
+    "mi-NZ": 2960
+  },
+  "host_provision": {
+    "label-para": 556311,
+    "prov": 218938,
+    "subprov": 367257
+  },
+  "host_ref": {
+    "amending-provision": 127,
+    "atidlm:link": 40744,
+    "extref": 170471,
+    "intref": 208621,
+    "leg-title": 35103,
+    "pageref": 278,
+    "resourcepair": 1,
+    "term": 22915
+  },
+  "id_classes": {
+    "non-target": 1051994,
+    "target": 419674
+  },
+  "id_kinds": {
+    "act": 2992,
+    "amend.in": 13,
+    "amending-leg": 17,
+    "amending-provision": 171165,
+    "body": 8887,
+    "citation": 11,
+    "conv": 331,
+    "conv.body": 331,
+    "cover": 8890,
+    "crosshead": 26332,
+    "def-para": 69216,
+    "def-term": 113989,
+    "emphasis": 8,
+    "end": 8430,
+    "end.reprint-note": 2867,
+    "eqn": 2238,
+    "explnote": 4709,
+    "explnote.part": 9,
+    "extref": 229980,
+    "figure": 13,
+    "footnote": 585,
+    "form": 2944,
+    "front": 8784,
+    "graphic": 1542,
+    "graphic.inline": 80,
+    "head1": 4984,
+    "head2": 3056,
+    "head3": 2455,
+    "head4": 491,
+    "head5": 3973,
+    "head6": 436,
+    "history-note": 186766,
+    "intref": 202344,
+    "ird-crosshead": 796,
+    "ird.aids": 4317,
+    "label-para.crosshead": 1,
+    "leg-history": 1335,
+    "leg-title": 56921,
+    "long-title": 1080,
+    "pageref": 328,
+    "para": 3,
+    "part": 10548,
+    "preamble": 365,
+    "preamble-block": 713,
+    "prov": 253485,
+    "quote.in": 235,
+    "regulation": 5898,
+    "schedule": 9158,
+    "schedule.amendments.group1": 557,
+    "schedule.amendments.group2": 16674,
+    "schedule.amendments.group3": 3,
+    "schedule.misc": 3,
+    "skeleton.act": 279,
+    "skeleton.reg": 43,
+    "skeletons": 157,
+    "subpart": 6107,
+    "subprov.crosshead": 1,
+    "table": 10877,
+    "term": 22915,
+    "text": 1
+  },
+  "non-operative": {
+    "conv.end.provision": 2696,
+    "conv.end.ref": 394,
+    "signature-block.provision": 27,
+    "signature-block.ref": 52,
+    "skeleton=yes.provision": 3,
+    "struckoutwords.ref": 1
+  },
+  "non_operative_languages": {
+    "en-NZ": 2726
+  },
+  "non_operative_provision": {
+    "label-para": 2407,
+    "prov": 142,
+    "subprov": 177
+  },
+  "non_operative_ref": {
+    "atidlm:link": 13,
+    "extref": 65,
+    "intref": 307,
+    "leg-title": 11,
+    "pageref": 51
+  },
+  "nonhost_languages": {
+    "en-NZ": 359871,
+    "mi-NZ": 16
+  },
+  "nonhost_provision": {
+    "label-para": 220088,
+    "prov": 34452,
+    "subprov": 105347
+  },
+  "nonhost_ref": {
+    "amending-provision": 176491,
+    "atidlm:link": 10852,
+    "extref": 124357,
+    "intref": 5316,
+    "leg-title": 24097,
+    "pageref": 11,
+    "quote.in": 1,
+    "term": 2641
+  },
+  "notice": "Structural checks only, never legal advice.",
+  "ref_areas": {
+    "explnote.nonhost": 22058,
+    "promulgation.nonhost": 5729,
+    "pursuant.host": 12845,
+    "pursuant.nonhost": 44
+  },
+  "refused": [],
+  "root_languages": {
+    "absent": 898,
+    "en-NZ": 7992
+  },
+  "rows": {
+    "file": 8890,
+    "header": 1,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822473
+  }
+}

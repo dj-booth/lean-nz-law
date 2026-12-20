@@ -1,0 +1,38 @@
+{
+ "kind": "runner-equivalence",
+ "xml": "xml",
+ "stream": false,
+ "code": "fa84df0c075178cbb6d2cd412560a874aff3130f",
+ "runner_code": {
+  "commit": "fa84df0c075178cbb6d2cd412560a874aff3130f",
+  "tools_dirty": false
+ },
+ "seconds": {
+  "ingest": 11.0,
+  "index": 10.9,
+  "generate": 1.8
+ },
+ "tools_ingest_exit": 0,
+ "normalized_json": {
+  "runner": 25,
+  "tools_ingest": 25,
+  "byte_identical": 25,
+  "runner_sha256_as_recorded": 25,
+  "differing": []
+ },
+ "id_index": {
+  "content_sha256_runner": "aabb286198f5805f988ae1cd0326b5ee1fb69086d95eeeef6e9f98889201877c",
+  "content_sha256_tool": "aabb286198f5805f988ae1cd0326b5ee1fb69086d95eeeef6e9f98889201877c",
+  "content_equal": true,
+  "payload_keys_differing": []
+ },
+ "lean_modules": {
+  "generator": "tools/generate.py",
+  "runner": 56,
+  "tool": 56,
+  "differing_or_missing": 0,
+  "first_differing": []
+ },
+ "all_equal": true,
+ "note": "Structural checks of published text, not legal advice. Not an official version. Local files only."
+}

@@ -1,0 +1,202 @@
+{
+ "dangling#DLM6635900#12": {
+  "verdict": "deliberate",
+  "reason": "'2' in 'replace forms 1 and 2 with the forms 1, 2, and 2A set out in the Schedule' links to the new form 2 inside the amend block of this instrument's own Schedule, the text it inserts"
+ },
+ "dangling#LMS1572953#17": {
+  "verdict": "true",
+  "reason": "'Schedule 1' in cl 4 links to Schedule 1 of another instrument, the Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023"
+ },
+ "dangling#LMS511923#6": {
+  "verdict": "true",
+  "reason": "'cl 3(2)' in the schedule's empowering-provision note links to cl 3 of another instrument, the Public Finance (Ngāpuhi Investment Fund Limited) Order 2020"
+ },
+ "dangling#DLM2546300#400": {
+  "verdict": "true",
+  "reason": "'schedule 2' links to the table inside schedule 2 (DLM2955246), not to schedule 2 itself (DLM2955245); a table is not a reference target"
+ },
+ "dangling#DLM4771200#38": {
+  "verdict": "deliberate",
+  "reason": "'the Schedule' in r 22(1) links to the replacement Schedule set out in the amend block of this instrument's schedule, the text it inserts into the principal regulations"
+ },
+ "dangling#DLM2378400#59": {
+  "verdict": "true",
+  "reason": "an intref to regulation 4(1) of the Climate Change (Liquid Fossil Fuels) Regulations 2008, which the words name: the target is right but the link is marked internal"
+ },
+ "repealed-target#DLM242535#984": {
+  "verdict": "true",
+  "reason": "s 89(3)(c), inserted in 2025, cites 'a notice of expiry of a permit given under section 88(2) or (3)' but links to the old s 88 (Recorded documents), repealed in 2018; the live s 88 (Notification of expiry of permit, LMS1466154) is the one meant"
+ },
+ "repealed-target#DLM1400100#2191": {
+  "verdict": "deliberate",
+  "reason": "amending instruction 'After section 33A(1)(b)(ixa), the following is inserted' (2009); Tax Administration Act s 33A was repealed in 2016"
+ },
+ "repealed-target#DLM433612#4171": {
+  "verdict": "true",
+  "reason": "live s 175A(1) requires a review of 'the targets ... set out in section 175'; s 175 was repealed on 1 January 2026"
+ },
+ "repealed-target#DLM4484613#14": {
+  "verdict": "true",
+  "reason": "live s 13(4) cites sections 56(1), 57, 62(3), 63(3) and 243 of the Employment Relations Act 2000; s 63 was repealed on 6 March 2015"
+ },
+ "repealed-target#DLM4687619#16": {
+  "verdict": "deliberate",
+  "reason": "amending instruction 'Replace regulation 67(3) with:' (2012); regulation 67 was revoked in 2023"
+ },
+ "expired-target#DLM7309400#2052": {
+  "verdict": "deliberate",
+  "reason": "'issued ... under section 160A of the HSNO Act as in force on 28 June 2006': a dated reference to the expired s 160A"
+ },
+ "expired-target#DLM4057400#39": {
+  "verdict": "deliberate",
+  "reason": "s 14 'Sections 7 to 9 expire on the date that section 15 comes into force': the expiry provision names what it ends"
+ },
+ "expired-target#DLM324737#645": {
+  "verdict": "deliberate",
+  "reason": "s 58 'Section 57 expires on the close of ...': the expiry provision names what it ends"
+ },
+ "duplicate-label#DLM3001200#sch#DLM3001209#1./m#,": {
+  "verdict": "true",
+  "reason": "Article 4(1) of the reproduced agreement has two paragraphs labelled (m), 'Requested Party' and 'Requesting Party'"
+ },
+ "duplicate-label#DLM87622#body#57ZA#LMS1506101,DLM88798": {
+  "verdict": "deliberate",
+  "reason": "label reused after repeal: the live s 57ZA (water services) and the old s 57ZA (Part 4A, repealed 2004)"
+ },
+ "duplicate-label#DLM226229#body#65L#LMS1702459,LMS56357,DLM1472479": {
+  "verdict": "deliberate",
+  "reason": "label reused after repeal: the live s 65L and two repealed ones (2013, 2024)"
+ },
+ "duplicate-label#DLM5322900#body#8/15#,": {
+  "verdict": "deliberate",
+  "reason": "s 8(15) in Māori and then in English, untagged: parallel texts carry the same labels"
+ },
+ "shared-id#DLM3134143": {
+  "verdict": "deliberate",
+  "reason": "form 8's table carries one id in the Resource Management (Forms, Fees, and Procedure) Regulations 2003 and in the amend block of the 2010 amendment regulations that inserted it"
+ },
+ "shared-id#DLM10132": {
+  "verdict": "deliberate",
+  "reason": "the def-term 'director' in the Takeovers Code (Takeovers Regulations 2000) and in the amend block of the Companies Amendment Act 2014 that inserted it share an id"
+ },
+ "shared-id#DLM3640014": {
+  "verdict": "deliberate",
+  "reason": "s 25A of the Smokefree Environments and Regulated Products Act 1990 (repealed) and the amend block of the 2011 amendment Act that inserted it share an id"
+ },
+ "amendment-chain#DLM1512300#assent#DLM1520575#body:YA 1#LMS199589#2019-04-01##": {
+  "verdict": "deliberate",
+  "reason": "a YA 1 definition 'inserted, on 1 April 2019' by an Act assented on 7 May 2019: the note's date is before assent, a retrospective start at the tax year"
+ },
+ "amendment-chain#DLM221336#deleted-unrecorded#DLM221726#body:76####": {
+  "verdict": "true",
+  "reason": "s 76 is marked repealed; the Act's 7 history notes do not record it, and none names it"
+ },
+ "amendment-chain#DLM242153#deleted-unrecorded#DLM242198#body:39####": {
+  "verdict": "true",
+  "reason": "s 39 is marked repealed; the Act's 7 history notes do not record it, and none names it"
+ },
+ "amendment-chain#DLM99493#deleted-unrecorded##body:329/1/m####": {
+  "verdict": "false-positive",
+  "reason": "s 329(1)(m) is marked repealed and its own note records an 'editorial change made by the PCO' under ss 86(1) and 87(o) of the Legislation Act 2019 (changes to show the effect of an amendment or repeal): the change is recorded, as an editorial change"
+ },
+ "amendment-chain#LMS352573#after-version#LMS352581#body:2#LMS622276###": {
+  "verdict": "deliberate",
+  "reason": "after-version: the note records sections brought into force on 8 December 2021, after the version's 30 March 2021 as-at date (staged commencement, expected)"
+ },
+ "amendment-chain#DLM348342#assent#DLM356481#body:141EC#LMS200896#2019-04-01##": {
+  "verdict": "deliberate",
+  "reason": "'amended, on 1 April 2019' by the Taxation (Research and Development Tax Credits) Act 2019, assented on 7 May 2019: retrospective"
+ },
+ "amendment-link#DLM253150#1679": {
+  "verdict": "true",
+  "reason": "the note gives '(2007 No 35)' for the Income Tax Act 2007, which is 2007 No 97; the link is in the Income Tax Act 2007"
+ },
+ "amendment-link#DLM106750#578": {
+  "verdict": "false-positive",
+  "reason": "the note says s 79 'does not apply ... because of section 109A and the Dairy Industry Restructuring (Trading Among Farmers) Order 2012 (SR 2012/345)': the link is to this Act's own s 109A, and the identifier is the Order's, which the note names separately"
+ },
+ "amendment-link#DLM3179903#1084": {
+  "verdict": "true",
+  "reason": "the note gives '(2007 No 14)' for the Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017, which is 2017 No 14"
+ },
+ "amendment-link#DLM6746246#9": {
+  "verdict": "false-positive",
+  "reason": "in a regulation's note '(2017 No 29)' names the Health Entitlement Cards Amendment Regulations 2017 (SR 2017/29, revoked, not in the corpus XML), as the note's title says, not Act 2017 No 29 (Outer Space and High-altitude Activities Act 2017)"
+ },
+ "parity#DLM7381701#1#headings#number restart#DLM7381741#/": {
+  "verdict": "deliberate",
+  "reason": "the Māori run of s 8 carries its Māori heading as a crosshead; the English heading is the provision's own"
+ },
+ "parity#LMS493495#2#headings#number restart#LMS493520#/": {
+  "verdict": "deliberate",
+  "reason": "the Māori run of s 9 opens with a heading-only subsection 'He Whakaaetanga'; the English heading is the provision's own"
+ },
+ "parity#DLM6576302#1#paragraph_breaks#number restart#DLM6576313#/": {
+  "verdict": "true",
+  "reason": "the English run of s 7 opens with an unlabelled introductory sentence; the Māori run has no counterpart (it opens with a pepeha crosshead)"
+ },
+ "parity#LMS899445#2#empty_elements#number restart#LMS899483#/": {
+  "verdict": "deliberate",
+  "reason": "an empty unlabelled subsection separates the Māori and English runs of s 5 (a spacer)"
+ },
+ "defined-term#DLM1512300#38469": {
+  "verdict": "true",
+  "reason": "MZ 3's 'Defined in this Act' list links 'adverse event deposit' to its definition, marked repealed in YA 1"
+ },
+ "defined-term#DLM1512300#38494": {
+  "verdict": "true",
+  "reason": "OA 2's 'Defined in this Act' list links 'CTR account' to its definition, marked repealed in YA 1"
+ },
+ "defined-term#DLM1512300#20482": {
+  "verdict": "true",
+  "reason": "EY 48's 'Defined in this Act' list links 'policyholder income formula' to its definition, marked repealed in YA 1"
+ },
+ "defined-term#DLM1512300#12873": {
+  "verdict": "true",
+  "reason": "EE 35's 'Defined in this Act' list links 'special excluded depreciable property' to its definition, marked repealed in YA 1"
+ },
+ "defined-term#DLM1512300#38820": {
+  "verdict": "true",
+  "reason": "OA 18's 'Defined in this Act' list links 'combined imputation and CTR ratio' to its definition, marked repealed in YA 1"
+ },
+ "type-mismatch#DLM356880#1387": {
+  "verdict": "true",
+  "reason": "'Part 1 of this schedule' is marked as an extref to its own instrument"
+ },
+ "type-mismatch#DLM365015#194": {
+  "verdict": "deliberate",
+  "reason": "'Amendment(s) incorporated in the Act(s)': by convention the leg-title links to the provision that received the amendment (s 10B of the Diplomatic Privileges and Immunities Act 1968)"
+ },
+ "type-mismatch#LMS1554084#6": {
+  "verdict": "true",
+  "reason": "'After regulation 5, insert:' links to this amending instrument's own regulation 5, not to regulation 5 of the regulations it amends"
+ },
+ "type-mismatch#DLM6292900#3550": {
+  "verdict": "deliberate",
+  "reason": "the prescribed statement names 'Part 9 of the Financial Markets Conduct Regulations 2014' by title inside those Regulations"
+ },
+ "type-mismatch#DLM63090#625": {
+  "verdict": "deliberate",
+  "reason": "'Amendment(s) incorporated in the Act(s)': the leg-title links to s 10C of the Diplomatic Privileges and Immunities Act 1968, which received the amendment"
+ },
+ "subdivision#LMS784020#22#(4)(b)#1": {
+  "verdict": "deliberate",
+  "reason": "'Revoke regulation 29(4)(a) and (b)': the instruction names what it revoked"
+ },
+ "subdivision#LMS356289#11#(7)#0": {
+  "verdict": "deliberate",
+  "reason": "'Replace regulation 48(7) with:' (2020); regulation 48 was replaced on 20 April 2026 and now has subclauses (1) to (5)"
+ },
+ "subdivision#DLM6923517#6#(4)(c)#0": {
+  "verdict": "deliberate",
+  "reason": "'Repeal section 54I(4)(c)': the instruction names what it repealed"
+ },
+ "subdivision#DLM6832300#606#(5)#0": {
+  "verdict": "deliberate",
+  "reason": "'Repeal section HA 15(5)': the instruction names what it repealed"
+ },
+ "subdivision#LMS1437961#65#(4)#1": {
+  "verdict": "deliberate",
+  "reason": "'Repeal section 67(2) to (4)': the instruction names what it repealed"
+ }
+}

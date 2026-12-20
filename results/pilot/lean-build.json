@@ -1,0 +1,837 @@
+{
+ "what": "Kernel build of the generated Lean for the 25 pilot Acts, one Lean process per module (AUDIT-2 item 2)",
+ "generator": "tools/nzlaw/generate.py at e34f0e0 (PROV_CHUNK 250, REF_CHUNK 250)",
+ "command": "python3 docs/review/bench_pilot.py <pilot xml dir> <work dir>",
+ "machine": "macOS arm64, 10 CPUs, 24 GB RAM (shared); Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)",
+ "memory_guard_mb": 6144,
+ "peak_rss": "ru_maxrss of the lean process (os.wait4); each data module is built first, then each check module",
+ "totals": {
+  "acts": 25,
+  "acts_kernel_checked": 25,
+  "target_rows": 25952,
+  "internal_claims": 28622,
+  "external_claims": 1432,
+  "hint_misses": 1,
+  "present_targets_missing_their_hint": 0,
+  "max_peak_rss_mb": 3595,
+  "data_wall_s": 18.8,
+  "check_wall_s": 95.3
+ },
+ "search_cost": [
+  {
+   "title": "Income Tax Act 2007",
+   "case": "hint hit, last row",
+   "target": "DLM1524180",
+   "kernel_ms_median": 8.0
+  },
+  {
+   "title": "Income Tax Act 2007",
+   "case": "full search, 6493 rows",
+   "target": "DLM15241800",
+   "kernel_ms_median": 2850.0
+  },
+  {
+   "title": "Employment Relations Act 2000",
+   "case": "hint hit, last row",
+   "target": "DLM2046870",
+   "kernel_ms_median": 2.0
+  },
+  {
+   "title": "Employment Relations Act 2000",
+   "case": "full search, 1013 rows",
+   "target": "DLM20468700",
+   "kernel_ms_median": 328.0
+  },
+  {
+   "title": "Employment Relations Act 2000",
+   "case": "actual miss at sch1AA:2/4",
+   "target": "DLM5160239",
+   "kernel_ms_median": 320.0
+  }
+ ],
+ "acts": [
+  {
+   "title": "Income Tax Act 2007",
+   "id": "DLM1512300",
+   "module": "Dlm1512300",
+   "target_rows": 6493,
+   "row_chunks": 26,
+   "internal_claims": 10552,
+   "external_claims": 125,
+   "ref_chunks": 44,
+   "imported_target_instruments": 13,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 3.4,
+    "peak_rss_mb": 703,
+    "cpu_s": 5.0,
+    "kernel_s": 0.017
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 34.0,
+    "peak_rss_mb": 3595,
+    "cpu_s": 36.1,
+    "kernel_s": 29.8
+   }
+  },
+  {
+   "title": "Resource Management Act 1991",
+   "id": "DLM230264",
+   "module": "Dlm230264",
+   "target_rows": 2158,
+   "row_chunks": 9,
+   "internal_claims": 4071,
+   "external_claims": 80,
+   "ref_chunks": 18,
+   "imported_target_instruments": 9,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.2,
+    "peak_rss_mb": 423,
+    "cpu_s": 1.6,
+    "kernel_s": 0.006
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 11.4,
+    "peak_rss_mb": 2221,
+    "cpu_s": 12.0,
+    "kernel_s": 9.7
+   }
+  },
+  {
+   "title": "Education and Training Act 2020",
+   "id": "LMS170674",
+   "module": "Lms170674",
+   "target_rows": 2324,
+   "row_chunks": 10,
+   "internal_claims": 1999,
+   "external_claims": 207,
+   "ref_chunks": 9,
+   "imported_target_instruments": 9,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.4,
+    "peak_rss_mb": 426,
+    "cpu_s": 1.6,
+    "kernel_s": 0.006
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 6.9,
+    "peak_rss_mb": 1452,
+    "cpu_s": 7.1,
+    "kernel_s": 5.73
+   }
+  },
+  {
+   "title": "Planning Act 2026",
+   "id": "LMS1035805",
+   "module": "Lms1035805",
+   "target_rows": 1681,
+   "row_chunks": 7,
+   "internal_claims": 1586,
+   "external_claims": 252,
+   "ref_chunks": 9,
+   "imported_target_instruments": 11,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.1,
+    "peak_rss_mb": 376,
+    "cpu_s": 1.1,
+    "kernel_s": 0.004
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 5.7,
+    "peak_rss_mb": 1301,
+    "cpu_s": 5.8,
+    "kernel_s": 4.75
+   }
+  },
+  {
+   "title": "Companies Act 1993",
+   "id": "DLM319569",
+   "module": "Dlm319569",
+   "target_rows": 1187,
+   "row_chunks": 5,
+   "internal_claims": 1627,
+   "external_claims": 27,
+   "ref_chunks": 8,
+   "imported_target_instruments": 7,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 364,
+    "cpu_s": 0.9,
+    "kernel_s": 0.003
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 4.9,
+    "peak_rss_mb": 1209,
+    "cpu_s": 5.2,
+    "kernel_s": 4.27
+   }
+  },
+  {
+   "title": "Local Government Act 2002",
+   "id": "DLM170872",
+   "module": "Dlm170872",
+   "target_rows": 2363,
+   "row_chunks": 10,
+   "internal_claims": 1312,
+   "external_claims": 66,
+   "ref_chunks": 7,
+   "imported_target_instruments": 13,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.2,
+    "peak_rss_mb": 418,
+    "cpu_s": 1.5,
+    "kernel_s": 0.005
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 4.1,
+    "peak_rss_mb": 1092,
+    "cpu_s": 4.3,
+    "kernel_s": 3.46
+   }
+  },
+  {
+   "title": "Natural Environment Act 2026",
+   "id": "LMS1520773",
+   "module": "Lms1520773",
+   "target_rows": 858,
+   "row_chunks": 4,
+   "internal_claims": 891,
+   "external_claims": 220,
+   "ref_chunks": 5,
+   "imported_target_instruments": 10,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 350,
+    "cpu_s": 0.7,
+    "kernel_s": 0.003
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 3.4,
+    "peak_rss_mb": 929,
+    "cpu_s": 3.5,
+    "kernel_s": 2.83
+   }
+  },
+  {
+   "title": "Electoral Act 1993",
+   "id": "DLM307518",
+   "module": "Dlm307518",
+   "target_rows": 943,
+   "row_chunks": 4,
+   "internal_claims": 1080,
+   "external_claims": 19,
+   "ref_chunks": 6,
+   "imported_target_instruments": 7,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 353,
+    "cpu_s": 0.7,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 3.1,
+    "peak_rss_mb": 901,
+    "cpu_s": 3.2,
+    "kernel_s": 2.56
+   }
+  },
+  {
+   "title": "Employment Relations Act 2000",
+   "id": "DLM58316",
+   "module": "Dlm58316",
+   "target_rows": 1013,
+   "row_chunks": 5,
+   "internal_claims": 1006,
+   "external_claims": 34,
+   "ref_chunks": 6,
+   "imported_target_instruments": 8,
+   "hint_misses": 1,
+   "hint_miss_refs": [
+    [
+     "int",
+     "sch1AA:2/4",
+     "DLM5160239",
+     "DLM58316",
+     1013
+    ]
+   ],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 1013,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 351,
+    "cpu_s": 0.7,
+    "kernel_s": 0.003
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 3.6,
+    "peak_rss_mb": 1207,
+    "cpu_s": 3.8,
+    "kernel_s": 3.07
+   }
+  },
+  {
+   "title": "Property Law Act 2007",
+   "id": "DLM968961",
+   "module": "Dlm968961",
+   "target_rows": 743,
+   "row_chunks": 3,
+   "internal_claims": 707,
+   "external_claims": 79,
+   "ref_chunks": 4,
+   "imported_target_instruments": 8,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 334,
+    "cpu_s": 0.6,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 2.4,
+    "peak_rss_mb": 805,
+    "cpu_s": 2.4,
+    "kernel_s": 1.85
+   }
+  },
+  {
+   "title": "Te Ture Whenua Maori Act 1993",
+   "id": "DLM289881",
+   "module": "Dlm289881",
+   "target_rows": 696,
+   "row_chunks": 3,
+   "internal_claims": 566,
+   "external_claims": 56,
+   "ref_chunks": 4,
+   "imported_target_instruments": 8,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 333,
+    "cpu_s": 0.6,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.7,
+    "peak_rss_mb": 767,
+    "cpu_s": 1.8,
+    "kernel_s": 1.38
+   }
+  },
+  {
+   "title": "Contract and Commercial Law Act 2017",
+   "id": "DLM6844000",
+   "module": "Dlm6844000",
+   "target_rows": 811,
+   "row_chunks": 4,
+   "internal_claims": 432,
+   "external_claims": 10,
+   "ref_chunks": 3,
+   "imported_target_instruments": 3,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 335,
+    "cpu_s": 0.6,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.5,
+    "peak_rss_mb": 623,
+    "cpu_s": 1.5,
+    "kernel_s": 1.07
+   }
+  },
+  {
+   "title": "Privacy Act 2020",
+   "id": "LMS23193",
+   "module": "Lms23193",
+   "target_rows": 418,
+   "row_chunks": 2,
+   "internal_claims": 366,
+   "external_claims": 30,
+   "ref_chunks": 3,
+   "imported_target_instruments": 6,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 319,
+    "cpu_s": 0.4,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.4,
+    "peak_rss_mb": 620,
+    "cpu_s": 1.3,
+    "kernel_s": 0.909
+   }
+  },
+  {
+   "title": "Public Finance Act 1989",
+   "id": "DLM160808",
+   "module": "Dlm160808",
+   "target_rows": 469,
+   "row_chunks": 2,
+   "internal_claims": 365,
+   "external_claims": 12,
+   "ref_chunks": 3,
+   "imported_target_instruments": 4,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 318,
+    "cpu_s": 0.4,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.4,
+    "peak_rss_mb": 596,
+    "cpu_s": 1.3,
+    "kernel_s": 0.955
+   }
+  },
+  {
+   "title": "Crimes Act 1961",
+   "id": "DLM327381",
+   "module": "Dlm327381",
+   "target_rows": 873,
+   "row_chunks": 4,
+   "internal_claims": 334,
+   "external_claims": 8,
+   "ref_chunks": 3,
+   "imported_target_instruments": 4,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 349,
+    "cpu_s": 0.7,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.3,
+    "peak_rss_mb": 604,
+    "cpu_s": 1.2,
+    "kernel_s": 0.84
+   }
+  },
+  {
+   "title": "Land Transfer Act 2017",
+   "id": "DLM6731002",
+   "module": "Dlm6731002",
+   "target_rows": 573,
+   "row_chunks": 3,
+   "internal_claims": 278,
+   "external_claims": 43,
+   "ref_chunks": 3,
+   "imported_target_instruments": 6,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 319,
+    "cpu_s": 0.5,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.3,
+    "peak_rss_mb": 641,
+    "cpu_s": 1.1,
+    "kernel_s": 0.793
+   }
+  },
+  {
+   "title": "Health and Safety at Work Act 2015",
+   "id": "DLM5976602",
+   "module": "Dlm5976602",
+   "target_rows": 583,
+   "row_chunks": 3,
+   "internal_claims": 297,
+   "external_claims": 31,
+   "ref_chunks": 3,
+   "imported_target_instruments": 7,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 321,
+    "cpu_s": 0.5,
+    "kernel_s": 0.002
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.3,
+    "peak_rss_mb": 641,
+    "cpu_s": 1.2,
+    "kernel_s": 0.84
+   }
+  },
+  {
+   "title": "Te Urewera Act 2014",
+   "id": "DLM6183600",
+   "module": "Dlm6183600",
+   "target_rows": 386,
+   "row_chunks": 2,
+   "internal_claims": 254,
+   "external_claims": 24,
+   "ref_chunks": 3,
+   "imported_target_instruments": 6,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.3,
+    "peak_rss_mb": 307,
+    "cpu_s": 0.3,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.1,
+    "peak_rss_mb": 591,
+    "cpu_s": 1.0,
+    "kernel_s": 0.684
+   }
+  },
+  {
+   "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+   "id": "DLM6830821",
+   "module": "Dlm6830821",
+   "target_rows": 340,
+   "row_chunks": 2,
+   "internal_claims": 183,
+   "external_claims": 63,
+   "ref_chunks": 2,
+   "imported_target_instruments": 8,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.6,
+    "peak_rss_mb": 305,
+    "cpu_s": 0.3,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.2,
+    "peak_rss_mb": 518,
+    "cpu_s": 0.9,
+    "kernel_s": 0.568
+   }
+  },
+  {
+   "title": "Legislation Act 2019",
+   "id": "DLM7298104",
+   "module": "Dlm7298104",
+   "target_rows": 366,
+   "row_chunks": 2,
+   "internal_claims": 254,
+   "external_claims": 9,
+   "ref_chunks": 3,
+   "imported_target_instruments": 4,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.3,
+    "peak_rss_mb": 311,
+    "cpu_s": 0.4,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 1.1,
+    "peak_rss_mb": 530,
+    "cpu_s": 0.9,
+    "kernel_s": 0.602
+   }
+  },
+  {
+   "title": "Te Ture mō Te Reo Māori 2016",
+   "id": "DLM6174502",
+   "module": "Dlm6174502",
+   "target_rows": 385,
+   "row_chunks": 2,
+   "internal_claims": 164,
+   "external_claims": 8,
+   "ref_chunks": 2,
+   "imported_target_instruments": 2,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.4,
+    "peak_rss_mb": 305,
+    "cpu_s": 0.3,
+    "kernel_s": 0.001
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.9,
+    "peak_rss_mb": 484,
+    "cpu_s": 0.7,
+    "kernel_s": 0.421
+   }
+  },
+  {
+   "title": "Treaty of Waitangi Act 1975",
+   "id": "DLM435367",
+   "module": "Dlm435367",
+   "target_rows": 76,
+   "row_chunks": 1,
+   "internal_claims": 136,
+   "external_claims": 19,
+   "ref_chunks": 2,
+   "imported_target_instruments": 2,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.4,
+    "peak_rss_mb": 288,
+    "cpu_s": 0.2,
+    "kernel_s": 0.0
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.5,
+    "peak_rss_mb": 372,
+    "cpu_s": 0.4,
+    "kernel_s": 0.167
+   }
+  },
+  {
+   "title": "Official Information Act 1982",
+   "id": "DLM64784",
+   "module": "Dlm64784",
+   "target_rows": 101,
+   "row_chunks": 1,
+   "internal_claims": 158,
+   "external_claims": 3,
+   "ref_chunks": 2,
+   "imported_target_instruments": 2,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.3,
+    "peak_rss_mb": 290,
+    "cpu_s": 0.2,
+    "kernel_s": 0.0
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.7,
+    "peak_rss_mb": 376,
+    "cpu_s": 0.4,
+    "kernel_s": 0.181
+   }
+  },
+  {
+   "title": "Constitution Act 1986",
+   "id": "DLM94203",
+   "module": "Dlm94203",
+   "target_rows": 72,
+   "row_chunks": 1,
+   "internal_claims": 2,
+   "external_claims": 7,
+   "ref_chunks": 2,
+   "imported_target_instruments": 1,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.3,
+    "peak_rss_mb": 288,
+    "cpu_s": 0.1,
+    "kernel_s": 0.0
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.2,
+    "peak_rss_mb": 306,
+    "cpu_s": 0.2,
+    "kernel_s": 0.024
+   }
+  },
+  {
+   "title": "New Zealand Bill of Rights Act 1990",
+   "id": "DLM224791",
+   "module": "Dlm224791",
+   "target_rows": 40,
+   "row_chunks": 1,
+   "internal_claims": 2,
+   "external_claims": 0,
+   "ref_chunks": 1,
+   "imported_target_instruments": 0,
+   "hint_misses": 0,
+   "hint_miss_refs": [],
+   "present_targets_missing_their_hint": 0,
+   "rows_scanned_by_misses": 0,
+   "data": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.2,
+    "peak_rss_mb": 285,
+    "cpu_s": 0.1,
+    "kernel_s": 0.0
+   },
+   "check": {
+    "rc": 0,
+    "killed": null,
+    "wall_s": 0.2,
+    "peak_rss_mb": 295,
+    "cpu_s": 0.2,
+    "kernel_s": 0.007
+   }
+  }
+ ]
+}

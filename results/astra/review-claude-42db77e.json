@@ -1,0 +1,60 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "42db77eedd94e1978fd8866b1416b24e5a87de01",
+  "tree": "f08cbf94abe9a725c595ceacc709273943674554",
+  "tests": 75,
+  "tools_tree": "d47b4f2eb37063efd3d91386709cca64c4c040fb",
+  "pipeline": "15e0550",
+  "index_revision": "3a6ed75627b22b0094548a65cca2440c173dc90f",
+  "index_sha256": "b1e44aed67eccad906275cb55de86d65bc650897d51932266f277a25fe57806d",
+  "history_links": 43324,
+  "normalized": "3dcfd341ce90ce8439e97d612a32740ec3f5dea432494d431c0c9c90c1f1b45d",
+  "generated": "6ed96a8e4e95176d7f6763e936285e715748210c9f6c91bb14bcde469be195d9",
+  "pilot_duplicates": {
+    "all-repealed": 11,
+    "alternatives": 0,
+    "live": 0,
+    "note-mark": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 61,
+    "unlabelled": 0
+  },
+  "chains": {
+    "links": 30371,
+    "named_by": {
+      "amending-leg title": 8,
+      "identifier": 30176,
+      "nothing": 187
+    },
+    "findings": 7,
+    "outcomes": {
+      "fault": 7,
+      "host target of several instruments": 0,
+      "in a corpus instrument that is not loaded": 29108,
+      "nowhere; the note names an instrument that is not in the corpus": 372,
+      "nowhere; the note names no single instrument": 1,
+      "on a non-host or non-target copy only": 0,
+      "resolved in a loaded instrument": 882,
+      "undetermined: the note names another instrument; the copy is in markup the parser refuses": 1
+    }
+  },
+  "scope_removal": {
+    "claude_failed": [
+      "M35",
+      "M37",
+      "M39",
+      "M41",
+      "M43",
+      "M45"
+    ],
+    "astra_failed": [
+      "M35",
+      "M37",
+      "M39",
+      "M41",
+      "M43",
+      "M45"
+    ],
+    "unaffected": 10
+  }
+}

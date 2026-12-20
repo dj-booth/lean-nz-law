@@ -1,0 +1,10 @@
+.lake/
+build/
+cache/
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+.DS_Store
+# The static explorer's output (tools/build_site.py); rebuilt from committed files.
+/site/

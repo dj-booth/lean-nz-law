@@ -1,0 +1,9 @@
+name = "lean-nz-law"
+version = "0.1.0"
+defaultTargets = ["NzLaw"]
+
+[[lean_lib]]
+name = "NzLaw"
+
+[[lean_lib]]
+name = "Gen"

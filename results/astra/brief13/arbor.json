@@ -1,0 +1,160 @@
+{
+  "all_instruments": {
+    "by_kind": {
+      "amending-provision": 3,
+      "extref": 28236,
+      "intref": 6798,
+      "leg-title": 5708
+    },
+    "by_reference_kind": {
+      "dangling_refs": {
+        "external": 12,
+        "internal": 17
+      },
+      "expired_provision_refs": {
+        "external": 62,
+        "internal": 2
+      },
+      "external_unverified_refs": {
+        "act-citation": 1024,
+        "external": 4421
+      },
+      "repealed_instrument_refs": {},
+      "repealed_provision_refs": {
+        "external": 3777,
+        "internal": 143
+      },
+      "type_mismatch_refs": {
+        "external": 1
+      }
+    },
+    "clear": 31283,
+    "counts": {
+      "dangling_refs": 29,
+      "expired_provision_refs": 64,
+      "external_unverified_refs": 5445,
+      "repealed_instrument_refs": 0,
+      "repealed_provision_refs": 3920,
+      "type_mismatch_refs": 1
+    },
+    "distinct_missing_internal_ids": 3,
+    "distinct_unverified_ids": 2276,
+    "entries": 40745,
+    "excluded_amendment_links": 3,
+    "external_instruments": 846,
+    "external_links_to_unique_host": 28487,
+    "instruments": 1922,
+    "live_sites": {
+      "dangling_refs": 29,
+      "expired_provision_refs": 64,
+      "external_unverified_refs": 5436,
+      "repealed_instrument_refs": 0,
+      "repealed_provision_refs": 3884,
+      "type_mismatch_refs": 1
+    },
+    "placement": {
+      "amending-provision | nowhere in the corpus | none": 1,
+      "amending-provision | one other instrument | host, live": 2,
+      "extref | nowhere in the corpus | none": 4421,
+      "extref | one other instrument | host, expired": 62,
+      "extref | one other instrument | host, live": 19963,
+      "extref | one other instrument | host, repealed": 3770,
+      "extref | one other instrument | non-target, live": 12,
+      "extref | own instrument only | host, live": 1,
+      "extref | several other instruments | non-host, live": 7,
+      "intref | nowhere in the corpus | none": 3,
+      "intref | own instrument only | host, expired": 2,
+      "intref | own instrument only | host, live": 6636,
+      "intref | own instrument only | host, repealed": 143,
+      "intref | own instrument only | non-target, live": 14,
+      "leg-title | nowhere in the corpus | none": 1024,
+      "leg-title | one other instrument | host, live": 4684
+    },
+    "read": 40742,
+    "references_with_findings": 4014
+  },
+  "checked_against_xml": {
+    "all atidlm:link": 51609,
+    "all resourcepair": 1,
+    "host atidlm:link": 40744,
+    "host resourcepair": 1
+  },
+  "commit": "1cdeb579d9e96f4f6a2ab9ca7bb8cfae359df31a",
+  "files": 8890,
+  "headline_differences": 0,
+  "notice": "Structural checks of published text. Not legal advice. Not an official version.",
+  "those_instruments_only": {
+    "by_kind": {
+      "amending-provision": 3,
+      "extref": 27194,
+      "intref": 6178,
+      "leg-title": 5653
+    },
+    "by_reference_kind": {
+      "dangling_refs": {
+        "external": 9,
+        "internal": 17
+      },
+      "expired_provision_refs": {
+        "external": 62,
+        "internal": 2
+      },
+      "external_unverified_refs": {
+        "act-citation": 1010,
+        "external": 3997
+      },
+      "repealed_instrument_refs": {},
+      "repealed_provision_refs": {
+        "external": 3684,
+        "internal": 134
+      },
+      "type_mismatch_refs": {
+        "external": 1
+      }
+    },
+    "clear": 30109,
+    "counts": {
+      "dangling_refs": 26,
+      "expired_provision_refs": 64,
+      "external_unverified_refs": 5007,
+      "repealed_instrument_refs": 0,
+      "repealed_provision_refs": 3818,
+      "type_mismatch_refs": 1
+    },
+    "distinct_missing_internal_ids": 3,
+    "distinct_unverified_ids": 2126,
+    "entries": 39028,
+    "excluded_amendment_links": 3,
+    "external_instruments": 844,
+    "external_links_to_unique_host": 27831,
+    "instruments": 1912,
+    "live_sites": {
+      "dangling_refs": 26,
+      "expired_provision_refs": 64,
+      "external_unverified_refs": 4998,
+      "repealed_instrument_refs": 0,
+      "repealed_provision_refs": 3782,
+      "type_mismatch_refs": 1
+    },
+    "placement": {
+      "amending-provision | nowhere in the corpus | none": 1,
+      "amending-provision | one other instrument | host, live": 2,
+      "extref | nowhere in the corpus | none": 3997,
+      "extref | one other instrument | host, expired": 62,
+      "extref | one other instrument | host, live": 19441,
+      "extref | one other instrument | host, repealed": 3677,
+      "extref | one other instrument | non-target, live": 9,
+      "extref | own instrument only | host, live": 1,
+      "extref | several other instruments | non-host, live": 7,
+      "intref | nowhere in the corpus | none": 3,
+      "intref | own instrument only | host, expired": 2,
+      "intref | own instrument only | host, live": 6025,
+      "intref | own instrument only | host, repealed": 134,
+      "intref | own instrument only | non-target, live": 14,
+      "leg-title | nowhere in the corpus | none": 1010,
+      "leg-title | one other instrument | host, live": 4643
+    },
+    "read": 39025,
+    "references_with_findings": 3909
+  }
+}

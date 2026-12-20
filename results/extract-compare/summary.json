@@ -1,0 +1,209 @@
+{
+ "format": "nzlaw-extract-compare",
+ "version": 1,
+ "completed": true,
+ "a": {
+  "header": {
+   "corpus_files": 8890,
+   "format": "nzlaw-extract",
+   "parser": "astra",
+   "parser_revision": "sha256:7edad01f83a57a1f487f073afe033d2ba60123dfdbe0a002cd26c1eb0b9d5bef",
+   "type": "header",
+   "version": 1
+  },
+  "rows_by_type": {
+   "file": 8890,
+   "id": 1471668,
+   "lang": 3425,
+   "note": 186767,
+   "provision": 1505119,
+   "ref": 822472
+  }
+ },
+ "b": {
+  "header": {
+   "corpus_files": 8890,
+   "format": "nzlaw-extract",
+   "parser": "claude",
+   "parser_revision": "sha256:95337ed4920c19785550cbaffcd81d41c205360edfa1453e855ea9aa9acf509e",
+   "type": "header",
+   "version": 1
+  },
+  "rows_by_type": {
+   "file": 8890,
+   "id": 1471668,
+   "lang": 3425,
+   "note": 186767,
+   "provision": 1505119,
+   "ref": 822473
+  }
+ },
+ "direction": "missing: a row of A with no counterpart in B; extra: a row of B with no counterpart in A",
+ "files": {
+  "in_a": 8890,
+  "in_b": 8890,
+  "in_both": 8890,
+  "accepted_by_a": 8890,
+  "accepted_by_b": 8890,
+  "both_accepted": 8890,
+  "both_refused": 0,
+  "accepted_by_one_only": [],
+  "file_missing": [],
+  "file_extra": []
+ },
+ "row_totals": {
+  "all_files": {
+   "a": {
+    "file": 8890,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822472
+   },
+   "b": {
+    "file": 8890,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822473
+   }
+  },
+  "both_accepted": {
+   "a": {
+    "file": 8890,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822472
+   },
+   "b": {
+    "file": 8890,
+    "id": 1471668,
+    "lang": 3425,
+    "note": 186767,
+    "provision": 1505119,
+    "ref": 822473
+   }
+  }
+ },
+ "classes": {
+  "all_files": {
+   "file missing": 0,
+   "file extra": 0,
+   "accepted-by-one-only": 0,
+   "file work differs": 0,
+   "file root differs": 0,
+   "file root_id differs": 0,
+   "file root_lang differs": 0,
+   "file lang differs": 0,
+   "file reasons differs": 0,
+   "id missing": 0,
+   "id extra": 0,
+   "id kind differs": 0,
+   "id class differs": 0,
+   "provision missing": 0,
+   "provision extra": 0,
+   "provision id differs": 0,
+   "provision kind differs": 0,
+   "provision label differs": 0,
+   "provision path differs": 640,
+   "provision host differs": 2726,
+   "provision status differs": 0,
+   "provision deletion-status differs": 0,
+   "provision lang differs": 0,
+   "ref missing": 0,
+   "ref extra": 1,
+   "ref kind differs": 0,
+   "ref ref_id differs": 0,
+   "ref href differs": 0,
+   "ref host differs": 446,
+   "ref site_id differs": 380117,
+   "ref site_status differs": 0,
+   "note missing": 0,
+   "note extra": 0,
+   "note id differs": 0,
+   "note provision_id differs": 0,
+   "note identifiers differs": 0,
+   "note titles differs": 0,
+   "note dates differs": 0,
+   "lang missing": 0,
+   "lang extra": 0,
+   "lang id differs": 3133,
+   "lang kind differs": 0,
+   "lang lang differs": 0,
+   "unclassified": 0
+  },
+  "both_accepted": {
+   "file missing": 0,
+   "file extra": 0,
+   "accepted-by-one-only": 0,
+   "file work differs": 0,
+   "file root differs": 0,
+   "file root_id differs": 0,
+   "file root_lang differs": 0,
+   "file lang differs": 0,
+   "file reasons differs": 0,
+   "id missing": 0,
+   "id extra": 0,
+   "id kind differs": 0,
+   "id class differs": 0,
+   "provision missing": 0,
+   "provision extra": 0,
+   "provision id differs": 0,
+   "provision kind differs": 0,
+   "provision label differs": 0,
+   "provision path differs": 640,
+   "provision host differs": 2726,
+   "provision status differs": 0,
+   "provision deletion-status differs": 0,
+   "provision lang differs": 0,
+   "ref missing": 0,
+   "ref extra": 1,
+   "ref kind differs": 0,
+   "ref ref_id differs": 0,
+   "ref href differs": 0,
+   "ref host differs": 446,
+   "ref site_id differs": 380117,
+   "ref site_status differs": 0,
+   "note missing": 0,
+   "note extra": 0,
+   "note id differs": 0,
+   "note provision_id differs": 0,
+   "note identifiers differs": 0,
+   "note titles differs": 0,
+   "note dates differs": 0,
+   "lang missing": 0,
+   "lang extra": 0,
+   "lang id differs": 3133,
+   "lang kind differs": 0,
+   "lang lang differs": 0,
+   "unclassified": 0
+  }
+ },
+ "differences": {
+  "all_files": 387063,
+  "both_accepted": 387063
+ },
+ "schema": [
+  {
+   "side": "a",
+   "type": "file",
+   "field": "lang",
+   "rows": 8890,
+   "note": "never carried; left out of the comparison of this type"
+  }
+ ],
+ "unclassified": {
+  "count": 0,
+  "first": []
+ },
+ "rows": {
+  "manifest": "rows/manifest.json",
+  "rows": 387063,
+  "shards": 93
+ },
+ "notice": "Structural checks only, never legal advice."
+}

@@ -1,0 +1,1802 @@
+{
+  "api": {
+    "legislation_status": null,
+    "version_id": null,
+    "work_id": null,
+    "xml_url": null
+  },
+  "classification": "synthetic",
+  "date_as_at": "2024-01-01",
+  "defs": [
+    "Act"
+  ],
+  "id": "DLM-SYN-HOST",
+  "kind": "act",
+  "lang": "en-NZ",
+  "lang_attr": "en-NZ",
+  "maori_tags": [
+    {
+      "id": "DLM-H-4",
+      "kind": "text",
+      "order": 20
+    },
+    {
+      "id": "DLM-H-12",
+      "kind": "prov",
+      "order": 130
+    }
+  ],
+  "non_host_provisions": [
+    {
+      "block": "amend",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Inserted elsewhere",
+      "history": [],
+      "host": false,
+      "id": "DLM-INS-3A",
+      "kind": "prov",
+      "label": "3A",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 123,
+      "path": [
+        "11",
+        "3A"
+      ],
+      "scope": [
+        "11",
+        "3A"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "schedule-amendments",
+      "ctx": "sch2",
+      "deletion_status": null,
+      "heading": "Inserted into another Act",
+      "history": [],
+      "host": false,
+      "id": "DLM-AMSCH-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 163,
+      "path": [
+        "1"
+      ],
+      "scope": [
+        "1"
+      ],
+      "status": "live"
+    }
+  ],
+  "non_targets": [
+    {
+      "block": "history",
+      "host": false,
+      "id": "HN-5A",
+      "kind": "history-note",
+      "order": 47,
+      "status": "live"
+    }
+  ],
+  "notes": [
+    {
+      "dates": [
+        "1 March 2021"
+      ],
+      "id": "HN-5A",
+      "identifiers": [
+        "Act 2021 No 12"
+      ],
+      "order": 47,
+      "provision_id": "DLM-H-5A",
+      "titles": [
+        "Synthetic Amendment Act 2021 (2021 No 12)"
+      ]
+    }
+  ],
+  "number": "9001",
+  "provisions": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Title",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 7,
+      "path": [
+        "1"
+      ],
+      "scope": [
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Interpretation",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-4",
+      "kind": "prov",
+      "label": "4",
+      "lang": "en-NZ",
+      "maori_spans": [
+        "taonga"
+      ],
+      "order": 14,
+      "path": [
+        "4"
+      ],
+      "scope": [
+        "4"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Special rule",
+      "history": [
+        {
+          "amended_provision": null,
+          "amending_instruction": null,
+          "amending_leg": "Synthetic Amendment Act 2021 (2021 No 12)",
+          "amending_operation": "inserted",
+          "amending_provision": "section 4",
+          "amending_provision_href": "DLM-AMEND-4",
+          "amendment_date": "1 March 2021",
+          "id": "HN-5A",
+          "number": "12",
+          "raw": "Section 5A was inserted, as from 1 March 2021, by section 4 of the Synthetic Amendment Act 2021 (2021 No 12) inserted. See section 99.",
+          "year": "2021"
+        }
+      ],
+      "host": true,
+      "id": "DLM-H-5A",
+      "kind": "prov",
+      "label": "5A",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 29,
+      "path": [
+        "5A"
+      ],
+      "scope": [
+        "5A"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-5A-1",
+      "kind": "subprov",
+      "label": "1",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 33,
+      "path": [
+        "5A",
+        "1"
+      ],
+      "scope": [
+        "5A",
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-5A-1-a",
+      "kind": "label-para",
+      "label": "a",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 38,
+      "path": [
+        "5A",
+        "1",
+        "a"
+      ],
+      "scope": [
+        "5A",
+        "1",
+        "a"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-5A-1-a-ii",
+      "kind": "label-para",
+      "label": "ii",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 41,
+      "path": [
+        "5A",
+        "1",
+        "a",
+        "ii"
+      ],
+      "scope": [
+        "5A",
+        "1",
+        "a",
+        "ii"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Nested labels",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-6",
+      "kind": "prov",
+      "label": "6",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 53,
+      "path": [
+        "6"
+      ],
+      "scope": [
+        "6"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-6-1",
+      "kind": "subprov",
+      "label": "1",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 57,
+      "path": [
+        "6",
+        "1"
+      ],
+      "scope": [
+        "6",
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-6-1-a",
+      "kind": "label-para",
+      "label": "a",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 61,
+      "path": [
+        "6",
+        "1",
+        "a"
+      ],
+      "scope": [
+        "6",
+        "1",
+        "a"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-6-1-a-i",
+      "kind": "label-para",
+      "label": "i",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 65,
+      "path": [
+        "6",
+        "1",
+        "a",
+        "i"
+      ],
+      "scope": [
+        "6",
+        "1",
+        "a",
+        "i"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": null,
+      "history": [],
+      "host": true,
+      "id": "DLM-H-6-1-a-ii",
+      "kind": "label-para",
+      "label": "ii",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 69,
+      "path": [
+        "6",
+        "1",
+        "a",
+        "ii"
+      ],
+      "scope": [
+        "6",
+        "1",
+        "a",
+        "ii"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "repealed",
+      "heading": "Repealed",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-7",
+      "kind": "prov",
+      "label": "7",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 75,
+      "path": [
+        "7"
+      ],
+      "scope": [
+        "7"
+      ],
+      "status": "repealed"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Points at a repealed provision",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-8",
+      "kind": "prov",
+      "label": "8",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 81,
+      "path": [
+        "8"
+      ],
+      "scope": [
+        "8"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Duplicate label",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-8-DUP",
+      "kind": "prov",
+      "label": "8",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 88,
+      "path": [
+        "8"
+      ],
+      "scope": [
+        "8"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "not-in-force",
+      "heading": "Not in force",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-9",
+      "kind": "prov",
+      "label": "9",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 94,
+      "path": [
+        "9"
+      ],
+      "scope": [
+        "9"
+      ],
+      "status": "not-in-force"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "External",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-10",
+      "kind": "prov",
+      "label": "10",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 100,
+      "path": [
+        "10"
+      ],
+      "scope": [
+        "10"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Amendments and quotations",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-11",
+      "kind": "prov",
+      "label": "11",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 111,
+      "path": [
+        "11"
+      ],
+      "scope": [
+        "11"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Whakamārama",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-12",
+      "kind": "prov",
+      "label": "12",
+      "lang": "mi-NZ",
+      "maori_spans": [
+        "Whakamārama",
+        "He ture tauira tēnei."
+      ],
+      "order": 130,
+      "path": [
+        "12"
+      ],
+      "scope": [
+        "12"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch1",
+      "deletion_status": null,
+      "heading": "Application",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-SCH1-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 142,
+      "path": [
+        "1"
+      ],
+      "scope": [
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch1",
+      "deletion_status": null,
+      "heading": "Broken",
+      "history": [],
+      "host": true,
+      "id": "DLM-H-SCH1-2",
+      "kind": "prov",
+      "label": "2",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 149,
+      "path": [
+        "2"
+      ],
+      "scope": [
+        "2"
+      ],
+      "status": "live"
+    }
+  ],
+  "refs": [
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-9",
+      "kind": "intref",
+      "order": 13,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:1",
+      "site_id": "DLM-H-1",
+      "site_status": "live",
+      "site_target": "DLM-H-1",
+      "text": "section 9"
+    },
+    {
+      "block": "example",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-NOPE-EXAMPLE",
+      "kind": "intref",
+      "order": 28,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:4",
+      "site_id": "DLM-H-4",
+      "site_status": "live",
+      "site_target": "DLM-H-4",
+      "text": "section 100"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-6",
+      "kind": "intref",
+      "order": 37,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:5A/1",
+      "site_id": "DLM-H-5A-1",
+      "site_status": "live",
+      "site_target": "DLM-H-5A-1",
+      "text": "section 6"
+    },
+    {
+      "block": "history",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-AMEND-4",
+      "in_history_note": true,
+      "kind": "amending-provision",
+      "note_amending_legs": [
+        "Synthetic Amendment Act 2021 (2021 No 12)"
+      ],
+      "note_cited_hrefs": [],
+      "note_identifiers": [
+        "Act 2021 No 12"
+      ],
+      "order": 49,
+      "ref_id": null,
+      "ref_kind": "amending-provision",
+      "site": "body:5A",
+      "site_id": "DLM-H-5A",
+      "site_status": "live",
+      "site_target": "DLM-H-5A",
+      "text": "section 4"
+    },
+    {
+      "block": "history",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-NOPE-HIST",
+      "kind": "intref",
+      "order": 52,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:5A",
+      "site_id": "DLM-H-5A",
+      "site_status": "live",
+      "site_target": "DLM-H-5A",
+      "text": "section 99"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-NOPE",
+      "kind": "intref",
+      "order": 73,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:6/1/a/ii",
+      "site_id": "DLM-H-6-1-a-ii",
+      "site_status": "live",
+      "site_target": "DLM-H-6-1-a-ii",
+      "text": "section 99"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-5A-1-a-ii",
+      "kind": "intref",
+      "order": 74,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:6/1/a/ii",
+      "site_id": "DLM-H-6-1-a-ii",
+      "site_status": "live",
+      "site_target": "DLM-H-6-1-a-ii",
+      "text": "section 5A(1)(a)(ii)"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-7",
+      "kind": "intref",
+      "order": 87,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:8",
+      "site_id": "DLM-H-8",
+      "site_status": "live",
+      "site_target": "DLM-H-8",
+      "text": "section 7"
+    },
+    {
+      "block": "operative",
+      "cited_act": {
+        "kind": "name",
+        "name": "Synthetic Other Act 2010",
+        "rest": "Synthetic Other Act 2010 , section 4 of that Act, section 99 of that Act, section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
+      "document": "DLM-SYN-OTHER",
+      "host": true,
+      "href": "DLM-C-9",
+      "kind": "extref",
+      "order": 106,
+      "ref_id": null,
+      "ref_kind": "external",
+      "site": "body:10",
+      "site_id": "DLM-H-10",
+      "site_status": "live",
+      "site_target": "DLM-H-10",
+      "text": "section 9 of the Synthetic Other Act 2010"
+    },
+    {
+      "block": "operative",
+      "cited_act": {
+        "kind": "anaphor",
+        "name": "that Act",
+        "rest": "that Act , section 99 of that Act, section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
+      "document": "DLM-SYN-OTHER",
+      "host": true,
+      "href": "DLM-C-4",
+      "kind": "extref",
+      "order": 107,
+      "ref_id": null,
+      "ref_kind": "external",
+      "site": "body:10",
+      "site_id": "DLM-H-10",
+      "site_status": "live",
+      "site_target": "DLM-H-10",
+      "text": "section 4 of that Act"
+    },
+    {
+      "block": "operative",
+      "cited_act": {
+        "kind": "anaphor",
+        "name": "that Act",
+        "rest": "that Act , section 3 of the Synthetic Principal Act 1999, and section 1 of an unknown Act"
+      },
+      "document": "DLM-SYN-OTHER",
+      "host": true,
+      "href": "DLM-C-MISSING",
+      "kind": "extref",
+      "order": 108,
+      "ref_id": null,
+      "ref_kind": "external",
+      "site": "body:10",
+      "site_id": "DLM-H-10",
+      "site_status": "live",
+      "site_target": "DLM-H-10",
+      "text": "section 99 of that Act"
+    },
+    {
+      "block": "operative",
+      "cited_act": {
+        "kind": "name",
+        "name": "Synthetic Principal Act 1999",
+        "rest": "Synthetic Principal Act 1999 , and section 1 of an unknown Act"
+      },
+      "document": "DLM-SYN-REPEALED",
+      "host": true,
+      "href": "DLM-P-3",
+      "kind": "extref",
+      "order": 109,
+      "ref_id": null,
+      "ref_kind": "external",
+      "site": "body:10",
+      "site_id": "DLM-H-10",
+      "site_status": "live",
+      "site_target": "DLM-H-10",
+      "text": "section 3 of the Synthetic Principal Act 1999"
+    },
+    {
+      "block": "operative",
+      "cited_act": {
+        "kind": "other",
+        "name": "",
+        "rest": "an unknown Act "
+      },
+      "document": "DLM-NOT-IN-CORPUS",
+      "host": true,
+      "href": "DLM-GHOST",
+      "kind": "extref",
+      "order": 110,
+      "ref_id": null,
+      "ref_kind": "external",
+      "site": "body:10",
+      "site_id": "DLM-H-10",
+      "site_status": "live",
+      "site_target": "DLM-H-10",
+      "text": "section 1 of an unknown Act"
+    },
+    {
+      "block": "quote",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-NOPE-QUOTE",
+      "kind": "intref",
+      "order": 120,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:11",
+      "site_id": "DLM-H-11",
+      "site_status": "live",
+      "site_target": "DLM-H-11",
+      "text": "section 4"
+    },
+    {
+      "block": "amend",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-NOPE-AMEND",
+      "kind": "intref",
+      "order": 129,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "body:11/3A",
+      "site_id": "DLM-INS-3A",
+      "site_status": "live",
+      "site_target": "DLM-INS-3A",
+      "text": "section 50"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-1",
+      "kind": "intref",
+      "order": 148,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "sch1:1",
+      "site_id": "DLM-H-SCH1-1",
+      "site_status": "live",
+      "site_target": "DLM-H-SCH1-1",
+      "text": "section 1"
+    },
+    {
+      "block": "operative",
+      "cited_act": null,
+      "document": null,
+      "host": true,
+      "href": "DLM-H-SCH1-9",
+      "kind": "intref",
+      "order": 155,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "sch1:2",
+      "site_id": "DLM-H-SCH1-2",
+      "site_status": "live",
+      "site_target": "DLM-H-SCH1-2",
+      "text": "clause 9"
+    },
+    {
+      "block": "schedule-amendments",
+      "cited_act": null,
+      "document": null,
+      "host": false,
+      "href": "DLM-NOPE-SCHAM",
+      "kind": "intref",
+      "order": 169,
+      "ref_id": null,
+      "ref_kind": "internal",
+      "site": "sch2:1",
+      "site_id": "DLM-AMSCH-1",
+      "site_status": "live",
+      "site_target": "DLM-AMSCH-1",
+      "text": "section 2"
+    }
+  ],
+  "schema_version": 1,
+  "source_path": "fixtures/synthetic/synth-host-act.xml",
+  "stage": "in-force",
+  "status": "in-force",
+  "targets": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-SYN-HOST",
+      "kind": "act",
+      "label": "",
+      "lang": "en-NZ",
+      "order": 0,
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-PART1",
+      "kind": "part",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 4,
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 7,
+      "path": [
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-4",
+      "kind": "prov",
+      "label": "4",
+      "lang": "en-NZ",
+      "order": 14,
+      "path": [
+        "4"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-DEF-ACT",
+      "kind": "def-para",
+      "label": "",
+      "lang": "en-NZ",
+      "order": 21,
+      "path": [
+        "4"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-5A",
+      "kind": "prov",
+      "label": "5A",
+      "lang": "en-NZ",
+      "order": 29,
+      "path": [
+        "5A"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-5A-1",
+      "kind": "subprov",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 33,
+      "path": [
+        "5A",
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-5A-1-a",
+      "kind": "label-para",
+      "label": "a",
+      "lang": "en-NZ",
+      "order": 38,
+      "path": [
+        "5A",
+        "1",
+        "a"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-5A-1-a-ii",
+      "kind": "label-para",
+      "label": "ii",
+      "lang": "en-NZ",
+      "order": 41,
+      "path": [
+        "5A",
+        "1",
+        "a",
+        "ii"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-6",
+      "kind": "prov",
+      "label": "6",
+      "lang": "en-NZ",
+      "order": 53,
+      "path": [
+        "6"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-6-1",
+      "kind": "subprov",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 57,
+      "path": [
+        "6",
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-6-1-a",
+      "kind": "label-para",
+      "label": "a",
+      "lang": "en-NZ",
+      "order": 61,
+      "path": [
+        "6",
+        "1",
+        "a"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-6-1-a-i",
+      "kind": "label-para",
+      "label": "i",
+      "lang": "en-NZ",
+      "order": 65,
+      "path": [
+        "6",
+        "1",
+        "a",
+        "i"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-6-1-a-ii",
+      "kind": "label-para",
+      "label": "ii",
+      "lang": "en-NZ",
+      "order": 69,
+      "path": [
+        "6",
+        "1",
+        "a",
+        "ii"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "repealed",
+      "host": true,
+      "id": "DLM-H-7",
+      "kind": "prov",
+      "label": "7",
+      "lang": "en-NZ",
+      "order": 75,
+      "path": [
+        "7"
+      ],
+      "status": "repealed"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-8",
+      "kind": "prov",
+      "label": "8",
+      "lang": "en-NZ",
+      "order": 81,
+      "path": [
+        "8"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-8-DUP",
+      "kind": "prov",
+      "label": "8",
+      "lang": "en-NZ",
+      "order": 88,
+      "path": [
+        "8"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": "not-in-force",
+      "host": true,
+      "id": "DLM-H-9",
+      "kind": "prov",
+      "label": "9",
+      "lang": "en-NZ",
+      "order": 94,
+      "path": [
+        "9"
+      ],
+      "status": "not-in-force"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-10",
+      "kind": "prov",
+      "label": "10",
+      "lang": "en-NZ",
+      "order": 100,
+      "path": [
+        "10"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-11",
+      "kind": "prov",
+      "label": "11",
+      "lang": "en-NZ",
+      "order": 111,
+      "path": [
+        "11"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "amend",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": false,
+      "id": "DLM-INS-3A",
+      "kind": "prov",
+      "label": "3A",
+      "lang": "en-NZ",
+      "order": 123,
+      "path": [
+        "11",
+        "3A"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-12",
+      "kind": "prov",
+      "label": "12",
+      "lang": "mi-NZ",
+      "order": 130,
+      "path": [
+        "12"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch1",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-SCH1",
+      "kind": "schedule",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 138,
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch1",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-SCH1-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 142,
+      "path": [
+        "1"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch1",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-SCH1-2",
+      "kind": "prov",
+      "label": "2",
+      "lang": "en-NZ",
+      "order": 149,
+      "path": [
+        "2"
+      ],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "sch2",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-H-SCH2",
+      "kind": "schedule",
+      "label": "2",
+      "lang": "en-NZ",
+      "order": 156,
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "schedule-amendments",
+      "ctx": "sch2",
+      "deletion_status": null,
+      "host": false,
+      "id": "DLM-AMSCH-1",
+      "kind": "prov",
+      "label": "1",
+      "lang": "en-NZ",
+      "order": 163,
+      "path": [
+        "1"
+      ],
+      "status": "live"
+    }
+  ],
+  "terminated": null,
+  "title": "Synthetic Host Act 2020",
+  "tree": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Title",
+          "host": true,
+          "id": "DLM-H-1",
+          "kind": "prov",
+          "label": "1"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "heading": null,
+                      "host": true,
+                      "id": null,
+                      "kind": "para",
+                      "label": null
+                    }
+                  ],
+                  "heading": null,
+                  "host": true,
+                  "id": "DLM-H-DEF-ACT",
+                  "kind": "def-para",
+                  "label": null
+                },
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "heading": null,
+                      "host": false,
+                      "id": null,
+                      "kind": "para",
+                      "label": null
+                    }
+                  ],
+                  "heading": null,
+                  "host": false,
+                  "id": null,
+                  "kind": "example",
+                  "label": null
+                }
+              ],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Interpretation",
+          "host": true,
+          "id": "DLM-H-4",
+          "kind": "prov",
+          "label": "4"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "heading": null,
+                                  "host": true,
+                                  "id": null,
+                                  "kind": "para",
+                                  "label": null
+                                }
+                              ],
+                              "heading": null,
+                              "host": true,
+                              "id": "DLM-H-5A-1-a-ii",
+                              "kind": "label-para",
+                              "label": "ii"
+                            }
+                          ],
+                          "heading": null,
+                          "host": true,
+                          "id": null,
+                          "kind": "para",
+                          "label": null
+                        }
+                      ],
+                      "heading": null,
+                      "host": true,
+                      "id": "DLM-H-5A-1-a",
+                      "kind": "label-para",
+                      "label": "a"
+                    }
+                  ],
+                  "heading": null,
+                  "host": true,
+                  "id": null,
+                  "kind": "para",
+                  "label": null
+                }
+              ],
+              "heading": null,
+              "host": true,
+              "id": "DLM-H-5A-1",
+              "kind": "subprov",
+              "label": "1"
+            }
+          ],
+          "heading": "Special rule",
+          "host": true,
+          "id": "DLM-H-5A",
+          "kind": "prov",
+          "label": "5A"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "heading": null,
+                                  "host": true,
+                                  "id": null,
+                                  "kind": "para",
+                                  "label": null
+                                }
+                              ],
+                              "heading": null,
+                              "host": true,
+                              "id": "DLM-H-6-1-a-i",
+                              "kind": "label-para",
+                              "label": "i"
+                            },
+                            {
+                              "children": [
+                                {
+                                  "children": [],
+                                  "heading": null,
+                                  "host": true,
+                                  "id": null,
+                                  "kind": "para",
+                                  "label": null
+                                }
+                              ],
+                              "heading": null,
+                              "host": true,
+                              "id": "DLM-H-6-1-a-ii",
+                              "kind": "label-para",
+                              "label": "ii"
+                            }
+                          ],
+                          "heading": null,
+                          "host": true,
+                          "id": null,
+                          "kind": "para",
+                          "label": null
+                        }
+                      ],
+                      "heading": null,
+                      "host": true,
+                      "id": "DLM-H-6-1-a",
+                      "kind": "label-para",
+                      "label": "a"
+                    }
+                  ],
+                  "heading": null,
+                  "host": true,
+                  "id": null,
+                  "kind": "para",
+                  "label": null
+                }
+              ],
+              "heading": null,
+              "host": true,
+              "id": "DLM-H-6-1",
+              "kind": "subprov",
+              "label": "1"
+            }
+          ],
+          "heading": "Nested labels",
+          "host": true,
+          "id": "DLM-H-6",
+          "kind": "prov",
+          "label": "6"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Repealed",
+          "host": true,
+          "id": "DLM-H-7",
+          "kind": "prov",
+          "label": "7"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Points at a repealed provision",
+          "host": true,
+          "id": "DLM-H-8",
+          "kind": "prov",
+          "label": "8"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Duplicate label",
+          "host": true,
+          "id": "DLM-H-8-DUP",
+          "kind": "prov",
+          "label": "8"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Not in force",
+          "host": true,
+          "id": "DLM-H-9",
+          "kind": "prov",
+          "label": "9"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "External",
+          "host": true,
+          "id": "DLM-H-10",
+          "kind": "prov",
+          "label": "10"
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [],
+                      "heading": null,
+                      "host": false,
+                      "id": null,
+                      "kind": "para",
+                      "label": null
+                    }
+                  ],
+                  "heading": null,
+                  "host": false,
+                  "id": null,
+                  "kind": "quote",
+                  "label": null
+                },
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "heading": null,
+                          "host": false,
+                          "id": null,
+                          "kind": "para",
+                          "label": null
+                        }
+                      ],
+                      "heading": "Inserted elsewhere",
+                      "host": false,
+                      "id": "DLM-INS-3A",
+                      "kind": "prov",
+                      "label": "3A"
+                    }
+                  ],
+                  "heading": null,
+                  "host": false,
+                  "id": null,
+                  "kind": "amend",
+                  "label": null
+                }
+              ],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Amendments and quotations",
+          "host": true,
+          "id": "DLM-H-11",
+          "kind": "prov",
+          "label": "11"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "heading": null,
+              "host": true,
+              "id": null,
+              "kind": "para",
+              "label": null
+            }
+          ],
+          "heading": "Whakamārama",
+          "host": true,
+          "id": "DLM-H-12",
+          "kind": "prov",
+          "label": "12"
+        }
+      ],
+      "heading": "General",
+      "host": true,
+      "id": "DLM-H-PART1",
+      "kind": "part",
+      "label": "1"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [],
+                  "heading": null,
+                  "host": true,
+                  "id": null,
+                  "kind": "para",
+                  "label": null
+                }
+              ],
+              "heading": "Application",
+              "host": true,
+              "id": "DLM-H-SCH1-1",
+              "kind": "prov",
+              "label": "1"
+            },
+            {
+              "children": [
+                {
+                  "children": [],
+                  "heading": null,
+                  "host": true,
+                  "id": null,
+                  "kind": "para",
+                  "label": null
+                }
+              ],
+              "heading": "Broken",
+              "host": true,
+              "id": "DLM-H-SCH1-2",
+              "kind": "prov",
+              "label": "2"
+            }
+          ],
+          "heading": null,
+          "host": true,
+          "id": null,
+          "kind": "schedule.provisions",
+          "label": null
+        }
+      ],
+      "heading": "Further rules",
+      "host": true,
+      "id": "DLM-H-SCH1",
+      "kind": "schedule",
+      "label": "1"
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "children": [
+                    {
+                      "children": [
+                        {
+                          "children": [],
+                          "heading": null,
+                          "host": false,
+                          "id": null,
+                          "kind": "para",
+                          "label": null
+                        }
+                      ],
+                      "heading": "Inserted into another Act",
+                      "host": false,
+                      "id": "DLM-AMSCH-1",
+                      "kind": "prov",
+                      "label": "1"
+                    }
+                  ],
+                  "heading": null,
+                  "host": false,
+                  "id": null,
+                  "kind": "para",
+                  "label": null
+                }
+              ],
+              "heading": null,
+              "host": false,
+              "id": null,
+              "kind": "schedule.amendments.group2",
+              "label": null
+            }
+          ],
+          "heading": null,
+          "host": false,
+          "id": null,
+          "kind": "schedule.amendments",
+          "label": null
+        }
+      ],
+      "heading": "Enactments amended",
+      "host": true,
+      "id": "DLM-H-SCH2",
+      "kind": "schedule",
+      "label": "2"
+    }
+  ],
+  "year": "2020"
+}

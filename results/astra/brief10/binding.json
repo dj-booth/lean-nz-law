@@ -1,0 +1,2846 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "6094348da8aa8c273e9d74d14a9bcfc054eff7ed",
+  "totals": {
+    "number alone": 14,
+    "no identifier": 1,
+    "identifier outside corpus": 21,
+    "no day": 11,
+    "several identifiers": 5,
+    "with holder": 29,
+    "shared no-holder mismatch": 8,
+    "outside host provision histories": 8,
+    "no tagged name or link": 1,
+    "format variant": 5
+  },
+  "assent_removed": {
+    "with holder": 7,
+    "format variant": 5
+  },
+  "dates": [
+    {
+      "text": "1 April 1995 (applying with respect to the tax on income derived in 1995–96 and subsequent income years)",
+      "day": "1995-04-01",
+      "mode": "qualified",
+      "count": 5
+    },
+    {
+      "text": "18 December 1996 (applying with respect to the 1997–98 income year and subsequent years)",
+      "day": "1996-12-18",
+      "mode": "qualified",
+      "count": 12
+    },
+    {
+      "text": "29 August 2011 (applying for a dispute initiated by a taxpayer issuing a notice of proposed adjustment after 29 August 2011)",
+      "day": "2011-08-29",
+      "mode": "qualified",
+      "count": 1
+    },
+    {
+      "text": "5 March 2012 (applying in relation to a proceeding for an offence that was commenced before that date)",
+      "day": "2012-03-05",
+      "mode": "qualified",
+      "count": 5
+    }
+  ],
+  "rows": [
+    {
+      "source": "act_public_1876_10",
+      "note": "DLM130826",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1964_27",
+      "identifiers": [
+        "Act 1964 No 27"
+      ],
+      "title": "Decimal Currency Act 1967",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1964_27"
+      ],
+      "loaded": [
+        "act_public_1964_27"
+      ],
+      "dates": [
+        "1967-07-10"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Decimal Currency Act 1964"
+    },
+    {
+      "source": "act_public_1897_28",
+      "note": "DLM134256",
+      "reason": "no identifier",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [],
+      "title": "Conservation Act 1987",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1987-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1987_65",
+        "secondary-legislation_agency-drafted_~2024_~202686",
+        "secondary-legislation_agency-drafted_~2024_~202687",
+        "secondary-legislation_agency-drafted_~2025_~339691"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1907_72",
+      "note": "DLM136936",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1909 No 25"
+      ],
+      "title": "Native Land Act 1909",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1909_25"
+      ],
+      "loaded": [],
+      "dates": [
+        "1910-03-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1909_15"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1907_72",
+      "note": "DLM137300",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1914_70",
+      "identifiers": [
+        "Act 1914 No 70"
+      ],
+      "title": "Reserves and Other Lands Disposal and Public Bodies Disposal Act 1914.",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1914_70"
+      ],
+      "loaded": [
+        "act_public_1914_70"
+      ],
+      "dates": [
+        "1914-11-05"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1914"
+    },
+    {
+      "source": "act_public_1907_72",
+      "note": "DLM137306",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1909 No 25"
+      ],
+      "title": "Native Land Act 1909",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1909_25"
+      ],
+      "loaded": [],
+      "dates": [
+        "1910-03-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1909_15"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173536",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 140"
+      ],
+      "title": "River Boards Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_140"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173537",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 140"
+      ],
+      "title": "River Boards Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_140"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173569",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1968 No 101"
+      ],
+      "title": "River Boards Amendment Act 1968",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1968_101"
+      ],
+      "loaded": [],
+      "dates": [
+        "1968-12-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1968_104"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173572",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 140"
+      ],
+      "title": "River Boards Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_140"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173576",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 140"
+      ],
+      "title": "River Boards Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_140"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_165",
+      "note": "DLM173578",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 140"
+      ],
+      "title": "River Boards Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_140"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139530",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [
+        "1987-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139533",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [
+        "1987-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM5197200",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [
+        "1987-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139537",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [
+        "1987-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139551",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM5369600",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139553",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139557",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139559",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139563",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139564",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139568",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139585",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139589",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1908_33",
+      "note": "DLM139804",
+      "reason": "no day",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1986 No 12"
+      ],
+      "title": "Survey Act 1986",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1986_12"
+      ],
+      "loaded": [],
+      "dates": [],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1986_123"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1910_80",
+      "note": "DLM178085",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1912_46",
+      "identifiers": [
+        "Act 1912 No 46"
+      ],
+      "title": "Reserves and other Land Disposal and Public Bodies Empowering Act 1912",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1912_46"
+      ],
+      "loaded": [
+        "act_public_1912_46"
+      ],
+      "dates": [
+        "1912-11-07"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and Other Lands Disposal and Public Bodies Empowering Act 1912"
+    },
+    {
+      "source": "act_public_1911_29",
+      "note": "DLM178524",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1925 No 31"
+      ],
+      "title": "Rating Act 1925",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1925_31"
+      ],
+      "loaded": [],
+      "dates": [
+        "1926-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1925_30"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1913_67",
+      "note": "DLM180796",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1926_64",
+      "identifiers": [
+        "Act 1926 No 64"
+      ],
+      "title": "Native Land Amendment and Native Land Claims Adjustment Act 1926",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1926_64"
+      ],
+      "loaded": [
+        "act_public_1926_64"
+      ],
+      "dates": [
+        "1926-09-11"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Maori Land Amendment and Maori Land Claims Adjustment Act 1926"
+    },
+    {
+      "source": "act_public_1913_67",
+      "note": "DLM180904",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1914_70",
+      "identifiers": [
+        "Act 1914 No 70"
+      ],
+      "title": "Reserves and Other Lands Disposal and Public Bodies Endowment Act 1914",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1914_70"
+      ],
+      "loaded": [
+        "act_public_1914_70"
+      ],
+      "dates": [
+        "1914-11-05"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1914"
+    },
+    {
+      "source": "act_public_1917_26",
+      "note": "DLM190013",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1922_9",
+      "identifiers": [
+        "Act 1922 No 9"
+      ],
+      "title": "Hauraki Plains Amendment Act 1922",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1922_9"
+      ],
+      "loaded": [
+        "act_public_1922_9"
+      ],
+      "dates": [
+        "1922-10-09"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Rotorua Borough Act 1922"
+    },
+    {
+      "source": "act_public_1922_50",
+      "note": "DLM195799",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1924_55",
+      "identifiers": [
+        "Act 1924 No 55"
+      ],
+      "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924x",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1924_55"
+      ],
+      "loaded": [
+        "act_public_1924_55"
+      ],
+      "dates": [
+        "1924-11-06"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+    },
+    {
+      "source": "act_public_1922_50",
+      "note": "DLM196141",
+      "reason": "several identifiers",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1956 No 41",
+        "Act 1979 No 59"
+      ],
+      "title": "Counties Act 1956",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1956_41"
+      ],
+      "loaded": [],
+      "dates": [
+        "1957-04-01",
+        "1980-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1956_64"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1922_50",
+      "note": "DLM196187",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1964_27",
+      "identifiers": [
+        "Act 1964 No 27"
+      ],
+      "title": "Decimal Currency Act 1964x",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1964_27"
+      ],
+      "loaded": [
+        "act_public_1964_27"
+      ],
+      "dates": [
+        "1967-07-10"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Decimal Currency Act 1964"
+    },
+    {
+      "source": "act_public_1922_50",
+      "note": "DLM196705",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1924_55",
+      "identifiers": [
+        "Act 1924 No 55"
+      ],
+      "title": "Decimal Currency Act 1964x",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1924_55"
+      ],
+      "loaded": [
+        "act_public_1924_55"
+      ],
+      "dates": [
+        "1967-07-10"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924"
+    },
+    {
+      "source": "act_public_1924_55",
+      "note": "DLM198431",
+      "reason": "several identifiers",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1920 No 47",
+        "Act 1956 No 41",
+        "Act 1979 No 59"
+      ],
+      "title": "Counties Act 1956",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1956_41"
+      ],
+      "loaded": [],
+      "dates": [
+        "1957-04-01",
+        "1980-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1956_64"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1924_55",
+      "note": "DLM198438",
+      "reason": "several identifiers",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1920 No 47",
+        "Act 1956 No 41",
+        "Act 1979 No 59"
+      ],
+      "title": "Counties Act 1956",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1956_41"
+      ],
+      "loaded": [],
+      "dates": [
+        "1957-04-01",
+        "1980-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1956_64"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1924_55",
+      "note": "DLM199068",
+      "reason": "several identifiers",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1908 No 31",
+        "Act 1920 No 47",
+        "Act 1956 No 41",
+        "Act 1979 No 59"
+      ],
+      "title": "Counties Act 1956",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1956_41"
+      ],
+      "loaded": [],
+      "dates": [
+        "1921-04-01",
+        "1957-04-01",
+        "1980-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1956_64"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1926_62",
+      "note": "DLM202590",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1932_24",
+      "identifiers": [
+        "Act 1932 No 24"
+      ],
+      "title": "Reserves and Lands Disposal Act 1932",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1932_24"
+      ],
+      "loaded": [
+        "act_public_1932_24"
+      ],
+      "dates": [
+        "1932-12-09"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and other Lands Disposal Act 1932"
+    },
+    {
+      "source": "act_public_1928_46",
+      "note": "DLM206332",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1953_107",
+      "identifiers": [
+        "Act 1953 No 107"
+      ],
+      "title": "Reserves and other Lands Disposals Act 1953",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1953_107"
+      ],
+      "loaded": [
+        "act_public_1953_107"
+      ],
+      "dates": [
+        "1953-11-27"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Reserves and Other Lands Disposal Act 1953"
+    },
+    {
+      "source": "act_public_1930_39",
+      "note": "DLM208539",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1933 No 46"
+      ],
+      "title": "Decimal Currency Act 1964",
+      "href": "DLM351265",
+      "holders": [
+        "act_public_1964_27"
+      ],
+      "numbered": [
+        "act_public_1933_46"
+      ],
+      "loaded": [
+        "act_public_1933_46"
+      ],
+      "dates": [
+        "1967-07-10"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1964_27"
+      ],
+      "claude": "link",
+      "identifier_title": "Local Legislation Act 1933"
+    },
+    {
+      "source": "act_public_1938_23",
+      "note": "DLM226774",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1991_38",
+      "identifiers": [
+        "Act 1991 No 38"
+      ],
+      "title": "Maori Purposes Act 1991",
+      "href": "DLM229808",
+      "holders": [],
+      "numbered": [
+        "act_public_1991_38"
+      ],
+      "loaded": [
+        "act_public_1991_38"
+      ],
+      "dates": [
+        "1991-06-20"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Māori Purposes (Wi Pere Trust) Act 1991"
+    },
+    {
+      "source": "act_public_1939_28",
+      "note": "DLM227733",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1947 No 59"
+      ],
+      "title": "Maori Affairs Act 1953",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1947_59"
+      ],
+      "loaded": [
+        "act_public_1947_59"
+      ],
+      "dates": [
+        "1954-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1953_94"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Maori Purposes Act 1947"
+    },
+    {
+      "source": "act_public_1939_28",
+      "note": "DLM227735",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1947 No 59"
+      ],
+      "title": "Maori Affairs Act 1953",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1947_59"
+      ],
+      "loaded": [
+        "act_public_1947_59"
+      ],
+      "dates": [
+        "1954-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1953_94"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Maori Purposes Act 1947"
+    },
+    {
+      "source": "act_public_1939_28",
+      "note": "DLM227737",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1947 No 59"
+      ],
+      "title": "Maori Affairs Act 1953",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1947_59"
+      ],
+      "loaded": [
+        "act_public_1947_59"
+      ],
+      "dates": [
+        "1954-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1953_94"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Maori Purposes Act 1947"
+    },
+    {
+      "source": "act_public_1945_33",
+      "note": "LMS983454",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2023 No 30"
+      ],
+      "title": "Regulatory Systems (Education) Amendment Act 2024",
+      "href": "LMS824042",
+      "holders": [
+        "act_public_2024_30"
+      ],
+      "numbered": [
+        "act_public_2023_30"
+      ],
+      "loaded": [
+        "act_public_2023_30"
+      ],
+      "dates": [
+        "2024-08-10"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2024_30"
+      ],
+      "claude": "link",
+      "identifier_title": "Health and Safety at Work (Health and Safety Representatives and Committees) Amendment Act 2023"
+    },
+    {
+      "source": "act_public_1945_33",
+      "note": "LMS983455",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2023 No 30"
+      ],
+      "title": "Regulatory Systems (Education) Amendment Act 2024",
+      "href": "LMS824042",
+      "holders": [
+        "act_public_2024_30"
+      ],
+      "numbered": [
+        "act_public_2023_30"
+      ],
+      "loaded": [
+        "act_public_2023_30"
+      ],
+      "dates": [
+        "2024-08-10"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2024_30"
+      ],
+      "claude": "link",
+      "identifier_title": "Health and Safety at Work (Health and Safety Representatives and Committees) Amendment Act 2023"
+    },
+    {
+      "source": "act_public_1945_33",
+      "note": "LMS983457",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2023 No 30"
+      ],
+      "title": "Regulatory Systems (Education) Amendment Act 2024",
+      "href": "LMS824042",
+      "holders": [
+        "act_public_2024_30"
+      ],
+      "numbered": [
+        "act_public_2023_30"
+      ],
+      "loaded": [
+        "act_public_2023_30"
+      ],
+      "dates": [
+        "2024-08-10"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2024_30"
+      ],
+      "claude": "link",
+      "identifier_title": "Health and Safety at Work (Health and Safety Representatives and Committees) Amendment Act 2023"
+    },
+    {
+      "source": "act_public_1947_60",
+      "note": "DLM246291",
+      "reason": "several identifiers",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1967 No 123",
+        "Act 1900 No 97"
+      ],
+      "title": "Rating Powers Act 1988",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1968-04-01",
+        "1988-06-29"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1988_97"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1948_63",
+      "note": "DLM250529",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 150"
+      ],
+      "title": "Valuers Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_150"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1948_63",
+      "note": "DLM250537",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 150"
+      ],
+      "title": "Valuers Amendment Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-01-13"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_150"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1955_93",
+      "note": "LMS139558",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2018 No 31"
+      ],
+      "title": "Social Security Act 2018",
+      "href": "DLM6784038",
+      "holders": [
+        "act_public_2018_32"
+      ],
+      "numbered": [
+        "act_public_2018_31"
+      ],
+      "loaded": [
+        "act_public_2018_31"
+      ],
+      "dates": [
+        "2018-11-26"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2018_32"
+      ],
+      "claude": "link",
+      "identifier_title": "State Sector and Crown Entities Reform Act 2018"
+    },
+    {
+      "source": "act_public_1965_39",
+      "note": "DLM373400",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 7"
+      ],
+      "title": "Winston Churchill Memorial Trust Amendment Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_7"
+      ],
+      "loaded": [],
+      "dates": [
+        "1985-03-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_47"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1968_147",
+      "note": "DLM3754722",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1989 No 60"
+      ],
+      "title": "Education Act 1989",
+      "href": "DLM183687",
+      "holders": [],
+      "numbered": [
+        "act_public_1989_60"
+      ],
+      "loaded": [],
+      "dates": [
+        "1991-01-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1989_80"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1971_151",
+      "note": "DLM405525",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1975 No 151"
+      ],
+      "title": "Maori Purposes Act 1975",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1975-10-10"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1975_135"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1973_106",
+      "note": "DLM411127",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1991_38",
+      "identifiers": [
+        "Act 1991 No 38"
+      ],
+      "title": "Maori Purposes Act 1991",
+      "href": "DLM229808",
+      "holders": [],
+      "numbered": [
+        "act_public_1991_38"
+      ],
+      "loaded": [
+        "act_public_1991_38"
+      ],
+      "dates": [
+        "1991-06-20"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Māori Purposes (Wi Pere Trust) Act 1991"
+    },
+    {
+      "source": "act_public_1975_9",
+      "note": "DLM431671",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1980 No 156"
+      ],
+      "title": "Urban Transport Act 1980",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1981-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1981_156"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1978_65",
+      "note": "DLM23082",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 130"
+      ],
+      "title": "Criminal Justice Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_130"
+      ],
+      "loaded": [],
+      "dates": [
+        "1985-10-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_120"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1979_46",
+      "note": "DLM34627",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 63"
+      ],
+      "title": "Government Superannuation Fund Amendment Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_63"
+      ],
+      "loaded": [
+        "act_public_1985_63"
+      ],
+      "dates": [
+        "1985-03-29"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_62"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Government Superannuation Fund Amendment Act (No 2) 1985"
+    },
+    {
+      "source": "act_public_1979_46",
+      "note": "DLM34629",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 63"
+      ],
+      "title": "Government Superannuation Fund Amendment Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_63"
+      ],
+      "loaded": [
+        "act_public_1985_63"
+      ],
+      "dates": [
+        "1985-03-29"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_62"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Government Superannuation Fund Amendment Act (No 2) 1985"
+    },
+    {
+      "source": "act_public_1979_46",
+      "note": "DLM34631",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 63"
+      ],
+      "title": "Government Superannuation Fund Amendment Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_63"
+      ],
+      "loaded": [
+        "act_public_1985_63"
+      ],
+      "dates": [
+        "1985-03-29"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_62"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Government Superannuation Fund Amendment Act (No 2) 1985"
+    },
+    {
+      "source": "act_public_1979_46",
+      "note": "DLM34639",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1985 No 63"
+      ],
+      "title": "Government Superannuation Fund Amendment Act 1985",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1985_63"
+      ],
+      "loaded": [
+        "act_public_1985_63"
+      ],
+      "dates": [
+        "1985-03-29"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1985_62"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Government Superannuation Fund Amendment Act (No 2) 1985"
+    },
+    {
+      "source": "act_public_1982_156",
+      "note": "DLM2112308",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1989 No 43"
+      ],
+      "title": "Regulations (Disallowance) Act 1989",
+      "href": "DLM195558",
+      "holders": [],
+      "numbered": [
+        "act_public_1989_43"
+      ],
+      "loaded": [],
+      "dates": [
+        "1989-12-19"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1989_143"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1988_99",
+      "note": "DLM132555",
+      "reason": "number alone",
+      "decision": "matched by number",
+      "bound": "act_public_1993_24",
+      "identifiers": [
+        "Act 1993 No 24"
+      ],
+      "title": "Health Amendment Act (No 2) 1993",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1993_24"
+      ],
+      "loaded": [
+        "act_public_1993_24"
+      ],
+      "dates": [
+        "1993-07-01"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "amending-leg",
+      "identifier_title": "Health Amendment Act 1993"
+    },
+    {
+      "source": "act_public_1989_157",
+      "note": "DLM202429",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1994 No 164"
+      ],
+      "title": "Income Tax Amendment Act 1994",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1994_164"
+      ],
+      "loaded": [],
+      "dates": [
+        "1995-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1994_76"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_1990_30",
+      "note": "DLM207589",
+      "reason": "shared no-holder mismatch",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1990 No 30"
+      ],
+      "title": "Government Superannuation Fund Amendment Act (No 2) 1990",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "act_public_1990_30"
+      ],
+      "loaded": [
+        "act_public_1990_30"
+      ],
+      "dates": [
+        "1990-08-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1990_77"
+      ],
+      "claude": "amending-leg",
+      "identifier_title": "Government Superannuation Fund Amendment Act 1990"
+    },
+    {
+      "source": "act_public_1991_142",
+      "note": "DLM2138519",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2007 No 35"
+      ],
+      "title": "Income Tax Act 2007",
+      "href": "DLM1523176",
+      "holders": [
+        "act_public_2007_97"
+      ],
+      "numbered": [
+        "act_public_2007_35"
+      ],
+      "loaded": [
+        "act_public_2007_35"
+      ],
+      "dates": [
+        "2008-04-01"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2007_97"
+      ],
+      "claude": "link",
+      "identifier_title": "Major Events Management Act 2007"
+    },
+    {
+      "source": "act_public_1992_122",
+      "note": "DLM3832003",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2011 No 22"
+      ],
+      "title": "Unit Titles Act 2010",
+      "href": "DLM1160866",
+      "holders": [
+        "act_public_2010_22"
+      ],
+      "numbered": [
+        "act_public_2011_22"
+      ],
+      "loaded": [
+        "act_public_2011_22"
+      ],
+      "dates": [
+        "2011-06-20"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2010_22"
+      ],
+      "claude": "link",
+      "identifier_title": "Financial Reporting Amendment Act 2011"
+    },
+    {
+      "source": "act_public_1992_122",
+      "note": "DLM3832006",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2011 No 22"
+      ],
+      "title": "Unit Titles Act 2010",
+      "href": "DLM1160866",
+      "holders": [
+        "act_public_2010_22"
+      ],
+      "numbered": [
+        "act_public_2011_22"
+      ],
+      "loaded": [
+        "act_public_2011_22"
+      ],
+      "dates": [
+        "2011-06-20"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2010_22"
+      ],
+      "claude": "link",
+      "identifier_title": "Financial Reporting Amendment Act 2011"
+    },
+    {
+      "source": "act_public_1994_165",
+      "note": "LMS976287",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2024 No 34"
+      ],
+      "title": "Charities Amendment Act 2023",
+      "href": "LMS757516",
+      "holders": [
+        "act_public_2023_34"
+      ],
+      "numbered": [
+        "act_public_2024_34"
+      ],
+      "loaded": [
+        "act_public_2024_34"
+      ],
+      "dates": [
+        "2024-07-05"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2023_34"
+      ],
+      "claude": "link",
+      "identifier_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+      "source": "act_public_1994_165",
+      "note": "LMS976651",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2024 No 34"
+      ],
+      "title": "Charities Amendment Act 2023",
+      "href": "LMS757517",
+      "holders": [
+        "act_public_2023_34"
+      ],
+      "numbered": [
+        "act_public_2024_34"
+      ],
+      "loaded": [
+        "act_public_2024_34"
+      ],
+      "dates": [
+        "2024-07-05"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2023_34"
+      ],
+      "claude": "link",
+      "identifier_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+      "source": "act_public_1994_165",
+      "note": "LMS976666",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2024 No 34"
+      ],
+      "title": "Charities Amendment Act 2023",
+      "href": "LMS757518",
+      "holders": [
+        "act_public_2023_34"
+      ],
+      "numbered": [
+        "act_public_2024_34"
+      ],
+      "loaded": [
+        "act_public_2024_34"
+      ],
+      "dates": [
+        "2024-07-05"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2023_34"
+      ],
+      "claude": "link",
+      "identifier_title": "Firearms Prohibition Orders Legislation Amendment Act 2024"
+    },
+    {
+      "source": "act_public_1994_166",
+      "note": "LMS1019911",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2025 No 11"
+      ],
+      "title": "Taxation (Annual Rates for 2023–24, Multinational Tax, and Remedial Matters) Act 2024",
+      "href": "LMS844393",
+      "holders": [
+        "act_public_2024_11"
+      ],
+      "numbered": [
+        "act_public_2025_11"
+      ],
+      "loaded": [
+        "act_public_2025_11"
+      ],
+      "dates": [
+        "2025-01-01"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2024_11"
+      ],
+      "claude": "link",
+      "identifier_title": "Regulatory Systems (Economic Development) Amendment Act 2025"
+    },
+    {
+      "source": "act_public_1996_59",
+      "note": "DLM393231",
+      "reason": "identifier outside corpus",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 1997 No 167"
+      ],
+      "title": "Taxation (Remedial Provisions) Act 1997",
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "1997-09-23"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_1997_74"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "act_public_2002_84",
+      "note": "LMS599197",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "LI 2021/247"
+      ],
+      "title": "Legislation (Repeals and Amendments) Act 2019",
+      "href": "LMS265638",
+      "holders": [
+        "act_public_2019_59"
+      ],
+      "numbered": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "dates": [
+        "2021-10-28"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2019_59"
+      ],
+      "claude": "link",
+      "identifier_title": "Legislation Act (Amendments to Legislation) Regulations 2021"
+    },
+    {
+      "source": "act_public_2002_84",
+      "note": "LMS599199",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "LI 2021/247"
+      ],
+      "title": "Legislation (Repeals and Amendments) Act 2019",
+      "href": "LMS265638",
+      "holders": [
+        "act_public_2019_59"
+      ],
+      "numbered": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "dates": [
+        "2021-10-28"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2019_59"
+      ],
+      "claude": "link",
+      "identifier_title": "Legislation Act (Amendments to Legislation) Regulations 2021"
+    },
+    {
+      "source": "act_public_2002_84",
+      "note": "LMS599201",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "LI 2021/247"
+      ],
+      "title": "Legislation (Repeals and Amendments) Act 2019",
+      "href": "LMS265638",
+      "holders": [
+        "act_public_2019_59"
+      ],
+      "numbered": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_2021_247"
+      ],
+      "dates": [
+        "2021-10-28"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2019_59"
+      ],
+      "claude": "link",
+      "identifier_title": "Legislation Act (Amendments to Legislation) Regulations 2021"
+    },
+    {
+      "source": "act_public_2006_69",
+      "note": "LMS1617830",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2026 No 72"
+      ],
+      "title": "Crimes Legislation (Stalking and Harassment) Amendment Act 2025",
+      "href": "LMS1015370",
+      "holders": [
+        "act_public_2025_72"
+      ],
+      "numbered": [
+        "act_public_2026_72"
+      ],
+      "loaded": [
+        "act_public_2026_72"
+      ],
+      "dates": [
+        "2026-05-26"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2025_72"
+      ],
+      "claude": "link",
+      "identifier_title": "Secondary Legislation Confirmation Act 2026"
+    },
+    {
+      "source": "act_public_2006_69",
+      "note": "LMS1617829",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2026 No 72"
+      ],
+      "title": "Crimes Legislation (Stalking and Harassment) Amendment Act 2025",
+      "href": "LMS1015370",
+      "holders": [
+        "act_public_2025_72"
+      ],
+      "numbered": [
+        "act_public_2026_72"
+      ],
+      "loaded": [
+        "act_public_2026_72"
+      ],
+      "dates": [
+        "2026-05-26"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2025_72"
+      ],
+      "claude": "link",
+      "identifier_title": "Secondary Legislation Confirmation Act 2026"
+    },
+    {
+      "source": "act_public_2006_69",
+      "note": "LMS140040",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2018 No 48"
+      ],
+      "title": "Family Violence (Amendments) Act 2018",
+      "href": "LMS113566",
+      "holders": [
+        "act_public_2018_47"
+      ],
+      "numbered": [
+        "act_public_2018_48"
+      ],
+      "loaded": [
+        "act_public_2018_48"
+      ],
+      "dates": [
+        "2018-12-03"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2018_47"
+      ],
+      "claude": "link",
+      "identifier_title": "Telecommunications (New Regulatory Framework) Amendment Act 2018"
+    },
+    {
+      "source": "act_public_2007_97",
+      "note": "DLM4985808",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2009 No 34"
+      ],
+      "title": "Taxation (Consequential Rate Alignment and Remedial Matters) Act 2009",
+      "href": "DLM2226641",
+      "holders": [
+        "act_public_2009_63"
+      ],
+      "numbered": [
+        "act_public_2009_34"
+      ],
+      "loaded": [
+        "act_public_2009_34"
+      ],
+      "dates": [
+        "2009-12-07"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2009_63"
+      ],
+      "claude": "link",
+      "identifier_title": "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009"
+    },
+    {
+      "source": "act_public_2011_27",
+      "note": "DLM4193703",
+      "reason": "no tagged name or link",
+      "decision": "missed",
+      "bound": null,
+      "identifiers": [
+        "SR 2011/302"
+      ],
+      "title": null,
+      "href": null,
+      "holders": [],
+      "numbered": [],
+      "loaded": [],
+      "dates": [
+        "2011-11-30"
+      ],
+      "assent_change": null,
+      "title_hits": [],
+      "claude": "nothing",
+      "identifier_title": "Telecommunications (Structural Separation—Approval of Asset Allocation Plan) Order 2011"
+    },
+    {
+      "source": "act_public_2011_62",
+      "note": "DLM7425106",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2007 No 14"
+      ],
+      "title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+      "href": "DLM7030642",
+      "holders": [
+        "act_public_2017_14"
+      ],
+      "numbered": [
+        "act_public_2007_14"
+      ],
+      "loaded": [
+        "act_public_2007_14"
+      ],
+      "dates": [
+        "2017-08-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2017_14"
+      ],
+      "claude": "link",
+      "identifier_title": "Justices of the Peace Amendment Act 2007"
+    },
+    {
+      "source": "act_public_2011_62",
+      "note": "DLM7425107",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2007 No 14"
+      ],
+      "title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+      "href": "DLM7030642",
+      "holders": [
+        "act_public_2017_14"
+      ],
+      "numbered": [
+        "act_public_2007_14"
+      ],
+      "loaded": [
+        "act_public_2007_14"
+      ],
+      "dates": [
+        "2017-08-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2017_14"
+      ],
+      "claude": "link",
+      "identifier_title": "Justices of the Peace Amendment Act 2007"
+    },
+    {
+      "source": "act_public_2011_62",
+      "note": "DLM7425108",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2007 No 14"
+      ],
+      "title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+      "href": "DLM7030642",
+      "holders": [
+        "act_public_2017_14"
+      ],
+      "numbered": [
+        "act_public_2007_14"
+      ],
+      "loaded": [
+        "act_public_2007_14"
+      ],
+      "dates": [
+        "2017-08-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2017_14"
+      ],
+      "claude": "link",
+      "identifier_title": "Justices of the Peace Amendment Act 2007"
+    },
+    {
+      "source": "act_public_2011_62",
+      "note": "DLM7425109",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2007 No 14"
+      ],
+      "title": "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017",
+      "href": "DLM7030642",
+      "holders": [
+        "act_public_2017_14"
+      ],
+      "numbered": [
+        "act_public_2007_14"
+      ],
+      "loaded": [
+        "act_public_2007_14"
+      ],
+      "dates": [
+        "2017-08-31"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2017_14"
+      ],
+      "claude": "link",
+      "identifier_title": "Justices of the Peace Amendment Act 2007"
+    },
+    {
+      "source": "act_public_2020_38",
+      "note": "LMS895618",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2020 No 45"
+      ],
+      "title": "Education and Training Amendment Act 2023",
+      "href": "LMS823959",
+      "holders": [
+        "act_public_2023_45"
+      ],
+      "numbered": [
+        "act_public_2020_45"
+      ],
+      "loaded": [
+        "act_public_2020_45"
+      ],
+      "dates": [
+        "2023-08-23"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2023_45"
+      ],
+      "claude": "link",
+      "identifier_title": "Equal Pay Amendment Act 2020"
+    },
+    {
+      "source": "act_public_2020_38",
+      "note": "LMS895617",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2020 No 45"
+      ],
+      "title": "Education and Training Amendment Act 2023",
+      "href": "LMS823959",
+      "holders": [
+        "act_public_2023_45"
+      ],
+      "numbered": [
+        "act_public_2020_45"
+      ],
+      "loaded": [
+        "act_public_2020_45"
+      ],
+      "dates": [
+        "2023-08-23"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2023_45"
+      ],
+      "claude": "link",
+      "identifier_title": "Equal Pay Amendment Act 2020"
+    },
+    {
+      "source": "act_public_2020_38",
+      "note": "LMS895259",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2020 No 45"
+      ],
+      "title": "Education and Training Amendment Act 2023",
+      "href": "LMS823959",
+      "holders": [
+        "act_public_2023_45"
+      ],
+      "numbered": [
+        "act_public_2020_45"
+      ],
+      "loaded": [
+        "act_public_2020_45"
+      ],
+      "dates": [
+        "2023-08-23"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "act_public_2023_45"
+      ],
+      "claude": "link",
+      "identifier_title": "Equal Pay Amendment Act 2020"
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1959_190",
+      "note": "DLM14102",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1974/249"
+      ],
+      "title": "The Queen's Police Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "dates": [
+        "1971-10-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1959_190"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1959_190",
+      "note": "DLM14105",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1974/249"
+      ],
+      "title": "The Queen's Police Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "dates": [
+        "1971-10-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1959_190"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1959_190",
+      "note": "DLM14107",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1974/249"
+      ],
+      "title": "The Queen's Police Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "dates": [
+        "1971-10-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1959_190"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1959_190",
+      "note": "DLM14109",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1974/249"
+      ],
+      "title": "The Queen's Police Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "dates": [
+        "1971-10-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1959_190"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1959_190",
+      "note": "DLM14111",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1974/249"
+      ],
+      "title": "The Queen's Police Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1974_249"
+      ],
+      "dates": [
+        "1971-10-08"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1959_190"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_1974_248",
+      "note": "DLM4154719",
+      "reason": "outside host provision histories",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SR 1978/42"
+      ],
+      "title": "The Queen's Gallantry Medal",
+      "href": null,
+      "holders": [],
+      "numbered": [
+        "secondary-legislation_pco-drafted_1978_42"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_1978_42"
+      ],
+      "dates": [
+        "1977-11-30"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_1974_248"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2002_179",
+      "note": "DLM5445003",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2013 No 81"
+      ],
+      "title": "Criminal Procedure Act 2011",
+      "href": "DLM3360714",
+      "holders": [
+        "act_public_2011_81"
+      ],
+      "numbered": [
+        "act_public_2013_81"
+      ],
+      "loaded": [
+        "act_public_2013_81"
+      ],
+      "dates": [
+        "2013-07-01"
+      ],
+      "assent_change": "identifier-mismatch",
+      "title_hits": [
+        "act_public_2011_81"
+      ],
+      "claude": "link",
+      "identifier_title": "Legal Services Amendment Act (No 2) 2013"
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2004_276",
+      "note": "LMS858948",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SL 2023/83"
+      ],
+      "title": "Gambling (Harm Prevention and Minimisation) Amendment Regulations 2023",
+      "href": "LMS839232",
+      "holders": [
+        "secondary-legislation_pco-drafted_2023_82"
+      ],
+      "numbered": [
+        "secondary-legislation_pco-drafted_2023_83"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_2023_83"
+      ],
+      "dates": [
+        "2023-06-15"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2023_82"
+      ],
+      "claude": "link",
+      "identifier_title": "Gambling (Infringement Notices) Amendment Regulations 2023"
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2004_276",
+      "note": "LMS858978",
+      "reason": "with holder",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "SL 2023/83"
+      ],
+      "title": "Gambling (Harm Prevention and Minimisation) Amendment Regulations 2023",
+      "href": "LMS839233",
+      "holders": [
+        "secondary-legislation_pco-drafted_2023_82"
+      ],
+      "numbered": [
+        "secondary-legislation_pco-drafted_2023_83"
+      ],
+      "loaded": [
+        "secondary-legislation_pco-drafted_2023_83"
+      ],
+      "dates": [
+        "2023-06-15"
+      ],
+      "assent_change": null,
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2023_82"
+      ],
+      "claude": "link",
+      "identifier_title": "Gambling (Infringement Notices) Amendment Regulations 2023"
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2016_44",
+      "note": "DLM7214916",
+      "reason": "format variant",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2017 No 29"
+      ],
+      "title": "Health Entitlement Cards Amendment Regulations 2017",
+      "href": "DLM7117609",
+      "holders": [],
+      "numbered": [
+        "act_public_2017_29"
+      ],
+      "loaded": [
+        "act_public_2017_29"
+      ],
+      "dates": [
+        "2017-04-01"
+      ],
+      "assent_change": "not compared (no row)",
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2017_29"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2016_44",
+      "note": "DLM7214917",
+      "reason": "format variant",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2017 No 29"
+      ],
+      "title": "Health Entitlement Cards Amendment Regulations 2017",
+      "href": "DLM7117609",
+      "holders": [],
+      "numbered": [
+        "act_public_2017_29"
+      ],
+      "loaded": [
+        "act_public_2017_29"
+      ],
+      "dates": [
+        "2017-04-01"
+      ],
+      "assent_change": "not compared (no row)",
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2017_29"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2016_44",
+      "note": "DLM7214918",
+      "reason": "format variant",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2017 No 29"
+      ],
+      "title": "Health Entitlement Cards Amendment Regulations 2017",
+      "href": "DLM7117609",
+      "holders": [],
+      "numbered": [
+        "act_public_2017_29"
+      ],
+      "loaded": [
+        "act_public_2017_29"
+      ],
+      "dates": [
+        "2017-04-01"
+      ],
+      "assent_change": "not compared (no row)",
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2017_29"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2016_44",
+      "note": "DLM7214919",
+      "reason": "format variant",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2017 No 29"
+      ],
+      "title": "Health Entitlement Cards Amendment Regulations 2017",
+      "href": "DLM7117609",
+      "holders": [],
+      "numbered": [
+        "act_public_2017_29"
+      ],
+      "loaded": [
+        "act_public_2017_29"
+      ],
+      "dates": [
+        "2017-04-01"
+      ],
+      "assent_change": "not compared (no row)",
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2017_29"
+      ],
+      "claude": null,
+      "identifier_title": null
+    },
+    {
+      "source": "secondary-legislation_pco-drafted_2016_44",
+      "note": "DLM7214920",
+      "reason": "format variant",
+      "decision": "conflict",
+      "bound": null,
+      "identifiers": [
+        "Act 2017 No 29"
+      ],
+      "title": "Health Entitlement Cards Amendment Regulations 2017",
+      "href": "DLM7117609",
+      "holders": [],
+      "numbered": [
+        "act_public_2017_29"
+      ],
+      "loaded": [
+        "act_public_2017_29"
+      ],
+      "dates": [
+        "2017-04-01"
+      ],
+      "assent_change": "not compared (no row)",
+      "title_hits": [
+        "secondary-legislation_pco-drafted_2017_29"
+      ],
+      "claude": null,
+      "identifier_title": null
+    }
+  ]
+}

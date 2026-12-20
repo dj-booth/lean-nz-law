@@ -1,0 +1,540 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "trees": {
+    "79fb26acd2c19f167481a48dbd0c8081f7b1b65d": "58ace3c6918706643f55725667f836efb0223c31",
+    "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc": "f79f3a474fb2df3a70e1bb436177438e71ccb9e4",
+    "c88297e368cb59fdbe1163e39516fa561d18e1b0": "778b2abad4de9ec73132a544b6e62b026b595848"
+  },
+  "revision": "79fb26acd2c19f167481a48dbd0c8081f7b1b65d",
+  "pilot": {
+    "declarations": 597,
+    "sha256": "ce1da96ccc21f94ca6ade1beffffdbbffcb719f4155f98e176053e737d7a475e",
+    "references": {
+      "IntRef": 29645,
+      "ExtRef": 2085
+    },
+    "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+    "theorems": 386,
+    "decide_kernel": 336,
+    "previous": {
+      "declarations": 593,
+      "sha256": "532e2e3fe50f832b4a61584a2eb9daa6d793e3556e6905b5d5d318dec504e1dc",
+      "references": {
+        "IntRef": 29645,
+        "ExtRef": 1452
+      },
+      "data_sha256": "02679894ae91b01ed09173eae388c5ee271a2c97ee0938b7d38052d7d1ca157c",
+      "theorems": 384,
+      "decide_kernel": 334
+    },
+    "added_theorems": [
+      "lms1520773_e1_agrees",
+      "lms170674_e1_agrees"
+    ]
+  },
+  "platform": "darwin",
+  "unsplit": "1edf99b8adfb4b26e0f6aa9a7b4719a7f0c3a3fc",
+  "split_done": true,
+  "ita_check_modules": 5,
+  "ita_equivalent": true,
+  "ita": {
+    "declarations": 136,
+    "sha256": "a1995cc10c34d700896e5f4dc05774ac797748f38967f72c0c62ff304ac8be62",
+    "references": {
+      "IntRef": 10786,
+      "ExtRef": 168
+    }
+  },
+  "guard_bytes": 6442450944,
+  "target_bytes": 4294967296,
+  "measurement": "time -l with wait4 (sysctl denied)",
+  "basic": {
+    "file": "NzLaw/Basic.lean",
+    "rc": 0,
+    "peak_rss_bytes": 349585408
+  },
+  "acts": {
+    "Dlm327381": {
+      "id": "DLM327381",
+      "title": "Crimes Act 1961",
+      "data": {
+        "file": "Gen/Data/Dlm327381.lean",
+        "rc": 0,
+        "peak_rss_bytes": 366084096
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm327381.lean",
+          "rc": 0,
+          "peak_rss_bytes": 635666432
+        }
+      ],
+      "peak_rss_bytes": 635666432,
+      "rc": 0
+    },
+    "Dlm435367": {
+      "id": "DLM435367",
+      "title": "Treaty of Waitangi Act 1975",
+      "data": {
+        "file": "Gen/Data/Dlm435367.lean",
+        "rc": 0,
+        "peak_rss_bytes": 303579136
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm435367.lean",
+          "rc": 0,
+          "peak_rss_bytes": 401080320
+        }
+      ],
+      "peak_rss_bytes": 401080320,
+      "rc": 0
+    },
+    "Dlm64784": {
+      "id": "DLM64784",
+      "title": "Official Information Act 1982",
+      "data": {
+        "file": "Gen/Data/Dlm64784.lean",
+        "rc": 0,
+        "peak_rss_bytes": 306561024
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm64784.lean",
+          "rc": 0,
+          "peak_rss_bytes": 409059328
+        }
+      ],
+      "peak_rss_bytes": 409059328,
+      "rc": 0
+    },
+    "Dlm94203": {
+      "id": "DLM94203",
+      "title": "Constitution Act 1986",
+      "data": {
+        "file": "Gen/Data/Dlm94203.lean",
+        "rc": 0,
+        "peak_rss_bytes": 302514176
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm94203.lean",
+          "rc": 0,
+          "peak_rss_bytes": 323567616
+        }
+      ],
+      "peak_rss_bytes": 323567616,
+      "rc": 0
+    },
+    "Dlm160808": {
+      "id": "DLM160808",
+      "title": "Public Finance Act 1989",
+      "data": {
+        "file": "Gen/Data/Dlm160808.lean",
+        "rc": 0,
+        "peak_rss_bytes": 335872000
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm160808.lean",
+          "rc": 0,
+          "peak_rss_bytes": 627343360
+        }
+      ],
+      "peak_rss_bytes": 627343360,
+      "rc": 0
+    },
+    "Dlm224791": {
+      "id": "DLM224791",
+      "title": "New Zealand Bill of Rights Act 1990",
+      "data": {
+        "file": "Gen/Data/Dlm224791.lean",
+        "rc": 0,
+        "peak_rss_bytes": 299974656
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm224791.lean",
+          "rc": 0,
+          "peak_rss_bytes": 309641216
+        }
+      ],
+      "peak_rss_bytes": 309641216,
+      "rc": 0
+    },
+    "Dlm230264": {
+      "id": "DLM230264",
+      "title": "Resource Management Act 1991",
+      "data": {
+        "file": "Gen/Data/Dlm230264.lean",
+        "rc": 0,
+        "peak_rss_bytes": 451182592
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm230264/Part0.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1265909760
+        },
+        {
+          "file": "Gen/Check/Dlm230264/Part1.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1194344448
+        },
+        {
+          "file": "Gen/Check/Dlm230264.lean",
+          "rc": 0,
+          "peak_rss_bytes": 709804032
+        }
+      ],
+      "peak_rss_bytes": 1265909760,
+      "rc": 0
+    },
+    "Dlm319569": {
+      "id": "DLM319569",
+      "title": "Companies Act 1993",
+      "data": {
+        "file": "Gen/Data/Dlm319569.lean",
+        "rc": 0,
+        "peak_rss_bytes": 387055616
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm319569.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1272135680
+        }
+      ],
+      "peak_rss_bytes": 1272135680,
+      "rc": 0
+    },
+    "Dlm289881": {
+      "id": "DLM289881",
+      "title": "Te Ture Whenua Maori Act 1993",
+      "data": {
+        "file": "Gen/Data/Dlm289881.lean",
+        "rc": 0,
+        "peak_rss_bytes": 350502912
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm289881.lean",
+          "rc": 0,
+          "peak_rss_bytes": 744079360
+        }
+      ],
+      "peak_rss_bytes": 744079360,
+      "rc": 0
+    },
+    "Dlm307518": {
+      "id": "DLM307518",
+      "title": "Electoral Act 1993",
+      "data": {
+        "file": "Gen/Data/Dlm307518.lean",
+        "rc": 0,
+        "peak_rss_bytes": 373047296
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm307518.lean",
+          "rc": 0,
+          "peak_rss_bytes": 993067008
+        }
+      ],
+      "peak_rss_bytes": 993067008,
+      "rc": 0
+    },
+    "Dlm58316": {
+      "id": "DLM58316",
+      "title": "Employment Relations Act 2000",
+      "data": {
+        "file": "Gen/Data/Dlm58316.lean",
+        "rc": 0,
+        "peak_rss_bytes": 371654656
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm58316.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1326252032
+        }
+      ],
+      "peak_rss_bytes": 1326252032,
+      "rc": 0
+    },
+    "Dlm170872": {
+      "id": "DLM170872",
+      "title": "Local Government Act 2002",
+      "data": {
+        "file": "Gen/Data/Dlm170872.lean",
+        "rc": 0,
+        "peak_rss_bytes": 436109312
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm170872.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1141014528
+        }
+      ],
+      "peak_rss_bytes": 1141014528,
+      "rc": 0
+    },
+    "Dlm968961": {
+      "id": "DLM968961",
+      "title": "Property Law Act 2007",
+      "data": {
+        "file": "Gen/Data/Dlm968961.lean",
+        "rc": 0,
+        "peak_rss_bytes": 351928320
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm968961.lean",
+          "rc": 0,
+          "peak_rss_bytes": 873349120
+        }
+      ],
+      "peak_rss_bytes": 873349120,
+      "rc": 0
+    },
+    "Dlm1512300": {
+      "id": "DLM1512300",
+      "title": "Income Tax Act 2007",
+      "data": {
+        "file": "Gen/Data/Dlm1512300.lean",
+        "rc": 0,
+        "peak_rss_bytes": 739409920
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm1512300/Part0.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1448443904
+        },
+        {
+          "file": "Gen/Check/Dlm1512300/Part1.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1320845312
+        },
+        {
+          "file": "Gen/Check/Dlm1512300/Part2.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1371815936
+        },
+        {
+          "file": "Gen/Check/Dlm1512300/Part3.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1389035520
+        },
+        {
+          "file": "Gen/Check/Dlm1512300.lean",
+          "rc": 0,
+          "peak_rss_bytes": 993820672
+        }
+      ],
+      "peak_rss_bytes": 1448443904,
+      "rc": 0
+    },
+    "Dlm6183600": {
+      "id": "DLM6183600",
+      "title": "Te Urewera Act 2014",
+      "data": {
+        "file": "Gen/Data/Dlm6183600.lean",
+        "rc": 0,
+        "peak_rss_bytes": 326385664
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm6183600.lean",
+          "rc": 0,
+          "peak_rss_bytes": 672808960
+        }
+      ],
+      "peak_rss_bytes": 672808960,
+      "rc": 0
+    },
+    "Dlm5976602": {
+      "id": "DLM5976602",
+      "title": "Health and Safety at Work Act 2015",
+      "data": {
+        "file": "Gen/Data/Dlm5976602.lean",
+        "rc": 0,
+        "peak_rss_bytes": 340148224
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm5976602.lean",
+          "rc": 0,
+          "peak_rss_bytes": 674414592
+        }
+      ],
+      "peak_rss_bytes": 674414592,
+      "rc": 0
+    },
+    "Dlm6174502": {
+      "id": "DLM6174502",
+      "title": "Te Ture mō Te Reo Māori 2016",
+      "data": {
+        "file": "Gen/Data/Dlm6174502.lean",
+        "rc": 0,
+        "peak_rss_bytes": 325468160
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm6174502.lean",
+          "rc": 0,
+          "peak_rss_bytes": 548569088
+        }
+      ],
+      "peak_rss_bytes": 548569088,
+      "rc": 0
+    },
+    "Dlm6731002": {
+      "id": "DLM6731002",
+      "title": "Land Transfer Act 2017",
+      "data": {
+        "file": "Gen/Data/Dlm6731002.lean",
+        "rc": 0,
+        "peak_rss_bytes": 340606976
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm6731002.lean",
+          "rc": 0,
+          "peak_rss_bytes": 672595968
+        }
+      ],
+      "peak_rss_bytes": 672595968,
+      "rc": 0
+    },
+    "Dlm6844000": {
+      "id": "DLM6844000",
+      "title": "Contract and Commercial Law Act 2017",
+      "data": {
+        "file": "Gen/Data/Dlm6844000.lean",
+        "rc": 0,
+        "peak_rss_bytes": 353976320
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm6844000.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1034256384
+        }
+      ],
+      "peak_rss_bytes": 1034256384,
+      "rc": 0
+    },
+    "Dlm6830821": {
+      "id": "DLM6830821",
+      "title": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+      "data": {
+        "file": "Gen/Data/Dlm6830821.lean",
+        "rc": 0,
+        "peak_rss_bytes": 325877760
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm6830821.lean",
+          "rc": 0,
+          "peak_rss_bytes": 563937280
+        }
+      ],
+      "peak_rss_bytes": 563937280,
+      "rc": 0
+    },
+    "Dlm7298104": {
+      "id": "DLM7298104",
+      "title": "Legislation Act 2019",
+      "data": {
+        "file": "Gen/Data/Dlm7298104.lean",
+        "rc": 0,
+        "peak_rss_bytes": 327450624
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Dlm7298104.lean",
+          "rc": 0,
+          "peak_rss_bytes": 595755008
+        }
+      ],
+      "peak_rss_bytes": 595755008,
+      "rc": 0
+    },
+    "Lms23193": {
+      "id": "LMS23193",
+      "title": "Privacy Act 2020",
+      "data": {
+        "file": "Gen/Data/Lms23193.lean",
+        "rc": 0,
+        "peak_rss_bytes": 333611008
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Lms23193.lean",
+          "rc": 0,
+          "peak_rss_bytes": 664141824
+        }
+      ],
+      "peak_rss_bytes": 664141824,
+      "rc": 0
+    },
+    "Lms170674": {
+      "id": "LMS170674",
+      "title": "Education and Training Act 2020",
+      "data": {
+        "file": "Gen/Data/Lms170674.lean",
+        "rc": 0,
+        "peak_rss_bytes": 449839104
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Lms170674.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1571717120
+        }
+      ],
+      "peak_rss_bytes": 1571717120,
+      "rc": 0
+    },
+    "Lms1035805": {
+      "id": "LMS1035805",
+      "title": "Planning Act 2026",
+      "data": {
+        "file": "Gen/Data/Lms1035805.lean",
+        "rc": 0,
+        "peak_rss_bytes": 399900672
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Lms1035805.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1425162240
+        }
+      ],
+      "peak_rss_bytes": 1425162240,
+      "rc": 0
+    },
+    "Lms1520773": {
+      "id": "LMS1520773",
+      "title": "Natural Environment Act 2026",
+      "data": {
+        "file": "Gen/Data/Lms1520773.lean",
+        "rc": 0,
+        "peak_rss_bytes": 367509504
+      },
+      "checks": [
+        {
+          "file": "Gen/Check/Lms1520773.lean",
+          "rc": 0,
+          "peak_rss_bytes": 1114996736
+        }
+      ],
+      "peak_rss_bytes": 1114996736,
+      "rc": 0
+    }
+  },
+  "successful": 25,
+  "over_target": []
+}

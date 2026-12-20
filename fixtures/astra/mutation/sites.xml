@@ -1,0 +1,19 @@
+<act id="DLM1"><cover><title>Test Act</title></cover>
+  <body>
+    <prov id="DLM2"><label>1</label>
+      <subprov><label>1</label><para>
+        <text><intref id="DLM3" href="DLM4">section 2</intref></text>
+        <label-para><label>a</label></label-para>
+        <label-para><label>b</label></label-para>
+      </para></subprov>
+      <history><history-note id="DLM5"/></history>
+    </prov>
+    <prov id="DLM4"><label>2</label><para>
+      <def-term id="DLM6">sample</def-term>
+      <intref id="DLM7" href="DLM2">section 1</intref>
+      <extref id="DLM8" href="DLM100">section 10</extref>
+    </para></prov>
+    <table><entry><intref href="DLM4">section 2</intref></entry></table>
+    <amend><prov id="DLM9"><label>9</label></prov></amend>
+  </body>
+</act>

@@ -1,0 +1,670 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Excerpt of the Crimes Act 1961 (1961 No 43), PCO XML version as at 23 September 2026, pruned for a regression test: whole elements were removed (the sections that section 1 and Schedule 1AA cite keep only their label and heading), nothing was edited. New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version. -->
+<act id="DLM327381" xml:lang="en-NZ" year.imprint="2026" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" date.first.valid="2007-09-18" year="1961">
+ <cover id="DLM327382">
+  <title>Crimes Act 1961</title>
+ </cover>
+ <front id="DLM327383">
+  <long-title id="DLM327384" toc="yes">
+   <para>
+    <text>An Act to consolidate and amend the Crimes Act 1908 and certain other enactments of the <insertwords>Parliament of New Zealand</insertwords> relating to crimes and other offences</text>
+   </para>
+   <notes>
+    <history>
+     <history-note id="DLM2046000">
+      <amended-provision>Title</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>1 January 1987</amendment-date>, pursuant to <amending-provision href="DLM94263" id="DLM2046003">section 29(2)</amending-provision> of the <amending-leg>Constitution Act 1986</amending-leg> (1986 No 114).</history-note>
+    </history>
+   </notes>
+  </long-title>
+ </front>
+ <body id="DLM327385" prov-type="section">
+  <prov id="DLM327386" toc="yes">
+   <label denominator="yes">1</label>
+   <heading>Short Title, commencement, etc</heading>
+   <prov.body>
+    <subprov>
+     <label denominator="yes">1</label>
+     <para>
+      <text>This Act may be cited as the Crimes Act 1961.</text>
+     </para>
+    </subprov>
+    <subprov>
+     <label denominator="yes">2</label>
+     <para>
+      <text>This Act shall come into force on 1 January 1962.</text>
+     </para>
+    </subprov>
+    <subprov>
+     <label denominator="yes">3</label>
+     <para>
+      <text>This Act is divided into Parts, as follows:</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328021" id="DLM821362">Part 1</intref>
+       </citation>—Jurisdiction (<citation jurisdiction="nz">
+        <intref href="DLM328022" id="DLM821363">sections 5 to 12</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328056" id="DLM821364">Part 2</intref>
+       </citation>—Punishments (<citation jurisdiction="nz">
+        <intref href="DLM328057" id="DLM821365">sections 13 to 19</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328213" id="DLM821366">Part 3</intref>
+       </citation>—Matters of justification or excuse (<citation jurisdiction="nz">
+        <intref href="DLM328214" id="DLM821367">sections 20 to 65</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328505" id="DLM2046004">Part 4</intref>
+       </citation>—Parties to the commission of offences (<citation jurisdiction="nz">
+        <intref href="DLM328506" id="DLM2046005">sections 66 to 72</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328518" id="DLM821370">Part 5</intref>
+       </citation>—Crimes against public order (<citation jurisdiction="nz">
+        <intref href="DLM328520" id="DLM821371">sections 73 to <insertwords>98F</insertwords>
+        </intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM328728" id="DLM821372">Part 6</intref>
+       </citation>—Crimes affecting the administration of law and justice (<citation jurisdiction="nz">
+        <intref href="DLM328730" id="DLM821373">sections 99 to 122</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM329034" id="DLM821374">Part 7</intref>
+       </citation>—<insertwords>Crimes against morality and decency, sexual crimes, and crimes against public welfare (<citation jurisdiction="nz">
+         <intref href="DLM329038" id="LMS170504">sections 124 to 150</intref>
+        </citation>)</insertwords>
+      </text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM329288" id="DLM821376">Part 8</intref>
+       </citation>—Crimes against the person (<citation jurisdiction="nz">
+        <intref href="DLM329290" id="DLM821377">sections <insertwords>150A</insertwords> to <insertwords>210A</insertwords>
+        </intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM329788" id="DLM821378">Part 9</intref>
+       </citation>—Crimes against reputation (<citation jurisdiction="nz">
+        <intref href="DLM329790" id="DLM821379">sections 211 to 216</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM329802" id="DLM821380">Part 9A</intref>
+       </citation>—Crimes against personal privacy (<citation jurisdiction="nz">
+        <intref href="DLM329804" id="DLM821381">sections 216A to <insertwords>216N</insertwords>
+        </intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM329883" id="DLM821382">Part 10</intref>
+       </citation>—Crimes against rights of property (<citation jurisdiction="nz">
+        <intref href="DLM329886" id="DLM821383">sections 217 to 305</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM330784" id="DLM821384">Part 11</intref>
+       </citation>—Threatening, conspiring, and attempting to commit offences (<citation jurisdiction="nz">
+        <intref href="DLM330785" id="DLM821385">sections 306 to 312</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM331214" id="DLM821388">Part 12</intref>
+       </citation>—Procedure (<citation jurisdiction="nz">
+        <intref href="DLM331215" id="DLM821389">sections 313 to <insertwords>378F</insertwords>
+        </intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM331790" id="DLM821390">Part 13</intref>
+       </citation>—Appeals (<citation jurisdiction="nz">
+        <intref href="DLM331791" id="DLM821391">sections 379 to 399</intref>
+       </citation>)</text>
+     </para>
+     <para>
+      <text>
+       <citation jurisdiction="nz">
+        <intref href="DLM332164" id="DLM821392">Part 14</intref>
+       </citation>—Miscellaneous provisions (<citation jurisdiction="nz">
+        <intref href="DLM332165" id="DLM821393">sections 400 to <insertwords>415</insertwords>
+        </intref>
+       </citation>)</text>
+     </para>
+    </subprov>
+   </prov.body>
+   <notes>
+    <history>
+     <history-note id="LMS170500">
+      <amended-provision>Section 1(3)</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>12 March 2019</amendment-date>, by <amending-provision href="LMS22756" id="LMS170503">section 13</amending-provision> of the <amending-leg>Crimes Amendment Act 2019</amending-leg> (2019 No 4).</history-note>
+     <history-note id="DLM4430263">
+      <amended-provision>Section 1(3)</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>18 April 2012</amendment-date>, by <amending-provision href="DLM2137120" id="DLM4430414">section 325(2)</amending-provision> of the <amending-leg>Search and Surveillance Act 2012</amending-leg> (2012 No 24).</history-note>
+     <history-note id="DLM4322302">
+      <amended-provision>Section 1(3)</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>25 February 2012</amendment-date>, by <amending-provision href="DLM4014007" id="DLM4322305">section 4</amending-provision> of the <amending-leg>Crimes Amendment Act 2012</amending-leg> (2012 No 8).</history-note>
+     <history-note id="DLM4322304">
+      <amended-provision>Section 1(3)</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>6 August 1979</amendment-date>, by section 5 of the <amending-leg>Crimes Amendment Act 1979</amending-leg> (1979 No 5).</history-note>
+    </history>
+   </notes>
+  </prov>
+  <prov id="DLM327394" toc="yes">
+   <label denominator="yes">2</label>
+   <heading>Interpretation</heading>
+   <prov.body>
+    <subprov>
+     <label denominator="yes">1</label>
+     <para>
+      <text>In this Act, unless the context otherwise requires,—</text>
+      <def-para id="DLM327395">
+       <para>
+        <text>
+         <def-term id="DLM327396">aerodrome</def-term> has the same meaning as in the <insertwords>
+          <citation jurisdiction="nz">
+           <leg-title href="LMS49344" id="LMS1431846">Civil Aviation Act 2023</leg-title>
+          </citation>
+         </insertwords>
+        </text>
+       </para>
+      </def-para>
+      <def-para id="DLM327398">
+       <para>
+        <text>
+         <def-term id="DLM327399">aircraft</def-term> has the same meaning as in the <insertwords>
+          <citation jurisdiction="nz">
+           <leg-title href="LMS49344" id="LMS1431847">Civil Aviation Act 2023</leg-title>
+          </citation>
+         </insertwords>; and includes any aircraft for the time being used as an aircraft of any of the armed forces of any country other than New Zealand</text>
+       </para>
+      </def-para>
+      <def-para id="DLM327801">
+       <para>
+        <text>
+         <def-term id="DLM327802">assault</def-term> means the act of intentionally applying or attempting to apply force to the person of another, directly or indirectly, or threatening by any act or gesture to apply such force to the person of another, if the person making the threat has, or causes the other to believe on reasonable grounds that he <insertwords>or she</insertwords> has, present ability to effect his <insertwords>or her</insertwords> purpose; and <def-term id="DLM327803">to assault</def-term> has a corresponding meaning</text>
+       </para>
+      </def-para>
+     </para>
+    </subprov>
+    <subprov>
+     <label denominator="yes">1A</label>
+     <para>
+      <text>For the purposes of paragraph (a) of the definition in subsection (1) of sexual connection, introduction to the slightest degree is enough to effect a connection.</text>
+     </para>
+    </subprov>
+    <subprov>
+     <label denominator="yes">1B</label>
+     <para>
+      <text>For the purposes of this Act, one person does an indecent act on another person whether he or she—</text>
+      <label-para>
+       <label denominator="yes">a</label>
+       <para>
+        <text>does an indecent act with or on the other person; or</text>
+       </para>
+      </label-para>
+      <label-para>
+       <label denominator="yes">b</label>
+       <para>
+        <text>induces or permits the other person to do an indecent act with or on him or her.</text>
+       </para>
+      </label-para>
+     </para>
+    </subprov>
+    <subprov deletion-status="repealed">
+     <label denominator="yes">2</label>
+     <para>
+      <text />
+     </para>
+    </subprov>
+   </prov.body>
+   <cf>
+    <citation jurisdiction="nz">1908 No 32 ss 2, 4A(1), 207, 237</citation>; <citation jurisdiction="nz">1948 No 77 <extref href="DLM255056" id="DLM821767">s 8</extref>
+    </citation>; <citation jurisdiction="nz">1950 No 83 s 2</citation>; <citation jurisdiction="nz">1953 No 120 s 2(1)</citation>; <citation jurisdiction="nz">1954 No 29 s 2</citation>
+   </cf>
+   <notes>
+    <history>
+     <history-note id="LMS1431833">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">aerodrome</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>5 April 2025</amendment-date>, by <amending-provision href="LMS50163" id="LMS1431849">section 486</amending-provision> of the <amending-leg>Civil Aviation Act 2023</amending-leg> (2023 No 10).</history-note>
+     <history-note id="LMS1431834">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">aircraft</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>5 April 2025</amendment-date>, by <amending-provision href="LMS50163" id="LMS1431850">section 486</amending-provision> of the <amending-leg>Civil Aviation Act 2023</amending-leg> (2023 No 10).</history-note>
+     <history-note id="DLM327806">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">claim of right</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>1 October 2003</amendment-date>, by <amending-provision href="DLM199774" id="DLM821700">section 4(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2003</amending-leg> (2003 No 39).</history-note>
+     <history-note id="DLM4360847">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">claim of right</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>19 March 2012</amendment-date>, by <amending-provision href="DLM3650013" id="DLM4360862">section 4(2)</amending-provision> of the <amending-leg>Crimes Amendment Act (No 3) 2011</amending-leg> (2011 No 79).</history-note>
+     <history-note id="DLM327809">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">colour of right</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 October 2003</amendment-date>, by <amending-provision href="DLM199774" id="DLM821701">section 4(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2003</amending-leg> (2003 No 39).</history-note>
+     <history-note id="DLM1674447">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">constable</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>1 October 2008</amendment-date>, by <amending-provision href="DLM1102383" id="DLM1674453">section 130(1)</amending-provision> of the <amending-leg>Policing Act 2008</amending-leg> (2008 No 72).</history-note>
+     <history-note id="DLM5347920">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">crime</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348201">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+     <history-note id="DLM6650975">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">crime involving dishonesty</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>7 November 2015</amendment-date>, by <amending-provision href="DLM6602004" id="DLM6650909">section 4</amending-provision> of the <amending-leg>Crimes Amendment Act 2015</amending-leg> (2015 No 95).</history-note>
+     <history-note id="LMS1031973">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">crime involving dishonesty</emphasis> paragraph (b): <amending-operation>amended</amending-operation>, on <amendment-date>14 March 2025</amendment-date>, by <amending-provision href="LMS969146" id="LMS1031985">section 4</amending-provision> of the <amending-leg>Crimes (Theft by Employer) Amendment Act 2025</amending-leg> (2025 No 8).</history-note>
+     <history-note id="DLM5347921">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">depositions</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348202">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+     <history-note id="LMS1684997">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">firearm</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>23 September 2026</amendment-date>, by <amending-provision href="LMS1534153" id="LMS1684999">section 394</amending-provision> of the <amending-leg>Arms Act 2026</amending-leg> (2026 No 47).</history-note>
+     <history-note id="LMS1655183">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">first responder</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>8 August 2026</amendment-date>, by <amending-provision href="LMS1455563" id="LMS1655247">section 23</amending-provision> of the <amending-leg>Crimes Amendment Act 2026</amending-leg> (2026 No 50).</history-note>
+     <history-note id="DLM327834">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">for a material benefit</emphasis>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM821710">section 3(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="LMS1655209">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">front-line corrections worker</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>8 August 2026</amendment-date>, by <amending-provision href="LMS1455563" id="LMS1655248">section 23</amending-provision> of the <amending-leg>Crimes Amendment Act 2026</amending-leg> (2026 No 50).</history-note>
+     <history-note id="DLM327839">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">genitalia</emphasis>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM821713">section 3(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="DLM7154217">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Judge</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>1 March 2017</amendment-date>, by <amending-provision href="DLM6942680" id="DLM7154209">section 261</amending-provision> of the <amending-leg>District Court Act 2016</amending-leg> (2016 No 49).</history-note>
+     <history-note id="DLM5347922">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">is liable</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348203">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+     <history-note id="DLM327852">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">medical practitioner</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>18 September 2004</amendment-date>, by <amending-provision href="DLM205009" id="DLM821721">section 175(1)</amending-provision> of the <amending-leg>Health Practitioners Competence Assurance Act 2003</amending-leg> (2003 No 48).</history-note>
+     <history-note id="DLM327855">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">New Zealand</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>1 January 1966</amendment-date>, by section 11 of the <amending-leg>Territorial Sea and Fishing Zone Act 1965</amending-leg> (1965 No 11).</history-note>
+     <history-note id="DLM327857">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">New Zealand</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 August 1996</amendment-date>, pursuant to section 5(4) of the <amending-leg>Territorial Sea and Exclusive Economic Zone Amendment Act 1996</amending-leg> (1996 No 74).</history-note>
+     <history-note id="DLM327856">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">New Zealand</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 October 1977</amendment-date>, by <amending-provision href="DLM442752" id="DLM821725">section 33(1)</amending-provision> of the <amending-leg>Territorial Sea, Contiguous Zone, and Exclusive Economic Zone Act 1977</amending-leg> (1977 No 28).</history-note>
+     <history-note id="LMS1431835">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">New Zealand aircraft</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>5 April 2025</amendment-date>, by <amending-provision href="LMS50163" id="LMS1431851">section 486</amending-provision> of the <amending-leg>Civil Aviation Act 2023</amending-leg> (2023 No 10).</history-note>
+     <history-note id="DLM327870">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">obtain a material benefit</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>18 June 2002</amendment-date>, by <amending-provision href="DLM145425" id="DLM821727">section 3</amending-provision> of the <amending-leg>Crimes Amendment Act 2002</amending-leg> (2002 No 20).</history-note>
+     <history-note id="DLM5347924">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">offence</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348205">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+     <history-note id="DLM327875">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">penis</emphasis>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM821728">section 3(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="LMS1655210">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">person under the control or supervision of Corrections</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>8 August 2026</amendment-date>, by <amending-provision href="LMS1455563" id="LMS1655249">section 23</amending-provision> of the <amending-leg>Crimes Amendment Act 2026</amending-leg> (2026 No 50).</history-note>
+     <history-note id="DLM327881">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">prison manager</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>1 June 2005</amendment-date>, by <amending-provision href="DLM297136" id="DLM821731">section 206</amending-provision> of the <amending-leg>Corrections Act 2004</amending-leg> (2004 No 50).</history-note>
+     <history-note id="DLM327884">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">property</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 October 2003</amendment-date>, by <amending-provision href="DLM199774" id="DLM821734">section 4(3)</amending-provision> of the <amending-leg>Crimes Amendment Act 2003</amending-leg> (2003 No 39).</history-note>
+     <history-note id="DLM327887">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">prosecutor</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>1 March 1996</amendment-date>, by <amending-provision href="DLM371232" id="DLM821735">section 2(1)</amending-provision> of the <amending-leg>Crimes Amendment Act (No 2) 1995</amending-leg> (1995 No 68).</history-note>
+     <history-note id="DLM327893">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Registrar</emphasis>: <amending-operation>replaced</amending-operation>, on <amendment-date>1 March 1996</amendment-date>, by <amending-provision href="DLM371232" id="DLM821739">section 2(2)</amending-provision> of the <amending-leg>Crimes Amendment Act (No 2) 1995</amending-leg> (1995 No 68).</history-note>
+     <history-note id="DLM7154218">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Registrar</emphasis> paragraph (b): <amending-operation>amended</amending-operation>, on <amendment-date>1 March 2017</amendment-date>, by <amending-provision href="DLM6942680" id="DLM7154210">section 261</amending-provision> of the <amending-leg>District Court Act 2016</amending-leg> (2016 No 49).</history-note>
+     <history-note id="DLM4430264">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">serious violent offence</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>18 April 2012</amendment-date>, by <amending-provision href="DLM2137120" id="DLM4430415">section 325(3)</amending-provision> of the <amending-leg>Search and Surveillance Act 2012</amending-leg> (2012 No 24).</history-note>
+     <history-note id="DLM327896">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">sexual connection</emphasis>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM821744">section 3(1)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="DLM328001">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Superintendent</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 June 2005</amendment-date>, by <amending-provision href="DLM297136" id="DLM821747">section 206</amending-provision> of the <amending-leg>Corrections Act 2004</amending-leg> (2004 No 50).</history-note>
+     <history-note id="DLM328004">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Supreme Court</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>1 January 2004</amendment-date>, by <amending-provision href="DLM214522" id="DLM821752">section 48(1)</amending-provision> of the <amending-leg>Supreme Court Act 2003</amending-leg> (2003 No 53).</history-note>
+     <history-note id="DLM7154219">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">Supreme Court</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 March 2017</amendment-date>, by <amending-provision href="DLM5759564" id="DLM7154202">section 183(b)</amending-provision> of the <amending-leg>Senior Courts Act 2016</amending-leg> (2016 No 48).</history-note>
+     <history-note id="DLM328007">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">territorial waters</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>1 January 1966</amendment-date>, by section 11 of the <amending-leg>Territorial Sea and Fishing Zone Act 1965</amending-leg> (1965 No 11).</history-note>
+     <history-note id="DLM5347925">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">trial Judge</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348206">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+     <history-note id="DLM4360848">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">unlawful act</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>19 March 2012</amendment-date>, by <amending-provision href="DLM3650013" id="DLM4360863">section 4(1)</amending-provision> of the <amending-leg>Crimes Amendment Act (No 3) 2011</amending-leg> (2011 No 79).</history-note>
+     <history-note id="LMS592896">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">unlawful act</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>28 October 2021</amendment-date>, by <amending-provision href="LMS268932" id="LMS592905">section 3</amending-provision> of the <amending-leg>Secondary Legislation Act 2021</amending-leg> (2021 No 7).</history-note>
+     <history-note id="DLM328014">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">valuable security</emphasis>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 October 2003</amendment-date>, by <amending-provision href="DLM199774" id="DLM821764">section 4(4)</amending-provision> of the <amending-leg>Crimes Amendment Act 2003</amending-leg> (2003 No 39).</history-note>
+     <history-note id="DLM4360849">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">vulnerable adult</emphasis>: <amending-operation>inserted</amending-operation>, on <amendment-date>19 March 2012</amendment-date>, by <amending-provision href="DLM3650013" id="DLM4360864">section 4(1)</amending-provision> of the <amending-leg>Crimes Amendment Act (No 3) 2011</amending-leg> (2011 No 79).</history-note>
+     <history-note id="LMS1539259">
+      <amended-provision>Section 2(1)</amended-provision>
+      <emphasis style="bold">vulnerable adult</emphasis>: <amending-operation>amended</amending-operation>, on <amendment-date>25 October 2025</amendment-date>, by <amending-provision href="LMS1005905" id="LMS1539298">section 12</amending-provision> of the <amending-leg>Responding to Abuse in Care Legislation Amendment Act 2025</amending-leg> (2025 No 57).</history-note>
+     <history-note id="DLM328015">
+      <amended-provision>Section 2(1A)</amended-provision>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM821768">section 3(2)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="DLM1879104">
+      <amended-provision>Section 2(1B)</amended-provision>: <amended-provision>inserted</amended-provision>, on <amendment-date>20 May 2005</amendment-date>, by <amending-provision href="DLM346161" id="DLM1917496">section 3(2)</amending-provision> of the <amending-leg>Crimes Amendment Act 2005</amending-leg> (2005 No 41).</history-note>
+     <history-note id="DLM5347926">
+      <amended-provision>Section 2(2)</amended-provision>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2013</amendment-date>, by <amending-provision href="DLM4057909" id="DLM5348207">section 6</amending-provision> of the <amending-leg>Crimes Amendment Act (No 4) 2011</amending-leg> (2011 No 85).</history-note>
+    </history>
+   </notes>
+  </prov>
+  <prov id="LMS170475" toc="yes">
+   <label denominator="yes">4A</label>
+   <heading>Transitional, savings, and related provisions</heading>
+  </prov>
+  <part id="DLM328021" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">1</label>
+   <heading>Jurisdiction</heading>
+   <prov id="DLM328022" toc="yes">
+    <label denominator="yes">5</label>
+    <heading>Application of Act</heading>
+   </prov>
+  </part>
+  <part id="DLM328056" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">2</label>
+   <heading>Punishments</heading>
+   <prov id="DLM328057" toc="yes">
+    <label denominator="yes">13</label>
+    <heading>Powers of courts under other Acts not affected</heading>
+   </prov>
+  </part>
+  <part id="DLM328213" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">3</label>
+   <heading>Matters of justification or excuse</heading>
+   <prov id="DLM328214" toc="yes">
+    <label denominator="yes">20</label>
+    <heading>General rule as to justifications</heading>
+   </prov>
+  </part>
+  <part id="DLM328505" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">4</label>
+   <heading>Parties to the commission of offences</heading>
+   <prov id="DLM328506" toc="yes">
+    <label denominator="yes">66</label>
+    <heading>Parties to offences</heading>
+   </prov>
+   <prov id="DLM328515" toc="yes">
+    <label denominator="yes">71</label>
+    <heading>Accessory after the fact</heading>
+   </prov>
+  </part>
+  <part id="DLM328518" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">5</label>
+   <heading>Crimes against public order</heading>
+   <prov id="DLM328520" toc="yes">
+    <label denominator="yes">73</label>
+    <heading>Treason</heading>
+   </prov>
+  </part>
+  <part id="DLM328728" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">6</label>
+   <heading>Crimes affecting the administration of law and justice</heading>
+   <prov id="DLM328730" toc="yes">
+    <label denominator="yes">99</label>
+    <heading>Interpretation</heading>
+   </prov>
+  </part>
+  <part id="DLM329034" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">7</label>
+   <heading>Crimes against morality and decency, sexual crimes, and crimes against public welfare</heading>
+   <prov id="DLM329038" toc="yes">
+    <label denominator="yes">124</label>
+    <heading>Distribution or exhibition of indecent matter</heading>
+   </prov>
+  </part>
+  <part id="DLM329288" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">8</label>
+   <heading>Crimes against the person</heading>
+   <prov id="DLM329290" toc="yes">
+    <label denominator="yes">150A</label>
+    <heading>Standard of care applicable to persons under legal duties or performing unlawful acts</heading>
+   </prov>
+   <prov deletion-status="repealed" id="DLM329305" toc="yes">
+    <label denominator="yes">162</label>
+    <heading>Death must be within a year and a day</heading>
+   </prov>
+  </part>
+  <part deletion-status="repealed" id="DLM329788" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">9</label>
+   <heading>Crimes against reputation</heading>
+   <prov deletion-status="repealed" id="DLM329790" toc="yes">
+    <label denominator="yes">211</label>
+    <heading>Criminal libel and publishing defined</heading>
+   </prov>
+  </part>
+  <part id="DLM329802" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">9A</label>
+   <heading>Crimes against personal privacy</heading>
+   <prov id="DLM329804" toc="yes">
+    <label denominator="yes">216A</label>
+    <heading>Interpretation</heading>
+   </prov>
+  </part>
+  <part id="DLM329883" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">10</label>
+   <heading>Crimes against rights of property</heading>
+   <prov id="DLM329886" toc="yes">
+    <label denominator="yes">217</label>
+    <heading>Interpretation</heading>
+   </prov>
+  </part>
+  <part id="DLM330784" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">11</label>
+   <heading>Threatening, conspiring, and attempting to commit offences</heading>
+   <prov id="DLM330785" toc="yes">
+    <label denominator="yes">306</label>
+    <heading>Threatening to kill or do grievous bodily harm</heading>
+   </prov>
+  </part>
+  <part id="DLM331214" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">12</label>
+   <heading>Procedure</heading>
+   <prov deletion-status="repealed" id="DLM331215" toc="yes">
+    <label denominator="yes">313</label>
+    <heading>General provisions as to procedure</heading>
+   </prov>
+  </part>
+  <part deletion-status="repealed" id="DLM331790" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">13</label>
+   <heading>Appeals</heading>
+   <prov deletion-status="repealed" id="DLM331791" toc="yes">
+    <label denominator="yes">379</label>
+    <heading>Interpretation</heading>
+   </prov>
+  </part>
+  <part id="DLM332164" toc="yes" date.first.valid="2007-09-18" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.terminated="nulldate" year="1961">
+   <label denominator="yes">14</label>
+   <heading>Miscellaneous provisions</heading>
+   <prov id="DLM332165" toc="yes">
+    <label denominator="yes">400</label>
+    <heading>Consent of Attorney-General to certain prosecutions</heading>
+   </prov>
+  </part>
+ </body>
+ <schedule.group>
+  <schedule id="LMS170495" prov-type="clause" schedule.heading.continue="no" toc="yes" type="schedule" act.no="43" act.type="public" date.as.at="2026-09-23" date.assent="1961-11-01" date.first.valid="2007-09-18" date.terminated="nulldate" year="1961">
+   <label denominator="yes">1AA</label>
+   <empowering-prov>
+    <citation jurisdiction="nz">
+     <intref href="LMS170475" id="LMS170514">s 4A</intref>
+    </citation>
+   </empowering-prov>
+   <heading>Transitional, savings, and related provisions</heading>
+   <notes>
+    <history>
+     <history-note id="LMS170496">
+      <amended-provision>Schedule 1AA</amended-provision>: <amending-operation>inserted</amending-operation>, on <amendment-date>12 March 2019</amendment-date>, by <amending-provision href="LMS22755" id="LMS170509">section 12</amending-provision> of the <amending-leg>Crimes Amendment Act 2019</amending-leg> (2019 No 4).</history-note>
+    </history>
+   </notes>
+   <schedule.provisions>
+    <part act.type="public" id="LMS170494" toc="yes">
+     <label denominator="yes">1</label>
+     <heading>Provisions relating to Crimes Amendment Act 2019</heading>
+     <prov id="LMS170491" toc="yes">
+      <label denominator="yes">1</label>
+      <heading>Immunity for spouses and civil union partners from prosecution as accessory after the fact</heading>
+      <prov.body>
+       <subprov>
+        <label denominator="yes">1</label>
+        <para>
+         <text>For the purpose of this clause, <def-term id="LMS170490">repeal date</def-term> means the date on which the <citation jurisdiction="nz">
+           <leg-title href="LMS22739" id="LMS170510">Crimes Amendment Act 2019</leg-title>
+          </citation> comes into force.</text>
+        </para>
+       </subprov>
+       <subprov>
+        <label denominator="yes">2</label>
+        <para>
+         <text>The immunity in <citation jurisdiction="nz">
+           <intref href="DLM328515" id="LMS170511">section 71(2)</intref>
+          </citation> continues to apply on and after the repeal date if an act to which section 71(1) would otherwise apply was done before the repeal date.</text>
+        </para>
+       </subprov>
+      </prov.body>
+     </prov>
+     <prov id="LMS170493" toc="yes">
+      <label denominator="yes">2</label>
+      <heading>Limitation on prosecution for killing person if period between cause of death and death is more than a year and a day</heading>
+      <prov.body>
+       <subprov>
+        <label denominator="yes">1</label>
+        <para>
+         <text>For the purpose of this clause, <def-term id="LMS170492">repeal date</def-term> means the date on which the <citation jurisdiction="nz">
+           <leg-title href="LMS22739" id="LMS170512">Crimes Amendment Act 2019</leg-title>
+          </citation> comes into force.</text>
+        </para>
+       </subprov>
+       <subprov>
+        <label denominator="yes">2</label>
+        <para>
+         <text>The limitation on prosecution in <citation jurisdiction="nz">
+           <intref href="DLM329305" id="LMS170513">section 162</intref>
+          </citation> continues to apply on and after the repeal date if an act to which section 162 applies is done, or an omission to which section 162 applies occurs, before the repeal date (irrespective of when the resulting death occurs).</text>
+        </para>
+       </subprov>
+      </prov.body>
+     </prov>
+    </part>
+   </schedule.provisions>
+  </schedule>
+ </schedule.group>
+ <end id="DLM1030420">
+  <skeletons id="DLM1403902">
+   <skeleton.act act.no="33" id="DLM2179619" type="public" year="1986">
+    <skeleton.act.cover>
+     <title>Homosexual Law Reform Act 1986</title>
+     <assent>1986-07-11</assent>
+     <commencement>see section 1(2)</commencement>
+    </skeleton.act.cover>
+    <skeleton.act.body prov-type="section">
+     <prov id="LMS84507" toc="yes">
+      <label denominator="yes">1</label>
+      <heading xml:lang="en-NZ">Short Title and commencement</heading>
+      <prov.body>
+       <subprov xml:lang="en-NZ">
+        <label denominator="yes">1</label>
+        <para xml:lang="en-NZ">
+         <text>This Act may be cited as the <citation jurisdiction="nz">
+           <leg-title href="DLM93150" id="DLM3457805">Homosexual Law Reform Act 1986</leg-title>
+          </citation>.</text>
+        </para>
+       </subprov>
+       <subprov xml:lang="en-NZ">
+        <label denominator="yes">2</label>
+        <para xml:lang="en-NZ">
+         <text>This Act shall come into force on the 28th day after the date on which it receives the Governor-General's assent.</text>
+        </para>
+       </subprov>
+      </prov.body>
+     </prov>
+     <prov id="LMS84509" toc="yes">
+      <label denominator="yes">2</label>
+      <heading xml:lang="en-NZ">Act to be read with Crimes Act 1961</heading>
+      <prov.body>
+       <subprov xml:lang="en-NZ">
+        <label denominator="no" />
+        <para xml:lang="en-NZ">
+         <text>This Act shall be read together with and deemed part of the Crimes Act 1961 (hereinafter referred to as <quote.in quote="1">the principal Act</quote.in>).</text>
+        </para>
+       </subprov>
+      </prov.body>
+     </prov>
+     <prov id="LMS84510" toc="yes">
+      <label denominator="yes">7</label>
+      <heading xml:lang="en-NZ">Past offences</heading>
+      <prov.body>
+       <subprov xml:lang="en-NZ">
+        <label denominator="yes">1</label>
+        <para xml:lang="en-NZ">
+         <text>No person shall be liable to be convicted of an offence against any of sections 140, 141, or 142 of the principal Act committed before the commencement of this Act if the act that constituted the offence does not constitute an offence after the commencement of this Act.</text>
+        </para>
+       </subprov>
+       <subprov xml:lang="en-NZ">
+        <label denominator="yes">2</label>
+        <para xml:lang="en-NZ">
+         <text>Subject to subsection (1), where, before the commencement of this Act, any person has been charged with any offence against section 140 or section 141 or section 142 of the principal Act, the proceedings in respect of the charge shall continue as if this Act had not been passed, except that—</text>
+         <label-para xml:lang="en-NZ">
+          <label denominator="yes">a</label>
+          <para xml:lang="en-NZ">
+           <text>where the person is charged with an offence against section 141 of the principal Act and the charge relates to a boy of or over the age of 12 years and under the age of 16 years, he shall be entitled to raise any defence that he would have been entitled to raise if the charge had been brought under section 140A of the principal Act (as substituted by section 3 of this Act); and</text>
+          </para>
+         </label-para>
+         <label-para xml:lang="en-NZ">
+          <label denominator="yes">b</label>
+          <para xml:lang="en-NZ">
+           <text>where the person is charged with an offence against section 142 of the principal Act, he shall be entitled to raise any defence that he would have been entitled to raise if the charge had been brought under section 142 of the principal Act (as substituted by section 5 of this Act).</text>
+          </para>
+         </label-para>
+        </para>
+       </subprov>
+      </prov.body>
+     </prov>
+    </skeleton.act.body>
+   </skeleton.act>
+  </skeletons>
+ </end>
+</act>

@@ -1,0 +1,255 @@
+{
+ "note": "Structural checks of published text, not legal advice. Names, labels, ids and statuses only.",
+ "runs": {
+  "before": "717b9d5",
+  "after": "working tree"
+ },
+ "parallel_text_rows": {
+  "before": 213,
+  "after": 202
+ },
+ "members_statuses": {
+  "before": {
+   "live + repealed": 11,
+   "live": 202
+  },
+  "after": {
+   "live": 202
+  }
+ },
+ "left_parallel_text": [
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JA",
+   "ids": [
+    "LMS1691511",
+    "LMS894282"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JB",
+   "ids": [
+    "LMS1691512",
+    "LMS894283"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JC",
+   "ids": [
+    "LMS1691513",
+    "LMS894284"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JD",
+   "ids": [
+    "LMS1691514",
+    "LMS894285"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "counts only"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JE",
+   "ids": [
+    "LMS1691515",
+    "LMS894286"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JF",
+   "ids": [
+    "LMS1691516",
+    "LMS894287"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JG",
+   "ids": [
+    "LMS1691517",
+    "LMS894288"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JH",
+   "ids": [
+    "LMS1691519",
+    "LMS894290"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_1996_88",
+   "title": "Fisheries Act 1996",
+   "path": "186JI",
+   "ids": [
+    "LMS1691520",
+    "LMS894291"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "counts only"
+   ]
+  },
+  {
+   "work": "act_public_2009_32",
+   "title": "Local Government (Auckland Council) Act 2009",
+   "path": "79",
+   "ids": [
+    "LMS933004",
+    "DLM3338660"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  },
+  {
+   "work": "act_public_2009_32",
+   "title": "Local Government (Auckland Council) Act 2009",
+   "path": "80",
+   "ids": [
+    "LMS933005",
+    "DLM3338661"
+   ],
+   "statuses": [
+    "live",
+    "repealed"
+   ],
+   "kind_now": [
+    "reused-after-repeal"
+   ],
+   "e4": [
+    "order and counts"
+   ]
+  }
+ ],
+ "arrived_in_parallel_text": [],
+ "e4_groups": 213,
+ "e4_verdicts_before": {
+  "order and counts": 9,
+  "counts only": 3,
+  "agree": 201
+ },
+ "e4_groups_now": {
+  "no longer parallel text": 11,
+  "agree": 201,
+  "counts only": 1
+ },
+ "e4_disagreeing_now": [
+  {
+   "work": "act_public_2022_50",
+   "title": "Maniapoto Claims Settlement Act 2022",
+   "path": "10/g",
+   "e4": "counts only",
+   "statuses": [
+    "live",
+    "live"
+   ]
+  }
+ ]
+}

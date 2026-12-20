@@ -1,0 +1,480 @@
+{
+  "affected_files": {
+    "accepted-by-one-only": 1,
+    "file metadata differs": 898,
+    "id missing": 1,
+    "language record differs": 38,
+    "note dates differ": 53,
+    "note identifiers differ": 848,
+    "note missing": 1258,
+    "note provision differs": 22,
+    "note titles differ": 209,
+    "provision host differs": 50,
+    "provision label differs": 6,
+    "provision missing": 1,
+    "ref host differs": 31,
+    "ref missing": 1,
+    "ref site differs": 7566
+  },
+  "agreement": {
+    "core": 8889,
+    "host_path_or_site_differ": 7569,
+    "jointly_accepted": 8889,
+    "other_only": 106,
+    "representation": 1214
+  },
+  "astra": {
+    "corpus_files": 8890,
+    "format": "nzlaw-extract",
+    "parser": "astra",
+    "parser_revision": "sha256:7edad01f83a57a1f487f073afe033d2ba60123dfdbe0a002cd26c1eb0b9d5bef",
+    "type": "header",
+    "version": 1
+  },
+  "both_matched_keys": {
+    "file": 8889,
+    "id": 1465805,
+    "note": 166164,
+    "provision": 1497686,
+    "ref": 819447
+  },
+  "by_kind": {
+    "id missing": {
+      "amending-provision": 853,
+      "body": 1,
+      "cover": 1,
+      "crosshead": 13,
+      "def-para": 158,
+      "def-term": 248,
+      "end": 1,
+      "end.reprint-note": 1,
+      "eqn": 1,
+      "extref": 566,
+      "form": 132,
+      "front": 1,
+      "graphic": 2,
+      "head1": 2,
+      "head4": 1,
+      "head5": 8,
+      "head6": 1,
+      "history-note": 851,
+      "intref": 1416,
+      "leg-title": 190,
+      "part": 42,
+      "prov": 1194,
+      "quote.in": 1,
+      "regulation": 1,
+      "schedule": 11,
+      "subpart": 147,
+      "table": 20
+    },
+    "language record differs": {
+      "crosshead": 35,
+      "def-para": 40,
+      "def-term": 4,
+      "example": 1,
+      "explnote.subhead2": 1,
+      "head1": 2,
+      "head5": 8,
+      "heading": 1,
+      "label-para": 1296,
+      "label-para.crosshead": 19,
+      "legtable": 1,
+      "list": 2,
+      "para": 308,
+      "part": 20,
+      "preamble-block": 2,
+      "prov": 148,
+      "schedule": 12,
+      "schedule.amendments.group1": 3,
+      "schedule.amendments.group2": 17,
+      "subprov": 1239,
+      "subprov.crosshead": 265,
+      "table": 1
+    },
+    "provision host differs": {
+      "label-para": 2407,
+      "prov": 142,
+      "subprov": 177
+    },
+    "provision label differs": {
+      "label-para": 358,
+      "prov": 78,
+      "subprov": 204
+    },
+    "provision missing": {
+      "label-para": 3886,
+      "prov": 1194,
+      "subprov": 2353
+    },
+    "ref host differs": {
+      "atidlm:link": 13,
+      "extref": 65,
+      "intref": 307,
+      "leg-title": 11,
+      "pageref": 51
+    },
+    "ref missing": {
+      "amending-provision": 853,
+      "extref": 566,
+      "intref": 1416,
+      "leg-title": 190
+    },
+    "ref site differs": {
+      "amending-provision": 3652,
+      "atidlm:link": 8693,
+      "extref": 89891,
+      "intref": 38928,
+      "leg-title": 14327,
+      "pageref": 340
+    }
+  },
+  "cause": {
+    "adapter-gap": 217154,
+    "scope-choice": 4711,
+    "true-disagreement": 0
+  },
+  "cause_both_accepted": {
+    "adapter-gap": 199981,
+    "scope-choice": 4711,
+    "true-disagreement": 0
+  },
+  "cause_by_class": {
+    "accepted-by-one-only": {
+      "adapter-gap": 1,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "file metadata differs": {
+      "adapter-gap": 0,
+      "scope-choice": 898,
+      "true-disagreement": 0
+    },
+    "id missing": {
+      "adapter-gap": 5863,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "language record differs": {
+      "adapter-gap": 3425,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note dates differ": {
+      "adapter-gap": 272,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note identifiers differ": {
+      "adapter-gap": 20106,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note missing": {
+      "adapter-gap": 20603,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note provision differs": {
+      "adapter-gap": 145,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "note titles differ": {
+      "adapter-gap": 450,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "provision host differs": {
+      "adapter-gap": 0,
+      "scope-choice": 2726,
+      "true-disagreement": 0
+    },
+    "provision label differs": {
+      "adapter-gap": 0,
+      "scope-choice": 640,
+      "true-disagreement": 0
+    },
+    "provision missing": {
+      "adapter-gap": 7433,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "ref host differs": {
+      "adapter-gap": 0,
+      "scope-choice": 447,
+      "true-disagreement": 0
+    },
+    "ref missing": {
+      "adapter-gap": 3025,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    },
+    "ref site differs": {
+      "adapter-gap": 155831,
+      "scope-choice": 0,
+      "true-disagreement": 0
+    }
+  },
+  "claude": {
+    "corpus_files": 8890,
+    "format": "nzlaw-extract",
+    "parser": "claude-normalized-adapter",
+    "parser_revision": "82bed040fb02b989d4c291f1ff788de32863bc65",
+    "type": "header",
+    "version": 1
+  },
+  "counts_all": {
+    "accepted-by-one-only": 1,
+    "file metadata differs": 898,
+    "id class differs": 0,
+    "id extra": 0,
+    "id kind differs": 0,
+    "id missing": 5863,
+    "language record differs": 3425,
+    "note dates differ": 272,
+    "note extra": 0,
+    "note identifiers differ": 20106,
+    "note missing": 20603,
+    "note provision differs": 145,
+    "note titles differ": 450,
+    "provision extra": 0,
+    "provision host differs": 2726,
+    "provision identity differs": 0,
+    "provision label differs": 640,
+    "provision language differs": 0,
+    "provision missing": 7433,
+    "provision status differs": 0,
+    "ref extra": 0,
+    "ref host differs": 447,
+    "ref href differs": 0,
+    "ref id differs": 0,
+    "ref kind differs": 0,
+    "ref missing": 3025,
+    "ref site differs": 155831,
+    "unclassified": 0
+  },
+  "counts_both_accepted": {
+    "accepted-by-one-only": 0,
+    "file metadata differs": 898,
+    "id class differs": 0,
+    "id extra": 0,
+    "id kind differs": 0,
+    "id missing": 0,
+    "language record differs": 3425,
+    "note dates differ": 272,
+    "note extra": 0,
+    "note identifiers differ": 20106,
+    "note missing": 19752,
+    "note provision differs": 145,
+    "note titles differ": 450,
+    "provision extra": 0,
+    "provision host differs": 2726,
+    "provision identity differs": 0,
+    "provision label differs": 640,
+    "provision language differs": 0,
+    "provision missing": 0,
+    "provision status differs": 0,
+    "ref extra": 0,
+    "ref host differs": 447,
+    "ref href differs": 0,
+    "ref id differs": 0,
+    "ref kind differs": 0,
+    "ref missing": 0,
+    "ref site differs": 155831,
+    "unclassified": 0
+  },
+  "counts_by_cohort": {
+    "astra-only": {
+      "accepted-by-one-only": 1,
+      "file metadata differs": 0,
+      "id class differs": 0,
+      "id extra": 0,
+      "id kind differs": 0,
+      "id missing": 5863,
+      "language record differs": 0,
+      "note dates differ": 0,
+      "note extra": 0,
+      "note identifiers differ": 0,
+      "note missing": 851,
+      "note provision differs": 0,
+      "note titles differ": 0,
+      "provision extra": 0,
+      "provision host differs": 0,
+      "provision identity differs": 0,
+      "provision label differs": 0,
+      "provision language differs": 0,
+      "provision missing": 7433,
+      "provision status differs": 0,
+      "ref extra": 0,
+      "ref host differs": 0,
+      "ref href differs": 0,
+      "ref id differs": 0,
+      "ref kind differs": 0,
+      "ref missing": 3025,
+      "ref site differs": 0,
+      "unclassified": 0
+    },
+    "newly-admitted": {
+      "accepted-by-one-only": 0,
+      "file metadata differs": 760,
+      "id class differs": 0,
+      "id extra": 0,
+      "id kind differs": 0,
+      "id missing": 0,
+      "language record differs": 804,
+      "note dates differ": 229,
+      "note extra": 0,
+      "note identifiers differ": 19328,
+      "note missing": 10569,
+      "note provision differs": 104,
+      "note titles differ": 295,
+      "provision extra": 0,
+      "provision host differs": 2639,
+      "provision identity differs": 0,
+      "provision label differs": 91,
+      "provision language differs": 0,
+      "provision missing": 0,
+      "provision status differs": 0,
+      "ref extra": 0,
+      "ref host differs": 427,
+      "ref href differs": 0,
+      "ref id differs": 0,
+      "ref kind differs": 0,
+      "ref missing": 0,
+      "ref site differs": 86806,
+      "unclassified": 0
+    },
+    "previously-admitted": {
+      "accepted-by-one-only": 0,
+      "file metadata differs": 138,
+      "id class differs": 0,
+      "id extra": 0,
+      "id kind differs": 0,
+      "id missing": 0,
+      "language record differs": 2621,
+      "note dates differ": 43,
+      "note extra": 0,
+      "note identifiers differ": 778,
+      "note missing": 9183,
+      "note provision differs": 41,
+      "note titles differ": 155,
+      "provision extra": 0,
+      "provision host differs": 87,
+      "provision identity differs": 0,
+      "provision label differs": 549,
+      "provision language differs": 0,
+      "provision missing": 0,
+      "provision status differs": 0,
+      "ref extra": 0,
+      "ref host differs": 20,
+      "ref href differs": 0,
+      "ref id differs": 0,
+      "ref kind differs": 0,
+      "ref missing": 0,
+      "ref site differs": 69025,
+      "unclassified": 0
+    }
+  },
+  "direction": "Missing from Claude / extra in Claude. Each class counts once per key.",
+  "fields_changed": {
+    "accepted-by-one-only": {
+      "accepted": 1
+    },
+    "file metadata differs": {
+      "root_lang": 898
+    },
+    "id missing": {},
+    "language record differs": {},
+    "note dates differ": {
+      "dates": 272
+    },
+    "note identifiers differ": {
+      "identifiers": 20106
+    },
+    "note missing": {},
+    "note provision differs": {
+      "provision_id": 145
+    },
+    "note titles differ": {
+      "titles": 450
+    },
+    "provision host differs": {
+      "host": 2726
+    },
+    "provision label differs": {
+      "path": 640
+    },
+    "provision missing": {},
+    "ref host differs": {
+      "host": 447
+    },
+    "ref missing": {},
+    "ref site differs": {
+      "site_id": 155831
+    }
+  },
+  "files_with_diffs": {
+    "astra-only": 1,
+    "newly-admitted": 6575,
+    "previously-admitted": 1100
+  },
+  "inputs": {
+    "astra": {
+      "file": 8890,
+      "id": 1471668,
+      "lang": 3425,
+      "note": 186767,
+      "provision": 1505119,
+      "ref": 822472
+    },
+    "claude": {
+      "file": 8890,
+      "id": 1465805,
+      "note": 166164,
+      "provision": 1497686,
+      "ref": 819447
+    }
+  },
+  "notice": "Structural checks only, never legal advice.",
+  "populations": {
+    "astra-only": 1,
+    "newly-admitted": 7608,
+    "previously-admitted": 1281
+  },
+  "refused": {
+    "claude": [
+      {
+        "accepted": false,
+        "file": "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml",
+        "ordinal": 1,
+        "reasons": [
+          {
+            "attributes": [
+              "href"
+            ],
+            "elements": [
+              "quote.in"
+            ],
+            "id": "DLM6955623",
+            "message": "<quote.in href=...> (id 'DLM6955623'): an element this parser does not read carries a link; it would be dropped silently",
+            "reason": "unread-href"
+          }
+        ],
+        "root": null,
+        "root_id": null,
+        "root_lang": null,
+        "type": "file",
+        "work": "secondary-legislation_pco-drafted_2016_225"
+      }
+    ]
+  },
+  "rows": {
+    "file": 899,
+    "id": 5863,
+    "lang": 3425,
+    "note": 41576,
+    "provision": 10799,
+    "ref": 159303
+  }
+}

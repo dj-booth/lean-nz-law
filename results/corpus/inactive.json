@@ -1,0 +1,299 @@
+{
+ "kind": "inactive-references",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "source": "corpus-rep-ev",
+ "evidence": "mechanical",
+ "classes": {
+  "a": "stale operative text",
+  "b": "deliberate transitional, savings or commencement provision",
+  "c": "words acknowledge the repeal or cite the earlier text",
+  "d": "citing site itself repealed, expired or not in force",
+  "e": "unclear"
+ },
+ "rules": [
+  {
+   "rule": "site-inactive",
+   "class": "d",
+   "means": "the citing site is repealed, expired or not in force"
+  },
+  {
+   "rule": "amending-words",
+   "class": "b",
+   "means": "the citing sentence is an amendment instruction, or sits under an amending heading"
+  },
+  {
+   "rule": "acknowledged",
+   "class": "c",
+   "means": "words in the same sentence name the repeal, expiry or revocation, or the earlier text"
+  },
+  {
+   "rule": "repeal-heading",
+   "class": "c",
+   "means": "the citing provision's heading is about a repeal, expiry or revocation"
+  },
+  {
+   "rule": "commencement",
+   "class": "b",
+   "means": "the citing provision is headed as a commencement provision, or the citing sentence brings a list of provisions into force"
+  },
+  {
+   "rule": "enacting-words",
+   "class": "b",
+   "means": "the citing words are the enacting words of secondary legislation (the power it was made under)"
+  },
+  {
+   "rule": "recital",
+   "class": "b",
+   "means": "the citing sentence is a recital (\"Whereas ...\")"
+  },
+  {
+   "rule": "transitional-heading",
+   "class": "b",
+   "means": "a heading above the site is transitional, savings, terminating, background or a historical table"
+  },
+  {
+   "rule": "transition-words",
+   "class": "b",
+   "means": "the citing sentence turns on this instrument's commencement or a moment before it"
+  },
+  {
+   "rule": "savings-words",
+   "class": "b",
+   "means": "the citing sentence says something continues to apply or remains in force"
+  },
+  {
+   "rule": "alternative-act",
+   "class": "b",
+   "means": "the citing sentence or its list also names the target instrument's title with another year"
+  },
+  {
+   "rule": "successor-act",
+   "class": "b",
+   "means": "the citing instrument has the target instrument's title with a later year"
+  },
+  {
+   "rule": "repealed-here",
+   "class": "b",
+   "means": "the citing instrument itself repealed, revoked or ended the target"
+  },
+  {
+   "rule": "label-live",
+   "class": "e",
+   "means": "a live provision of the same container holds the cited label"
+  },
+  {
+   "rule": "no-cue",
+   "class": "a",
+   "means": "live text with none of the above"
+  }
+ ],
+ "summary": {
+  "rows": 14428,
+  "by_class": {
+   "a": 2874,
+   "b": 9165,
+   "c": 1928,
+   "d": 388,
+   "e": 73
+  },
+  "by_rule": {
+   "site-inactive": 388,
+   "amending-words": 5445,
+   "acknowledged": 1161,
+   "repeal-heading": 767,
+   "commencement": 219,
+   "enacting-words": 674,
+   "recital": 138,
+   "transitional-heading": 1983,
+   "transition-words": 101,
+   "savings-words": 29,
+   "alternative-act": 239,
+   "successor-act": 97,
+   "repealed-here": 240,
+   "label-live": 73,
+   "no-cue": 2874
+  },
+  "by_list": {
+   "expired provision": {
+    "a": 22,
+    "b": 52,
+    "c": 31,
+    "d": 3,
+    "e": 1,
+    "total": 109
+   },
+   "inactive instrument (manifest)": {
+    "a": 1429,
+    "b": 3070,
+    "c": 1237,
+    "d": 1,
+    "e": 0,
+    "total": 5737
+   },
+   "repealed provision": {
+    "a": 1423,
+    "b": 6043,
+    "c": 660,
+    "d": 384,
+    "e": 72,
+    "total": 8582
+   }
+  },
+  "by_target_status": {
+   "expired": {
+    "a": 22,
+    "b": 52,
+    "c": 31,
+    "d": 3,
+    "e": 1,
+    "total": 109
+   },
+   "repealed": {
+    "a": 2695,
+    "b": 8683,
+    "c": 1462,
+    "d": 385,
+    "e": 72,
+    "total": 13297
+   },
+   "revoked": {
+    "a": 157,
+    "b": 430,
+    "c": 435,
+    "d": 0,
+    "e": 0,
+    "total": 1022
+   }
+  },
+  "by_scope": {
+   "act-citation": {
+    "a": 765,
+    "b": 1400,
+    "c": 845,
+    "d": 1,
+    "e": 0,
+    "total": 3011
+   },
+   "external": {
+    "a": 1439,
+    "b": 7072,
+    "c": 724,
+    "d": 3,
+    "e": 15,
+    "total": 9253
+   },
+   "internal": {
+    "a": 670,
+    "b": 693,
+    "c": 359,
+    "d": 384,
+    "e": 58,
+    "total": 2164
+   }
+  },
+  "by_list_and_scope": {
+   "expired provision / external": {
+    "a": 10,
+    "b": 19,
+    "c": 6,
+    "d": 0,
+    "e": 0,
+    "total": 35
+   },
+   "expired provision / internal": {
+    "a": 12,
+    "b": 33,
+    "c": 25,
+    "d": 3,
+    "e": 1,
+    "total": 74
+   },
+   "inactive instrument (manifest) / act-citation": {
+    "a": 765,
+    "b": 1396,
+    "c": 845,
+    "d": 1,
+    "e": 0,
+    "total": 3007
+   },
+   "inactive instrument (manifest) / external": {
+    "a": 664,
+    "b": 1674,
+    "c": 392,
+    "d": 0,
+    "e": 0,
+    "total": 2730
+   },
+   "repealed provision / act-citation": {
+    "a": 0,
+    "b": 4,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "total": 4
+   },
+   "repealed provision / external": {
+    "a": 765,
+    "b": 5379,
+    "c": 326,
+    "d": 3,
+    "e": 15,
+    "total": 6488
+   },
+   "repealed provision / internal": {
+    "a": 658,
+    "b": 660,
+    "c": 334,
+    "d": 381,
+    "e": 57,
+    "total": 2090
+   }
+  },
+  "instruments": 2424,
+  "top_instruments": {
+   "Social Security Act 2018": 271,
+   "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009": 232,
+   "Income Tax Act 2007": 205,
+   "Fisheries Act 1996": 168,
+   "Financial Markets Conduct Act 2013": 138,
+   "Resource Management Act 1991": 127,
+   "Search and Surveillance Act 2012": 125,
+   "Tax Administration Act 1994": 102,
+   "Land Transport Act 1998": 99,
+   "Patents Regulations 1954": 99,
+   "Taxation (Annual Rates for 2016–17, Closely Held Companies, and Remedial Matters) Act 2017": 93,
+   "Taxation (Annual Rates for 2017–18, Employment and Investment Income, and Remedial Matters) Act 2018": 90,
+   "Local Government Act 1974": 89,
+   "Lawyers and Conveyancers Act 2006": 82,
+   "Veterans' Support Act 2014": 77
+  },
+  "unverified_naming": {
+   "no title": 5438,
+   "leg-title text": 2997,
+   "citation words": 2710,
+   "no title (other)": 870,
+   "citation words: no manifest work": 587,
+   "leg-title text: no manifest work": 324,
+   "no title (anaphor)": 293,
+   "history-link": 105,
+   "citation words: no year": 81,
+   "leg-title text: several manifest works": 5
+  },
+  "named_work_status": {
+   "repealed": 4715,
+   "revoked": 1022,
+   "in_force": 61,
+   "not_yet_in_force": 14
+  },
+  "counts_json_targets": {
+   "extref: expired target": 35,
+   "extref: repealed target": 6488,
+   "intref: expired target": 74,
+   "intref: repealed target": 2090,
+   "leg-title: repealed target": 4
+  }
+ },
+ "problems": [],
+ "rows_file": "inactive-rows.jsonl"
+}

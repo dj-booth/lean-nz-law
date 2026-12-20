@@ -1,0 +1,26 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "columns": ["work", "first_element", "assessment", "basis"],
+  "rows": [
+    ["act_public_1932_47", 678, "tool error", "Two unnumbered subprovisions introduce separate lists of loans and of powers. Each starts with (a)."],
+    ["act_public_1936_31", 24, "tool error", "A numbered item in the long title collides with the Short Title section in the body."],
+    ["act_public_1937_37", 996, "tool error", "The same bullet precedes differently numbered options for shares."],
+    ["act_public_1957_87", 532, "true duplicate", "Adjacent (jn) items in one definition list cite different sections. They follow (jm) and precede (k)."],
+    ["act_public_1969_141", 1159, "undetermined", "Two bracketed lease conditions share 17 and are separated by “or”. The XML gives no numbering rule for alternatives."],
+    ["act_public_1970_137", 632, "tool error", "The provision wrappers have no direct labels. Text below them begins 2(1) and 8(1)."],
+    ["act_public_1980_161", 985, "true duplicate", "The same paragraph lists the Wills Act and Civil Union Act as consecutive (gd) items."],
+    ["act_public_1981_118", 1637, "true duplicate", "Two body provisions labelled 5A have distinct IDs and headings on hazardous substances and pharmacy interests."],
+    ["act_public_2003_21", 25, "tool error", "The Māori and English recitals about Wai 11 restart at 1 inside one preamble block."],
+    ["act_public_2005_39", 2170, "true duplicate", "Two consecutive (5) subprovisions under 31 address an order copy and publication respectively."],
+    ["act_public_2006_25", 15, "true duplicate", "Title and Commencement are distinct body provisions both numbered 1."],
+    ["secondary-legislation_pco-drafted_1981_261", 6919, "undetermined", "Separate paragraphs address a maintenance order and a maintenance agreement. Both start at 1 and could be alternative wording."],
+    ["secondary-legislation_pco-drafted_1989_295", 3429, "tool error", "Starred form choices describe filing a notice or expiry of the filing time."],
+    ["secondary-legislation_pco-drafted_1992_150", 531, "tool error", "Generic Clause labels have distinct codes in their headings, beginning A1, A2 and A3."],
+    ["secondary-legislation_pco-drafted_1992_305", 297, "tool error", "Checkboxes mark different recipients, including patient, welfare guardian and caregiver."],
+    ["secondary-legislation_pco-drafted_1993_34", 28, "tool error", "The pursuant paragraph and the explanatory note each have an (a) in different lists."],
+    ["secondary-legislation_pco-drafted_1999_238", 1789, "tool error", "As in #105, *1 is a form marker. The manager and constable entries cannot establish a duplicate number."],
+    ["secondary-legislation_pco-drafted_2000_250", 4218, "tool error", "The word To introduces the registrar and the respondent as separate addressees."],
+    ["secondary-legislation_pco-drafted_2010_36", 17057, "true duplicate", "Distinct provisions numbered 30 under one subpart concern earthing monitors and ignition prevention."],
+    ["secondary-legislation_pco-drafted_2018_154", 31, "tool error", "Regulation 1 is the title. Paragraph 1 in the explanatory note introduces reasons for the exemption."]
+  ]
+}

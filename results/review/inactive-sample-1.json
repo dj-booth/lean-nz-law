@@ -1,0 +1,2126 @@
+{
+ "kind": "inactive-references-sample",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "seed": 20261215,
+ "quota": {
+  "a": 16,
+  "b": 14,
+  "c": 8,
+  "d": 4,
+  "e": 8
+ },
+ "population": {
+  "a": 3499,
+  "b": 8458,
+  "c": 1967,
+  "d": 388,
+  "e": 102
+ },
+ "excluded": {
+  "pilot_instruments": 25,
+  "development_title_prefixes": 74,
+  "earlier_sample_instruments": 0,
+  "rows_left_out": 2919
+ },
+ "rows": [
+  {
+   "key": "DLM418601#8#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM418601",
+   "instrument_title": "Ministries of Agriculture and Forestry (Restructuring) Act 1997",
+   "site": "body:7/3",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM129741",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "citation words",
+    "status": "repealed",
+    "title": "State Sector Act 1988",
+    "work_id": "act_public_1988_20"
+   },
+   "text": "section 61A",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "This section applies notwithstanding «section 61A» of the State Sector Act 1988.",
+   "headings": [
+    "prov 7 Transfer of employees",
+    "crosshead Transfer of employees from Ministries of Agriculture and Forestry to new Ministry, etc"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "s 7 transfers employees on the Act's commencement in 1997 (a one-off transfer); the State Sector Act citation is part of that spent transfer",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "LMS290693#1314#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS290693",
+   "instrument_title": "Urban Development Act 2020",
+   "site": "body:259/1/d",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM7237216",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Amount of compensation to be paid under section 72",
+    "instrument_id": "DLM45426",
+    "kind": "prov",
+    "label": "72A",
+    "status": "repealed"
+   },
+   "text": "section 72A(1)(b)(i)",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "in «section 72A(1)(b)(i)» of that Act, the reference to the Minister includes Kāinga Ora:",
+   "headings": [
+    "prov 259 Compensation may be claimed",
+    "crosshead Compensation and other matters",
+    "subpart 2 Transfer and acquisition of land",
+    "part 5 General land acquisition powers"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "s 259(1)(d) still modifies Public Works Act s 72A for land taken under s 256, but s 72A is repealed",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM352254#37#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM352254",
+   "instrument_title": "Joint Family Homes Act 1964",
+   "site": "body:5/1/e",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM422110",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Council may sell or lease houses and building sections",
+    "instrument_id": "DLM415531",
+    "kind": "prov",
+    "label": "554",
+    "status": "repealed"
+   },
+   "text": "section 554",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "held under an agreement for sale under «section 554» of the Local Government Act 1974; or",
+   "headings": [
+    "prov 5 Application to register a joint family home"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "para (e) covers land held under agreements made under the old s 554; para (f) names the Local Government Act 2002 beside it",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "alternative-act"
+  },
+  {
+   "key": "DLM3074900#39#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM3074900",
+   "instrument_title": "Climate Change (Pre-1990 Forest Land Allocation Plan) Order 2010",
+   "site": "sch#DLM3074907:9/1/f",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM1662626",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Minister to appoint person to hold certain New Zealand units",
+    "instrument_id": "DLM158583",
+    "kind": "prov",
+    "label": "73",
+    "status": "repealed"
+   },
+   "text": "section 73",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "except in the case of a person appointed under «section 73» of the Act, evidence that the eligible person was the landowner of the eligible land at the relevant date in t…",
+   "headings": [
+    "prov 9 Requirements for provision of data and information",
+    "schedule Pre-1990 forest land allocation plan"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "a live application requirement cites repealed CCRA s 73 as current; the plan's round is long past but nothing marks the citation historical",
+   "judgment": true,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM5537772#435#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM5537772",
+   "instrument_title": "Veterans' Support Act 2014",
+   "site": "body:148/2/b",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM284374",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "War Pensions Act 1954",
+    "work_id": "act_public_1954_54"
+   },
+   "text": "War Pensions Act 1954",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "…m interval between grants, the regulations may specify that a motor vehicle loan under the «War Pensions Act 1954» may be taken into account.",
+   "headings": [
+    "prov 148 Regulations relating to motor vehicle grants",
+    "subpart 6 Motor vehicle grants",
+    "part 5 Entitlements common to Scheme One and Scheme Two"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "the Veterans' Support Act 2014 repealed the War Pensions Act 1954 and refers on purpose to loans made under it",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "repealed-here"
+  },
+  {
+   "key": "DLM249025#3#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM249025",
+   "instrument_title": "Tariff (Fees) Regulations 1998",
+   "site": "body:2/a",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM137538",
+   "target_status": "repealed",
+   "target": {
+    "heading": null,
+    "instrument_id": "DLM136767",
+    "kind": "schedule",
+    "label": "1",
+    "status": "repealed"
+   },
+   "text": "Part 2",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "…entry of goods falling within the description set out in concession reference number 99 in «Part 2» of the Tariff:",
+   "headings": [
+    "prov 2 Fees relating to applications for tariff concession for certain goods"
+   ],
+   "evidence": "mechanical",
+   "reading": "e",
+   "fits": [
+    "e"
+   ],
+   "reason": "'Part 2 of the Tariff' still has a meaning (the Tariff is now the 2010 Tariff Document, s 2); only the link to repealed Schedule 1 is stale",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM106750#1215#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM106750",
+   "instrument_title": "Dairy Industry Restructuring Act 2001",
+   "site": "body:161B/8/d",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM109134",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Employees",
+    "instrument_id": "DLM106750",
+    "kind": "prov",
+    "label": "61",
+    "status": "repealed"
+   },
+   "text": "section 61(1) and (4)",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "under section 60(1)(b)(ii) in «section 61(1) and (4)» were read as to acquire new fund co-op securities under section 60:",
+   "headings": [
+    "prov 161B New co-op may acquire new co-op fund securities",
+    "crosshead Miscellaneous provisions",
+    "subpart 7 The New Zealand Dairy Research Institute, sharemilkers, and miscellaneous provisions",
+    "part 2 Restructuring and regulation of dairy industry"
+   ],
+   "evidence": "mechanical",
+   "reading": "e",
+   "fits": [
+    "e"
+   ],
+   "reason": "the words mean Companies Act 1993 s 61 (the list is of Companies Act sections); the published intref points at the Act's own repealed s 61",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM294754#6#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM294754",
+   "instrument_title": "Maori Purposes Act 1956",
+   "site": "body:8/2",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM283893",
+   "target_status": "repealed",
+   "target": {
+    "heading": "As to costs of claims in respect of Aorangi Block",
+    "instrument_id": "DLM283859",
+    "kind": "prov",
+    "label": "24",
+    "status": "repealed"
+   },
+   "text": "Act(s)",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "Amendment(s) incorporated in the «Act(s)» .",
+   "headings": [
+    "prov 8 Disposal of balance of sum reserved for costs in Aorangi Claim",
+    "crosshead Ikaroa District",
+    "part 2 Miscellaneous powers"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "editorial note 'Amendment(s) incorporated in the Act(s)' standing for a spent amending subsection",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM261626#229#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM261626",
+   "instrument_title": "Local Government Amendment Act 1992",
+   "site": "body:149",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM417103",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Submissions on draft reorganisation scheme",
+    "instrument_id": "DLM415531",
+    "kind": "prov",
+    "label": "37ZZY",
+    "status": "repealed"
+   },
+   "text": "37ZZY",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "Sections 37ZZX and «37ZZY» of, and Parts 2 and 3 of Schedule 3B to, the principal Act shall apply as if the changes made under this Part …",
+   "headings": [
+    "prov 149 Application of provisions of principal Act",
+    "crosshead Miscellaneous provisions",
+    "part 2 Establishment of unitary authorities in Nelson-Marlborough region"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "s 149 applies old provisions to the 1992 Nelson-Marlborough reorganisation made under that Part: a one-off, spent provision",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM6577202#581#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM6577202",
+   "instrument_title": "Te Rarawa Claims Settlement Act 2015",
+   "site": "body:170/2",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM269031",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Land Transfer Act 1952",
+    "work_id": "act_public_1952_52"
+   },
+   "text": "Land Transfer Act 1952",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "Despite the «Land Transfer Act 1952» ,—",
+   "headings": [
+    "prov 170 Authorised person may grant covenant for later creation of computer freehold register",
+    "subpart 1 Transfer of commercial redress properties and deferred selection properties",
+    "part 3 Commercial redress and other matters"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "a continuing power cites the repealed Land Transfer Act 1952 and its computer registers as current",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM1428700#51#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM1428700",
+   "instrument_title": "Reserves and Other Lands Disposal Act 2015",
+   "site": "body:28/3/b/ii",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM135207",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Grant to Port Chalmers Borough Corporation of land in Port Chalmers",
+    "instrument_id": "DLM134832",
+    "kind": "prov",
+    "label": "45",
+    "status": "repealed"
+   },
+   "text": "section 45",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "the restriction on its sale or lease under «section 45» of the Reserves and other Lands Sale, Disposal, and Enabling and Public Bodies Empowering Act 1901.",
+   "headings": [
+    "prov 28 Background",
+    "crosshead Port Chalmers Recreation Reserve",
+    "part 2 Land dealings"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "a 'Background' section describing the reserve's history before this Act",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "transitional-heading"
+  },
+  {
+   "key": "DLM311463#703#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM311463",
+   "instrument_title": "Māori Fisheries Act 2004",
+   "site": "body:78/b/i",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM312775",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Transfer of money",
+    "instrument_id": "DLM311463",
+    "kind": "prov",
+    "label": "137",
+    "status": "repealed"
+   },
+   "text": "137(1)(b)",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "…ney transferred by Te Ohu Kai Moana Trustee Limited in accordance with sections 103(3) and «137(1)(b)» ; and",
+   "headings": [
+    "prov 78 Interpretation",
+    "crosshead Establishment",
+    "subpart 4 Te Putea Whakatupu Trust and Te Putea Whakatupu Trustee Limited",
+    "part 2 Establishment and review of entities"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "the definition describes money already transferred under the one-off transfer provision s 137",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM406944#392#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM406944",
+   "instrument_title": "Immigration Advisers Licensing Act 2007",
+   "site": "sch#DLM407619:3/2",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM382333",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Insolvency Act 1967",
+    "work_id": "act_public_1967_54"
+   },
+   "text": "Insolvency Act 1967",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "…ber of the Tribunal is deemed to have vacated his or her office if he or she is, under the «Insolvency Act 1967» , adjudged bankrupt.",
+   "headings": [
+    "prov 3 Vacation of office",
+    "schedule Provisions applying in relation to Tribunal"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "live vacation-of-office rule cites the repealed Insolvency Act 1967 as current",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM257769#4#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM257769",
+   "instrument_title": "Ministry of Maori Development Act 1991",
+   "site": "body:7/1",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM129109",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "State Sector Act 1988",
+    "work_id": "act_public_1988_20"
+   },
+   "text": "State Sector Act 1988",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "Notwithstanding any other provision of this Act or any provision of the «State Sector Act 1988» ,—",
+   "headings": [
+    "prov 7 Existing employees"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "s 7 transfers employees on 1 January 1992 (a one-off transfer)",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM7254#371#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM7254",
+   "instrument_title": "Patents Regulations 1954",
+   "site": "sch2#form:Patents Form No 60",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM280030",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Patents Act 1953",
+    "work_id": "act_public_1953_64"
+   },
+   "text": "Patents Act 1953",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": " «Patents Act 1953» ",
+   "headings": [
+    "form Patents Form No 60 Application under section 65(1) to determine a dispute between employer and employee as to rights in an invention",
+    "schedule 2 Forms"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "reg 2A: the regulations continue to apply only as provided in the Patents Act 2013's transitional subpart; the forms cite the 1953 Act on purpose",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM5322300#780#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM5322300",
+   "instrument_title": "Ngā Mana Whenua o Tāmaki Makaurau Collective Redress Act 2014",
+   "site": "sch6:4/5",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM5322518",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Ownership of improvements",
+    "instrument_id": "DLM5322300",
+    "kind": "prov",
+    "label": "34",
+    "status": "repealed"
+   },
+   "text": "section 34(8)",
+   "class": "a",
+   "rule": "no-cue",
+   "cue": "",
+   "excerpt": "If not already the case as a result of the operation of «section 34(8)» , an improvement to which subclause (2) or (4) applies—",
+   "headings": [
+    "prov 4 Ownership of improvements",
+    "schedule 6 Administration of Maungauika"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "s 34 was repealed by the Act itself on the specified date; Sch 6 cl 4(5) refers back on purpose to what s 34(8) had already done",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "repealed-here"
+  },
+  {
+   "key": "LMS708150#19#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS708150",
+   "instrument_title": "Smokefree Environments and Regulated Products (Smoked Tobacco) Amendment Act 2022",
+   "site": "body:10",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "LMS426199",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Application for approval as specialist vape retailer",
+    "instrument_id": "DLM223190",
+    "kind": "prov",
+    "label": "14A",
+    "status": "repealed"
+   },
+   "text": "section 14A",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "Repeal",
+   "excerpt": "Repeal «section 14A» .",
+   "headings": [
+    "prov 10 Section 14A repealed (Application for approval as specialist vape retailer)",
+    "part 1 Amendments to principal Act"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "amendment instruction 'Repeal section 14A.'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM364938#1465#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM364938",
+   "instrument_title": "Lawyers and Conveyancers Act 2006",
+   "site": "body:359/1",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM63428",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "citation words",
+    "status": "repealed",
+    "title": "Law Practitioners Act 1982",
+    "work_id": "act_public_1982_123"
+   },
+   "text": "Part 7",
+   "class": "b",
+   "rule": "transitional-heading",
+   "cue": "crosshead : Transitional provisions in respect of complaints and disciplinary proceedings",
+   "excerpt": "…der section 107 of the Law Practitioners Act 1982 against any order or decision made under «Part 7» of the Law Practitioners Act 1982 by a District Disciplinary Tribunal or by the Lawyers Standards Committee ap…",
+   "headings": [
+    "prov 359 Appeal from decision of District Disciplinary Tribunal or Lawyers Standards Committee exercising powers of District Disciplinary Tribunal",
+    "crosshead Transitional provisions in respect of complaints and disciplinary proceedings",
+    "part 11 Miscellaneous provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "transitional provision (crosshead) that also says 'Despite the repeals effected by this Act'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "transitional-heading"
+  },
+  {
+   "key": "DLM2136500#1145#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM2136500",
+   "instrument_title": "Search and Surveillance Act 2012",
+   "site": "body:258/7",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM1154264",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Identification of authorised person",
+    "instrument_id": "DLM1152935",
+    "kind": "prov",
+    "label": "70",
+    "status": "repealed"
+   },
+   "text": "Sections 70",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "crosshead : Amendments to Human Tissue Act 2008",
+   "excerpt": " «Sections 70» and 71 are repealed.",
+   "headings": [
+    "prov 258 Amendments to Human Tissue Act 2008",
+    "crosshead Amendments to Human Tissue Act 2008",
+    "subpart 1 Amendments to search and seizure powers in other enactments (and to related provisions) used for law enforcement purposes or for law enforcement and regulatory purposes",
+    "part 5 Amendments, repeals, and miscellaneous provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "consequential amendment 'Sections 70 and 71 are repealed.'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS993428#146#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS993428",
+   "instrument_title": "Crown Minerals Amendment Act 2025",
+   "site": "body:51",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "LMS622433",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Extent of liability of former permit and licence holders under sections 89R and 89S",
+    "instrument_id": "DLM242535",
+    "kind": "prov",
+    "label": "89U",
+    "status": "repealed"
+   },
+   "text": "section 89U",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "Repeal",
+   "excerpt": "Repeal «section 89U» .",
+   "headings": [
+    "prov 51 Section 89U repealed (Extent of liability of former permit and licence holders under sections 89R and 89S)",
+    "part 3 Amendments to rest of principal Act"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "amendment instruction 'Repeal section 89U.'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM276729#1#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM276729",
+   "instrument_title": "Education (Registration of Early Childhood Services Teachers) Regulations 2004",
+   "site": "body#pursuant",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM118848",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "citation words",
+    "status": "repealed",
+    "title": "Education Standards Act 2001",
+    "work_id": "act_public_2001_88"
+   },
+   "text": "section 69(2)",
+   "class": "b",
+   "rule": "enacting-words",
+   "cue": "Pursuant to",
+   "excerpt": "Pursuant to «section 69(2)» of the Education Standards Act 2001, Her Excellency the Governor-General, acting on the recommendation of the …",
+   "headings": [],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "enacting words: the power the regulations were made under",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "enacting-words"
+  },
+  {
+   "key": "DLM294914#211#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM294914",
+   "instrument_title": "Health Sector (Transfers) Act 1993",
+   "site": "body:25/1/c",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM364892",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "citation words",
+    "status": "repealed",
+    "title": "Social Security Act 1964",
+    "work_id": "act_public_1964_136"
+   },
+   "text": "Part 2",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "crosshead : Amendments to Social Security Act 1964",
+   "excerpt": "…his Act shall not apply during a specified transitional period, or specified provisions of «Part 2» of the Social Security Act 1964, or of the enactments specified in Part 3 or Part 4 of Schedule 5 of this Act …",
+   "headings": [
+    "prov 25 Regulations",
+    "crosshead Amendments to Social Security Act 1964"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "power to make transitional and savings regulations under which old provisions 'continue to apply'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS1442106#5#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "LMS1442106",
+   "instrument_title": "Financial Markets Conduct (Revocation of Exemptions) Notice 2025",
+   "site": "body:3",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "LMS983923",
+   "target_status": "revoked",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "revoked",
+    "title": "Financial Markets Conduct (Restricted Schemes—Custodian Assurance Engagement) Exemption Notice 2024",
+    "work_id": "secondary-legislation_pco-drafted_2024_168"
+   },
+   "text": "Financial Markets Conduct (Restricted Schemes—Custodian Assurance Engagement) Exemption Notice 2024",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "crosshead : Amendments to Financial Markets Conduct (Restricted Schemes—Custodian Assurance Engagement) Exemption Notice 2024",
+   "excerpt": "Clauses 4 and 5 amend the «Financial Markets Conduct (Restricted Schemes—Custodian Assurance Engagement) Exemption Notice 2024» .",
+   "headings": [
+    "prov 3 Principal notice",
+    "crosshead Amendments to Financial Markets Conduct (Restricted Schemes—Custodian Assurance Engagement) Exemption Notice 2024"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "principal-notice clause of an amending notice ('Clauses 4 and 5 amend ...')",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM6223002#15#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM6223002",
+   "instrument_title": "Health (Protection) Amendment Act 2016",
+   "site": "body:9",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM307246",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Isolation of persons likely to spread infectious disease",
+    "instrument_id": "DLM305839",
+    "kind": "prov",
+    "label": "79",
+    "status": "repealed"
+   },
+   "text": "section 79",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "Repeal",
+   "excerpt": "Repeal «section 79» .",
+   "headings": [
+    "prov 9 Section 79 repealed (Isolation of persons likely to spread infectious disease)",
+    "crosshead Management of infectious diseases",
+    "part 1 Infectious diseases"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "amendment instruction 'Repeal section 79.'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS286645#43#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS286645",
+   "instrument_title": "Land Transport (NZTA) Legislation Amendment Act 2020",
+   "site": "body:13",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "LMS56400",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Offences and penalties",
+    "instrument_id": "DLM226229",
+    "kind": "prov",
+    "label": "65ZI",
+    "status": "repealed"
+   },
+   "text": "section 65ZI(1)(b) and (c)",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": ", insert",
+   "excerpt": "In «section 65ZI(1)(b) and (c)» , after the Agency, insert or the Director.",
+   "headings": [
+    "prov 13 Section 65ZI amended (Offences and penalties)",
+    "part 1 Amendments to Land Transport Management Act 2003"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "spent amendment instruction to s 65ZI",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS558081#156#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS558081",
+   "instrument_title": "COVID-19 Response (Management Measures) Legislation Act 2021",
+   "site": "sch6:12/1",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "LMS471910",
+   "target_status": "repealed",
+   "target": {
+    "heading": null,
+    "instrument_id": "LMS470228",
+    "kind": "part",
+    "label": "2",
+    "status": "repealed"
+   },
+   "text": "Part 2",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "prov 12: Schedule 3 amended",
+   "excerpt": "In «Part 2» of Schedule 3, delete There are no customised publication requirements in these regulations as made.",
+   "headings": [
+    "prov 12 Schedule 3 amended",
+    "part 3 Epidemic Preparedness Act 2006",
+    "schedule 6 Ministry of Justice"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "spent amendment instruction to Schedule 3 of the Legislation (Publication) Regulations 2021",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM423257#177#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM423257",
+   "instrument_title": "Postal Services Act 1998",
+   "site": "body:64/2",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM31458",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Interpretation Act 1999",
+    "work_id": "act_public_1999_85"
+   },
+   "text": "Interpretation Act 1999",
+   "class": "b",
+   "rule": "transitional-heading",
+   "cue": "crosshead : Transitional provisions",
+   "excerpt": "Nothing in this section limits the «Interpretation Act 1999» .",
+   "headings": [
+    "prov 64 Application to postal articles posted in contravention of Postal Services Act 1987",
+    "crosshead Transitional provisions",
+    "part 5 Miscellaneous provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "a transitional section, but the citation is the general 'Nothing in this section limits the Interpretation Act 1999', which a reviser would update to the Legislation Act 2019",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "transitional-heading"
+  },
+  {
+   "key": "DLM3124958#37#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM3124958",
+   "instrument_title": "Sentencing Amendment Regulations (No 2) 2010",
+   "site": "sch2#form:12F",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM3023017",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Stage-3 offences other than murder: offender sentenced to maximum term of imprisonment",
+    "instrument_id": "DLM135341",
+    "kind": "prov",
+    "label": "86D",
+    "status": "repealed"
+   },
+   "text": "86D(3)",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "schedule 2: New forms 12B to 12F inserted in Schedule",
+   "excerpt": "Sections 86C(4), «86D(3)» , 86E(2), and 103(2A), Sentencing Act 2002",
+   "headings": [
+    "form 12F Order that offender serve full term of imprisonment",
+    "schedule 2 New forms 12B to 12F inserted in Schedule"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "form text inserted by amendment regulations (Schedule 2 'New forms ... inserted'); the amending copy is spent",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM1419000#838#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM1419000",
+   "instrument_title": "Patents Act 2013",
+   "site": "sch#DLM1419679#empowering-prov",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM1419624",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Consequential amendments to other enactments",
+    "instrument_id": "DLM1419000",
+    "kind": "prov",
+    "label": "249",
+    "status": "repealed"
+   },
+   "text": "s 249",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": "schedule : Consequential amendments",
+   "excerpt": " «s 249» ",
+   "headings": [
+    "schedule Consequential amendments"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "schedule of consequential amendments (spent amending text)",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS71528#52#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS71528",
+   "instrument_title": "Disputes Tribunal Amendment Rules 2018",
+   "site": "body:33/7",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM129311",
+   "target_status": "repealed",
+   "target": {
+    "heading": null,
+    "instrument_id": "DLM128837",
+    "kind": "form",
+    "label": "1",
+    "status": "repealed"
+   },
+   "text": "form 1",
+   "class": "b",
+   "rule": "amending-words",
+   "cue": ", replace",
+   "excerpt": "In the Schedule, «form 1» , Part 1, replace the heading Postal address (if different from physical address) with:",
+   "headings": [
+    "prov 33 Schedule amended"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "amendment instruction to the Disputes Tribunal Rules form 1",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "DLM436100#770#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM436100",
+   "instrument_title": "Misuse of Drugs Act 1975",
+   "site": "sch1AA:1",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "LMS430967",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "history-link",
+    "status": "repealed",
+    "title": "Drug and Substance Checking Legislation Act 2020",
+    "work_id": "act_public_2020_63"
+   },
+   "text": "section 16",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "repeal",
+   "excerpt": "repeal, in relation to old section 35DA, means its repeal by «section 16» of the Drug and Substance Checking Legislation Act 2020.",
+   "headings": [
+    "prov 1 Interpretation",
+    "part 1 Provisions relating to Drug and Substance Checking Legislation Act 2021",
+    "schedule 1AA Transitional, savings, and related provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "transitional definition: 'repeal ... means its repeal by section 16 of the ... Act 2020'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "DLM250585#191#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM250585",
+   "instrument_title": "Land Act 1948",
+   "site": "body:50A/8",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM328980",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Company Law Reform (Transitional Provisions) Act 1994",
+    "work_id": "act_public_1994_16"
+   },
+   "text": "Company Law Reform (Transitional Provisions) Act 1994",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "as in force",
+   "excerpt": "The provisions of this section (as in force before the commencement of the «Company Law Reform (Transitional Provisions) Act 1994» ) shall continue to apply in relation to every association constituted before the commencement of that Act.",
+   "headings": [
+    "prov 50A Community water supply associations",
+    "crosshead Development of Crown land",
+    "part 3 Purchase and development of land"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "savings words: 'as in force before the commencement of' the 1994 Act ... 'shall continue to apply'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "LMS102904#535#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS102904",
+   "instrument_title": "Financial Market Infrastructures Act 2021",
+   "site": "sch1:2/3",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM202038",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Netting is valid and enforceable",
+    "instrument_id": "DLM199363",
+    "kind": "prov",
+    "label": "156T",
+    "status": "repealed"
+   },
+   "text": "Sections 156T",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "repeal",
+   "excerpt": " «Sections 156T» and 156U of the BPS Act 1989 continue to apply to any netting that is done before the repeal date.",
+   "headings": [
+    "prov 2 Continuation of provisions of Part 5C of BPS Act 1989 relating to settlements, etc",
+    "part 1 Provisions relating to this Act as enacted",
+    "schedule 1 Transitional, savings, and related provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "savings clause: old sections 'continue to apply' to netting done 'before the repeal date'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "DLM25627#126#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM25627",
+   "instrument_title": "Extradition Act 1999",
+   "site": "body:23/5/b",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM68989",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Execution of decision of Court of Appeal on appeal relating to bail",
+    "instrument_id": "DLM68379",
+    "kind": "prov",
+    "label": "49",
+    "status": "repealed"
+   },
+   "text": "section 49",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "as it read",
+   "excerpt": " «section 49» of the Bail Act 2000 must be read as it read immediately before the commencement date as defined in section 39…",
+   "headings": [
+    "prov 23 Procedure following arrest",
+    "crosshead Extradition proceedings",
+    "part 3 Extradition from New Zealand to certain treaty countries and certain Commonwealth and other countries"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "c"
+   ],
+   "reason": "'must be read as it read immediately before the commencement date'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "DLM147087#5216#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM147087",
+   "instrument_title": "Oranga Tamariki Act 1989",
+   "site": "sch3#schedule.misc",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM53756",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Children and Young Persons Act 1974 amended",
+    "instrument_id": "DLM53347",
+    "kind": "prov",
+    "label": "50",
+    "status": "repealed"
+   },
+   "text": "Act(s)",
+   "class": "c",
+   "rule": "repeal-heading",
+   "cue": "schedule 3: Enactments repealed",
+   "excerpt": "Amendment(s) incorporated in the «Act(s)» .",
+   "headings": [
+    "schedule 3 Enactments repealed"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "editorial note inside the 'Enactments repealed' schedule",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "amending-words"
+  },
+  {
+   "key": "LMS96209#2067#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "LMS96209",
+   "instrument_title": "Social Security Regulations 2018",
+   "site": "body:295/15",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM5740114",
+   "target_status": "revoked",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "revoked",
+    "title": "Social Security (Overseas Pension Deduction) Regulations 2013",
+    "work_id": "secondary-legislation_pco-drafted_2013_463"
+   },
+   "text": "Social Security (Overseas Pension Deduction) Regulations 2013",
+   "class": "c",
+   "rule": "repeal-heading",
+   "cue": "prov 295: Revocations",
+   "excerpt": " «Social Security (Overseas Pension Deduction) Regulations 2013» (SR 2013/463):",
+   "headings": [
+    "prov 295 Revocations",
+    "subpart 6 Revocations",
+    "part 8 Other provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "entry in the 'Revocations' regulation that revokes the cited regulations",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "repeal-heading"
+  },
+  {
+   "key": "DLM4324813#315#inactive instrument (manifest)",
+   "list": "inactive instrument (manifest)",
+   "instrument_id": "DLM4324813",
+   "instrument_title": "Ngāti Whātua Ōrākei Claims Settlement Act 2012",
+   "site": "body:100",
+   "site_status": "live",
+   "scope": "act-citation",
+   "target_id": "DLM252326",
+   "target_status": "repealed",
+   "target": {
+    "named_by": "leg-title text",
+    "status": "repealed",
+    "title": "Orakei Act 1991",
+    "work_id": "act_public_1991_122"
+   },
+   "text": "Orakei Act 1991",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "repealed",
+   "excerpt": "The «Orakei Act 1991» (1991 No 122) is repealed.",
+   "headings": [
+    "prov 100 Orakei Act 1991 repealed",
+    "subpart 3 Repeal of Orakei Act 1991 and consequential amendments to other enactments",
+    "part 5 Transitional provisions, consequential amendments, etc"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "'The Orakei Act 1991 (1991 No 122) is repealed.'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "DLM3250400#48#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM3250400",
+   "instrument_title": "Immigration and Protection Tribunal Regulations 2010",
+   "site": "sch1:2/2",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM3250435",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Form of witness summons",
+    "instrument_id": "DLM3250400",
+    "kind": "prov",
+    "label": "13",
+    "status": "repealed"
+   },
+   "text": "regulation 13",
+   "class": "c",
+   "rule": "acknowledged",
+   "cue": "as in force",
+   "excerpt": "On and after the commencement of this clause, if the summons complies with «regulation 13» and the Schedule (as in force before their revocation by the amendment regulations), the summons must be treat…",
+   "headings": [
+    "prov 2 Witness summons issued before commencement",
+    "part 1 Provisions relating to Immigration and Protection Tribunal Amendment Regulations 2019",
+    "schedule 1 Transitional, savings, and related provisions"
+   ],
+   "evidence": "mechanical",
+   "reading": "c",
+   "fits": [
+    "b",
+    "c"
+   ],
+   "reason": "'as in force before their revocation by the amendment regulations'",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "c",
+   "rule_now": "acknowledged"
+  },
+  {
+   "key": "DLM335469#96#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM335469",
+   "instrument_title": "Victoria University of Wellington Act 1961",
+   "site": "sch2#empowering-prov",
+   "site_status": "repealed",
+   "scope": "internal",
+   "target_id": "DLM335888",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Conferment of degrees",
+    "instrument_id": "DLM335469",
+    "kind": "prov",
+    "label": "19",
+    "status": "repealed"
+   },
+   "text": "s 19",
+   "class": "d",
+   "rule": "site-inactive",
+   "cue": "repealed",
+   "excerpt": " «s 19» ",
+   "headings": [
+    "schedule 2 Degrees and other academic qualifications"
+   ],
+   "evidence": "mechanical",
+   "reading": "d",
+   "fits": [
+    "d"
+   ],
+   "reason": "Schedule 2 repealed on 1 January 1991 (history note)",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "d",
+   "rule_now": "site-inactive"
+  },
+  {
+   "key": "DLM351232#56#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM351232",
+   "instrument_title": "Decimal Currency Act 1964",
+   "site": "sch#DLM351636#empowering-prov",
+   "site_status": "repealed",
+   "scope": "internal",
+   "target_id": "DLM351272",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Minister may issue coins",
+    "instrument_id": "DLM351232",
+    "kind": "prov",
+    "label": "10",
+    "status": "repealed"
+   },
+   "text": "10(1), (2)(a)",
+   "class": "d",
+   "rule": "site-inactive",
+   "cue": "repealed",
+   "excerpt": "ss 9(1), «10(1), (2)(a)» ",
+   "headings": [
+    "schedule Denominations and standard composition of coins"
+   ],
+   "evidence": "mechanical",
+   "reading": "d",
+   "fits": [
+    "d"
+   ],
+   "reason": "the Schedule repealed on 1 February 1990 (history note)",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "d",
+   "rule_now": "site-inactive"
+  },
+  {
+   "key": "DLM3339302#1227#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM3339302",
+   "instrument_title": "Sale and Supply of Alcohol Act 2012",
+   "site": "sch4#empowering-prov",
+   "site_status": "repealed",
+   "scope": "internal",
+   "target_id": "LMS875425",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Game, and other terms, defined",
+    "instrument_id": "DLM3339302",
+    "kind": "prov",
+    "label": "45B",
+    "status": "repealed"
+   },
+   "text": "s 45B(1)",
+   "class": "d",
+   "rule": "site-inactive",
+   "cue": "repealed",
+   "excerpt": " «s 45B(1)» ",
+   "headings": [
+    "schedule 4 Rugby World Cup 2023 extended trading hours: game details"
+   ],
+   "evidence": "mechanical",
+   "reading": "d",
+   "fits": [
+    "d"
+   ],
+   "reason": "Schedule 4 repealed on 31 October 2023 (history note)",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "d",
+   "rule_now": "site-inactive"
+  },
+  {
+   "key": "DLM6959800#2573#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM6959800",
+   "instrument_title": "High Court Rules 2016",
+   "site": "sch1#empowering-prov",
+   "site_status": "repealed",
+   "scope": "internal",
+   "target_id": "DLM6952951",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Documents to be served on and filed and served by defendant",
+    "instrument_id": "DLM6959800",
+    "kind": "prov",
+    "label": "29.7",
+    "status": "repealed"
+   },
+   "text": "r 29.7(a)",
+   "class": "d",
+   "rule": "site-inactive",
+   "cue": "repealed",
+   "excerpt": " «r 29.7(a)» ",
+   "headings": [
+    "form CL 1 Commercial list",
+    "head4 Using High Court Rules forms",
+    "schedule 1 Forms"
+   ],
+   "evidence": "mechanical",
+   "reading": "d",
+   "fits": [
+    "d"
+   ],
+   "reason": "form CL 1 revoked on 1 August 2019 (history note)",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "d",
+   "rule_now": "site-inactive"
+  },
+  {
+   "key": "DLM3186502#31#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM3186502",
+   "instrument_title": "Airports (Cost Recovery for Processing of International Travellers) Act 2014",
+   "site": "body:9/4/a",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM220043",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Working hours of Customs",
+    "instrument_id": "DLM220030",
+    "kind": "prov",
+    "label": "3",
+    "status": "repealed"
+   },
+   "text": "regulation 3",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "in relation to Customs, the working hours prescribed by, or determined under, «regulation 3» of the Customs and Excise Regulations 1996:",
+   "headings": [
+    "prov 9 Payment for non-routine processing",
+    "crosshead Liability for charges",
+    "part 2 Cost recovery"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "the definition of Customs working hours still relies on repealed reg 3; the 'live reg 3' that made the rules say (e) is the outline of the old regulations (skeleton text), not a live provision",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM169542#2#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM169542",
+   "instrument_title": "Life Insurance Act 1908",
+   "site": "body:1/3",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM169550",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Interpretation",
+    "instrument_id": "DLM169542",
+    "kind": "prov",
+    "label": "2",
+    "status": "repealed"
+   },
+   "text": "Sections 2 to 40",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "Part 1—Life Insurance Companies. ( «Sections 2 to 40» ).",
+   "headings": [
+    "prov 1 Short Title"
+   ],
+   "evidence": "mechanical",
+   "reading": "e",
+   "fits": [
+    "e"
+   ],
+   "reason": "the arrangement statement's range 'Sections 2 to 40' starts at a repealed section; the range is a description, not a citation of s 2 alone (the rules said (e) only because of skeleton text)",
+   "judgment": true,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM341365#304#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM341365",
+   "instrument_title": "Overseas Investment Regulations 2005",
+   "site": "body:43/b/i",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM169746",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Life funds separate",
+    "instrument_id": "DLM169542",
+    "kind": "prov",
+    "label": "15",
+    "status": "repealed"
+   },
+   "text": "section 15",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "Life Insurance Fund within the meaning of «section 15» of the Life Insurance Act 1908 if the overseas person carries on any other business; or",
+   "headings": [
+    "prov 43 Exemption for life insurance",
+    "crosshead Exemptions from requirement for consent",
+    "part 2 Exemptions"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "inserted in 2018 beside the Insurance (Prudential Supervision) Act 2010's statutory funds: life funds under the old Act named on purpose (skeleton text made the rules say (e))",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "DLM15636#237#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM15636",
+   "instrument_title": "Remuneration Authority Act 1977",
+   "site": "body:25/1",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM139140",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Appointment of Commissions of Inquiry",
+    "instrument_id": "DLM139130",
+    "kind": "prov",
+    "label": "2",
+    "status": "repealed"
+   },
+   "text": "sections 2",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "… inquiry under the Commissions of Inquiry Act 1908, and the provisions of that Act, except «sections 2» , 4A, 11, and 12, shall apply accordingly.",
+   "headings": [
+    "prov 25 Powers of Authority"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "the exception 'except sections 2, 4A, 11, and 12' names a repealed section as current; harmless but stale (skeleton text made the rules say (e))",
+   "judgment": true,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "a",
+   "rule_now": "no-cue"
+  },
+  {
+   "key": "LMS539249#4#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "LMS539249",
+   "instrument_title": "Legislation Act 2019 Commencement Order 2021",
+   "site": "body:2",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM7298484",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Review of revision programme provisions after 30 June 2020",
+    "instrument_id": "DLM7298104",
+    "kind": "prov",
+    "label": "148",
+    "status": "repealed"
+   },
+   "text": "section 148",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "The Legislation Act 2019 (other than Part 4, «section 148» , and the provisions that are already in force) comes into force on 28 October 2021.",
+   "headings": [
+    "prov 2 Commencement of Legislation Act 2019"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "commencement order: 'comes into force on 28 October 2021' with s 148 excepted",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "commencement"
+  },
+  {
+   "key": "DLM211511#776#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM211511",
+   "instrument_title": "Credit Contracts and Consumer Finance Act 2003",
+   "site": "body:83ZR",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM213500",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Application of Commerce Act 1986",
+    "instrument_id": "DLM211511",
+    "kind": "prov",
+    "label": "113",
+    "status": "repealed"
+   },
+   "text": "section 113(b)",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "Nothing in this Part limits «section 113(b)» (which applies section 90 of the Commerce Act 1986 (conduct by servants or agents) for the purposes of this Ac…",
+   "headings": [
+    "prov 83ZR Part does not limit application of rules relating to conduct of servants or agents",
+    "subpart 7 Miscellaneous provisions",
+    "part 3A Repossession of consumer goods under consumer credit contract"
+   ],
+   "evidence": "mechanical",
+   "reading": "a",
+   "fits": [
+    "a"
+   ],
+   "reason": "the words describe the repealed s 113 ('which applies section 90 of the Commerce Act 1986'); the live s 113 is now 'Disposal of things seized'",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "e",
+   "rule_now": "label-live"
+  },
+  {
+   "key": "DLM74895#3#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM74895",
+   "instrument_title": "Reserves and Other Lands Disposal Act 1983",
+   "site": "body:2",
+   "site_status": "live",
+   "scope": "external",
+   "target_id": "DLM256258",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Effect of setting apart land as State forest land",
+    "instrument_id": "DLM255625",
+    "kind": "prov",
+    "label": "19",
+    "status": "repealed"
+   },
+   "text": "section 19(1)",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "…ired that it should be declared to be Crown land subject to the Land Act 1948: And whereas «section 19(1)» of the Forests Act 1949 prohibits the revocation of the setting apart of land as State forest land except by A…",
+   "headings": [
+    "prov 2 State forests"
+   ],
+   "evidence": "mechanical",
+   "reading": "b",
+   "fits": [
+    "b"
+   ],
+   "reason": "a recital ('And whereas section 19(1) ... prohibits ...') before a one-off 1983 revocation",
+   "judgment": false,
+   "verdict": "wrong",
+   "coarse_verdict": "wrong",
+   "verdict_evidence": "reading-based",
+   "class_now": "b",
+   "rule_now": "recital"
+  },
+  {
+   "key": "DLM2044900#228#repealed provision",
+   "list": "repealed provision",
+   "instrument_id": "DLM2044900",
+   "instrument_title": "Local Government (Auckland Council) Act 2009",
+   "site": "body:37/1",
+   "site_status": "live",
+   "scope": "internal",
+   "target_id": "DLM3338617",
+   "target_status": "repealed",
+   "target": {
+    "heading": "Limitations on Auckland Transport acting under section 46(1)(c) or 47",
+    "instrument_id": "DLM2044900",
+    "kind": "prov",
+    "label": "48",
+    "status": "repealed"
+   },
+   "text": "section 48(2)(a)",
+   "class": "e",
+   "rule": "label-live",
+   "cue": "live provision with the same label",
+   "excerpt": "arterial road means a road that is classified as an arterial road under «section 48(2)(a)» ",
+   "headings": [
+    "prov 37 Interpretation",
+    "part 4 Transport management for Auckland"
+   ],
+   "evidence": "mechanical",
+   "reading": "e",
+   "fits": [
+    "e"
+   ],
+   "reason": "'classified ... under section 48(2)(a)' fits the live s 48 (Auckland Roading Classification Framework); only the link points at the repealed s 48",
+   "judgment": false,
+   "verdict": "correct",
+   "coarse_verdict": "correct",
+   "verdict_evidence": "reading-based",
+   "class_now": "e",
+   "rule_now": "label-live"
+  }
+ ],
+ "precision": {
+  "a": {
+   "sampled": 16,
+   "correct": 4,
+   "precision": 0.25,
+   "wilson95": [
+    0.102,
+    0.495
+   ]
+  },
+  "b": {
+   "sampled": 14,
+   "correct": 13,
+   "precision": 0.929,
+   "wilson95": [
+    0.685,
+    0.987
+   ]
+  },
+  "c": {
+   "sampled": 8,
+   "correct": 8,
+   "precision": 1.0,
+   "wilson95": [
+    0.676,
+    1.0
+   ]
+  },
+  "d": {
+   "sampled": 4,
+   "correct": 4,
+   "precision": 1.0,
+   "wilson95": [
+    0.51,
+    1.0
+   ]
+  },
+  "e": {
+   "sampled": 8,
+   "correct": 2,
+   "precision": 0.25,
+   "wilson95": [
+    0.071,
+    0.591
+   ]
+  },
+  "overall": {
+   "sampled": 50,
+   "correct": 31,
+   "precision": 0.62,
+   "wilson95": [
+    0.482,
+    0.741
+   ]
+  }
+ },
+ "population_weighted_precision": {
+  "estimate": 0.771,
+  "population": {
+   "a": 3499,
+   "b": 8458,
+   "c": 1967,
+   "d": 388,
+   "e": 102
+  },
+  "note": "each class's sample precision weighed by its share of the rows the sample was drawn from"
+ },
+ "coarse_precision": {
+  "stale": {
+   "sampled": 16,
+   "correct": 4,
+   "precision": 0.25,
+   "wilson95": [
+    0.102,
+    0.495
+   ]
+  },
+  "deliberate": {
+   "sampled": 22,
+   "correct": 21,
+   "precision": 0.955,
+   "wilson95": [
+    0.782,
+    0.992
+   ]
+  },
+  "site inactive": {
+   "sampled": 4,
+   "correct": 4,
+   "precision": 1.0,
+   "wilson95": [
+    0.51,
+    1.0
+   ]
+  },
+  "unclear": {
+   "sampled": 8,
+   "correct": 2,
+   "precision": 0.25,
+   "wilson95": [
+    0.071,
+    0.591
+   ]
+  },
+  "overall": {
+   "sampled": 50,
+   "correct": 31,
+   "precision": 0.62,
+   "wilson95": [
+    0.482,
+    0.741
+   ]
+  }
+ },
+ "confusion": {
+  "a->a": 4,
+  "a->b": 10,
+  "a->e": 2,
+  "b->a": 1,
+  "b->b": 13,
+  "c->c": 8,
+  "d->d": 4,
+  "e->a": 3,
+  "e->b": 3,
+  "e->e": 2
+ },
+ "judgment_calls": {
+  "a": 4,
+  "b": 1,
+  "e": 3
+ },
+ "now": {
+  "rows_file_classes": {
+   "a": 15,
+   "b": 22,
+   "c": 7,
+   "d": 4,
+   "e": 2
+  },
+  "agree_with_reading": 39,
+  "unchanged": 38,
+  "note": "rows whose class the later rules changed were read before the change; their agreement is not an unbiased measure of the later rules"
+ }
+}

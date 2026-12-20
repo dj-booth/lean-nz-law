@@ -1,0 +1,1262 @@
+{
+ "kind": "corpus-run-summary",
+ "note": "Structural checks of published text, not legal advice. Not an official version of New Zealand legislation. Written by docs/review/corpus_run_summary.py from a tools/corpus_run.py work folder; no corpus text.",
+ "written_at_commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+ "corpus": {
+  "code": {
+   "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+   "tools_dirty": false
+  },
+  "keys": {
+   "ingest": "209dc52d58414201d0e3d46ea4eef57655e3c828aa45fe965cdb044bbb7f4275",
+   "index": "ff10fbb990049a99a3ddfa2320f6156252f9d282fd3e472f111e3991dbf69544",
+   "generate": "3326b3fa04222e7929b1e823a73b3090c160097f5fc01ce571cb9bfed74964a0"
+  },
+  "python": "3.14.3",
+  "platform": "darwin-arm64",
+  "lean": "Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)",
+  "files": 8890,
+  "normalized": 8890,
+  "refused": 0,
+  "refused_by_reason": {},
+  "root_elements": {
+   "act": 2992,
+   "regulation": 5898
+  },
+  "corpus_manifest": {
+   "sha256 matches": 8890
+  },
+  "out_of_scope": {
+   "works_listed": 35913,
+   "with_an_xml_file_here": 8890,
+   "without_an_xml_file_here_by_group_and_status": {
+    "act-public": {
+     "not_yet_in_force": 5,
+     "repealed": 11617
+    },
+    "secondary-legislation-agency-drafted": {
+     "expired": 246,
+     "in_force": 8275,
+     "revoked": 1338,
+     "unknown": 3
+    },
+    "secondary-legislation-pco-drafted": {
+     "in_force": 1,
+     "not_yet_in_force": 25,
+     "revoked": 5513
+    }
+   },
+   "version_ids_with_a_tilde": 9862,
+   "in_force_without_xml_other_than_agency_drafted": [
+    {
+     "version_id": "secondary-legislation_pco-drafted_2001_007_en_2007-09-03",
+     "title": "Electoral Amendment Regulations 2001",
+     "group": "secondary-legislation-pco-drafted"
+    }
+   ],
+   "note": "Works the corpus manifest lists that have no XML file here: repealed and revoked works, works not yet in force, and agency-drafted secondary legislation (HTML and PDF only). Out of scope; logged as metadata."
+  },
+  "index": {
+   "stats": {
+    "source": "xml",
+    "files": 8890,
+    "parsed": 8890,
+    "refused": 0,
+    "refused_but_classified": 0,
+    "unparsed_copies": 0,
+    "ids": 1471522,
+    "shared_ids": 146,
+    "history_links": 43391,
+    "amending_leg_titles": 30
+   },
+   "uniqueness": {
+    "root_ids": 8890,
+    "root_ids_in_more_than_one_file": 0,
+    "ids_in_more_than_one_file": 146,
+    "ids_that_are_host_targets_in_more_than_one_file": 1,
+    "ids_with_a_tilde": 0
+   },
+   "bytes": 5844119
+  },
+  "invocations": [
+   {
+    "invocation": 0,
+    "finished": "2026-12-15T22:42:54-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 133.3,
+     "parsed": 8890,
+     "cached": 0,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 134.5,
+     "rebuilt": true
+    }
+   },
+   {
+    "invocation": 1,
+    "finished": "2026-12-15T22:43:35-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 1.4,
+     "parsed": 0,
+     "cached": 8890,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 32.2,
+     "regenerated": true,
+     "written": 17796,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 17796
+    },
+    "prove": {
+     "seconds": 1.8,
+     "modules": 17796,
+     "proved_now": 0,
+     "cached": 0,
+     "not_proved": 0,
+     "rc_0": 0,
+     "max_peak_rss_mb": 0,
+     "stopped": {
+      "next_job": 0,
+      "of": 17796,
+      "path": "Gen/Data/Dlm6766"
+     }
+    }
+   },
+   {
+    "invocation": 2,
+    "finished": "2026-12-15T23:45:51-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 4.0,
+     "parsed": 0,
+     "cached": 8890,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 0.6,
+     "regenerated": false,
+     "written": 0,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 17796
+    },
+    "prove": {
+     "seconds": 3724.7,
+     "modules": 17796,
+     "proved_now": 17796,
+     "cached": 0,
+     "not_proved": 0,
+     "rc_0": 17796,
+     "max_peak_rss_mb": 2043,
+     "stopped": null
+    }
+   },
+   {
+    "invocation": 3,
+    "finished": "2026-12-15T23:46:50-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 2.7,
+     "parsed": 0,
+     "cached": 8890,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 2.7,
+     "regenerated": false,
+     "written": 0,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 17796
+    },
+    "prove": {
+     "seconds": 1.7,
+     "modules": 17796,
+     "proved_now": 0,
+     "cached": 17796,
+     "not_proved": 0,
+     "rc_0": 17796,
+     "max_peak_rss_mb": 2043,
+     "stopped": null
+    }
+   }
+  ],
+  "instruments": {
+   "instruments": 8890,
+   "by_kind": {
+    "act": 2992,
+    "regulation": 5898
+   },
+   "split_into_parts": 6,
+   "check_parts": 16,
+   "IntRef": 208621,
+   "ExtRef": 191965,
+   "importing_other_instruments": 6535,
+   "fully_checked": 8890,
+   "claims_in_fully_checked": {
+    "IntRef": 208621,
+    "ExtRef": 191965
+   },
+   "most_imported": [
+    {
+     "id": "DLM7298104",
+     "title": "Legislation Act 2019",
+     "imported_by": 694,
+     "importers_check_wall_s": 760.4
+    },
+    {
+     "id": "DLM394191",
+     "title": "Fisheries Act 1996",
+     "imported_by": 382,
+     "importers_check_wall_s": 315.2
+    },
+    {
+     "id": "DLM230264",
+     "title": "Resource Management Act 1991",
+     "imported_by": 366,
+     "importers_check_wall_s": 420.1
+    },
+    {
+     "id": "DLM319569",
+     "title": "Companies Act 1993",
+     "imported_by": 351,
+     "importers_check_wall_s": 480.4
+    },
+    {
+     "id": "DLM160808",
+     "title": "Public Finance Act 1989",
+     "imported_by": 316,
+     "importers_check_wall_s": 479.8
+    }
+   ]
+  },
+  "lean_modules": {
+   "modules_recorded": 17796,
+   "rc_0": 17796,
+   "rc_other": [],
+   "killed": [],
+   "by_kind": {
+    "check": {
+     "modules": 8890,
+     "rc_0": 8890,
+     "peak_rss_mb": {
+      "n": 8890,
+      "sum": 2948488,
+      "min": 289,
+      "max": 2043,
+      "p50": 301,
+      "p90": 378,
+      "p99": 836
+     },
+     "wall_s": {
+      "n": 8890,
+      "sum": 2308.0,
+      "min": 0.13,
+      "max": 9.46,
+      "p50": 0.16,
+      "p90": 0.35,
+      "p99": 2.19
+     }
+    },
+    "check-part": {
+     "modules": 16,
+     "rc_0": 16,
+     "peak_rss_mb": {
+      "n": 16,
+      "sum": 19009,
+      "min": 399,
+      "max": 1616,
+      "p50": 1440,
+      "p90": 1536,
+      "p99": 1616
+     },
+     "wall_s": {
+      "n": 16,
+      "sum": 88.7,
+      "min": 0.79,
+      "max": 8.79,
+      "p50": 6.89,
+      "p90": 8.41,
+      "p99": 8.79
+     }
+    },
+    "data": {
+     "modules": 8890,
+     "rc_0": 8890,
+     "peak_rss_mb": {
+      "n": 8890,
+      "sum": 2527889,
+      "min": 281,
+      "max": 703,
+      "p50": 282,
+      "p90": 288,
+      "p99": 321
+     },
+     "wall_s": {
+      "n": 8890,
+      "sum": 1315.1,
+      "min": 0.13,
+      "max": 3.47,
+      "p50": 0.13,
+      "p90": 0.17,
+      "p99": 0.39
+     }
+    }
+   },
+   "peak_rss_mb": {
+    "n": 17796,
+    "sum": 5495386,
+    "min": 281,
+    "max": 2043,
+    "p50": 291,
+    "p90": 325,
+    "p99": 716
+   },
+   "wall_s": {
+    "n": 17796,
+    "sum": 3711.9,
+    "min": 0.13,
+    "max": 9.46,
+    "p50": 0.14,
+    "p90": 0.24,
+    "p99": 1.58
+   },
+   "cpu_s_sum": 3956.4,
+   "limit_mb": 6144,
+   "above_half_the_limit": 0,
+   "largest_peak_rss": [
+    {
+     "path": "Gen/Check/Dlm147087",
+     "title": "Oranga Tamariki Act 1989",
+     "peak_rss_mb": 2043,
+     "wall_s": 8.66,
+     "bytes": 196926
+    },
+    {
+     "path": "Gen/Check/Dlm6292900",
+     "title": "Financial Markets Conduct Regulations 2014",
+     "peak_rss_mb": 1869,
+     "wall_s": 9.46,
+     "bytes": 192237
+    },
+    {
+     "path": "Gen/Check/Dlm2136500",
+     "title": "Search and Surveillance Act 2012",
+     "peak_rss_mb": 1776,
+     "wall_s": 7.44,
+     "bytes": 207595
+    },
+    {
+     "path": "Gen/Check/Lms170674",
+     "title": "Education and Training Act 2020",
+     "peak_rss_mb": 1755,
+     "wall_s": 8.94,
+     "bytes": 197377
+    },
+    {
+     "path": "Gen/Check/Dlm1400100",
+     "title": "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009",
+     "peak_rss_mb": 1715,
+     "wall_s": 9.13,
+     "bytes": 195150
+    },
+    {
+     "path": "Gen/Check/Lms1035805",
+     "title": "Planning Act 2026",
+     "peak_rss_mb": 1659,
+     "wall_s": 7.42,
+     "bytes": 184941
+    },
+    {
+     "path": "Gen/Check/Dlm142994",
+     "title": "Family Court Rules 2002",
+     "peak_rss_mb": 1652,
+     "wall_s": 7.34,
+     "bytes": 202900
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part3",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1616,
+     "wall_s": 8.79,
+     "bytes": 161180
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part0",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1536,
+     "wall_s": 8.41,
+     "bytes": 181854
+    },
+    {
+     "path": "Gen/Check/Dlm170872",
+     "title": "Local Government Act 2002",
+     "peak_rss_mb": 1518,
+     "wall_s": 5.73,
+     "bytes": 144341
+    }
+   ],
+   "longest_wall": [
+    {
+     "path": "Gen/Check/Dlm6292900",
+     "title": "Financial Markets Conduct Regulations 2014",
+     "wall_s": 9.46,
+     "peak_rss_mb": 1869
+    },
+    {
+     "path": "Gen/Check/Dlm1400100",
+     "title": "Taxation (International Taxation, Life Insurance, and Remedial Matters) Act 2009",
+     "wall_s": 9.13,
+     "peak_rss_mb": 1715
+    },
+    {
+     "path": "Gen/Check/Lms170674",
+     "title": "Education and Training Act 2020",
+     "wall_s": 8.94,
+     "peak_rss_mb": 1755
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part3",
+     "title": "Income Tax Act 2007",
+     "wall_s": 8.79,
+     "peak_rss_mb": 1616
+    },
+    {
+     "path": "Gen/Check/Dlm147087",
+     "title": "Oranga Tamariki Act 1989",
+     "wall_s": 8.66,
+     "peak_rss_mb": 2043
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part0",
+     "title": "Income Tax Act 2007",
+     "wall_s": 8.41,
+     "peak_rss_mb": 1536
+    },
+    {
+     "path": "Gen/Check/Dlm6783102/Part0",
+     "title": "Social Security Act 2018",
+     "wall_s": 7.47,
+     "peak_rss_mb": 1504
+    },
+    {
+     "path": "Gen/Check/Dlm6783102/Part1",
+     "title": "Social Security Act 2018",
+     "wall_s": 7.47,
+     "peak_rss_mb": 1474
+    },
+    {
+     "path": "Gen/Check/Dlm2136500",
+     "title": "Search and Surveillance Act 2012",
+     "wall_s": 7.44,
+     "peak_rss_mb": 1776
+    },
+    {
+     "path": "Gen/Check/Lms1035805",
+     "title": "Planning Act 2026",
+     "wall_s": 7.42,
+     "peak_rss_mb": 1659
+    }
+   ]
+  },
+  "disk": {
+   "xml": {
+    "files": 8890,
+    "bytes": 734019789
+   },
+   "normalized_json": {
+    "files": 8890,
+    "bytes": 2582269584
+   },
+   "id_index": {
+    "files": 1,
+    "bytes": 5844119
+   },
+   "lean_sources": {
+    "files": 17796,
+    "bytes": 78118005
+   },
+   "olean": {
+    "files": 17797,
+    "bytes": 4341271056
+   },
+   "ilean": {
+    "files": 17797,
+    "bytes": 188390340
+   },
+   "journals_and_manifests": {
+    "files": 8,
+    "bytes": 24815505
+   },
+   "failure_logs": {
+    "files": 0,
+    "bytes": 0
+   },
+   "work_folder_total_bytes": 7220708609,
+   "smallest_module_olean_bytes": 36320
+  },
+  "cold_seconds": {
+   "ingest": 133.3,
+   "index": 134.5,
+   "generate": 32.2,
+   "prove": 3724.7
+  }
+ },
+ "invocations_logged": {
+  "A": {
+   "rc": 0,
+   "wall_s": 268.6,
+   "peak_rss_mb": 1494
+  },
+  "B": {
+   "rc": 3,
+   "wall_s": 36.9,
+   "peak_rss_mb": 3112
+  },
+  "C1": {
+   "rc": 0,
+   "wall_s": 3730.2,
+   "peak_rss_mb": 2043
+  },
+  "D": {
+   "rc": 0,
+   "wall_s": 7.7,
+   "peak_rss_mb": 313
+  }
+ },
+ "compared_with_before": {
+  "before": "results/corpus/lean-build-summary.json",
+  "modules": [
+   17796,
+   17796
+  ],
+  "instruments_fully_checked": [
+   8890,
+   8890
+  ],
+  "claims_IntRef": [
+   208621,
+   208621
+  ],
+  "claims_ExtRef": [
+   191965,
+   191965
+  ],
+  "lean_wall_s": [
+   5546.1,
+   3711.9
+  ],
+  "largest_peak_rss_mb": [
+   2073,
+   2043
+  ],
+  "same_claims": true
+ },
+ "compared_with_ledger": {
+  "wall_s_by_this_runs_module_time": {
+   "under_1_s_here": {
+    "modules": 17475,
+    "wall_s_here": 2955.2,
+    "wall_s_there": 4674.5
+   },
+   "1_s_or_more_here": {
+    "modules": 321,
+    "wall_s_here": 756.7,
+    "wall_s_there": 871.6
+   }
+  },
+  "modules_here": 17796,
+  "modules_there": 17796,
+  "paths_in_both": 17796,
+  "rc_0_in_both": 17796,
+  "wall_s_sum": {
+   "here": 3711.9,
+   "there": 5546.1
+  },
+  "peak_rss_mb_max": {
+   "here": 2043,
+   "there": 2073
+  },
+  "peak_rss_mb_difference": {
+   "min": -137,
+   "p50": 1,
+   "max": 281,
+   "abs_over_50_mb": 51
+  },
+  "wall_s_difference": {
+   "min": -1.4,
+   "p50": -0.07,
+   "max": 0.3
+  },
+  "wall_ratio_here_over_there_modules_of_1_s_or_more": {
+   "n": 410,
+   "p50": 0.8533333333333334,
+   "min": 0.57,
+   "max": 1.0
+  }
+ },
+ "pilot": {
+  "code": {
+   "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+   "tools_dirty": false
+  },
+  "keys": {
+   "ingest": "209dc52d58414201d0e3d46ea4eef57655e3c828aa45fe965cdb044bbb7f4275",
+   "index": "ff10fbb990049a99a3ddfa2320f6156252f9d282fd3e472f111e3991dbf69544",
+   "generate": "3326b3fa04222e7929b1e823a73b3090c160097f5fc01ce571cb9bfed74964a0"
+  },
+  "python": "3.14.3",
+  "platform": "darwin-arm64",
+  "lean": "Lean (version 4.23.0, arm64-apple-darwin23.6.0, commit 50aaf682e9b74ab92880292a25c68baa1cc81c87, Release)",
+  "files": 25,
+  "normalized": 25,
+  "refused": 0,
+  "refused_by_reason": {},
+  "root_elements": {
+   "act": 25
+  },
+  "corpus_manifest": {
+   "no manifest": 25
+  },
+  "out_of_scope": null,
+  "index": {
+   "stats": {
+    "source": "xml",
+    "files": 25,
+    "parsed": 25,
+    "refused": 0,
+    "refused_but_classified": 0,
+    "unparsed_copies": 0,
+    "ids": 183669,
+    "shared_ids": 0,
+    "history_links": 8422,
+    "amending_leg_titles": 0
+   },
+   "uniqueness": {
+    "root_ids": 25,
+    "root_ids_in_more_than_one_file": 0,
+    "ids_in_more_than_one_file": 0,
+    "ids_that_are_host_targets_in_more_than_one_file": 0,
+    "ids_with_a_tilde": 0
+   },
+   "bytes": 671200
+  },
+  "invocations": [
+   {
+    "invocation": 0,
+    "finished": "2026-12-15T23:47:17-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 10.9,
+     "parsed": 25,
+     "cached": 0,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 11.2,
+     "rebuilt": true
+    }
+   },
+   {
+    "invocation": 1,
+    "finished": "2026-12-15T23:47:26-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 0.0,
+     "parsed": 0,
+     "cached": 25,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 2.6,
+     "regenerated": true,
+     "written": 56,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 56
+    },
+    "prove": {
+     "seconds": 1.9,
+     "modules": 56,
+     "proved_now": 0,
+     "cached": 0,
+     "not_proved": 0,
+     "rc_0": 0,
+     "max_peak_rss_mb": 0,
+     "stopped": {
+      "next_job": 0,
+      "of": 56,
+      "path": "Gen/Data/Dlm224791"
+     }
+    }
+   },
+   {
+    "invocation": 2,
+    "finished": "2026-12-15T23:49:26-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 0.0,
+     "parsed": 0,
+     "cached": 25,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 0.0,
+     "regenerated": false,
+     "written": 0,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 56
+    },
+    "prove": {
+     "seconds": 116.8,
+     "modules": 56,
+     "proved_now": 56,
+     "cached": 0,
+     "not_proved": 0,
+     "rc_0": 56,
+     "max_peak_rss_mb": 1628,
+     "stopped": null
+    }
+   },
+   {
+    "invocation": 3,
+    "finished": "2026-12-15T23:49:27-0800",
+    "commit": "ce465ddb03621faf60660d07b1ca2ee69312e0c7",
+    "tools_dirty": false,
+    "ingest": {
+     "seconds": 0.0,
+     "parsed": 0,
+     "cached": 25,
+     "refused": 0,
+     "removed_json": 0,
+     "stopped_before": null
+    },
+    "index": {
+     "seconds": 0.0,
+     "rebuilt": false
+    },
+    "generate": {
+     "seconds": 0.0,
+     "regenerated": false,
+     "written": 0,
+     "unchanged": 0,
+     "removed": 0,
+     "modules": 56
+    },
+    "prove": {
+     "seconds": 0.5,
+     "modules": 56,
+     "proved_now": 0,
+     "cached": 56,
+     "not_proved": 0,
+     "rc_0": 56,
+     "max_peak_rss_mb": 1628,
+     "stopped": null
+    }
+   }
+  ],
+  "instruments": {
+   "instruments": 25,
+   "by_kind": {
+    "act": 25
+   },
+   "split_into_parts": 2,
+   "check_parts": 6,
+   "IntRef": 29645,
+   "ExtRef": 2085,
+   "importing_other_instruments": 24,
+   "fully_checked": 25,
+   "claims_in_fully_checked": {
+    "IntRef": 29645,
+    "ExtRef": 2085
+   },
+   "most_imported": [
+    {
+     "id": "DLM7298104",
+     "title": "Legislation Act 2019",
+     "imported_by": 21,
+     "importers_check_wall_s": 99.8
+    },
+    {
+     "id": "DLM160808",
+     "title": "Public Finance Act 1989",
+     "imported_by": 15,
+     "importers_check_wall_s": 90.3
+    },
+    {
+     "id": "LMS170674",
+     "title": "Education and Training Act 2020",
+     "imported_by": 14,
+     "importers_check_wall_s": 64.8
+    },
+    {
+     "id": "DLM170872",
+     "title": "Local Government Act 2002",
+     "imported_by": 13,
+     "importers_check_wall_s": 72.2
+    },
+    {
+     "id": "DLM319569",
+     "title": "Companies Act 1993",
+     "imported_by": 12,
+     "importers_check_wall_s": 61.9
+    }
+   ]
+  },
+  "lean_modules": {
+   "modules_recorded": 56,
+   "rc_0": 56,
+   "rc_other": [],
+   "killed": [],
+   "by_kind": {
+    "check": {
+     "modules": 25,
+     "rc_0": 25,
+     "peak_rss_mb": {
+      "n": 25,
+      "sum": 19561,
+      "min": 295,
+      "max": 1530,
+      "p50": 642,
+      "p90": 1247,
+      "p99": 1530
+     },
+     "wall_s": {
+      "n": 25,
+      "sum": 56.8,
+      "min": 0.14,
+      "max": 7.39,
+      "p50": 1.31,
+      "p90": 5.59,
+      "p99": 7.39
+     }
+    },
+    "check-part": {
+     "modules": 6,
+     "rc_0": 6,
+     "peak_rss_mb": {
+      "n": 6,
+      "sum": 8596,
+      "min": 1147,
+      "max": 1628,
+      "p50": 1477,
+      "p90": 1593,
+      "p99": 1628
+     },
+     "wall_s": {
+      "n": 6,
+      "sum": 44.7,
+      "min": 5.18,
+      "max": 9.06,
+      "p50": 7.97,
+      "p90": 8.5,
+      "p99": 9.06
+     }
+    },
+    "data": {
+     "modules": 25,
+     "rc_0": 25,
+     "peak_rss_mb": {
+      "n": 25,
+      "sum": 8780,
+      "min": 286,
+      "max": 703,
+      "p50": 332,
+      "p90": 422,
+      "p99": 703
+     },
+     "wall_s": {
+      "n": 25,
+      "sum": 14.9,
+      "min": 0.15,
+      "max": 3.38,
+      "p50": 0.44,
+      "p90": 1.1,
+      "p99": 3.38
+     }
+    }
+   },
+   "peak_rss_mb": {
+    "n": 56,
+    "sum": 36937,
+    "min": 286,
+    "max": 1628,
+    "p50": 522,
+    "p90": 1369,
+    "p99": 1593
+   },
+   "wall_s": {
+    "n": 56,
+    "sum": 116.4,
+    "min": 0.14,
+    "max": 9.06,
+    "p50": 1.05,
+    "p90": 6.15,
+    "p99": 8.5
+   },
+   "cpu_s_sum": 127.2,
+   "limit_mb": 6144,
+   "above_half_the_limit": 0,
+   "largest_peak_rss": [
+    {
+     "path": "Gen/Check/Dlm1512300/Part3",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1628,
+     "wall_s": 8.5,
+     "bytes": 163935
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part0",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1593,
+     "wall_s": 9.06,
+     "bytes": 198463
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part2",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1547,
+     "wall_s": 8.16,
+     "bytes": 182585
+    },
+    {
+     "path": "Gen/Check/Lms170674",
+     "title": "Education and Training Act 2020",
+     "peak_rss_mb": 1530,
+     "wall_s": 7.39,
+     "bytes": 156998
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part1",
+     "title": "Income Tax Act 2007",
+     "peak_rss_mb": 1477,
+     "wall_s": 7.97,
+     "bytes": 183352
+    },
+    {
+     "path": "Gen/Check/Lms1035805",
+     "title": "Planning Act 2026",
+     "peak_rss_mb": 1369,
+     "wall_s": 6.15,
+     "bytes": 142360
+    },
+    {
+     "path": "Gen/Check/Dlm170872",
+     "title": "Local Government Act 2002",
+     "peak_rss_mb": 1247,
+     "wall_s": 4.38,
+     "bytes": 100431
+    },
+    {
+     "path": "Gen/Check/Dlm58316",
+     "title": "Employment Relations Act 2000",
+     "peak_rss_mb": 1227,
+     "wall_s": 4.01,
+     "bytes": 71994
+    },
+    {
+     "path": "Gen/Check/Dlm319569",
+     "title": "Companies Act 1993",
+     "peak_rss_mb": 1205,
+     "wall_s": 5.59,
+     "bytes": 110976
+    },
+    {
+     "path": "Gen/Check/Dlm230264/Part0",
+     "title": "Resource Management Act 1991",
+     "peak_rss_mb": 1204,
+     "wall_s": 5.79,
+     "bytes": 143687
+    }
+   ],
+   "longest_wall": [
+    {
+     "path": "Gen/Check/Dlm1512300/Part0",
+     "title": "Income Tax Act 2007",
+     "wall_s": 9.06,
+     "peak_rss_mb": 1593
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part3",
+     "title": "Income Tax Act 2007",
+     "wall_s": 8.5,
+     "peak_rss_mb": 1628
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part2",
+     "title": "Income Tax Act 2007",
+     "wall_s": 8.16,
+     "peak_rss_mb": 1547
+    },
+    {
+     "path": "Gen/Check/Dlm1512300/Part1",
+     "title": "Income Tax Act 2007",
+     "wall_s": 7.97,
+     "peak_rss_mb": 1477
+    },
+    {
+     "path": "Gen/Check/Lms170674",
+     "title": "Education and Training Act 2020",
+     "wall_s": 7.39,
+     "peak_rss_mb": 1530
+    },
+    {
+     "path": "Gen/Check/Lms1035805",
+     "title": "Planning Act 2026",
+     "wall_s": 6.15,
+     "peak_rss_mb": 1369
+    },
+    {
+     "path": "Gen/Check/Dlm230264/Part0",
+     "title": "Resource Management Act 1991",
+     "wall_s": 5.79,
+     "peak_rss_mb": 1204
+    },
+    {
+     "path": "Gen/Check/Dlm319569",
+     "title": "Companies Act 1993",
+     "wall_s": 5.59,
+     "peak_rss_mb": 1205
+    },
+    {
+     "path": "Gen/Check/Dlm230264/Part1",
+     "title": "Resource Management Act 1991",
+     "wall_s": 5.18,
+     "peak_rss_mb": 1147
+    },
+    {
+     "path": "Gen/Check/Dlm170872",
+     "title": "Local Government Act 2002",
+     "wall_s": 4.38,
+     "peak_rss_mb": 1247
+    }
+   ]
+  },
+  "disk": {
+   "xml": {
+    "files": 25,
+    "bytes": 54044920
+   },
+   "normalized_json": {
+    "files": 25,
+    "bytes": 253010934
+   },
+   "id_index": {
+    "files": 1,
+    "bytes": 671200
+   },
+   "lean_sources": {
+    "files": 56,
+    "bytes": 4042133
+   },
+   "olean": {
+    "files": 57,
+    "bytes": 237499320
+   },
+   "ilean": {
+    "files": 57,
+    "bytes": 7355808
+   },
+   "journals_and_manifests": {
+    "files": 8,
+    "bytes": 81862
+   },
+   "failure_logs": {
+    "files": 0,
+    "bytes": 0
+   },
+   "work_folder_total_bytes": 502661257,
+   "smallest_module_olean_bytes": 60024
+  },
+  "cold_seconds": {
+   "ingest": 10.9,
+   "index": 11.2,
+   "generate": 2.6,
+   "prove": 116.8
+  }
+ },
+ "pilot_invocations_logged": {
+  "A": {
+   "rc": 0,
+   "wall_s": 22.8,
+   "peak_rss_mb": 1516
+  },
+  "B": {
+   "rc": 3,
+   "wall_s": 4.9,
+   "peak_rss_mb": 1251
+  },
+  "C": {
+   "rc": 0,
+   "wall_s": 117.2,
+   "peak_rss_mb": 1628
+  },
+  "D": {
+   "rc": 0,
+   "wall_s": 1.1,
+   "peak_rss_mb": 72
+  }
+ },
+ "extrapolation_from_pilot": {
+  "two_term_rule": {
+   "lean_wall_s_sum": {
+    "fixed_per_module": 0.14,
+    "modules_assumed": 17780,
+    "predicted": 3963.6,
+    "measured": 3711.9,
+    "measured_over_predicted": 0.94
+   },
+   "olean_bytes": {
+    "fixed_per_module": 60024,
+    "modules_assumed": 17780,
+    "predicted": 4247209366.7,
+    "measured": 4341271056,
+    "measured_over_predicted": 1.02
+   }
+  },
+  "scale_by_xml_bytes": 13.58,
+  "scale_by_file_count": 355.6,
+  "assumptions": [
+   "each figure grows in proportion to the XML bytes (or to the file count) from the 25 pilot Acts",
+   "one process at a time on one machine, as measured; no parallel Lean",
+   "the pilot Acts are the corpus's largest and most cited, so per-byte rates from them may differ from the many small secondary instruments; the measured column shows by how much"
+  ],
+  "figures": {
+   "ingest_s": {
+    "pilot": 10.9,
+    "predicted_by_xml_bytes": 148.0,
+    "predicted_by_file_count": 3876.0,
+    "measured": 133.3,
+    "measured_over_bytes_prediction": 0.9,
+    "measured_over_files_prediction": 0.03
+   },
+   "index_s": {
+    "pilot": 11.2,
+    "predicted_by_xml_bytes": 152.1,
+    "predicted_by_file_count": 3982.7,
+    "measured": 134.5,
+    "measured_over_bytes_prediction": 0.88,
+    "measured_over_files_prediction": 0.03
+   },
+   "generate_s": {
+    "pilot": 2.6,
+    "predicted_by_xml_bytes": 35.3,
+    "predicted_by_file_count": 924.6,
+    "measured": 32.2,
+    "measured_over_bytes_prediction": 0.91,
+    "measured_over_files_prediction": 0.03
+   },
+   "prove_s": {
+    "pilot": 116.8,
+    "predicted_by_xml_bytes": 1586.3,
+    "predicted_by_file_count": 41534.1,
+    "measured": 3724.7,
+    "measured_over_bytes_prediction": 2.35,
+    "measured_over_files_prediction": 0.09
+   },
+   "lean_wall_s_sum": {
+    "pilot": 116.4,
+    "predicted_by_xml_bytes": 1580.9,
+    "predicted_by_file_count": 41391.8,
+    "measured": 3711.9,
+    "measured_over_bytes_prediction": 2.35,
+    "measured_over_files_prediction": 0.09
+   },
+   "lean_modules": {
+    "pilot": 56,
+    "predicted_by_xml_bytes": 760.6,
+    "predicted_by_file_count": 19913.6,
+    "measured": 17796,
+    "measured_over_bytes_prediction": 23.4,
+    "measured_over_files_prediction": 0.89
+   },
+   "normalized_json_bytes": {
+    "pilot": 253010934,
+    "predicted_by_xml_bytes": 3436308766.7,
+    "predicted_by_file_count": 89970688130.4,
+    "measured": 2582269584,
+    "measured_over_bytes_prediction": 0.75,
+    "measured_over_files_prediction": 0.03
+   },
+   "id_index_bytes": {
+    "pilot": 671200,
+    "predicted_by_xml_bytes": 9116010.9,
+    "predicted_by_file_count": 238678720.0,
+    "measured": 5844119,
+    "measured_over_bytes_prediction": 0.64,
+    "measured_over_files_prediction": 0.02
+   },
+   "lean_source_bytes": {
+    "pilot": 4042133,
+    "predicted_by_xml_bytes": 54898880.6,
+    "predicted_by_file_count": 1437382494.8,
+    "measured": 78118005,
+    "measured_over_bytes_prediction": 1.42,
+    "measured_over_files_prediction": 0.05
+   },
+   "olean_bytes": {
+    "pilot": 237499320,
+    "predicted_by_xml_bytes": 3225635281.8,
+    "predicted_by_file_count": 84454758192.0,
+    "measured": 4341271056,
+    "measured_over_bytes_prediction": 1.35,
+    "measured_over_files_prediction": 0.05
+   },
+   "work_folder_bytes": {
+    "pilot": 502661257,
+    "predicted_by_xml_bytes": 6826974853.5,
+    "predicted_by_file_count": 178746342989.2,
+    "measured": 7220708609,
+    "measured_over_bytes_prediction": 1.06,
+    "measured_over_files_prediction": 0.04
+   }
+  }
+ }
+}

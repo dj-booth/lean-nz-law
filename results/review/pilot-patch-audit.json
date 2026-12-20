@@ -1,0 +1,237 @@
+{
+ "notice": "Structural checks of published text, not legal advice.",
+ "xml": {
+  "non_host_tags": {
+   "cf": {
+    "elements": 6299,
+    "files": 20,
+    "parents": {
+     "prov": 6298,
+     "schedule": 1
+    },
+    "refs": {
+     "extref": 6248,
+     "intref": 90,
+     "leg-title": 16
+    },
+    "opening": {
+     "a year": 6010,
+     "Model": 125,
+     "Corporations": 102,
+     "Landlord": 16,
+     "Insolvency": 6,
+     "Acts": 6,
+     "Criminal": 5,
+     "SR": 5
+    },
+    "under_operative_container": 73,
+    "under_other_non_host_block": 73,
+    "inside_host_operative_text": 0,
+    "samples": [
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": null,
+      "text": "1908 No 32 ss 2, 4A(1), 207, 237; 1948 No 77 s"
+     },
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": null,
+      "text": "1908 No 32 s 3"
+     },
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": null,
+      "text": "1908 No 32 s 4"
+     }
+    ]
+   },
+   "skeletons": {
+    "elements": 9,
+    "files": 9,
+    "parents": {
+     "end": 9
+    },
+    "refs": {
+     "leg-title": 39
+    },
+    "opening": {
+     "Homosexual": 1,
+     "Public": 1,
+     "Resource": 1,
+     "Te": 1,
+     "Electoral": 1,
+     "Employment": 1,
+     "Disability": 1,
+     "Taxation": 1
+    },
+    "under_operative_container": 0,
+    "under_other_non_host_block": 0,
+    "inside_host_operative_text": 0,
+    "samples": [
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": "DLM1403902",
+      "text": "Homosexual Law Reform Act 19861986-07-11see section 1(2)1Short Title and commencement1This Act may"
+     },
+     {
+      "file": "act_public_1989_44_en_2026-09-04.xml",
+      "id": "DLM2764700",
+      "text": "Public Finance Amendment Act 20042004-12-21see section 21Title1This Act is the Public Finance"
+     },
+     {
+      "file": "act_public_1991_69_en_2026-11-02.xml",
+      "id": "DLM2424884",
+      "text": "Resource Management Amendment Act 20032003-05-19see section 21Title1This Act is the Resource Management"
+     }
+    ]
+   },
+   "skeleton.act": {
+    "elements": 0,
+    "files": 0,
+    "parents": {},
+    "refs": {},
+    "opening": {},
+    "under_operative_container": 0,
+    "under_other_non_host_block": 0,
+    "inside_host_operative_text": 0,
+    "samples": []
+   },
+   "reprint.note": {
+    "elements": 0,
+    "files": 0,
+    "parents": {},
+    "refs": {},
+    "opening": {},
+    "under_operative_container": 0,
+    "under_other_non_host_block": 0,
+    "inside_host_operative_text": 0,
+    "samples": []
+   },
+   "reprint.notes": {
+    "elements": 0,
+    "files": 0,
+    "parents": {},
+    "refs": {},
+    "opening": {},
+    "under_operative_container": 0,
+    "under_other_non_host_block": 0,
+    "inside_host_operative_text": 0,
+    "samples": []
+   },
+   "cover.reprint-note": {
+    "elements": 23,
+    "files": 23,
+    "parents": {
+     "cover": 23
+    },
+    "refs": {
+     "extref": 23
+    },
+    "opening": {
+     "The": 19,
+     "This": 4
+    },
+    "under_operative_container": 0,
+    "under_other_non_host_block": 23,
+    "inside_host_operative_text": 0,
+    "samples": [
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": null,
+      "text": "The Parliamentary Counsel Office has made editorial and format changes to this"
+     },
+     {
+      "file": "act_public_1975_114_en_2026-09-12.xml",
+      "id": null,
+      "text": "The Parliamentary Counsel Office has made editorial and format changes to this"
+     },
+     {
+      "file": "act_public_1982_156_en_2025-04-05.xml",
+      "id": null,
+      "text": "The Parliamentary Counsel Office has made editorial and format changes to this"
+     }
+    ]
+   },
+   "end.reprint-note": {
+    "elements": 23,
+    "files": 23,
+    "parents": {
+     "end": 23
+    },
+    "refs": {
+     "extref": 1191,
+     "leg-title": 226,
+     "intref": 47
+    },
+    "opening": {
+     "Notes1GeneralThis": 23
+    },
+    "under_operative_container": 0,
+    "under_other_non_host_block": 0,
+    "inside_host_operative_text": 0,
+    "samples": [
+     {
+      "file": "act_public_1961_43_en_2026-09-23.xml",
+      "id": "LMS131203",
+      "text": "Notes1GeneralThis is a consolidation of the Crimes Act 1961 that incorporates the"
+     },
+     {
+      "file": "act_public_1975_114_en_2026-09-12.xml",
+      "id": "LMS671205",
+      "text": "Notes1GeneralThis is a consolidation of the Treaty of Waitangi Act 1975 that"
+     },
+     {
+      "file": "act_public_1982_156_en_2025-04-05.xml",
+      "id": "LMS631274",
+      "text": "Notes1GeneralThis is a consolidation of the Official Information Act 1982 that incorporates"
+     }
+    ]
+   }
+  },
+  "ids_on_subprov_and_label_para": {
+   "label-para without id": 69170,
+   "subprov without id": 44463
+  },
+  "empty_hrefs": {}
+ },
+ "norm": {
+  "refs_by_block": {
+   "operative (host)": 39201,
+   "compare-note (not host)": 6354,
+   "schedule-amendments (not host)": 5895,
+   "history (not host)": 4920,
+   "reprint-note (not host)": 1464,
+   "skeleton (not host)": 39,
+   "example (not host)": 29,
+   "cover (not host)": 23,
+   "quote (not host)": 2,
+   "amend (not host)": 2
+  },
+  "intrefs_in_patch_non_host_blocks": {
+   "compare-note": {
+    "target live": 70,
+    "target repealed": 18,
+    "no element of the instrument has the id": 2
+   },
+   "reprint-note": {
+    "target repealed": 35,
+    "target live": 11,
+    "target expired": 1
+   }
+  },
+  "duplicate_rows_by_kind": {
+   "reused-after-repeal": 61,
+   "all-repealed": 11
+  },
+  "unverified_by_kind": {
+   "act-citation": 2281,
+   "external": 5190
+  },
+  "unverified_by_reason": {
+   "target id in an unloaded corpus instrument": 6439,
+   "target id nowhere in the corpus": 1003,
+   "web address": 29
+  },
+  "external_dangling": 0
+ }
+}

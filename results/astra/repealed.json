@@ -1,0 +1,64 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "host": {
+    "intref": 207710,
+    "extref": 162444
+  },
+  "targets": {
+    "provision.intref": {
+      "repealed": 1501,
+      "expired": 69,
+      "spent": 2,
+      "revoked": 207
+    },
+    "provision.extref": {
+      "repealed": 5156,
+      "spent": 3,
+      "expired": 31,
+      "revoked": 1189
+    },
+    "outside.extref": {
+      "repealed": 1717,
+      "revoked": 233
+    }
+  },
+  "original": {
+    "undetermined": 1166,
+    "transitional/savings": 540
+  },
+  "expanded": {
+    "undetermined": 832,
+    "repeal or historical": 50,
+    "application": 47,
+    "transitional/savings": 777
+  },
+  "restored_insertions": {
+    "undetermined": 11
+  },
+  "cue_sources": {
+    "no cue": 843,
+    "ancestor prov": 102,
+    "preceding crosshead": 199,
+    "baseline": 540,
+    "ancestor schedule": 2,
+    "ancestor head1": 1,
+    "ancestor part": 12,
+    "ancestor subpart": 18
+  },
+  "provision_columns": [
+    "source",
+    "kind",
+    "ordinal",
+    "href",
+    "work",
+    "status",
+    "target_tag"
+  ],
+  "provision_pages": [
+    "repealed-provisions-001.json"
+  ],
+  "outside_pages": [
+    "repealed-works-001.json"
+  ]
+}

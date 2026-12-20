@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic fixture for docs/review/chain_mutation.py (backlog B5), in PCO markup: not a real Act. Section 2's note records an amendment and section 3's note a repeal, both by the Example Amendment Act 2019 (act_public_2019_4 beside it). Not an official version. -->
+<act id="DLM9100" xml:lang="en-NZ" year.imprint="2020" act.no="5" act.type="public" date.as.at="2020-01-01" date.assent="2010-03-01" date.terminated="nulldate" date.first.valid="2010-03-02" year="2010">
+ <cover id="DLM9101">
+  <title>Example Host Act 2010</title>
+ </cover>
+ <body id="DLM9102">
+  <prov id="DLM9110" toc="yes"><label denominator="yes">1</label><heading>Title</heading><prov.body><subprov><para><text>This Act is the Example Host Act 2010.</text></para></subprov></prov.body></prov>
+  <prov id="DLM9120" toc="yes"><label denominator="yes">2</label><heading>Fees</heading><prov.body><subprov><para><text>A fee of $10 is payable.</text></para></subprov></prov.body><notes><history><history-note id="DLM9121"><amended-provision>Section 2</amended-provision>: <amending-operation>amended</amending-operation>, on <amendment-date>1 July 2019</amendment-date>, by <amending-provision href="DLM9230" id="DLM9122">section 3</amending-provision> of the <amending-leg>Example Amendment Act 2019</amending-leg> (2019 No 4).</history-note></history></notes></prov>
+  <prov deletion-status="repealed" id="DLM9130" toc="yes"><label denominator="yes">3</label><heading>Old rule</heading><prov.body/><notes><history><history-note id="DLM9131"><amended-provision>Section 3</amended-provision>: <amending-operation>repealed</amending-operation>, on <amendment-date>1 July 2019</amendment-date>, by <amending-provision href="DLM9240" id="DLM9132">section 4</amending-provision> of the <amending-leg>Example Amendment Act 2019</amending-leg> (2019 No 4).</history-note></history></notes></prov>
+ </body>
+</act>

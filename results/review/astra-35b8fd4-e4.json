@@ -1,0 +1,938 @@
+{
+ "notice": "Structural checks only, never legal advice. Astra's E4 at 35b8fd4, read with git show; Claude's item 7.",
+ "astra": {
+  "files": 8890,
+  "explicit": 3425,
+  "instruments": 38,
+  "tagged_pairs": 115,
+  "undetermined": [
+   "act_public_2001_10",
+   "act_public_2017_7"
+  ],
+  "order": {
+   "same": 105,
+   "reordered": 1,
+   "different labels": 9
+  },
+  "same_counts": {
+   "True": 97,
+   "False": 18
+  },
+  "candidates": 17,
+  "candidates_by_basis_and_order": {
+   "convention language headings | same": 2,
+   "paired preamble and prose screen | same": 6,
+   "paired preamble and prose screen | different labels": 1,
+   "prose screen | same": 6,
+   "Wāhi label | same": 1,
+   "mi-NZ descendant | same": 1
+  },
+  "claude_groups": 213,
+  "candidates_in_claude_groups": 8
+ },
+ "claude": {
+  "pairs": 115,
+  "status": {
+   "labels match": 93,
+   "no labels on either side": 16,
+   "labels match; definitions in another order": 2,
+   "labels differ": 4
+  }
+ },
+ "joined": 115,
+ "not_joined": [],
+ "astra_order_by_claude_status": {
+  "different labels | labels differ": 4,
+  "different labels | labels match": 4,
+  "different labels | labels match; definitions in another order": 1,
+  "reordered | labels match; definitions in another order": 1,
+  "same | labels match": 89,
+  "same | no labels on either side": 16
+ },
+ "pairs_where_the_readings_differ_or_counts_differ": [
+  {
+   "work": "act_public_2015_77",
+   "number": 1,
+   "site": "DLM6576313",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 12,
+     "para": 12
+    },
+    "en": {
+     "subprov": 13,
+     "para": 13
+    }
+   },
+   "astra_labels": [
+    12,
+    12
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    12,
+    12
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2016_17",
+   "number": 2,
+   "site": "schedule.group#4014",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "schedule": 8,
+     "crosshead": 13,
+     "prov": 46,
+     "subprov": 121,
+     "para": 477,
+     "label-para": 128,
+     "head1": 2,
+     "head5": 8,
+     "label-para.crosshead": 4,
+     "def-para": 5,
+     "part": 3,
+     "schedule.amendments.group1": 2,
+     "schedule.amendments.group2": 12
+    },
+    "en": {
+     "schedule": 8,
+     "crosshead": 13,
+     "prov": 46,
+     "subprov": 121,
+     "para": 479,
+     "label-para": 128,
+     "head1": 2,
+     "head5": 8,
+     "label-para.crosshead": 4,
+     "def-para": 5,
+     "part": 3,
+     "schedule.amendments.group1": 2,
+     "schedule.amendments.group2": 12
+    }
+   },
+   "astra_labels": [
+    292,
+    292
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    292,
+    292
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {
+     "container word": 14
+    },
+    "en": {
+     "container word": 4
+    }
+   }
+  },
+  {
+   "work": "act_public_2018_19",
+   "number": 3,
+   "site": "para#558",
+   "basis": "number restart",
+   "astra_order": "different labels",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "label-para.crosshead": 1,
+     "label-para": 6,
+     "para": 6
+    },
+    "en": {
+     "label-para": 6,
+     "para": 6
+    }
+   },
+   "astra_labels": [
+    6,
+    6
+   ],
+   "astra_first_difference": {
+    "position": 1,
+    "mi": [
+     0,
+     "label-para",
+     "b"
+    ],
+    "en": [
+     0,
+     "label-para",
+     "(b)"
+    ],
+    "mi_before": [
+     [
+      0,
+      "label-para",
+      "“(a)"
+     ]
+    ]
+   },
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    6,
+    6
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {
+     "brackets written": 5
+    }
+   }
+  },
+  {
+   "work": "act_public_2018_55",
+   "number": 2,
+   "site": "para#1025",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "label-para.crosshead": 1,
+     "label-para": 7,
+     "para": 7
+    },
+    "en": {
+     "label-para": 7,
+     "para": 7
+    }
+   },
+   "astra_labels": [
+    7,
+    7
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    7,
+    7
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2022_14",
+   "number": 1,
+   "site": "LMS557850",
+   "basis": "number restart",
+   "astra_order": "different labels",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "part": 3,
+     "prov": 7,
+     "subprov": 10,
+     "para": 35,
+     "item": 15,
+     "label-para": 2
+    },
+    "en": {
+     "part": 3,
+     "prov": 7,
+     "subprov": 10,
+     "para": 38,
+     "item": 15,
+     "label-para": 2
+    }
+   },
+   "astra_labels": [
+    16,
+    16
+   ],
+   "astra_first_difference": {
+    "position": 0,
+    "mi": [
+     0,
+     "part",
+     "Whakaritenga ki te reo Māori"
+    ],
+    "en": [
+     0,
+     "part",
+     "Provisions in English"
+    ],
+    "mi_before": []
+   },
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    16,
+    16
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {
+     "container word": 2,
+     "language label": 1
+    },
+    "en": {
+     "language label": 1
+    }
+   }
+  },
+  {
+   "work": "act_public_2022_14",
+   "number": 2,
+   "site": "schedule.group#828",
+   "basis": "number restart",
+   "astra_order": "different labels",
+   "astra_same_counts": true,
+   "astra_counts": {
+    "mi": {
+     "schedule": 4,
+     "para": 215,
+     "schedule.amendments.group1": 1,
+     "schedule.amendments.group2": 5,
+     "label-para": 7,
+     "part": 2,
+     "prov": 6,
+     "subprov": 6
+    },
+    "en": {
+     "schedule": 4,
+     "para": 215,
+     "schedule.amendments.group2": 5,
+     "label-para": 7,
+     "part": 2,
+     "prov": 6,
+     "subprov": 6,
+     "schedule.amendments.group1": 1
+    }
+   },
+   "astra_labels": [
+    19,
+    19
+   ],
+   "astra_first_difference": {
+    "position": 0,
+    "mi": [
+     0,
+     "schedule",
+     "Āpitihanga 1"
+    ],
+    "en": [
+     0,
+     "schedule",
+     "1"
+    ],
+    "mi_before": []
+   },
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    19,
+    19
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {
+     "container word": 6
+    },
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2022_50",
+   "number": 3,
+   "site": "para#1403",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "label-para.crosshead": 1,
+     "label-para": 7,
+     "para": 8
+    },
+    "en": {
+     "label-para.crosshead": 1,
+     "label-para": 7,
+     "para": 9
+    }
+   },
+   "astra_labels": [
+    7,
+    7
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    7,
+    7
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2022_7",
+   "number": 3,
+   "site": "para#572",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "label-para.crosshead": 1,
+     "label-para": 7,
+     "para": 7
+    },
+    "en": {
+     "label-para": 7,
+     "para": 7
+    }
+   },
+   "astra_labels": [
+    7,
+    7
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    7,
+    7
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2022_9",
+   "number": 1,
+   "site": "LMS493519",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 7,
+     "para": 7
+    },
+    "en": {
+     "subprov": 6,
+     "para": 6
+    }
+   },
+   "astra_labels": [
+    6,
+    6
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    6,
+    6
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2022_9",
+   "number": 2,
+   "site": "LMS493520",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 17,
+     "para": 52,
+     "label-para": 35
+    },
+    "en": {
+     "subprov": 16,
+     "para": 51,
+     "label-para": 35
+    }
+   },
+   "astra_labels": [
+    51,
+    51
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    51,
+    51
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2025_1",
+   "number": 1,
+   "site": "LMS899482",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 6,
+     "para": 6
+    },
+    "en": {
+     "subprov": 6,
+     "para": 13
+    }
+   },
+   "astra_labels": [
+    5,
+    5
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    5,
+    5
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2025_1",
+   "number": 2,
+   "site": "LMS899483",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 10,
+     "para": 17,
+     "label-para": 7
+    },
+    "en": {
+     "subprov": 9,
+     "para": 16,
+     "label-para": 7
+    }
+   },
+   "astra_labels": [
+    16,
+    16
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    16,
+    16
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2025_1",
+   "number": 3,
+   "site": "LMS899484",
+   "basis": "language runs",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 1,
+     "para": 4,
+     "label-para": 3
+    },
+    "en": {
+     "subprov": 2,
+     "para": 5,
+     "label-para": 3
+    }
+   },
+   "astra_labels": [
+    3,
+    3
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    3,
+    3
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2025_5",
+   "number": 1,
+   "site": "LMS890659",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 9,
+     "para": 9
+    },
+    "en": {
+     "subprov": 8,
+     "para": 8
+    }
+   },
+   "astra_labels": [
+    8,
+    8
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    8,
+    8
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2026_18",
+   "number": 1,
+   "site": "LMS1536509",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 10,
+     "para": 10
+    },
+    "en": {
+     "subprov": 9,
+     "para": 9
+    }
+   },
+   "astra_labels": [
+    9,
+    9
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    9,
+    9
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2026_18",
+   "number": 2,
+   "site": "LMS1536510",
+   "basis": "number restart",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 17,
+     "para": 34,
+     "label-para": 17
+    },
+    "en": {
+     "subprov": 16,
+     "para": 33,
+     "label-para": 17
+    }
+   },
+   "astra_labels": [
+    33,
+    33
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    33,
+    33
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2026_19",
+   "number": 3,
+   "site": "LMS773418",
+   "basis": "apology headings",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 1,
+     "para": 4,
+     "label-para": 3
+    },
+    "en": {
+     "subprov": 2,
+     "para": 5,
+     "label-para": 3
+    }
+   },
+   "astra_labels": [
+    3,
+    3
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    3,
+    3
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2026_20",
+   "number": 3,
+   "site": "LMS798107",
+   "basis": "language runs",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 1,
+     "para": 4,
+     "label-para": 3
+    },
+    "en": {
+     "subprov": 2,
+     "para": 5,
+     "label-para": 3
+    }
+   },
+   "astra_labels": [
+    3,
+    3
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    3,
+    3
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "act_public_2026_2",
+   "number": 2,
+   "site": "LMS987717",
+   "basis": "language headings",
+   "astra_order": "same",
+   "astra_same_counts": false,
+   "astra_counts": {
+    "mi": {
+     "subprov": 36,
+     "para": 70,
+     "label-para": 33
+    },
+    "en": {
+     "subprov": 36,
+     "para": 69,
+     "label-para": 33
+    }
+   },
+   "astra_labels": [
+    69,
+    69
+   ],
+   "astra_first_difference": null,
+   "claude_status": "labels match",
+   "claude_group": "differences in other classes only",
+   "claude_labels": [
+    69,
+    69
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {},
+    "en": {}
+   }
+  },
+  {
+   "work": "secondary-legislation_pco-drafted_2023_210",
+   "number": 1,
+   "site": "LMS883608",
+   "basis": "number restart",
+   "astra_order": "different labels",
+   "astra_same_counts": true,
+   "astra_counts": {
+    "mi": {
+     "part": 7,
+     "prov": 51,
+     "subprov": 161,
+     "para": 500,
+     "def-para": 14,
+     "label-para": 325,
+     "crosshead": 9
+    },
+    "en": {
+     "part": 7,
+     "prov": 51,
+     "subprov": 161,
+     "para": 500,
+     "def-para": 14,
+     "label-para": 325,
+     "crosshead": 9
+    }
+   },
+   "astra_labels": [
+    523,
+    523
+   ],
+   "astra_first_difference": {
+    "position": 0,
+    "mi": [
+     0,
+     "part",
+     "Whakaritenga ki te reo Māori"
+    ],
+    "en": [
+     0,
+     "part",
+     "Provisions in English"
+    ],
+    "mi_before": []
+   },
+   "claude_status": "labels match; definitions in another order",
+   "claude_group": "same structure",
+   "claude_labels": [
+    523,
+    523
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {
+     "container word": 6,
+     "language label": 1
+    },
+    "en": {
+     "language label": 1
+    }
+   }
+  },
+  {
+   "work": "secondary-legislation_pco-drafted_2023_210",
+   "number": 2,
+   "site": "schedule.group#4843",
+   "basis": "number restart",
+   "astra_order": "different labels",
+   "astra_same_counts": true,
+   "astra_counts": {
+    "mi": {
+     "schedule": 1,
+     "part": 1,
+     "prov": 2,
+     "subprov": 8,
+     "para": 12,
+     "label-para": 4
+    },
+    "en": {
+     "schedule": 1,
+     "part": 1,
+     "prov": 2,
+     "subprov": 8,
+     "para": 12,
+     "label-para": 4
+    }
+   },
+   "astra_labels": [
+    16,
+    16
+   ],
+   "astra_first_difference": {
+    "position": 0,
+    "mi": [
+     0,
+     "schedule",
+     "Āpitihanga 1"
+    ],
+    "en": [
+     0,
+     "schedule",
+     "1"
+    ],
+    "mi_before": []
+   },
+   "claude_status": "labels match",
+   "claude_group": "same structure",
+   "claude_labels": [
+    16,
+    16
+   ],
+   "claude_first_difference": null,
+   "claude_rules": {
+    "mi": {
+     "container word": 2
+    },
+    "en": {}
+   }
+  }
+ ]
+}

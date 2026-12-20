@@ -1,0 +1,8915 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "revision": "15e05506e3b0854e7b96d5b52f3191af289bb705",
+  "tree": "ee0d65b14a25bd274e0fd21d2b0d48a735b9ad42",
+  "tests": 74,
+  "tools_tree": "d47b4f2eb37063efd3d91386709cca64c4c040fb",
+  "pipeline": "15e0550",
+  "index_revision": "3a6ed75627b22b0094548a65cca2440c173dc90f",
+  "index_sha256": "b1e44aed67eccad906275cb55de86d65bc650897d51932266f277a25fe57806d",
+  "history_links": 43324,
+  "normalized": "3dcfd341ce90ce8439e97d612a32740ec3f5dea432494d431c0c9c90c1f1b45d",
+  "generated": "6ed96a8e4e95176d7f6763e936285e715748210c9f6c91bb14bcde469be195d9",
+  "pilot_duplicates": {
+    "all-repealed": 11,
+    "alternatives": 0,
+    "live": 0,
+    "note-mark": 0,
+    "parallel-text": 0,
+    "reused-after-repeal": 61,
+    "unlabelled": 0
+  },
+  "chains": {
+    "links": 30371,
+    "named_by": {
+      "amending-leg title": 8,
+      "identifier": 30176,
+      "nothing": 187
+    },
+    "findings": 7,
+    "outcomes": {
+      "fault": 7,
+      "host target of several instruments": 0,
+      "in a corpus instrument that is not loaded": 29108,
+      "nowhere; the note names an instrument that is not in the corpus": 372,
+      "nowhere; the note names no single instrument": 1,
+      "on a non-host or non-target copy only": 0,
+      "resolved in a loaded instrument": 882,
+      "undetermined: the note names another instrument; the copy is in markup the parser refuses": 1
+    }
+  },
+  "duplicates": {
+    "baseline": "c88297e368cb59fdbe1163e39516fa561d18e1b0",
+    "baseline_tree": "778b2abad4de9ec73132a544b6e62b026b595848",
+    "head_revision": "3a6ed75627b22b0094548a65cca2440c173dc90f",
+    "prior": {
+      "reused-after-repeal": 459,
+      "live": 412,
+      "all-repealed": 50,
+      "parallel-text": 213
+    },
+    "causes": {
+      "body": 44,
+      "other": 7,
+      "note-mark": 148,
+      "schedule": 95,
+      "form": 74,
+      "explnote": 44
+    },
+    "head": {
+      "reused-after-repeal": 459,
+      "live": 185,
+      "note-mark": 148,
+      "all-repealed": 49,
+      "alternatives": 2,
+      "unlabelled": 35,
+      "parallel-text": 213
+    },
+    "net_gap": 42,
+    "changes": [
+      [
+        "all-repealed",
+        "all-repealed",
+        49
+      ],
+      [
+        "all-repealed",
+        "unlabelled",
+        1
+      ],
+      [
+        "live",
+        "alternatives",
+        2
+      ],
+      [
+        "live",
+        "live",
+        185
+      ],
+      [
+        "live",
+        "no counterpart",
+        45
+      ],
+      [
+        "live",
+        "note-mark",
+        144
+      ],
+      [
+        "live",
+        "split",
+        2
+      ],
+      [
+        "live",
+        "unlabelled",
+        34
+      ],
+      [
+        "parallel-text",
+        "parallel-text",
+        213
+      ],
+      [
+        "reused-after-repeal",
+        "reused-after-repeal",
+        459
+      ]
+    ],
+    "mapping": [
+      {
+        "work": "act_public_1932_47",
+        "label": "30/a",
+        "positions": [
+          678,
+          698
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1932_47",
+        "label": "30/b",
+        "positions": [
+          682,
+          702
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1936_31",
+        "label": "1",
+        "positions": [
+          24,
+          53
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              24,
+              53
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1936_31",
+        "label": "2",
+        "positions": [
+          28,
+          61
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              28,
+              61
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1936_31",
+        "label": "3",
+        "positions": [
+          32,
+          100
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              32,
+              100
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1937_37",
+        "label": "19/(a)/i/•",
+        "positions": [
+          996,
+          1003,
+          1009,
+          1015
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              996,
+              1003,
+              1009,
+              1015
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1937_37",
+        "label": "19/(b)/i/•",
+        "positions": [
+          1070,
+          1077,
+          1083,
+          1089
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1070,
+              1077,
+              1083,
+              1089
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1957_87",
+        "label": "2/1/jn",
+        "positions": [
+          532,
+          538
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              532,
+              538
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1969_141",
+        "label": "17",
+        "positions": [
+          1159,
+          1171
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "alternatives",
+        "after": [
+          [
+            "alternatives",
+            [
+              1159,
+              1171
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1970_137",
+        "label": "",
+        "positions": [
+          632,
+          707
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              632,
+              707
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1970_137",
+        "label": "2",
+        "positions": [
+          651,
+          714
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1970_137",
+        "label": "3",
+        "positions": [
+          657,
+          718
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          946,
+          950,
+          954
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              946,
+              950,
+              954
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "2./—",
+        "positions": [
+          991,
+          995
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              991,
+              995
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "2./—",
+        "positions": [
+          1019,
+          1023
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1019,
+              1023
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "7./—",
+        "positions": [
+          1078,
+          1082,
+          1086
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1078,
+              1082,
+              1086
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          1103,
+          1107
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1103,
+              1107
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          1128,
+          1132,
+          1136,
+          1140
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1128,
+              1132,
+              1136,
+              1140
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          1356,
+          1360
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1356,
+              1360
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "—",
+        "positions": [
+          1464,
+          1468,
+          1472,
+          1476,
+          1480
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1464,
+              1468,
+              1472,
+              1476,
+              1480
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "—",
+        "positions": [
+          1559,
+          1563,
+          1567
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1559,
+              1563,
+              1567
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./a/—",
+        "positions": [
+          1654,
+          1658
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1654,
+              1658
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./b/—",
+        "positions": [
+          1666,
+          1670,
+          1674,
+          1678
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1666,
+              1670,
+              1674,
+              1678
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./c/—",
+        "positions": [
+          1686,
+          1690,
+          1694,
+          1698,
+          1702,
+          1706,
+          1710,
+          1714,
+          1718,
+          1722
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1686,
+              1690,
+              1694,
+              1698,
+              1702,
+              1706,
+              1710,
+              1714,
+              1718,
+              1722
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./d/—",
+        "positions": [
+          1730,
+          1734,
+          1738,
+          1742
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1730,
+              1734,
+              1738,
+              1742
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "—",
+        "positions": [
+          1787,
+          1791,
+          1795
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1787,
+              1791,
+              1795
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          1821,
+          1825,
+          1829
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1821,
+              1825,
+              1829
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./a/—",
+        "positions": [
+          2054,
+          2058,
+          2062
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2054,
+              2058,
+              2062
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "4./a/—",
+        "positions": [
+          2291,
+          2295,
+          2299,
+          2303,
+          2307
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2291,
+              2295,
+              2299,
+              2303,
+              2307
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "4./b/—",
+        "positions": [
+          2315,
+          2319,
+          2323
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2315,
+              2319,
+              2323
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "5./—",
+        "positions": [
+          2332,
+          2336
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2332,
+              2336
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "2./—",
+        "positions": [
+          2443,
+          2447,
+          2451
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2443,
+              2447,
+              2451
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./A./—",
+        "positions": [
+          2549,
+          2553,
+          2557,
+          2561,
+          2565,
+          2569,
+          2573,
+          2577,
+          2581,
+          2585
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2549,
+              2553,
+              2557,
+              2561,
+              2565,
+              2569,
+              2573,
+              2577,
+              2581,
+              2585
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./B./b/—",
+        "positions": [
+          2601,
+          2605,
+          2609,
+          2613,
+          2617,
+          2621,
+          2625,
+          2629
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2601,
+              2605,
+              2609,
+              2613,
+              2617,
+              2621,
+              2625,
+              2629
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1976_155",
+        "label": "1./—",
+        "positions": [
+          2714,
+          2718
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2714,
+              2718
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1980_161",
+        "label": "11/1/gd",
+        "positions": [
+          985,
+          991
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              985,
+              991
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1981_118",
+        "label": "5A",
+        "positions": [
+          1637,
+          1655
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1637,
+              1655
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_117",
+        "label": "16/1",
+        "positions": [
+          335,
+          360
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              335,
+              360
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_117",
+        "label": "16/2",
+        "positions": [
+          343,
+          364
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              343,
+              364
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_117",
+        "label": "16/3",
+        "positions": [
+          355,
+          368
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              355,
+              368
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_141",
+        "label": "5/13/a",
+        "positions": [
+          4701,
+          4712
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4701,
+              4712
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_141",
+        "label": "5/13/b",
+        "positions": [
+          4705,
+          4718
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4705,
+              4718
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_141",
+        "label": "20/3/a",
+        "positions": [
+          14889,
+          15150
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              14889,
+              15150
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_141",
+        "label": "20/3/b",
+        "positions": [
+          14930,
+          15163
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              14930,
+              15163
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1985_141",
+        "label": "78B/1/a/ii",
+        "positions": [
+          27054,
+          27059
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              27054,
+              27059
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_1991_38",
+        "label": "1/a",
+        "positions": [
+          2561,
+          2587
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1991_38",
+        "label": "1/b",
+        "positions": [
+          2565,
+          2591
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1999_56",
+        "label": "d",
+        "positions": [
+          2401,
+          2517
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_1999_56",
+        "label": "e",
+        "positions": [
+          2408,
+          2522
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2001_48",
+        "label": "3./3.1",
+        "positions": [
+          598,
+          620
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              598,
+              620
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2001_84",
+        "label": "4/a",
+        "positions": [
+          5493,
+          5505
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5493,
+              5505
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2001_84",
+        "label": "4/b",
+        "positions": [
+          5499,
+          5511
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5499,
+              5511
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2002_12",
+        "label": "",
+        "positions": [
+          3218,
+          3297
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              3218,
+              3297
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2002_32",
+        "label": "74/6",
+        "positions": [
+          1317,
+          1388
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1317,
+              1388
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2002_32",
+        "label": "89/1",
+        "positions": [
+          2265,
+          2279
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2265,
+              2279
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2002_32",
+        "label": "89/2",
+        "positions": [
+          2293,
+          2333
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2293,
+              2333
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2002_36",
+        "label": "4/a",
+        "positions": [
+          5446,
+          5469
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2002_36",
+        "label": "4/b",
+        "positions": [
+          5451,
+          5473
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2002_40",
+        "label": "",
+        "positions": [
+          58901,
+          58913
+        ],
+        "before": "all-repealed",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              58901,
+              58913
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2003_21",
+        "label": "1",
+        "positions": [
+          25,
+          45
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              25,
+              45
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2003_21",
+        "label": "2",
+        "positions": [
+          30,
+          50
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              30,
+              50
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2003_21",
+        "label": "3",
+        "positions": [
+          35,
+          55
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              35,
+              55
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2003_21",
+        "label": "4",
+        "positions": [
+          39,
+          59
+        ],
+        "before": "live",
+        "cause": "other",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              39,
+              59
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2004_27",
+        "label": "4/1",
+        "positions": [
+          127,
+          176
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              127,
+              176
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2005_39",
+        "label": "31/5",
+        "positions": [
+          2170,
+          2174
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2170,
+              2174
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_25",
+        "label": "1",
+        "positions": [
+          15,
+          23
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              15,
+              23
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_3",
+        "label": "138/2",
+        "positions": [
+          18237,
+          18256
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              18237,
+              18256
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_40",
+        "label": "4/1/b/ii",
+        "positions": [
+          484,
+          488
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              484,
+              488
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_57",
+        "label": "",
+        "positions": [
+          490,
+          530,
+          629,
+          636,
+          643,
+          650,
+          663,
+          670
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              490,
+              530,
+              629,
+              636,
+              643,
+              650,
+              663,
+              670
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_57",
+        "label": "",
+        "positions": [
+          680,
+          687,
+          694,
+          701,
+          710,
+          723
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              680,
+              687,
+              694,
+              701,
+              710,
+              723
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_57",
+        "label": "",
+        "positions": [
+          755,
+          788,
+          809,
+          873,
+          890,
+          927,
+          960,
+          1009,
+          1058,
+          1075
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              755,
+              788,
+              809,
+              873,
+              890,
+              927,
+              960,
+              1009,
+              1058,
+              1075
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_57",
+        "label": "",
+        "positions": [
+          1087,
+          1102,
+          1117
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1087,
+              1102,
+              1117
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_57",
+        "label": "",
+        "positions": [
+          1152,
+          1165,
+          1216,
+          1249,
+          1258
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1152,
+              1165,
+              1216,
+              1249,
+              1258
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2006_74",
+        "label": "89/fa",
+        "positions": [
+          7742,
+          7748
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              7742,
+              7748
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2007_113",
+        "label": "24/2",
+        "positions": [
+          445,
+          458
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              445,
+              458
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2007_93",
+        "label": "17/3/c",
+        "positions": [
+          819,
+          830
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              819,
+              830
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2009_32",
+        "label": "60A/5B",
+        "positions": [
+          6055,
+          6067
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6055,
+              6067
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2009_51",
+        "label": "1",
+        "positions": [
+          35017,
+          35063
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              35017,
+              35063
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2009_51",
+        "label": "2",
+        "positions": [
+          35023,
+          35053,
+          35067
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              35023,
+              35053,
+              35067
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6511,
+          6519,
+          6547
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6511,
+              6519,
+              6547
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6576,
+          6584,
+          6612
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6576,
+              6584,
+              6612
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6657,
+          6665,
+          6693
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6657,
+              6665,
+              6693
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6714,
+          6722,
+          6750
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6714,
+              6722,
+              6750
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6763,
+          6771,
+          6799
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6763,
+              6771,
+              6799
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6814,
+          6822,
+          6850
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6814,
+              6822,
+              6850
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_19",
+        "label": "",
+        "positions": [
+          6861,
+          6869,
+          6901
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6861,
+              6869,
+              6901
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_5",
+        "label": "77/2",
+        "positions": [
+          5599,
+          5611
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5599,
+              5611
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2019_5",
+        "label": "",
+        "positions": [
+          18745,
+          18758,
+          18770,
+          18782,
+          18794,
+          18806,
+          18848,
+          18870,
+          18908,
+          18946,
+          19024,
+          19046,
+          19076,
+          19098,
+          19128,
+          19158,
+          19188,
+          19226,
+          19248
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              18745,
+              18758,
+              18770,
+              18782,
+              18794,
+              18806,
+              18848,
+              18870,
+              18908,
+              18946,
+              19024,
+              19046,
+              19076,
+              19098,
+              19128,
+              19158,
+              19188,
+              19226,
+              19248
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2020_28",
+        "label": "24/4",
+        "positions": [
+          1734,
+          1738
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1734,
+              1738
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2025_42",
+        "label": "109/a",
+        "positions": [
+          6360,
+          6375
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6360,
+              6375
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2025_42",
+        "label": "109/b",
+        "positions": [
+          6364,
+          6381
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6364,
+              6381
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2026_18",
+        "label": "10/“(a)",
+        "positions": [
+          654,
+          683
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2026_18",
+        "label": "10/b",
+        "positions": [
+          658,
+          687
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2026_18",
+        "label": "10/c",
+        "positions": [
+          666,
+          695
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "act_public_2026_20",
+        "label": "9/11/a",
+        "positions": [
+          427,
+          530
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              427,
+              530
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2026_20",
+        "label": "9/11/b",
+        "positions": [
+          431,
+          534
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              431,
+              534
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "act_public_2026_20",
+        "label": "9/11/d",
+        "positions": [
+          439,
+          542
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              439,
+              542
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1981_20",
+        "label": "1./f)/i/–",
+        "positions": [
+          157,
+          161
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              157,
+              161
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1981_20",
+        "label": "1./f)/ii/–",
+        "positions": [
+          169,
+          173
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              169,
+              173
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1981_261",
+        "label": "1",
+        "positions": [
+          6919,
+          6929
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6919,
+              6929
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1981_43",
+        "label": "3./a./–",
+        "positions": [
+          113,
+          117,
+          121,
+          125
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              113,
+              117,
+              121,
+              125
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1981_43",
+        "label": "2.",
+        "positions": [
+          1120,
+          1135
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1120,
+              1135
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1983_5",
+        "label": "3./b/–",
+        "positions": [
+          468,
+          472
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              468,
+              472
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1984_143",
+        "label": "•",
+        "positions": [
+          5735,
+          5739,
+          5743,
+          5747
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              5735,
+              5739,
+              5743,
+              5747
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1984_143",
+        "label": "•",
+        "positions": [
+          5753,
+          5757
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              5753,
+              5757
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1984_143",
+        "label": "1760",
+        "positions": [
+          14569,
+          14614
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              14569,
+              14614
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1989_295",
+        "label": "*1",
+        "positions": [
+          3429,
+          3438
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3429,
+              3438
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1989_295",
+        "label": "*2",
+        "positions": [
+          3442,
+          3451
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3442,
+              3451
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1989_295",
+        "label": "3",
+        "positions": [
+          3809,
+          3819
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              3809,
+              3819
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_150",
+        "label": "Clause",
+        "positions": [
+          531,
+          763,
+          2457,
+          2739,
+          3013,
+          3206,
+          3263,
+          3330,
+          3755,
+          3887,
+          4066,
+          4214,
+          4694,
+          4993,
+          5158,
+          5314,
+          5485,
+          5585,
+          5686,
+          5799,
+          6023,
+          6177,
+          6378,
+          6514,
+          6704,
+          6906,
+          7090,
+          7226,
+          7503,
+          7661,
+          7904,
+          7982,
+          8062,
+          8193,
+          8378,
+          8507,
+          8649,
+          8962,
+          9236,
+          9419,
+          9571
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              531,
+              763,
+              2457,
+              2739,
+              3013,
+              3206,
+              3263,
+              3330,
+              3755,
+              3887,
+              4066,
+              4214,
+              4694,
+              4993,
+              5158,
+              5314,
+              5485,
+              5585,
+              5686,
+              5799,
+              6023,
+              6177,
+              6378,
+              6514,
+              6704,
+              6906,
+              7090,
+              7226,
+              7503,
+              7661,
+              7904,
+              7982,
+              8062,
+              8193,
+              8378,
+              8507,
+              8649,
+              8962,
+              9236,
+              9419,
+              9571
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          297,
+          301,
+          305,
+          309,
+          314,
+          318
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              297,
+              301,
+              305,
+              309,
+              314,
+              318
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          541,
+          545,
+          549,
+          553,
+          557,
+          562,
+          566
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              541,
+              545,
+              549,
+              553,
+              557,
+              562,
+              566
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          837,
+          841,
+          845,
+          849,
+          853,
+          858,
+          862
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              837,
+              841,
+              845,
+              849,
+              853,
+              858,
+              862
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          1116,
+          1120,
+          1124,
+          1128,
+          1132,
+          1139,
+          1143
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1116,
+              1120,
+              1124,
+              1128,
+              1132,
+              1139,
+              1143
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          1421,
+          1425,
+          1429,
+          1433,
+          1437,
+          1441,
+          1448,
+          1452
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1421,
+              1425,
+              1429,
+              1433,
+              1437,
+              1441,
+              1448,
+              1452
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          1674,
+          1678,
+          1682,
+          1686,
+          1690,
+          1694,
+          1699,
+          1703
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1674,
+              1678,
+              1682,
+              1686,
+              1690,
+              1694,
+              1699,
+              1703
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          1839,
+          1843,
+          1847,
+          1851,
+          1855,
+          1859,
+          1864,
+          1868
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1839,
+              1843,
+              1847,
+              1851,
+              1855,
+              1859,
+              1864,
+              1868
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1992_305",
+        "label": "□",
+        "positions": [
+          2004,
+          2008,
+          2012,
+          2016,
+          2020,
+          2024,
+          2031,
+          2035
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2004,
+              2008,
+              2012,
+              2016,
+              2020,
+              2024,
+              2031,
+              2035
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1993_34",
+        "label": "a",
+        "positions": [
+          28,
+          167
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              28,
+              167
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1993_34",
+        "label": "b",
+        "positions": [
+          36,
+          171
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              36,
+              171
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1993_34",
+        "label": "c",
+        "positions": [
+          43,
+          178
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              43,
+              178
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "2",
+        "positions": [
+          5036,
+          5073
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5036,
+              5073
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "3",
+        "positions": [
+          5041,
+          5077
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5041,
+              5077
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "2",
+        "positions": [
+          5097,
+          5136
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5097,
+              5136
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "2",
+        "positions": [
+          5183,
+          5249,
+          5302
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5183,
+              5249,
+              5302
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "3",
+        "positions": [
+          5187,
+          5266
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5187,
+              5266
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_354",
+        "label": "4",
+        "positions": [
+          5191,
+          5270
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              5191,
+              5270
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/1",
+        "positions": [
+          98,
+          127,
+          150,
+          161,
+          224,
+          341
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              98,
+              127,
+              150,
+              161,
+              224,
+              341
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/2",
+        "positions": [
+          102,
+          131,
+          154,
+          193,
+          228,
+          345
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              102,
+              131,
+              154,
+              193,
+              228,
+              345
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/3",
+        "positions": [
+          106,
+          135,
+          197,
+          232,
+          371
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              106,
+              135,
+              197,
+              232,
+              371
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/4",
+        "positions": [
+          139,
+          217,
+          236,
+          375
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              139,
+              217,
+              236,
+              375
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/5",
+        "positions": [
+          143,
+          260,
+          379
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              143,
+              260,
+              379
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/6",
+        "positions": [
+          264,
+          383
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              264,
+              383
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/7",
+        "positions": [
+          284,
+          413
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              284,
+              413
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1996_78",
+        "label": "2/8",
+        "positions": [
+          288,
+          441
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              288,
+              441
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1997_38",
+        "label": "c",
+        "positions": [
+          480,
+          484
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              480,
+              484
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1997_38",
+        "label": "c",
+        "positions": [
+          598,
+          602
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              598,
+              602
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1997_38",
+        "label": "c",
+        "positions": [
+          638,
+          642
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              638,
+              642
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1999_238",
+        "label": "*1",
+        "positions": [
+          1789,
+          1798
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1789,
+              1798
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_1999_373",
+        "label": "63/2",
+        "positions": [
+          2523,
+          2561
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2523,
+              2561
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_111",
+        "label": "21/21.1/–",
+        "positions": [
+          3985,
+          3989,
+          3993,
+          3998
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3985,
+              3989,
+              3993,
+              3998
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "3/□",
+        "positions": [
+          294,
+          299
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              294,
+              299
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "4/□",
+        "positions": [
+          310,
+          314,
+          320
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              310,
+              314,
+              320
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "8/□",
+        "positions": [
+          347,
+          351,
+          355
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              347,
+              351,
+              355
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "15/□",
+        "positions": [
+          426,
+          430,
+          434,
+          438,
+          442,
+          446,
+          450,
+          454,
+          458,
+          462,
+          466
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              426,
+              430,
+              434,
+              438,
+              442,
+              446,
+              450,
+              454,
+              458,
+              462,
+              466
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "16/□",
+        "positions": [
+          477,
+          481,
+          485,
+          489,
+          493,
+          497,
+          501
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              477,
+              481,
+              485,
+              489,
+              493,
+              497,
+              501
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "17/□",
+        "positions": [
+          512,
+          516,
+          520,
+          524,
+          528,
+          532,
+          536
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              512,
+              516,
+              520,
+              524,
+              528,
+              532,
+              536
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "1",
+        "positions": [
+          585,
+          647
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              585,
+              647
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "2",
+        "positions": [
+          618,
+          684
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              618,
+              684
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_185",
+        "label": "2",
+        "positions": [
+          720,
+          741
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              720,
+              741
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_210",
+        "label": "4/“1",
+        "positions": [
+          8637,
+          8670
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_210",
+        "label": "4/“2",
+        "positions": [
+          8642,
+          8676
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_210",
+        "label": "4/“3",
+        "positions": [
+          8646,
+          8681
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_210",
+        "label": "4/“4",
+        "positions": [
+          8651,
+          8686
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_250",
+        "label": "To",
+        "positions": [
+          4218,
+          4232
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4218,
+              4232
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2000_250",
+        "label": "To",
+        "positions": [
+          4615,
+          4629
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4615,
+              4629
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2001_145",
+        "label": "",
+        "positions": [
+          6291,
+          6355,
+          6433
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              6291,
+              6355,
+              6433
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2001_240",
+        "label": "8",
+        "positions": [
+          6090,
+          6105
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6090,
+              6105
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2001_271",
+        "label": "a",
+        "positions": [
+          500,
+          543,
+          578,
+          613
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              500,
+              543,
+              578,
+              613
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2001_271",
+        "label": "b",
+        "positions": [
+          508,
+          551,
+          586,
+          621
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              508,
+              551,
+              586,
+              621
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_178",
+        "label": "a",
+        "positions": [
+          2213,
+          2231
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_178",
+        "label": "b",
+        "positions": [
+          2217,
+          2235
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_179",
+        "label": "*(a)",
+        "positions": [
+          588,
+          598
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              588,
+              598
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_179",
+        "label": "*(a)",
+        "positions": [
+          837,
+          847
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              837,
+              847
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_179",
+        "label": "*(a)",
+        "positions": [
+          1071,
+          1081
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1071,
+              1081
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          33520,
+          33524,
+          33528,
+          33532
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              33520,
+              33524,
+              33528,
+              33532
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*2",
+        "positions": [
+          33536,
+          33541
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              33536,
+              33541
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2A",
+        "positions": [
+          34903,
+          34921,
+          34931
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              34903,
+              34921,
+              34931
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "a",
+        "positions": [
+          37680,
+          37694
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              37680,
+              37694
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "b",
+        "positions": [
+          37684,
+          37699
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              37684,
+              37699
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "a",
+        "positions": [
+          41234,
+          41253
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "b",
+        "positions": [
+          41238,
+          41257
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "a",
+        "positions": [
+          41999,
+          42015
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "b",
+        "positions": [
+          42003,
+          42019
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "3",
+        "positions": [
+          44019,
+          44028
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44019,
+              44028
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          44166,
+          44174,
+          44182
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              44166,
+              44174,
+              44182
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "3",
+        "positions": [
+          44273,
+          44281,
+          44290
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44273,
+              44281,
+              44290
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "6",
+        "positions": [
+          44419,
+          44428,
+          44437,
+          44446
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44419,
+              44428,
+              44437,
+              44446
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "7",
+        "positions": [
+          44450,
+          44458,
+          44475
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44450,
+              44458,
+              44475
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2",
+        "positions": [
+          44641,
+          44649,
+          44658
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44641,
+              44649,
+              44658
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "8",
+        "positions": [
+          44732,
+          44741
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44732,
+              44741
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "1",
+        "positions": [
+          44919,
+          44932
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44919,
+              44932
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2",
+        "positions": [
+          44936,
+          44945
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44936,
+              44945
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "6",
+        "positions": [
+          44962,
+          44971,
+          44980,
+          44989
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44962,
+              44971,
+              44980,
+              44989
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "7",
+        "positions": [
+          44993,
+          45001,
+          45018
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              44993,
+              45001,
+              45018
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2",
+        "positions": [
+          45182,
+          45191
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45182,
+              45191
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "8",
+        "positions": [
+          45263,
+          45272
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45263,
+              45272
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "3",
+        "positions": [
+          45479,
+          45487,
+          45504
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45479,
+              45487,
+              45504
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2",
+        "positions": [
+          45606,
+          45614,
+          45623
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45606,
+              45614,
+              45623
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "7",
+        "positions": [
+          45649,
+          45655
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "alternatives",
+        "after": [
+          [
+            "alternatives",
+            [
+              45649,
+              45655
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "3",
+        "positions": [
+          45781,
+          45789,
+          45806
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45781,
+              45789,
+              45806
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "2",
+        "positions": [
+          45907,
+          45916
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45907,
+              45916
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "5",
+        "positions": [
+          45931,
+          45940
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45931,
+              45940
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "7",
+        "positions": [
+          45950,
+          45957
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45950,
+              45957
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "8",
+        "positions": [
+          45961,
+          45970
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45961,
+              45970
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "10",
+        "positions": [
+          45980,
+          45987
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              45980,
+              45987
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "1",
+        "positions": [
+          47071,
+          47082
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              47071,
+              47082
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "1",
+        "positions": [
+          48523,
+          48535
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              48523,
+              48535
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          51304,
+          51313
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              51304,
+              51313
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          51504,
+          51514
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              51504,
+              51514
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          51643,
+          51652
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              51643,
+              51652
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          51859,
+          51869
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              51859,
+              51869
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52056,
+          52065,
+          52076
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52056,
+              52065,
+              52076
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52284,
+          52294,
+          52306
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52284,
+              52294,
+              52306
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52484,
+          52492
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52484,
+              52492
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52592,
+          52601
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52592,
+              52601
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "†2",
+        "positions": [
+          52606,
+          52618
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52606,
+              52618
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52785,
+          52795
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52785,
+              52795
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*2",
+        "positions": [
+          52801,
+          52813
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52801,
+              52813
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          52981,
+          52991,
+          53002
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              52981,
+              52991,
+              53002
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*2",
+        "positions": [
+          53008,
+          53018
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              53008,
+              53018
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "†4",
+        "positions": [
+          53030,
+          53044
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              53030,
+              53044
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*1",
+        "positions": [
+          53299,
+          53309,
+          53320
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              53299,
+              53309,
+              53320
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "*2",
+        "positions": [
+          53327,
+          53338
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              53327,
+              53338
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "†4",
+        "positions": [
+          53350,
+          53363
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              53350,
+              53363
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_261",
+        "label": "4/•",
+        "positions": [
+          54447,
+          54452
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              54447,
+              54452
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2002_390",
+        "label": "d/–",
+        "positions": [
+          553,
+          557,
+          561
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              553,
+              557,
+              561
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2003_216",
+        "label": "–",
+        "positions": [
+          1210,
+          1224,
+          1230,
+          1237,
+          1243,
+          1251
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1210,
+              1224,
+              1230,
+              1237,
+              1243,
+              1251
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2003_246",
+        "label": "a",
+        "positions": [
+          69,
+          74,
+          78,
+          82,
+          86,
+          90
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              69,
+              74,
+              78,
+              82,
+              86,
+              90
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2003_256",
+        "label": "2/(a)/(ii)",
+        "positions": [
+          263,
+          269
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              263,
+              269
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2004_178",
+        "label": "3./a/-",
+        "positions": [
+          153,
+          157,
+          161,
+          165
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              153,
+              157,
+              161,
+              165
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2004_53",
+        "label": "•",
+        "positions": [
+          2772,
+          2779
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2772,
+              2779
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2004_80",
+        "label": "*(a)",
+        "positions": [
+          1596,
+          1605
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1596,
+              1605
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2005_214",
+        "label": "4/1",
+        "positions": [
+          122,
+          131
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              122,
+              131
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2006_170",
+        "label": "a",
+        "positions": [
+          1009,
+          1027
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1009,
+              1027
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2006_170",
+        "label": "b",
+        "positions": [
+          1013,
+          1031
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1013,
+              1031
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2006_238",
+        "label": "4/s",
+        "positions": [
+          331,
+          368
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              331,
+              368
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2006_249",
+        "label": "2/•",
+        "positions": [
+          231,
+          235
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              231,
+              235
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2006_249",
+        "label": "5/•",
+        "positions": [
+          271,
+          275
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              271,
+              275
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2007_76",
+        "label": "a",
+        "positions": [
+          1777,
+          1817
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2007_76",
+        "label": "b",
+        "positions": [
+          1781,
+          1829
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          263,
+          275,
+          533
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              263,
+              275,
+              533
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          630,
+          645,
+          668,
+          680,
+          692,
+          700,
+          869
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              630,
+              645,
+              668,
+              680,
+              692,
+              700,
+              869
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          899,
+          906,
+          924,
+          1107,
+          1129,
+          1151
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              899,
+              906,
+              924,
+              1107,
+              1129,
+              1151
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          1190,
+          1197,
+          1231,
+          1354,
+          1415
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1190,
+              1197,
+              1231,
+              1354,
+              1415
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          1448,
+          1455,
+          1471,
+          1511,
+          1531,
+          1559,
+          1571,
+          1587,
+          1600,
+          1616
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1448,
+              1455,
+              1471,
+              1511,
+              1531,
+              1559,
+              1571,
+              1587,
+              1600,
+              1616
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          1641,
+          1648,
+          1676
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1641,
+              1648,
+              1676
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          1770,
+          1780,
+          1796,
+          1826,
+          1877,
+          1921
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1770,
+              1780,
+              1796,
+              1826,
+              1877,
+              1921
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          1937,
+          1946,
+          2006,
+          2014,
+          2025,
+          2040,
+          2048,
+          2058,
+          2115,
+          2131
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              1937,
+              1946,
+              2006,
+              2014,
+              2025,
+              2040,
+              2048,
+              2058,
+              2115,
+              2131
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          2162,
+          2177,
+          2193,
+          2209,
+          2249,
+          2289,
+          2313,
+          2374,
+          2395,
+          2419,
+          2440,
+          2468,
+          2484
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              2162,
+              2177,
+              2193,
+              2209,
+              2249,
+              2289,
+              2313,
+              2374,
+              2395,
+              2419,
+              2440,
+              2468,
+              2484
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          2525,
+          2560,
+          2620,
+          2636,
+          2745
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              2525,
+              2560,
+              2620,
+              2636,
+              2745
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          2774,
+          2785
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              2774,
+              2785
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          2801,
+          2808,
+          2816,
+          2840,
+          2851,
+          2859,
+          2898,
+          2906,
+          2927,
+          2953,
+          3030,
+          3039,
+          3063
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              2801,
+              2808,
+              2816,
+              2840,
+              2851,
+              2859,
+              2898,
+              2906,
+              2927,
+              2953,
+              3030,
+              3039,
+              3063
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          3117,
+          3128,
+          3164,
+          3186,
+          3463
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              3117,
+              3128,
+              3164,
+              3186,
+              3463
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          3554,
+          3561,
+          3589
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              3554,
+              3561,
+              3589
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_214",
+        "label": "",
+        "positions": [
+          3757,
+          3773,
+          3830
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              3757,
+              3773,
+              3830
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_237",
+        "label": "*",
+        "positions": [
+          4744,
+          4749,
+          4754
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              4744,
+              4749,
+              4754
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_237",
+        "label": "*",
+        "positions": [
+          4869,
+          4874,
+          4879,
+          4884,
+          4889
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              4869,
+              4874,
+              4879,
+              4884,
+              4889
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_237",
+        "label": "1/*",
+        "positions": [
+          4957,
+          4962,
+          4967,
+          4972,
+          4977
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              4957,
+              4962,
+              4967,
+              4972,
+              4977
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_237",
+        "label": "*",
+        "positions": [
+          5084,
+          5089,
+          5094,
+          5099,
+          5104
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              5084,
+              5089,
+              5094,
+              5099,
+              5104
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_237",
+        "label": "•",
+        "positions": [
+          5380,
+          5385,
+          5390
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              5380,
+              5385,
+              5390
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          558,
+          562
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              558,
+              562
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          656,
+          660
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              656,
+              660
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          683,
+          687,
+          732,
+          736
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "split",
+        "after": [
+          [
+            "note-mark",
+            [
+              683,
+              687
+            ]
+          ],
+          [
+            "note-mark",
+            [
+              732,
+              736
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          806,
+          810,
+          814
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              806,
+              810,
+              814
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          836,
+          840,
+          845
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              836,
+              840,
+              845
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          874,
+          878
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              874,
+              878
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          905,
+          909
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              905,
+              909
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          915,
+          919
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              915,
+              919
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          940,
+          944
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              940,
+              944
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          966,
+          970
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              966,
+              970
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          1001,
+          1005
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1001,
+              1005
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          1077,
+          1081,
+          1086
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1077,
+              1081,
+              1086
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          1143,
+          1147,
+          1174
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1143,
+              1147,
+              1174
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2330,
+          2334
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2330,
+              2334
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2380,
+          2384
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2380,
+              2384
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2404,
+          2408
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2404,
+              2408
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2429,
+          2433
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2429,
+              2433
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2470,
+          2474
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2470,
+              2474
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2480,
+          2484,
+          2506,
+          2510,
+          2533,
+          2537
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2480,
+              2484,
+              2506,
+              2510,
+              2533,
+              2537
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          2563,
+          2567
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2563,
+              2567
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          3275,
+          3279,
+          3292
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3275,
+              3279,
+              3292
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          3317,
+          3321
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3317,
+              3321
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "□",
+        "positions": [
+          3338,
+          3342
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3338,
+              3342
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "2/□",
+        "positions": [
+          3372,
+          3376
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3372,
+              3376
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "3/□",
+        "positions": [
+          3391,
+          3399,
+          3414,
+          3419,
+          3426,
+          3459
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3391,
+              3399,
+              3414,
+              3419,
+              3426,
+              3459
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_310",
+        "label": "4/□",
+        "positions": [
+          3471,
+          3475
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3471,
+              3475
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_316",
+        "label": "4/•",
+        "positions": [
+          216,
+          221
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              216,
+              221
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_416",
+        "label": "a",
+        "positions": [
+          309,
+          329
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              309,
+              329
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2008_416",
+        "label": "b",
+        "positions": [
+          317,
+          339
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              317,
+              339
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2009_311",
+        "label": "a",
+        "positions": [
+          4184,
+          4226
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2009_311",
+        "label": "b",
+        "positions": [
+          4192,
+          4241
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2009_311",
+        "label": "c",
+        "positions": [
+          4200,
+          4247
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_123",
+        "label": "*(a)",
+        "positions": [
+          358,
+          375
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_123",
+        "label": "*(b)",
+        "positions": [
+          363,
+          381
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_149",
+        "label": "6.",
+        "positions": [
+          332,
+          373
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              332,
+              373
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_156",
+        "label": "1./m",
+        "positions": [
+          215,
+          220
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              215,
+              220
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_207",
+        "label": "2/•",
+        "positions": [
+          646,
+          650,
+          654,
+          658
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              646,
+              650,
+              654,
+              658
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_221",
+        "label": "•",
+        "positions": [
+          103,
+          110
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              103,
+              110
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "a",
+        "positions": [
+          732,
+          767
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              732,
+              767
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "b",
+        "positions": [
+          736,
+          771
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              736,
+              771
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "c",
+        "positions": [
+          740,
+          775
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              740,
+              775
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "d",
+        "positions": [
+          744,
+          779
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              744,
+              779
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "e",
+        "positions": [
+          748,
+          783
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              748,
+              783
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_358",
+        "label": "f",
+        "positions": [
+          752,
+          787
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              752,
+              787
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_36",
+        "label": "30",
+        "positions": [
+          17057,
+          17065
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              17057,
+              17065
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_394",
+        "label": "a",
+        "positions": [
+          1997,
+          2120,
+          2168
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_394",
+        "label": "b",
+        "positions": [
+          2002,
+          2124,
+          2172
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_394",
+        "label": "c",
+        "positions": [
+          2007,
+          2133,
+          2181
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_394",
+        "label": "d",
+        "positions": [
+          2137,
+          2185
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_47",
+        "label": "□",
+        "positions": [
+          447,
+          451,
+          455,
+          459,
+          463,
+          467
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              447,
+              451,
+              455,
+              459,
+              463,
+              467
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2010_47",
+        "label": "□",
+        "positions": [
+          477,
+          481
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              477,
+              481
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_127",
+        "label": "",
+        "positions": [
+          427,
+          466,
+          497
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              427,
+              466,
+              497
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_225",
+        "label": "2.5/□",
+        "positions": [
+          3522,
+          3526,
+          3530,
+          3534,
+          3538,
+          3542,
+          3546,
+          3550,
+          3554,
+          3558
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              3522,
+              3526,
+              3530,
+              3534,
+              3538,
+              3542,
+              3546,
+              3550,
+              3554,
+              3558
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_295",
+        "label": "19/(a)/i/•",
+        "positions": [
+          734,
+          741,
+          747,
+          753
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              734,
+              741,
+              747,
+              753
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_295",
+        "label": "19/(b)/i/•",
+        "positions": [
+          808,
+          815,
+          821,
+          827
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              808,
+              815,
+              821,
+              827
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "1/•",
+        "positions": [
+          17964,
+          17968
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              17964,
+              17968
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "8/•",
+        "positions": [
+          19574,
+          19579,
+          19584,
+          19589,
+          19595,
+          19600,
+          19604,
+          19608
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              19574,
+              19579,
+              19584,
+              19589,
+              19595,
+              19600,
+              19604,
+              19608
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "10/•",
+        "positions": [
+          19646,
+          19650,
+          19654
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              19646,
+              19650,
+              19654
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "17/•",
+        "positions": [
+          19914,
+          19918
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              19914,
+              19918
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "19/•",
+        "positions": [
+          19938,
+          19942
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              19938,
+              19942
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "22/•",
+        "positions": [
+          19996,
+          20000,
+          20019
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              19996,
+              20000,
+              20019
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "23/•",
+        "positions": [
+          20056,
+          20060
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20056,
+              20060
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "3/•",
+        "positions": [
+          20469,
+          20473
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20469,
+              20473
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "6",
+        "positions": [
+          20517,
+          20830
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              20517,
+              20830
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "7/•",
+        "positions": [
+          20529,
+          20534,
+          20538,
+          20542,
+          20547,
+          20551,
+          20555,
+          20559
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20529,
+              20534,
+              20538,
+              20542,
+              20547,
+              20551,
+              20555,
+              20559
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "10/•",
+        "positions": [
+          20610,
+          20614,
+          20618
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20610,
+              20614,
+              20618
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "17/•",
+        "positions": [
+          20879,
+          20883
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20879,
+              20883
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "19/•",
+        "positions": [
+          20903,
+          20907
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              20903,
+              20907
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2011_374",
+        "label": "*6",
+        "positions": [
+          24010,
+          24018
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              24010,
+              24018
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2013_350",
+        "label": "†8",
+        "positions": [
+          1146,
+          1156
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1146,
+              1156
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2014_179",
+        "label": "a",
+        "positions": [
+          27089,
+          27107
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2014_179",
+        "label": "b",
+        "positions": [
+          27093,
+          27111
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2014_179",
+        "label": "c",
+        "positions": [
+          27097,
+          27115
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2014_179",
+        "label": "a",
+        "positions": [
+          36621,
+          36633
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              36621,
+              36633
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2014_179",
+        "label": "b",
+        "positions": [
+          36625,
+          36637
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              36625,
+              36637
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "3/□",
+        "positions": [
+          128,
+          133,
+          138
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              128,
+              133,
+              138
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "4/□",
+        "positions": [
+          148,
+          152,
+          158
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              148,
+              152,
+              158
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "8/□",
+        "positions": [
+          184,
+          188,
+          192
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              184,
+              188,
+              192
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "15/□",
+        "positions": [
+          254,
+          258,
+          262,
+          266,
+          270,
+          274,
+          278,
+          282,
+          286,
+          290,
+          294
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              254,
+              258,
+              262,
+              266,
+              270,
+              274,
+              278,
+              282,
+              286,
+              290,
+              294
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "16/□",
+        "positions": [
+          304,
+          308,
+          312,
+          316,
+          320,
+          324,
+          328
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              304,
+              308,
+              312,
+              316,
+              320,
+              324,
+              328
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "17/□",
+        "positions": [
+          338,
+          342,
+          346,
+          350,
+          354,
+          358,
+          362
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              338,
+              342,
+              346,
+              350,
+              354,
+              358,
+              362
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "1",
+        "positions": [
+          409,
+          471
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              409,
+              471
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_14",
+        "label": "2",
+        "positions": [
+          442,
+          508
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              442,
+              508
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_187",
+        "label": "",
+        "positions": [
+          80,
+          201,
+          209,
+          217
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              80,
+              201,
+              209,
+              217
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_187",
+        "label": "",
+        "positions": [
+          232,
+          240,
+          441
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "unlabelled",
+        "after": [
+          [
+            "unlabelled",
+            [
+              232,
+              240,
+              441
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_228",
+        "label": "a",
+        "positions": [
+          2205,
+          2242
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_228",
+        "label": "b",
+        "positions": [
+          2209,
+          2246
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "1",
+        "positions": [
+          3857,
+          3881,
+          3903
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              3857,
+              3881,
+              3903
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "2",
+        "positions": [
+          3866,
+          3888,
+          3907
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              3866,
+              3888,
+              3907
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "3",
+        "positions": [
+          3875,
+          3914
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              3875,
+              3914
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "1",
+        "positions": [
+          4062,
+          4084,
+          4105
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4062,
+              4084,
+              4105
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "2",
+        "positions": [
+          4070,
+          4091,
+          4109
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4070,
+              4091,
+              4109
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_309",
+        "label": "3",
+        "positions": [
+          4078,
+          4116
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              4078,
+              4116
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "1",
+        "positions": [
+          8276,
+          8302,
+          8325
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8276,
+              8302,
+              8325
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "2",
+        "positions": [
+          8286,
+          8310,
+          8330
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8286,
+              8310,
+              8330
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "3",
+        "positions": [
+          8296,
+          8339
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8296,
+              8339
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "1",
+        "positions": [
+          8504,
+          8530,
+          8553
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8504,
+              8530,
+              8553
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "2",
+        "positions": [
+          8514,
+          8538,
+          8558
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8514,
+              8538,
+              8558
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2015_310",
+        "label": "3",
+        "positions": [
+          8524,
+          8567
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              8524,
+              8567
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_111",
+        "label": "7/1/a",
+        "positions": [
+          412,
+          416
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              412,
+              416
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "1",
+        "positions": [
+          31,
+          4126
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              31,
+              4126
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "2",
+        "positions": [
+          39,
+          4132
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              39,
+              4132
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "3",
+        "positions": [
+          51,
+          4145
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              51,
+              4145
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "4",
+        "positions": [
+          80,
+          4149
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              80,
+              4149
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "5",
+        "positions": [
+          95,
+          4155
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              95,
+              4155
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "6",
+        "positions": [
+          258,
+          4159
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              258,
+              4159
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "7",
+        "positions": [
+          603,
+          4163
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              603,
+              4163
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "8",
+        "positions": [
+          652,
+          4167
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              652,
+              4167
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "9",
+        "positions": [
+          673,
+          4171
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              673,
+              4171
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "10",
+        "positions": [
+          742,
+          4177
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              742,
+              4177
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "11",
+        "positions": [
+          1169,
+          4203
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1169,
+              4203
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "12",
+        "positions": [
+          1183,
+          4207
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1183,
+              4207
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "13",
+        "positions": [
+          1196,
+          4211
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1196,
+              4211
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "14",
+        "positions": [
+          1729,
+          4215
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1729,
+              4215
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "15",
+        "positions": [
+          1788,
+          4238
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1788,
+              4238
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "16",
+        "positions": [
+          1800,
+          4246
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1800,
+              4246
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "17",
+        "positions": [
+          1855,
+          4254
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1855,
+              4254
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "18",
+        "positions": [
+          1865,
+          4260
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1865,
+              4260
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "19",
+        "positions": [
+          2892,
+          4266
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2892,
+              4266
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "20",
+        "positions": [
+          2974,
+          4270
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2974,
+              4270
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_154",
+        "label": "21",
+        "positions": [
+          2986,
+          4274
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              2986,
+              4274
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2018_72",
+        "label": "3./b)/i)",
+        "positions": [
+          668,
+          672
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              668,
+              672
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2019_102",
+        "label": "3",
+        "positions": [
+          6865,
+          7021
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              6865,
+              7021
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2019_96",
+        "label": "1/•",
+        "positions": [
+          1288,
+          1293,
+          1298
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1288,
+              1293,
+              1298
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2019_96",
+        "label": "a",
+        "positions": [
+          1843,
+          1862
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2019_96",
+        "label": "b",
+        "positions": [
+          1847,
+          1866
+        ],
+        "before": "live",
+        "cause": "form",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2019_96",
+        "label": "•",
+        "positions": [
+          1913,
+          1918
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1913,
+              1918
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "1",
+        "positions": [
+          35,
+          608
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              35,
+              608
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "2",
+        "positions": [
+          43,
+          612
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              43,
+              612
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "3",
+        "positions": [
+          51,
+          630
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              51,
+              630
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "4",
+        "positions": [
+          69,
+          634
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              69,
+              634
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "5",
+        "positions": [
+          230,
+          643
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              230,
+              643
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "6",
+        "positions": [
+          253,
+          647
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              253,
+              647
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "7",
+        "positions": [
+          363,
+          653
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              363,
+              653
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_110",
+        "label": "8",
+        "positions": [
+          500,
+          661
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              500,
+              661
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "1",
+        "positions": [
+          42,
+          758
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              42,
+              758
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "2",
+        "positions": [
+          50,
+          766
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              50,
+              766
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "3",
+        "positions": [
+          58,
+          786
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              58,
+              786
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "4",
+        "positions": [
+          76,
+          790
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              76,
+              790
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "5",
+        "positions": [
+          100,
+          798
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              100,
+              798
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "6",
+        "positions": [
+          131,
+          805
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              131,
+              805
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "7",
+        "positions": [
+          400,
+          823
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              400,
+              823
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "8",
+        "positions": [
+          439,
+          828
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              439,
+              828
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "9",
+        "positions": [
+          470,
+          832
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              470,
+              832
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_162",
+        "label": "10",
+        "positions": [
+          601,
+          839
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              601,
+              839
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_170",
+        "label": "3/a",
+        "positions": [
+          80,
+          106
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              80,
+              106
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_170",
+        "label": "3/b",
+        "positions": [
+          92,
+          110
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              92,
+              110
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_175",
+        "label": "4/a",
+        "positions": [
+          260,
+          270
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              260,
+              270
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2020_175",
+        "label": "4/b",
+        "positions": [
+          264,
+          274
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              264,
+              274
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "4./a.",
+        "positions": [
+          1810,
+          1827
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              1810,
+              1827
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "7./□",
+        "positions": [
+          1918,
+          1922,
+          1926,
+          1930,
+          1934,
+          1938,
+          1942,
+          1946,
+          1950
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              1918,
+              1922,
+              1926,
+              1930,
+              1934,
+              1938,
+              1942,
+              1946,
+              1950
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "8./□",
+        "positions": [
+          1967,
+          1971,
+          1975,
+          1979,
+          1983,
+          1987,
+          1991,
+          1999,
+          2003,
+          2007
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "split",
+        "after": [
+          [
+            "note-mark",
+            [
+              1967,
+              1971,
+              1975,
+              1979,
+              1983,
+              1987,
+              1991
+            ]
+          ],
+          [
+            "note-mark",
+            [
+              1999,
+              2003,
+              2007
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "8./b./□",
+        "positions": [
+          2015,
+          2019,
+          2023,
+          2027,
+          2031,
+          2035,
+          2039,
+          2043
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2015,
+              2019,
+              2023,
+              2027,
+              2031,
+              2035,
+              2039,
+              2043
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "4./□",
+        "positions": [
+          2148,
+          2152,
+          2156,
+          2160,
+          2164,
+          2168,
+          2172,
+          2176,
+          2180
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2148,
+              2152,
+              2156,
+              2160,
+              2164,
+              2168,
+              2172,
+              2176,
+              2180
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2021_188",
+        "label": "5./□",
+        "positions": [
+          2195,
+          2207,
+          2211
+        ],
+        "before": "live",
+        "cause": "note-mark",
+        "outcome": "note-mark",
+        "after": [
+          [
+            "note-mark",
+            [
+              2195,
+              2207,
+              2211
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_278",
+        "label": "7/1",
+        "positions": [
+          4582,
+          4707
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_278",
+        "label": "7/2",
+        "positions": [
+          4711,
+          4715
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_279",
+        "label": "7/1",
+        "positions": [
+          4450,
+          4575
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_279",
+        "label": "7/2",
+        "positions": [
+          4579,
+          4583
+        ],
+        "before": "live",
+        "cause": "schedule",
+        "outcome": "no counterpart",
+        "after": []
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_70",
+        "label": "a",
+        "positions": [
+          17,
+          912
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              17,
+              912
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2023_70",
+        "label": "b",
+        "positions": [
+          21,
+          916
+        ],
+        "before": "live",
+        "cause": "explnote",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              21,
+              916
+            ]
+          ]
+        ]
+      },
+      {
+        "work": "secondary-legislation_pco-drafted_2024_131",
+        "label": "7/2/a",
+        "positions": [
+          208,
+          216
+        ],
+        "before": "live",
+        "cause": "body",
+        "outcome": "live",
+        "after": [
+          [
+            "live",
+            [
+              208,
+              216
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

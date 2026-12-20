@@ -1,0 +1,834 @@
+{
+ "notice": "Structural checks only, not legal advice.",
+ "checked": [
+  {
+   "note_id": "DLM392072",
+   "why": "assent row: Government Superannuation Fund Amendment Act 1969 s 2, event 1",
+   "files_holding_the_id": 1,
+   "found": true,
+   "xml_file": "act-public/act_public_1969_38_en_2022-09-01.xml",
+   "instrument_root": "DLM392060",
+   "instrument_title": "Government Superannuation Fund Amendment Act 1969",
+   "note_text": "Subsection (5)﻿(b) was amended, as from 20 April 1972, by section 2(2) Government Superannuation Fund Amendment Act 1972 (1972 No 33) by inserting the words and the Superannuation Amendment Act 1972. In this subsection the reference to the Government Superannuation Fund Amendment Act 1972 was substituted for a reference to the Superannuation Amendment Act 1972, as from 1 November 1976, pursuant to section 3(3) Government Superannuation Fund Amendment Act 1976 (1976 No 30).",
+   "marked": [
+    {
+     "tag": "amended-provision",
+     "text": "(5)﻿(b)"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "amended"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "20 April 1972"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 2(2)",
+     "href": "DLM406581",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1972_33",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1972"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "substituted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 November 1976"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 3(3)",
+     "href": "DLM439001",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1976_30",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1976"
+    }
+   ],
+   "identifiers": [
+    {
+     "identifier": "1972 No 33",
+     "work_id": "act_public_1972_33",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1972_33_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1972",
+     "date.assent": "1972-10-20"
+    },
+    {
+     "identifier": "1976 No 30",
+     "work_id": "act_public_1976_30",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1976_30_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1976",
+     "date.assent": "1976-11-01"
+    }
+   ],
+   "holder": {
+    "id": "DLM392068",
+    "label": "2",
+    "deletion_status": null,
+    "above": [],
+    "inside": [
+     {
+      "tag": "subprov",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "2",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "3",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "4",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "5",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "6",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "7",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "8",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "h",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "p",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "9",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "10",
+      "deletion_status": null
+     }
+    ]
+   },
+   "rows": [
+    {
+     "amending_assent_date": "1972-10-20",
+     "amending_confirmed_by": "link",
+     "amending_found_by": "identifier",
+     "amending_title": "Government Superannuation Fund Amendment Act 1972",
+     "amending_work_id": "act_public_1972_33",
+     "check": "assent",
+     "compared_date": "1972-04-20",
+     "event": 1,
+     "events": [
+      {
+       "dates": [
+        "1972-04-20"
+       ],
+       "operation": "amended"
+      },
+      {
+       "dates": [
+        "1976-11-01"
+       ],
+       "operation": "substituted"
+      }
+     ],
+     "excerpt": "Subsection (5)(b) was amended, as from 20 April 1972, by section 2(2) Government Superannuation Fund Amendment Act 1972 (1972 No 33) by inserting the words and the Superannuation Amendment Act 1972. In this subsection the reference to the G",
+     "holder_id": "DLM392068",
+     "holder_path": "body:2",
+     "holder_status": "live",
+     "instrument_id": "DLM392060",
+     "instrument_title": "Government Superannuation Fund Amendment Act 1969",
+     "key": "DLM392060|assent|body:2|DLM392072",
+     "note_date": "1972-04-20",
+     "note_id": "DLM392072",
+     "reason": "the earliest date of the note's events by the amending Act is before that Act's assent"
+    }
+   ]
+  },
+  {
+   "note_id": "DLM392305",
+   "why": "assent row: Government Superannuation Fund Amendment Act 1969 s 7, event 1 of 5",
+   "files_holding_the_id": 1,
+   "found": true,
+   "xml_file": "act-public/act_public_1969_38_en_2022-09-01.xml",
+   "instrument_root": "DLM392060",
+   "instrument_title": "Government Superannuation Fund Amendment Act 1969",
+   "note_text": "Subsection (2), excluding the provisos, was substituted, as from 15 April 1976, section 13(1) Government Superannuation Fund Amendment Act 1976 (1976 No 30). The first proviso was amended, as from 15 April 1976, by section 13(2)﻿(a) Government Superannuation Fund Amendment Act 1976 (1976 No 30), by substituting the word spouse for the words widow or dependent widower. The second proviso was amended, as from 15 April 1976, by section 13(2)﻿(b) Government Superannuation Fund Amendment Act 1976 (1976 No 30) by substituting the word spouse for the words widow or the dependent widower. The third proviso was amended, as from 15 April 1976, by section 13(2)﻿(c) Government Superannuation Fund Amendment Act 1976 (1976 No 30). The third proviso was omitted, as from 1 April 1988, by section 2(2)﻿(a) Government Superannuation Amendment Act 1988 (1988 No 19).",
+   "marked": [
+    {
+     "tag": "amended-provision",
+     "text": "(2)"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "substituted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "15 April 1976"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 13(1)",
+     "href": "DLM439015",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1976_30",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1976"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "amended"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "15 April 1976"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 13(2)﻿(a)",
+     "href": "DLM439015",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1976_30",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1976"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "amended"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "15 April 1976"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 13(2)﻿(b)",
+     "href": "DLM439015",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1976_30",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1976"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "amended"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "15 April 1976"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 13(2)﻿(c)",
+     "href": "DLM439015",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1976_30",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Fund Amendment Act 1976"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "omitted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 April 1988"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 2(2)﻿(a)",
+     "href": "DLM128787",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1988_19",
+       "element": "prov",
+       "class": "host",
+       "status": "live"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Government Superannuation Amendment Act 1988"
+    }
+   ],
+   "identifiers": [
+    {
+     "identifier": "1976 No 30",
+     "work_id": "act_public_1976_30",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1976_30_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1976",
+     "date.assent": "1976-11-01"
+    },
+    {
+     "identifier": "1976 No 30",
+     "work_id": "act_public_1976_30",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1976_30_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1976",
+     "date.assent": "1976-11-01"
+    },
+    {
+     "identifier": "1976 No 30",
+     "work_id": "act_public_1976_30",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1976_30_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1976",
+     "date.assent": "1976-11-01"
+    },
+    {
+     "identifier": "1976 No 30",
+     "work_id": "act_public_1976_30",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1976_30_en_2007-09-03.xml",
+     "title": "Government Superannuation Fund Amendment Act 1976",
+     "date.assent": "1976-11-01"
+    },
+    {
+     "identifier": "1988 No 19",
+     "work_id": "act_public_1988_19",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1988_19_en_2021-10-28.xml",
+     "title": "Government Superannuation Fund Amendment Act 1988",
+     "date.assent": "1988-03-28"
+    }
+   ],
+   "holder": {
+    "id": "DLM392096",
+    "label": "7",
+    "deletion_status": null,
+    "above": [],
+    "inside": [
+     {
+      "tag": "subprov",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "2",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "3",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "4",
+      "deletion_status": "repealed"
+     },
+     {
+      "tag": "subprov",
+      "label": "5",
+      "deletion_status": "repealed"
+     },
+     {
+      "tag": "subprov",
+      "label": "6",
+      "deletion_status": "repealed"
+     }
+    ]
+   },
+   "rows": [
+    {
+     "amending_assent_date": "1976-11-01",
+     "amending_confirmed_by": "link",
+     "amending_found_by": "identifier",
+     "amending_title": "Government Superannuation Fund Amendment Act 1976",
+     "amending_work_id": "act_public_1976_30",
+     "check": "assent",
+     "compared_date": "1976-04-15",
+     "event": 1,
+     "events": [
+      {
+       "dates": [
+        "1976-04-15"
+       ],
+       "operation": "substituted"
+      },
+      {
+       "dates": [
+        "1976-04-15"
+       ],
+       "operation": "amended"
+      },
+      {
+       "dates": [
+        "1976-04-15"
+       ],
+       "operation": "amended"
+      },
+      {
+       "dates": [
+        "1976-04-15"
+       ],
+       "operation": "amended"
+      },
+      {
+       "dates": [
+        "1988-04-01"
+       ],
+       "operation": "omitted"
+      }
+     ],
+     "excerpt": "Subsection (2), excluding the provisos, was substituted, as from 15 April 1976, section 13(1) Government Superannuation Fund Amendment Act 1976 (1976 No 30). The first proviso was amended, as from 15 April 1976, by section 13(2)(a) Governme",
+     "holder_id": "DLM392096",
+     "holder_path": "body:7",
+     "holder_status": "live",
+     "instrument_id": "DLM392060",
+     "instrument_title": "Government Superannuation Fund Amendment Act 1969",
+     "key": "DLM392060|assent|body:7|DLM392305",
+     "note_date": "1976-04-15",
+     "note_id": "DLM392305",
+     "reason": "the earliest date of the note's events by the amending Act is before that Act's assent"
+    }
+   ]
+  },
+  {
+   "note_id": "DLM144651",
+   "why": "assent row: Industrial and Provident Societies Act 1908 s 20, event 3",
+   "files_holding_the_id": 1,
+   "found": true,
+   "xml_file": "act-public/act_public_1908_81_en_2025-03-30.xml",
+   "instrument_root": "DLM144405",
+   "instrument_title": "Industrial and Provident Societies Act 1908",
+   "note_text": "The words Consolidated Revenue Account were substituted for the words Consolidated Fund, as from 1 April 1964, pursuant to section 4(4) Public Revenues Amendment Act 1963 (1963 No 46). These words were in turn substituted by the words Consolidated Account, as from 1 April 1978, pursuant to section 114(6) Public Finance Act 1977 (1977 No 65). The words Public Account and Consolidated Account were in turn substituted by the words Crown Bank Account, as from 1 July 1989, pursuant to section 83(7) Public Finance Act 1989 (1989 No 44).",
+   "marked": [
+    {
+     "tag": "amending-operation",
+     "text": "substituted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 April 1964"
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Public Revenues Amendment Act 1963"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "substituted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 April 1978"
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Public Finance Act 1977"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "substituted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 July 1989"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "section 83(7)",
+     "href": "DLM163167",
+     "href_held_by": [
+      {
+       "work_id": "act_public_1989_44",
+       "element": "prov",
+       "class": "host",
+       "status": "repealed"
+      }
+     ]
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Public Finance Act 1989"
+    }
+   ],
+   "identifiers": [
+    {
+     "identifier": "1963 No 46",
+     "work_id": "act_public_1963_46",
+     "in_corpus": false
+    },
+    {
+     "identifier": "1977 No 65",
+     "work_id": "act_public_1977_65",
+     "in_corpus": false
+    },
+    {
+     "identifier": "1989 No 44",
+     "work_id": "act_public_1989_44",
+     "in_corpus": true,
+     "xml_file": "act-public/act_public_1989_44_en_2026-09-04.xml",
+     "title": "Public Finance Act 1989",
+     "date.assent": "1989-07-26"
+    }
+   ],
+   "holder": {
+    "id": "DLM144650",
+    "label": "20",
+    "deletion_status": null,
+    "above": [],
+    "inside": [
+     {
+      "tag": "subprov",
+      "label": "1",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "2",
+      "deletion_status": null
+     },
+     {
+      "tag": "subprov",
+      "label": "3",
+      "deletion_status": null
+     }
+    ]
+   },
+   "rows": [
+    {
+     "amending_assent_date": "1989-07-26",
+     "amending_confirmed_by": "link",
+     "amending_found_by": "identifier",
+     "amending_title": "Public Finance Act 1989",
+     "amending_work_id": "act_public_1989_44",
+     "check": "assent",
+     "compared_date": "1989-07-01",
+     "event": 3,
+     "events": [
+      {
+       "dates": [
+        "1964-04-01"
+       ],
+       "operation": "substituted"
+      },
+      {
+       "dates": [
+        "1978-04-01"
+       ],
+       "operation": "substituted"
+      },
+      {
+       "dates": [
+        "1989-07-01"
+       ],
+       "operation": "substituted"
+      }
+     ],
+     "excerpt": "The words Consolidated Revenue Account were substituted for the words Consolidated Fund, as from 1 April 1964, pursuant to section 4(4) Public Revenues Amendment Act 1963 (1963 No 46). These words were in turn substituted by the words Conso",
+     "holder_id": "DLM144650",
+     "holder_path": "body:20",
+     "holder_status": "live",
+     "instrument_id": "DLM144405",
+     "instrument_title": "Industrial and Provident Societies Act 1908",
+     "key": "DLM144405|assent|body:20|DLM144651",
+     "note_date": "1964-04-01",
+     "note_id": "DLM144651",
+     "reason": "the earliest date of the note's events by the amending Act is before that Act's assent"
+    }
+   ]
+  },
+  {
+   "note_id": "DLM334209",
+   "why": "deletion-missing row: University of Otago Amendment Act 1961 s 2",
+   "files_holding_the_id": 1,
+   "found": true,
+   "xml_file": "act-public/act_public_1961_48_en_2010-11-29.xml",
+   "instrument_root": "DLM332449",
+   "instrument_title": "University of Otago Amendment Act 1961",
+   "note_text": "Subsection (2) was inserted by section 47(3) Education Amendment Act 1989 (1989 No 156) and repealed, as from 1 January 1991, by section 50(4) Education Amendment Act 1990 (1990 No 60).",
+   "marked": [
+    {
+     "tag": "amended-provision",
+     "text": "(2)"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "inserted"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "47(3)",
+     "href": "DLM199355",
+     "href_held_by": []
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Education Amendment Act 1989"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "repealed"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 January 1991"
+    },
+    {
+     "tag": "amending-provision",
+     "text": "50(4)",
+     "href": "DLM212679",
+     "href_held_by": []
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Education Amendment Act 1990"
+    }
+   ],
+   "identifiers": [
+    {
+     "identifier": "1989 No 156",
+     "work_id": "act_public_1989_156",
+     "in_corpus": false
+    },
+    {
+     "identifier": "1990 No 60",
+     "work_id": "act_public_1990_60",
+     "in_corpus": false
+    }
+   ],
+   "holder": {
+    "id": "DLM332455",
+    "label": "2",
+    "deletion_status": null,
+    "above": [],
+    "inside": [
+     {
+      "tag": "subprov",
+      "label": "",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "a",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "b",
+      "deletion_status": null
+     },
+     {
+      "tag": "label-para",
+      "label": "c",
+      "deletion_status": null
+     }
+    ]
+   },
+   "rows": [
+    {
+     "check": "deletion-missing",
+     "excerpt": "Subsection (2) was inserted by section 47(3) Education Amendment Act 1989 (1989 No 156) and repealed, as from 1 January 1991, by section 50(4) Education Amendment Act 1990 (1990 No 60).",
+     "holder_id": "DLM332455",
+     "holder_path": "body:2",
+     "holder_status": "live",
+     "instrument_id": "DLM332449",
+     "instrument_title": "University of Otago Amendment Act 1961",
+     "key": "DLM332449|deletion-missing|body:2|DLM334209",
+     "named_path": "body:2/2",
+     "note_date": "1991-01-01",
+     "note_id": "DLM334209",
+     "reason": "a note records a deletion of a provision the text does not have"
+    }
+   ]
+  },
+  {
+   "note_id": "DLM316987",
+   "why": "Cook Islands note, no row either way",
+   "files_holding_the_id": 1,
+   "found": true,
+   "xml_file": "act-public/act_public_1957_103_en_2007-09-20.xml",
+   "instrument_root": "DLM316550",
+   "instrument_title": "Cook Islands Amendment Act 1957",
+   "note_text": "Section 85B was inserted, as from 17 October 1960, by section 29 Cook Islands Amendment Act 1960 (1960 No 32) and repealed, as from 1 January 1967, by section 2(2) Cook Islands Amendment Act 1966 (1966 No 39).",
+   "marked": [
+    {
+     "tag": "amended-provision",
+     "text": "85B"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "inserted"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "17 October 1960"
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Cook Islands Amendment Act 1960"
+    },
+    {
+     "tag": "amending-operation",
+     "text": "repealed"
+    },
+    {
+     "tag": "amendment-date",
+     "text": "1 January 1967"
+    },
+    {
+     "tag": "amending-leg",
+     "text": "Cook Islands Amendment Act 1966"
+    }
+   ],
+   "identifiers": [
+    {
+     "identifier": "1960 No 32",
+     "work_id": "act_public_1960_32",
+     "in_corpus": false
+    },
+    {
+     "identifier": "1966 No 39",
+     "work_id": "act_public_1966_39",
+     "in_corpus": false
+    }
+   ],
+   "holder": {
+    "id": "DLM316986",
+    "label": "85B",
+    "deletion_status": "repealed",
+    "above": [
+     {
+      "tag": "part",
+      "label": "3",
+      "deletion_status": null
+     }
+    ],
+    "inside": []
+   },
+   "rows": []
+  }
+ ]
+}

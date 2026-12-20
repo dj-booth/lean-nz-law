@@ -1,0 +1,116 @@
+{
+ "notice": "Structural checks of published text. Not legal advice. Not an official version. Each example is a report row that was read by hand in the published XML and judged a true structural finding (docs/FINDINGS-SAMPLE.md). tools/build_site.py finds each row in the explorer data and fails if it is missing or found twice, and checks every count an example states.",
+ "examples": [
+  {
+   "id": "crown-minerals-89",
+   "pages": ["overview"],
+   "match": {"list": "repealed_provision_refs", "work_id": "act_public_1991_70", "site": "body:89/3/c", "target": "DLM246768"},
+   "title": "Crown Minerals Act 1991, section 89(3)(c)",
+   "headline": "A paragraph inserted in 2025 links to a section repealed in 2018",
+   "explanation": "Section 89(3)(c), inserted in 2025, refers to “a notice of expiry of a permit given under section 88(2) or (3)”. Its link goes to an old section 88, Recorded documents, which was repealed in 2018. The live section 88, Notification of expiry of permit, has a different id.",
+   "site_label": "Section 89(3)(c)",
+   "target_label": "the repealed section 88 it links to",
+   "checked": "sample 1, row 7"
+  },
+  {
+   "id": "ngati-toa-152",
+   "pages": ["overview"],
+   "match": {"list": "dangling_refs", "work_id": "act_public_2014_17", "site": "body:152/5", "target": "DLM444971"},
+   "title": "Ngati Toa Rangatira Claims Settlement Act 2014, section 152(5)",
+   "headline": "A reference to this Act's section 94 leads to another Act's section 94",
+   "explanation": "Section 152(5) refers to “subsequent transfer under section 94”. This Act's own section 94 is Subsequent transfer of Onehunga Bay or Te Onepoto Bay. The link, marked as a reference within the Act, goes instead to section 94 of the Reserves Act 1977, Offences on reserves.",
+   "site_label": "Section 152(5)",
+   "target_label": "the Reserves Act 1977 section it links to",
+   "checked": "sample 2, row 4"
+  },
+  {
+   "id": "hsno-96f",
+   "pages": ["overview"],
+   "match": {"list": "expired_provision_refs", "work_id": "act_public_1996_30", "site": "body:96F/a", "target": "DLM385162"},
+   "title": "Hazardous Substances and New Organisms Act 1996, section 96F(a)",
+   "headline": "A live provision disapplies Parts 11 to 15, and Part 11 expired in 2006",
+   "explanation": "Section 96F(a) disapplies “Parts 11 to 15” for a substance covered by a group standard. Part 11, the transitional provisions, expired on 2 July 2006 under section 152(1)(b), and nothing in the words dates the reference.",
+   "site_label": "Section 96F(a)",
+   "target_label": "Part 11, marked expired",
+   "checked": "sample 2, row 14"
+  },
+  {
+   "id": "whakatohea-9",
+   "pages": ["overview", "te-reo"],
+   "match": {"list": "te_reo_parity", "work_id": "act_public_2024_15", "site": "pair 2", "reason": "label sequence"},
+   "title": "Whakatōhea Claims Settlement Act 2024, section 9",
+   "headline": "The two texts of section 9 label the paragraphs of subsections (7) and (11) differently",
+   "explanation": "In section 9, subsection (7) has paragraphs (a) to (d) in the Māori text, and paragraph (a), with subparagraphs (i) to (iii), and paragraph (b) in the English text. Subsection (11) has paragraphs (a) to (c) in the Māori text and (a) and (b) in the English. The other subsections carry the same labels in both texts; the English subsection (5) is tagged as Māori text (xml:lang mi-NZ), though its words are English. Labels and structure are compared, never meaning.",
+   "site_label": "Section 9",
+   "target_label": null,
+   "checked": "sample 2, row 35"
+  },
+  {
+   "id": "tra-13",
+   "pages": ["overview"],
+   "match": {"list": "amendment_faults", "work_id": "act_public_1994_165", "site": "body:13", "target": "LMS757517"},
+   "title": "Taxation Review Authorities Act 1994, section 13",
+   "headline": "A history note gives the amending Act's year as 2024; it is a 2023 Act",
+   "explanation": "A history note on section 13 cites the Charities Amendment Act 2023 as “(2024 No 34)”. That Act is 2023 No 34. The note's link goes to section 35 of the 2023 Act, so the note's identifier and its link name different instruments.",
+   "site_label": "Section 13",
+   "target_label": "the 2023 Act's section 35 the note links to",
+   "checked": "sample 2, row 28"
+  },
+  {
+   "id": "ita-cz13",
+   "pages": ["overview"],
+   "match": {"list": "defined_term_faults", "work_id": "act_public_2007_97", "site": "body:CZ 13", "target": "DLM1522892"},
+   "title": "Income Tax Act 2007, section CZ 13",
+   "headline": "The defined term “unit trust” links to an id that is in no file",
+   "explanation": "In section CZ 13 the defined term “unit trust” links to DLM1522892, an id that is in no file of the corpus. The definition in section YA 1 carries other ids. 19 “unit trust” links in the Act go to the same missing id.",
+   "site_label": "Section CZ 13",
+   "target_label": null,
+   "checked": "sample 2, row 36",
+   "counts": [{"list": "defined_term_faults", "where": {"target": "DLM1522892"}, "rows": 19}]
+  },
+  {
+   "id": "electoral-2007-24",
+   "pages": ["overview"],
+   "match": {"list": "duplicate_labels", "work_id": "act_public_2007_113", "site": "body:24/2"},
+   "title": "Electoral Amendment Act 2007, section 24",
+   "headline": "Section 24 has two live subsections labelled (2)",
+   "explanation": "Section 24(3) substitutes a new section 224(2). In the XML that new subsection is marked up as a second subsection (2) of section 24 itself, outside the amendment block that holds its paragraphs (a) to (d). So section 24 has two live subsections labelled (2).",
+   "site_label": "Section 24",
+   "target_label": null,
+   "checked": "sample 2, row 15"
+  },
+  {
+   "id": "social-workers-61",
+   "pages": ["overview"],
+   "match": {"list": "type_mismatch_refs", "work_id": "act_public_2019_3", "site": "body:61", "target": "LMS89910"},
+   "title": "Social Workers Registration Legislation Act 2019, section 61",
+   "headline": "An amending instruction links to the amending Act's own section 39",
+   "explanation": "Section 61 says “In section 39(1), after social work, insert …”. The link on “section 39(1)” is marked as a reference to another Act, but it goes to section 39 of this amending Act, not section 39 of the Act it amends.",
+   "site_label": "Section 61",
+   "target_label": "the amending Act's own section 39",
+   "checked": "sample 2, row 42"
+  },
+  {
+   "id": "statutes-amendment-1947-45",
+   "pages": ["overview", "chains"],
+   "match": {"list": "amendment_chain_findings", "work_id": "act_public_1947_60", "site": "body:45"},
+   "title": "Statutes Amendment Act 1947, section 45",
+   "headline": "Section 45 is marked repealed, and no history note records the repeal",
+   "explanation": "Section 45 is marked repealed, but none of the Act's history notes records it. The notes name other provisions: subsections (2) and (4) and sections 30, 34 to 38, 44, 52 and 57.",
+   "site_label": "Section 45",
+   "target_label": null,
+   "checked": "sample 2, row 23"
+  },
+  {
+   "id": "cook-islands-349a",
+   "pages": ["chains"],
+   "match": {"list": "amendment_chain_findings", "work_id": "act_public_1915_40", "site": "body:349A", "target": "DLM184207"},
+   "title": "Cook Islands Act 1915, section 349A",
+   "headline": "A history note gives no date for the change it records",
+   "explanation": "The history note on section 349A, “In subsection (2)(f) the words in double square brackets have been substituted … pursuant to section 5(2) and (3) of the Criminal Justice Amendment Act 1969”, gives no date for the change.",
+   "site_label": "Section 349A",
+   "target_label": "the history note",
+   "checked": "sample 2, row 27"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+<act id="R" xmlns:n="urn:pcotest" xml:lang="en-NZ">
+  <!-- <extref href="bad"/> -->
+  <body><part deletion-status="repealed"><prov id="T"><label>2</label></prov></part>
+    <prov id="P"><label>3</label>
+      <n:intref href = 'T'/><term href="D"/><leg-title href="X"/><term/>
+      <history-note id="N"><amending-provision href="A"/><pageref href="P"/></history-note>
+      <quote.in quote="2"><extref href="B"/></quote.in>
+      <amend><intref href="P" xml:lang="mi-NZ"/></amend>
+      <para in.amend="1"><intref href="T"/></para>
+      <para quote="0"><intref href="Z"/></para>
+      <![CDATA[<intref href="ignored"/>]]>
+    </prov>
+    <table><entry><extref href="B"/></entry></table>
+  </body>
+</act>

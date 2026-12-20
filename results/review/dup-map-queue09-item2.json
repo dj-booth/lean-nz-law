@@ -1,0 +1,159 @@
+{
+ "astra_classes": null,
+ "by_file_and_ids": {
+  "distinct keys": {
+   "new": 636,
+   "new only": 0,
+   "old": 636,
+   "old only": 0
+  },
+  "rows": {
+   "new only": 0,
+   "old only": 0
+  }
+ },
+ "detail": [],
+ "groups": {},
+ "moves": [
+  {
+   "join": "same group",
+   "new": "reused-after-repeal",
+   "old": "reused-after-repeal",
+   "rows": 466
+  },
+  {
+   "join": "same group",
+   "new": "parallel-text",
+   "old": "parallel-text",
+   "rows": 202
+  },
+  {
+   "join": "same group",
+   "new": "note-mark",
+   "old": "note-mark",
+   "rows": 146
+  },
+  {
+   "join": "same group",
+   "new": "live",
+   "old": "live",
+   "rows": 141
+  },
+  {
+   "join": "same group",
+   "new": "all-repealed",
+   "old": "all-repealed",
+   "rows": 49
+  },
+  {
+   "join": "same group",
+   "new": "unlabelled",
+   "old": "unlabelled",
+   "rows": 35
+  },
+  {
+   "join": "same group",
+   "new": "reused-after-repeal",
+   "old": "parallel-text",
+   "rows": 11
+  },
+  {
+   "join": "same group",
+   "new": "alternatives",
+   "old": "alternatives",
+   "rows": 2
+  }
+ ],
+ "new": {
+  "by_kind": {
+   "all-repealed": 49,
+   "alternatives": 2,
+   "live": 141,
+   "note-mark": 146,
+   "parallel-text": 202,
+   "reused-after-repeal": 477,
+   "unlabelled": 35
+  },
+  "name": "working tree",
+  "rows": 1052
+ },
+ "note": "Structural checks of published text, not legal advice. Names and ids only, no XML.",
+ "old": {
+  "by_kind": {
+   "all-repealed": 49,
+   "alternatives": 2,
+   "live": 141,
+   "note-mark": 146,
+   "parallel-text": 213,
+   "reused-after-repeal": 466,
+   "unlabelled": 35
+  },
+  "name": "717b9d5",
+  "rows": 1052
+ },
+ "table": {
+  "all-repealed": {
+   "all-repealed": 49,
+   "alternatives": 0,
+   "live": 0,
+   "note-mark": 0,
+   "parallel-text": 0,
+   "reused-after-repeal": 0,
+   "unlabelled": 0
+  },
+  "alternatives": {
+   "all-repealed": 0,
+   "alternatives": 2,
+   "live": 0,
+   "note-mark": 0,
+   "parallel-text": 0,
+   "reused-after-repeal": 0,
+   "unlabelled": 0
+  },
+  "live": {
+   "all-repealed": 0,
+   "alternatives": 0,
+   "live": 141,
+   "note-mark": 0,
+   "parallel-text": 0,
+   "reused-after-repeal": 0,
+   "unlabelled": 0
+  },
+  "note-mark": {
+   "all-repealed": 0,
+   "alternatives": 0,
+   "live": 0,
+   "note-mark": 146,
+   "parallel-text": 0,
+   "reused-after-repeal": 0,
+   "unlabelled": 0
+  },
+  "parallel-text": {
+   "all-repealed": 0,
+   "alternatives": 0,
+   "live": 0,
+   "note-mark": 0,
+   "parallel-text": 202,
+   "reused-after-repeal": 11,
+   "unlabelled": 0
+  },
+  "reused-after-repeal": {
+   "all-repealed": 0,
+   "alternatives": 0,
+   "live": 0,
+   "note-mark": 0,
+   "parallel-text": 0,
+   "reused-after-repeal": 466,
+   "unlabelled": 0
+  },
+  "unlabelled": {
+   "all-repealed": 0,
+   "alternatives": 0,
+   "live": 0,
+   "note-mark": 0,
+   "parallel-text": 0,
+   "reused-after-repeal": 0,
+   "unlabelled": 35
+  }
+ }
+}

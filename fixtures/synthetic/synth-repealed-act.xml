@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture. Not an official version. Not PCO output.
+     The instrument is repealed. Its remaining provision is still live text. -->
+<act id="DLM-SYN-REPEALED" year="1999" act.no="9003" act.type="public" stage="reprint" terminated="repealed" xml:lang="en-NZ">
+  <cover>
+    <title>Synthetic Principal Act 1999</title>
+  </cover>
+  <body>
+    <prov id="DLM-P-3">
+      <label>3</label>
+      <heading>Old rule</heading>
+      <prov.body>
+        <para>
+          <text>Still printed. The Act is repealed.</text>
+        </para>
+      </prov.body>
+    </prov>
+  </body>
+</act>

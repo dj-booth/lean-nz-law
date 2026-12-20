@@ -1,0 +1,271 @@
+{
+ "kind": "arbortext-links-read-as-references",
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "note": "Host Arbortext links (atidlm:link, and one resourcepair outside a link) read as the reference kind their resource pair names, under the report's existing rules: the targets' facts from the version 3 extract, and each link's kind (link_kind, the pair's markupType) from the normalized JSON, since version 3 does not carry it, so this is not a count from the extract alone. A measurement of what no check reads: not findings, not a Lean claim, and no headline count changes.",
+ "extract": {
+  "version": 3,
+  "parser_revision": "sha256:6cbdf8662a2cab4b938d2b06d60769c33169dc340db624229548f9ade1d798e1",
+  "corpus_files": 8890
+ },
+ "base_recount_equals_results_extract_recount": true,
+ "instruments_with_host_links": 1922,
+ "instruments_whose_host_cross_references_are_all_links": 1912,
+ "host_links": 40745,
+ "host_links_in_those_instruments": 39028,
+ "by_kind_and_place": {
+  "amending-provision | nowhere in the corpus": 1,
+  "amending-provision | one other instrument": 2,
+  "extref | nowhere in the corpus": 4421,
+  "extref | one other instrument": 23807,
+  "extref | own instrument only": 1,
+  "extref | several other instruments": 7,
+  "intref | nowhere in the corpus": 3,
+  "intref | own instrument only": 6795,
+  "leg-title | nowhere in the corpus": 1024,
+  "leg-title | one other instrument": 4684
+ },
+ "by_kind_place_and_holder": {
+  "amending-provision | nowhere in the corpus | none": 1,
+  "amending-provision | one other instrument | host, live": 2,
+  "extref | nowhere in the corpus | none": 4421,
+  "extref | one other instrument | host, expired": 62,
+  "extref | one other instrument | host, live": 19963,
+  "extref | one other instrument | host, repealed": 3770,
+  "extref | one other instrument | non-target, live": 12,
+  "extref | own instrument only | host, live": 1,
+  "extref | several other instruments | non-host, live": 7,
+  "intref | nowhere in the corpus | none": 3,
+  "intref | own instrument only | host, expired": 2,
+  "intref | own instrument only | host, live": 6636,
+  "intref | own instrument only | host, repealed": 143,
+  "intref | own instrument only | non-target, live": 14,
+  "leg-title | nowhere in the corpus | none": 1024,
+  "leg-title | one other instrument | host, live": 4684
+ },
+ "those_instruments_by_kind_place_and_holder": {
+  "amending-provision | nowhere in the corpus | none": 1,
+  "amending-provision | one other instrument | host, live": 2,
+  "extref | nowhere in the corpus | none": 3997,
+  "extref | one other instrument | host, expired": 62,
+  "extref | one other instrument | host, live": 19441,
+  "extref | one other instrument | host, repealed": 3677,
+  "extref | one other instrument | non-target, live": 9,
+  "extref | own instrument only | host, live": 1,
+  "extref | several other instruments | non-host, live": 7,
+  "intref | nowhere in the corpus | none": 3,
+  "intref | own instrument only | host, expired": 2,
+  "intref | own instrument only | host, live": 6025,
+  "intref | own instrument only | host, repealed": 134,
+  "intref | own instrument only | non-target, live": 14,
+  "leg-title | nowhere in the corpus | none": 1010,
+  "leg-title | one other instrument | host, live": 4643
+ },
+ "read_as_references": {
+  "links_read": {
+   "all extref": 28236,
+   "all intref": 6798,
+   "all leg-title": 5708,
+   "subset extref": 27194,
+   "subset intref": 6178,
+   "subset leg-title": 5653
+  },
+  "all_instruments": {
+   "dangling_refs": 29,
+   "repealed_provision_refs": 3920,
+   "expired_provision_refs": 64,
+   "repealed_instrument_refs": 0,
+   "type_mismatch_refs": 1,
+   "external_unverified_refs": 5445,
+   "defined_term_faults": 0,
+   "references_with_findings": 4014,
+   "by_reference_kind": {
+    "dangling_refs": {
+     "external": 12,
+     "internal": 17
+    },
+    "repealed_provision_refs": {
+     "external": 3777,
+     "internal": 143
+    },
+    "expired_provision_refs": {
+     "external": 62,
+     "internal": 2
+    },
+    "repealed_instrument_refs": {},
+    "type_mismatch_refs": {
+     "external": 1
+    },
+    "external_unverified_refs": {
+     "act-citation": 1024,
+     "external": 4421
+    }
+   },
+   "external_unverified_by_reason": {
+    "target id in an unloaded corpus instrument": 0,
+    "target id nowhere in the corpus": 5445,
+    "web address, not a legislation id": 0,
+    "target id is a host target of several instruments": 0
+   },
+   "live_sites": {
+    "dangling_refs": 29,
+    "repealed_provision_refs": 3884,
+    "expired_provision_refs": 64,
+    "repealed_instrument_refs": 0,
+    "type_mismatch_refs": 1,
+    "external_unverified_refs": 5436,
+    "defined_term_faults": 0,
+    "references_with_findings": 3978
+   },
+   "host_id_clashes": 0
+  },
+  "those_instruments_only": {
+   "dangling_refs": 26,
+   "repealed_provision_refs": 3818,
+   "expired_provision_refs": 64,
+   "repealed_instrument_refs": 0,
+   "type_mismatch_refs": 1,
+   "external_unverified_refs": 5007,
+   "defined_term_faults": 0,
+   "references_with_findings": 3909,
+   "by_reference_kind": {
+    "dangling_refs": {
+     "external": 9,
+     "internal": 17
+    },
+    "repealed_provision_refs": {
+     "external": 3684,
+     "internal": 134
+    },
+    "expired_provision_refs": {
+     "external": 62,
+     "internal": 2
+    },
+    "repealed_instrument_refs": {},
+    "type_mismatch_refs": {
+     "external": 1
+    },
+    "external_unverified_refs": {
+     "act-citation": 1010,
+     "external": 3997
+    }
+   },
+   "external_unverified_by_reason": {
+    "target id in an unloaded corpus instrument": 0,
+    "target id nowhere in the corpus": 5007,
+    "web address, not a legislation id": 0,
+    "target id is a host target of several instruments": 0
+   },
+   "live_sites": {
+    "dangling_refs": 26,
+    "repealed_provision_refs": 3782,
+    "expired_provision_refs": 64,
+    "repealed_instrument_refs": 0,
+    "type_mismatch_refs": 1,
+    "external_unverified_refs": 4998,
+    "defined_term_faults": 0,
+    "references_with_findings": 3873
+   },
+   "host_id_clashes": 0
+  }
+ },
+ "those_instruments_by_holding_instrument_status": {
+  "extref | in-force": 23188,
+  "intref | own instrument in-force": 5997,
+  "intref | own instrument not-in-force": 178,
+  "leg-title | in-force": 4643
+ },
+ "those_instruments_external_links_into": {
+  "instruments": 844,
+  "links": 27831,
+  "most": [
+   {
+    "file": "act_public_1996_88_en_2026-10-01.xml",
+    "title": "Fisheries Act 1996",
+    "links": 1507
+   },
+   {
+    "file": "act_public_1994_166_en_2026-10-01.xml",
+    "title": "Tax Administration Act 1994",
+    "links": 1355
+   },
+   {
+    "file": "act_public_1991_69_en_2026-11-02.xml",
+    "title": "Resource Management Act 1991",
+    "links": 1027
+   },
+   {
+    "file": "act_public_1996_30_en_2026-10-09.xml",
+    "title": "Hazardous Substances and New Organisms Act 1996",
+    "links": 612
+   },
+   {
+    "file": "act_public_1998_110_en_2026-11-18.xml",
+    "title": "Land Transport Act 1998",
+    "links": 526
+   },
+   {
+    "file": "act_public_1956_47_en_2025-11-13.xml",
+    "title": "Government Superannuation Fund Act 1956",
+    "links": 515
+   },
+   {
+    "file": "act_public_1985_141_en_2026-06-30.xml",
+    "title": "Goods and Services Tax Act 1985",
+    "links": 507
+   },
+   {
+    "file": "act_public_1976_166_en_2023-10-06.xml",
+    "title": "Property (Relationships) Act 1976",
+    "links": 468
+   },
+   {
+    "file": "act_public_1974_66_en_2026-10-01.xml",
+    "title": "Local Government Act 1974",
+    "links": 441
+   },
+   {
+    "file": "act_public_1993_87_en_2026-01-01.xml",
+    "title": "Electoral Act 1993",
+    "links": 438
+   },
+   {
+    "file": "act_public_1993_95_en_2026-11-02.xml",
+    "title": "Biosecurity Act 1993",
+    "links": 435
+   },
+   {
+    "file": "act_public_1991_142_en_2026-03-31.xml",
+    "title": "Child Support Act 1991",
+    "links": 396
+   },
+   {
+    "file": "act_public_1993_105_en_2026-11-18.xml",
+    "title": "Companies Act 1993",
+    "links": 366
+   },
+   {
+    "file": "act_public_1989_148_en_2025-11-27.xml",
+    "title": "Radiocommunications Act 1989",
+    "links": 346
+   },
+   {
+    "file": "act_public_1957_87_en_2026-09-23.xml",
+    "title": "Summary Proceedings Act 1957",
+    "links": 313
+   }
+  ]
+ },
+ "unverified_links": {
+  "note": "Links read as extref or leg-title whose target id no corpus file holds: occurrences, and the distinct target ids they refer to (queue 14, after Astra 13).",
+  "all_instruments": {
+   "occurrences": 5445,
+   "distinct_ids": 2276,
+   "occurrences_equal_the_added_unverified_references": true
+  },
+  "those_instruments_only": {
+   "occurrences": 5007,
+   "distinct_ids": 2126,
+   "occurrences_equal_the_added_unverified_references": true
+  }
+ }
+}

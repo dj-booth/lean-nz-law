@@ -1,0 +1,98 @@
+{
+  "accepted": 8889,
+  "atidlm": {
+    "link-metadata-only": 51609
+  },
+  "blocks": {
+    "amend": 4889,
+    "compare-note": 24179,
+    "cover": 3047,
+    "example": 758,
+    "explnote": 22058,
+    "footnote": 24,
+    "history": 216728,
+    "operative": 476609,
+    "promulgation": 5729,
+    "quote": 97,
+    "reprint-note": 31832,
+    "schedule-amendments": 32509,
+    "skeleton": 988
+  },
+  "empty_labels": {
+    "prov": 369
+  },
+  "header": {
+    "corpus_files": 8890,
+    "format": "nzlaw-extract",
+    "parser": "claude-normalized-adapter",
+    "parser_revision": "82bed040fb02b989d4c291f1ff788de32863bc65",
+    "type": "header",
+    "version": 1
+  },
+  "host_languages": {
+    "en-NZ": 1134839,
+    "mi-NZ": 2960
+  },
+  "host_maori": {
+    "files_with_spans": 37,
+    "provisions_with_spans": 3001,
+    "spans": 4649
+  },
+  "host_provision": {
+    "label-para": 554832,
+    "prov": 217886,
+    "subprov": 365081
+  },
+  "id_classes": {
+    "non-target": 1047841,
+    "target": 417964
+  },
+  "nonhost_languages": {
+    "en-NZ": 359871,
+    "mi-NZ": 16
+  },
+  "nonhost_provision": {
+    "label-para": 220088,
+    "prov": 34452,
+    "subprov": 105347
+  },
+  "note_projection": {
+    "no_structured_identifier": 21102,
+    "unique_link": 23645,
+    "year_number": 121417
+  },
+  "notice": "Structural checks only, never legal advice.",
+  "refs": {
+    "amending-provision": 175765,
+    "atidlm:link": 51609,
+    "extref": 294327,
+    "intref": 212828,
+    "leg-title": 59021,
+    "pageref": 340,
+    "resourcepair": 1,
+    "term": 25556
+  },
+  "refused": {
+    "secondary-legislation_pco-drafted_2016_225_en_2026-09-04.xml": [
+      {
+        "attributes": [
+          "href"
+        ],
+        "elements": [
+          "quote.in"
+        ],
+        "id": "DLM6955623",
+        "message": "<quote.in href=...> (id 'DLM6955623'): an element this parser does not read carries a link; it would be dropped silently",
+        "reason": "unread-href"
+      }
+    ]
+  },
+  "rows": {
+    "file": 8890,
+    "header": 1,
+    "id": 1465805,
+    "note": 166164,
+    "provision": 1497686,
+    "ref": 819447
+  }
+}

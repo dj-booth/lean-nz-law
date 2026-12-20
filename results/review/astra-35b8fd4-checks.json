@@ -1,0 +1,120 @@
+{
+ "notice": "Structural checks only, never legal advice. Astra's tree at 35b8fd4, run unchanged.",
+ "astra_commit": "35b8fd4ef41eca8f839de6b63adf9ae0e80ef67d",
+ "archives": [
+  "fcf050a",
+  "1177a5c",
+  "1edf99b",
+  "79fb26a"
+ ],
+ "limit_mb": 6144,
+ "python": "3.14.3",
+ "runs": {
+  "e1_failclosed_1edf99b": {
+   "name": "e1_failclosed_1edf99b",
+   "command": "python3 -B tools/verify/failclosed.py 1edf99b {C} --pilot-xml {P} --archives {T} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 21.7,
+   "peak_rss_mb_main": 95,
+   "peak_rss_mb_tree_polled": 95,
+   "tail": [
+    "Structural checks only, never legal advice. failclosed-1edf99b.json 1281 accepted, 7609 refused"
+   ]
+  },
+  "e1_failclosed_79fb26a": {
+   "name": "e1_failclosed_79fb26a",
+   "command": "python3 -B tools/verify/failclosed.py 79fb26a {C} --pilot-xml {P} --archives {T} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 21.8,
+   "peak_rss_mb_main": 96,
+   "peak_rss_mb_tree_polled": 93,
+   "tail": [
+    "Structural checks only, never legal advice. failclosed-79fb26a.json 1281 accepted, 7609 refused"
+   ]
+  },
+  "e3_amendments": {
+   "name": "e3_amendments",
+   "command": "python3 -B tools/verify/amendments.py {C} --archives {T} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 122.2,
+   "peak_rss_mb_main": 972,
+   "peak_rss_mb_tree_polled": 1333,
+   "tail": [
+    "Structural checks only, never legal advice. Counter({'notes': 186767, 'names': 185598, 'history_references': 176390, 'date_comparisons': 21735, 'without_reference': 11132, 'date_not_comparable': 1795, 'without_name': 1740, 'multiple_dates': 262, 'undated': 254, 'outside_history': 228}) Counter({'missing subdivision': 1265, 'date inversion': 1254, 'missing work': 1243, 'work conflict': 123, 'label conflict': 22, 'ambiguous provision': 12}) Counter({'confirmed': 39449})"
+   ]
+  },
+  "e3_timeline": {
+   "name": "e3_timeline",
+   "command": "python3 -B tools/verify/timeline.py {C} --pilot-xml {P} --archives {T} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 148.2,
+   "peak_rss_mb_main": 1626,
+   "peak_rss_mb_tree_polled": 2661,
+   "tail": [
+    "Structural checks only, never legal advice. Counter({'first.valid': 8890, 'signed': 5422, 'commencement': 4810, 'assent': 2992, 'commencement differs from first.valid': 1087, 'conflicting commencement': 0})",
+    "Structural checks only, never legal advice. Counter({'notes': 186767, 'history_refs': 176390, 'marked': 25154, 'no_matched_note': 2882, 'turns': 1254, 'no_note_id': 1}) Counter({'singleton': 149799, 'descending': 6133, 'ascending': 4163, 'constant': 2208, 'mixed': 934}) Counter({'same status': 22334, 'unresolved address': 10368, 'unmarked': 71, 'different status': 6, 'inherited': 3, 'possible reuse': 2}) Counter({'compared': 172093, 'no work': 15517, 'no single date': 342}) Counter({'first.valid': 30323, 'assent': 330, 'commencement': 117, 'signed': 12})"
+   ]
+  },
+  "e4_alignment": {
+   "name": "e4_alignment",
+   "command": "python3 -B tools/verify/alignment.py {C} --archives {T} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 85.0,
+   "peak_rss_mb_main": 542,
+   "peak_rss_mb_tree_polled": 569,
+   "tail": [
+    "Structural checks only, never legal advice. 3425 115 213 Counter({'paired preamble and prose screen': 7, 'prose screen': 6, 'convention language headings': 2, 'Wāhi label': 1, 'mi-NZ descendant': 1}) 8"
+   ]
+  },
+  "e5_repealed": {
+   "name": "e5_repealed",
+   "command": "python3 -B tools/verify/repealed.py {C} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 24.5,
+   "peak_rss_mb_main": 677,
+   "peak_rss_mb_tree_polled": 627,
+   "tail": [
+    "Structural checks only, never legal advice. Counter({'intref': 207710, 'extref': 162444}) {'provision.intref': Counter({'repealed': 1501, 'revoked': 207, 'expired': 69, 'spent': 2}), 'provision.extref': Counter({'repealed': 5156, 'revoked': 1189, 'expired': 31, 'spent': 3}), 'outside.extref': Counter({'repealed': 1717, 'revoked': 233})} Counter({'undetermined': 1166, 'transitional/savings': 540}) Counter({'undetermined': 832, 'transitional/savings': 777, 'repeal or historical': 50, 'application': 47}) Counter({'undetermined': 11})"
+   ]
+  },
+  "e6_reuse": {
+   "name": "e6_reuse",
+   "command": "python3 -B tools/verify/reuse.py {C} --check",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 37.5,
+   "peak_rss_mb_main": 685,
+   "peak_rss_mb_tree_polled": 685,
+   "tail": [
+    "Structural checks only, never legal advice. {'files': 8890, 'works': 26, 'groups': Counter({'schedule': 18, 'part': 13}), 'candidates': 64, 'comparisons': Counter({'host / extref / ID present': 78, 'host / intref / ID present': 61, 'nonhost / extref / ID present': 28, 'host / extref / label only': 2, 'nonhost / extref / label only': 1}), 'containers': ['reuse-containers-001.json'], 'references': ['reuse-references-001.json']}"
+   ]
+  },
+  "unit_tests": {
+   "name": "unit_tests",
+   "command": "python3 -B -m unittest discover -s tests -p test_astra_*.py",
+   "rc": 0,
+   "killed": null,
+   "wall_s": 4.6,
+   "peak_rss_mb_main": 214,
+   "peak_rss_mb_tree_polled": 213,
+   "tail": [
+    "Structural checks only, never legal advice. 1 instruments, 2 new elements",
+    "Structural checks only, never legal advice. {'host.extref': 5} sample 2",
+    "Structural checks only, never legal advice. {'host.intref': 1, 'nonhost.intref': 1} sample 1",
+    "Structural checks only, never legal advice. {'host.extref': 36, 'nonhost.extref': 1} sample 12",
+    "Structural checks only, never legal advice. {'host.extref': 36, 'nonhost.extref': 1} sample 12",
+    "Structural checks only, never legal advice. {'occurrences': 0, 'distinct_normalized': 0, 'notes': 0, 'by_evidence': Counter(), 'notes_with_absent_number_or_outside_series': 0}"
+   ],
+   "unittest_summary": [
+    "Ran 132 tests in 4.410s",
+    "OK"
+   ]
+  }
+ }
+}

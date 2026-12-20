@@ -1,0 +1,731 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "rows": [
+    {
+      "file": "act_public_1996_37_en_2022-12-15.xml",
+      "work": "act_public_1996_37",
+      "title": "Chemical Weapons (Prohibition) Act 1996",
+      "series": null,
+      "all": 1457,
+      "non_operative": 1010,
+      "blocks": {
+        "conv.end": 1010
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {
+        "intref": 3,
+        "pageref": 3,
+        "extref": 1
+      }
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2000_210_en_2025-03-30.xml",
+      "work": "secondary-legislation_pco-drafted_2000_210",
+      "title": "Takeovers Regulations 2000",
+      "series": "statutory-regulation",
+      "all": 1088,
+      "non_operative": 347,
+      "blocks": {
+        "conv.end": 347
+      },
+      "notes": 74,
+      "hits": {
+        "intref": 4,
+        "extref": 49,
+        "atidlm:link": 14
+      },
+      "other_targets": {
+        "intref": 13,
+        "atidlm:link": 10,
+        "extref": 4
+      }
+    },
+    {
+      "file": "act_public_1996_30_en_2026-10-09.xml",
+      "work": "act_public_1996_30",
+      "title": "Hazardous Substances and New Organisms Act 1996",
+      "series": null,
+      "all": 3284,
+      "non_operative": 271,
+      "blocks": {
+        "conv.end": 271
+      },
+      "notes": 1,
+      "hits": {},
+      "other_targets": {
+        "extref": 2
+      }
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2014_209_en_2014-06-23.xml",
+      "work": "secondary-legislation_pco-drafted_2014_209",
+      "title": "Double Tax Agreements (United States of America—FATCA) Order 2014",
+      "series": "legislative-instrument",
+      "all": 399,
+      "non_operative": 270,
+      "blocks": {
+        "conv.end": 270
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1991_38_en_2022-04-12.xml",
+      "work": "act_public_1991_38",
+      "title": "Māori Purposes (Wi Pere Trust) Act 1991",
+      "series": null,
+      "all": 602,
+      "non_operative": 136,
+      "blocks": {
+        "conv.end": 136
+      },
+      "notes": 18,
+      "hits": {
+        "intref": 5
+      },
+      "other_targets": {
+        "intref": 11
+      }
+    },
+    {
+      "file": "act_public_1996_40_en_2021-10-28.xml",
+      "work": "act_public_1996_40",
+      "title": "Ozone Layer Protection Act 1996",
+      "series": null,
+      "all": 281,
+      "non_operative": 64,
+      "blocks": {
+        "conv.end": 64
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_2023_10_en_2026-11-02B.xml",
+      "work": "act_public_2023_10",
+      "title": "Civil Aviation Act 2023",
+      "series": null,
+      "all": 5356,
+      "non_operative": 60,
+      "blocks": {
+        "conv.end": 60
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1976_155_en_2021-10-28.xml",
+      "work": "act_public_1976_155",
+      "title": "International Energy Agreement Act 1976",
+      "series": null,
+      "all": 387,
+      "non_operative": 47,
+      "blocks": {
+        "conv.end": 47
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1996_88_en_2026-10-01.xml",
+      "work": "act_public_1996_88",
+      "title": "Fisheries Act 1996",
+      "series": null,
+      "all": 6429,
+      "non_operative": 40,
+      "blocks": {
+        "conv.end": 40
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2026_237_en_2026-08-24.xml",
+      "work": "secondary-legislation_pco-drafted_2026_237",
+      "title": "Double Tax Agreements (Republic of Slovenia) Order 2026",
+      "series": "secondary-legislation",
+      "all": 256,
+      "non_operative": 39,
+      "blocks": {
+        "conv.end": 39
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2017_86_en_2018-11-26.xml",
+      "work": "secondary-legislation_pco-drafted_2017_86",
+      "title": "Social Welfare (Reciprocity with Australia) Order 2017",
+      "series": "legislative-instrument",
+      "all": 286,
+      "non_operative": 38,
+      "blocks": {
+        "conv.end": 38
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1961_3_en_2022-11-24.xml",
+      "work": "act_public_1961_3",
+      "title": "International Finance Agreements Act 1961",
+      "series": null,
+      "all": 1213,
+      "non_operative": 36,
+      "blocks": {
+        "conv.end": 36
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2007_75_en_2007-03-23.xml",
+      "work": "secondary-legislation_pco-drafted_2007_75",
+      "title": "Double Taxation Relief (Mexico) Order 2007",
+      "series": null,
+      "all": 221,
+      "non_operative": 29,
+      "blocks": {
+        "conv.end": 29
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2007_76_en_2024-08-29.xml",
+      "work": "secondary-legislation_pco-drafted_2007_76",
+      "title": "Double Taxation Relief (Austria) Order 2007",
+      "series": "statutory-regulation",
+      "all": 331,
+      "non_operative": 26,
+      "blocks": {
+        "conv.end": 26
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2019_241_en_2019-09-30.xml",
+      "work": "secondary-legislation_pco-drafted_2019_241",
+      "title": "Double Tax Agreements (China) Order 2019",
+      "series": "legislative-instrument",
+      "all": 231,
+      "non_operative": 24,
+      "blocks": {
+        "conv.end": 24
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1980_112_en_1980-05-30.xml",
+      "work": "secondary-legislation_pco-drafted_1980_112",
+      "title": "Double Taxation Relief (Federal Republic of Germany) Order 1980",
+      "series": "statutory-regulation",
+      "all": 172,
+      "non_operative": 23,
+      "blocks": {
+        "conv.end": 23
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2009_282_en_2026-01-01.xml",
+      "work": "secondary-legislation_pco-drafted_2009_282",
+      "title": "Real Estate Agents (Licensing) Regulations 2009",
+      "series": "statutory-regulation",
+      "all": 119,
+      "non_operative": 23,
+      "blocks": {
+        "signature-block": 23
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1966_25_en_2018-09-08.xml",
+      "work": "act_public_1966_25",
+      "title": "International Finance Agreements Amendment Act 1966",
+      "series": null,
+      "all": 528,
+      "non_operative": 22,
+      "blocks": {
+        "conv.end": 22
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2004_177_en_2004-06-25.xml",
+      "work": "secondary-legislation_pco-drafted_2004_177",
+      "title": "Double Taxation Relief (United Arab Emirates) Order 2004",
+      "series": null,
+      "all": 173,
+      "non_operative": 22,
+      "blocks": {
+        "conv.end": 22
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1975_41_en_2021-10-28.xml",
+      "work": "act_public_1975_41",
+      "title": "Protected Objects Act 1975",
+      "series": null,
+      "all": 660,
+      "non_operative": 15,
+      "blocks": {
+        "conv.end": 15
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1858_38_en_2007-09-03.xml",
+      "work": "act_public_1858_38",
+      "title": "Nelson College Act 1858",
+      "series": null,
+      "all": 15,
+      "non_operative": 13,
+      "blocks": {
+        "conv.end": 13
+      },
+      "notes": 3,
+      "hits": {},
+      "other_targets": {
+        "atidlm:link": 6
+      }
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1980_215_en_2004-07-22.xml",
+      "work": "secondary-legislation_pco-drafted_1980_215",
+      "title": "Double Taxation Relief (Republic of the Philippines) Order 1980",
+      "series": "statutory-regulation",
+      "all": 169,
+      "non_operative": 13,
+      "blocks": {
+        "conv.end": 13
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2001_350_en_2001-11-30.xml",
+      "work": "secondary-legislation_pco-drafted_2001_350",
+      "title": "Double Taxation Relief (Russian Federation) Order 2001",
+      "series": null,
+      "all": 162,
+      "non_operative": 13,
+      "blocks": {
+        "conv.end": 13
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2006_170_en_2020-12-01.xml",
+      "work": "secondary-legislation_pco-drafted_2006_170",
+      "title": "Double Taxation Relief (Spain) Order 2006",
+      "series": "statutory-regulation",
+      "all": 194,
+      "non_operative": 12,
+      "blocks": {
+        "conv.end": 12
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1924_55_en_2007-09-03.xml",
+      "work": "act_public_1924_55",
+      "title": "Reserves and other Lands Disposal and Public Bodies Empowering Act 1924",
+      "series": null,
+      "all": 687,
+      "non_operative": 11,
+      "blocks": {
+        "conv.end": 11
+      },
+      "notes": 0,
+      "hits": {
+        "atidlm:link": 1
+      },
+      "other_targets": {
+        "atidlm:link": 6
+      }
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1981_20_en_1981-02-13.xml",
+      "work": "secondary-legislation_pco-drafted_1981_20",
+      "title": "Double Taxation Relief (French Republic) Order 1981",
+      "series": "statutory-regulation",
+      "all": 180,
+      "non_operative": 11,
+      "blocks": {
+        "conv.end": 11
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1983_4_en_1983-02-04.xml",
+      "work": "secondary-legislation_pco-drafted_1983_4",
+      "title": "Double Taxation Relief (Italy) Order 1983",
+      "series": "statutory-regulation",
+      "all": 152,
+      "non_operative": 11,
+      "blocks": {
+        "conv.end": 11
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2020_22_en_2020-02-24.xml",
+      "work": "secondary-legislation_pco-drafted_2020_22",
+      "title": "Double Tax Agreements (Switzerland) Order 2020",
+      "series": "legislative-instrument",
+      "all": 183,
+      "non_operative": 11,
+      "blocks": {
+        "conv.end": 11
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1983_5_en_1997-09-25.xml",
+      "work": "secondary-legislation_pco-drafted_1983_5",
+      "title": "Double Taxation Relief (Republic of Korea) Order 1983",
+      "series": "statutory-regulation",
+      "all": 167,
+      "non_operative": 9,
+      "blocks": {
+        "conv.end": 9
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1984_190_en_1988-11-25.xml",
+      "work": "secondary-legislation_pco-drafted_1984_190",
+      "title": "Double Taxation Relief (Finland) Order 1984",
+      "series": "statutory-regulation",
+      "all": 153,
+      "non_operative": 9,
+      "blocks": {
+        "conv.end": 9
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2014_112_en_2014-03-24.xml",
+      "work": "secondary-legislation_pco-drafted_2014_112",
+      "title": "Double Tax Agreements (Viet Nam) Order 2014",
+      "series": "legislative-instrument",
+      "all": 194,
+      "non_operative": 9,
+      "blocks": {
+        "conv.end": 9
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1994_104_en_2026-10-09.xml",
+      "work": "act_public_1994_104",
+      "title": "Maritime Transport Act 1994",
+      "series": null,
+      "all": 4666,
+      "non_operative": 7,
+      "blocks": {
+        "conv.end": 7
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1983_46_en_1983-03-25.xml",
+      "work": "secondary-legislation_pco-drafted_1983_46",
+      "title": "Double Taxation Relief (Norway) Order 1983",
+      "series": "statutory-regulation",
+      "all": 171,
+      "non_operative": 7,
+      "blocks": {
+        "conv.end": 7
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1981_86_en_1981-04-03.xml",
+      "work": "secondary-legislation_pco-drafted_1981_86",
+      "title": "Double Taxation Relief (Canada) Order 1981",
+      "series": "statutory-regulation",
+      "all": 172,
+      "non_operative": 5,
+      "blocks": {
+        "conv.end": 5
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1970_84_en_1970-02-05.xml",
+      "work": "secondary-legislation_pco-drafted_1970_84",
+      "title": "Royal Warrant and Regulations as to the Polar Medal",
+      "series": "statutory-regulation",
+      "all": 4,
+      "non_operative": 4,
+      "blocks": {
+        "signature-block": 4
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1983_207_en_2010-08-05.xml",
+      "work": "secondary-legislation_pco-drafted_1983_207",
+      "title": "Double Taxation Relief (Belgium) Order 1983",
+      "series": "statutory-regulation",
+      "all": 204,
+      "non_operative": 4,
+      "blocks": {
+        "conv.end": 4
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2004_175_en_2004-06-25.xml",
+      "work": "secondary-legislation_pco-drafted_2004_175",
+      "title": "Double Taxation Relief (Republic of Chile) Order 2004",
+      "series": null,
+      "all": 175,
+      "non_operative": 4,
+      "blocks": {
+        "conv.end": 4
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2026_236_en_2026-08-24.xml",
+      "work": "secondary-legislation_pco-drafted_2026_236",
+      "title": "Double Tax Agreements (Republic of Croatia) Order 2026",
+      "series": "secondary-legislation",
+      "all": 229,
+      "non_operative": 4,
+      "blocks": {
+        "conv.end": 4
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1938_177_en_1938-12-22.xml",
+      "work": "secondary-legislation_pco-drafted_1938_177",
+      "title": "Reciprocal Enforcement of Judgments (Belgium) Rules 1938",
+      "series": "statutory-regulation",
+      "all": 85,
+      "non_operative": 3,
+      "blocks": {
+        "conv.end": 3
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1976_144_en_2013-11-01.xml",
+      "work": "secondary-legislation_pco-drafted_1976_144",
+      "title": "Double Taxation Relief (Malaysia) Order 1976",
+      "series": "statutory-regulation",
+      "all": 199,
+      "non_operative": 3,
+      "blocks": {
+        "conv.end": 3
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1981_108_en_1985-06-10.xml",
+      "work": "secondary-legislation_pco-drafted_1981_108",
+      "title": "Double Taxation Relief (Denmark) Order 1981",
+      "series": "statutory-regulation",
+      "all": 141,
+      "non_operative": 3,
+      "blocks": {
+        "conv.end": 3
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2024_154_en_2024-07-29.xml",
+      "work": "secondary-legislation_pco-drafted_2024_154",
+      "title": "Double Tax Agreements (Slovak Republic) Order 2024",
+      "series": "secondary-legislation",
+      "all": 251,
+      "non_operative": 3,
+      "blocks": {
+        "conv.end": 3
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_1989_64_en_2022-04-12.xml",
+      "work": "act_public_1989_64",
+      "title": "Wheat Industry Research Levies Act 1989",
+      "series": null,
+      "all": 290,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {
+        "intref": 1
+      }
+    },
+    {
+      "file": "act_public_2004_90_en_2026-02-17.xml",
+      "work": "act_public_2004_90",
+      "title": "Care of Children Act 2004",
+      "series": null,
+      "all": 1522,
+      "non_operative": 2,
+      "blocks": {
+        "skeleton=yes": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1938_176_en_1938-12-22.xml",
+      "work": "secondary-legislation_pco-drafted_1938_176",
+      "title": "Reciprocal Enforcement of Judgments (France) Rules 1938",
+      "series": "statutory-regulation",
+      "all": 84,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1981_43_en_2004-07-22.xml",
+      "work": "secondary-legislation_pco-drafted_1981_43",
+      "title": "Double Taxation Relief (Netherlands) Order 1981",
+      "series": "statutory-regulation",
+      "all": 175,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1983_196_en_2009-12-24.xml",
+      "work": "secondary-legislation_pco-drafted_1983_196",
+      "title": "Double Taxation Relief (United States of America) Order 1983",
+      "series": "statutory-regulation",
+      "all": 379,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_1997_298_en_1997-11-21.xml",
+      "work": "secondary-legislation_pco-drafted_1997_298",
+      "title": "Double Taxation Relief (Taiwan) Order 1997",
+      "series": null,
+      "all": 160,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "secondary-legislation_pco-drafted_2006_169_en_2020-12-01.xml",
+      "work": "secondary-legislation_pco-drafted_2006_169",
+      "title": "Double Taxation Relief (Poland) Order 2006",
+      "series": "statutory-regulation",
+      "all": 199,
+      "non_operative": 2,
+      "blocks": {
+        "conv.end": 2
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    },
+    {
+      "file": "act_public_2007_97_en_2026-09-04.xml",
+      "work": "act_public_2007_97",
+      "title": "Income Tax Act 2007",
+      "series": null,
+      "all": 35867,
+      "non_operative": 1,
+      "blocks": {
+        "skeleton=yes": 1
+      },
+      "notes": 0,
+      "hits": {},
+      "other_targets": {}
+    }
+  ]
+}

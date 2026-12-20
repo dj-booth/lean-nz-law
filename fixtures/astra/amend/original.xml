@@ -1,0 +1,12 @@
+<act id="X" date.assent="1999-01-01" date.as.at="2021-01-01">
+  <cover><title>Example Act 1999</title><reprint-date>2021-01-01</reprint-date></cover>
+  <body><prov deletion-status="repealed" id="X1"><label>1</label>
+    <notes><history><history-note id="N1">
+      <amended-provision>Section 1</amended-provision>:
+      <amending-operation>repealed</amending-operation>, on
+      <amendment-date>the close of 3 June 2020</amendment-date>, by
+      <amending-provision href="Y1">section 1</amending-provision> of the
+      <amending-leg>Other Act 2020</amending-leg>.
+    </history-note></history></notes>
+  </prov></body>
+</act>

@@ -1,0 +1,28 @@
+{
+  "encoding": "gzip / UTF-8 JSON Lines",
+  "notice": "Structural checks only, never legal advice.",
+  "rows": 3172,
+  "shards": [
+    {
+      "bytes": 27054,
+      "jsonl_sha256": "f2008ab731d36ec2ff84cf49e64a79d69862497dbde5984963adb10f41e7be71",
+      "path": "diff-00000.jsonl.gz",
+      "rows": 1570,
+      "sha256": "38b4422f3c860bb29467ccda6178989e5d4201160e4845065617ef409891085e"
+    },
+    {
+      "bytes": 6386,
+      "jsonl_sha256": "9524d4c0c5322cab145edef5562bec61c31d4ae8c9481714e07f0491cc5ae58d",
+      "path": "diff-00001.jsonl.gz",
+      "rows": 336,
+      "sha256": "a4f4e056da798913ebae793485b2627ed34c29f116797b88564331d0141c9756"
+    },
+    {
+      "bytes": 24658,
+      "jsonl_sha256": "2d3ceaf209792b36ce9e1848897f384b092ac75662b316bd2a7b0cf5997aa155",
+      "path": "diff-00002.jsonl.gz",
+      "rows": 1266,
+      "sha256": "23525c2de363b59b20111ec50e3749fc02fc4ef9af48263ef35951ef853fd954"
+    }
+  ]
+}

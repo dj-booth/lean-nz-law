@@ -1,0 +1,100 @@
+{
+  "api": {
+    "legislation_status": null,
+    "version_id": null,
+    "work_id": null,
+    "xml_url": null
+  },
+  "classification": "synthetic",
+  "date_as_at": null,
+  "defs": [],
+  "id": "DLM-SYN-REPEALED",
+  "kind": "act",
+  "lang": "en-NZ",
+  "lang_attr": "en-NZ",
+  "maori_tags": [],
+  "non_host_provisions": [],
+  "non_targets": [],
+  "notes": [],
+  "number": "9003",
+  "provisions": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "heading": "Old rule",
+      "history": [],
+      "host": true,
+      "id": "DLM-P-3",
+      "kind": "prov",
+      "label": "3",
+      "lang": "en-NZ",
+      "maori_spans": [],
+      "order": 4,
+      "path": [
+        "3"
+      ],
+      "scope": [
+        "3"
+      ],
+      "status": "live"
+    }
+  ],
+  "refs": [],
+  "schema_version": 1,
+  "source_path": "fixtures/synthetic/synth-repealed-act.xml",
+  "stage": "reprint",
+  "status": "repealed",
+  "targets": [
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-SYN-REPEALED",
+      "kind": "act",
+      "label": "",
+      "lang": "en-NZ",
+      "order": 0,
+      "path": [],
+      "status": "live"
+    },
+    {
+      "block": "operative",
+      "ctx": "body",
+      "deletion_status": null,
+      "host": true,
+      "id": "DLM-P-3",
+      "kind": "prov",
+      "label": "3",
+      "lang": "en-NZ",
+      "order": 4,
+      "path": [
+        "3"
+      ],
+      "status": "live"
+    }
+  ],
+  "terminated": "repealed",
+  "title": "Synthetic Principal Act 1999",
+  "tree": [
+    {
+      "children": [
+        {
+          "children": [],
+          "heading": null,
+          "host": true,
+          "id": null,
+          "kind": "para",
+          "label": null
+        }
+      ],
+      "heading": "Old rule",
+      "host": true,
+      "id": "DLM-P-3",
+      "kind": "prov",
+      "label": "3"
+    }
+  ],
+  "year": "1999"
+}

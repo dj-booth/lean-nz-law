@@ -1,0 +1,23 @@
+{
+  "notice": "Structural checks only, never legal advice.",
+  "files": 8890,
+  "works": 26,
+  "groups": {
+    "part": 13,
+    "schedule": 18
+  },
+  "candidates": 64,
+  "comparisons": {
+    "host / intref / ID present": 61,
+    "nonhost / extref / ID present": 28,
+    "host / extref / ID present": 78,
+    "nonhost / extref / label only": 1,
+    "host / extref / label only": 2
+  },
+  "containers": [
+    "reuse-containers-001.json"
+  ],
+  "references": [
+    "reuse-references-001.json"
+  ]
+}
