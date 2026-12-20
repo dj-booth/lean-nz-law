@@ -1,7 +1,7 @@
 {
  "kind": "corpus-ingest-refusals",
  "notice": "Structural checks of published text. Not legal advice.",
- "command": "python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive --classification pco -o <outside the repo>",
+ "command": "python3 tools/ingest.py <corpus>/xml --recursive --classification pco -o <outside the repo>",
  "exit_code": 0,
  "summary": {
   "files_read": 8890,

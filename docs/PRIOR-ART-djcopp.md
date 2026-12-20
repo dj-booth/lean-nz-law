@@ -33,7 +33,7 @@ Brief 2, item 11 (backlog B1). In short:
 ## 1. What was read, and how
 
 - **Their side.** A local clone at
-  `~/lean-nz-law-context/djcopp-nz-law-lean`, commit `2b7a123` (`main`).
+  `<djcopp-nz-law-lean>`, commit `2b7a123` (`main`).
   - It was read only. Nothing was written into it, and none of its tools
     were run: they write `build/` and fetch from legislation.govt.nz.
   - It is not committed here. No one was contacted.
@@ -43,7 +43,8 @@ Brief 2, item 11 (backlog B1). In short:
 - **Our side.** The corpus report at `23e8bb4`: `report.json` and
   `counts.json` of the corpus run recorded in
   [BACKLOG-claude.md](BACKLOG-claude.md), item 9. We used the corpus XML in
-  `~/lean-nz-law-context/corpus/xml` and its normalized JSON.
+  `<corpus>/xml` and its normalized JSON (`<corpus>`, `<scratch>` and
+  `<djcopp-nz-law-lean>` are local folders outside the repository).
 - **The comparison.**
   [`docs/review/djcopp_overlap.py`](review/djcopp_overlap.py) writes
   [`results/review/djcopp-overlap.json`](../results/review/djcopp-overlap.json).
@@ -57,7 +58,7 @@ Brief 2, item 11 (backlog B1). In short:
   For each of their 17 instruments it also records our findings and the
   rows behind them. Section 9 has the commands. The XML excerpts below were
   printed from the corpus files with small scratch readers kept in
-  `~/lean-nz-law-context/work2/backlog-20261215` (`xml_evidence.py`,
+  `<scratch>/backlog-20261215` (`xml_evidence.py`,
   `find_text.py`, `label_ids.py`).
 
 ## 2. What their project does
@@ -404,11 +405,11 @@ as-at table, the quote counts above and the totals in section 7.
 
 ```sh
 python3 docs/review/djcopp_overlap.py \
-  ~/lean-nz-law-context/djcopp-nz-law-lean \
-  ~/lean-nz-law-context/corpus/xml \
-  ~/lean-nz-law-context/work2/run15/norm \
-  ~/lean-nz-law-context/work2/backlog-20261215/corpus-rep-counts/report.json \
-  ~/lean-nz-law-context/work2/backlog-20261215/corpus-rep-counts/counts.json \
+  <djcopp-nz-law-lean> \
+  <corpus>/xml \
+  <scratch>/run15/norm \
+  <scratch>/backlog-20261215/corpus-rep-counts/report.json \
+  <scratch>/backlog-20261215/corpus-rep-counts/counts.json \
   results/review/djcopp-overlap.json
 ```
 

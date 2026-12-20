@@ -431,7 +431,7 @@ The six correct (e) rows break down as follows:
 ## 5. The pilot's 247
 
 `docs/review/pilot247_join.py` joins our pilot rows, row by row, with the
-list in pilot.patch's report (`~/lean-nz-law-context/pilot/r23-report.md`,
+list in pilot.patch's report (`<pilot>/r23-report.md`,
 "References to repealed provisions"). pilot.patch writes the Parts above a
 provision (`p:ID/`) and the definition a paragraph is in (`def:ID/`) into
 its sites; our sites leave both out, so the join drops those segments and
@@ -509,24 +509,27 @@ difference.
 
 ```sh
 python3 -m unittest tests.test_inactive -v
-python3 tools/inactive_refs.py S/pilot-rep-ev/report.json --norm S/pilot-norm --xml ~/lean-nz-law-context/pilot/xml \
-    --manifest ~/lean-nz-law-context/corpus/manifest.jsonl --counts S/pilot-rep-ev/counts.json \
+python3 tools/inactive_refs.py S/pilot-rep-ev/report.json --norm S/pilot-norm --xml <pilot>/xml \
+    --manifest <corpus>/manifest.jsonl --counts S/pilot-rep-ev/counts.json \
     -o results/pilot/inactive --excerpts --gzip-rows
-python3 tools/inactive_refs.py S/corpus-rep-ev/report.json --norm N --xml ~/lean-nz-law-context/corpus/xml \
-    --manifest ~/lean-nz-law-context/corpus/manifest.jsonl --counts S/corpus-rep-ev/counts.json \
+python3 tools/inactive_refs.py S/corpus-rep-ev/report.json --norm N --xml <corpus>/xml \
+    --manifest <corpus>/manifest.jsonl --counts S/corpus-rep-ev/counts.json \
     -o S/inactive-corpus-final --excerpts
 python3 docs/review/inactive_sample.py draw S/inactive-corpus-v2/inactive-rows.jsonl --pilot-norm S/pilot-norm \
     --exclude-sample S/inactive-sample1.json --seed 20261216 --quota a=18,b=14,c=6,d=4,e=8 -o S/inactive-sample2.json
 python3 docs/review/inactive_sample.py score S/inactive-sample2.json S/verdicts2.json \
     --rows S/inactive-corpus-final/inactive-rows.jsonl -o results/review/inactive-sample-2.json
-python3 docs/review/pilot247_join.py ~/lean-nz-law-context/pilot/r23-report.md \
+python3 docs/review/pilot247_join.py <pilot>/r23-report.md \
     results/pilot/inactive/inactive-rows.jsonl.gz -o results/review/pilot247-join.json
 ```
 
 Paths:
 
-- `S` is `~/lean-nz-law-context/work2/backlog-20261215`.
-- `N` is `~/lean-nz-law-context/work2/run15/norm`.
+- `<corpus>` and `<pilot>` are local folders outside the repository, holding
+  the PCO's corpus XML and manifest and the 25-Act pilot; `<scratch>` is a
+  local scratch folder.
+- `S` is `<scratch>/backlog-20261215`.
+- `N` is `<scratch>/run15/norm`.
 - The B3 reports in `S` are the ones in docs/EVIDENCE-LABELS.md section 7.
 
 The first sample was drawn the same way, with the default seed and quota

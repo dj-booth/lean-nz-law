@@ -12,8 +12,8 @@ usage: python3 docs/review/astra-9a9b678/rerun.py WORK OLD
 
 Astra's tree is extracted from this repository's git objects at 9a9b678
 (read-only; nothing on Astra's branch is written). Needs the corpus at
-~/lean-nz-law-context/corpus and the pilot XML at
-~/lean-nz-law-context/pilot/xml. Prints one line per output: identical or
+<corpus> and the pilot XML at
+<pilot>/xml. Prints one line per output: identical or
 not. Structural checks only, not legal advice.
 """
 

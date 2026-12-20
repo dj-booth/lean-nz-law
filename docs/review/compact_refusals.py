@@ -60,7 +60,7 @@ def main() -> None:
     payload = {
         "kind": "corpus-ingest-refusals",
         "notice": "Structural checks of published text. Not legal advice.",
-        "command": "python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive --classification pco "
+        "command": "python3 tools/ingest.py <corpus>/xml --recursive --classification pco "
                    "-o <outside the repo>",
         "exit_code": 2 if src["refusals"] else 0,
         "summary": {k: summary[k] for k in ("files_read", "normalized", "refused", "refused_by_reason")},

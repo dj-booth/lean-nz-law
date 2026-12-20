@@ -4,8 +4,11 @@ Branch `claude/pilot-real-data`, draft PR #2. Everything here is a
 structural check of legislative text: it is not legal advice, and the
 generated data is not an official version of any legislation.
 
-Inputs: the 25 pilot Acts (PCO XML) in `~/lean-nz-law-context/pilot/xml`,
+Inputs: the 25 pilot Acts (PCO XML) in `<pilot>/xml`,
 read locally. No network request was made to any legislation.govt.nz host.
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<scratch>`, `<local>`) are
+local folders outside the repository: the pilot, the PCO's corpus XML and
+manifest, scratch output, and other local files.
 Raw XML is not committed; `tests/golden/pco/crimes-act-1961-excerpt.xml` is a
 pruned excerpt.
 
@@ -80,7 +83,7 @@ and the pilot's own encoding checked 15 of 25.
 Command (repo root; the work dir is scratch outside the repo):
 
 ```
-python3 docs/review/bench_pilot.py ~/lean-nz-law-context/pilot/xml ~/lean-nz-law-context/work2/run3/bench2
+python3 docs/review/bench_pilot.py <pilot>/xml <scratch>/run3/bench2
 ```
 
 Raw results: `results/pilot/lean-build.json`. Peak RSS is the `ru_maxrss`
@@ -378,10 +381,10 @@ M2 also gives repealed −1, because one mutated ref (Sch 1 empowering-prov
 Commands:
 
 ```
-python3 tools/ingest.py ~/lean-nz-law-context/pilot/xml -o <work>/norm --classification pco
+python3 tools/ingest.py <pilot>/xml -o <work>/norm --classification pco
 python3 tools/report.py <work>/norm -o <work>/rep
-python3 ~/lean-nz-law-context/audit/mutate.py . ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml <work>/mut
-python3 tests/golden/pco/make_excerpt.py ~/lean-nz-law-context/pilot/xml/act_public_1961_43_en_2026-09-23.xml tests/golden/pco/crimes-act-1961-excerpt.xml
+python3 <local>/audit/mutate.py . <pilot>/xml/act_public_1961_43_en_2026-09-23.xml <work>/mut
+python3 tests/golden/pco/make_excerpt.py <pilot>/xml/act_public_1961_43_en_2026-09-23.xml tests/golden/pco/crimes-act-1961-excerpt.xml
 ```
 
 ## AUDIT-3 items 2 and 3: unverified external references, and shared ids
@@ -424,8 +427,8 @@ python3 tests/golden/pco/make_excerpt.py ~/lean-nz-law-context/pilot/xml/act_pub
 ### The corpus index
 
 ```
-python3 tools/corpus_index.py ~/lean-nz-law-context/corpus/xml \
-    --manifest ~/lean-nz-law-context/corpus/manifest.jsonl -o <scratch>/corpus-ids.json.gz
+python3 tools/corpus_index.py <corpus>/xml \
+    --manifest <corpus>/manifest.jsonl -o <scratch>/corpus-ids.json.gz
 {"files": 8890, "parsed": 8889, "refused": 1, "ids": 1471522, "shared_ids": 146, "history_links": 39449}
 ```
 
@@ -652,7 +655,7 @@ one schedule) and two are bracketed ((ii) and i)). 148 + 7 = 155. The
 rule is now in `docs/review/note_mark_155.py`, so this can be checked:
 
 ```
-python3 docs/review/dup_corpus.py ~/lean-nz-law-context/corpus/xml <scratch>/dup-c88297e.json --commit c88297e
+python3 docs/review/dup_corpus.py <corpus>/xml <scratch>/dup-c88297e.json --commit c88297e
 python3 docs/review/note_mark_155.py <scratch>/dup-c88297e.json
 ```
 
@@ -729,7 +732,7 @@ Tests: 52/52.
 
 ### Re-checked by the next run
 
-This item's code went in with the watchdog's WIP save c88297e, when run 4
+This item's code went in with the automatic work-in-progress save c88297e, when run 4
 hit its usage limit. Run 5 re-ran it before building on it: tests 52/52,
 `lake build` green (11 jobs, the fixtures only), and the pilot report reproduces every count
 above (duplicate labels 72: 61 reused after repeal, 11 all repealed, 0 live,
@@ -994,7 +997,7 @@ was not measured. Every other Act stays at or under 2.2 GB on this Mac
 
 ### Full corpus
 
-`python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive
+`python3 tools/ingest.py <corpus>/xml --recursive
 --classification pco -o <scratch>/corpus-norm --quiet` exits 2.
 
 | Files | Count |
@@ -1206,7 +1209,7 @@ Tests: 63/63.
 
 ### Where the work is
 
-The duplicate-label code went in with the watchdog's WIP save c88297e. It
+The duplicate-label code went in with the automatic work-in-progress save c88297e. It
 was re-checked and committed with its own message in fcf050a ("Key
 duplicate labels by language and numbering scope; one finding per
 number"). History is not rewritten, so c88297e stays in the log, and
@@ -1253,7 +1256,7 @@ change is the two new zero keys in the summary. The normalized JSON and
 ### Whole corpus, re-stated
 
 ```
-python3 docs/review/dup_corpus.py ~/lean-nz-law-context/corpus/xml <scratch>/dup-corpus.json
+python3 docs/review/dup_corpus.py <corpus>/xml <scratch>/dup-corpus.json
 ```
 
 110 s on this Mac. 8,890 files: 8,889 read, 1 refused even without the
@@ -1434,7 +1437,7 @@ Tests: 66/66.
 ### Memory on this Mac (macOS arm64)
 
 ```
-python3 docs/review/bench_pilot.py ~/lean-nz-law-context/pilot/xml <scratch> --limit-mb 6144 --no-search-cost
+python3 docs/review/bench_pilot.py <pilot>/xml <scratch> --limit-mb 6144 --no-search-cost
 ```
 
 Raw results: `results/pilot/lean-build-fdaadd5.json`, written from the
@@ -3155,8 +3158,8 @@ link it asks which instrument the title would name, and whether the
 link's target is there (host holders from the corpus index):
 
 ```
-python3 docs/review/m13_titles.py ~/lean-nz-law-context/corpus/xml \
-    ~/lean-nz-law-context/corpus/manifest.jsonl IDS.json.gz results/review/m13-titles.json
+python3 docs/review/m13_titles.py <corpus>/xml \
+    <corpus>/manifest.jsonl IDS.json.gz results/review/m13-titles.json
 ```
 
 `IDS.json.gz` is the corpus index from `tools/corpus_index.py` (queue 05
@@ -4238,7 +4241,7 @@ Before this fix a note had one date: the first "d Month yyyy" in its first
   was not seen, and the note's two identifiers kept it out of every date
   comparison ("several identifiers").
 
-The code landed in the watchdog's auto-save `21a335e` when the queue 09
+The code landed in the automatic save `21a335e` when the queue 09
 run stopped at its usage limit. This run re-checked it from a fresh
 ingest, index and report at that commit (gates below) before writing it up.
 
@@ -4486,7 +4489,7 @@ no file the extract's revision hashes.
   into its header line.
 
 So only the header changed, as AUDIT-8 saw. There was one slip. The
-watchdog's auto-save `21a335e` regenerated `results/extract/manifest.json`
+automatic save `21a335e` regenerated `results/extract/manifest.json`
 but not `totals.json`. From `21a335e` to `875610f`, `totals.json` kept
 `6094348`'s `parser_revision`. `8989427` regenerated both, and every later
 parser change has regenerated both in its own commit. History is not
@@ -4524,7 +4527,7 @@ was substituted …".
 - **Still a deletion.** A subject that names a provision first is still a
   deletion of that provision. "Subsection (3), and the words … in
   subsection (2), were repealed" deletes subsection (3).
-- **Why not the broader rule.** The watchdog's auto-save `00b642d` had a
+- **Why not the broader rule.** The automatic save `00b642d` had a
   broader rule: "the words" anywhere before the operation.
   - On the corpus it gives the same 10 notes.
   - But it reads the last example as words only, and so loses the repeal
@@ -5513,8 +5516,8 @@ target and where the corpus index holds it. It then sets that list beside
 `m13_titles.py`'s rows for AUDIT-6's rule, which read the XML directly:
 
 ```
-python3 docs/review/m13_titles.py ~/lean-nz-law-context/corpus/xml \
-    ~/lean-nz-law-context/corpus/manifest.jsonl IDS.json.gz results/review/m13-titles.json
+python3 docs/review/m13_titles.py <corpus>/xml \
+    <corpus>/manifest.jsonl IDS.json.gz results/review/m13-titles.json
 python3 docs/review/title_route_links.py NORM IDS.json.gz results/review/m13-titles.json \
     results/review/title-route-links.json
 ```

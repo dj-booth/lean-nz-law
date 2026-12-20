@@ -44,7 +44,7 @@ type is below 90%, find the cause and fix it, then resample."
 ## 2. Method
 
 **Report.** The corpus report of all 8,890 instruments
-(`~/lean-nz-law-context/work2/run15/norm`), with the corpus id index (8,890
+(`<scratch>/run15/norm`), with the corpus id index (8,890
 files, 1,471,522 ids) and the te reo parity results
 (`results/corpus/tereo-parity.json`). The same command made both reports
 (section 10).
@@ -486,8 +486,9 @@ python3 docs/review/report_summary.py S/corpus-rep-b7/report.json results/corpus
 python3 docs/review/chain_rows.py S/corpus-rep-b7/report.json results/corpus/amendment-chain-findings.jsonl.gz
 ```
 
-`S` is `~/lean-nz-law-context/work2/backlog-20261215` and `N` is
-`~/lean-nz-law-context/work2/run15/norm`. `S/corpus-rep-ev` is the B3
+`S` is `<scratch>/backlog-20261215` and `N` is
+`<scratch>/run15/norm`, where `<scratch>` is a local scratch folder outside
+the repository. `S/corpus-rep-ev` is the B3
 report, made with the same command at 81f409f. Its lists are what the code
 at a0a2f5a gives: the report after the fixes differs from it only by the
 rows in section 4.

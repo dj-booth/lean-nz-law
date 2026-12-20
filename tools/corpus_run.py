@@ -12,9 +12,9 @@ each, so a corpus done in batches keeps each batch's record). Keep WORK_DIR
 outside the repository: it is derived from corpus XML.
 
 Examples:
-  python3 tools/corpus_run.py ~/lean-nz-law-context/pilot/xml /tmp/pilot-run --lean
-  python3 tools/corpus_run.py ~/lean-nz-law-context/corpus/xml /tmp/corpus-run \\
-      --manifest ~/lean-nz-law-context/corpus/manifest.jsonl --lean --max-hours 1
+  python3 tools/corpus_run.py <pilot>/xml /tmp/pilot-run --lean
+  python3 tools/corpus_run.py <corpus>/xml /tmp/corpus-run \\
+      --manifest <corpus>/manifest.jsonl --lean --max-hours 1
 
 Then: python3 tools/report.py WORK_DIR/norm --corpus-index WORK_DIR/ids.json.gz -o REPORT_DIR
 

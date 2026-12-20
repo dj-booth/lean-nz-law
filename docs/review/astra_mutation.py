@@ -22,7 +22,7 @@ usage:
   astra_mutation.py numbering <astra git dir> <commit> <pipeline repo> <out.json>
 
 The runner reads the Crimes Act from $NZW_PILOT_DIR/xml (default
-~/lean-nz-law-context/pilot/xml) unless --xml is given. Offline; temporary
+<pilot>/xml) unless --xml is given. Offline; temporary
 folders only. Structural checks, not legal advice.
 """
 import argparse

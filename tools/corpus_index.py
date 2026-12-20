@@ -7,8 +7,8 @@ parser refuses the file), plus history links. Write the index outside the
 repository: it is derived from corpus XML, which is not committed.
 
 Example:
-  python3 tools/corpus_index.py ~/lean-nz-law-context/corpus/xml \\
-      --manifest ~/lean-nz-law-context/corpus/manifest.jsonl -o /tmp/corpus-ids.json.gz
+  python3 tools/corpus_index.py <corpus>/xml \\
+      --manifest <corpus>/manifest.jsonl -o /tmp/corpus-ids.json.gz
 """
 
 from __future__ import annotations

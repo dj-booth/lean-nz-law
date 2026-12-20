@@ -180,7 +180,7 @@ Changed in B8:
 
 ### Proposed wording for the plan
 
-The plan (`~/lean-nz-law-context/nz-lean-law-plan.md`) is outside the
+The plan (`nz-lean-law-plan.md`) is outside the
 repository and was not edited. Its licence row (line 26) now reads, in part:
 "**No copyright in NZ legislation** (Copyright Act 1994 s 27) … Other site
 content is Crown copyright under CC BY (3.0 NZ on the disclosure site)." The

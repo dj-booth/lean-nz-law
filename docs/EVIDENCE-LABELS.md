@@ -227,8 +227,9 @@ python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity resul
 python3 docs/review/report_memory.py N S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-ev
 ```
 
-Here `S` is `~/lean-nz-law-context/work2/backlog-20261215` and `N` is
-`~/lean-nz-law-context/work2/run15/norm`.
+Here `S` is `<scratch>/backlog-20261215` and `N` is
+`<scratch>/run15/norm`, where `<scratch>` is a local scratch folder outside
+the repository.
 
 The comparisons with the reports before the labels, and the pilot's
 theorem lists against its proved rows, used scratch scripts in `S`:

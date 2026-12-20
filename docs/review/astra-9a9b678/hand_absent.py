@@ -17,7 +17,7 @@ from nzlaw.faults import defect_lists  # noqa: E402
 from nzlaw.parse_xml import UnknownMarkup, parse_instrument  # noqa: E402
 
 sample = json.loads(Path(sys.argv[1]).read_text())
-corpus_root = Path(sys.argv[2])          # ~/lean-nz-law-context/corpus
+corpus_root = Path(sys.argv[2])          # <corpus>
 index = CorpusIds.load(Path(sys.argv[3]))
 refusals = json.loads(Path(sys.argv[4]).read_text())
 out = Path(sys.argv[5])

@@ -11,7 +11,7 @@ as an instrument.
 
 Examples:
   python3 tools/ingest.py fixtures/synthetic -o build/normalized
-  python3 tools/ingest.py ~/lean-nz-law-context/corpus/xml --recursive \\
+  python3 tools/ingest.py <corpus>/xml --recursive \\
       -o /tmp/corpus-norm --classification pco
   NZ_LEGISLATION_API_KEY=... python3 tools/ingest.py --source api \\
       --work-id act_public_1990_109 -o build/normalized

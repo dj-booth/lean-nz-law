@@ -429,11 +429,13 @@ module's text, its imports' keys and the toolchain, not the code.
 ## Commands as run
 
 From the repository root, at `ce465dd` (tools as at `fa84df0`), one
-command at a time. `C` is `~/lean-nz-law-context/corpus`, `S` is
-`~/lean-nz-law-context/work2/backlog-20261215` (scratch, outside the
-repository), `P` is `~/lean-nz-law-context/pilot/xml`, and `L` is
+command at a time. `C` is `<corpus>`, `S` is
+`<scratch>/backlog-20261215` (scratch, outside the
+repository), `P` is `<pilot>/xml`, and `L` is
 `python3 docs/review/run_logged.py`, which writes each command's output,
-exit code, wall time and peak memory to a log.
+exit code, wall time and peak memory to a log. `<corpus>`, `<pilot>` and
+`<scratch>` are local folders outside the repository: the PCO's corpus XML
+and manifest, the 25-Act pilot, and scratch output.
 
 The corpus, then the first batch (stopped by hand at 2,141 modules at
 `90a3174`) resumed at this code, then the pilot:

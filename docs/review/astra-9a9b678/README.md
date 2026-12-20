@@ -1,7 +1,7 @@
 # Scripts behind `docs/review/ASTRA-9a9b678.md`
 
 The cross-review of Astra at 9a9b678 was written in run 5 from scratch
-scripts in `~/lean-nz-law-context/work2/run5`. They are committed here
+scripts in `<scratch>/run5`. They are committed here
 (queue 05 item 0). The only changes are an argument for each hardcoded
 path, imports of the repository's tools relative to this folder, and in
 `write_review.py` the corrections below.
@@ -21,7 +21,7 @@ path, imports of the repository's tools relative to this folder, and in
 Rerun (about five minutes):
 
 ```sh
-python3 docs/review/astra-9a9b678/rerun.py <new scratch dir> ~/lean-nz-law-context/work2/run5
+python3 docs/review/astra-9a9b678/rerun.py <new scratch dir> <scratch>/run5
 ```
 
 At this commit every output is identical to run 5's, except one row of

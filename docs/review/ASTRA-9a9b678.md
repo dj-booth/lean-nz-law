@@ -20,11 +20,11 @@ Structural checks only, never legal advice. Where something cannot be decided fr
 
 ## 1. Astra's corpus numbers, reproduced
 
-Commands, run from the scratch checkout with `C=~/lean-nz-law-context/corpus` and `P=$C/../pilot/xml`, as SUMMARY.md lists them:
+Commands, run from the scratch checkout with `C=<corpus>` and `P=$C/../pilot/xml`, as SUMMARY.md lists them:
 
 ```sh
 python3 tools/verify/scale.py "$C" --pilot-xml "$P" --check   # exit 0, 249.8 s
-NZW_PILOT_DIR=~/lean-nz-law-context/pilot python3 -m unittest discover -v -s tests -p 'test_astra_*.py'   # 57 tests OK, 4.4 s
+NZW_PILOT_DIR=<pilot> python3 -m unittest discover -v -s tests -p 'test_astra_*.py'   # 57 tests OK, 4.4 s
 ```
 
 | Number in SUMMARY.md | Reproduced | Claude's own count |

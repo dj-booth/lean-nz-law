@@ -1,7 +1,7 @@
 # The six scripts of the queue-04 run (work2/run7)
 
 The queue-04 addendum run (15e0550, 42db77e, 3a6ed75) wrote six scratch
-scripts in `~/lean-nz-law-context/work2/run7`. AUDIT-6 found that claims
+scripts in `<scratch>/run7`. AUDIT-6 found that claims
 rested on them while they were not committed. Queue 06 item 3 commits them
 here with their code unchanged. Each docstring now opens with a one-line
 summary, followed by the claim the script backs and the command used.

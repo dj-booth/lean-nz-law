@@ -360,7 +360,7 @@ None of these affects a Lean claim: item 6's rows and the duplicate rows are rep
 
 ## 11. Reproduce
 
-From the repository root, with `C=~/lean-nz-law-context/corpus`, `P=~/lean-nz-law-context/pilot` and a scratch directory `W` outside the repository:
+From the repository root, with `C=<corpus>`, `P=<pilot>` and a scratch directory `W` outside the repository:
 
 ```sh
 python3 docs/review/astra_35b8fd4_checks.py "$C" "$P" "$W" results/review/astra-35b8fd4-checks.json

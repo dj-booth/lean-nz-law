@@ -7,6 +7,8 @@ This file tracks the standing backlog (`CLAUDE_BACKLOG.md`, items B0 to
 B12). Queue briefs 01 to 10 ran before it and did much of the backlog under
 other names; each row below says which commit did what, so nothing is done
 twice. Counts are reproduced in this run unless a row says otherwise.
+Paths in angle brackets (`<corpus>`, `<pilot>`, `<scratch>`, `<local>`) are
+local folders outside the repository.
 
 The run that wrote this section started at 2026-12-15T16:08 PT on
 `claude/pilot-real-data` at `40cc60f` (queue folder empty: briefs 01 to 10
@@ -16,9 +18,9 @@ is open and still a draft.
 ## B0. Baseline at 40cc60f
 
 `S` is a scratch folder outside the repository
-(`~/lean-nz-law-context/work2/backlog-20261215`), `P` the 25 pilot Acts
-(`~/lean-nz-law-context/pilot/xml`), `C` the corpus
-(`~/lean-nz-law-context/corpus`: 8,890 XML files and `manifest.jsonl`).
+(`<scratch>/backlog-20261215`), `P` the 25 pilot Acts
+(`<pilot>/xml`), `C` the corpus
+(`<corpus>`: 8,890 XML files and `manifest.jsonl`).
 Wall time and peak RSS come from a wrapper that reads the child's
 `ru_maxrss` (`os.wait4`), on this Mac (macOS arm64).
 
@@ -103,12 +105,12 @@ merged into this branch (88e0985, 17a7b83) and kept as Astra wrote it.
 | B9 corpus runner | done | bf3e3b0: `tools/corpus_run.py` (`nzlaw/runner.py`), one XML file and one `lean` process at a time. Keys: each file's sha256 with the ingest code and classification; the index by every path and sha256, the index code and the corpus manifest; generate by every JSON sha256, the index content, the generator code and its chunk sizes; a proof by the module's text, its imports' keys and the toolchain. `manifest.jsonl` with version_id, sha256, code commit and counts. 3bb32d6: pilot change scenarios (each run proves exactly the modules whose key changed) and equivalence (25/25 JSON, the index, 56/56 Lean). 90a3174: exit 2 on every run while a file is refused (N01), `runs.jsonl`. 6edbd5e: corpus equivalence (8,890/8,890 JSON, the index, 17,796/17,796 Lean); a `bill` root refused. fa84df0: the guard timing fault fixed (a 0.12 s module had been recorded at 0.2 to 0.5 s). ce465dd: scenarios and equivalence rerun. adbcc8b: [`docs/CORPUS-RUNNER.md`](CORPUS-RUNNER.md), the corpus in batches: 17,796 modules all rc 0, none killed, largest 2,043 MB, warm 7.7 s, a stopped batch resumed; the pilot measured and extrapolated, with assumptions; budget cold 67 min and 7.22 GB; `results/corpus/corpus-run.json`; 184 element names, all in the vocabulary; `bench_pilot.py` given the fixed guard; 582 tests (7 new) | the corpus not measured on Linux (an estimate in CORPUS-RUNNER.md); a cached JSON file is checked by its size |
 | B10 fetch hardening | done | Astra 504b551 (N35 to N44, N46, N18; `docs/astra/FETCH.md`), tests with injected transports | — |
 | B11 independent recount | done | Astra `tools/verify` (independent reader, `docs/astra/RECOUNT.md`), its recount compared row by row (1ed2439); grep-level checks (`docs/review/extref_census.py`, `raw_check.py`) | — |
-| B12 consolidation | done | [section B12](#b12-final-state) below: final checks, before and after on the pilot and the corpus, the mutation and forgery tables, what is verified and how, open questions; the description for draft PR #2 is written in [`docs/PR-DESCRIPTION.md`](PR-DESCRIPTION.md) but not applied: `gh pr edit` needs an approval this headless run cannot get (blocked; paste it with `gh pr edit 2 --body-file docs/PR-DESCRIPTION.md`) | — |
+| B12 consolidation | done | [section B12](#b12-final-state) below: final checks, before and after on the pilot and the corpus, the mutation and forgery tables, what is verified and how, open questions; the description for draft PR #2 is written in [`docs/PR-DESCRIPTION.md`](PR-DESCRIPTION.md) but not applied: `gh pr edit` needs an approval this unattended run cannot get (blocked; paste it with `gh pr edit 2 --body-file docs/PR-DESCRIPTION.md`) | — |
 
 ## B12. Final state
 
 Written at the end of the standing backlog. The last run started from
-`0ff46a4` (a watchdog save of B9 part 1's two scripts, 20:58 PT on
+`0ff46a4` (an automatic save of B9 part 1's two scripts, 20:58 PT on
 2026-12-15) and ended with the commit that adds this section, after `adbcc8b`. Each item's row in the
 [checklist](#checklist) gives its commits; the sections below and the
 documents they point to give the commands and their outputs. Draft PR #2
@@ -488,9 +490,9 @@ none is a Lean claim.
   not listed.
 
 Commands (`P` the pilot XML, `C` the corpus XML, `S` scratch,
-`~/lean-nz-law-context/work2/backlog-20261215`; `N` the corpus ingest at
+`<scratch>/backlog-20261215`; `N` the corpus ingest at
 15:45 today, after the parser last changed at ae3ee13,
-`~/lean-nz-law-context/work2/run15/norm`):
+`<scratch>/run15/norm`):
 
 ```
 python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep-sub
@@ -735,7 +737,7 @@ Commands (as above, `P`, `C`, `S`, `N`):
 ```
 python3 tools/report.py S/pilot-norm --corpus-index S/ids.json.gz --parity results/corpus/tereo-parity.json -o S/pilot-rep-counts
 python3 docs/review/report_memory.py N S/ids.json.gz results/corpus/tereo-parity.json S/corpus-rep-counts
-python3 tools/verify/recount.py P --census ~/lean-nz-law-context/audit/census.json --norm S/pilot-norm --report S/pilot-rep-counts --out S/recount-counts.json
+python3 tools/verify/recount.py P --census <local>/audit/census.json --norm S/pilot-norm --report S/pilot-rep-counts --out S/recount-counts.json
 python3 tools/verify/recount.py C --report S/corpus-rep-counts/counts.json --out S/recount-corpus-counts.json
 ```
 
