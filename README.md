@@ -10,6 +10,31 @@ New Zealand legislation is not subject to copyright under section 27 of the Copy
 
 This project reads the Parliamentary Counsel Office's published XML of New Zealand's in-force public Acts and PCO-drafted secondary legislation, and checks the cross-references, history notes and provision labels in it for structural consistency. It is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and for anyone who wants to check how that was found. A finding is a fact about the published text and its markup. Many findings are deliberate drafting, and none is a statement of what the law means or how it applies.
 
+## About this project
+
+### What this is
+
+This project treats New Zealand's whole in-force statute book, 8,890 public Acts and PCO-drafted secondary legislation instruments from legislation.govt.nz, like a software codebase. It compiles 400,586 cross-references into Lean 4, so that a formal proof checker, together with deterministic XML checks and te reo Māori parity checks, can find broken links, citations of repealed or expired provisions, copy-paste slips in the markup, wrong Act numbers in history notes, and structural mismatches between the Māori and English texts of bilingual legislation. These are structural checks of published text, not legal advice, and not an official version.
+
+### What we found so far
+
+Each example below is a row that two readers read by hand in the published XML and judged a true structural finding ([docs/FINDINGS-SAMPLE.md](docs/FINDINGS-SAMPLE.md)). Each link opens the provision on legislation.govt.nz.
+
+- **Copy-paste links to the wrong Act or Order.** In the [*Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026*, clause 4](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/52/en/latest/#LMS1572989), "Schedule 1" links to Schedule 1 of the *Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023*. In the [*Ngati Toa Rangatira Claims Settlement Act 2014*, section 152(5)](https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058), "section 94" links to section 94 of the *Reserves Act 1977* (*Offences on reserves*), not to this Act's own section 94.
+- **A 2025 amendment pointing to a section repealed in 2018.** [*Crown Minerals Act 1991*, section 89(3)(c)](https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770), inserted in 2025, links to the old section 88 (*Recorded documents*), repealed in 2018, instead of the live section 88 (*Notification of expiry of permit*).
+- **Live laws citing recently repealed sections.** [*Land Transport Act 1998*, section 175A(1)](https://www.legislation.govt.nz/act/public/1998/110/en/latest/#LMS649421) requires a review of the targets set out in section 175, which was repealed on 1 January 2026. The [*Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023*, clause 4(1)](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2023/279/en/latest/#LMS896238) defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.
+- **Self-linking amendment instructions.** In the [*Education (School Attendance) Amendment Regulations 2025*, regulation 6](https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2025/303/en/latest/#LMS1554099), the instruction "After regulation 5, insert:" links to regulation 5 of the amending regulations themselves, not to the principal regulations.
+- **Defined-term links in the *Income Tax Act 2007*.** All 63 defined-term link faults in the statute book are in the *Income Tax Act 2007*, where live "Defined in this Act" lists still link to definitions marked as repealed in YA 1 ([for example, MZ 3](https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM2582849)).
+- **Wrong Act numbers in history notes.** A history note on the [*Child Support Act 1991*, section 165](https://www.legislation.govt.nz/act/public/1991/142/en/latest/#DLM256577) cites the *Income Tax Act 2007* as "(2007 No 35)" instead of "(2007 No 97)". A note on the [*Taxation Review Authorities Act 1994*, section 13](https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477) cites the *Charities Amendment Act 2023* as "(2024 No 34)"; it is 2023 No 34.
+- **Te reo Māori structural parity: 58 findings in 24 instruments.** For example, the English text of [*Te Aupouri Claims Settlement Act 2015*, section 7](https://www.legislation.govt.nz/act/public/2015/77/en/latest/#DLM6576313) opens with an unlabelled sentence that has no counterpart in the Māori text.
+
+### What you can do with it
+
+- **Lawyers and researchers:** search any Act in the [explorer](https://dj-booth.github.io/lean-nz-law/explorer.html), filter by category, and follow each row to legislation.govt.nz, to check a reference before relying on it.
+- **PCO drafters and parliamentary clerks:** download the [CSV and JSON Lines exports](https://dj-booth.github.io/lean-nz-law/data.html) and use them as a punch-list for copy-paste links in the XML, wrong Act numbers in history notes and defined-term links.
+- **MPs, select committees and policy teams:** look for consequential changes that were missed after a major repeal, and see where the Māori and English texts of bilingual legislation are structured differently.
+- **Developers and legal-tech builders:** fork the repository, run the Lean 4 proofs and the checks again on later snapshots of the PCO XML, or build on the structured extract ([docs/EXTRACT-FORMAT.md](docs/EXTRACT-FORMAT.md)).
+
 ## Scope
 
 - **The corpus:** 8,890 instruments, the in-force public Acts (2,992) and PCO-drafted secondary legislation (5,898) published on legislation.govt.nz, as downloaded on 14 December 2026 (one planned file, a short regulation, did not download). The parser read all 8,890 files and refused none.

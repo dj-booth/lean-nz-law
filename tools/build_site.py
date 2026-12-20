@@ -2120,6 +2120,48 @@ def tactics_text(checked: dict) -> str:
     return f"no use of {names} as a tactic" if uses == 0 else f"{num(uses)} uses of {names} as a tactic"
 
 
+BRIEF_TEAWA = 'https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/52/en/latest/#LMS1572989'
+BRIEF_NGATITOA = 'https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058'
+BRIEF_CROWN = 'https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770'
+BRIEF_LTA = 'https://www.legislation.govt.nz/act/public/1998/110/en/latest/#LMS649421'
+BRIEF_WAKA = 'https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2023/279/en/latest/#LMS896238'
+BRIEF_SCHOOL = 'https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2025/303/en/latest/#LMS1554099'
+BRIEF_ITA = 'https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM2582849'
+BRIEF_CHILD = 'https://www.legislation.govt.nz/act/public/1991/142/en/latest/#DLM256577'
+BRIEF_TRA = 'https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477'
+BRIEF_AUPOURI = 'https://www.legislation.govt.nz/act/public/2015/77/en/latest/#DLM6576313'
+
+
+BRIEF_REPO = 'https://github.com/dj-booth/lean-nz-law/blob/main/'
+
+
+# The plain-English brief on the overview (David, 20 December 2026): what the
+# project is, what the hand-checked samples found, and what readers can do with it.
+BRIEF = f"""<section class="brief" aria-labelledby="brief-title">
+<h2 id="brief-title">About this project</h2>
+<h3>What this is</h3>
+<p>This project treats New Zealand's whole in-force statute book, 8,890 public Acts and PCO-drafted secondary legislation instruments from legislation.govt.nz, like a software codebase. It compiles 400,586 cross-references into Lean 4, so that a formal proof checker, together with deterministic XML checks and te reo Māori parity checks, can find broken links, citations of repealed or expired provisions, copy-paste slips in the markup, wrong Act numbers in history notes, and structural mismatches between the Māori and English texts of bilingual legislation. These are structural checks of published text, not legal advice, and not an official version.</p>
+<h3>What we found so far</h3>
+<p class="section-lede">Each example below is a row that two readers read by hand in the published XML and judged a true structural finding ({gh_link(BRIEF_REPO + 'docs/FINDINGS-SAMPLE.md', 'the hand-checked samples')}). Each link opens the provision on legislation.govt.nz.</p>
+<ul>
+<li><strong>Copy-paste links to the wrong Act or Order.</strong> In the {ext_link(BRIEF_TEAWA, '<cite>Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026</cite>, clause 4')}, "Schedule 1" links to Schedule 1 of the <cite>Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023</cite>. In the {ext_link(BRIEF_NGATITOA, '<cite>Ngati Toa Rangatira Claims Settlement Act 2014</cite>, section 152(5)')}, "section 94" links to section 94 of the <cite>Reserves Act 1977</cite> (<cite>Offences on reserves</cite>), not to this Act's own section 94.</li>
+<li><strong>A 2025 amendment pointing to a section repealed in 2018.</strong> {ext_link(BRIEF_CROWN, '<cite>Crown Minerals Act 1991</cite>, section 89(3)(c)')}, inserted in 2025, links to the old section 88 (<cite>Recorded documents</cite>), repealed in 2018, instead of the live section 88 (<cite>Notification of expiry of permit</cite>).</li>
+<li><strong>Live laws citing recently repealed sections.</strong> {ext_link(BRIEF_LTA, '<cite>Land Transport Act 1998</cite>, section 175A(1)')} requires a review of the targets set out in section 175, which was repealed on 1 January 2026. The {ext_link(BRIEF_WAKA, '<cite>Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023</cite>, clause 4(1)')} defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.</li>
+<li><strong>Self-linking amendment instructions.</strong> In the {ext_link(BRIEF_SCHOOL, '<cite>Education (School Attendance) Amendment Regulations 2025</cite>, regulation 6')}, the instruction "After regulation 5, insert:" links to regulation 5 of the amending regulations themselves, not to the principal regulations.</li>
+<li><strong>Defined-term links in the <cite>Income Tax Act 2007</cite>.</strong> All 63 defined-term link faults in the statute book are in the <cite>Income Tax Act 2007</cite>, where live "Defined in this Act" lists still link to definitions marked as repealed in YA 1 ({ext_link(BRIEF_ITA, 'for example, MZ 3')}).</li>
+<li><strong>Wrong Act numbers in history notes.</strong> A history note on the {ext_link(BRIEF_CHILD, '<cite>Child Support Act 1991</cite>, section 165')} cites the <cite>Income Tax Act 2007</cite> as "(2007 No 35)" instead of "(2007 No 97)". A note on the {ext_link(BRIEF_TRA, '<cite>Taxation Review Authorities Act 1994</cite>, section 13')} cites the <cite>Charities Amendment Act 2023</cite> as "(2024 No 34)"; it is 2023 No 34.</li>
+<li><strong>Te reo Māori structural parity: 58 findings in 24 instruments.</strong> For example, the English text of {ext_link(BRIEF_AUPOURI, '<cite>Te Aupouri Claims Settlement Act 2015</cite>, section 7')} opens with an unlabelled sentence that has no counterpart in the Māori text.</li>
+</ul>
+<h3>What you can do with it</h3>
+<ul>
+<li><strong>Lawyers and researchers:</strong> search any Act in the <a href="explorer.html">explorer</a>, filter by category, and follow each row to legislation.govt.nz, to check a reference before relying on it.</li>
+<li><strong>PCO drafters and parliamentary clerks:</strong> download the <a href="data.html">CSV and JSON Lines exports</a> and use them as a punch-list for copy-paste links in the XML, wrong Act numbers in history notes and defined-term links.</li>
+<li><strong>MPs, select committees and policy teams:</strong> look for consequential changes that were missed after a major repeal, and see where the Māori and English texts of bilingual legislation are structured differently.</li>
+<li><strong>Developers and legal-tech builders:</strong> fork the {gh_link('https://github.com/dj-booth/lean-nz-law', 'repository')}, run the Lean 4 proofs and the checks again on later snapshots of the PCO XML, or build on the structured extract ({gh_link(BRIEF_REPO + 'docs/EXTRACT-FORMAT.md', 'docs/EXTRACT-FORMAT.md')}).</li>
+</ul>
+</section>"""
+
+
 def overview_main(summary: dict, examples: list[dict]) -> str:
     corpus, lean, verify = summary["corpus"], summary["lean"], summary["verification"]
     version = ".".join(lean["toolchain"].lstrip("v").split(".")[:2])
@@ -2159,6 +2201,8 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
 <div class="stat"><dt>Element ids indexed</dt><dd class="stat-number">{num(corpus['ids'])}</dd><dd class="stat-note">every PCO id in the {num(corpus['instruments'])} files, so a link to an id in no file is told apart</dd></div>
 </dl>
 </section>
+
+{BRIEF}
 
 <section class="read-first" aria-labelledby="read-first-title">
 <h2 id="read-first-title">Read this first</h2>
