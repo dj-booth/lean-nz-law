@@ -1,5 +1,7 @@
 # Pilot cross-review at bb6f038
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks only, never legal advice.
 
 **All 25 Acts reproduce under Claude’s definitions.** The XML recount agrees on every host reference index, finding index, external category and duplicate group. Applying Astra’s source and language filters changes 40 Act-by-metric counts in 15 Acts. The [difference tables](#all-differences-and-source-evidence) identify the rule and give source examples for every change.
@@ -15,12 +17,12 @@ For a replayed history, follow the [extracted tree procedure](SUMMARY.md#d2--rep
 Run from the Astra checkout with the local corpus, pilot and installed Lean 4.23.0 toolchain. The replay uses temporary archives, no checkout changes and no network. It checks the JSON and generated Markdown tables byte for byte. The prose is a manual review.
 
 ```sh
-C=../lean-nz-law-context/corpus
-P=../lean-nz-law-context/pilot/xml
+C=<corpus>
+P=<pilot>/xml
 python3 -B tools/verify/review.py "$C" "$P" --check
 NZW_PILOT_DIR="${P%/xml}" python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 git log --reverse --format=full 58412a1..bb6f038
-grep -E 'cce47e2|286bae0|bb6f038' ../lean-nz-law-context/STATUS.md
+grep -E 'cce47e2|286bae0|bb6f038' <local>/STATUS.md
 git diff 5f12e50 cce47e2 -- fixtures/synthetic/normalized/DLM-SYN-HOST.json
 git diff cce47e2 286bae0 -- tests/golden/expected.json
 git diff 286bae0 bb6f038 -- tests/golden/expected.json
@@ -34,7 +36,7 @@ git diff 286bae0 bb6f038 -- tests/golden/expected.json
 
 | Revision and status time on 14 December 2026 | Evidence from replay | Assessment |
 |---|---|---|
-| 5f12e50, watchdog save | The parser change alone picks up the new references. 38 of 40 tests pass. The synthetic fixture and pruned Crimes excerpt fail. | Incomplete intermediate state. No completion claim in the message or separate STATUS entry. |
+| 5f12e50, automatic save | The parser change alone picks up the new references. 38 of 40 tests pass. The synthetic fixture and pruned Crimes excerpt fail. | Incomplete intermediate state. No completion claim in the message or separate STATUS entry. |
 | cce47e2, 19:12:11 −0800 | 41/41 tests and default build pass. The excerpt regenerates identically with s 4A, LMS170475, directly under body. The synthetic HN-5A non-target gains only live status. M2 catches 3/3 here and at tip. | Host and finding deltas below reproduce. The parser is unchanged between the save and tip. |
 | 286bae0, 19:13:30 −0800 | 41/41 and default build pass. The golden diff adds live site status only. All reference rows carry it. The five finding lists have correct subtotals. | “Each list” covers findings only. Unverified rows have no site-status subtotal. Their actual split is 5,148 live and 42 repealed. See M33. |
 | bb6f038, 19:26:43 −0800 | 47/47 and default build pass. The golden’s DLM-GHOST change records a nowhere ID with document evidence. The 51 generated Lean files match byte for byte across index modes. | The claims and list memberships agree. The row content, shared-ID coverage and documentation qualifications below matter. |
@@ -106,10 +108,10 @@ To repeat the mutations alone, use a temporary archive.
 ```sh
 T=$(mktemp -d /tmp/astra-review.XXXXXXXX)
 git archive bb6f038 | tar -x -C "$T"
-python3 -B tools/mutation/review.py "$T" ../lean-nz-law-context/pilot/xml
+python3 -B tools/mutation/review.py "$T" <pilot>/xml
 mkdir "$T/n02"
 git archive cce47e2 | tar -x -C "$T/n02"
-python3 -B tools/mutation/run.py --pipeline "$T/n02" --xml ../lean-nz-law-context/pilot/xml/act_public_1961_43_*.xml --out "$T/n02-checks"
+python3 -B tools/mutation/run.py --pipeline "$T/n02" --xml <pilot>/xml/act_public_1961_43_*.xml --out "$T/n02-checks"
 ```
 
 <!-- generated tables -->

@@ -1,5 +1,7 @@
 # te reo Māori and parallel structure
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks of published text, not legal advice.
 
 ## What the comparison found
@@ -18,7 +20,7 @@ For tagged layouts the unit of pairing is the top-level body block or schedule. 
 
 ## Pilot transcript
 
-P is ~/lean-nz-law-context/pilot and S is ~/lean-nz-law-context/astra. Counts in the detail vectors are prov, subprov, label-para and para. Heading counts include crossheads. Pairs and differences use Māori then English.
+P is <pilot> and S is <local>/astra. Counts in the detail vectors are prov, subprov, label-para and para. Heading counts include crossheads. Pairs and differences use Māori then English.
 
 ```text
 $ timeout 300 python3 tools/parity.py "$P/xml" --json "$S/parity.json"

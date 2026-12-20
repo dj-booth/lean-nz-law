@@ -1,5 +1,7 @@
 # Astra · Offline verification
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 ## ASTRA9 · Canonical extract
 
 [Published v1 replay](ASTRA9.md) · [Astra manifest](../../results/astra/extract/manifest.json) · [Extract summary](../../results/astra/extract/extract-summary.json)
@@ -50,8 +52,8 @@ The existing [6a4e16a](REVIEW-CLAUDE-6a4e16a.md) and [280cdca](REVIEW-CLAUDE-280
 The following checks use local Git archives and temporary directories. For a checkout without Git data, use the extracted trees and matching `.tree` files described [below](#claude-archive-reviews) with `--archives DIRECTORY`. Round 6 needs c88297e and the four revisions above. The optional `--index FILE` must match the 3a6ed75 digest. Queue and timeline retain their separate 79fb26a control.
 
 ```sh
-C=../lean-nz-law-context/corpus
-P=../lean-nz-law-context/pilot/xml
+C=<corpus>
+P=<pilot>/xml
 python3 -B -m unittest discover -s tests -p 'test_astra_*.py'
 python3 -B tools/verify/round6.py "$C" "$P" --check
 python3 -B tools/verify/amendments.py "$C" --check
@@ -82,8 +84,8 @@ SR 1999/238 #137 and SR 1989/295 #105 both treat the form marker `*1` as a numbe
 Use the corpus and pilot paths below. For archive replay see D2.
 
 ```sh
-C=../lean-nz-law-context/corpus
-P=../lean-nz-law-context/pilot/xml
+C=<corpus>
+P=<pilot>/xml
 python3 -B tools/verify/baseline.py "$C"
 python3 -B tools/verify/evidence.py "$C" --check
 python3 -B tools/verify/review.py "$C" "$P" --revision fcf050a --check
@@ -296,8 +298,8 @@ Structural checks only, never legal advice.
 Run offline in the Astra checkout. The scale check rebuilds in temporary storage, validates against source and compares the complete set of corpus reports byte for byte, including scale.json. Run without `--check` to refresh and print elapsed seconds and peak RSS in bytes. The driver enforces the 4 GB limit on each run. Volatile measurements stay out of the saved JSON. Revision-specific reviews run separately.
 
 ```sh
-C=../lean-nz-law-context/corpus
-P=../lean-nz-law-context/pilot/xml
+C=<corpus>
+P=<pilot>/xml
 R=results/astra
 python3 -B tools/verify/scale.py "$C" --pilot-xml "$P" --check
 python3 -B tools/verify/evidence.py "$C" --check

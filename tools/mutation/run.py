@@ -13,7 +13,8 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / "lean-nz-law-context/pilot"))
+# The pilot folder is the checkout's name plus "-context", under the home folder; NZW_PILOT_DIR overrides it.
+PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / (ROOT.name + "-context") / "pilot"))
 NONHOST = set(("amend amend.in quote quote.in schedule.amendments history history-note "
                "editorial-note amends-note notes example footnote cf skeletons skeleton.act "
                "reprint.note reprint.notes cover.reprint-note end.reprint-note cover front").split())

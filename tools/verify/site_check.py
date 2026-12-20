@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare a private static build with its pinned sources and the offline manifest."""
+"""Compare the public static build with its pinned sources and the offline manifest."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -16,6 +16,8 @@ from verify.v3_check import COMMIT, NOTICE, digest, read, verify_tree
 
 PCO = re.compile(r"https://www\.legislation\.govt\.nz/(act|secondary-legislation)/[a-z-]+/"
                  r"\d{4}/[0-9A-Za-z]+/en/latest/(?:#[A-Za-z0-9][A-Za-z0-9_.-]*)?")
+SITE = re.compile(r"https://dj-booth\.github\.io/lean-nz-law/(?:[a-z-]+\.html)?")
+REPO = re.compile(r"https://github\.com/dj-booth/lean-nz-law(?:/blob/main/[A-Za-z0-9_./-]+)?")
 MARKUP = re.compile(r"<(?:\?xml|!DOCTYPE\s+(?!html)|!\[CDATA\[|/?(?:act|regulation|prov|subprov|body\.prov|"
                     r"label-para|def-para|amend|intref|extref|atidlm:|history-note|leg-title)\b)|\bxmlns[:=]", re.I)
 SENSITIVE = re.compile(r"-----BEGIN [A-Z ]+-----|(?:password|passwd|secret|token|api[_-]?key)\s*[:=]|"
@@ -50,14 +52,15 @@ def pages(site):
             require(lead == [NOTICE] and len(attribution) == 1 and
                     "section 27 of the Copyright Act 1994" in attribution[0] and
                     "legislation.govt.nz" in attribution[0], "Missing visible notice " + p.name)
-            require('content="noindex, nofollow"' in text, "Indexing permitted")
+            require(not re.search(r"noindex|nofollow|<meta[^>]+name=[\"']robots", text, re.I),
+                    "Indexing blocked " + p.name)
             for url in re.findall(r'(?:href|src)="([^"]+)"', text):
                 base = url.split("#")[0]
-                require(PCO.fullmatch(url) or not base or
+                require(PCO.fullmatch(url) or REPO.fullmatch(url) or SITE.fullmatch(url) or not base or
                         (not re.search(r"[:\\]|\.\.|^/", base) and (site / base).is_file()), "Invalid page link")
             documents[p.stem] = text
     require(set(documents) == {"index", "explorer", "non-operative", "amendment-chains",
-                               "te-reo", "methodology", "data"}, "Unexpected pages")
+                               "te-reo", "methodology", "data", "guide"}, "Unexpected pages")
     return documents, dict(outputs=len(outputs), bytes=sum(p.stat().st_size for p in outputs),
                            visible_notices=sorted(documents), markup_or_credential_flags=0)
 

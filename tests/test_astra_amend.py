@@ -10,7 +10,8 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "fixtures/astra/amend"
-PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / "lean-nz-law-context/pilot")) / "xml"
+# The pilot folder is the checkout's name plus "-context", under the home folder; NZW_PILOT_DIR overrides it.
+PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / (ROOT.name + "-context") / "pilot")) / "xml"
 CRIMES = next(PILOT.glob("act_public_1961_43_*.xml"), None)
 CONSTITUTION = next(PILOT.glob("act_public_1986_114_*.xml"), None)
 sys.path.insert(0, str(ROOT / "tools"))

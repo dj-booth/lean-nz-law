@@ -1,5 +1,7 @@
 # ASTRA7 · Independent parser coverage
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 **Historical adapter control at `41a4de9`.** Use [the published v1 replay](ASTRA9.md) for the current extract. The commands below use the tools and results from `41a4de9`.
 
 Structural checks only, never legal advice. The source is the offline PCO in-force snapshot of 14 December 2026. The 8,890 downloaded versions comprise 2,992 public Acts and 5,898 PCO-drafted instruments. The manifest's unavailable Electoral Amendment Regulations 2001 have no XML in this snapshot.
@@ -168,7 +170,7 @@ Run from the checkout with Python 3. The archive and generated comparison input 
 
 ```sh
 set -e
-C=../lean-nz-law-context/corpus
+C=<corpus>
 T=$(mktemp -d)
 R=results/astra
 mkdir "$T/claude"

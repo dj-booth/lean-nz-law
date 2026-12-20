@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from verify.recount import census_diff, recount, report_diff
 
-PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / "lean-nz-law-context/pilot")) / "xml"
+# The pilot folder is the checkout's name plus "-context", under the home folder; NZW_PILOT_DIR overrides it.
+PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / (ROOT.name + "-context") / "pilot")) / "xml"
 
 
 class RecountTests(unittest.TestCase):

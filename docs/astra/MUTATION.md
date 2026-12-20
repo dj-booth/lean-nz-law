@@ -1,8 +1,10 @@
 # Mutation measurements at e95e2bb
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks of published text, not legal advice.
 
-The tested pipeline files are unchanged from the requested base. From the checkout, S is ~/lean-nz-law-context/astra. The diff printed nothing.
+The tested pipeline files are unchanged from the requested base. From the checkout, S is <local>/astra. The diff printed nothing.
 
 ```text
 $ git --no-optional-locks diff --stat e95e2bb -- tools/nzlaw/{parse_xml,faults,ingest,cite,report,generate}.py tools/{ingest,report}.py
@@ -24,7 +26,7 @@ M13 | amending-provision → absent | 1 | 0 | 1 | no amendment signal
 M14 | intref → inherited repeal | 1 | 1 | 0 | repealed_provision_refs +1
 ```
 
-Use --xml PATH for another Act. The default takes the unique act_public_1961_43_*.xml from the xml directory under NZW_PILOT_DIR or ~/lean-nz-law-context/pilot. The runner writes detection.json. It gives every control and mutant fresh input, normalized and report directories and calls only tools/ingest.py and tools/report.py as subprocesses. No XML remains after a normal run.
+Use --xml PATH for another Act. The default takes the unique act_public_1961_43_*.xml from the xml directory under NZW_PILOT_DIR or <pilot>. The runner writes detection.json. It gives every control and mutant fresh input, normalized and report directories and calls only tools/ingest.py and tools/report.py as subprocesses. No XML remains after a normal run.
 
 | Cases | Classification | Explanation |
 |---|---|---|
@@ -66,7 +68,7 @@ Structural checks only, never legal advice.
 Run on a pristine extracted tree with the local pilot. The same command applies to c88297e and fcf050a.
 
 ```sh
-python3 -B tools/mutation/review.py "$T/fcf050a" ../lean-nz-law-context/pilot/xml --numbering
+python3 -B tools/mutation/review.py "$T/fcf050a" <pilot>/xml --numbering
 ```
 
 M35–M50 add eight pairs to the original 34. The first six pairs check that a new boundary separates matching numbers, then require a live collision after removing that boundary. The last two require both parallel groups, then one live collision when the final number differs. The oracle checks group kinds and the exact IDs in each result. Both revisions pass all 16 and 28 of the original 34. M6, M12, M13, M20, M21 and M33 still miss.

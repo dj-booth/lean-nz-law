@@ -18,7 +18,7 @@ from verify.review_tables import render
 from verify.round4 import REVISIONS, TIP
 
 
-PILOT = Path(os.getenv("NZW_PILOT_DIR", ROOT.parent / "lean-nz-law-context/pilot")) / "xml"
+PILOT = Path(os.getenv("NZW_PILOT_DIR", ROOT.parent / (ROOT.name + "-context") / "pilot")) / "xml"
 
 
 class NumberingTests(unittest.TestCase):

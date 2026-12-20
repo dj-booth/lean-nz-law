@@ -1,5 +1,7 @@
 # Amendment-chain checks
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks of published text, not legal advice.
 
 ## Result and limits
@@ -20,7 +22,7 @@ The summary gives per-Act counters and review rows. events.jsonl includes covera
 
 ## Pilot transcript
 
-P is ~/lean-nz-law-context/pilot. S is ~/lean-nz-law-context/astra.
+P is <pilot>. S is <local>/astra.
 
 ```text
 $ export SQLITE_TMPDIR=$S

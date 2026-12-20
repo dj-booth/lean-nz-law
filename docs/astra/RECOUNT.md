@@ -1,5 +1,7 @@
 # Independent raw recount
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks of published text, not legal advice.
 
 ## Findings at the base pipeline
@@ -21,12 +23,12 @@ The census comparison covers file and unique ID totals, href counts, reference a
 
 ## Transcript
 
-P, S and A are respectively the pilot, astra and audit directories under ~/lean-nz-law-context. The report was regenerated in scratch.
+P, S and A are respectively the pilot, astra and audit directories under <local>. The report was regenerated in scratch.
 
 ```text
 $ timeout 600 python3 tools/ingest.py "$P/xml" --classification pco -o "$S/recount/norm" > "$S/recount/ingest" && timeout 600 python3 tools/report.py "$S/recount/norm" -o "$S/recount/report"
-/Users/davidbooth/lean-nz-law-context/astra/recount/report/report.json
-/Users/davidbooth/lean-nz-law-context/astra/recount/report/report.md
+<local>/astra/recount/report/report.json
+<local>/astra/recount/report/report.md
 $ timeout 600 python3 tools/verify/recount.py "$P/xml" --census "$A/census.json" --norm "$S/recount/norm" --report "$S/recount/report" --out "$S/counts.json" > "$S/counts-out"; echo $?
 1
 $ cat "$S/counts-out"

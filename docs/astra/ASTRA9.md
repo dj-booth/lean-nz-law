@@ -1,5 +1,7 @@
 # ASTRA9 · Canonical extract
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks only, never legal advice. The source is the 14 December 2026 offline corpus. The format and validation pin is `11eefe3646c59213f56bbc3cfa8ca33d67dd3049` on Claude’s branch.
 
 ## Conformance
@@ -73,7 +75,7 @@ Run from this checkout with an offline corpus and the listed objects present. Al
 
 ```sh
 set -e
-C="$(cd ../lean-nz-law-context/corpus && pwd)"
+C="$(cd <corpus> && pwd)"
 T=$(mktemp -d)
 mkdir "$T/claude" "$T/old" "$T/control"
 git archive 11eefe3646c59213f56bbc3cfa8ca33d67dd3049 | tar -xf - -C "$T/claude"
@@ -122,7 +124,7 @@ The [amendment-date filter](CHAINS.md#astra9--dates-with-additional-text) recove
 The full offline reruns used the same `C` and `T` as above. The pilot run used its 25 XML inputs and its JSON manifest. Run the checks from the checkout with the pilot set for the tests.
 
 ```sh
-P=../lean-nz-law-context/pilot
+P=<pilot>
 python3 -B tools/parity.py "$C/xml" --json "$T/parity.json" > "$T/parity.log"
 python3 -B tools/amend.py "$C/xml" --manifest "$C/manifest.jsonl" --out "$T/amend" > "$T/amend.log"
 python3 -B tools/verify/amendments.py "$C" --check

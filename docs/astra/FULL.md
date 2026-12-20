@@ -1,12 +1,14 @@
 # Independent full-corpus checks
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks only, never legal advice.
 
 Run from the checkout with Python 3 and the standard library. Set the paths once.
 
 ```sh
-C="$HOME/lean-nz-law-context/corpus"
-P="$HOME/lean-nz-law-context/pilot/xml"
+C="<corpus>"
+P="<pilot>/xml"
 R=results/astra
 python3 tools/verify/scale.py "$C" --pilot-xml "$P" --check
 ```
@@ -39,7 +41,7 @@ jq '{totals,results,evidence,absent_from_corpus,moved_from_host,preferred_nonemb
 jq '.rows[]' "$R/absent-sample.json" "$R/extref-sample.json"
 ```
 
-Add `--details "$HOME/lean-nz-law-context/astra/b3.jsonl"` for every individual decision outside the checkout. Indexing and resolution each scan every document. The label and excerpt checks revisit selected files. No pipeline or kernel data is used. This is a snapshot check, including references lacking labelled ancestors. All intref and extref occurrences are accounted for.
+Add `--details "<local>/astra/b3.jsonl"` for every individual decision outside the checkout. Indexing and resolution each scan every document. The label and excerpt checks revisit selected files. No pipeline or kernel data is used. This is a snapshot check, including references lacking labelled ancestors. All intref and extref occurrences are accounted for.
 
 * The host split excludes the A5 BLOCKS, skeleton.reg, explanatory notes, legislative history, reprint indexes, readers' notes, embedded material, end, promulgation, issue-authority, conv.end and signature-block. Earlier exclusions take priority within end matter so moved_from_host isolates the new exclusions. The deleted_site bucket retains otherwise host references under deletion-status. The rest are nonhost. A5 retains its older split for comparability. The sites field records the exclusion reason.
 * Lookup uses literal href and id. Internal references require a local match. An ID found only elsewhere is a separate direction mismatch. External references search every file, including the source. For multiple candidates, prefer a unique non-embedded target. All other ties stay undetermined. An unambiguous hit is classified first by quotation or amendment (including embedded skeletons, positive quote, true in.amend and struck words), then inherited deletion status, then membership in the census target kinds. Consolidated insertwords inherit their surrounding context. An enclosing amendment or quotation still excludes them. Other IDs include roots. Raw revoked and spent remain separate. Direction counts overlap the outcome counts.

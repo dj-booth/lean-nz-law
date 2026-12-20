@@ -1,5 +1,7 @@
 # Claude numbering review at fcf050a
 
+Paths in angle brackets (`<pilot>`, `<corpus>`, `<local>`) are local folders outside the repository: the 25-document pilot, the downloaded corpus, and other local files.
+
 Structural checks only, never legal advice.
 
 **All 72 pilot groups and 1,134 corpus groups reproduce.** Claude’s 412 live groups and Astra’s three within-language groups use different units. Of the 412, 373 involve at least one paragraph or subprovision and 34 have no direct provision number. Of the remaining five, three match C4 exactly by work and member positions. One groups Building Code provisions by the generic label “Clause”, although the headings supply distinct codes. The last groups two bracketed versions of Public Bodies Leases Act 1969 Schedule 1 clause 17 separated by “or”.
@@ -8,7 +10,7 @@ Structural checks only, never legal advice.
 
 ## What changed
 
-The watchdog save c88297e contains the parser, reporting and test changes. Its child fcf050a adds a re-check to `docs/PILOT-claude.md`. The two snapshots have identical executable content. Each passed its 52 Python tests and default Lake build. The same indexed pilot report and the same 50 mutation results came back from both trees. This build tests the checked-in fixtures. It supplies no peak memory measurement for a split pilot check.
+The automatic save c88297e contains the parser, reporting and test changes. Its child fcf050a adds a re-check to `docs/PILOT-claude.md`. The two snapshots have identical executable content. Each passed its 52 Python tests and default Lake build. The same indexed pilot report and the same 50 mutation results came back from both trees. This build tests the checked-in fixtures. It supplies no peak memory measurement for a split pilot check.
 
 Against the [earlier replay](REVIEW-CLAUDE-bb6f038.md), the language key separates 338 bilingual pairs. Of the other 93 earlier groups, 21 live paragraph groups disappear under the definition and lead-in rules. The remaining 72 groups have at most one active member each. The independent review reconstructs numbering from XML, including heading changes, sibling definition boundaries, list restarts and language. It compares the duplicate scopes and member IDs with the pilot report. It also matches every reported pilot row, including kind and cascade, against the whole-corpus duplicate pass.
 
@@ -31,7 +33,7 @@ The last visible offline tip was fcf050a. Neither revision includes the item 7 f
 Run the [SUMMARY commands](SUMMARY.md#reproduce-the-checks) with the local corpus and pilot. To replay only this review from the original objects, use the following command. For a replayed history, supply `--archives` as described in [the archive instructions](SUMMARY.md#d2--replay-from-extracted-trees). This review requires just the two trees below.
 
 ```sh
-python3 -B tools/verify/review.py ../lean-nz-law-context/corpus ../lean-nz-law-context/pilot/xml --revision fcf050a --check
+python3 -B tools/verify/review.py <corpus> <pilot>/xml --revision fcf050a --check
 ```
 
 The check compares JSON and generated tables byte for byte. The twenty decisions are manual inputs in [duplicate-checks.json](../../fixtures/astra/duplicate-checks.json). Source positions, excerpts, counts and the joins to those decisions regenerate from the snapshot.

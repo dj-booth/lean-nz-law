@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "fixtures/astra/parity"
-PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / "lean-nz-law-context/pilot")) / "xml"
+# The pilot folder is the checkout's name plus "-context", under the home folder; NZW_PILOT_DIR overrides it.
+PILOT = Path(os.getenv("NZW_PILOT_DIR", Path.home() / (ROOT.name + "-context") / "pilot")) / "xml"
 TE_REO = next(PILOT.glob("act_public_2016_17_*.xml"), None)
 TREATY = next(PILOT.glob("act_public_1975_114_*.xml"), None)
 AWA = next(PILOT.glob("act_public_2017_7_*.xml"), None)
