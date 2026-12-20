@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Methodology · Structural findings in New Zealand legislation</title>
+<meta name="description" content="How the findings are made and checked: 17,796 Lean 4.23 modules, two independent parsers, hand-checked samples, mutation tests, and how to reproduce it.">
+<link rel="canonical" href="https://dj-booth.github.io/lean-nz-law/methodology.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Structural findings in New Zealand legislation">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Methodology · Structural findings in New Zealand legislation">
+<meta property="og:description" content="How the findings are made and checked: 17,796 Lean 4.23 modules, two independent parsers, hand-checked samples, mutation tests, and how to reproduce it.">
+<meta property="og:url" content="https://dj-booth.github.io/lean-nz-law/methodology.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Methodology · Structural findings in New Zealand legislation">
+<meta name="twitter:description" content="How the findings are made and checked: 17,796 Lean 4.23 modules, two independent parsers, hand-checked samples, mutation tests, and how to reproduce it.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="About these findings">
+<div class="wrap">
+<p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
+<p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</div>
+</div>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="site-name" href="index.html">Structural findings in New Zealand legislation</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="guide.html">How to read</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="te-reo.html"><span lang="mi">Te reo Māori</span> parity</a></li><li><a href="amendment-chains.html">Amendment chains</a></li><li><a href="non-operative.html">Non-operative text</a></li><li><a href="methodology.html" aria-current="page">Methodology</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Methodology</h1>
+<p class="lede">How the findings are made, what the Lean kernel proves and what it does not, how the findings were checked, and how to rebuild this site from the repository. <a href="guide.html">How to read the findings</a> takes the categories one by one.</p>
+<nav class="toc" aria-label="On this page"><ul>
+<li><a href="#source">The source</a></li><li><a href="#evidence">Proved and mechanical</a></li>
+<li><a href="#readers">Independent checks</a></li><li><a href="#samples">Hand-checked samples</a></li>
+<li><a href="#mutation">Mutation tests</a></li><li><a href="#limits">Limits</a></li><li><a href="#reproduce">Reproduce</a></li>
+<li><a href="#verify">Check it yourself</a></li>
+</ul></nav>
+
+<h2 id="source">The source</h2>
+<p>The corpus is the published XML of every in-force public Act and PCO-drafted instrument the Parliamentary Counsel Office listed, downloaded on 14 December 2026: 8,890 files, 2,992 Acts and 5,898 pieces of secondary legislation. The download planned 8,891 files and 8,890 arrived; the missing one is a short regulation. The PCO's manifest lists 35,913 works in all; the 27,023 outside the corpus are not in force, are drafted by agencies rather than the PCO, or (that one regulation) could not be downloaded. The parser read every file and refused none; it refuses a file with markup it has not been checked against, rather than guess. It read 414,195 host cross-references and 166,699 history notes on host provisions.</p>
+<p>Building this site makes no request to legislation.govt.nz or any other server. The links to legislation.govt.nz are made from the PCO's metadata for each work (its page address) and the id of the element in the published XML. They were not checked against the live site.</p>
+
+<h2 id="evidence">What the Lean kernel proves, and what is mechanical</h2>
+<p>Each instrument becomes Lean 4.23.0 modules: its targets as data, and a check module whose theorems state the status of each internal reference (an <code>IntRef</code> claim), of each external reference or Act citation whose target the corpus holds (an <code>ExtRef</code> claim), and the instrument's lists of dangling references and of references to repealed or expired provisions. The kernel recomputes each status from the data when the module is built. Over the corpus: 17,796 modules, 0 failures, 208,621 <code>IntRef</code> and 191,965 <code>ExtRef</code> claims. The largest Lean process used 2,043 MiB.</p>
+<ul class="defs">
+<li><span class="badge badge-proved">Proved</span> A row that is an entry of a fault list one of those theorems states. The row names its theorem.</li>
+<li><span class="badge badge-mechanical">Mechanical</span> A row from deterministic Python code, not a Lean claim: duplicate labels, type mismatches, references below section level, defined-term links, amendment links, amendment chains and te reo parity.</li>
+</ul>
+<p>The kernel does not prove that the parser chose the right instrument, extracted every reference or read the XML correctly, or that the corpus is complete. Those are checked in other ways, below.</p>
+<p>The Lean side is in the repository: <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/NzLaw/Basic.lean" target="_blank" rel="noopener noreferrer"><code>NzLaw/Basic.lean</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> holds the types, the lookup and the checks the kernel runs; <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/generate.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/generate.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> writes each instrument's modules; <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/Gen/Check/DlmSynHost.lean" target="_blank" rel="noopener noreferrer"><code>Gen/Check/DlmSynHost.lean</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> is a generated check module, on synthetic text, that <code>lake build</code> checks. The 17,796 corpus modules are generated from the corpus and not committed; <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/CORPUS-RUNNER.md" target="_blank" rel="noopener noreferrer"><code>docs/CORPUS-RUNNER.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> says how they are made and checked. What each row's evidence label means is in <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EVIDENCE-LABELS.md" target="_blank" rel="noopener noreferrer"><code>docs/EVIDENCE-LABELS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>.</p>
+
+<h2 id="readers">Independent checks</h2>
+<h3>Two parsers</h3>
+<p>This project's parser (Claude) and Astra's direct extractor were written independently. Over all 8,890 files their extracts (file records, ids, provisions, references, history notes and language records: 3,998,342 rows) agree with 0 differences. A positive control of 29 isolated changes found every one as a true disagreement. The comparison ran with this project's parser at commit <code>6094348</code> of 15 December 2026; later changes to the parser are outside it.</p>
+<p>The corpus runner and the separate tools were compared on the same 8,890 files: the normalized JSON is byte-identical for every file, and so are all 17,796 Lean modules.</p>
+<h3 id="crosscheck">Astra's cross-check of the corpus run</h3>
+<p>Astra cross-checked the corpus run of commit <code>d8a75be</code>, the run this site shows, with tools of its own. Its extract writer and this project's agree on 3,998,342 of 3,998,342 rows over the 8,890 files (file records, ids, language records, history notes, provisions and references), with 0 differences, and its recount of the report's headline counts found 0 discrepancies.</p>
+<p>Astra also audited the records of the Lean build, without recompiling the corpus: 17,796 of 17,796 module records show a build that exited 0, none was killed, and every module's proof key, recomputed from its source and the keys of its imports, matched its record. In those modules and the repository's 10 Lean files it found no use of <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or <code>decide +native</code> as a tactic. The word <code>admit</code> appears only in two English strings of <code>Gen/Data/Dlm142994.lean</code>: “notice to admit documents” and “notice to admit facts”. The kernel rejected 22 of 22 forged claims written into generated modules and accepted 6 of 6 controls.</p>
+<h3 id="recount">The report's counts, recounted from the extract</h3>
+<p>The report's reference counts were recounted from this project's version 3 extract of the 8,890 files alone, with no XML and no normalized JSON read (<code>tools/extract_recount.py</code>; the counts are in <code>results/extract/recount.json</code>). The recount equals the report's counts byte for byte: 3,962 bytes of counts, put in one shape on both sides. The build of this site checks it again.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Count</th><th class="num" scope="col">Report</th><th class="num" scope="col">Recount from the extract</th></tr></thead><tbody>
+<tr><td>Dangling references</td><td class="num">342</td><td class="num">342</td></tr>
+<tr><td>References to repealed provisions</td><td class="num">8,582</td><td class="num">8,582</td></tr>
+<tr><td>References to expired provisions</td><td class="num">109</td><td class="num">109</td></tr>
+<tr><td>Reference type mismatches</td><td class="num">294</td><td class="num">294</td></tr>
+<tr><td>Defined-term link faults</td><td class="num">63</td><td class="num">63</td></tr>
+<tr><td>External references the corpus cannot check</td><td class="num">13,608</td><td class="num">13,608</td></tr>
+</tbody></table></div>
+
+<h2 id="samples">Hand-checked samples</h2>
+<p>Two seeded, stratified samples of 50 report rows each were read by hand in the XML. A row is right when it is a true structural finding or a deliberate one (an amending provision that names what it repealed is both deliberate and right). The first sample found three false-positive patterns, which were then fixed; the second was drawn after the fixes.</p>
+<div class="table-wrap"><table class="data"><caption>The first reader's verdicts</caption><thead><tr><th scope="col">Sample</th><th class="num" scope="col">Seed</th><th class="num" scope="col">True</th><th class="num" scope="col">Deliberate</th><th class="num" scope="col">False positive</th><th scope="col">Right</th></tr></thead><tbody>
+<tr><td>Sample 1</td><td class="num">20261218</td><td class="num">20</td><td class="num">27</td><td class="num">3</td><td>47 of 50</td></tr>
+<tr><td>Sample 2</td><td class="num">20261219</td><td class="num">21</td><td class="num">29</td><td class="num">0</td><td>50 of 50</td></tr>
+</tbody></table></div>
+<p>Pooled after the fixes: 97 of 97 right, Wilson 95% interval 96.2–100%. With a few rows of each category in a sample, each category's own interval is wide.</p>
+<h3 id="second-reader">A second reader</h3>
+<p>Astra later read the same 100 rows again in the XML, at commit <code>d8a75be</code>. It made the same choice as the first reader between a finding (true or deliberate) and a false positive for 100 of 100 rows, and gave the same verdict for 99 of 100. The one difference is sample 1, row 9: true for the first reader and deliberate for the second. Both readers count it right. The second reading also corrected the written reason of sample 2, row 35; its verdict stands. The second reading was independent of this project's parser and normalized data, but the first reader's verdicts were in view during it, so the two are not blind readings. The agreement is on these two stratified samples; it does not estimate the precision of the whole report (docs/astra/SECOND-READER.md).</p>
+<div class="table-wrap"><table class="data"><caption>The second reader's verdicts</caption><thead><tr><th scope="col">Sample</th><th class="num" scope="col">True</th><th class="num" scope="col">Deliberate</th><th class="num" scope="col">False positive</th><th class="num" scope="col">Same verdict</th><th class="num" scope="col">Same finding or false positive</th></tr></thead><tbody>
+<tr><td>Sample 1</td><td class="num">19</td><td class="num">28</td><td class="num">3</td><td class="num">49 of 50</td><td class="num">50 of 50</td></tr>
+<tr><td>Sample 2</td><td class="num">21</td><td class="num">29</td><td class="num">0</td><td class="num">50 of 50</td><td class="num">50 of 50</td></tr>
+</tbody></table></div>
+
+<h2 id="mutation">Mutation tests</h2>
+<p>Two of the checks were run on deliberately changed copies of real files, to see that each notices the change and nothing else, and the kernel was given forged claims.</p>
+<h3>Amendment chains</h3>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Case</th><th scope="col">Change</th><th class="num" scope="col">Applied</th><th class="num" scope="col">Caught</th><th class="num" scope="col">Exact</th></tr></thead><tbody>
+<tr><td><code>C0</code></td><td>Control: each file parsed, written back unchanged and parsed again; both lists should be unchanged</td><td class="num">317</td><td class="num">317</td><td class="num">317</td></tr>
+<tr><td><code>C1</code></td><td>A history note&#x27;s amending link set to an id no corpus file carries; one new amendment-link fault expected</td><td class="num">147</td><td class="num">147</td><td class="num">146</td></tr>
+<tr><td><code>C2</code></td><td>The note recording a provision&#x27;s repeal, revocation or expiry taken out; one new deleted-unrecorded row expected</td><td class="num">40</td><td class="num">40</td><td class="num">40</td></tr>
+<tr><td><code>C3</code></td><td>A note&#x27;s date set to the day before the amending instrument&#x27;s assent or signature; one new assent or signature row expected</td><td class="num">165</td><td class="num">165</td><td class="num">164</td></tr>
+<tr><td><code>C3=</code></td><td>The same note&#x27;s date set to the assent or signature day itself; no new row expected</td><td class="num">165</td><td class="num">165</td><td class="num">164</td></tr>
+</tbody></table></div>
+<p class="small">“Exact” counts cases where the expected change was the only one. In each of the three others the extra row is a true consequence of the change (docs/CHAIN-MUTATIONS.md).</p>
+<h3>References below section level</h3>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Case</th><th scope="col">Change</th><th class="num" scope="col">Applied</th><th class="num" scope="col">As expected</th></tr></thead><tbody>
+<tr><td><code>S1</code></td><td>A subdivision a reference names marked repealed; a new finding expected</td><td class="num">12</td><td class="num">12</td></tr>
+<tr><td><code>S2</code></td><td>A subdivision a reference names relabelled; a new finding expected</td><td class="num">12</td><td class="num">12</td></tr>
+<tr><td><code>S3</code></td><td>The designation cut from the link&#x27;s words; the findings should be unchanged</td><td class="num">12</td><td class="num">12</td></tr>
+</tbody></table></div>
+<h3>Forged Lean claims</h3>
+<p>22 false claims written into generated modules were each rejected by the kernel. 6 control runs, honest modules and true claims with a wrong position hint, were each accepted.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>These are structural checks of published text. They are not legal advice, and a finding says nothing about what the law means or how it applies.</li>
+<li>Meaning is never compared, in either language.</li>
+<li>An external reference whose target is in no in-force instrument cannot be checked; those 13,608 references are counted and listed, not treated as findings.</li>
+<li>The site's links were made, not visited. A link's fragment is the id of the element in the published XML. Where a history note names a work the corpus holds but none of that work's elements has the target id, the target link is the work's page alone.</li>
+<li>Only the sampled rows were read by hand: two samples of 50, which hold the examples, each row read by two readers. The rest are as the checks report them.</li>
+</ul>
+
+<h2 id="reproduce">Reproduce</h2>
+<p>This site was built at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code>. Its data, <code>results/corpus/explorer/</code>, was extracted from the corpus report written at commit <code>d8a75be</code>, report sha256 <code>f77d7453c35a38decac4dedffd7ac6f359be3eefaa46e664eadd984df8c4969b</code>. Every count is checked against <code>results/corpus/</code> when the site is built.</p>
+<pre><code># 1. Read the corpus and prove it (outside the repository; C holds the PCO XML and manifest)
+python3 tools/corpus_run.py C/xml W --manifest C/manifest.jsonl --lean
+
+# 2. Write the corpus report
+python3 tools/report.py W/norm --corpus-index W/ids.json.gz --parity results/corpus/tereo-parity.json -o R
+
+# 3. Extract the explorer's data (committed in results/corpus/explorer/)
+python3 tools/build_site.py extract --report R/report.json --index W/ids.json.gz \
+    --manifest C/manifest.jsonl --normalized W/norm --report-commit d8a75be
+
+# 4. Build the site into site/ (not committed), and test it
+python3 tools/build_site.py
+python3 -m unittest tests.test_build_site</code></pre>
+<p>Step 4 needs only the repository. The same commit gives the same bytes.</p>
+
+<h2 id="verify">Check it yourself</h2>
+<p>Everything here can be checked from a clone of the <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">repository<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>, with Python 3 and the Lean toolchain the repository names (<code>lean-toolchain</code>, v4.23.0). None of these steps needs an account or a key, or makes a request to legislation.govt.nz.</p>
+<pre><code># The Lean library and its synthetic check modules, checked by the kernel
+lake build
+
+# Every test of the parser, the checks, the report and this site
+python3 -m unittest discover -s tests
+
+# This site, from the committed results
+python3 tools/build_site.py</code></pre>
+<p>To check a single finding, open its row in the <a href="explorer.html">explorer</a>, follow the link to the provision on legislation.govt.nz and read it there. Its category's entry in <a href="guide.html">How to read the findings</a> says what was checked, and the row links to the code that made it. The committed results the site is built from are in <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/results/corpus/report-summary.json" target="_blank" rel="noopener noreferrer"><code>results/corpus/</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>; the <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/README.md" target="_blank" rel="noopener noreferrer">README<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> explains the rest.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
+<p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+</div>
+</footer>
+</body>
+</html>

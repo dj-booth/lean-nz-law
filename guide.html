@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>How to read the findings · Structural findings in New Zealand legislation</title>
+<meta name="description" content="How to read the findings: what each category checks, when a row is deliberate drafting, what the hand-checked samples found, and what the checks leave out.">
+<link rel="canonical" href="https://dj-booth.github.io/lean-nz-law/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Structural findings in New Zealand legislation">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="How to read the findings · Structural findings in New Zealand legislation">
+<meta property="og:description" content="How to read the findings: what each category checks, when a row is deliberate drafting, what the hand-checked samples found, and what the checks leave out.">
+<meta property="og:url" content="https://dj-booth.github.io/lean-nz-law/guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to read the findings · Structural findings in New Zealand legislation">
+<meta name="twitter:description" content="How to read the findings: what each category checks, when a row is deliberate drafting, what the hand-checked samples found, and what the checks leave out.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="About these findings">
+<div class="wrap">
+<p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
+<p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</div>
+</div>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="site-name" href="index.html">Structural findings in New Zealand legislation</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="guide.html" aria-current="page">How to read</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="te-reo.html"><span lang="mi">Te reo Māori</span> parity</a></li><li><a href="amendment-chains.html">Amendment chains</a></li><li><a href="non-operative.html">Non-operative text</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>How to read the findings</h1>
+<p class="lede">What each category checks in the published XML, how to tell a row worth a drafter's attention from deliberate drafting, what the hand-checked samples found, and what the checks leave out. A finding is a structural fact about the published text and its markup. It is never a statement of what the law means or how it applies, and many findings are deliberate drafting.</p>
+<nav class="toc" aria-label="On this page"><ul>
+<li><a href="#tiers">Proved and mechanical</a></li><li><a href="#reading">Reading a row</a></li>
+<li><a href="#samples">What the samples found</a></li><li><a href="#categories">The categories</a></li>
+<li><a href="#scope">What the findings do not cover</a></li><li><a href="#sources">Code and documents</a></li>
+</ul></nav>
+
+<h2 id="tiers">Two kinds of evidence</h2>
+<div class="tiers">
+<div class="tier"><h3><span class="badge badge-proved">Proved</span> The Lean kernel</h3>
+<p>Each instrument becomes Lean 4.23 modules: its reference targets as data, and a check module whose theorems state the status of every internal reference (an <code>IntRef</code> claim), of every external reference or Act citation whose target the corpus holds (an <code>ExtRef</code> claim), and the instrument's lists of dangling references and of references to repealed or expired provisions. The kernel recomputes every status from the data when the module is built: 208,621 <code>IntRef</code> and 191,965 <code>ExtRef</code> claims in 17,796 modules, with no use of <code>sorry</code>, <code>admit</code> or <code>native_decide</code> as a tactic. A proved row is an entry of one of those lists (dangling references, references to repealed provisions, references to expired provisions), and it names its theorem.</p>
+<p>What the kernel does not prove: that the parser read the XML correctly, extracted every reference or chose the right target instrument, or that the corpus is complete. Those are checked another way: by a second, independently written parser, by recounts and by reading rows by hand (<a href="methodology.html#readers">independent checks</a>).</p>
+<ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/NzLaw/Basic.lean" target="_blank" rel="noopener noreferrer"><code>NzLaw/Basic.lean</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the types, the lookup and the agreement checks the kernel runs</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/generate.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/generate.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: writes each instrument&#x27;s data and check modules, with its fault lists as theorems</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/Gen/Check/DlmSynHost.lean" target="_blank" rel="noopener noreferrer"><code>Gen/Check/DlmSynHost.lean</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: a generated check module, on synthetic text, as lake build checks it</li></ul></div>
+<div class="tier"><h3><span class="badge badge-mechanical">Mechanical</span> Deterministic code</h3>
+<p>The other checks are deterministic Python code, run over the same parsed text: type mismatches, duplicate labels, amendment chains, amendment links, defined-term links, te reo Māori parity and references below section level. Their rows are reproducible and tested, and they are not Lean claims. Each category below names the file whose code makes its rows.</p></div>
+</div>
+
+<h2 id="reading">Reading a row</h2>
+<dl class="guide-points">
+<dt>Instrument and where</dt><dd>The instrument, and where in it the row is: a provision path such as 89(3)(c), or the checker's locator for other places (schedule items, forms, enacting words). The link opens legislation.govt.nz at the nearest element with an id, which may be the section rather than its paragraph.</dd>
+<dt>Finding</dt><dd>The category, the row's kind within it, and the checker's reason.</dd>
+<dt>Link text or note</dt><dd>The words of the link, or the text of the history note, as published.</dd>
+<dt>Target</dt><dd>The id the link points at, the instrument that holds it, and that element's kind and status. A target in no corpus file has no instrument.</dd>
+<dt>Evidence</dt><dd>Proved or mechanical, as above.</dd>
+<dt>How it is checked, and the code</dt><dd>This guide's entry for the category, and the file of the repository on GitHub whose code makes the row.</dd>
+</dl>
+<p>To check a row: open the provision on legislation.govt.nz, find the words, and follow the link the published text gives. Compare where it lands with what the words say, and read the target's own history note. The status of a provision (repealed, expired, in force) is the status the PCO's XML gives it on 14 December 2026.</p>
+
+<h2 id="samples">What the samples found</h2>
+<p>Two seeded, stratified samples of 50 report rows each (seeds 20261218 and 20261219) were read by hand in the XML. Each row was judged <strong>true</strong> (the structural fact holds and is worth a look), <strong>deliberate</strong> (the fact holds and is expected drafting, such as an amending provision naming what it repealed) or a <strong>false positive</strong> (the fact does not hold). The first sample found 3 false positives; their causes were fixed and the rows left the report, and the second sample, drawn after the fixes, found 0 false positives: 97 of 97 rows true or deliberate after the fixes. A second reader made the same choice between a finding and a false positive for 100 of 100 rows, and gave the same verdict for 99 of 100.</p>
+<div class="table-wrap"><table class="data"><caption>The two samples' rows by category (the first reader's verdicts)</caption><thead><tr><th scope="col">Category</th><th class="num" scope="col">Rows in the report</th><th class="num" scope="col">Read</th><th class="num" scope="col">True</th><th class="num" scope="col">Deliberate</th><th class="num" scope="col">False positive</th><th class="num" scope="col">Second reader, same verdict</th></tr></thead><tbody>
+<tr><td><a href="#guide-dangling">Dangling references</a></td><td class="num">342</td><td class="num">12</td><td class="num">6</td><td class="num">6</td><td class="num">0</td><td class="num">12 of 12</td></tr>
+<tr><td><a href="#guide-repealed">References to repealed provisions</a></td><td class="num">8,582</td><td class="num">10</td><td class="num">4</td><td class="num">6</td><td class="num">0</td><td class="num">9 of 10</td></tr>
+<tr><td><a href="#guide-expired">References to expired provisions</a></td><td class="num">109</td><td class="num">6</td><td class="num">1</td><td class="num">5</td><td class="num">0</td><td class="num">6 of 6</td></tr>
+<tr><td><a href="#guide-type">Reference type mismatches</a></td><td class="num">294</td><td class="num">10</td><td class="num">5</td><td class="num">5</td><td class="num">0</td><td class="num">10 of 10</td></tr>
+<tr><td><a href="#guide-duplicate">Duplicate labels</a></td><td class="num">1,052</td><td class="num">8</td><td class="num">2</td><td class="num">6</td><td class="num">0</td><td class="num">8 of 8</td></tr>
+<tr><td><a href="#guide-chain">Amendment-chain findings</a></td><td class="num">1,510</td><td class="num">12</td><td class="num">4</td><td class="num">7</td><td class="num">1</td><td class="num">12 of 12</td></tr>
+<tr><td><a href="#guide-amendment-link">Amendment-link faults</a></td><td class="num">62</td><td class="num">8</td><td class="num">6</td><td class="num">0</td><td class="num">2</td><td class="num">8 of 8</td></tr>
+<tr><td><a href="#guide-defined-term">Defined-term link faults</a></td><td class="num">63</td><td class="num">10</td><td class="num">10</td><td class="num">0</td><td class="num">0</td><td class="num">10 of 10</td></tr>
+<tr><td><a href="#guide-te-reo">Te reo Māori parity findings</a></td><td class="num">58</td><td class="num">8</td><td class="num">2</td><td class="num">6</td><td class="num">0</td><td class="num">8 of 8</td></tr>
+<tr><td><a href="#guide-below-section">References below section level</a></td><td class="num">4,618</td><td class="num">10</td><td class="num">0</td><td class="num">10</td><td class="num">0</td><td class="num">10 of 10</td></tr>
+<tr><td>Ids that two instruments share (a list of the report this site does not show)</td><td class="num"></td><td class="num">6</td><td class="num">1</td><td class="num">5</td><td class="num">0</td><td class="num">6 of 6</td></tr>
+</tbody></table></div>
+<p class="small">A sample holds a few rows of each category, so a category's own figures show what kinds of row it holds, not a rate. The samples are written up in <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer"><code>docs/FINDINGS-SAMPLE.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> and <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/astra/SECOND-READER.md" target="_blank" rel="noopener noreferrer"><code>docs/astra/SECOND-READER.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>.</p>
+
+<h2 id="categories">The categories</h2>
+<nav class="toc" aria-label="Categories"><ul><li><a href="#guide-dangling">Dangling references</a></li><li><a href="#guide-repealed">References to repealed provisions</a></li><li><a href="#guide-expired">References to expired provisions</a></li><li><a href="#guide-type">Reference type mismatches</a></li><li><a href="#guide-duplicate">Duplicate labels</a></li><li><a href="#guide-chain">Amendment-chain findings</a></li><li><a href="#guide-amendment-link">Amendment-link faults</a></li><li><a href="#guide-defined-term">Defined-term link faults</a></li><li><a href="#guide-te-reo">Te reo Māori parity findings</a></li><li><a href="#guide-below-section">References below section level</a></li><li><a href="#guide-unverified">External references the corpus cannot check</a></li></ul></nav>
+<section class="guide-entry" id="guide-dangling" aria-labelledby="guide-dangling-title">
+<h3 id="guide-dangling-title">Dangling references <span class="guide-count">342</span></h3>
+<p class="badges"><span class="badge badge-proved">Proved 341</span> <span class="badge badge-mechanical">Mechanical 1</span></p>
+<p class="card-text">A cross-reference whose link reaches no provision it could cite: an id in no file, quoted or amending text, a table or explanatory note, or, for an internal reference, another instrument.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>Every cross-reference in an instrument&#x27;s own text (an internal reference, an external reference or an Act citation) carries in its link the PCO id of the element it cites. The id is looked up among the reference targets of the instrument the link goes to; for an internal reference, that is the citing instrument itself. A row is a link that reaches no element it could cite: the id is in no file of the corpus; it is the id of an element that is not a reference target, such as text inside an amending block, a table, an explanatory note or a long title; or an internal reference&#x27;s id is in another instrument.</dd>
+<dt>When a row is worth a look</dt><dd>A link to an id in no file, or an internal reference that lands in another instrument. In the samples, “subsequent transfer under section 94” in the Ngati Toa Rangatira Claims Settlement Act 2014 s 152(5) links to s 94 of the Reserves Act 1977, not to the Act&#x27;s own s 94; and “schedule 2” in the Taxation (Annual Rates, Trans-Tasman Savings Portability, KiwiSaver, and Remedial Matters) Act 2010 links to the table inside schedule 2 rather than the schedule.</dd>
+<dt>When it is deliberate</dt><dd>Amending instruments link to the text they insert, which sits inside an amending block (“replace forms 1 and 2 with the forms 1, 2, and 2A set out in the Schedule”), and “Repeal the Long Title.” links to the long title it repeals, which is not a reference target. These rows are true structural facts, and expected drafting.</dd>
+</dl>
+<p>The two hand-checked samples read 12 rows of this category: 6 true, 6 deliberate and 0 false positives. The second reader gave the same verdict for 12 of 12.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reference</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=dangling&amp;facet=Internal%20reference">Internal reference</a></td><td class="num">269</td></tr>
+<tr><td><a href="explorer.html#cat=dangling&amp;facet=External%20reference">External reference</a></td><td class="num">61</td></tr>
+<tr><td><a href="explorer.html#cat=dangling&amp;facet=Act%20citation">Act citation</a></td><td class="num">12</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each reference by id, before Lean checks it</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EVIDENCE-LABELS.md" target="_blank" rel="noopener noreferrer"><code>docs/EVIDENCE-LABELS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: which theorem each proved row names</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=dangling">The 342 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-repealed" aria-labelledby="guide-repealed-title">
+<h3 id="guide-repealed-title">References to repealed provisions <span class="guide-count">8,582</span></h3>
+<p class="badges"><span class="badge badge-proved">Proved 8,582</span></p>
+<p class="card-text">A cross-reference whose target provision is marked repealed. Many are deliberate: amending provisions name what they repealed, and transitional provisions keep old references.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>The link&#x27;s target exists in the corpus, and the published XML marks that provision, Part, schedule or form repealed or revoked. The kernel reads the status from the target instrument&#x27;s own data.</dd>
+<dt>When a row is worth a look</dt><dd>Live operative text that cites a repealed provision with nothing in its words to date or save the reference, above all where a live successor exists. In the samples, the Crown Minerals Act 1991 s 89(3)(c), inserted in 2025, links to the old s 88, repealed in 2018, while the live s 88 has another id; and a live definition in the Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023 cites a section of the Resource Management Act 1991 repealed in 2024.</dd>
+<dt>When it is deliberate</dt><dd>Most are deliberate. An amending provision names what it repealed (“Repeal sections 56 to 58”). A transitional or savings provision keeps an old reference on purpose (“regulations made under section 547 until the end of the transition period”, Financial Markets Conduct Act 2013 Schedule 4). An amending instruction made before the target&#x27;s own later repeal still names it (“After section 33A(1)(b)(ixa), the following is inserted”). The words around each citation are sorted by rule below, to show where the stale ones are likely to be.</dd>
+</dl>
+<p>The two hand-checked samples read 10 rows of this category: 4 true, 6 deliberate and 0 false positives. The second reader gave the same verdict for 9 of 10.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reference</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=repealed&amp;facet=External%20reference">External reference</a></td><td class="num">6,488</td></tr>
+<tr><td><a href="explorer.html#cat=repealed&amp;facet=Internal%20reference">Internal reference</a></td><td class="num">2,090</td></tr>
+<tr><td><a href="explorer.html#cat=repealed&amp;facet=Act%20citation">Act citation</a></td><td class="num">4</td></tr>
+</tbody></table></div>
+<p>The words around these citations are sorted by rule into five classes: see <a href="#classes">the classes</a>, below the references to expired provisions.</p>
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each reference and reads its target&#x27;s status</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/inactive.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/inactive.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: sorts the citations by the words around them</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/INACTIVE-REFS.md" target="_blank" rel="noopener noreferrer"><code>docs/INACTIVE-REFS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the classes, their rules and their hand-checked samples</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EVIDENCE-LABELS.md" target="_blank" rel="noopener noreferrer"><code>docs/EVIDENCE-LABELS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: which theorem each proved row names</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=repealed">The 8,582 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-expired" aria-labelledby="guide-expired-title">
+<h3 id="guide-expired-title">References to expired provisions <span class="guide-count">109</span></h3>
+<p class="badges"><span class="badge badge-proved">Proved 109</span></p>
+<p class="card-text">A cross-reference whose target is marked expired. Provisions that end others name them, so many are deliberate.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>As for repealed targets, with the target marked expired or spent. Expired targets are proved and listed apart from repealed ones.</dd>
+<dt>When a row is worth a look</dt><dd>A continuing provision that cites an expired Part with nothing to date the reference: the Hazardous Substances and New Organisms Act 1996 s 96F(a) disapplies “Parts 11 to 15” for a substance under a group standard, and Part 11 expired in 2006.</dd>
+<dt>When it is deliberate</dt><dd>Expiry and commencement provisions name what they end or bring into force (“Sections 7 to 9 expire on the date that section 15 comes into force”), and a dated reference (“as in force on 28 June 2006”) cites the old text on purpose.</dd>
+</dl>
+<p>The two hand-checked samples read 6 rows of this category: 1 true, 5 deliberate and 0 false positives. The second reader gave the same verdict for 6 of 6.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reference</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=expired&amp;facet=Internal%20reference">Internal reference</a></td><td class="num">74</td></tr>
+<tr><td><a href="explorer.html#cat=expired&amp;facet=External%20reference">External reference</a></td><td class="num">35</td></tr>
+</tbody></table></div>
+<h4 id="classes">The words around each citation, sorted by rule</h4>
+<p><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/inactive.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/inactive.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> sorts each citation of a repealed or expired target into one of five classes by the words and headings around it. The first rule that fires decides. The classes are mechanical, a reading aid and not a finding of their own.</p>
+<div class="table-wrap"><table class="data"><caption>Citations of repealed and expired targets, by class</caption><thead><tr><th scope="col">Class</th><th scope="col">What the words show</th><th class="num" scope="col">Repealed targets</th><th class="num" scope="col">Expired targets</th></tr></thead><tbody>
+<tr><td>(a) stale operative text</td><td>live text cites the target, and no word or heading marks the citation as transitional, saved or historical</td><td class="num">1,423</td><td class="num">22</td></tr>
+<tr><td>(b) deliberate transitional, savings or commencement provision</td><td>a transitional, savings or commencement provision, a spent amending provision, enacting words, a recital or a historical table; the old law named beside the new; or a target the citing instrument itself repealed</td><td class="num">6,043</td><td class="num">52</td></tr>
+<tr><td>(c) words acknowledge the repeal or cite the earlier text</td><td>the words acknowledge the repeal, expiry or revocation, or cite the earlier text (“as it read before”, “despite the repeal of”)</td><td class="num">660</td><td class="num">31</td></tr>
+<tr><td>(d) citing site itself repealed, expired or not in force</td><td>the citing provision is itself repealed, expired or not in force</td><td class="num">384</td><td class="num">3</td></tr>
+<tr><td>(e) unclear</td><td>a live provision in the same Part, subpart or schedule has the cited label, so the words may mean that provision and only the link be stale</td><td class="num">72</td><td class="num">1</td></tr>
+<tr><td>All</td><td></td><td class="num">8,582</td><td class="num">109</td></tr>
+</tbody></table></div>
+<p>A seeded sample of 50 rows (seed 20261216), drawn away from the instruments the rules were developed on, was read by hand: the class was right for 43 of 50 (86%, Wilson 95% interval 74–93%), and for 13 of 18 rows of class (a). Class (a) is where a stale reference is most likely, and it still holds deliberate citations: read each row before drawing anything from it.</p>
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each reference and reads its target&#x27;s status</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/inactive.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/inactive.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: sorts the citations by the words around them</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/INACTIVE-REFS.md" target="_blank" rel="noopener noreferrer"><code>docs/INACTIVE-REFS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the classes, their rules and their hand-checked samples</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=expired">The 109 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-type" aria-labelledby="guide-type-title">
+<h3 id="guide-type-title">Reference type mismatches <span class="guide-count">294</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 294</span></p>
+<p class="card-text">The reference element does not fit its target: an external reference into its own instrument, or an Act citation that links to a provision rather than an Act.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>The reference element the drafter chose does not fit where its link goes: an external reference (an element for a reference to another instrument) whose target is in its own instrument, or an Act citation that links to a provision rather than to an Act.</dd>
+<dt>When a row is worth a look</dt><dd>“Part 1 of this schedule” in the Overseas Investment Act 2005, marked as a reference to another instrument; and amending instructions whose link goes to the amending instrument&#x27;s own provision rather than the one it amends (“After regulation 5, insert:” in the Education (School Attendance) Amendment Regulations 2025).</dd>
+<dt>When it is deliberate</dt><dd>By convention the reprint note “Amendment(s) incorporated in the Act(s)” links its Act citation to the provision that received the amendment. Transitional words enacted in an amendment Act name “the principal Act”, now the same Act. A citation of the Treaty of Waitangi links to the schedule that sets out its text.</dd>
+</dl>
+<p>The two hand-checked samples read 10 rows of this category: 5 true, 5 deliberate and 0 false positives. The second reader gave the same verdict for 10 of 10.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reference</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=type&amp;facet=External%20reference">External reference</a></td><td class="num">249</td></tr>
+<tr><td><a href="explorer.html#cat=type&amp;facet=Act%20citation">Act citation</a></td><td class="num">45</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: compares each reference element with its target</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EVIDENCE-LABELS.md" target="_blank" rel="noopener noreferrer"><code>docs/EVIDENCE-LABELS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the evidence label of each list</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=type">The 294 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-duplicate" aria-labelledby="guide-duplicate-title">
+<h3 id="guide-duplicate-title">Duplicate labels <span class="guide-count">1,052</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 1,052</span></p>
+<p class="card-text">Two or more provisions with one label in one numbering scope. Most are labels reused after a repeal, or Māori and English texts that carry the same numbers.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>Two or more provisions carry one label path, such as two subsections (2) of one section, in one context (the body or one schedule), one language and one numbering scope: numbering restarts inside a definition, a schedule Part, a form or a table cell, for example, so paragraph (a) of two definitions is not a duplicate. Each duplicated number is one row, with the status of each copy, and its kind says why the copies may share the label.</dd>
+<dt>When a row is worth a look</dt><dd>Two or more live copies are the kind most worth a look. The Electoral Amendment Act 2007 s 24 has two live subsections (2), because the new s 224(2) it substitutes is marked up as its own second subsection; Article 4(1) of the agreement reproduced in the Double Tax Agreements (Turks and Caicos Islands) Order 2010 has two paragraphs (m).</dd>
+<dt>When it is deliberate</dt><dd>A label reused after a repeal or expiry (a live s 57ZA of the Commerce Act 1986 beside the s 57ZA repealed in 2004), and Māori and English texts that carry the same numbers, are expected.</dd>
+</dl>
+<p>The two hand-checked samples read 8 rows of this category: 2 true, 6 deliberate and 0 false positives. The second reader gave the same verdict for 8 of 8.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Kind</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Label%20reused%20after%20a%20repeal">Label reused after a repeal</a></td><td class="num">477</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Parallel%20M%C4%81ori%20and%20English%20text">Parallel Māori and English text</a></td><td class="num">202</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Note%20marks%20%28asterisk%2C%20dagger%2C%20bullet%20or%20dash%29">Note marks (asterisk, dagger, bullet or dash)</a></td><td class="num">146</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Two%20or%20more%20live%20copies">Two or more live copies</a></td><td class="num">141</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Every%20copy%20repealed">Every copy repealed</a></td><td class="num">49</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Unlabelled%20copies">Unlabelled copies</a></td><td class="num">35</td></tr>
+<tr><td><a href="explorer.html#cat=duplicate&amp;facet=Alternative%20versions%20of%20one%20clause">Alternative versions of one clause</a></td><td class="num">2</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: groups provisions by label path, language and numbering scope</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/DESIGN.md" target="_blank" rel="noopener noreferrer"><code>docs/DESIGN.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the numbering scopes and the kinds</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=duplicate">The 1,052 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-chain" aria-labelledby="guide-chain-title">
+<h3 id="guide-chain-title">Amendment-chain findings <span class="guide-count">1,510</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 1,510</span></p>
+<p class="card-text">History notes checked against dates and the text: a note dated before the amending Act&#x27;s assent, a deletion no note records, a note with no date, and six more checks.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>Each history note on a host provision is read against dates and the text: a note dated before the amending Act&#x27;s assent or the amending instrument&#x27;s signature; a note dated after the version&#x27;s as-at date; a note with no commencement date; a deleted provision no note records; a note that records the deletion of a provision the text has in force, or does not have; a note whose identifier names another instrument; one provision&#x27;s notes out of date order.</dd>
+<dt>When a row is worth a look</dt><dd>A provision marked repealed that no history note records (the Statutes Amendment Act 1947 s 45), and a note that gives no date for the change it records (the Cook Islands Act 1915 s 349A).</dd>
+<dt>When it is deliberate</dt><dd>A note dated after the version&#x27;s as-at date is most often an editorial change that the PCO made and shows in a republished version whose as-at date stays the same. A note dated before assent is often a retrospective start, such as a tax change from the start of the tax year (Income Tax Act 2007 s YA 1).</dd>
+</dl>
+<p>The two hand-checked samples read 12 rows of this category: 4 true, 7 deliberate and 1 false positive (in the first sample; the fix it led to took that row out of the report). The second reader gave the same verdict for 12 of 12.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Check</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Deleted%20provision%20no%20note%20records">Deleted provision no note records</a></td><td class="num">543</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20dated%20after%20the%20version%27s%20as-at%20date">Note dated after the version&#x27;s as-at date</a></td><td class="num">375</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20dated%20before%20the%20amending%20Act%27s%20assent">Note dated before the amending Act&#x27;s assent</a></td><td class="num">250</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20with%20no%20commencement%20date">Note with no commencement date</a></td><td class="num">206</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%27s%20identifier%20names%20another%20instrument">Note&#x27;s identifier names another instrument</a></td><td class="num">50</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20records%20a%20deletion%3B%20the%20text%20has%20the%20provision%20in%20force">Note records a deletion; the text has the provision in force</a></td><td class="num">49</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20records%20a%20deletion%20of%20a%20provision%20the%20text%20lacks">Note records a deletion of a provision the text lacks</a></td><td class="num">25</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=One%20provision%27s%20note%20dates%20out%20of%20order">One provision&#x27;s note dates out of order</a></td><td class="num">9</td></tr>
+<tr><td><a href="explorer.html#cat=chain&amp;facet=Note%20dated%20before%20the%20amending%20instrument%20was%20signed">Note dated before the amending instrument was signed</a></td><td class="num">3</td></tr>
+</tbody></table></div>
+<p>Of the 375 notes dated after their version's as-at date, 281 record an editorial change. The <a href="amendment-chains.html">amendment chains</a> page sets out every check.</p>
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/chains.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/chains.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the nine checks of history notes</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/CHAIN-MUTATIONS.md" target="_blank" rel="noopener noreferrer"><code>docs/CHAIN-MUTATIONS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the checks run on deliberately changed copies of real files</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=chain">The 1,510 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-amendment-link" aria-labelledby="guide-amendment-link-title">
+<h3 id="guide-amendment-link-title">Amendment-link faults <span class="guide-count">62</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 62</span></p>
+<p class="card-text">A history note&#x27;s link to the amending provision lands in a different instrument from the one the note names, or nowhere.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>A history note names the amending instrument by its identifier, such as “(2019 No 4)”, and links to the amending provision. The link&#x27;s id is resolved, and the instrument that holds it is compared with the instrument the note names. A row is a link that lands in a different instrument, or in no file.</dd>
+<dt>When a row is worth a look</dt><dd>Every row read after the fixes was true: identifier typos (“(2024 No 34)” for 2023 No 34 in the Taxation Review Authorities Act 1994; “(SL 2023/289)” for SL 2022/289 in the Gas Governance (Compliance) Regulations 2008), a private Act&#x27;s identifier on a link to the public Act of the same number (Maori Purposes Act 1979), and a link to an id in no file.</dd>
+<dt>When it is deliberate</dt><dd>None was found. The first sample found two false positives, a link to the citing Act&#x27;s own section and a regulation&#x27;s Act-form number; both causes were fixed, and the list fell from 91 to 62 rows.</dd>
+</dl>
+<p>The two hand-checked samples read 8 rows of this category: 6 true, 0 deliberate and 2 false positives (in the first sample; the fixes they led to took those rows out of the report). The second reader gave the same verdict for 8 of 8.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Fault</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=amendment-link&amp;facet=The%20note%20names%20another%20instrument">The note names another instrument</a></td><td class="num">54</td></tr>
+<tr><td><a href="explorer.html#cat=amendment-link&amp;facet=Dangling">Dangling</a></td><td class="num">8</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each history link and compares it with the note</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer"><code>docs/FINDINGS-SAMPLE.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the false positives of the first sample and their fixes</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=amendment-link">The 62 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-defined-term" aria-labelledby="guide-defined-term-title">
+<h3 id="guide-defined-term-title">Defined-term link faults <span class="guide-count">63</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 63</span></p>
+<p class="card-text">A link from a defined term reaches no definition, a repealed definition, or a definition outside host text.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>A defined term&#x27;s link (a term element, as in a section&#x27;s “Defined in this Act” list) is checked against the definitions of its own instrument. A row is a link to an id that holds no definition, to a definition marked repealed, to a definition outside the instrument&#x27;s own text, or to an element of another instrument.</dd>
+<dt>When a row is worth a look</dt><dd>Every row read was true. In the Income Tax Act 2007, “unit trust” links to an id in no file from 19 places, and “Defined in this Act” lists link terms whose definitions in s YA 1 are marked repealed.</dd>
+<dt>When it is deliberate</dt><dd>None was found.</dd>
+</dl>
+<p>The two hand-checked samples read 10 rows of this category: 10 true, 0 deliberate and 0 false positives. The second reader gave the same verdict for 10 of 10.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reason</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=defined-term&amp;facet=Repealed%20definition">Repealed definition</a></td><td class="num">34</td></tr>
+<tr><td><a href="explorer.html#cat=defined-term&amp;facet=No%20definition%20with%20the%20linked%20id">No definition with the linked id</a></td><td class="num">27</td></tr>
+<tr><td><a href="explorer.html#cat=defined-term&amp;facet=Definition%20is%20in%20non-host%20text%20%28schedule-amendments%29">Definition is in non-host text (schedule-amendments)</a></td><td class="num">1</td></tr>
+<tr><td><a href="explorer.html#cat=defined-term&amp;facet=Direction%20mismatch%3A%20term%20link%20to%20an%20element%20of%20another%20instrument">Direction mismatch: term link to an element of another instrument</a></td><td class="num">1</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each defined-term link in its own instrument</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer"><code>docs/FINDINGS-SAMPLE.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the rows read by hand</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=defined-term">The 63 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-te-reo" aria-labelledby="guide-te-reo-title">
+<h3 id="guide-te-reo-title">Te reo Māori parity findings <span class="guide-count">58</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 58</span></p>
+<p class="card-text">Where an Act sets out Māori and English texts side by side, a difference in their numbering, headings, paragraph breaks or empty elements. Meaning is never compared.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>Where an Act sets out its text in Māori and in English as paired runs, the two runs&#x27; structure is compared: their label sequences, headings, paragraph breaks, empty elements and numbered structure. Meaning is never compared, and a difference in wording is invisible to this check.</dd>
+<dt>When a row is worth a look</dt><dd>The Whakatōhea Claims Settlement Act 2024 s 9 labels the paragraphs of subsections (7) and (11) differently in its two texts; the English run of the Te Aupouri Claims Settlement Act 2015 s 7 opens with an introductory sentence the Māori run does not have.</dd>
+<dt>When it is deliberate</dt><dd>Most rows are presentational: the Māori run carries its heading as a cross-heading where the English heading is the provision&#x27;s own, or an empty subsection separates the two runs.</dd>
+</dl>
+<p>The two hand-checked samples read 8 rows of this category: 2 true, 6 deliberate and 0 false positives. The second reader gave the same verdict for 8 of 8.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Category</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=te-reo&amp;facet=Headings">Headings</a></td><td class="num">35</td></tr>
+<tr><td><a href="explorer.html#cat=te-reo&amp;facet=Empty%20elements">Empty elements</a></td><td class="num">8</td></tr>
+<tr><td><a href="explorer.html#cat=te-reo&amp;facet=Numbered%20structure">Numbered structure</a></td><td class="num">6</td></tr>
+<tr><td><a href="explorer.html#cat=te-reo&amp;facet=Paragraph%20breaks">Paragraph breaks</a></td><td class="num">5</td></tr>
+<tr><td><a href="explorer.html#cat=te-reo&amp;facet=Label%20sequence">Label sequence</a></td><td class="num">4</td></tr>
+</tbody></table></div>
+<p>The <a href="te-reo.html">te reo Māori parity</a> page lists every finding by instrument.</p>
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/tereo_parity.py" target="_blank" rel="noopener noreferrer"><code>tools/tereo_parity.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: compares the two runs&#x27; labels and writes a Lean claim for each match</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/tereo.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/tereo.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: reads the labels of a run</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/NzLaw/TeReo.lean" target="_blank" rel="noopener noreferrer"><code>NzLaw/TeReo.lean</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the Lean claim that a pair&#x27;s labels match</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/verify/parallels.py" target="_blank" rel="noopener noreferrer"><code>tools/verify/parallels.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: Astra&#x27;s pairing of the runs and its other structure classes</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/DESIGN.md" target="_blank" rel="noopener noreferrer"><code>docs/DESIGN.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: what the parity check compares, and what it cannot show (item 10)</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=te-reo">The 58 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" id="guide-below-section" aria-labelledby="guide-below-section-title">
+<h3 id="guide-below-section-title">References below section level <span class="guide-count">4,618</span></h3>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 4,618</span></p>
+<p class="card-text">A reference such as “section 4(2)(b)” whose subsection or paragraph is absent from the section, or marked repealed or expired. Most are amending instructions.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>Subsections and paragraphs have no ids of their own, so a reference such as “section 14(2)(b)” links to the section. The words after the section&#x27;s label are read and looked up in that section&#x27;s labels. A row is a designation the section does not have, or one marked repealed or expired. The words never resolve the reference itself: the link does.</dd>
+<dt>When a row is worth a look</dt><dd>None of the rows read was a defect. Each is a structural fact, and most are amending instructions.</dd>
+<dt>When it is deliberate</dt><dd>Instructions that name what they repealed or revoked (“Repeal section 180D(a) and (b).”), and instructions to a provision that was later replaced, so that its labels changed.</dd>
+</dl>
+<p>The two hand-checked samples read 10 rows of this category: 0 true, 10 deliberate and 0 false positives. The second reader gave the same verdict for 10 of 10.</p>
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Outcome</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=below-section&amp;facet=Subdivision%20marked%20repealed%20or%20expired">Subdivision marked repealed or expired</a></td><td class="num">3,206</td></tr>
+<tr><td><a href="explorer.html#cat=below-section&amp;facet=Subdivision%20absent">Subdivision absent</a></td><td class="num">1,374</td></tr>
+<tr><td><a href="explorer.html#cat=below-section&amp;facet=Found%20under%20a%20subsection%20the%20words%20leave%20out">Found under a subsection the words leave out</a></td><td class="num">38</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/subdiv.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/subdiv.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: reads the designation and looks it up</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer"><code>docs/FINDINGS-SAMPLE.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the rows read by hand</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=below-section">The 4,618 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+
+<h2 id="scope">What the findings do not cover</h2>
+<p>The checks read the operative text of the in-force XML. Four things are counted apart from the findings, or not read at all, and the site says so rather than leave them out silently.</p>
+<section class="guide-entry" id="guide-unverified" aria-labelledby="guide-unverified-title">
+<h3 id="guide-unverified-title">External references the corpus cannot check <span class="guide-count">13,608</span></h3>
+<p class="not-finding">Not findings</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 13,608</span></p>
+<p class="card-text">The target id is in no in-force instrument&#x27;s XML, or the link is a web address. Most cite repealed or revoked works, which the corpus does not hold.</p>
+<dl class="guide-points">
+<dt>What is checked</dt><dd>An external reference or Act citation whose target id is in no in-force instrument&#x27;s XML, or whose link is a web address. The corpus cannot check these, so they are listed and counted, and never treated as findings.</dd>
+<dt>Why these are not findings</dt><dd>Not findings: the corpus holds no target to compare them with.</dd>
+<dt>What most of them cite</dt><dd>Most cite repealed or revoked works, which the corpus of in-force XML does not hold.</dd>
+</dl>
+
+<div class="table-wrap"><table class="data data-compact"><thead><tr><th scope="col">Reason</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="explorer.html#cat=unverified&amp;facet=Target%20id%20nowhere%20in%20the%20corpus">Target id nowhere in the corpus</a></td><td class="num">13,410</td></tr>
+<tr><td><a href="explorer.html#cat=unverified&amp;facet=Web%20address%2C%20not%20a%20legislation%20id">Web address, not a legislation id</a></td><td class="num">198</td></tr>
+</tbody></table></div>
+
+<div class="guide-sources"><div><h4>The code</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/tools/nzlaw/faults.py" target="_blank" rel="noopener noreferrer"><code>tools/nzlaw/faults.py</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: resolves each reference and gives an unverified one its reason</li></ul></div><div><h4>Written up</h4><ul><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/INACTIVE-REFS.md" target="_blank" rel="noopener noreferrer"><code>docs/INACTIVE-REFS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: how the cited instrument is named, and its status in the manifest</li></ul></div></div>
+<p class="card-links"><a href="explorer.html#cat=unverified">The 13,608 rows in the explorer</a> · <a href="#categories">All categories</a></p>
+</section>
+<section class="guide-entry" aria-labelledby="scope-unverified-title">
+<h3 id="scope-unverified-title">What the unverified references cite</h3>
+<p>13,410 cite an id in no corpus file (5,578 distinct ids), and 198 are web addresses. For 5,812 of the 13,410, the cited work can be named (by the text of an Act citation, by the Act named in the words after the link, or by a history note's link), and the PCO's manifest gives its status: repealed 4,715, revoked 1,022, in force 61, not yet in force 14. The repealed and revoked ones (5,737) are sorted into the classes above: (a) 1,429, (b) 3,070, (c) 1,237, (d) 1, (e) 0. The other 7,598 cannot be named that way, so the status of what they cite is unknown (<a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/INACTIVE-REFS.md" target="_blank" rel="noopener noreferrer"><code>docs/INACTIVE-REFS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>).</p>
+</section>
+<section class="guide-entry" id="scope-non-operative" aria-labelledby="scope-non-operative-title">
+<h3 id="scope-non-operative-title">Non-operative text</h3>
+<p>2,726 provisions in 50 instruments, and 447 references, are not the instrument's own operative text. The provisions are the end matter of conventions set out in schedules (2,696), signature blocks (27) and provisions marked as skeletons (3). The checker does not read them as host text, so no count of findings includes them. They are counted and listed on <a href="non-operative.html">their own page</a>.</p>
+</section>
+<section class="guide-entry" id="scope-arbortext" aria-labelledby="scope-arbortext-title">
+<h3 id="scope-arbortext-title">Arbortext links</h3>
+<p>Some instruments, most of them amending instruments, record their cross-references only as links of the Arbortext link manager (<code>atidlm:link</code>), with no reference element. No check reads these 40,745 links in 1,922 instruments, so none of them is a finding or in any count here. In the 1,912 instruments whose only host cross-references are such links, the 39,028 links point at a live element (30,112), at a repealed or expired one (3,875), at an id in no corpus file (5,011) or elsewhere (30: a history note, a defined term or text outside host text). Read as references under the report's rules, they would add 26 dangling references, 3,818 references to repealed provisions, 64 references to expired provisions, 1 type mismatch and 5,007 references the corpus cannot check, the last citing 2,126 distinct ids. A hand-checked sample should come before any of that is counted; what reading them would take is in <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/ARBOR-LINKS.md" target="_blank" rel="noopener noreferrer"><code>docs/ARBOR-LINKS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>.</p>
+</section>
+<section class="guide-entry" id="scope-notes" aria-labelledby="scope-notes-title">
+<h3 id="scope-notes-title">History notes outside provisions, and other limits</h3>
+<p>The amendment-chain checks read the 166,699 history notes on host provisions. The other 20,068 of the 186,767 notes, on Parts, schedules, forms and front matter, are not read.</p>
+<ul>
+<li>Meaning is never compared, in English or in Māori. A te reo Māori parity finding is about structure.</li>
+<li>The corpus is the in-force public Acts and PCO-drafted secondary legislation as published on 14 December 2026. Works that are not in force, and instruments drafted by agencies rather than the PCO, are not in it, so a reference to them cannot be checked.</li>
+<li>The links to legislation.govt.nz were made from the PCO's metadata and the published ids, not visited.</li>
+<li>Only the sampled rows were read by hand. The others are as the checks report them.</li>
+</ul>
+</section>
+
+<h2 id="sources">Code and documents</h2>
+<p>Everything the site states comes from files of the <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">lean-nz-law repository<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the checks, the Lean library, the committed results and these write-ups.</p>
+<ul class="doc-links"><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/README.md" target="_blank" rel="noopener noreferrer"><code>README.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the repository&#x27;s overview, and how to run the checks</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer"><code>docs/FINDINGS-SAMPLE.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the two hand-checked samples of 50 rows, and the fixes the first one led to</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/astra/SECOND-READER.md" target="_blank" rel="noopener noreferrer"><code>docs/astra/SECOND-READER.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the second reader&#x27;s reading of the same 100 rows</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/astra/B12-CROSSCHECK.md" target="_blank" rel="noopener noreferrer"><code>docs/astra/B12-CROSSCHECK.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: Astra&#x27;s independent cross-check of the corpus run</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/astra/EXTRACT-V3-AND-SITE-CHECK.md" target="_blank" rel="noopener noreferrer"><code>docs/astra/EXTRACT-V3-AND-SITE-CHECK.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: Astra&#x27;s check of extract version 3 and of this explorer</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EVIDENCE-LABELS.md" target="_blank" rel="noopener noreferrer"><code>docs/EVIDENCE-LABELS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: what proved and mechanical mean, row by row</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/INACTIVE-REFS.md" target="_blank" rel="noopener noreferrer"><code>docs/INACTIVE-REFS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the citations of repealed, expired and revoked targets, sorted by their words</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/ARBOR-LINKS.md" target="_blank" rel="noopener noreferrer"><code>docs/ARBOR-LINKS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the Arbortext links, where they point and what checking them would take</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EXTRACT-FORMAT.md" target="_blank" rel="noopener noreferrer"><code>docs/EXTRACT-FORMAT.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the canonical extract of the corpus, and the recount from it alone</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/CORPUS-RUNNER.md" target="_blank" rel="noopener noreferrer"><code>docs/CORPUS-RUNNER.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the incremental corpus runner, its measurements and a budget</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/CHAIN-MUTATIONS.md" target="_blank" rel="noopener noreferrer"><code>docs/CHAIN-MUTATIONS.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the amendment-chain checks run on deliberately changed copies of real files</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EXPLORER.md" target="_blank" rel="noopener noreferrer"><code>docs/EXPLORER.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: how this site is built and tested</li><li><a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/DESIGN.md" target="_blank" rel="noopener noreferrer"><code>docs/DESIGN.md</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>: the design rules and the open questions</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
+<p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+</div>
+</footer>
+</body>
+</html>

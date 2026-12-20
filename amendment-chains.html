@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Amendment chains · Structural findings in New Zealand legislation</title>
+<meta name="description" content="Amendment-chain consistency: 166,699 history notes checked against dates and the text, 1,510 findings.">
+<link rel="canonical" href="https://dj-booth.github.io/lean-nz-law/amendment-chains.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Structural findings in New Zealand legislation">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Amendment chains · Structural findings in New Zealand legislation">
+<meta property="og:description" content="Amendment-chain consistency: 166,699 history notes checked against dates and the text, 1,510 findings.">
+<meta property="og:url" content="https://dj-booth.github.io/lean-nz-law/amendment-chains.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Amendment chains · Structural findings in New Zealand legislation">
+<meta name="twitter:description" content="Amendment-chain consistency: 166,699 history notes checked against dates and the text, 1,510 findings.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="About these findings">
+<div class="wrap">
+<p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
+<p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</div>
+</div>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="site-name" href="index.html">Structural findings in New Zealand legislation</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="guide.html">How to read</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="te-reo.html"><span lang="mi">Te reo Māori</span> parity</a></li><li><a href="amendment-chains.html" aria-current="page">Amendment chains</a></li><li><a href="non-operative.html">Non-operative text</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Amendment-chain consistency</h1>
+<p class="lede">A history note records how a provision was changed: by which instrument, in what way, and from when. These checks read 166,699 history notes on host provisions against the amending instruments' assent and signature dates, the version's date and the text itself, and look for a note recording the deletion of each of 24,185 deleted host provisions.</p>
+<dl class="stats">
+<div class="stat"><dt>Rows</dt><dd class="stat-number">1,510</dd><dd class="stat-note">all mechanical; report only, not Lean claims</dd></div>
+<div class="stat"><dt>Instruments</dt><dd class="stat-number">399</dd><dd class="stat-note">with at least one row</dd></div>
+<div class="stat"><dt>History notes read</dt><dd class="stat-number">166,699</dd><dd class="stat-note">on host provisions</dd></div>
+</dl>
+<p class="callout">Descriptive structural findings, not defects: a note dated before the amending Act&#x27;s assent is usually a retrospective provision, and PCO lists the note that made a provision&#x27;s text first, then its amendments, newest first in recent versions and oldest first in older ones. Report only: not Lean claims.</p>
+<h2>The checks</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Check</th><th scope="col">What it finds</th><th class="num" scope="col">Rows</th></tr></thead><tbody>
+<tr><td><a href="#facet=Deleted%20provision%20no%20note%20records">Deleted provision no note records</a></td><td>The provision is marked deleted, and no note records its deletion</td><td class="num">543</td></tr>
+<tr><td><a href="#facet=Note%20dated%20after%20the%20version%27s%20as-at%20date">Note dated after the version&#x27;s as-at date</a></td><td>The note&#x27;s commencement date is after the version&#x27;s as-at date</td><td class="num">375</td></tr>
+<tr><td><a href="#facet=Note%20dated%20before%20the%20amending%20Act%27s%20assent">Note dated before the amending Act&#x27;s assent</a></td><td>The earliest date of the note&#x27;s events by the amending Act is before that Act&#x27;s assent</td><td class="num">250</td></tr>
+<tr><td><a href="#facet=Note%20with%20no%20commencement%20date">Note with no commencement date</a></td><td>The note has no commencement date</td><td class="num">206</td></tr>
+<tr><td><a href="#facet=Note%27s%20identifier%20names%20another%20instrument">Note&#x27;s identifier names another instrument</a></td><td>The note&#x27;s identifier names a corpus instrument that neither its link nor its text names, so no date is compared</td><td class="num">50</td></tr>
+<tr><td><a href="#facet=Note%20records%20a%20deletion%3B%20the%20text%20has%20the%20provision%20in%20force">Note records a deletion; the text has the provision in force</a></td><td>A note records the provision&#x27;s deletion, and the text has it in force</td><td class="num">49</td></tr>
+<tr><td><a href="#facet=Note%20records%20a%20deletion%20of%20a%20provision%20the%20text%20lacks">Note records a deletion of a provision the text lacks</a></td><td>A note records a deletion of a provision the text does not have</td><td class="num">25</td></tr>
+<tr><td><a href="#facet=One%20provision%27s%20note%20dates%20out%20of%20order">One provision&#x27;s note dates out of order</a></td><td>The commencement dates of the notes for one amended provision are not monotone</td><td class="num">9</td></tr>
+<tr><td><a href="#facet=Note%20dated%20before%20the%20amending%20instrument%20was%20signed">Note dated before the amending instrument was signed</a></td><td>The earliest date of the note&#x27;s events by the amending instrument is before it was signed</td><td class="num">3</td></tr>
+</tbody></table></div>
+<h2>Two examples, checked by hand</h2>
+<div class="examples">
+<article class="example" id="example-statutes-amendment-1947-45">
+<p class="example-kicker"><span>Amendment-chain findings</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>Section 45 is marked repealed, and no history note records the repeal</h3>
+<p class="example-where">Statutes Amendment Act 1947, section 45</p>
+<p>Section 45 is marked repealed, but none of the Act&#x27;s history notes records it. The notes name other provisions: subsections (2) and (4) and sections 30, 34 to 38, 44, 52 and 57.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1947/60/en/latest/#DLM246609" target="_blank" rel="noopener noreferrer">Section 45 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=chain&amp;n=707">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 23).</p>
+</article>
+<article class="example" id="example-cook-islands-349a">
+<p class="example-kicker"><span>Amendment-chain findings</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>A history note gives no date for the change it records</h3>
+<p class="example-where">Cook Islands Act 1915, section 349A</p>
+<p>The history note on section 349A, “In subsection (2)(f) the words in double square brackets have been substituted … pursuant to section 5(2) and (3) of the Criminal Justice Amendment Act 1969”, gives no date for the change.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1915/40/en/latest/#DLM183999" target="_blank" rel="noopener noreferrer">Section 349A on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1915/40/en/latest/#DLM184207" target="_blank" rel="noopener noreferrer">The history note<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=chain&amp;n=314">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 27).</p>
+</article>
+</div>
+<h2>All 1,510 rows</h2>
+<div id="explorer" class="explorer" data-category="chain">
+<form class="filters" id="filters" role="search" aria-label="Filter the rows">
+<div class="field field-search"><label for="f-q">Search</label><input id="f-q" name="q" type="search" placeholder="Title, citation, DLM id or words" autocomplete="off" spellcheck="false"></div>
+<div class="field field-wide"><label for="f-facet" id="f-facet-label">Kind</label><select id="f-facet" name="facet"></select></div>
+<div class="field"><label for="f-ev">Evidence</label><select id="f-ev" name="ev"><option value="">Proved and mechanical</option><option value="proved">Proved</option><option value="mechanical">Mechanical</option></select></div>
+<div class="field"><label for="f-type">Instrument type</label><select id="f-type" name="type"><option value="">Acts and secondary legislation</option><option value="act">Acts</option><option value="sl">Secondary legislation</option></select></div>
+<div class="field field-year"><label for="f-from">Year from</label><input id="f-from" name="from" type="number" inputmode="numeric" min="1800" max="2100" step="1"></div>
+<div class="field field-year"><label for="f-to">Year to</label><input id="f-to" name="to" type="number" inputmode="numeric" min="1800" max="2100" step="1"></div>
+<div class="field"><label for="f-site">Site</label><select id="f-site" name="site"><option value="">All sites</option><option value="live">Live provisions only</option></select></div>
+<div class="field"><label for="f-sort">Order</label><select id="f-sort" name="sort"><option value="">Report order</option><option value="title">Instrument title</option><option value="new">Newest instruments first</option><option value="old">Oldest instruments first</option></select></div>
+<div class="field field-actions"><button type="button" id="f-reset">Clear filters</button></div>
+</form>
+<div class="results-bar">
+<p id="status" class="results-status" role="status" aria-live="polite">Loading the rows…</p>
+<div class="results-actions"><label for="f-size">Rows per page</label> <select id="f-size"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select> <button type="button" id="download-view">Download this view (CSV)</button></div>
+</div>
+<div class="table-wrap">
+<table class="rows" id="rows">
+<caption class="visually-hidden">Report rows matching the filters</caption>
+<thead><tr><th scope="col">Instrument</th><th scope="col">Where</th><th scope="col">Finding</th><th scope="col">Link text or note</th><th scope="col">Target</th><th scope="col">Evidence</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<nav class="pager" id="pager" aria-label="Pages of rows"></nav>
+</div>
+<noscript><p class="notice">The explorer needs JavaScript. Every row is also in the downloads on the <a href="data.html">Data page</a>.</p></noscript>
+<h2>What these checks do not read</h2>
+<p class="small">These checks read the history notes the parser keeps on a host provision record (on_provisions). The rest (outside_provisions) are not read: the notes of Parts, subparts and schedules, of schedule paragraphs and forms, of the body element, of end-matter copies of other instruments, of the front matter (cover, long title, preamble), and of non-host text. history_notes counts every history note, as the extract does.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
+<p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+</div>
+</footer>
+<script src="data/explorer-data.js"></script>
+<script src="assets/explorer.js"></script>
+</body>
+</html>

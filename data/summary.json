@@ -1,0 +1,862 @@
+{
+ "amendment_chain_findings_by_check": {
+  "after-version": 375,
+  "assent": 250,
+  "commencement": 206,
+  "deleted-unrecorded": 543,
+  "deletion-live": 49,
+  "deletion-missing": 25,
+  "identifier-mismatch": 50,
+  "not-monotone": 9,
+  "signature": 3
+ },
+ "build": {
+  "commit": "827a8a21b702e4bde5bbe00beb32e377084390eb",
+  "report_commit": "d8a75be",
+  "report_sha256": "f77d7453c35a38decac4dedffd7ac6f359be3eefaa46e664eadd984df8c4969b"
+ },
+ "categories": [
+  {
+   "code": "dangling",
+   "denominator": {
+    "all": 414195,
+    "live_sites": 413333,
+    "of": "host cross-references checked (intref, extref, leg-title)"
+   },
+   "evidence": {
+    "mechanical": 1,
+    "proved": 341
+   },
+   "facets": {
+    "Act citation": 12,
+    "external reference": 61,
+    "internal reference": 269
+   },
+   "finding": true,
+   "instruments": 199,
+   "key": "dangling_refs",
+   "label": "Dangling references",
+   "live_sites": 341,
+   "rows": 342
+  },
+  {
+   "code": "repealed",
+   "denominator": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "evidence": {
+    "proved": 8582
+   },
+   "facets": {
+    "Act citation": 4,
+    "external reference": 6488,
+    "internal reference": 2090
+   },
+   "finding": true,
+   "instruments": 1592,
+   "key": "repealed_provision_refs",
+   "label": "References to repealed provisions",
+   "live_sites": 8198,
+   "rows": 8582
+  },
+  {
+   "code": "expired",
+   "denominator": {
+    "all": 400245,
+    "live_sites": 399386,
+    "of": "host cross-references that resolve to a target in a loaded instrument"
+   },
+   "evidence": {
+    "proved": 109
+   },
+   "facets": {
+    "external reference": 35,
+    "internal reference": 74
+   },
+   "finding": true,
+   "instruments": 36,
+   "key": "expired_provision_refs",
+   "label": "References to expired provisions",
+   "live_sites": 106,
+   "rows": 109
+  },
+  {
+   "code": "type",
+   "denominator": {
+    "all": 191893,
+    "live_sites": 191813,
+    "of": "host external references and Act citations that resolve in a loaded instrument"
+   },
+   "evidence": {
+    "mechanical": 294
+   },
+   "facets": {
+    "Act citation": 45,
+    "external reference": 249
+   },
+   "finding": true,
+   "instruments": 166,
+   "key": "type_mismatch_refs",
+   "label": "Reference type mismatches",
+   "live_sites": 294,
+   "rows": 294
+  },
+  {
+   "code": "duplicate",
+   "denominator": {
+    "all": 1142506,
+    "live_sites": null,
+    "of": "host provisions read (prov, and subprov and label-para with a label)"
+   },
+   "evidence": {
+    "mechanical": 1052
+   },
+   "facets": {
+    "all-repealed": 49,
+    "alternatives": 2,
+    "live": 141,
+    "note-mark": 146,
+    "parallel-text": 202,
+    "reused-after-repeal": 477,
+    "unlabelled": 35
+   },
+   "finding": true,
+   "instruments": 236,
+   "key": "duplicate_labels",
+   "label": "Duplicate labels",
+   "live_sites": null,
+   "rows": 1052
+  },
+  {
+   "code": "chain",
+   "denominator": {
+    "all": 166699,
+    "live_sites": null,
+    "of": "history notes on host provisions read; and 24185 deleted host provisions checked for a note recording the deletion"
+   },
+   "evidence": {
+    "mechanical": 1510
+   },
+   "facets": {
+    "after-version": 375,
+    "assent": 250,
+    "commencement": 206,
+    "deleted-unrecorded": 543,
+    "deletion-live": 49,
+    "deletion-missing": 25,
+    "identifier-mismatch": 50,
+    "not-monotone": 9,
+    "signature": 3
+   },
+   "finding": true,
+   "instruments": 399,
+   "key": "amendment_chain_findings",
+   "label": "Amendment-chain findings",
+   "live_sites": null,
+   "rows": 1510
+  },
+  {
+   "code": "amendment-link",
+   "denominator": {
+    "all": 175374,
+    "live_sites": 159184,
+    "of": "history-note amendment links checked"
+   },
+   "evidence": {
+    "mechanical": 62
+   },
+   "facets": {
+    "dangling": 8,
+    "the note names another instrument": 54
+   },
+   "finding": true,
+   "instruments": 37,
+   "key": "amendment_faults",
+   "label": "Amendment-link faults",
+   "live_sites": 57,
+   "rows": 62
+  },
+  {
+   "code": "defined-term",
+   "denominator": {
+    "all": 22915,
+    "live_sites": 22915,
+    "of": "host defined-term links (term)"
+   },
+   "evidence": {
+    "mechanical": 63
+   },
+   "facets": {
+    "absent": 27,
+    "definition is in non-host text (schedule-amendments)": 1,
+    "direction mismatch: term link to an element of another instrument": 1,
+    "repealed definition": 34
+   },
+   "finding": true,
+   "instruments": 1,
+   "key": "defined_term_faults",
+   "label": "Defined-term link faults",
+   "live_sites": 63,
+   "rows": 63
+  },
+  {
+   "code": "te-reo",
+   "denominator": {
+    "all": 115,
+    "live_sites": null,
+    "of": "Māori and English run pairs compared"
+   },
+   "evidence": {
+    "mechanical": 58
+   },
+   "facets": {
+    "empty_elements": 8,
+    "headings": 35,
+    "label sequence": 4,
+    "numbered_structure": 6,
+    "paragraph_breaks": 5
+   },
+   "finding": true,
+   "instruments": 24,
+   "key": "te_reo_parity",
+   "label": "Te reo Māori parity findings",
+   "live_sites": null,
+   "rows": 58
+  },
+  {
+   "code": "below-section",
+   "denominator": {
+    "all": 127205,
+    "live_sites": 127011,
+    "of": "designations below section level read from link text and looked up"
+   },
+   "evidence": {
+    "mechanical": 4618
+   },
+   "facets": {
+    "absent": 1374,
+    "present": 3206,
+    "under (N)": 38
+   },
+   "finding": true,
+   "instruments": 1161,
+   "key": "subdivision_refs",
+   "label": "References below section level",
+   "live_sites": 4549,
+   "rows": 4618
+  },
+  {
+   "code": "unverified",
+   "denominator": {
+    "all": 205574,
+    "live_sites": 205492,
+    "of": "host external references and Act citations (extref, leg-title)"
+   },
+   "evidence": {
+    "mechanical": 13608
+   },
+   "facets": {
+    "target id nowhere in the corpus": 13410,
+    "web address, not a legislation id": 198
+   },
+   "finding": false,
+   "instruments": 1911,
+   "key": "external_unverified_refs",
+   "label": "External references the corpus cannot check",
+   "live_sites": 13606,
+   "rows": 13608
+  }
+ ],
+ "corpus": {
+  "acts": 2992,
+  "date": "2026-12-14",
+  "deleted_provisions_checked": 24185,
+  "history_notes_read": 166699,
+  "host_cross_references": 414195,
+  "host_cross_references_live_site": 413333,
+  "ids": 1471522,
+  "instruments": 8890,
+  "named_outside_the_corpus": 24,
+  "refused": 0,
+  "secondary_legislation": 5898,
+  "works_listed": 35913,
+  "works_with_xml": 8890
+ },
+ "disclaimer": "Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.",
+ "duplicate_labels_by_kind": {
+  "all-repealed": 49,
+  "alternatives": 2,
+  "live": 141,
+  "note-mark": 146,
+  "parallel-text": 202,
+  "reused-after-repeal": 477,
+  "unlabelled": 35
+ },
+ "examples": [
+  {
+   "category": "repealed",
+   "headline": "A paragraph inserted in 2025 links to a section repealed in 2018",
+   "id": "crown-minerals-89",
+   "link": "https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770",
+   "report_row": 1968,
+   "title": "Crown Minerals Act 1991, section 89(3)(c)"
+  },
+  {
+   "category": "dangling",
+   "headline": "A reference to this Act's section 94 leads to another Act's section 94",
+   "id": "ngati-toa-152",
+   "link": "https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058",
+   "report_row": 169,
+   "title": "Ngati Toa Rangatira Claims Settlement Act 2014, section 152(5)"
+  },
+  {
+   "category": "expired",
+   "headline": "A live provision disapplies Parts 11 to 15, and Part 11 expired in 2006",
+   "id": "hsno-96f",
+   "link": "https://www.legislation.govt.nz/act/public/1996/30/en/latest/#DLM384645",
+   "report_row": 58,
+   "title": "Hazardous Substances and New Organisms Act 1996, section 96F(a)"
+  },
+  {
+   "category": "te-reo",
+   "headline": "The two texts of section 9 label the paragraphs of subsections (7) and (11) differently",
+   "id": "whakatohea-9",
+   "link": "https://www.legislation.govt.nz/act/public/2024/15/en/latest/#LMS379259",
+   "report_row": 38,
+   "title": "Whakatōhea Claims Settlement Act 2024, section 9"
+  },
+  {
+   "category": "amendment-link",
+   "headline": "A history note gives the amending Act's year as 2024; it is a 2023 Act",
+   "id": "tra-13",
+   "link": "https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477",
+   "report_row": 38,
+   "title": "Taxation Review Authorities Act 1994, section 13"
+  },
+  {
+   "category": "defined-term",
+   "headline": "The defined term “unit trust” links to an id that is in no file",
+   "id": "ita-cz13",
+   "link": "https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM1513530",
+   "report_row": 14,
+   "title": "Income Tax Act 2007, section CZ 13"
+  },
+  {
+   "category": "duplicate",
+   "headline": "Section 24 has two live subsections labelled (2)",
+   "id": "electoral-2007-24",
+   "link": "https://www.legislation.govt.nz/act/public/2007/113/en/latest/#DLM1093370",
+   "report_row": 10,
+   "title": "Electoral Amendment Act 2007, section 24"
+  },
+  {
+   "category": "type",
+   "headline": "An amending instruction links to the amending Act's own section 39",
+   "id": "social-workers-61",
+   "link": "https://www.legislation.govt.nz/act/public/2019/3/en/latest/#DLM7396657",
+   "report_row": 240,
+   "title": "Social Workers Registration Legislation Act 2019, section 61"
+  },
+  {
+   "category": "chain",
+   "headline": "Section 45 is marked repealed, and no history note records the repeal",
+   "id": "statutes-amendment-1947-45",
+   "link": "https://www.legislation.govt.nz/act/public/1947/60/en/latest/#DLM246609",
+   "report_row": 707,
+   "title": "Statutes Amendment Act 1947, section 45"
+  },
+  {
+   "category": "chain",
+   "headline": "A history note gives no date for the change it records",
+   "id": "cook-islands-349a",
+   "link": "https://www.legislation.govt.nz/act/public/1915/40/en/latest/#DLM183999",
+   "report_row": 314,
+   "title": "Cook Islands Act 1915, section 349A"
+  }
+ ],
+ "findings": 16690,
+ "header": "Structural checks of published text. Not legal advice. Not an official version.",
+ "kind": "explorer-summary",
+ "lean": {
+  "claims": {
+   "ExtRef": 191965,
+   "IntRef": 208621
+  },
+  "claims_total": 400586,
+  "cold_proof_seconds": 3730.2,
+  "failures": 0,
+  "instruments_fully_checked": 8890,
+  "largest_process_mb": 2043,
+  "modules": 17796,
+  "toolchain": "v4.23.0"
+ },
+ "non_operative": {
+  "if_read_as_host": {
+   "amendment_chain_findings_by_check": {},
+   "checks": {
+    "amendment_chain_findings": 0,
+    "dangling_refs": 0,
+    "defined_term_faults": 0,
+    "duplicate_labels": 5,
+    "expired_provision_refs": 0,
+    "external_unverified_refs": 2,
+    "repealed_instrument_refs": 0,
+    "repealed_provision_refs": 2,
+    "type_mismatch_refs": 0
+   },
+   "duplicate_labels_by_kind": {
+    "all-repealed": 0,
+    "alternatives": 0,
+    "live": 2,
+    "note-mark": 3,
+    "parallel-text": 0,
+    "reused-after-repeal": 0,
+    "unlabelled": 0
+   },
+   "history_notes_on_provisions": 96
+  },
+  "instruments": 66,
+  "instruments_with_provisions": 50,
+  "provisions": 2726,
+  "provisions_by_block": {
+   "convention-end": 2696,
+   "signature-block": 27,
+   "skeletonised": 3,
+   "struck-out": 0
+  },
+  "provisions_by_kind": {
+   "label-para": 2407,
+   "prov": 142,
+   "subprov": 177
+  },
+  "references": 447,
+  "references_by_block": {
+   "convention-end": 394,
+   "signature-block": 52,
+   "skeletonised": 0,
+   "struck-out": 1
+  },
+  "references_by_kind": {
+   "atidlm:link": 13,
+   "extref": 65,
+   "intref": 307,
+   "leg-title": 11,
+   "pageref": 51
+  }
+ },
+ "not_findings": 13608,
+ "notice": "New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.",
+ "repository": "https://github.com/dj-booth/lean-nz-law",
+ "samples_by_category": {
+  "amendment_chain_findings": {
+   "deliberate": 7,
+   "false_positive": 1,
+   "false_positive_by_sample": [
+    1,
+    0
+   ],
+   "read": 12,
+   "second_reader_rows": 12,
+   "second_reader_same_verdict": 12,
+   "true": 4
+  },
+  "amendment_faults": {
+   "deliberate": 0,
+   "false_positive": 2,
+   "false_positive_by_sample": [
+    2,
+    0
+   ],
+   "read": 8,
+   "second_reader_rows": 8,
+   "second_reader_same_verdict": 8,
+   "true": 6
+  },
+  "dangling_refs": {
+   "deliberate": 6,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 12,
+   "second_reader_rows": 12,
+   "second_reader_same_verdict": 12,
+   "true": 6
+  },
+  "defined_term_faults": {
+   "deliberate": 0,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 10,
+   "second_reader_rows": 10,
+   "second_reader_same_verdict": 10,
+   "true": 10
+  },
+  "duplicate_labels": {
+   "deliberate": 6,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 8,
+   "second_reader_rows": 8,
+   "second_reader_same_verdict": 8,
+   "true": 2
+  },
+  "expired_provision_refs": {
+   "deliberate": 5,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 6,
+   "second_reader_rows": 6,
+   "second_reader_same_verdict": 6,
+   "true": 1
+  },
+  "repealed_provision_refs": {
+   "deliberate": 6,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 10,
+   "second_reader_rows": 10,
+   "second_reader_same_verdict": 9,
+   "true": 4
+  },
+  "subdivision_refs": {
+   "deliberate": 10,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 10,
+   "second_reader_rows": 10,
+   "second_reader_same_verdict": 10,
+   "true": 0
+  },
+  "te_reo_parity": {
+   "deliberate": 6,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 8,
+   "second_reader_rows": 8,
+   "second_reader_same_verdict": 8,
+   "true": 2
+  },
+  "type_mismatch_refs": {
+   "deliberate": 5,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 10,
+   "second_reader_rows": 10,
+   "second_reader_same_verdict": 10,
+   "true": 5
+  }
+ },
+ "samples_other_types": {
+  "shared-id": {
+   "deliberate": 5,
+   "false_positive": 0,
+   "false_positive_by_sample": [
+    0,
+    0
+   ],
+   "read": 6,
+   "second_reader_rows": 6,
+   "second_reader_same_verdict": 6,
+   "true": 1
+  }
+ },
+ "schema_version": 2,
+ "scope": {
+  "arbor": {
+   "distinct_unverified_ids": 2126,
+   "host_links": 40745,
+   "if_read": {
+    "dangling_refs": 26,
+    "expired_provision_refs": 64,
+    "external_unverified_refs": 5007,
+    "repealed_provision_refs": 3818,
+    "type_mismatch_refs": 1
+   },
+   "instruments_with_host_links": 1922,
+   "instruments_with_links_only": 1912,
+   "links_in_those_instruments": 39028,
+   "places": {
+    "live": 30112,
+    "nowhere": 5011,
+    "other": 30,
+    "repealed or expired": 3875
+   }
+  },
+  "inactive": {
+   "classes": {
+    "a": "stale operative text",
+    "b": "deliberate transitional, savings or commencement provision",
+    "c": "words acknowledge the repeal or cite the earlier text",
+    "d": "citing site itself repealed, expired or not in force",
+    "e": "unclear"
+   },
+   "expired": {
+    "a": 22,
+    "b": 52,
+    "c": 31,
+    "d": 3,
+    "e": 1,
+    "total": 109
+   },
+   "manifest": {
+    "a": 1429,
+    "b": 3070,
+    "c": 1237,
+    "d": 1,
+    "e": 0,
+    "total": 5737
+   },
+   "repealed": {
+    "a": 1423,
+    "b": 6043,
+    "c": 660,
+    "d": 384,
+    "e": 72,
+    "total": 8582
+   },
+   "sample": {
+    "overall": {
+     "correct": 43,
+     "precision": 0.86,
+     "sampled": 50,
+     "wilson95": [
+      0.738,
+      0.93
+     ]
+    },
+    "seed": 20261216,
+    "stale": {
+     "correct": 13,
+     "precision": 0.722,
+     "sampled": 18,
+     "wilson95": [
+      0.491,
+      0.875
+     ]
+    }
+   }
+  },
+  "unverified": {
+   "distinct_ids_nowhere": 5578,
+   "named": 5812,
+   "named_status": {
+    "in_force": 61,
+    "not_yet_in_force": 14,
+    "repealed": 4715,
+    "revoked": 1022
+   },
+   "not_named": 7598,
+   "nowhere": 13410,
+   "rows": 13608,
+   "web_addresses": 198
+  }
+ },
+ "site_url": "https://dj-booth.github.io/lean-nz-law/",
+ "te_reo": {
+  "findings": 58,
+  "instruments": 38,
+  "lean_claims": 95,
+  "lean_modules": 35,
+  "pairs": 115,
+  "pairs_by_group": {
+   "differences in other classes only": 44,
+   "numbered-structure differences": 4,
+   "same structure": 67
+  },
+  "undetermined_instruments": 2
+ },
+ "verification": {
+  "chain_mutations": {
+   "C0": {
+    "applied": 317,
+    "caught": 317,
+    "exact": 317
+   },
+   "C1": {
+    "applied": 147,
+    "caught": 147,
+    "exact": 146
+   },
+   "C2": {
+    "applied": 40,
+    "caught": 40,
+    "exact": 40
+   },
+   "C3": {
+    "applied": 165,
+    "caught": 165,
+    "exact": 164
+   },
+   "C3=": {
+    "applied": 165,
+    "caught": 165,
+    "exact": 164
+   }
+  },
+  "crosscheck": {
+   "admit_strings": [
+    {
+     "file": "Gen/Data/Dlm142994.lean",
+     "literal": "notice to admit documents"
+    },
+    {
+     "file": "Gen/Data/Dlm142994.lean",
+     "literal": "notice to admit facts"
+    }
+   ],
+   "audit_commit": "d8a75be",
+   "claims": {
+    "ExtRef": 191965,
+    "IntRef": 208621
+   },
+   "commit": "d8a75be",
+   "controls_accepted": 6,
+   "controls_run": 6,
+   "differences": 0,
+   "files": 8890,
+   "files_with_differences": 0,
+   "forbidden_tactic_uses": 0,
+   "forgeries_rejected": 22,
+   "forgeries_run": 22,
+   "lean_modules": 17796,
+   "lean_modules_built": 17796,
+   "lean_modules_killed": 0,
+   "recompiled": false,
+   "recount_discrepancies": 0,
+   "repository_hits": 0,
+   "repository_lean_files": 10,
+   "rows": 3998342
+  },
+  "extract_v2": {
+   "control_changes_detected": 29,
+   "differences": 0,
+   "files": 8890,
+   "rows": 3998342
+  },
+  "extract_v3": {
+   "bytes_compared": 3962,
+   "equal_to_the_report": true,
+   "files": 8890,
+   "lists": {
+    "dangling_refs": 342,
+    "defined_term_faults": 63,
+    "expired_provision_refs": 109,
+    "external_unverified_refs": 13608,
+    "repealed_provision_refs": 8582,
+    "type_mismatch_refs": 294
+   },
+   "version": 3
+  },
+  "forged_claims": {
+   "controls_accepted": 6,
+   "false_claims_rejected": 22
+  },
+  "pooled_after_fixes": {
+   "correct": 97,
+   "of": 97,
+   "wilson95": [
+    0.962,
+    1.0
+   ]
+  },
+  "runner_equivalence": {
+   "all_equal": true,
+   "lean_modules": 17796,
+   "normalized_json": 8890
+  },
+  "samples": [
+   {
+    "deliberate": 27,
+    "false_positive": 3,
+    "seed": 20261218,
+    "true": 20
+   },
+   {
+    "deliberate": 29,
+    "false_positive": 0,
+    "seed": 20261219,
+    "true": 21
+   }
+  ],
+  "second_reader": {
+   "commit": "d8a75be",
+   "differences": [
+    {
+     "first": "true",
+     "row": 9,
+     "sample": 1,
+     "second": "deliberate"
+    }
+   ],
+   "differences_both_findings": true,
+   "reasons_corrected": [
+    {
+     "row": 35,
+     "sample": 2
+    }
+   ],
+   "rows": 100,
+   "same_decision": 100,
+   "same_verdict": 99,
+   "samples": [
+    {
+     "deliberate": 28,
+     "false_positive": 3,
+     "rows": 50,
+     "same_decision": 50,
+     "same_verdict": 49,
+     "sample": 1,
+     "true": 19
+    },
+    {
+     "deliberate": 29,
+     "false_positive": 0,
+     "rows": 50,
+     "same_decision": 50,
+     "same_verdict": 50,
+     "sample": 2,
+     "true": 21
+    }
+   ]
+  },
+  "subdivision_mutations": {
+   "S1": {
+    "applied": 12,
+    "caught": 12
+   },
+   "S2": {
+    "applied": 12,
+    "caught": 12
+   },
+   "S3": {
+    "applied": 12,
+    "caught": 12
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+﻿category,label,is_finding,rows,proved,mechanical,live_sites,instruments,out_of,out_of_live_sites,out_of_what
+dangling,Dangling references,yes,342,341,1,341,199,414195,413333,"host cross-references checked (intref, extref, leg-title)"
+repealed,References to repealed provisions,yes,8582,8582,0,8198,1592,400245,399386,host cross-references that resolve to a target in a loaded instrument
+expired,References to expired provisions,yes,109,109,0,106,36,400245,399386,host cross-references that resolve to a target in a loaded instrument
+type,Reference type mismatches,yes,294,0,294,294,166,191893,191813,host external references and Act citations that resolve in a loaded instrument
+duplicate,Duplicate labels,yes,1052,0,1052,,236,1142506,,"host provisions read (prov, and subprov and label-para with a label)"
+chain,Amendment-chain findings,yes,1510,0,1510,,399,166699,,history notes on host provisions read; and 24185 deleted host provisions checked for a note recording the deletion
+amendment-link,Amendment-link faults,yes,62,0,62,57,37,175374,159184,history-note amendment links checked
+defined-term,Defined-term link faults,yes,63,0,63,63,1,22915,22915,host defined-term links (term)
+te-reo,Te reo Māori parity findings,yes,58,0,58,,24,115,,Māori and English run pairs compared
+below-section,References below section level,yes,4618,0,4618,4549,1161,127205,127011,designations below section level read from link text and looked up
+unverified,External references the corpus cannot check,no,13608,0,13608,13606,1911,205574,205492,"host external references and Act citations (extref, leg-title)"

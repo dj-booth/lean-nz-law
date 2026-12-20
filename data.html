@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Data · Structural findings in New Zealand legislation</title>
+<meta name="description" content="Every row and count as CSV and JSON Lines, with the fields explained and each file&#x27;s sha256.">
+<link rel="canonical" href="https://dj-booth.github.io/lean-nz-law/data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Structural findings in New Zealand legislation">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Data · Structural findings in New Zealand legislation">
+<meta property="og:description" content="Every row and count as CSV and JSON Lines, with the fields explained and each file&#x27;s sha256.">
+<meta property="og:url" content="https://dj-booth.github.io/lean-nz-law/data.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Data · Structural findings in New Zealand legislation">
+<meta name="twitter:description" content="Every row and count as CSV and JSON Lines, with the fields explained and each file&#x27;s sha256.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="About these findings">
+<div class="wrap">
+<p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
+<p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</div>
+</div>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="site-name" href="index.html">Structural findings in New Zealand legislation</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="guide.html">How to read</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="te-reo.html"><span lang="mi">Te reo Māori</span> parity</a></li><li><a href="amendment-chains.html">Amendment chains</a></li><li><a href="non-operative.html">Non-operative text</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="data.html" aria-current="page">Data</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Data</h1>
+<p class="lede">The site's rows as CSV and JSON Lines, and every count it shows. The CSV files start with a byte-order mark so spreadsheet programs read them as UTF-8.</p>
+<h2>Downloads</h2>
+<div class="table-wrap"><table class="data data-files"><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th class="num" scope="col">Rows</th><th class="num" scope="col">Bytes</th><th scope="col">sha256</th></tr></thead><tbody>
+<tr><td><a href="data/summary.json" download>summary.json</a></td><td>Every count the site shows, with its sources</td><td class="num">11</td><td class="num">19,450</td><td><code class="hash">8a141318acd4a11583d4c71499422efdc943c601eb9fa4561f40e9286acfadbc</code></td></tr>
+<tr><td><a href="data/summary.csv" download>summary.csv</a></td><td>The counts of each category</td><td class="num">11</td><td class="num">1,611</td><td><code class="hash">f7e2727077be704c53f8cc136594f9d57fb9610d5b5abd368d9469ef3cb82bb6</code></td></tr>
+<tr><td><a href="data/findings.csv" download>findings.csv</a></td><td>Every finding row, in the ten categories</td><td class="num">16,690</td><td class="num">10,975,181</td><td><code class="hash">6599b3ae69b6632388b763815f08b79896e247abc170b28786b7b4a8ea8c418d</code></td></tr>
+<tr><td><a href="data/findings.jsonl" download>findings.jsonl</a></td><td>The same, one JSON object a line</td><td class="num">16,690</td><td class="num">16,791,542</td><td><code class="hash">1416c13d8c2c8112d3b2a47030f093901bccb1e0c426b3ddb385562f615608e7</code></td></tr>
+<tr><td><a href="data/unverified-external-refs.csv" download>unverified-external-refs.csv</a></td><td>External references the corpus cannot check (not findings)</td><td class="num">13,608</td><td class="num">7,078,206</td><td><code class="hash">68041464cf989ed1fced5a7103e7683fe63ced35ba930c673436273b5e6ba9c4</code></td></tr>
+<tr><td><a href="data/unverified-external-refs.jsonl" download>unverified-external-refs.jsonl</a></td><td>The same, one JSON object a line</td><td class="num">13,608</td><td class="num">11,875,425</td><td><code class="hash">7d10e8f9530e852a0458d0f797f8755d1945b08297e8975eb721b5b6431c0747</code></td></tr>
+<tr><td><a href="data/non-operative.csv" download>non-operative.csv</a></td><td>Non-operative provisions and references, counted apart</td><td class="num">3,173</td><td class="num">937,408</td><td><code class="hash">b79b2c652c5f8da0142bac95a9c56eb5fdc6ec114bfb487fbb707fd5b48baaaf</code></td></tr>
+<tr><td><a href="data/non-operative.jsonl" download>non-operative.jsonl</a></td><td>The same, one JSON object a line</td><td class="num">3,173</td><td class="num">1,643,419</td><td><code class="hash">3d99e31a86ac85e8a31ee2ffa461ba854556c48f52612e481f9edec596f66adc</code></td></tr>
+<tr><td><a href="data/instruments.csv" download>instruments.csv</a></td><td>The corpus instruments with their PCO metadata and row counts, and the works named outside the corpus</td><td class="num">8,914</td><td class="num">2,247,131</td><td><code class="hash">ffad55bb8d20d187fc8d83cc3662477000fcbc9a482b62111b08fcda87afcf61</code></td></tr>
+</tbody></table></div>
+<h2>Counts</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Category</th><th class="num" scope="col">Rows</th><th class="num" scope="col">Proved</th><th class="num" scope="col">Mechanical</th><th class="num" scope="col">At live sites</th><th class="num" scope="col">Instruments</th></tr></thead><tbody>
+<tr><td>Dangling references</td><td class="num">342</td><td class="num">341</td><td class="num">1</td><td class="num">341</td><td class="num">199</td></tr>
+<tr><td>References to repealed provisions</td><td class="num">8,582</td><td class="num">8,582</td><td class="num">0</td><td class="num">8,198</td><td class="num">1,592</td></tr>
+<tr><td>References to expired provisions</td><td class="num">109</td><td class="num">109</td><td class="num">0</td><td class="num">106</td><td class="num">36</td></tr>
+<tr><td>Reference type mismatches</td><td class="num">294</td><td class="num">0</td><td class="num">294</td><td class="num">294</td><td class="num">166</td></tr>
+<tr><td>Duplicate labels</td><td class="num">1,052</td><td class="num">0</td><td class="num">1,052</td><td class="num"></td><td class="num">236</td></tr>
+<tr><td>Amendment-chain findings</td><td class="num">1,510</td><td class="num">0</td><td class="num">1,510</td><td class="num"></td><td class="num">399</td></tr>
+<tr><td>Amendment-link faults</td><td class="num">62</td><td class="num">0</td><td class="num">62</td><td class="num">57</td><td class="num">37</td></tr>
+<tr><td>Defined-term link faults</td><td class="num">63</td><td class="num">0</td><td class="num">63</td><td class="num">63</td><td class="num">1</td></tr>
+<tr><td>Te reo Māori parity findings</td><td class="num">58</td><td class="num">0</td><td class="num">58</td><td class="num"></td><td class="num">24</td></tr>
+<tr><td>References below section level</td><td class="num">4,618</td><td class="num">0</td><td class="num">4,618</td><td class="num">4,549</td><td class="num">1,161</td></tr>
+<tr><td>External references the corpus cannot check</td><td class="num">13,608</td><td class="num">0</td><td class="num">13,608</td><td class="num">13,606</td><td class="num">1,911</td></tr>
+</tbody></table></div>
+<h2>Row fields</h2>
+<p>Findings and unverified references have these fields; the non-operative rows have most of them. <code>link</code> and <code>target_link</code> are pages on legislation.govt.nz made from the PCO's metadata, with the element's id as the fragment. A target link is the page alone where the corpus holds the work a history note names but none of its elements has the target id. They were not checked against the live site. <code>guide</code> is the row's category in <a href="guide.html">How to read the findings</a>, at the site's published address, and <code>checked_by</code> is a file of the <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">repository<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> on GitHub.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead><tbody>
+<tr><td><code>category</code></td><td>the category&#x27;s short code, as in the explorer&#x27;s address</td></tr>
+<tr><td><code>category_label</code></td><td>the category&#x27;s name</td></tr>
+<tr><td><code>is_finding</code></td><td>no for the external references the corpus cannot check</td></tr>
+<tr><td><code>evidence</code></td><td>proved (an entry of a fault list a Lean theorem states) or mechanical</td></tr>
+<tr><td><code>report_row</code></td><td>the row&#x27;s number in its list of the corpus report, from 0</td></tr>
+<tr><td><code>instrument_title</code></td><td>the instrument the row is in</td></tr>
+<tr><td><code>citation</code></td><td>its year and number: 1991 No 70 for an Act, 2000/210 for secondary legislation (the corpus data gives no series prefix such as SR or LI)</td></tr>
+<tr><td><code>instrument_type</code></td><td>Act or Secondary legislation</td></tr>
+<tr><td><code>year</code></td><td>the instrument&#x27;s year</td></tr>
+<tr><td><code>work_id</code></td><td>the PCO&#x27;s work id</td></tr>
+<tr><td><code>instrument_id</code></td><td>the id of the instrument&#x27;s root element</td></tr>
+<tr><td><code>site</code></td><td>where the row is, as the checker writes it</td></tr>
+<tr><td><code>site_label</code></td><td>the same as a provision path, 89(3)(c), where its shape is plain</td></tr>
+<tr><td><code>site_status</code></td><td>the status of the provision at the site</td></tr>
+<tr><td><code>anchor</code></td><td>the id of the nearest element with an id at the site</td></tr>
+<tr><td><code>link</code></td><td>the instrument&#x27;s page on legislation.govt.nz, with the anchor as the fragment</td></tr>
+<tr><td><code>text</code></td><td>the link&#x27;s words or the history note&#x27;s text, cut at 200 and 300 characters</td></tr>
+<tr><td><code>target</code></td><td>the id the link points at; for an amendment-chain row, the history note&#x27;s id</td></tr>
+<tr><td><code>target_title</code></td><td>the instrument that holds the target, if one does</td></tr>
+<tr><td><code>target_state</code></td><td>the target element&#x27;s kind and status</td></tr>
+<tr><td><code>target_link</code></td><td>the target&#x27;s page on legislation.govt.nz, with the target as the fragment; the page alone where the corpus holds the work but none of its elements has that id</td></tr>
+<tr><td><code>reason</code></td><td>the checker&#x27;s reason, where the kind does not already say it</td></tr>
+<tr><td><code>facet</code></td><td>the row&#x27;s kind within its category</td></tr>
+<tr><td><code>detail</code></td><td>particulars: the Lean theorem, the dates compared, the labels that differ</td></tr>
+<tr><td><code>guide</code></td><td>the site&#x27;s guide to the row&#x27;s category: what is checked, and when a row is deliberate</td></tr>
+<tr><td><code>checked_by</code></td><td>the repository file whose code makes the row: the Lean library for a proved row, the category&#x27;s check for a mechanical one</td></tr>
+</tbody></table></div>
+<h2>Where the counts come from</h2>
+<p>Every count on this site is checked, when the site is built, against the committed results in the repository: <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/results/corpus/report-summary.json" target="_blank" rel="noopener noreferrer"><code>results/corpus/report-summary.json</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> (the corpus report's counts), <a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/results/corpus/lean-build-summary.json" target="_blank" rel="noopener noreferrer"><code>results/corpus/lean-build-summary.json</code><span class="visually-hidden"> (GitHub, opens in a new tab)</span></a> (the Lean build) and the explorer's data in <code>results/corpus/explorer/</code>, with the reviews in <code>results/review/</code> and <code>results/astra/</code>. The build stops if any differs. <code>summary.json</code> above holds every count the pages show.</p>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
+<p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Structural findings in New Zealand legislation</title>
+<meta name="description" content="Structural checks of the published XML of 8,890 in-force New Zealand Acts and PCO-drafted secondary legislation: 16,690 findings in ten categories, 400,586 claims checked by the Lean 4.23 kernel. Not legal advice. Not an official version.">
+<link rel="canonical" href="https://dj-booth.github.io/lean-nz-law/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Structural findings in New Zealand legislation">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Structural findings in New Zealand legislation">
+<meta property="og:description" content="Structural checks of the published XML of 8,890 in-force New Zealand Acts and PCO-drafted secondary legislation: 16,690 findings in ten categories, 400,586 claims checked by the Lean 4.23 kernel. Not legal advice. Not an official version.">
+<meta property="og:url" content="https://dj-booth.github.io/lean-nz-law/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Structural findings in New Zealand legislation">
+<meta name="twitter:description" content="Structural checks of the published XML of 8,890 in-force New Zealand Acts and PCO-drafted secondary legislation: 16,690 findings in ten categories, 400,586 claims checked by the Lean 4.23 kernel. Not legal advice. Not an official version.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="banner" role="note" aria-label="About these findings">
+<div class="wrap">
+<p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
+<p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</div>
+</div>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="site-name" href="index.html">Structural findings in New Zealand legislation</a>
+<nav class="site-nav" aria-label="Sections"><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="guide.html">How to read</a></li><li><a href="explorer.html">Explorer</a></li><li><a href="te-reo.html"><span lang="mi">Te reo Māori</span> parity</a></li><li><a href="amendment-chains.html">Amendment chains</a></li><li><a href="non-operative.html">Non-operative text</a></li><li><a href="methodology.html">Methodology</a></li><li><a href="data.html">Data</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<section class="intro" aria-labelledby="page-title">
+<p class="eyebrow">Published XML as downloaded on 14 December 2026</p>
+<h1 id="page-title">Structural findings in New Zealand legislation</h1>
+<p class="lede">Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
+<div class="hero">
+<p class="hero-number">8,890</p>
+<p class="hero-label">in-force public Acts and PCO-drafted instruments: 2,992 Acts and 5,898 pieces of secondary legislation, every file read, none refused.</p>
+</div>
+<dl class="stats">
+<div class="stat"><dt>Findings</dt><dd class="stat-number">16,690</dd><dd class="stat-note">in ten categories; many are deliberate drafting</dd></div>
+<div class="stat"><dt>Lean 4.23 modules</dt><dd class="stat-number">17,796</dd><dd class="stat-note">built with 0 failures</dd></div>
+<div class="stat"><dt><code>IntRef</code> claims</dt><dd class="stat-number">208,621</dd><dd class="stat-note">one for each internal cross-reference, kernel-checked</dd></div>
+<div class="stat"><dt><code>ExtRef</code> claims</dt><dd class="stat-number">191,965</dd><dd class="stat-note">external references and Act citations whose target the corpus holds, kernel-checked</dd></div>
+<div class="stat"><dt>Kernel-checked claims in all</dt><dd class="stat-number">400,586</dd><dd class="stat-note">with no use of <code>sorry</code>, <code>admit</code> or <code>native_decide</code> as a tactic, in the modules or the repository</dd></div>
+<div class="stat"><dt>Element ids indexed</dt><dd class="stat-number">1,471,522</dd><dd class="stat-note">every PCO id in the 8,890 files, so a link to an id in no file is told apart</dd></div>
+</dl>
+</section>
+
+<section class="read-first" aria-labelledby="read-first-title">
+<h2 id="read-first-title">Read this first</h2>
+<ul>
+<li><strong>A finding is a structural fact about the published text, not a statement about the law.</strong> Each row says something checkable about the published XML: a link whose target id is in no file, a history note dated before its amending Act's assent, two live subsections with one number. Many rows are deliberate drafting: an amending provision names what it repealed. <a href="guide.html">How to read the findings</a> says, category by category, what is checked and how to tell a defect from deliberate drafting.</li>
+<li><strong>Two kinds of evidence.</strong> <span class="badge badge-proved">Proved</span> rows (9,032: dangling references, references to repealed provisions and references to expired provisions) are entries of fault lists that Lean 4.23 theorems state and the Lean kernel checks. <span class="badge badge-mechanical">Mechanical</span> rows (7,658, among them every row of the other seven categories) come from deterministic code and are not Lean claims. Each row says which it is.</li>
+<li><strong>Checked independently.</strong> Two parsers, written independently, extract 3,998,342 rows from the 8,890 files (ids, provisions, references, history notes) and differ on 0 of them. Two seeded samples of 50 rows were read by hand in the XML. The first found 3 false positives, whose causes were fixed, so they are no longer in the report; each of the other 97 rows is a true or a deliberate finding. A second reader made the same choice between a finding and a false positive for 100 of 100 rows, and gave the same verdict for 99 of 100.</li>
+<li><strong>Not findings.</strong> 13,608 external references cite an id in no in-force instrument's XML, or a web address, so the corpus cannot check them; they are counted and listed apart. Non-operative text (the end matter of conventions, signature blocks) is counted apart too, so the counts cover operative text only. <a href="guide.html#scope">What the findings do not cover</a> sets out the rest.</li>
+<li><strong>Check any row yourself.</strong> Every row links to its provision on legislation.govt.nz, to its target, to its category's guide and to the code that made it. Every row is in the <a href="data.html">downloads</a>, as CSV and JSON Lines.</li>
+</ul>
+</section>
+
+<section aria-labelledby="examples-title">
+<h2 id="examples-title">Nine examples, checked by hand</h2>
+<p class="section-lede">Each is a report row that two readers read in the published XML, and both judged a true structural finding. The links open the provision on legislation.govt.nz.</p>
+<div class="examples">
+<article class="example" id="example-crown-minerals-89">
+<p class="example-kicker"><span>References to repealed provisions</span> <span class="badge badge-proved">Proved</span></p>
+<h3>A paragraph inserted in 2025 links to a section repealed in 2018</h3>
+<p class="example-where">Crown Minerals Act 1991, section 89(3)(c)</p>
+<p>Section 89(3)(c), inserted in 2025, refers to “a notice of expiry of a permit given under section 88(2) or (3)”. Its link goes to an old section 88, Recorded documents, which was repealed in 2018. The live section 88, Notification of expiry of permit, has a different id.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770" target="_blank" rel="noopener noreferrer">Section 89(3)(c) on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246768" target="_blank" rel="noopener noreferrer">The repealed section 88 it links to<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=repealed&amp;n=1968">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 1, row 7).</p>
+</article>
+<article class="example" id="example-ngati-toa-152">
+<p class="example-kicker"><span>Dangling references</span> <span class="badge badge-proved">Proved</span></p>
+<h3>A reference to this Act&#x27;s section 94 leads to another Act&#x27;s section 94</h3>
+<p class="example-where">Ngati Toa Rangatira Claims Settlement Act 2014, section 152(5)</p>
+<p>Section 152(5) refers to “subsequent transfer under section 94”. This Act&#x27;s own section 94 is Subsequent transfer of Onehunga Bay or Te Onepoto Bay. The link, marked as a reference within the Act, goes instead to section 94 of the Reserves Act 1977, Offences on reserves.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058" target="_blank" rel="noopener noreferrer">Section 152(5) on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1977/66/en/latest/#DLM444971" target="_blank" rel="noopener noreferrer">The Reserves Act 1977 section it links to<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=dangling&amp;n=169">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 4).</p>
+</article>
+<article class="example" id="example-hsno-96f">
+<p class="example-kicker"><span>References to expired provisions</span> <span class="badge badge-proved">Proved</span></p>
+<h3>A live provision disapplies Parts 11 to 15, and Part 11 expired in 2006</h3>
+<p class="example-where">Hazardous Substances and New Organisms Act 1996, section 96F(a)</p>
+<p>Section 96F(a) disapplies “Parts 11 to 15” for a substance covered by a group standard. Part 11, the transitional provisions, expired on 2 July 2006 under section 152(1)(b), and nothing in the words dates the reference.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1996/30/en/latest/#DLM384645" target="_blank" rel="noopener noreferrer">Section 96F(a) on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1996/30/en/latest/#DLM385162" target="_blank" rel="noopener noreferrer">Part 11, marked expired<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=expired&amp;n=58">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 14).</p>
+</article>
+<article class="example" id="example-whakatohea-9">
+<p class="example-kicker"><span>Te reo Māori parity findings</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>The two texts of section 9 label the paragraphs of subsections (7) and (11) differently</h3>
+<p class="example-where">Whakatōhea Claims Settlement Act 2024, section 9</p>
+<p>In section 9, subsection (7) has paragraphs (a) to (d) in the Māori text, and paragraph (a), with subparagraphs (i) to (iii), and paragraph (b) in the English text. Subsection (11) has paragraphs (a) to (c) in the Māori text and (a) and (b) in the English. The other subsections carry the same labels in both texts; the English subsection (5) is tagged as Māori text (xml:lang mi-NZ), though its words are English. Labels and structure are compared, never meaning.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2024/15/en/latest/#LMS379259" target="_blank" rel="noopener noreferrer">Section 9 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=te-reo&amp;n=38">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 35).</p>
+</article>
+<article class="example" id="example-tra-13">
+<p class="example-kicker"><span>Amendment-link faults</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>A history note gives the amending Act&#x27;s year as 2024; it is a 2023 Act</h3>
+<p class="example-where">Taxation Review Authorities Act 1994, section 13</p>
+<p>A history note on section 13 cites the Charities Amendment Act 2023 as “(2024 No 34)”. That Act is 2023 No 34. The note&#x27;s link goes to section 35 of the 2023 Act, so the note&#x27;s identifier and its link name different instruments.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477" target="_blank" rel="noopener noreferrer">Section 13 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2023/34/en/latest/#LMS757517" target="_blank" rel="noopener noreferrer">The 2023 Act&#x27;s section 35 the note links to<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=amendment-link&amp;n=38">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 28).</p>
+</article>
+<article class="example" id="example-ita-cz13">
+<p class="example-kicker"><span>Defined-term link faults</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>The defined term “unit trust” links to an id that is in no file</h3>
+<p class="example-where">Income Tax Act 2007, section CZ 13</p>
+<p>In section CZ 13 the defined term “unit trust” links to DLM1522892, an id that is in no file of the corpus. The definition in section YA 1 carries other ids. 19 “unit trust” links in the Act go to the same missing id.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM1513530" target="_blank" rel="noopener noreferrer">Section CZ 13 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=defined-term&amp;n=14">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 36).</p>
+</article>
+<article class="example" id="example-electoral-2007-24">
+<p class="example-kicker"><span>Duplicate labels</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>Section 24 has two live subsections labelled (2)</h3>
+<p class="example-where">Electoral Amendment Act 2007, section 24</p>
+<p>Section 24(3) substitutes a new section 224(2). In the XML that new subsection is marked up as a second subsection (2) of section 24 itself, outside the amendment block that holds its paragraphs (a) to (d). So section 24 has two live subsections labelled (2).</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2007/113/en/latest/#DLM1093370" target="_blank" rel="noopener noreferrer">Section 24 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=duplicate&amp;n=10">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 15).</p>
+</article>
+<article class="example" id="example-social-workers-61">
+<p class="example-kicker"><span>Reference type mismatches</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>An amending instruction links to the amending Act&#x27;s own section 39</h3>
+<p class="example-where">Social Workers Registration Legislation Act 2019, section 61</p>
+<p>Section 61 says “In section 39(1), after social work, insert …”. The link on “section 39(1)” is marked as a reference to another Act, but it goes to section 39 of this amending Act, not section 39 of the Act it amends.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2019/3/en/latest/#DLM7396657" target="_blank" rel="noopener noreferrer">Section 61 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a class="ext" href="https://www.legislation.govt.nz/act/public/2019/3/en/latest/#LMS89910" target="_blank" rel="noopener noreferrer">The amending Act&#x27;s own section 39<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=type&amp;n=240">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 42).</p>
+</article>
+<article class="example" id="example-statutes-amendment-1947-45">
+<p class="example-kicker"><span>Amendment-chain findings</span> <span class="badge badge-mechanical">Mechanical</span></p>
+<h3>Section 45 is marked repealed, and no history note records the repeal</h3>
+<p class="example-where">Statutes Amendment Act 1947, section 45</p>
+<p>Section 45 is marked repealed, but none of the Act&#x27;s history notes records it. The notes name other provisions: subsections (2) and (4) and sections 30, 34 to 38, 44, 52 and 57.</p>
+<ul class="example-links"><li><a class="ext" href="https://www.legislation.govt.nz/act/public/1947/60/en/latest/#DLM246609" target="_blank" rel="noopener noreferrer">Section 45 on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a></li><li><a href="explorer.html#cat=chain&amp;n=707">The row in the explorer</a></li></ul>
+<p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 23).</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="findings-title">
+<h2 id="findings-title">Findings by category</h2>
+<p class="section-lede">16,690 rows in ten categories, counted exactly from the corpus report. Each row is a structural fact about the published text, and many are deliberate drafting. <span class="badge badge-proved">Proved</span> rows are entries of fault lists that Lean theorems state and the kernel checks. <span class="badge badge-mechanical">Mechanical</span> rows come from deterministic code and are not Lean claims.</p>
+<div class="cards">
+<article class="card" id="category-dangling">
+<h3><a href="explorer.html#cat=dangling">Dangling references</a></h3>
+<p class="count">342</p>
+<p class="badges"><span class="badge badge-proved">Proved 341</span> <span class="badge badge-mechanical">Mechanical 1</span></p>
+<p class="card-text">A cross-reference whose link reaches no provision it could cite: an id in no file, quoted or amending text, a table or explanatory note, or, for an internal reference, another instrument.</p>
+<p class="card-links"><a href="guide.html#guide-dangling">How to read this category</a> · <a href="explorer.html#cat=dangling">The rows</a></p>
+<p class="card-meta">341 at live sites · in 199 instruments · out of 414,195 host cross-references checked (intref, extref, leg-title)</p>
+</article>
+<article class="card" id="category-repealed">
+<h3><a href="explorer.html#cat=repealed">References to repealed provisions</a></h3>
+<p class="count">8,582</p>
+<p class="badges"><span class="badge badge-proved">Proved 8,582</span></p>
+<p class="card-text">A cross-reference whose target provision is marked repealed. Many are deliberate: amending provisions name what they repealed, and transitional provisions keep old references.</p>
+<p class="card-links"><a href="guide.html#guide-repealed">How to read this category</a> · <a href="explorer.html#cat=repealed">The rows</a></p>
+<p class="card-meta">8,198 at live sites · in 1,592 instruments · out of 400,245 host cross-references that resolve to a target in a loaded instrument</p>
+</article>
+<article class="card" id="category-expired">
+<h3><a href="explorer.html#cat=expired">References to expired provisions</a></h3>
+<p class="count">109</p>
+<p class="badges"><span class="badge badge-proved">Proved 109</span></p>
+<p class="card-text">A cross-reference whose target is marked expired. Provisions that end others name them, so many are deliberate.</p>
+<p class="card-links"><a href="guide.html#guide-expired">How to read this category</a> · <a href="explorer.html#cat=expired">The rows</a></p>
+<p class="card-meta">106 at live sites · in 36 instruments · out of 400,245 host cross-references that resolve to a target in a loaded instrument</p>
+</article>
+<article class="card" id="category-type">
+<h3><a href="explorer.html#cat=type">Reference type mismatches</a></h3>
+<p class="count">294</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 294</span></p>
+<p class="card-text">The reference element does not fit its target: an external reference into its own instrument, or an Act citation that links to a provision rather than an Act.</p>
+<p class="card-links"><a href="guide.html#guide-type">How to read this category</a> · <a href="explorer.html#cat=type">The rows</a></p>
+<p class="card-meta">294 at live sites · in 166 instruments · out of 191,893 host external references and Act citations that resolve in a loaded instrument</p>
+</article>
+<article class="card" id="category-duplicate">
+<h3><a href="explorer.html#cat=duplicate">Duplicate labels</a></h3>
+<p class="count">1,052</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 1,052</span></p>
+<p class="card-text">Two or more provisions with one label in one numbering scope. Most are labels reused after a repeal, or Māori and English texts that carry the same numbers.</p>
+<p class="card-extra">141 with two or more live copies</p>
+<p class="card-links"><a href="guide.html#guide-duplicate">How to read this category</a> · <a href="explorer.html#cat=duplicate">The rows</a></p>
+<p class="card-meta">in 236 instruments · out of 1,142,506 host provisions read (prov, and subprov and label-para with a label)</p>
+</article>
+<article class="card" id="category-chain">
+<h3><a href="explorer.html#cat=chain">Amendment-chain findings</a></h3>
+<p class="count">1,510</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 1,510</span></p>
+<p class="card-text">History notes checked against dates and the text: a note dated before the amending Act&#x27;s assent, a deletion no note records, a note with no date, and six more checks.</p>
+<p class="card-links"><a href="guide.html#guide-chain">How to read this category</a> · <a href="explorer.html#cat=chain">The rows</a></p>
+<p class="card-meta">in 399 instruments · out of 166,699 history notes on host provisions read; and 24185 deleted host provisions checked for a note recording the deletion</p>
+</article>
+<article class="card" id="category-amendment-link">
+<h3><a href="explorer.html#cat=amendment-link">Amendment-link faults</a></h3>
+<p class="count">62</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 62</span></p>
+<p class="card-text">A history note&#x27;s link to the amending provision lands in a different instrument from the one the note names, or nowhere.</p>
+<p class="card-links"><a href="guide.html#guide-amendment-link">How to read this category</a> · <a href="explorer.html#cat=amendment-link">The rows</a></p>
+<p class="card-meta">57 at live sites · in 37 instruments · out of 175,374 history-note amendment links checked</p>
+</article>
+<article class="card" id="category-defined-term">
+<h3><a href="explorer.html#cat=defined-term">Defined-term link faults</a></h3>
+<p class="count">63</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 63</span></p>
+<p class="card-text">A link from a defined term reaches no definition, a repealed definition, or a definition outside host text.</p>
+<p class="card-links"><a href="guide.html#guide-defined-term">How to read this category</a> · <a href="explorer.html#cat=defined-term">The rows</a></p>
+<p class="card-meta">63 at live sites · in 1 instrument · out of 22,915 host defined-term links (term)</p>
+</article>
+<article class="card" id="category-te-reo">
+<h3><a href="explorer.html#cat=te-reo">Te reo Māori parity findings</a></h3>
+<p class="count">58</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 58</span></p>
+<p class="card-text">Where an Act sets out Māori and English texts side by side, a difference in their numbering, headings, paragraph breaks or empty elements. Meaning is never compared.</p>
+<p class="card-links"><a href="guide.html#guide-te-reo">How to read this category</a> · <a href="explorer.html#cat=te-reo">The rows</a></p>
+<p class="card-meta">in 24 instruments · out of 115 Māori and English run pairs compared</p>
+</article>
+<article class="card" id="category-below-section">
+<h3><a href="explorer.html#cat=below-section">References below section level</a></h3>
+<p class="count">4,618</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 4,618</span></p>
+<p class="card-text">A reference such as “section 4(2)(b)” whose subsection or paragraph is absent from the section, or marked repealed or expired. Most are amending instructions.</p>
+<p class="card-links"><a href="guide.html#guide-below-section">How to read this category</a> · <a href="explorer.html#cat=below-section">The rows</a></p>
+<p class="card-meta">4,549 at live sites · in 1,161 instruments · out of 127,205 designations below section level read from link text and looked up</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="unverified-title">
+<h2 id="unverified-title">Counted, but not findings</h2>
+<div class="cards cards-one">
+<article class="card card-muted" id="category-unverified">
+<h3><a href="explorer.html#cat=unverified">External references the corpus cannot check</a></h3>
+<p class="not-finding">Not findings</p><p class="count">13,608</p>
+<p class="badges"><span class="badge badge-mechanical">Mechanical 13,608</span></p>
+<p class="card-text">The target id is in no in-force instrument&#x27;s XML, or the link is a web address. Most cite repealed or revoked works, which the corpus does not hold.</p>
+<p class="card-links"><a href="guide.html#guide-unverified">How to read this category</a> · <a href="explorer.html#cat=unverified">The rows</a></p>
+<p class="card-meta">13,606 at live sites · in 1,911 instruments · out of 205,574 host external references and Act citations (extref, leg-title)</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="nonop-title">
+<h2 id="nonop-title">Non-operative text, counted apart</h2>
+<p class="section-lede">3,173 rows of non-operative text are counted on their own, and the counts above leave them out: 2,726 provisions in 50 instruments and 447 references, 66 instruments in all. They are the end matter of conventions set out in schedules, signature blocks, provisions marked as skeletons and words an amendment struck out. <a href="non-operative.html">Non-operative text</a> has its own page.</p>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
+<p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+<p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>827a8a21b702e4bde5bbe00beb32e377084390eb</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+</div>
+</footer>
+</body>
+</html>
