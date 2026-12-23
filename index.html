@@ -18,13 +18,16 @@
 <meta name="twitter:description" content="Structural checks of the published XML of 8,890 in-force New Zealand Acts and PCO-drafted secondary legislation: 16,690 findings in ten categories, 400,586 claims checked by the Lean 4.23 kernel. Not legal advice. Not an official version.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="banner" role="note" aria-label="About these findings">
 <div class="wrap">
 <p class="banner-lead">Structural checks of published text. Not legal advice. Not an official version.</p>
+<details class="banner-more">
+<summary>Scope and copyright</summary>
 <p class="banner-scope">The checks read the Parliamentary Counsel Office&#x27;s published XML of 8,890 in-force New Zealand instruments (2,992 public Acts and 5,898 pieces of PCO-drafted secondary legislation), as downloaded from legislation.govt.nz on 14 December 2026. A finding is a fact about that text and its markup, often deliberate drafting, and never a statement of what the law means.</p>
 <p class="banner-notice">New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
+</details>
 </div>
 </div>
 <header class="masthead">
@@ -34,10 +37,85 @@
 </div>
 </header>
 <main id="main" class="wrap">
-<section class="intro" aria-labelledby="page-title">
+<section class="landing" aria-labelledby="page-title">
+<h1 id="page-title">New Zealand&#x27;s entire statute book, checked like software.</h1>
+<p class="landing-sub">All 8,890 in-force NZ Acts and regulations compiled into Lean 4—so anyone can search broken cross-references, repealed citations, copy-paste errors, and <span lang="mi">te reo Māori</span> structural mismatches in seconds.</p>
+<p class="actions"><a class="button button-main" href="explorer.html">Search any Act in the Explorer <span aria-hidden="true">→</span></a> <a class="button" href="guide.html">How to read the findings</a> <a class="button" href="data.html">Download CSV &amp; JSONL</a></p>
+<nav class="jump" aria-label="Jump to a filtered view of the explorer"><span class="jump-label" aria-hidden="true">Jump to</span><ul class="pills"><li><a class="pill" href="explorer.html#cat=dangling">Dangling links (342)</a></li><li><a class="pill" href="explorer.html#q=Income%20Tax%20Act%202007">Income Tax Act 2007</a></li><li><a class="pill" href="explorer.html#q=Land%20Transport%20Act%201998">Land Transport Act 1998</a></li><li><a class="pill" href="explorer.html#q=Crown%20Minerals%20Act%201991">Crown Minerals Act 1991</a></li><li><a class="pill" href="explorer.html#cat=te-reo"><span lang="mi">Te reo Māori</span> parity (58)</a></li></ul></nav>
+<p class="trust"><span>Structural checks of published PCO XML (legislation.govt.nz)</span> · <span>Not legal advice</span> · <span>Not an official version</span> · <span>8,890 instruments</span> · <span>400,586 Lean-checked references</span></p>
+</section>
+
+<section class="uses-section" aria-labelledby="uses-title">
+<h2 id="uses-title">What you can do with this right now</h2>
+<div class="uses">
+<article class="use">
+<p class="use-who">Lawyers &amp; legal researchers</p>
+<h3>Check any Act before you rely on it</h3>
+<p>Search an Act to catch links pointing to repealed sections or the wrong statute.</p>
+<p class="use-links"><a href="explorer.html">Search by Act <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">PCO drafters &amp; clerks</p>
+<h3>Grab a ready-made QA punch-list</h3>
+<p>Filter copy-paste XML links, wrong Act numbers in history notes, and broken defined-term links, or <a href="data.html">export CSV/JSONL</a>.</p>
+<p class="use-links"><a href="explorer.html#cat=dangling">View dangling &amp; link faults <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">MPs, select committees &amp; policy teams</p>
+<h3>Audit post-repeal cleanup &amp; bilingual parity</h3>
+<p>See where live laws still cite repealed sections, or inspect <span lang="mi">te reo Māori</span> / English structural alignment.</p>
+<p class="use-links"><a href="explorer.html#cat=repealed">View repealed citations <span aria-hidden="true">→</span></a> <a href="te-reo.html"><span lang="mi">Māori</span> parity <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">Developers &amp; legal-tech builders</p>
+<h3>Build on machine-checked NZ law</h3>
+<p>Fork the open-source Lean 4 proofs and structured extract, or re-run the checks on future PCO releases.</p>
+<p class="use-links"><a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">View GitHub repo<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a></p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="bugs-title">
+<h2 id="bugs-title">Real bugs caught in live NZ law</h2>
+<p class="section-lede">Each is a row of the report, read by hand in the published XML. They are about the text and its links, not what the law means.</p>
+<ul class="bugs">
+<li class="bug">
+<p class="bug-badge"><span class="badge badge-proved">Lean-proved · Dangling</span></p>
+<h3>2026 Order links to Wellington Sludge</h3>
+<p>In the <cite>Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026</cite> cl&nbsp;4, “Schedule 1” links to Schedule 1 of the <cite>Wellington Sludge Minimisation Facility Levy Order 2023</cite>.</p>
+<p class="bug-links"><a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/52/en/latest/#LMS1572989" target="_blank" rel="noopener noreferrer">Verify on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> <a href="explorer.html#cat=dangling&amp;n=271">See the row<span class="visually-hidden"> in the explorer: 2026 Order links to Wellington Sludge</span></a></p>
+</li>
+<li class="bug">
+<p class="bug-badge"><span class="badge badge-proved">Lean-proved · Repealed</span></p>
+<h3>2025 amendment links to a section repealed in 2018</h3>
+<p><cite>Crown Minerals Act 1991</cite> s&nbsp;89(3)(c) links to the old s&nbsp;88 (<cite>Recorded documents</cite>), not the live s&nbsp;88 (<cite>Notification of expiry of permit</cite>).</p>
+<p class="bug-links"><a class="ext" href="https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770" target="_blank" rel="noopener noreferrer">Verify on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> <a href="explorer.html#cat=repealed&amp;n=1968">See the row<span class="visually-hidden"> in the explorer: 2025 amendment links to a section repealed in 2018</span></a></p>
+</li>
+<li class="bug">
+<p class="bug-badge"><span class="badge badge-proved">Lean-proved · Repealed</span></p>
+<h3>Live law still cites a section repealed in January 2026</h3>
+<p><cite>Land Transport Act 1998</cite> s&nbsp;175A(1) requires a review of the targets in s&nbsp;175, repealed on 1 January 2026. The review was due by 30 June 2024, so one of our two readers calls this link deliberate.</p>
+<p class="bug-links"><a class="ext" href="https://www.legislation.govt.nz/act/public/1998/110/en/latest/#LMS649421" target="_blank" rel="noopener noreferrer">Verify on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> <a href="explorer.html#cat=repealed&amp;n=4385">See the row<span class="visually-hidden"> in the explorer: Live law still cites a section repealed in January 2026</span></a></p>
+</li>
+<li class="bug">
+<p class="bug-badge"><span class="badge badge-proved">Lean-proved · Dangling</span></p>
+<h3>Treaty settlement Act links to Reserves Act offences</h3>
+<p>In <cite>Ngati Toa Rangatira Claims Settlement Act 2014</cite> s&nbsp;152(5), “section 94” links to s&nbsp;94 of the <cite>Reserves Act 1977</cite> (<cite>Offences on reserves</cite>), not its own s&nbsp;94.</p>
+<p class="bug-links"><a class="ext" href="https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058" target="_blank" rel="noopener noreferrer">Verify on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> <a href="explorer.html#cat=dangling&amp;n=169">See the row<span class="visually-hidden"> in the explorer: Treaty settlement Act links to Reserves Act offences</span></a></p>
+</li>
+<li class="bug">
+<p class="bug-badge"><span class="badge badge-mechanical">Mechanical · Defined term</span></p>
+<h3>All 63 broken defined-term links are in one Act</h3>
+<p>In the <cite>Income Tax Act 2007</cite>, 34 links go to definitions marked repealed (as in s&nbsp;MZ 3’s “Defined in this Act” list) and 27 to an id in no file.</p>
+<p class="bug-links"><a class="ext" href="https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM2582849" target="_blank" rel="noopener noreferrer">Verify on legislation.govt.nz<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> <a href="explorer.html#cat=defined-term&amp;n=49">See the row<span class="visually-hidden"> in the explorer: All 63 broken defined-term links are in one Act</span></a></p>
+</li>
+</ul>
+</section>
+
+<section class="intro" aria-labelledby="numbers-title">
+<h2 id="numbers-title">The numbers</h2>
 <p class="eyebrow">Published XML as downloaded on 14 December 2026</p>
-<h1 id="page-title">Structural findings in New Zealand legislation</h1>
-<p class="lede">Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
+<p>Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
 <div class="hero">
 <p class="hero-number">8,890</p>
 <p class="hero-label">in-force public Acts and PCO-drafted instruments: 2,992 Acts and 5,898 pieces of secondary legislation, every file read, none refused.</p>
@@ -50,30 +128,6 @@
 <div class="stat"><dt>Kernel-checked claims in all</dt><dd class="stat-number">400,586</dd><dd class="stat-note">with no use of <code>sorry</code>, <code>admit</code> or <code>native_decide</code> as a tactic, in the modules or the repository</dd></div>
 <div class="stat"><dt>Element ids indexed</dt><dd class="stat-number">1,471,522</dd><dd class="stat-note">every PCO id in the 8,890 files, so a link to an id in no file is told apart</dd></div>
 </dl>
-</section>
-
-<section class="brief" aria-labelledby="brief-title">
-<h2 id="brief-title">About this project</h2>
-<h3>What this is</h3>
-<p>This project treats New Zealand's whole in-force statute book, 8,890 public Acts and PCO-drafted secondary legislation instruments from legislation.govt.nz, like a software codebase. It compiles 400,586 cross-references into Lean 4, so that a formal proof checker, together with deterministic XML checks and te reo Māori parity checks, can find broken links, citations of repealed or expired provisions, copy-paste slips in the markup, wrong Act numbers in history notes, and structural mismatches between the Māori and English texts of bilingual legislation. These are structural checks of published text, not legal advice, and not an official version.</p>
-<h3>What we found so far</h3>
-<p class="section-lede">Each example below is a row that two readers read by hand in the published XML and judged a true structural finding (<a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer">the hand-checked samples<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>). Each link opens the provision on legislation.govt.nz.</p>
-<ul>
-<li><strong>Copy-paste links to the wrong Act or Order.</strong> In the <a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2026/52/en/latest/#LMS1572989" target="_blank" rel="noopener noreferrer"><cite>Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026</cite>, clause 4<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>, "Schedule 1" links to Schedule 1 of the <cite>Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023</cite>. In the <a class="ext" href="https://www.legislation.govt.nz/act/public/2014/17/en/latest/#DLM5954058" target="_blank" rel="noopener noreferrer"><cite>Ngati Toa Rangatira Claims Settlement Act 2014</cite>, section 152(5)<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>, "section 94" links to section 94 of the <cite>Reserves Act 1977</cite> (<cite>Offences on reserves</cite>), not to this Act's own section 94.</li>
-<li><strong>A 2025 amendment pointing to a section repealed in 2018.</strong> <a class="ext" href="https://www.legislation.govt.nz/act/public/1991/70/en/latest/#DLM246770" target="_blank" rel="noopener noreferrer"><cite>Crown Minerals Act 1991</cite>, section 89(3)(c)<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>, inserted in 2025, links to the old section 88 (<cite>Recorded documents</cite>), repealed in 2018, instead of the live section 88 (<cite>Notification of expiry of permit</cite>).</li>
-<li><strong>Live laws citing recently repealed sections.</strong> <a class="ext" href="https://www.legislation.govt.nz/act/public/1998/110/en/latest/#LMS649421" target="_blank" rel="noopener noreferrer"><cite>Land Transport Act 1998</cite>, section 175A(1)<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> requires a review of the targets set out in section 175, which was repealed on 1 January 2026. The <a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2023/279/en/latest/#LMS896238" target="_blank" rel="noopener noreferrer"><cite>Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023</cite>, clause 4(1)<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.</li>
-<li><strong>Self-linking amendment instructions.</strong> In the <a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2025/303/en/latest/#LMS1554099" target="_blank" rel="noopener noreferrer"><cite>Education (School Attendance) Amendment Regulations 2025</cite>, regulation 6<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>, the instruction "After regulation 5, insert:" links to regulation 5 of the amending regulations themselves, not to the principal regulations.</li>
-<li><strong>Defined-term links in the <cite>Income Tax Act 2007</cite>.</strong> All 63 defined-term link faults in the statute book are in the <cite>Income Tax Act 2007</cite>, where live "Defined in this Act" lists still link to definitions marked as repealed in YA 1 (<a class="ext" href="https://www.legislation.govt.nz/act/public/2007/97/en/latest/#DLM2582849" target="_blank" rel="noopener noreferrer">for example, MZ 3<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>).</li>
-<li><strong>Wrong Act numbers in history notes.</strong> A history note on the <a class="ext" href="https://www.legislation.govt.nz/act/public/1991/142/en/latest/#DLM256577" target="_blank" rel="noopener noreferrer"><cite>Child Support Act 1991</cite>, section 165<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> cites the <cite>Income Tax Act 2007</cite> as "(2007 No 35)" instead of "(2007 No 97)". A note on the <a class="ext" href="https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477" target="_blank" rel="noopener noreferrer"><cite>Taxation Review Authorities Act 1994</cite>, section 13<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> cites the <cite>Charities Amendment Act 2023</cite> as "(2024 No 34)"; it is 2023 No 34.</li>
-<li><strong>Te reo Māori structural parity: 58 findings in 24 instruments.</strong> For example, the English text of <a class="ext" href="https://www.legislation.govt.nz/act/public/2015/77/en/latest/#DLM6576313" target="_blank" rel="noopener noreferrer"><cite>Te Aupouri Claims Settlement Act 2015</cite>, section 7<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> opens with an unlabelled sentence that has no counterpart in the Māori text.</li>
-</ul>
-<h3>What you can do with it</h3>
-<ul>
-<li><strong>Lawyers and researchers:</strong> search any Act in the <a href="explorer.html">explorer</a>, filter by category, and follow each row to legislation.govt.nz, to check a reference before relying on it.</li>
-<li><strong>PCO drafters and parliamentary clerks:</strong> download the <a href="data.html">CSV and JSON Lines exports</a> and use them as a punch-list for copy-paste links in the XML, wrong Act numbers in history notes and defined-term links.</li>
-<li><strong>MPs, select committees and policy teams:</strong> look for consequential changes that were missed after a major repeal, and see where the Māori and English texts of bilingual legislation are structured differently.</li>
-<li><strong>Developers and legal-tech builders:</strong> fork the <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">repository<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>, run the Lean 4 proofs and the checks again on later snapshots of the PCO XML, or build on the structured extract (<a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EXTRACT-FORMAT.md" target="_blank" rel="noopener noreferrer">docs/EXTRACT-FORMAT.md<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>).</li>
-</ul>
 </section>
 
 <section class="read-first" aria-labelledby="read-first-title">
@@ -164,6 +218,20 @@
 <p class="example-check">Checked by hand by two readers in the findings samples (sample 2, row 23).</p>
 </article>
 </div>
+</section>
+
+<section class="brief" aria-labelledby="brief-title">
+<h2 id="brief-title">About this project</h2>
+<p>This project treats New Zealand's whole in-force statute book, 8,890 public Acts and PCO-drafted secondary legislation instruments from legislation.govt.nz, like a software codebase. It compiles 400,586 cross-references into Lean 4, so that a formal proof checker, together with deterministic XML checks and te reo Māori parity checks, can find broken links, citations of repealed or expired provisions, copy-paste slips in the markup, wrong Act numbers in history notes, and structural mismatches between the Māori and English texts of bilingual legislation. These are structural checks of published text, not legal advice, and not an official version.</p>
+<h3>More of what the checks found</h3>
+<p class="section-lede">Each is a row that two readers read by hand in the published XML and judged a true structural finding (<a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/FINDINGS-SAMPLE.md" target="_blank" rel="noopener noreferrer">the hand-checked samples<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>). Each link opens the provision on legislation.govt.nz.</p>
+<ul>
+<li><strong>A live definition citing a repealed section.</strong> The <a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2023/279/en/latest/#LMS896238" target="_blank" rel="noopener noreferrer"><cite>Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023</cite>, clause 4(1)<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.</li>
+<li><strong>Self-linking amendment instructions.</strong> In the <a class="ext" href="https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2025/303/en/latest/#LMS1554099" target="_blank" rel="noopener noreferrer"><cite>Education (School Attendance) Amendment Regulations 2025</cite>, regulation 6<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a>, the instruction "After regulation 5, insert:" links to regulation 5 of the amending regulations themselves, not to the principal regulations.</li>
+<li><strong>Wrong Act numbers in history notes.</strong> A history note on the <a class="ext" href="https://www.legislation.govt.nz/act/public/1991/142/en/latest/#DLM256577" target="_blank" rel="noopener noreferrer"><cite>Child Support Act 1991</cite>, section 165<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> cites the <cite>Income Tax Act 2007</cite> as "(2007 No 35)" instead of "(2007 No 97)". A note on the <a class="ext" href="https://www.legislation.govt.nz/act/public/1994/165/en/latest/#DLM347477" target="_blank" rel="noopener noreferrer"><cite>Taxation Review Authorities Act 1994</cite>, section 13<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> cites the <cite>Charities Amendment Act 2023</cite> as "(2024 No 34)"; it is 2023 No 34.</li>
+<li><strong>Te reo Māori structural parity: 58 findings in 24 instruments.</strong> For example, the English text of <a class="ext" href="https://www.legislation.govt.nz/act/public/2015/77/en/latest/#DLM6576313" target="_blank" rel="noopener noreferrer"><cite>Te Aupouri Claims Settlement Act 2015</cite>, section 7<span class="visually-hidden"> (legislation.govt.nz, opens in a new tab)</span></a> opens with an unlabelled sentence that has no counterpart in the Māori text.</li>
+</ul>
+<p>To build on the data, start with the structured extract (<a class="ext" href="https://github.com/dj-booth/lean-nz-law/blob/main/docs/EXTRACT-FORMAT.md" target="_blank" rel="noopener noreferrer">docs/EXTRACT-FORMAT.md<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>) or the <a href="data.html">CSV and JSON Lines exports</a>.</p>
 </section>
 
 <section aria-labelledby="findings-title">
@@ -278,7 +346,7 @@
 <p>Structural checks of published text. Not legal advice. Not an official version of New Zealand legislation.</p>
 <p>New Zealand legislation is not subject to copyright under section 27 of the Copyright Act 1994. Source: legislation.govt.nz (Parliamentary Counsel Office). This project is not an official version.</p>
 <p>The findings are structural checks, made from the published XML by deterministic code and the Lean kernel. Read each instrument itself on legislation.govt.nz, where the Parliamentary Counsel Office publishes it; every row here links to its provision there.</p>
-<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>df9f20b</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
+<p>Code, data and documentation: <a class="ext" href="https://github.com/dj-booth/lean-nz-law" target="_blank" rel="noopener noreferrer">the lean-nz-law repository on GitHub<span class="visually-hidden"> (GitHub, opens in a new tab)</span></a>. Built by <code>tools/build_site.py</code> at commit <code>acae1fa</code> from the corpus report of commit <code>d8a75be</code> (report sha256 <code>f77d7453c35a38de</code>). <a href="methodology.html#reproduce">How to reproduce it</a>.</p>
 </div>
 </footer>
 </body>
