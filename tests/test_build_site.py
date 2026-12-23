@@ -581,6 +581,46 @@ class BuildSiteTests(unittest.TestCase):
         for example in on_overview:
             self.assertIn(f'id="example-{example["id"]}"', index)
 
+    def test_the_landing_page_says_what_the_site_is_and_links_into_it(self):
+        index = (self.site / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(index.count("<h1"), 1)
+        self.assertIn(f'<h1 id="page-title">{html.escape(build_site.HEADLINE, quote=True)}</h1>', index)
+        hero = index[index.index('<section class="landing"'):index.index('<section class="uses-section"')]
+        for href in ("explorer.html", "guide.html", "data.html"):
+            self.assertRegex(hero, f'<a class="button[^"]*" href="{href}">')
+        rows = {entry["code"]: entry["rows"] for entry in self.summary["categories"]}
+        self.assertIn(f'href="explorer.html#cat=dangling">Dangling links ({rows["dangling"]:,})</a>', hero)
+        self.assertIn(f'</span> parity ({rows["te-reo"]:,})</a>', hero)
+        titles = {inst[2] for inst in explorer_payload(self.site)["instruments"]}
+        for title in build_site.PILL_ACTS:
+            self.assertIn(title, titles)
+            self.assertIn(f'href="explorer.html#q={title.replace(" ", "%20")}">{title}</a>', hero)
+        for text in ("Not legal advice", "Not an official version", f'{self.summary["corpus"]["instruments"]:,} instruments',
+                     f'{self.summary["lean"]["claims_total"]:,} Lean-checked references'):
+            self.assertIn(f"<span>{text}</span>", hero)
+        # The other pages keep the banner open.
+        for page in PAGES:
+            text = (self.site / page).read_text(encoding="utf-8")
+            self.assertEqual("banner-more" in text, page == "index.html", page)
+
+    def test_each_landing_page_bug_is_one_row_with_its_own_evidence(self):
+        index = (self.site / "index.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<li class="bug">.*?</li>', index, re.DOTALL)
+        self.assertEqual(len(cards), len(build_site.BUGS))
+        for card, bug in zip(cards, build_site.BUGS):
+            proved = bug.match[0] in ("dangling_refs", "repealed_provision_refs", "expired_provision_refs")
+            self.assertIn(f'{"Lean-proved" if proved else "Mechanical"} · {bug.label}</span>', card)
+            self.assertIn(f'href="{bug.url}"', card)
+        # Two readers differ on the Land Transport Act row: its card says so.
+        self.assertIn("one of our two readers calls this link deliberate", cards[2])
+        # 34 of the 63 defined-term rows reach a repealed definition, not all of them.
+        self.assertIn("All 63 broken", cards[4])
+        self.assertIn("34 links go to definitions marked repealed", cards[4])
+        self.assertIn("27 to an id in no file", cards[4])
+        resolved, problems = build_site.resolve_bugs([])
+        self.assertEqual(resolved, [])
+        self.assertGreaterEqual(len(problems), len(build_site.BUGS))
+
     # ------------------------------------------------------------ queue 13: the script, checked without running it
 
     def parsed(self, page: str) -> Elements:
@@ -657,6 +697,11 @@ class BuildSiteTests(unittest.TestCase):
                     self.assertTrue(fixed, f"{page}: {href} filters a page with no explorer")
                 params = dict(urllib.parse.parse_qsl(fragment, keep_blank_values=True, strict_parsing=True))
                 self.assertLessEqual(set(params), keys, f"{page}: {href}")
+                if path and set(params) == {"q"}:
+                    # A search over every category (the landing page's Acts): it lists rows.
+                    self.assertTrue(search(payload, params["q"]), f"{page}: {href}")
+                    checked += 1
+                    continue
                 category = params.get("cat", fixed if path == "" else "")
                 self.assertIn(category, codes, f"{page}: {href}")
                 if "facet" in params:

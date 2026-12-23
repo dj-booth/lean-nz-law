@@ -2023,6 +2023,13 @@ def shell(page: str, title: str, main: str, info: dict, scripts=(), description:
     full_title = SITE_NAME if page == "index.html" else f"{title} · {SITE_NAME}"
     description = description or HEADER
     url = canonical(page)
+    scope = (f'<p class="banner-scope">{esc(info["scope"])}</p>\n'
+             f'<p class="banner-notice">{esc(COPYRIGHT_NOTE)}</p>')
+    body_class = ""
+    if page == "index.html":
+        # The landing page keeps the whole banner, with all but its first line folded.
+        scope = f'<details class="banner-more">\n<summary>Scope and copyright</summary>\n{scope}\n</details>'
+        body_class = ' class="home"'
     return f"""<!DOCTYPE html>
 <html lang="en-NZ">
 <head>
@@ -2043,13 +2050,12 @@ def shell(page: str, title: str, main: str, info: dict, scripts=(), description:
 <meta name="twitter:description" content="{esc(description)}">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body{body_class}>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="banner" role="note" aria-label="About these findings">
 <div class="wrap">
 <p class="banner-lead">{esc(HEADER)}</p>
-<p class="banner-scope">{esc(info['scope'])}</p>
-<p class="banner-notice">{esc(COPYRIGHT_NOTE)}</p>
+{scope}
 </div>
 </div>
 <header class="masthead">
@@ -2135,34 +2141,163 @@ BRIEF_AUPOURI = 'https://www.legislation.govt.nz/act/public/2015/77/en/latest/#D
 BRIEF_REPO = 'https://github.com/dj-booth/lean-nz-law/blob/main/'
 
 
-# The plain-English brief on the overview (David, 20 December 2026): what the
-# project is, what the hand-checked samples found, and what readers can do with it.
+# The rest of the plain-English brief (David, 20 December 2026), below the
+# landing page's cards: what the project is, and the examples the cards leave out.
 BRIEF = f"""<section class="brief" aria-labelledby="brief-title">
 <h2 id="brief-title">About this project</h2>
-<h3>What this is</h3>
 <p>This project treats New Zealand's whole in-force statute book, 8,890 public Acts and PCO-drafted secondary legislation instruments from legislation.govt.nz, like a software codebase. It compiles 400,586 cross-references into Lean 4, so that a formal proof checker, together with deterministic XML checks and te reo Māori parity checks, can find broken links, citations of repealed or expired provisions, copy-paste slips in the markup, wrong Act numbers in history notes, and structural mismatches between the Māori and English texts of bilingual legislation. These are structural checks of published text, not legal advice, and not an official version.</p>
-<h3>What we found so far</h3>
-<p class="section-lede">Each example below is a row that two readers read by hand in the published XML and judged a true structural finding ({gh_link(BRIEF_REPO + 'docs/FINDINGS-SAMPLE.md', 'the hand-checked samples')}). Each link opens the provision on legislation.govt.nz.</p>
+<h3>More of what the checks found</h3>
+<p class="section-lede">Each is a row that two readers read by hand in the published XML and judged a true structural finding ({gh_link(BRIEF_REPO + 'docs/FINDINGS-SAMPLE.md', 'the hand-checked samples')}). Each link opens the provision on legislation.govt.nz.</p>
 <ul>
-<li><strong>Copy-paste links to the wrong Act or Order.</strong> In the {ext_link(BRIEF_TEAWA, '<cite>Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026</cite>, clause 4')}, "Schedule 1" links to Schedule 1 of the <cite>Infrastructure Funding and Financing (Wellington Sludge Minimisation Facility Levy) Order 2023</cite>. In the {ext_link(BRIEF_NGATITOA, '<cite>Ngati Toa Rangatira Claims Settlement Act 2014</cite>, section 152(5)')}, "section 94" links to section 94 of the <cite>Reserves Act 1977</cite> (<cite>Offences on reserves</cite>), not to this Act's own section 94.</li>
-<li><strong>A 2025 amendment pointing to a section repealed in 2018.</strong> {ext_link(BRIEF_CROWN, '<cite>Crown Minerals Act 1991</cite>, section 89(3)(c)')}, inserted in 2025, links to the old section 88 (<cite>Recorded documents</cite>), repealed in 2018, instead of the live section 88 (<cite>Notification of expiry of permit</cite>).</li>
-<li><strong>Live laws citing recently repealed sections.</strong> {ext_link(BRIEF_LTA, '<cite>Land Transport Act 1998</cite>, section 175A(1)')} requires a review of the targets set out in section 175, which was repealed on 1 January 2026. The {ext_link(BRIEF_WAKA, '<cite>Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023</cite>, clause 4(1)')} defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.</li>
+<li><strong>A live definition citing a repealed section.</strong> The {ext_link(BRIEF_WAKA, '<cite>Severe Weather Emergency Recovery (Waka Kotahi New Zealand Transport Agency) Order 2023</cite>, clause 4(1)')} defines "culturally significant land" by reference to section 331B(7) of the Resource Management Act 1991, which was repealed on 1 April 2024.</li>
 <li><strong>Self-linking amendment instructions.</strong> In the {ext_link(BRIEF_SCHOOL, '<cite>Education (School Attendance) Amendment Regulations 2025</cite>, regulation 6')}, the instruction "After regulation 5, insert:" links to regulation 5 of the amending regulations themselves, not to the principal regulations.</li>
-<li><strong>Defined-term links in the <cite>Income Tax Act 2007</cite>.</strong> All 63 defined-term link faults in the statute book are in the <cite>Income Tax Act 2007</cite>, where live "Defined in this Act" lists still link to definitions marked as repealed in YA 1 ({ext_link(BRIEF_ITA, 'for example, MZ 3')}).</li>
 <li><strong>Wrong Act numbers in history notes.</strong> A history note on the {ext_link(BRIEF_CHILD, '<cite>Child Support Act 1991</cite>, section 165')} cites the <cite>Income Tax Act 2007</cite> as "(2007 No 35)" instead of "(2007 No 97)". A note on the {ext_link(BRIEF_TRA, '<cite>Taxation Review Authorities Act 1994</cite>, section 13')} cites the <cite>Charities Amendment Act 2023</cite> as "(2024 No 34)"; it is 2023 No 34.</li>
 <li><strong>Te reo Māori structural parity: 58 findings in 24 instruments.</strong> For example, the English text of {ext_link(BRIEF_AUPOURI, '<cite>Te Aupouri Claims Settlement Act 2015</cite>, section 7')} opens with an unlabelled sentence that has no counterpart in the Māori text.</li>
 </ul>
-<h3>What you can do with it</h3>
-<ul>
-<li><strong>Lawyers and researchers:</strong> search any Act in the <a href="explorer.html">explorer</a>, filter by category, and follow each row to legislation.govt.nz, to check a reference before relying on it.</li>
-<li><strong>PCO drafters and parliamentary clerks:</strong> download the <a href="data.html">CSV and JSON Lines exports</a> and use them as a punch-list for copy-paste links in the XML, wrong Act numbers in history notes and defined-term links.</li>
-<li><strong>MPs, select committees and policy teams:</strong> look for consequential changes that were missed after a major repeal, and see where the Māori and English texts of bilingual legislation are structured differently.</li>
-<li><strong>Developers and legal-tech builders:</strong> fork the {gh_link('https://github.com/dj-booth/lean-nz-law', 'repository')}, run the Lean 4 proofs and the checks again on later snapshots of the PCO XML, or build on the structured extract ({gh_link(BRIEF_REPO + 'docs/EXTRACT-FORMAT.md', 'docs/EXTRACT-FORMAT.md')}).</li>
+<p>To build on the data, start with the structured extract ({gh_link(BRIEF_REPO + 'docs/EXTRACT-FORMAT.md', 'docs/EXTRACT-FORMAT.md')}) or the <a href="data.html">CSV and JSON Lines exports</a>.</p>
+</section>"""
+
+
+# ---- the landing page (David, 22 December 2026): what this is and what to do with it, in 30 seconds
+
+HEADLINE = "New Zealand's entire statute book, checked like software."
+PILL_ACTS = ("Income Tax Act 2007", "Land Transport Act 1998", "Crown Minerals Act 1991")
+
+
+class Bug(NamedTuple):
+    """A card of the landing page: one report row, in plain words."""
+
+    match: tuple    # the row's list, work id, site and target
+    url: str        # its provision on legislation.govt.nz
+    label: str      # the category, for the badge
+    title: str
+    text: str       # HTML; {repealed} and {absent} are counts of defined-term rows
+
+
+BUGS = (
+    Bug(("dangling_refs", "secondary-legislation_pco-drafted_2026_52", "body:4", "LMS842384"), BRIEF_TEAWA,
+        "Dangling", "2026 Order links to Wellington Sludge",
+        "In the <cite>Infrastructure Funding and Financing (Te Awa Lakes Project Levy) Order 2026</cite> cl 4, "
+        "“Schedule 1” links to Schedule 1 of the <cite>Wellington Sludge Minimisation Facility Levy Order 2023</cite>."),
+    Bug(("repealed_provision_refs", "act_public_1991_70", "body:89/3/c", "DLM246768"), BRIEF_CROWN,
+        "Repealed", "2025 amendment links to a section repealed in 2018",
+        "<cite>Crown Minerals Act 1991</cite> s 89(3)(c) links to the old s 88 (<cite>Recorded documents</cite>), not "
+        "the live s 88 (<cite>Notification of expiry of permit</cite>)."),
+    # The second reader judged this row deliberate (docs/FINDINGS-SAMPLE.md, sample 1 row 9), so the card says so.
+    Bug(("repealed_provision_refs", "act_public_1998_110", "body:175A/1", "LMS649420"), BRIEF_LTA,
+        "Repealed", "Live law still cites a section repealed in January 2026",
+        "<cite>Land Transport Act 1998</cite> s 175A(1) requires a review of the targets in s 175, repealed on "
+        "1 January 2026. The review was due by 30 June 2024, so one of our two readers calls this link deliberate."),
+    Bug(("dangling_refs", "act_public_2014_17", "body:152/5", "DLM444971"), BRIEF_NGATITOA,
+        "Dangling", "Treaty settlement Act links to Reserves Act offences",
+        "In <cite>Ngati Toa Rangatira Claims Settlement Act 2014</cite> s 152(5), “section 94” links to s 94 of the "
+        "<cite>Reserves Act 1977</cite> (<cite>Offences on reserves</cite>), not its own s 94."),
+    Bug(("defined_term_faults", "act_public_2007_97", "body:MZ 3", "DLM1520630"), BRIEF_ITA,
+        "Defined term", "All {rows} broken defined-term links are in one Act",
+        "In the <cite>Income Tax Act 2007</cite>, {repealed} links go to definitions marked repealed (as in s MZ 3’s "
+        "“Defined in this Act” list) and {absent} to an id in no file."),
+)
+
+
+def resolve_bugs(records: list[dict]) -> tuple[list, list]:
+    """Each card's one report row and its text with the counts filled in;
+    problems if a row is missing, found twice or linked elsewhere, or if the
+    defined-term rows are no longer all in one Act."""
+
+    problems, resolved = [], []
+    terms = [rec for rec in records if rec["_list"] == "defined_term_faults"]
+    counts = {"rows": num(len(terms)),
+              "repealed": num(sum(rec["_reason"] == "repealed definition" for rec in terms)),
+              "absent": num(sum(rec["_reason"] == "absent" for rec in terms))}
+    if {rec["work_id"] for rec in terms} != {"act_public_2007_97"}:
+        problems.append("landing page: the defined-term rows are not all in the Income Tax Act 2007")
+    for bug in BUGS:
+        found = [rec for rec in records
+                 if (rec["_list"], rec["work_id"], rec["site"], rec["target"]) == bug.match]
+        if len(found) != 1:
+            problems.append(f"landing page: {len(found)} rows match {bug.match}, not 1")
+        elif found[0]["link"] != bug.url:
+            problems.append(f"landing page: {bug.match} links to {found[0]['link']}, not {bug.url}")
+        else:
+            resolved.append({"record": found[0], "label": bug.label, "title": bug.title.format(**counts),
+                             # A section number stays on the line of its "s".
+                             "text": re.sub(r"\b(s|cl) (?=[A-Z0-9])", "\\1&nbsp;", bug.text.format(**counts))})
+    return resolved, problems
+
+
+def bug_card(bug: dict) -> str:
+    rec = bug["record"]
+    evidence = "Lean-proved" if rec["evidence"] == "proved" else EVIDENCE_NAMES[rec["evidence"]]
+    row = hash_link("explorer.html", cat=rec["category"], n=rec["report_row"])
+    return f"""<li class="bug">
+<p class="bug-badge"><span class="badge badge-{rec['evidence']}">{evidence} · {esc(bug['label'])}</span></p>
+<h3>{esc(bug['title'])}</h3>
+<p>{bug['text']}</p>
+<p class="bug-links">{ext_link(rec['link'], 'Verify on legislation.govt.nz')} <a href="{esc(row)}">See the row<span class="visually-hidden"> in the explorer: {esc(bug['title'])}</span></a></p>
+</li>"""
+
+
+def landing_html(summary: dict, bugs: list[dict]) -> str:
+    """The hero, what each reader can do, and five findings, for the top of the overview."""
+
+    rows = {entry["code"]: num(entry["rows"]) for entry in summary["categories"]}
+    instruments = num(summary["corpus"]["instruments"])
+    pills = [(hash_link("explorer.html", cat="dangling"), f"Dangling links ({rows['dangling']})")]
+    pills += [(hash_link("explorer.html", q=title), title) for title in PILL_ACTS]
+    pills.append((hash_link("explorer.html", cat="te-reo"),
+                  f'<span lang="mi">Te reo Māori</span> parity ({rows["te-reo"]})'))
+    pill_items = "".join(f'<li><a class="pill" href="{esc(href)}">{label}</a></li>' for href, label in pills)
+    trust = ("Structural checks of published PCO XML (legislation.govt.nz)", "Not legal advice",
+             "Not an official version", f"{instruments} instruments",
+             f"{num(summary['lean']['claims_total'])} Lean-checked references")
+    return f"""<section class="landing" aria-labelledby="page-title">
+<h1 id="page-title">{esc(HEADLINE)}</h1>
+<p class="landing-sub">All {instruments} in-force NZ Acts and regulations compiled into Lean 4—so anyone can search broken cross-references, repealed citations, copy-paste errors, and <span lang="mi">te reo Māori</span> structural mismatches in seconds.</p>
+<p class="actions"><a class="button button-main" href="explorer.html">Search any Act in the Explorer <span aria-hidden="true">→</span></a> <a class="button" href="guide.html">How to read the findings</a> <a class="button" href="data.html">Download CSV &amp; JSONL</a></p>
+<nav class="jump" aria-label="Jump to a filtered view of the explorer"><span class="jump-label" aria-hidden="true">Jump to</span><ul class="pills">{pill_items}</ul></nav>
+<p class="trust">{' · '.join(f'<span>{esc(part)}</span>' for part in trust)}</p>
+</section>
+
+<section class="uses-section" aria-labelledby="uses-title">
+<h2 id="uses-title">What you can do with this right now</h2>
+<div class="uses">
+<article class="use">
+<p class="use-who">Lawyers &amp; legal researchers</p>
+<h3>Check any Act before you rely on it</h3>
+<p>Search an Act to catch links pointing to repealed sections or the wrong statute.</p>
+<p class="use-links"><a href="explorer.html">Search by Act <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">PCO drafters &amp; clerks</p>
+<h3>Grab a ready-made QA punch-list</h3>
+<p>Filter copy-paste XML links, wrong Act numbers in history notes, and broken defined-term links, or <a href="data.html">export CSV/JSONL</a>.</p>
+<p class="use-links"><a href="explorer.html#cat=dangling">View dangling &amp; link faults <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">MPs, select committees &amp; policy teams</p>
+<h3>Audit post-repeal cleanup &amp; bilingual parity</h3>
+<p>See where live laws still cite repealed sections, or inspect <span lang="mi">te reo Māori</span> / English structural alignment.</p>
+<p class="use-links"><a href="explorer.html#cat=repealed">View repealed citations <span aria-hidden="true">→</span></a> <a href="te-reo.html"><span lang="mi">Māori</span> parity <span aria-hidden="true">→</span></a></p>
+</article>
+<article class="use">
+<p class="use-who">Developers &amp; legal-tech builders</p>
+<h3>Build on machine-checked NZ law</h3>
+<p>Fork the open-source Lean 4 proofs and structured extract, or re-run the checks on future PCO releases.</p>
+<p class="use-links">{gh_link(REPO_URL, 'View GitHub repo')}</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="bugs-title">
+<h2 id="bugs-title">Real bugs caught in live NZ law</h2>
+<p class="section-lede">Each is a row of the report, read by hand in the published XML. They are about the text and its links, not what the law means.</p>
+<ul class="bugs">
+{chr(10).join(bug_card(bug) for bug in bugs)}
 </ul>
 </section>"""
 
 
-def overview_main(summary: dict, examples: list[dict]) -> str:
+def overview_main(summary: dict, examples: list[dict], bugs: list[dict]) -> str:
     corpus, lean, verify = summary["corpus"], summary["lean"], summary["verification"]
     version = ".".join(lean["toolchain"].lstrip("v").split(".")[:2])
     findings = [entry for entry in summary["categories"] if entry["finding"]]
@@ -2184,10 +2319,12 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
     checked, second = verify["crosscheck"], verify["second_reader"]
     pooled = verify["pooled_after_fixes"]
     first_fp = verify["samples"][0]["false_positive"]
-    return f"""<section class="intro" aria-labelledby="page-title">
+    return f"""{landing_html(summary, bugs)}
+
+<section class="intro" aria-labelledby="numbers-title">
+<h2 id="numbers-title">The numbers</h2>
 <p class="eyebrow">Published XML as downloaded on {esc(date_text(corpus['date']))}</p>
-<h1 id="page-title">{esc(SITE_NAME)}</h1>
-<p class="lede">Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
+<p>Cross-references, history notes and provision labels in New Zealand's in-force public Acts and PCO-drafted secondary legislation, read from the Parliamentary Counsel Office's published XML and checked for structural consistency. The site is for lawyers, parliamentary drafters and legislators who want to see where the published text and its markup do not line up, and to check each finding for themselves on legislation.govt.nz.</p>
 <div class="hero">
 <p class="hero-number">{num(corpus['instruments'])}</p>
 <p class="hero-label">in-force public Acts and PCO-drafted instruments: {num(corpus['acts'])} Acts and {num(corpus['secondary_legislation'])} pieces of secondary legislation, every file read, {refused}.</p>
@@ -2201,8 +2338,6 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
 <div class="stat"><dt>Element ids indexed</dt><dd class="stat-number">{num(corpus['ids'])}</dd><dd class="stat-note">every PCO id in the {num(corpus['instruments'])} files, so a link to an id in no file is told apart</dd></div>
 </dl>
 </section>
-
-{BRIEF}
 
 <section class="read-first" aria-labelledby="read-first-title">
 <h2 id="read-first-title">Read this first</h2>
@@ -2222,6 +2357,8 @@ def overview_main(summary: dict, examples: list[dict]) -> str:
 {chr(10).join(example_html(example) for example in shown_examples)}
 </div>
 </section>
+
+{BRIEF}
 
 <section aria-labelledby="findings-title">
 <h2 id="findings-title">Findings by category</h2>
@@ -2855,6 +2992,8 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
                  for label in sorted({rec["evidence"] for rec in records} - set(EVIDENCE_NAMES))]
     examples, example_problems = resolve_examples(inputs.examples, records, by_work)
     problems += example_problems + example_sample_problems(inputs.examples, inputs.review, by_work)
+    bugs, bug_problems = resolve_bugs(records)
+    problems += bug_problems
     works_rows = instrument_rows(records, by_work)
     payload = explorer_payload(records, by_work, summary)
     problems += output_problems(summary, works_rows, payload)
@@ -2907,7 +3046,7 @@ def build(out: Path, commit: str, data_dir: Path = DATA) -> int:
     chain_checks = inputs.summary["amendment_chains"]["chain_checks"]
     data_scripts = ("data/explorer-data.js", "assets/explorer.js")
     pages = {
-        "index.html": ("Overview", overview_main(summary, examples), ()),
+        "index.html": ("Overview", overview_main(summary, examples, bugs), ()),
         "guide.html": ("How to read the findings", guide_main(summary, chain_checks), ()),
         "explorer.html": ("Explorer", explorer_main(summary), data_scripts),
         "te-reo.html": ("Te reo Māori parity", tereo_main(summary, records, inputs.tereo, examples, by_work), ()),
